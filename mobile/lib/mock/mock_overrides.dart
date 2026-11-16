@@ -8,6 +8,7 @@ import 'package:omeo/mock/notifications_mock.dart';
 import 'package:omeo/mock/offline_mock.dart';
 import 'package:omeo/mock/profile_mock.dart';
 import 'package:omeo/mock/subscription_mock.dart';
+import 'package:omeo/mock/support_mock.dart';
 import 'package:omeo/mock/tracking_mock.dart';
 import 'package:omeo/mock/training_mock.dart';
 
@@ -25,4 +26,5 @@ List<Override> mockOverrides() => [
   ...trainingMockOverrides(),
   ...profileMockOverrides(),
   ...notificationsMockOverrides(),
+  ...supportMockOverrides(),
 ];

@@ -7,6 +7,7 @@ import 'package:omeo/features/activity/activity_routes.dart';
 import 'package:omeo/features/auth/auth_routes.dart';
 import 'package:omeo/features/meals/meals_routes.dart';
 import 'package:omeo/features/onboarding/onboarding_routes.dart';
+import 'package:omeo/features/profile/profile_routes.dart';
 import 'package:omeo/features/subscription/subscription_routes.dart';
 import 'package:omeo/features/support/support_routes.dart';
 import 'package:omeo/features/tracking/tracking_paths.dart';
@@ -21,6 +22,7 @@ final List<FeatureRoutesBuilder> _modules = [
   mealsRoutes,
   subscriptionRoutes,
   activityRoutes,
+  profileRoutes,
 ];
 
 final routerProvider = Provider<GoRouter>((ref) {

@@ -30,7 +30,7 @@
 | Compte | A | 6 | 6 | | | |
 | Journal | A | 4 | 4 | | | |
 | Progression | A | 7 | 7 | | | |
-| Profil | A | 13 | | | | 13 |
+| Profil | A | 13 | | 13 | | |
 | Notifications | A | 3 | | | | 3 |
 | Support | A | 4 | | | | 4 |
 | Repas | B | 17 | 17 | | | |
@@ -43,9 +43,9 @@
 | Recettes | B | 4 | | | | 4 |
 | Plantes et Prévention | B | 4 | | | | 4 |
 | États système | Socle, A, B | 10 | 10 | | | |
-| **Total** | | **127** | **77** | | **7** | **43** |
+| **Total** | | **127** | **77** | **13** | **7** | **30** |
 
-Avancement : **77 écrans terminés sur 127 (61 %)**, tous dans `main`.
+Avancement : **90 écrans terminés sur 127 (71 %)**, dont 77 dans `main`.
 
 ## Détail par écran
 
@@ -82,7 +82,7 @@ Avancement : **77 écrans terminés sur 127 (61 %)**, tous dans `main`.
 | PRO-05 | Autorisation santé | ✅ | `main` | `a6e7b1e` |
 | PRO-06 | Suivi du poids | ✅ | `main` | `a6e7b1e` |
 | PRO-07 | Nouvelle pesée | ✅ | `main` | `a6e7b1e` |
-| PRF-01 à PRF-13 | Profil, corps et objectif, compte, mot de passe, santé, paramètres, langue, unités, confidentialité, déconnexion, suppression (2), noter Omeo | ⏳ | | |
+| PRF-01 à PRF-13 | Profil, corps et objectif, compte, mot de passe, santé, paramètres, langue, unités, confidentialité, déconnexion, suppression (2), noter Omeo | 🔀 | `mobile-a` | profil (voir A-02) |
 | NOT-01 à NOT-03 | Centre de notifications, aucune notification, réglages | ⏳ | | |
 | SUP-01 à SUP-04 | Aide et contact, formulaire, message envoyé, réponse du support | ⏳ | | |
 
@@ -126,6 +126,7 @@ Les décisions marquées « toi » attendent une réponse de l'utilisateur.
 | B-04 | Contrat `ReferralOverview.days_per_referral` et `referee_trial_days` | Proposition non validée (sur `mobile-b`) | Textes de REF-01 sur les jours gagnés | toi, puis B |
 | B-05 | Doublon dans CHANGES.md | Une ligne « servers / staging » est encore « Proposé » alors que le changement est appliqué (contrat 1.1.5) | Aucun ; ligne à clore | toi (validation) |
 | A-01 | Intégrations natives Google / Apple et Health Connect / HealthKit | Identifiants OAuth par flavor et paquet `health` à configurer | Boutons sociaux et connexion santé masqués hors mock | toi |
+| A-02 | Contrat : lier et délier Google ou Apple | Proposition dans [CHANGES.md](../../contracts/CHANGES.md), non validée | PRF-03 affiche l'état des comptes liés, sans les boutons Lier et Délier | toi, puis A |
 | B-06 | `Gauge.over_by` côté API | Champ dans le contrat 1.1.5, pas encore renvoyé par l'API | HOM-04 vide hors mock | agent API |
 
 ## Avant la mise en production

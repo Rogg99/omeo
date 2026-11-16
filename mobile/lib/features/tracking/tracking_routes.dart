@@ -7,7 +7,10 @@ import 'package:omeo/app/navigation/feature_routes.dart';
 import 'package:omeo/features/activity/activity_paths.dart';
 import 'package:omeo/features/meals/meals_paths.dart';
 import 'package:omeo/features/meals/meals_routes.dart';
+import 'package:omeo/features/notifications/application/notifications_controllers.dart';
+import 'package:omeo/features/notifications/notifications_paths.dart';
 import 'package:omeo/features/subscription/subscription_paths.dart';
+import 'package:omeo/features/support/support_paths.dart';
 import 'package:omeo/features/tracking/application/tracking_controllers.dart';
 import 'package:omeo/features/tracking/presentation/home_screen.dart';
 import 'package:omeo/features/tracking/presentation/journal_screen.dart';
@@ -22,29 +25,35 @@ FeatureRoutes trackingRoutes(Ref ref) => FeatureRoutes(
     AppTab.home: [
       GoRoute(
         path: TrackingPaths.home,
-        builder: (context, state) => HomeScreen(
-          unreadNotifications: 0,
-          // Chaque destination est branchée par le module qui la fournit.
-          navigation: (
-            openHelp: null,
-            openNotifications: null,
-            quickAction: (action) => mealQuickAction(context, action),
-            openJournal: (date) {
-              ref.read(journalDayProvider.notifier).select(date);
-              context.go(TrackingPaths.journal);
-            },
-            openShortcut: (shortcut) {
-              final path = switch (shortcut) {
-                HomeShortcutsEnum.sport => ActivityPaths.sport,
-                // Nutrition (journal), recettes et plantes : branchés par
-                // leurs modules.
-                _ => null,
-              };
-              if (path != null) unawaited(context.push(path));
-            },
-            openProgram: null,
-            openChallenge: null,
-            openRewards: null,
+        builder: (context, state) => Consumer(
+          builder: (context, ref, _) => HomeScreen(
+            unreadNotifications:
+                ref.watch(unreadNotificationsProvider).value ?? 0,
+            // Chaque destination est branchée par le module qui la fournit.
+            navigation: (
+              openHelp: () => context.push(SupportPaths.help),
+              openNotifications: () async {
+                await context.push(NotificationsPaths.center);
+                ref.invalidate(unreadNotificationsProvider);
+              },
+              quickAction: (action) => mealQuickAction(context, action),
+              openJournal: (date) {
+                ref.read(journalDayProvider.notifier).select(date);
+                context.go(TrackingPaths.journal);
+              },
+              openShortcut: (shortcut) {
+                final path = switch (shortcut) {
+                  HomeShortcutsEnum.sport => ActivityPaths.sport,
+                  // Nutrition (journal), recettes et plantes : branchés par
+                  // leurs modules.
+                  _ => null,
+                };
+                if (path != null) unawaited(context.push(path));
+              },
+              openProgram: null,
+              openChallenge: null,
+              openRewards: null,
+            ),
           ),
         ),
       ),

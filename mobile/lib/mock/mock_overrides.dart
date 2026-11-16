@@ -4,6 +4,7 @@ import 'package:omeo/core/api/token_store.dart';
 import 'package:omeo/mock/activity_mock.dart';
 import 'package:omeo/mock/auth_mock.dart';
 import 'package:omeo/mock/meals_mock.dart';
+import 'package:omeo/mock/notifications_mock.dart';
 import 'package:omeo/mock/offline_mock.dart';
 import 'package:omeo/mock/profile_mock.dart';
 import 'package:omeo/mock/subscription_mock.dart';
@@ -23,4 +24,5 @@ List<Override> mockOverrides() => [
   ...activityMockOverrides(),
   ...trainingMockOverrides(),
   ...profileMockOverrides(),
+  ...notificationsMockOverrides(),
 ];

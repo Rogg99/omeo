@@ -31,7 +31,7 @@
 | Journal | A | 4 | 4 | | | |
 | Progression | A | 7 | 7 | | | |
 | Profil | A | 13 | | 13 | | |
-| Notifications | A | 3 | | | | 3 |
+| Notifications | A | 3 | | 3 | | |
 | Support | A | 4 | | | | 4 |
 | Repas | B | 17 | 17 | | | |
 | Plus et Parrainage | B | 7 | 7 | | | |
@@ -43,9 +43,9 @@
 | Recettes | B | 4 | | | | 4 |
 | Plantes et Prévention | B | 4 | | | | 4 |
 | États système | Socle, A, B | 10 | 10 | | | |
-| **Total** | | **127** | **77** | **13** | **7** | **30** |
+| **Total** | | **127** | **77** | **16** | **7** | **27** |
 
-Avancement : **90 écrans terminés sur 127 (71 %)**, dont 77 dans `main`.
+Avancement : **93 écrans terminés sur 127 (73 %)**, dont 77 dans `main`.
 
 ## Détail par écran
 
@@ -82,8 +82,8 @@ Avancement : **90 écrans terminés sur 127 (71 %)**, dont 77 dans `main`.
 | PRO-05 | Autorisation santé | ✅ | `main` | `a6e7b1e` |
 | PRO-06 | Suivi du poids | ✅ | `main` | `a6e7b1e` |
 | PRO-07 | Nouvelle pesée | ✅ | `main` | `a6e7b1e` |
-| PRF-01 à PRF-13 | Profil, corps et objectif, compte, mot de passe, santé, paramètres, langue, unités, confidentialité, déconnexion, suppression (2), noter Omeo | 🔀 | `mobile-a` | profil (voir A-02) |
-| NOT-01 à NOT-03 | Centre de notifications, aucune notification, réglages | ⏳ | | |
+| PRF-01 à PRF-13 | Profil, corps et objectif, compte, mot de passe, santé, paramètres, langue, unités, confidentialité, déconnexion, suppression (2), noter Omeo | 🔀 | `mobile-a` | `1858a5a` (voir A-02) |
+| NOT-01 à NOT-03 | Centre de notifications, aucune notification, réglages | 🔀 | `mobile-a` | notifications (cloche de l'accueil branchée) |
 | SUP-01 à SUP-04 | Aide et contact, formulaire, message envoyé, réponse du support | ⏳ | | |
 
 ### Session B

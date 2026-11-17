@@ -50,7 +50,7 @@ class ProviderEvent:
 
 
 class PaymentProvider(Protocol):
-    """Agrégateur du paiement web. Implémentation par défaut : Stripe (question ouverte n°3)."""
+    """Agrégateur du paiement web : Stripe ou Chariow (réglage PAYMENTS_PROVIDER)."""
 
     def create_checkout(
         self,
@@ -63,6 +63,11 @@ class PaymentProvider(Protocol):
         success_url: str,
         cancel_url: str,
         idempotency_key: str,
+        first_name: str = "",
+        last_name: str = "",
+        phone_number: str = "",
+        phone_country: str = "",
+        promo_code: str | None = None,
     ) -> CheckoutSession: ...
 
     def create_portal(self, *, customer_id: str, return_url: str) -> str: ...

@@ -74,7 +74,14 @@ class StripeProvider:
         success_url: str,
         cancel_url: str,
         idempotency_key: str,
+        first_name: str = "",
+        last_name: str = "",
+        phone_number: str = "",
+        phone_country: str = "",
+        promo_code: str | None = None,
     ) -> CheckoutSession:
+        # Coordonnées et code promo inutiles à Stripe : la remise passe par un coupon
+        del first_name, last_name, phone_number, phone_country, promo_code
         data: dict[str, Any] = {
             "mode": "subscription",
             "line_items[0][price]": price_id,

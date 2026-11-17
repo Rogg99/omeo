@@ -41,11 +41,18 @@ class RestoreSerializer(serializers.Serializer[Any]):
     receipts = serializers.ListField(child=serializers.CharField(max_length=20_000), max_length=50)
 
 
+class PhoneSerializer(serializers.Serializer[Any]):
+    number = serializers.RegexField(r"^[0-9]{6,15}$")
+    country_code = serializers.RegexField(r"^[A-Za-z]{2}$")
+
+
 class CheckoutSerializer(serializers.Serializer[Any]):
     plan_code = serializers.ChoiceField(choices=["plus_monthly", "plus_annual"])
     promo_code = serializers.CharField(max_length=40, required=False, allow_blank=True)
     success_url = serializers.URLField()
     cancel_url = serializers.URLField()
+    # Exigé par Chariow (mobile money) ; ignoré par Stripe
+    phone = PhoneSerializer(required=False)
 
 
 class PromoCheckSerializer(serializers.Serializer[Any]):

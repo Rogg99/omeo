@@ -254,7 +254,12 @@ APPLE_CLIENT_IDS = env.list("APPLE_CLIENT_IDS", default=[])
 TURNSTILE_SECRET_KEY = env("TURNSTILE_SECRET_KEY", default="")
 
 # ───────────────────────── Paiements et stores ─────────────────────────
-# Agrégateur du paiement web (adaptateur Stripe par défaut, interchangeable)
+# Agrégateur du paiement web : stripe, ou chariow (paiement unique, durée d'accès gérée par l'API).
+# Stripe : clé secrète et secret du webhook. Chariow : clé API sk_live_… (droit checkout.write)
+# et secret whsec_… de la Pulse (webhook) pointée sur /api/v1/webhooks/payments.
+PAYMENTS_PROVIDER = env("PAYMENTS_PROVIDER", default="stripe")
+if PAYMENTS_PROVIDER not in ("stripe", "chariow"):
+    raise ImproperlyConfigured("PAYMENTS_PROVIDER doit valoir stripe ou chariow")
 PAYMENTS_SECRET_KEY = env("PAYMENTS_SECRET_KEY", default="")
 PAYMENTS_WEBHOOK_SECRET = env("PAYMENTS_WEBHOOK_SECRET", default="")
 # Google Play : compte de service (JSON) de la Play Developer API, et push Pub/Sub des RTDN

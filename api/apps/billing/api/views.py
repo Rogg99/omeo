@@ -88,6 +88,7 @@ class CheckoutView(AppAPIView):
             success_url=data["success_url"],
             cancel_url=data["cancel_url"],
             idempotency_key=str(request.META.get("HTTP_IDEMPOTENCY_KEY")),
+            phone=data.get("phone"),
         )
         return Response({"checkout_url": session.url, "expires_at": session.expires_at}, status=status.HTTP_201_CREATED)
 

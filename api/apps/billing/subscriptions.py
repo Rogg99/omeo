@@ -5,10 +5,12 @@ webhooks idempotents et jours offerts. L'Entitlement est invalidé à chaque cha
 
 from __future__ import annotations
 
+import calendar
 import logging
 from datetime import datetime, timedelta
 from typing import Any, Final
 
+from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.db import IntegrityError, transaction
 from django.db.models import F, Sum
@@ -19,6 +21,7 @@ from apps.billing.models import (
     ENTITLING_STATUSES,
     Channel,
     GrantedDays,
+    Interval,
     Payment,
     Plan,
     PromoCode,
@@ -27,6 +30,7 @@ from apps.billing.models import (
 )
 from apps.billing.providers import app_store, google_play
 from apps.billing.providers.base import PaymentProvider, VerifiedSubscription
+from apps.billing.providers.chariow import ChariowProvider
 from apps.billing.providers.stripe import StripeProvider
 from apps.billing.services import invalidate_entitlement
 from apps.core import events, settings_store
@@ -38,7 +42,9 @@ STORE_CHANNELS: Final = (Channel.GOOGLE_PLAY, Channel.APP_STORE)
 
 
 def payment_provider() -> PaymentProvider:
-    """Agrégateur du paiement web, interchangeable (question ouverte n°3)."""
+    """Agrégateur du paiement web, choisi par PAYMENTS_PROVIDER (stripe ou chariow)."""
+    if settings.PAYMENTS_PROVIDER == "chariow":
+        return ChariowProvider()
     return StripeProvider()
 
 
@@ -167,7 +173,14 @@ def check_promo(*, user: Any, code: str, plan_code: str, locale: str) -> dict[st
 
 
 def create_checkout(
-    *, user: Any, plan_code: str, promo_code: str | None, success_url: str, cancel_url: str, idempotency_key: str
+    *,
+    user: Any,
+    plan_code: str,
+    promo_code: str | None,
+    success_url: str,
+    cancel_url: str,
+    idempotency_key: str,
+    phone: dict[str, str] | None = None,
 ) -> Any:
     store = active_subscription(user)
     if store is not None and store.channel in STORE_CHANNELS:
@@ -178,7 +191,11 @@ def create_checkout(
         raise ValidationFailed(errors={"promo_code": [{"code": "invalid", "message": "invalid promo code"}]})
     percent_off = promo.value if promo and promo.kind == "percent" else 0
     amount_off = promo.value if promo and promo.kind == "amount" else 0
-    session = payment_provider().create_checkout(
+    provider = payment_provider()
+    if getattr(provider, "requires_phone", False) and not (phone and phone.get("number")):
+        raise ValidationFailed(errors={"phone": [{"code": "required", "message": "phone number required"}]})
+    profile = getattr(user, "profile", None)
+    session = provider.create_checkout(
         user_id=str(user.pk),
         email=user.email,
         price_id=plan.web_price_id,
@@ -187,6 +204,11 @@ def create_checkout(
         success_url=success_url,
         cancel_url=cancel_url,
         idempotency_key=idempotency_key,
+        first_name=getattr(profile, "first_name", ""),
+        last_name=getattr(profile, "last_name", ""),
+        phone_number=(phone or {}).get("number", ""),
+        phone_country=(phone or {}).get("country_code", ""),
+        promo_code=promo.code if promo else None,
     )
     if promo is not None:
         with transaction.atomic():
@@ -280,8 +302,55 @@ def _payment_from_event(user: Any, payment: dict[str, Any], status: str) -> None
             "status": status,
             "paid_at": payment.get("paid_at") or timezone.now(),
             "receipt_url": payment.get("receipt_url", ""),
+            "currency": payment.get("currency", "USD"),
         },
     )
+
+
+PAID_MONTHS: Final[dict[str, int]] = {Interval.MONTH: 1, Interval.YEAR: 12}
+
+
+def _add_months(start: datetime, months: int) -> datetime:
+    """Même jour du mois, ramené au dernier jour si besoin (31 janvier + 1 mois = 28 ou 29 février)."""
+    month_index = start.month - 1 + months
+    year, month = start.year + month_index // 12, month_index % 12 + 1
+    day = min(start.day, calendar.monthrange(year, month)[1])
+    return start.replace(year=year, month=month, day=day)
+
+
+def _activate_paid_period(*, user: Any, payment: dict[str, Any], paid_at: datetime) -> Subscription | None:
+    """Paiement unique (Chariow) : ouvre une période d'accès du plan acheté, à la suite des droits en cours.
+
+    Idempotent : la période porte l'identifiant de la vente, une vente rejouée ne la prolonge pas deux fois.
+    """
+    existing = Subscription.objects.filter(channel=Channel.WEB, external_id=payment["external_id"]).first()
+    if existing is not None:
+        return existing
+    plan = _plan_for_product(Channel.WEB, payment.get("product_id", ""))
+    months = PAID_MONTHS.get(plan.interval)
+    if months is None:
+        logger.error("billing.paid_plan_without_interval", extra={"plan": plan.code})
+        return None
+    now = timezone.now()
+    current_ends = Subscription.objects.filter(
+        user=user, status__in=ENTITLING_STATUSES, current_period_end__gt=now
+    ).values_list("current_period_end", flat=True)
+    start = max([now, *current_ends])
+    subscription = Subscription.objects.create(
+        user=user,
+        plan=plan,
+        channel=Channel.WEB,
+        external_id=payment["external_id"],
+        status="active",
+        current_period_start=start,
+        current_period_end=_add_months(start, months),
+        auto_renew=False,
+        raw={"provider": "chariow"},
+        last_event_at=paid_at,
+    )
+    transaction.on_commit(lambda: invalidate_entitlement(user.pk))
+    events.publish(events.EntitlementChanged(user_id=user.pk))
+    return subscription
 
 
 @transaction.atomic
@@ -296,6 +365,8 @@ def handle_payments(*, body: bytes, headers: dict[str, str]) -> None:
     if event.type == "subscription_updated" and user is not None and event.subscription is not None:
         apply_verified(user=user, verified=event.subscription)
     elif event.type in ("payment_succeeded", "payment_failed") and user is not None:
+        if event.type == "payment_succeeded" and payment.get("one_time"):
+            _activate_paid_period(user=user, payment=payment, paid_at=event.occurred_at)
         _payment_from_event(user, payment, "succeeded" if event.type == "payment_succeeded" else "failed")
     elif event.type == "refunded":
         Payment.objects.filter(external_id=payment.get("external_id")).update(status="refunded")

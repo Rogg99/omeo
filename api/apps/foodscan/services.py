@@ -75,9 +75,7 @@ def default_client() -> VisionClient:
     )
 
 
-def build_context(
-    *, country: str | None, use_knowledge: bool = True
-) -> tuple[list[DishHint], list[ConfusionHint]]:
+def build_context(*, country: str | None, use_knowledge: bool = True) -> tuple[list[DishHint], list[ConfusionHint]]:
     if not use_knowledge:
         return [], []
     return (

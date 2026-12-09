@@ -179,7 +179,9 @@ class TestSeedReference:
             call_command("seed_reference", verbosity=0)
 
     def test_placeholder_detection(self) -> None:
-        text = clean_legal_markdown("<!-- [commentaire] -->Éditeur : [Raison sociale]. Voir [CGU](https://my-omeo.app).")
+        text = clean_legal_markdown(
+            "<!-- [commentaire] -->Éditeur : [Raison sociale]. Voir [CGU](https://my-omeo.app)."
+        )
         assert placeholders_in(text) == ["[Raison sociale]"]
 
 

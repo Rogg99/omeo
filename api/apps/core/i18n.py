@@ -64,6 +64,8 @@ class I18nTextField(models.JSONField):
 
     def __init__(self, *args: Any, **kwargs: Any) -> None:
         kwargs.setdefault("default", dict)
-        validators = list(kwargs.pop("validators", []))
-        validators.append(validate_i18n_text)
-        super().__init__(*args, validators=validators, **kwargs)
+        super().__init__(*args, **kwargs)
+
+    # Validateur implicite : hors de `validators` pour que `deconstruct()` reste stable
+    # (sinon chaque `makemigrations` le dupliquerait dans une nouvelle migration).
+    default_validators = (validate_i18n_text,)

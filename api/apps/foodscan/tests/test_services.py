@@ -30,8 +30,14 @@ class FakeClient:
         self.messages = messages
         if self.error:
             raise self.error
-        return Completion(content=self.content or "", model="vision-x", tokens_in=10, tokens_out=5,
-                          cost_usd_micros=900, raw={"ok": True})
+        return Completion(
+            content=self.content or "",
+            model="vision-x",
+            tokens_in=10,
+            tokens_out=5,
+            cost_usd_micros=900,
+            raw={"ok": True},
+        )
 
     @property
     def system_prompt(self) -> str:
@@ -39,8 +45,14 @@ class FakeClient:
 
 
 def answer(**overrides: Any) -> str:
-    data = {"contains_food": True, "image_quality": "ok", "dish_label": "Ndolé", "dish_key": "ndole",
-            "confidence": 0.9, "items": [{"label": "Feuilles de ndolé", "grams": 150, "confidence": 0.8}]}
+    data = {
+        "contains_food": True,
+        "image_quality": "ok",
+        "dish_label": "Ndolé",
+        "dish_key": "ndole",
+        "confidence": 0.9,
+        "items": [{"label": "Feuilles de ndolé", "grams": 150, "confidence": 0.8}],
+    }
     data.update(overrides)
     return json.dumps(data)
 
@@ -57,21 +69,25 @@ class ScanTests(TestCase):
         self.assertEqual(result.prompt_version, "foodscan-v1.0")
 
     def test_low_confidence(self) -> None:
-        result = services.scan_photo(image_bytes=photo(), country="CM", locale="fr",
-                                     client=FakeClient(answer(confidence=0.3)))
+        result = services.scan_photo(
+            image_bytes=photo(), country="CM", locale="fr", client=FakeClient(answer(confidence=0.3))
+        )
         self.assertTrue(result.succeeded)
         self.assertTrue(result.low_confidence)
 
     def test_no_food_and_blurry_are_not_counted(self) -> None:
-        for content, reason in [(answer(contains_food=False, dish_label=None), "no_food"),
-                                (answer(image_quality="blurry"), "blurry")]:
+        for content, reason in [
+            (answer(contains_food=False, dish_label=None), "no_food"),
+            (answer(image_quality="blurry"), "blurry"),
+        ]:
             result = services.scan_photo(image_bytes=photo(), country="CM", locale="fr", client=FakeClient(content))
             self.assertEqual(result.failure_reason, reason)
             self.assertFalse(result.counted_in_quota)
 
     def test_fenced_json_is_accepted(self) -> None:
-        result = services.scan_photo(image_bytes=photo(), country="CM", locale="fr",
-                                     client=FakeClient(f"Voici :\n```json\n{answer()}\n```"))
+        result = services.scan_photo(
+            image_bytes=photo(), country="CM", locale="fr", client=FakeClient(f"Voici :\n```json\n{answer()}\n```")
+        )
         self.assertTrue(result.succeeded)
 
     def test_invalid_output_is_a_provider_error(self) -> None:
@@ -92,14 +108,30 @@ class ScanTests(TestCase):
         self.assertEqual(client.messages, [])
 
     def test_prompt_gets_country_knowledge_then_region(self) -> None:
-        DishKnowledge.objects.create(key="ndole", name="Ndolé", country="CM", region="central_africa",
-                                     visual_description="Feuilles vertes hachées, arachide.")
-        DishKnowledge.objects.create(key="ndole", name="Ndolé (régional)", scope="region",
-                                     region="central_africa", visual_description="Doublon régional.")
-        DishKnowledge.objects.create(key="saka_saka", name="Saka-saka", scope="region",
-                                     region="central_africa", visual_description="Feuilles de manioc pilées.")
-        DishKnowledge.objects.create(key="garba", name="Garba", country="CI", region="west_africa",
-                                     visual_description="Attiéké et thon frit.")
+        DishKnowledge.objects.create(
+            key="ndole",
+            name="Ndolé",
+            country="CM",
+            region="central_africa",
+            visual_description="Feuilles vertes hachées, arachide.",
+        )
+        DishKnowledge.objects.create(
+            key="ndole",
+            name="Ndolé (régional)",
+            scope="region",
+            region="central_africa",
+            visual_description="Doublon régional.",
+        )
+        DishKnowledge.objects.create(
+            key="saka_saka",
+            name="Saka-saka",
+            scope="region",
+            region="central_africa",
+            visual_description="Feuilles de manioc pilées.",
+        )
+        DishKnowledge.objects.create(
+            key="garba", name="Garba", country="CI", region="west_africa", visual_description="Attiéké et thon frit."
+        )
         client = FakeClient(answer())
         result = services.scan_photo(image_bytes=photo(), country="CM", locale="fr", client=client)
         self.assertEqual(result.context["dish_hints"], ["ndole", "saka_saka"])
@@ -108,8 +140,9 @@ class ScanTests(TestCase):
         self.assertNotIn("Garba", client.system_prompt)
 
     def test_use_knowledge_false_sends_a_bare_prompt(self) -> None:
-        DishKnowledge.objects.create(key="ndole", name="Ndolé", country="CM", region="central_africa",
-                                     visual_description="Feuilles.")
+        DishKnowledge.objects.create(
+            key="ndole", name="Ndolé", country="CM", region="central_africa", visual_description="Feuilles."
+        )
         client = FakeClient(answer())
         services.scan_photo(image_bytes=photo(), country="CM", locale="fr", client=client, use_knowledge=False)
         self.assertNotIn("FICHES", client.system_prompt)
@@ -128,10 +161,12 @@ class ReviewTests(TestCase):
         self.users = [User.objects.create(username=f"u{i}") for i in range(6)]
         self.moderator = User.objects.create(username="modo", is_staff=True)
 
-    def correct(self, user: Any, correct: str = "Eru", predicted: str = "Sauce gombo",
-                analysis_id: Any = None) -> ScanReview:
-        return services.submit_review(user=user, country="cm", predicted_label=predicted,
-                                      correct_label=correct, analysis_id=analysis_id)
+    def correct(
+        self, user: Any, correct: str = "Eru", predicted: str = "Sauce gombo", analysis_id: Any = None
+    ) -> ScanReview:
+        return services.submit_review(
+            user=user, country="cm", predicted_label=predicted, correct_label=correct, analysis_id=analysis_id
+        )
 
     def test_rule_appears_at_consensus_and_reaches_the_prompt(self) -> None:
         self.correct(self.users[0])
@@ -140,8 +175,9 @@ class ReviewTests(TestCase):
 
         review = self.correct(self.users[2])
         rule = ConfusionRule.objects.get()
-        self.assertEqual((rule.country, rule.predicted_key, rule.correct_key, rule.support),
-                         ("CM", "sauce_gombo", "eru", 3))
+        self.assertEqual(
+            (rule.country, rule.predicted_key, rule.correct_key, rule.support), ("CM", "sauce_gombo", "eru", 3)
+        )
         self.assertEqual(review.status, ScanReview.Status.VALIDATED)
         self.assertEqual(ScanReview.objects.filter(status="validated").count(), 3)
 

@@ -90,8 +90,14 @@ class Command(BaseCommand):
                 failures += not result.succeeded
                 cost += result.cost_usd_micros or 0
                 details.append(
-                    {"file": str(path), "expected": expected, "predicted": keys, "top1": top1,
-                     "failure": result.failure_reason, "confidence": result.output.confidence if result.output else None}
+                    {
+                        "file": str(path),
+                        "expected": expected,
+                        "predicted": keys,
+                        "top1": top1,
+                        "failure": result.failure_reason,
+                        "confidence": result.output.confidence if result.output else None,
+                    }
                 )
                 mark = "✓" if top1 else ("~" if top3 else "✗")
                 self.stdout.write(f"  {mark} {expected:<28} → {keys[0] if keys else result.failure_reason}")

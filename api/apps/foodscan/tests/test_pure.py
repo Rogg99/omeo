@@ -34,8 +34,12 @@ class LabelTests(SimpleTestCase):
 
     def test_output_keys_are_normalized(self) -> None:
         out = ScanOutput.model_validate(
-            {"contains_food": True, "dish_label": "Ndolé", "dish_key": "Ndolé",
-             "alternatives": [{"dish_label": "Eru", "dish_key": "ERU"}]}
+            {
+                "contains_food": True,
+                "dish_label": "Ndolé",
+                "dish_key": "Ndolé",
+                "alternatives": [{"dish_label": "Eru", "dish_key": "ERU"}],
+            }
         )
         self.assertEqual(out.dish_key, "ndole")
         self.assertEqual(out.alternatives[0].dish_key, "eru")
@@ -64,10 +68,24 @@ class PromptTests(SimpleTestCase):
         text = prompting.build_instructions(
             country="CM",
             locale="en",
-            dishes=[DishHint(key="ndole", name="Ndolé", visual_description="Feuilles vertes hachées.",
-                             distinguishing_tips="Plus foncé que l'eru.", aliases=("Ndole",))],
-            rules=[ConfusionHint(predicted_key="sauce_gombo", predicted_label="Sauce gombo",
-                                 correct_key="eru", correct_label="Eru", support=4)],
+            dishes=[
+                DishHint(
+                    key="ndole",
+                    name="Ndolé",
+                    visual_description="Feuilles vertes hachées.",
+                    distinguishing_tips="Plus foncé que l'eru.",
+                    aliases=("Ndole",),
+                )
+            ],
+            rules=[
+                ConfusionHint(
+                    predicted_key="sauce_gombo",
+                    predicted_label="Sauce gombo",
+                    correct_key="eru",
+                    correct_label="Eru",
+                    support=4,
+                )
+            ],
         )
         self.assertIn("- ndole — Ndolé (aussi : Ndole) : Feuilles vertes hachées.", text)
         self.assertIn("sauce_gombo>eru", text)
@@ -99,7 +117,7 @@ class ConsensusTests(SimpleTestCase):
     def test_disagreement_blocks_the_rule(self) -> None:
         votes = [self.vote(u) for u in "abc"] + [self.vote(u, correct="ndole") for u in "defg"]
         result = {c.correct_key: c for c in consensus.evaluate(votes, self.policy)}
-        self.assertFalse(result["eru"].accepted)   # 3/7
+        self.assertFalse(result["eru"].accepted)  # 3/7
         self.assertFalse(result["ndole"].accepted)  # 4/7 < 0,6
 
     def test_confirmations_are_not_corrections(self) -> None:
@@ -144,8 +162,11 @@ def _completion(content: str, cost: float | None = 0.0012) -> dict:
 class ClientTests(SimpleTestCase):
     def make(self, handler, breaker: CircuitBreaker | None = None) -> OpenRouterClient:
         return OpenRouterClient(
-            api_key="k", transport=httpx.MockTransport(handler), max_retries=2,
-            breaker=breaker or CircuitBreaker(), sleep=lambda _s: None,
+            api_key="k",
+            transport=httpx.MockTransport(handler),
+            max_retries=2,
+            breaker=breaker or CircuitBreaker(),
+            sleep=lambda _s: None,
         )
 
     def test_success_reports_usage_and_cost(self) -> None:

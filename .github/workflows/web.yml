@@ -61,8 +61,15 @@ jobs:
         run: "! grep -rl 'omeo-mock-data-source' .next/standalone .next/static"
       - name: Préparation du serveur standalone
         run: cp -r public .next/standalone/ && cp -r .next/static .next/standalone/.next/
+      # API simulée par Prism d'après le contrat : sans elle, chaque page rend
+      # ses erreurs et le score ne mesure pas le vrai site.
+      - name: API simulée (Prism)
+        run: |
+          pnpm exec prism mock ../contracts/openapi.yaml -p 4010 > /tmp/prism.log 2>&1 &
+          for i in $(seq 1 60); do curl -sf -o /dev/null http://127.0.0.1:4010/billing/plans && exit 0; sleep 1; done
+          cat /tmp/prism.log; exit 1
       - name: Lighthouse (mobile, 95 minimum sur les quatre axes)
-        run: env $BUILD_ENV PORT=3000 pnpm lighthouse
+        run: env $BUILD_ENV API_BASE_PATH= PORT=3000 pnpm lighthouse
         env:
           LHCI_GITHUB_APP_TOKEN: ${{ secrets.LHCI_GITHUB_APP_TOKEN }}
 

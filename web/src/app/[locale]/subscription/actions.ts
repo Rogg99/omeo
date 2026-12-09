@@ -9,7 +9,7 @@ import { DEFAULT_LOCALE, isLocale, type Locale } from "@/i18n/routing";
 import type { FormState } from "@/lib/form-state";
 import source from "@/server/data/source";
 import type { Problem } from "@/server/data/types";
-import { siteOrigin } from "@/server/env";
+import { phoneRequired, siteOrigin } from "@/server/env";
 import { errorMessage, formValues, invalidState, problemState, rateLimited } from "@/server/forms";
 import { RATE_LIMITS } from "@/server/rate-limit";
 import { requestContext } from "@/server/request";
@@ -61,6 +61,13 @@ const checkoutSchema = z.object({
   plan_code: z.enum(["plus_monthly", "plus_annual"]),
   promo_code: z.string().trim().max(40).optional(),
   idempotency_key: z.uuid(),
+  // Numéro du payeur (Chariow) : chiffres seuls, espaces et tirets retirés.
+  phone_number: z
+    .string()
+    .transform((v) => v.replace(/[\s.()-]/g, "").replace(/^\+/, ""))
+    .pipe(z.string().regex(/^[0-9]{6,15}$/))
+    .optional(),
+  phone_country: z.string().regex(/^[A-Z]{2}$/).optional(),
 });
 
 /** Message d'un refus de paiement, d'après le code du contrat. */
@@ -69,6 +76,7 @@ async function checkoutError(problem: Problem): Promise<FormState> {
   if (problem.code === "email_not_verified") return { status: "error", message: t("email_not_verified"), fields: [] };
   if (problem.code === "conflict") return { status: "error", message: t("store_conflict"), fields: [] };
   if (problem.code === "validation_error" && problem.errors?.promo_code) return { status: "error", message: t("promo_invalid"), fields: ["promo_code"] };
+  if (problem.code === "validation_error" && problem.errors?.phone) return { status: "error", message: t("phone_invalid"), fields: ["phone_number"] };
   return problemState(problem);
 }
 
@@ -78,12 +86,20 @@ export async function startCheckout(_previous: FormState, formData: FormData): P
   const session = await ensureSession(await requestContext(locale));
   if (!session) redirect(loginPath(locale, "expired"));
   const parsed = checkoutSchema.safeParse(formValues(formData));
-  if (!parsed.success) return invalidState(parsed.error);
+  if (!parsed.success) {
+    const phoneIssue = parsed.error.issues.some((i) => i.path[0] === "phone_number" || i.path[0] === "phone_country");
+    if (phoneIssue) return { status: "error", message: (await getTranslations("web.subscription"))("phone_invalid"), fields: ["phone_number"] };
+    return invalidState(parsed.error);
+  }
 
   const base = `${siteOrigin}/${locale}/subscription`;
-  const { plan_code, promo_code, idempotency_key } = parsed.data;
+  const { plan_code, promo_code, idempotency_key, phone_number, phone_country } = parsed.data;
+  if (phoneRequired && (!phone_number || !phone_country)) {
+    return { status: "error", message: (await getTranslations("web.subscription"))("phone_invalid"), fields: ["phone_number"] };
+  }
+  const phone = phoneRequired && phone_number && phone_country ? { number: phone_number, country_code: phone_country } : undefined;
   const result = await source.billing.checkout(
-    { plan_code, ...(promo_code ? { promo_code } : {}), success_url: `${base}/success`, cancel_url: `${base}/failed` },
+    { plan_code, ...(promo_code ? { promo_code } : {}), ...(phone ? { phone } : {}), success_url: `${base}/success`, cancel_url: `${base}/failed` },
     idempotency_key,
     session,
   );

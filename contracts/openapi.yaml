@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Omeo API
-  version: 1.1.5
+  version: 1.1.6
   summary: API unique d'Omeo (mobile, admin, site web).
   license:
     name: Propriétaire, tous droits réservés
@@ -2028,6 +2028,13 @@ paths:
                 promo_code: { type: string, maxLength: 40 }
                 success_url: { type: string, format: uri }
                 cancel_url: { type: string, format: uri }
+                phone:
+                  type: object
+                  description: "Numéro du payeur, exigé (422 `phone.required`) quand le paiement web passe par Chariow (mobile money) ; ignoré sinon."
+                  required: [number, country_code]
+                  properties:
+                    number: { type: string, pattern: "^[0-9]{6,15}$" }
+                    country_code: { type: string, pattern: "^[A-Za-z]{2}$", description: Pays ISO 3166-1 alpha-2 }
       responses:
         "201":
           description: Session créée
@@ -2309,6 +2316,7 @@ paths:
       tags: [webhooks]
       operationId: paymentProviderWebhook
       summary: Événements de l'agrégateur de paiement web (signature HMAC vérifiée)
+      description: "Stripe (en-tête `Stripe-Signature`) ou Pulses Chariow (en-tête `x-chariow-signature`), selon l'agrégateur configuré."
       security: []
       requestBody:
         required: true

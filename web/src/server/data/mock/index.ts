@@ -3,7 +3,7 @@ import "server-only";
 import { setTimeout as sleep } from "node:timers/promises";
 
 import type { Locale } from "@/i18n/routing";
-import { env, siteOrigin } from "@/server/env";
+import { env, phoneRequired, siteOrigin } from "@/server/env";
 
 import type { AuthedContext, DataSource, Problem, Result } from "../types";
 import { ACCOUNTS, DEMO_PASSWORD, findAccount, me, planName, planPrice, PROMO_CODES, type AccountFixture } from "./fixtures/accounts";
@@ -180,6 +180,7 @@ const source: DataSource = {
       if (!isSiteUrl(input.cancel_url)) return fail(fieldError("cancel_url", "invalid", "Must be a site URL"));
       const promo = input.promo_code?.trim().toUpperCase();
       if (promo && !PROMO_CODES[promo]) return fail(fieldError("promo_code", "invalid", "Unknown promo code"));
+      if (phoneRequired && !input.phone?.number) return fail(fieldError("phone", "required", "phone number required"));
       const c = state.createCheckout({
         sessionId: a.session.id,
         plan: input.plan_code,

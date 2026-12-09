@@ -8,15 +8,26 @@ import { Link } from "@/i18n/navigation";
 import { pageLocale } from "@/i18n/page";
 import { rich } from "@/i18n/rich";
 import source from "@/server/data/source";
+import { phoneRequired } from "@/server/env";
 import { errorMessage } from "@/server/forms";
 import { sessionEmail } from "@/server/session";
 import { ensureStep, loadSubscription } from "@/server/subscription";
 
 import { logout } from "../actions";
 import { Steps } from "../Steps";
-import { PlanForm, type PlanOption } from "./PlanForm";
+import { PlanForm, type PhoneField, type PlanOption } from "./PlanForm";
 
 const PAID: readonly string[] = ["plus_annual", "plus_monthly"];
+
+/** Pays proposés pour le paiement mobile money (Chariow), la Côte d'Ivoire par défaut. */
+const MOBILE_MONEY_COUNTRIES = ["BF", "BJ", "CD", "CG", "CI", "CM", "GA", "GH", "GN", "KE", "ML", "NE", "NG", "RW", "SN", "TG", "TZ", "UG", "ZM"] as const;
+const DEFAULT_COUNTRY = "CI";
+
+function phoneField(locale: string, labels: PhoneField["labels"]): PhoneField {
+  const names = new Intl.DisplayNames([locale], { type: "region" });
+  const countries = MOBILE_MONEY_COUNTRIES.map((code) => ({ code, label: names.of(code) ?? code })).sort((a, b) => a.label.localeCompare(b.label, locale));
+  return { countries, initialCountry: DEFAULT_COUNTRY, labels };
+}
 
 /** Étape 2 : choix de l'offre (annuelle mise en avant), code promo vérifié par l'API. */
 export default async function PlanPage({ params, searchParams }: PageProps<"/[locale]/subscription/plan">) {
@@ -109,10 +120,11 @@ export default async function PlanPage({ params, searchParams }: PageProps<"/[lo
             redirecting: t("redirecting"),
             networkError: await errorMessage("network_error"),
           }}
+          phone={phoneRequired ? phoneField(locale, { country: t("phone_country"), number: t("phone_number"), hint: t("phone_hint") }) : undefined}
           footer={
             <>
-              <p className="small muted">{t("payment_note")}</p>
-              <p className="xs faint">{t.rich("terms_note", { link: (c) => <Link href="/legal/terms">{c}</Link> })}</p>
+              <p className="small muted">{phoneRequired ? t("payment_note_mobile_money") : t("payment_note")}</p>
+              <p className="xs faint">{t.rich(phoneRequired ? "terms_note_one_time" : "terms_note", { link: (c) => <Link href="/legal/terms">{c}</Link> })}</p>
             </>
           }
         />

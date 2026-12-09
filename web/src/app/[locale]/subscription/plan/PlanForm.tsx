@@ -2,7 +2,7 @@
 
 import { useActionState, useId, useState, type ReactNode } from "react";
 
-import { FormAlert } from "@/components/forms/FormAlert";
+import { FormAlert, fieldProps } from "@/components/forms/FormAlert";
 import { Icon } from "@/components/icons/Icon";
 import { IDLE, type FormState } from "@/lib/form-state";
 
@@ -25,10 +25,31 @@ type Labels = {
   networkError: string;
 };
 
+/** Numéro du payeur, demandé quand le paiement passe par Chariow (mobile money). */
+export type PhoneField = {
+  countries: { code: string; label: string }[];
+  initialCountry: string;
+  labels: { country: string; number: string; hint: string };
+};
+
 type Promo = { code: string; message: string };
 type PromoResponse = { valid: boolean; label?: string; original?: { formatted?: string }; discounted?: { formatted?: string } };
 
-export function PlanForm({ options, initial, idempotencyKey, labels, footer }: { options: PlanOption[]; initial: PlanOption["code"]; idempotencyKey: string; labels: Labels; footer: ReactNode }) {
+export function PlanForm({
+  options,
+  initial,
+  idempotencyKey,
+  labels,
+  phone,
+  footer,
+}: {
+  options: PlanOption[];
+  initial: PlanOption["code"];
+  idempotencyKey: string;
+  labels: Labels;
+  phone?: PhoneField;
+  footer: ReactNode;
+}) {
   const [state, action, pending] = useActionState<FormState, FormData>(startCheckout, IDLE);
   const [plan, setPlan] = useState(initial);
   const [promoOpen, setPromoOpen] = useState(false);
@@ -38,6 +59,7 @@ export function PlanForm({ options, initial, idempotencyKey, labels, footer }: {
   const [checking, setChecking] = useState(false);
   const errorId = useId();
   const promoId = useId();
+  const phoneId = useId();
 
   /** Vérifie le code auprès de l'API (prix remisé calculé par l'API, jamais ici). */
   const checkPromo = async (value: string, planCode: PlanOption["code"]) => {
@@ -151,6 +173,39 @@ export function PlanForm({ options, initial, idempotencyKey, labels, footer }: {
           </button>
         </p>
       )}
+
+      {phone ? (
+        <div className="grid g2">
+          <div className="f">
+            <label htmlFor={`${phoneId}-country`}>{phone.labels.country}</label>
+            <select id={`${phoneId}-country`} className="input" required defaultValue={phone.initialCountry} autoComplete="country" {...fieldProps(state, "phone_country", errorId)}>
+              {phone.countries.map((c) => (
+                <option key={c.code} value={c.code}>
+                  {c.label}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="f">
+            <label htmlFor={`${phoneId}-number`}>{phone.labels.number}</label>
+            <input
+              id={`${phoneId}-number`}
+              className="input"
+              type="tel"
+              required
+              inputMode="tel"
+              autoComplete="tel-national"
+              maxLength={20}
+              pattern="[0-9 .()+\-]{6,20}"
+              {...fieldProps(state, "phone_number", errorId)}
+              aria-describedby={[`${phoneId}-hint`, fieldProps(state, "phone_number", errorId)["aria-describedby"]].filter(Boolean).join(" ")}
+            />
+            <p id={`${phoneId}-hint`} className="xs faint">
+              {phone.labels.hint}
+            </p>
+          </div>
+        </div>
+      ) : null}
 
       <button type="submit" className="btn green block" disabled={pending}>
         <Icon name="lock" />

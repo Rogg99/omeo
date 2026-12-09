@@ -1868,7 +1868,10 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Événements de l'agrégateur de paiement web (signature HMAC vérifiée) */
+        /**
+         * Événements de l'agrégateur de paiement web (signature HMAC vérifiée)
+         * @description Stripe (en-tête `Stripe-Signature`) ou Pulses Chariow (en-tête `x-chariow-signature`), selon l'agrégateur configuré.
+         */
         post: operations["paymentProviderWebhook"];
         delete?: never;
         options?: never;
@@ -7359,6 +7362,12 @@ export interface operations {
                     success_url: string;
                     /** Format: uri */
                     cancel_url: string;
+                    /** @description Numéro du payeur, exigé (422 `phone.required`) quand le paiement web passe par Chariow (mobile money) ; ignoré sinon. */
+                    phone?: {
+                        number: string;
+                        /** @description Pays ISO 3166-1 alpha-2 */
+                        country_code: string;
+                    };
                 };
             };
         };

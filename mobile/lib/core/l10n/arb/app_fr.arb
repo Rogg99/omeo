@@ -1805,6 +1805,588 @@
       }
     }
   },
+  "appProfileTitle": "Profil",
+  "@appProfileTitle": {},
+  "appProfileSettings": "Paramètres",
+  "@appProfileSettings": {},
+  "appProfileChangePhoto": "Changer la photo de profil",
+  "@appProfileChangePhoto": {},
+  "appProfilePhotoUpdated": "Photo de profil mise à jour",
+  "@appProfilePhotoUpdated": {},
+  "appProfilePhotoUnreadable": "Cette photo ne peut pas être lue. Essaie-en une autre.",
+  "@appProfilePhotoUnreadable": {},
+  "appProfilePlanTrial": "Essai Plus",
+  "@appProfilePlanTrial": {},
+  "appProfilePlanFree": "Offre Free",
+  "@appProfilePlanFree": {},
+  "appProfilePlanPlus": "Omeo Plus",
+  "@appProfilePlanPlus": {},
+  "appProfilePlanUntil": "Jusqu'au {date}",
+  "@appProfilePlanUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "appProfileQuotaPhoto": "Analyses photo",
+  "@appProfileQuotaPhoto": {},
+  "appProfileQuotaText": "Saisies vocales",
+  "@appProfileQuotaText": {},
+  "appProfileQuotaValue": "{used} / {limit}",
+  "@appProfileQuotaValue": {
+    "placeholders": {
+      "used": {
+        "type": "num",
+        "format": "decimalPattern"
+      },
+      "limit": {
+        "type": "num",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "appProfileQuotaUnlimited": "Illimitées",
+  "@appProfileQuotaUnlimited": {},
+  "appProfileManagePlan": "Mon abonnement",
+  "@appProfileManagePlan": {},
+  "appProfileBodyTitle": "Mon corps et mon objectif",
+  "@appProfileBodyTitle": {},
+  "appProfileEdit": "Modifier",
+  "@appProfileEdit": {},
+  "appProfileFieldCity": "Ville",
+  "@appProfileFieldCity": {},
+  "appProfileFieldAge": "Âge",
+  "@appProfileFieldAge": {},
+  "appProfileAgeValue": "{age, plural, one {{age} an} other {{age} ans}}",
+  "@appProfileAgeValue": {
+    "placeholders": {
+      "age": {
+        "type": "int"
+      }
+    }
+  },
+  "appProfileFieldHeight": "Taille",
+  "@appProfileFieldHeight": {},
+  "appProfileFieldWeight": "Poids",
+  "@appProfileFieldWeight": {},
+  "appProfileFieldTarget": "Poids souhaité",
+  "@appProfileFieldTarget": {},
+  "appProfileFieldGoals": "Objectifs",
+  "@appProfileFieldGoals": {},
+  "appProfileFieldBirthDate": "Date de naissance",
+  "@appProfileFieldBirthDate": {},
+  "appProfileGoalsMore": "{first} +{count}",
+  "@appProfileGoalsMore": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "count": {
+        "type": "num",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "appProfileReferralTitle": "Invite tes proches",
+  "@appProfileReferralTitle": {},
+  "appProfileReferralSub": "Gagne des jours d'Omeo Plus pour chaque ami inscrit",
+  "@appProfileReferralSub": {},
+  "appProfileRewards": "Mes récompenses",
+  "@appProfileRewards": {},
+  "appProfileRewardsSub": "Niveau {rank} · {streak, plural, one {{streak} jour de série} other {{streak} jours de série}}",
+  "@appProfileRewardsSub": {
+    "placeholders": {
+      "rank": {
+        "type": "num",
+        "format": "decimalPattern"
+      },
+      "streak": {
+        "type": "int"
+      }
+    }
+  },
+  "appProfileHealth": "Santé & activité",
+  "@appProfileHealth": {},
+  "appProfileHealthSub": "Pas, séances et poids de ton téléphone",
+  "@appProfileHealthSub": {},
+  "appProfileAccount": "Mon compte",
+  "@appProfileAccount": {},
+  "appProfileAccountSub": "Email, mot de passe, appareils",
+  "@appProfileAccountSub": {},
+  "appProfileHelp": "Aide & contact",
+  "@appProfileHelp": {},
+  "appProfileHelpSub": "FAQ, nous écrire",
+  "@appProfileHelpSub": {},
+  "appProfileLoadError": "Impossible de charger ton profil",
+  "@appProfileLoadError": {},
+  "appProfileRecalcNotice": "Ton objectif calorique sera recalculé par Omeo après l'enregistrement.",
+  "@appProfileRecalcNotice": {},
+  "appProfileSavedKcal": "Nouvel objectif : {kcal} kcal par jour",
+  "@appProfileSavedKcal": {
+    "placeholders": {
+      "kcal": {
+        "type": "num",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "appProfileSaved": "Modifications enregistrées",
+  "@appProfileSaved": {},
+  "appProfileGoalsRequired": "Choisis au moins un objectif.",
+  "@appProfileGoalsRequired": {},
+  "appProfileRangeError": "Indique une valeur entre {min} et {max}.",
+  "@appProfileRangeError": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "appProfileWeightHelp": "Ton poids se met à jour à chaque pesée.",
+  "@appProfileWeightHelp": {},
+  "appProfileCredentials": "Identifiants",
+  "@appProfileCredentials": {},
+  "appProfileEmail": "Email",
+  "@appProfileEmail": {},
+  "appProfileEmailVerified": "{email} · vérifié",
+  "@appProfileEmailVerified": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "appProfileEmailUnverified": "{email} · non vérifié",
+  "@appProfileEmailUnverified": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "appProfilePassword": "Mot de passe",
+  "@appProfilePassword": {},
+  "appProfilePasswordSet": "Défini",
+  "@appProfilePasswordSet": {},
+  "appProfilePasswordNone": "Aucun : tu te connectes avec Google ou Apple",
+  "@appProfilePasswordNone": {},
+  "appProfileSignInMethods": "Modes de connexion",
+  "@appProfileSignInMethods": {},
+  "appProfileProviderGoogle": "Google",
+  "@appProfileProviderGoogle": {},
+  "appProfileProviderApple": "Apple",
+  "@appProfileProviderApple": {},
+  "appProfileLinked": "Lié",
+  "@appProfileLinked": {},
+  "appProfileLinkedEmail": "Lié · {email}",
+  "@appProfileLinkedEmail": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "appProfileNotLinked": "Non lié",
+  "@appProfileNotLinked": {},
+  "appProfileDevices": "Appareils connectés",
+  "@appProfileDevices": {},
+  "appProfileDeviceCurrent": "Actuel",
+  "@appProfileDeviceCurrent": {},
+  "appProfileDeviceThis": "{name} · cet appareil",
+  "@appProfileDeviceThis": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "appProfileDeviceSeen": "Vu le {date}",
+  "@appProfileDeviceSeen": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "appProfileDeviceSeenIn": "{city} · vu le {date}",
+  "@appProfileDeviceSeenIn": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "appProfileDeviceRevoke": "Déconnecter",
+  "@appProfileDeviceRevoke": {},
+  "appProfileDeviceRevokeLabel": "Déconnecter {name}",
+  "@appProfileDeviceRevokeLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "appProfileDeviceRevoked": "Appareil déconnecté",
+  "@appProfileDeviceRevoked": {},
+  "appProfileLogoutEverywhere": "Me déconnecter de tous les appareils",
+  "@appProfileLogoutEverywhere": {},
+  "appProfilePasswordTitle": "Modifier le mot de passe",
+  "@appProfilePasswordTitle": {},
+  "appProfilePasswordDefineTitle": "Définir un mot de passe",
+  "@appProfilePasswordDefineTitle": {},
+  "appProfilePasswordCurrent": "Mot de passe actuel",
+  "@appProfilePasswordCurrent": {},
+  "appProfilePasswordNew": "Nouveau mot de passe",
+  "@appProfilePasswordNew": {},
+  "appProfilePasswordConfirm": "Confirmer le nouveau mot de passe",
+  "@appProfilePasswordConfirm": {},
+  "appProfilePasswordSubmit": "Mettre à jour",
+  "@appProfilePasswordSubmit": {},
+  "appProfilePasswordUpdated": "Mot de passe modifié. Tes autres appareils ont été déconnectés.",
+  "@appProfilePasswordUpdated": {},
+  "appProfileHealthTitle": "Santé & activité",
+  "@appProfileHealthTitle": {},
+  "appProfileHealthSource": "{source, select, health_connect {Health Connect} apple_health {Apple Health} other {Santé}}",
+  "@appProfileHealthSource": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "appProfileHealthSynced": "Connecté · synchro le {date}",
+  "@appProfileHealthSynced": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "appProfileHealthConnected": "Connecté",
+  "@appProfileHealthConnected": {},
+  "appProfileHealthDisconnected": "Non connecté",
+  "@appProfileHealthDisconnected": {},
+  "appProfileHealthActive": "Actif",
+  "@appProfileHealthActive": {},
+  "appProfileHealthRead": "Données lues",
+  "@appProfileHealthRead": {},
+  "appProfileHealthType": "{type, select, steps {Pas} distance {Distance} active_calories {Calories dépensées} workouts {Séances} weight {Poids} heart_rate {Fréquence cardiaque} other {Autre}}",
+  "@appProfileHealthType": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "appProfileHealthAllowed": "Autorisé",
+  "@appProfileHealthAllowed": {},
+  "appProfileHealthNotAllowed": "Non autorisé",
+  "@appProfileHealthNotAllowed": {},
+  "appProfileHealthWrittenNone": "Données écrites : aucune",
+  "@appProfileHealthWrittenNone": {},
+  "appProfileHealthManageHint": "Pour changer ces autorisations, ouvre les réglages de ton téléphone.",
+  "@appProfileHealthManageHint": {},
+  "appProfileHealthGoal": "Objectif",
+  "@appProfileHealthGoal": {},
+  "appProfileActivityAdjust": "Ajuster mon objectif selon l'activité",
+  "@appProfileActivityAdjust": {},
+  "appProfileActivityAdjustSub": "Les jours actifs, une partie de l'énergie dépensée s'ajoute à ton objectif.",
+  "@appProfileActivityAdjustSub": {},
+  "appProfileHealthConnect": "Connecter",
+  "@appProfileHealthConnect": {},
+  "appProfileHealthDisconnect": "Déconnecter {source}",
+  "@appProfileHealthDisconnect": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "appProfileHealthDisconnectBody": "Les données déjà importées sont conservées.",
+  "@appProfileHealthDisconnectBody": {},
+  "appProfileHealthUnavailable": "La connexion santé n'est pas disponible sur cet appareil.",
+  "@appProfileHealthUnavailable": {},
+  "appProfileDisplay": "Affichage",
+  "@appProfileDisplay": {},
+  "appProfileAppearance": "Apparence",
+  "@appProfileAppearance": {},
+  "appProfileThemeLight": "Clair",
+  "@appProfileThemeLight": {},
+  "appProfileThemeDark": "Sombre",
+  "@appProfileThemeDark": {},
+  "appProfileThemeSystem": "Système",
+  "@appProfileThemeSystem": {},
+  "appProfileLanguage": "Langue",
+  "@appProfileLanguage": {},
+  "appProfileUnits": "Unités",
+  "@appProfileUnits": {},
+  "appProfileUnitsValue": "{weight} · {height} · {volume}",
+  "@appProfileUnitsValue": {
+    "placeholders": {
+      "weight": {
+        "type": "String"
+      },
+      "height": {
+        "type": "String"
+      },
+      "volume": {
+        "type": "String"
+      }
+    }
+  },
+  "appProfileNotifications": "Notifications",
+  "@appProfileNotifications": {},
+  "appProfileNotificationsSub": "Rappels, récompenses, conseils",
+  "@appProfileNotificationsSub": {},
+  "appProfilePrivacySection": "Confidentialité",
+  "@appProfilePrivacySection": {},
+  "appProfilePrivacyItem": "Confidentialité, CGU et consentements",
+  "@appProfilePrivacyItem": {},
+  "appProfileExport": "Exporter mes données",
+  "@appProfileExport": {},
+  "appProfileExportSub": "Fichier envoyé par email",
+  "@appProfileExportSub": {},
+  "appProfileOmeoSection": "Omeo",
+  "@appProfileOmeoSection": {},
+  "appProfileRate": "Noter Omeo",
+  "@appProfileRate": {},
+  "appProfileLogout": "Se déconnecter",
+  "@appProfileLogout": {},
+  "appProfileDelete": "Supprimer mon compte",
+  "@appProfileDelete": {},
+  "appProfileVersion": "Omeo {version} ({build}) · {os}",
+  "@appProfileVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "build": {
+        "type": "String"
+      },
+      "os": {
+        "type": "String"
+      }
+    }
+  },
+  "appProfileLanguageReference": "Langue de référence",
+  "@appProfileLanguageReference": {},
+  "appProfileLanguageNote": "Les recettes, plantes et conseils sont traduits par l'équipe. Si un texte manque, il s'affiche en anglais.",
+  "@appProfileLanguageNote": {},
+  "appProfileUnitWeight": "Poids",
+  "@appProfileUnitWeight": {},
+  "appProfileUnitHeight": "Taille",
+  "@appProfileUnitHeight": {},
+  "appProfileUnitVolume": "Liquides",
+  "@appProfileUnitVolume": {},
+  "appProfileUnitLabel": "{unit, select, kg {kg} lb {lb} cm {cm} ft {ft / in} feet {ft} inches {in} cl {cl} oz {oz} other {}}",
+  "@appProfileUnitLabel": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "appProfileUnitsNote": "Tes données restent enregistrées en métrique : seules les valeurs affichées changent.",
+  "@appProfileUnitsNote": {},
+  "appProfilePrivacyTitle": "Confidentialité",
+  "@appProfilePrivacyTitle": {},
+  "appProfileDocuments": "Documents acceptés",
+  "@appProfileDocuments": {},
+  "appProfileDocument": "{kind, select, terms {Conditions d'utilisation} privacy {Politique de confidentialité} cookies {Cookies} legal_notice {Mentions légales} other {Document}}",
+  "@appProfileDocument": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "appProfileDocumentAccepted": "v{version} · accepté le {date}",
+  "@appProfileDocumentAccepted": {
+    "placeholders": {
+      "version": {
+        "type": "num",
+        "format": "decimalPattern"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "appProfileConsents": "Consentements",
+  "@appProfileConsents": {},
+  "appProfileConsentHealth": "Données de santé",
+  "@appProfileConsentHealth": {},
+  "appProfileConsentHealthSub": "Obligatoire pour le suivi. Le retirer revient à supprimer ton compte.",
+  "@appProfileConsentHealthSub": {},
+  "appProfileConsentRequired": "Requis",
+  "@appProfileConsentRequired": {},
+  "appProfileConsentMarketing": "Nouveautés et offres",
+  "@appProfileConsentMarketing": {},
+  "appProfileConsentMarketingSub": "Notifications et emails marketing",
+  "@appProfileConsentMarketingSub": {},
+  "appProfileConsentSaved": "Préférence enregistrée",
+  "@appProfileConsentSaved": {},
+  "appProfileExportBody": "Profil, repas, poids, activité · format JSON et photos",
+  "@appProfileExportBody": {},
+  "appProfileExportRequest": "Demander l'export",
+  "@appProfileExportRequest": {},
+  "appProfileExportRequested": "C'est parti : tu recevras le lien par email.",
+  "@appProfileExportRequested": {},
+  "appProfileExportQueued": "Export demandé le {date}, en préparation",
+  "@appProfileExportQueued": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "appProfileExportReady": "Prêt, disponible jusqu'au {date}",
+  "@appProfileExportReady": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "appProfileExportDownload": "Télécharger",
+  "@appProfileExportDownload": {},
+  "appProfileLogoutTitle": "Se déconnecter",
+  "@appProfileLogoutTitle": {},
+  "appProfileLogoutThis": "De cet appareil",
+  "@appProfileLogoutThis": {},
+  "appProfileLogoutAll": "De tous mes appareils",
+  "@appProfileLogoutAll": {},
+  "appProfileLogoutPending": "{count, plural, one {{count} saisie attend encore le réseau : elle sera envoyée avant la déconnexion.} other {{count} saisies attendent encore le réseau : elles seront envoyées avant la déconnexion.}}",
+  "@appProfileLogoutPending": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "appProfileLogoutPendingFailed": "Certaines saisies n'ont pas pu être envoyées. Réessaie une fois connecté au réseau.",
+  "@appProfileLogoutPendingFailed": {},
+  "appProfileDeleteTitle": "Supprimer mon compte",
+  "@appProfileDeleteTitle": {},
+  "appProfileDeleteHeading": "On est tristes de te voir partir",
+  "@appProfileDeleteHeading": {},
+  "appProfileDeleteIntro": "Avant de confirmer, voici ce qui va se passer :",
+  "@appProfileDeleteIntro": {},
+  "appProfileDeleteErase": "Toutes tes données sont effacées sous 30 jours",
+  "@appProfileDeleteErase": {},
+  "appProfileDeleteEraseSub": "Profil, repas, photos, poids, activité, récompenses",
+  "@appProfileDeleteEraseSub": {},
+  "appProfileDeleteFinal": "Tu ne pourras pas les récupérer",
+  "@appProfileDeleteFinal": {},
+  "appProfileDeleteFinalSub": "Pense à exporter tes données avant.",
+  "@appProfileDeleteFinalSub": {},
+  "appProfileStoreName": "{store, select, google_play {Google Play} app_store {App Store} other {store}}",
+  "@appProfileStoreName": {
+    "placeholders": {
+      "store": {
+        "type": "String"
+      }
+    }
+  },
+  "appProfileDeleteStore": "Ton abonnement {store} continue",
+  "@appProfileDeleteStore": {
+    "placeholders": {
+      "store": {
+        "type": "String"
+      }
+    }
+  },
+  "appProfileDeleteStoreSub": "Supprimer ton compte ne le résilie pas : fais-le dans {store}.",
+  "@appProfileDeleteStoreSub": {
+    "placeholders": {
+      "store": {
+        "type": "String"
+      }
+    }
+  },
+  "appProfileManageStore": "Gérer mon abonnement {store}",
+  "@appProfileManageStore": {
+    "placeholders": {
+      "store": {
+        "type": "String"
+      }
+    }
+  },
+  "appProfileDeleteReason": "Pourquoi pars-tu ? (facultatif)",
+  "@appProfileDeleteReason": {},
+  "appProfileReason": "{reason, select, too_much_input {Trop de saisie} inaccurate {Analyses peu précises} price {Trop cher} break {Je fais une pause} other {Autre}}",
+  "@appProfileReason": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "appProfileDeleteContinue": "Continuer",
+  "@appProfileDeleteContinue": {},
+  "appProfileDeleteKeep": "Garder mon compte",
+  "@appProfileDeleteKeep": {},
+  "appProfileDeleteConfirmTitle": "Confirme la suppression",
+  "@appProfileDeleteConfirmTitle": {},
+  "appProfileDeleteConfirmBody": "Saisis ton mot de passe pour supprimer définitivement le compte {email}.",
+  "@appProfileDeleteConfirmBody": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "appProfileDeleteConfirmBodySocial": "Le compte {email} sera supprimé définitivement.",
+  "@appProfileDeleteConfirmBodySocial": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "appProfileDeleteConfirm": "Supprimer définitivement",
+  "@appProfileDeleteConfirm": {},
+  "appProfileDeleteDone": "Ton compte sera supprimé définitivement le {date}.",
+  "@appProfileDeleteDone": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "appProfileRateTitle": "Omeo te plaît ?",
+  "@appProfileRateTitle": {},
+  "appProfileRateBody": "Ton avis aide d'autres personnes à mieux manger.",
+  "@appProfileRateBody": {},
+  "appProfileRateStar": "{count, plural, one {{count} étoile} other {{count} étoiles}}",
+  "@appProfileRateStar": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "appProfileRateStore": "Noter sur {store}",
+  "@appProfileRateStore": {
+    "placeholders": {
+      "store": {
+        "type": "String"
+      }
+    }
+  },
+  "appProfileRateLater": "Plus tard",
+  "@appProfileRateLater": {},
+  "appProfileRateLowBody": "Merci pour ta franchise. Dis-nous ce qui ne va pas : on lit chaque message.",
+  "@appProfileRateLowBody": {},
+  "appProfileRateContact": "Écrire au support",
+  "@appProfileRateContact": {},
   "appJournalLoadError": "Impossible de charger ce jour.",
   "@appJournalLoadError": {},
   "appJournalCalendar": "Calendrier",
@@ -2639,5 +3221,238 @@
   "appTrainingQuitConfirm": "Quitter",
   "@appTrainingQuitConfirm": {},
   "appTrainingQuitCancel": "Continuer",
-  "@appTrainingQuitCancel": {}
+  "@appTrainingQuitCancel": {},
+  "appNotificationsTitle": "Notifications",
+  "@appNotificationsTitle": {},
+  "appNotificationsSettings": "Réglages des notifications",
+  "@appNotificationsSettings": {},
+  "appNotificationsFilterAll": "Toutes",
+  "@appNotificationsFilterAll": {},
+  "appNotificationsFilterUnread": "Non lues · {count}",
+  "@appNotificationsFilterUnread": {
+    "placeholders": {
+      "count": {
+        "type": "num",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "appNotificationsMarkAll": "Tout marquer lu",
+  "@appNotificationsMarkAll": {},
+  "appNotificationsToday": "Aujourd'hui",
+  "@appNotificationsToday": {},
+  "appNotificationsYesterday": "Hier",
+  "@appNotificationsYesterday": {},
+  "appNotificationsUnread": "Non lue",
+  "@appNotificationsUnread": {},
+  "appNotificationsEmptyTitle": "Tout est calme",
+  "@appNotificationsEmptyTitle": {},
+  "appNotificationsEmptyBody": "Rappels, récompenses et conseils apparaîtront ici.",
+  "@appNotificationsEmptyBody": {},
+  "appNotificationsEmptyUnread": "Tu as tout lu.",
+  "@appNotificationsEmptyUnread": {},
+  "appNotificationsEmptyAction": "Choisir ce que je reçois",
+  "@appNotificationsEmptyAction": {},
+  "appNotificationsLoadError": "Impossible de charger tes notifications",
+  "@appNotificationsLoadError": {},
+  "appNotificationsLoadMore": "Afficher plus",
+  "@appNotificationsLoadMore": {},
+  "appNotificationsSettingsEyebrow": "Paramètres",
+  "@appNotificationsSettingsEyebrow": {},
+  "appNotificationsCatMealReminders": "Rappels de repas",
+  "@appNotificationsCatMealReminders": {},
+  "appNotificationsCatHydration": "Hydratation",
+  "@appNotificationsCatHydration": {},
+  "appNotificationsCatHydrationSub": "S'arrête quand l'objectif est atteint",
+  "@appNotificationsCatHydrationSub": {},
+  "appNotificationsCatWeighIn": "Pesée",
+  "@appNotificationsCatWeighIn": {},
+  "appNotificationsWeighInDay": "Chaque {weekday}",
+  "@appNotificationsWeighInDay": {
+    "placeholders": {
+      "weekday": {
+        "type": "String"
+      }
+    }
+  },
+  "appNotificationsCatPrograms": "Programmes et challenges",
+  "@appNotificationsCatPrograms": {},
+  "appNotificationsCatRewards": "Récompenses",
+  "@appNotificationsCatRewards": {},
+  "appNotificationsCatRewardsSub": "Niveaux, badges, série en danger",
+  "@appNotificationsCatRewardsSub": {},
+  "appNotificationsCatPrevention": "Prévention",
+  "@appNotificationsCatPrevention": {},
+  "appNotificationsCatPreventionSub": "Conseils, bilan de la semaine",
+  "@appNotificationsCatPreventionSub": {},
+  "appNotificationsCatCampaigns": "Nouveautés et offres",
+  "@appNotificationsCatCampaigns": {},
+  "appNotificationsCatCampaignsSub": "Nécessite ton accord marketing",
+  "@appNotificationsCatCampaignsSub": {},
+  "appNotificationsCatSubscription": "Abonnement",
+  "@appNotificationsCatSubscription": {},
+  "appNotificationsCatSubscriptionSub": "Toujours actif (fin d'essai, paiement)",
+  "@appNotificationsCatSubscriptionSub": {},
+  "appNotificationsLocked": "Toujours actif",
+  "@appNotificationsLocked": {},
+  "appNotificationsQuietHours": "Heures calmes",
+  "@appNotificationsQuietHours": {},
+  "appNotificationsQuietValue": "{start} – {end}",
+  "@appNotificationsQuietValue": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "appNotificationsQuietStart": "Début des heures calmes",
+  "@appNotificationsQuietStart": {},
+  "appNotificationsQuietEnd": "Fin des heures calmes",
+  "@appNotificationsQuietEnd": {},
+  "appNotificationsReminderTime": "Heure du rappel : {meal}",
+  "@appNotificationsReminderTime": {
+    "placeholders": {
+      "meal": {
+        "type": "String"
+      }
+    }
+  },
+  "appNotificationsWeighInTitle": "Jour de pesée",
+  "@appNotificationsWeighInTitle": {},
+  "appNotificationsFooter": "Jamais de rappel pour un repas déjà enregistré. Les notifications d'abonnement ne se désactivent pas.",
+  "@appNotificationsFooter": {},
+  "appNotificationsSaved": "Réglages enregistrés",
+  "@appNotificationsSaved": {},
+  "appSupportHelpTitle": "Aide",
+  "@appSupportHelpTitle": {},
+  "appSupportSearch": "Rechercher dans l'aide",
+  "@appSupportSearch": {},
+  "appSupportFaq": "Questions fréquentes",
+  "@appSupportFaq": {},
+  "appSupportFaqEmpty": "Aucune réponse ne correspond. Écris-nous !",
+  "@appSupportFaqEmpty": {},
+  "appSupportMyRequests": "Mes demandes",
+  "@appSupportMyRequests": {},
+  "appSupportTicketNewReply": "Nouveau",
+  "@appSupportTicketNewReply": {},
+  "appSupportTicketStatus": "{status, select, new {Envoyée} open {En cours} waiting_user {Répondu} resolved {Résolue} closed {Fermée} other {En cours}}",
+  "@appSupportTicketStatus": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "appSupportTicketUpdated": "{status} · {date}",
+  "@appSupportTicketUpdated": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "appSupportWriteUs": "Nous écrire",
+  "@appSupportWriteUs": {},
+  "appSupportLoadError": "Impossible de charger l'aide",
+  "@appSupportLoadError": {},
+  "appSupportContactTitle": "Nous écrire",
+  "@appSupportContactTitle": {},
+  "appSupportCategory": "Catégorie",
+  "@appSupportCategory": {},
+  "appSupportCategoryName": "{category, select, question {Question} technical {Problème technique} billing {Paiement} suggestion {Suggestion} personal_data {Données personnelles} account_deletion {Suppression du compte} other {Autre}}",
+  "@appSupportCategoryName": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "appSupportSubject": "Sujet",
+  "@appSupportSubject": {},
+  "appSupportMessage": "Message",
+  "@appSupportMessage": {},
+  "appSupportSubjectShort": "Écris au moins 3 caractères.",
+  "@appSupportSubjectShort": {},
+  "appSupportMessageShort": "Écris au moins 10 caractères.",
+  "@appSupportMessageShort": {},
+  "appSupportAttach": "Ajouter une capture d'écran (facultatif)",
+  "@appSupportAttach": {},
+  "appSupportAttachmentAdded": "Capture d'écran ajoutée",
+  "@appSupportAttachmentAdded": {},
+  "appSupportAttachmentRemove": "Retirer la capture d'écran",
+  "@appSupportAttachmentRemove": {},
+  "appSupportTechInfo": "Version de l'app ({version}) et du téléphone ({device}) jointes automatiquement.",
+  "@appSupportTechInfo": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "device": {
+        "type": "String"
+      }
+    }
+  },
+  "appSupportSend": "Envoyer",
+  "@appSupportSend": {},
+  "appSupportSentTitle": "Message envoyé",
+  "@appSupportSentTitle": {},
+  "appSupportSentBody": "On te répond sous 48 h par email, à {email}. Tu seras aussi prévenu dans l'app.",
+  "@appSupportSentBody": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "appSupportSentNumber": "Demande {number}",
+  "@appSupportSentNumber": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "appSupportTicketTitle": "Demande {number}",
+  "@appSupportTicketTitle": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "appSupportMessageYou": "Toi · {date}",
+  "@appSupportMessageYou": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "appSupportMessageTeam": "{author} · Support Omeo · {date}",
+  "@appSupportMessageTeam": {
+    "placeholders": {
+      "author": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "appSupportMessageTeamDefault": "Support Omeo · {date}",
+  "@appSupportMessageTeamDefault": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "appSupportReplyByEmail": "Pour répondre, utilise l'email que tu as reçu : ta réponse s'ajoutera à cette demande.",
+  "@appSupportReplyByEmail": {}
 }

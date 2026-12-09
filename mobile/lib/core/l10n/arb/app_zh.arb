@@ -1149,6 +1149,5 @@
   "appContentScan": "Scan a meal",
   "appContentBasics": "Basic tips",
   "appContentTipsEmpty": "No tips right now. Keep it up!",
-  "appContentPlusTag": "Plus",
-  "@appContentPlusTag": {}
+  "appContentPlusTag": "Plus"
 }

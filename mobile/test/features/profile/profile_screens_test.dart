@@ -24,7 +24,7 @@ import 'package:omeo_api/omeo_api.dart';
 import '../auth/auth_test_app.dart';
 
 List<Override> _overrides({WidgetBuilder? devPanel}) => [
-  ...profileMockOverrides(),
+  ...profileMockOverrides(devPanel: false),
   ...mealsMockOverrides(),
   ...trackingMockOverrides(),
   offlineStoreProvider.overrideWithValue(MemoryOfflineStore()),
@@ -280,7 +280,15 @@ void main() {
       );
       expect(find.text("Conditions d'utilisation"), findsOne);
       expect(find.text('Requis'), findsOne);
-      await tester.tap(find.bySemanticsLabel('Nouveautés et offres'));
+      await tester.tap(
+        find.descendant(
+          of: find.byWidgetPredicate(
+            (w) =>
+                w is Semantics && w.properties.label == 'Nouveautés et offres',
+          ),
+          matching: find.byType(Switch),
+        ),
+      );
       await tester.pumpAndSettle();
       expect(find.text('Préférence enregistrée'), findsOne);
       await tester.tap(find.text("Demander l'export"));
@@ -309,10 +317,12 @@ void main() {
       await tester.tap(find.text('Continuer'));
       await tester.pumpAndSettle();
       await tester.enterText(find.byType(TextField), 'faux');
+      await tester.pump();
       await tester.tap(find.text('Supprimer définitivement'));
       await tester.pumpAndSettle();
       expect(find.text('Mot de passe incorrect.'), findsOne);
       await tester.enterText(find.byType(TextField), demoPassword);
+      await tester.pump();
       await tester.tap(find.text('Supprimer définitivement'));
       await tester.pumpAndSettle();
       expect(container.read(sessionProvider), SessionStatus.signedOut);

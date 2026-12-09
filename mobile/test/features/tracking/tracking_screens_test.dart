@@ -15,7 +15,7 @@ import 'package:omeo/mock/tracking_mock.dart';
 
 import '../auth/auth_test_app.dart';
 
-final List<Override> _overrides = [
+List<Override> _overrides() => [
   ...trackingMockOverrides(),
   offlineStoreProvider.overrideWithValue(MemoryOfflineStore()),
   connectivityProvider.overrideWith((ref) => Stream.value(true)),
@@ -37,7 +37,7 @@ void main() {
             ),
           ),
         ),
-        overrides: _overrides,
+        overrides: _overrides(),
       );
       expect(find.text('Objectif du jour'), findsOne);
       expect(find.text('Bouillie de mil'), findsOne);
@@ -52,7 +52,7 @@ void main() {
         Scaffold(
           body: JournalScreen(navigation: (addMeal: (_) {}, openMeal: null)),
         ),
-        overrides: _overrides,
+        overrides: _overrides(),
       );
       await tester.tap(find.bySemanticsLabel('Jour précédent'));
       await tester.pumpAndSettle();
@@ -70,8 +70,8 @@ void main() {
     final store = MemoryOfflineStore();
     final container = ProviderContainer(
       overrides: [
-        ..._overrides,
         offlineStoreProvider.overrideWithValue(store),
+        connectivityProvider.overrideWith((ref) => Stream.value(true)),
         trackingRepositoryProvider.overrideWithValue(
           TrackingMockRepository(backend),
         ),
@@ -96,8 +96,8 @@ void main() {
     final store = MemoryOfflineStore();
     final container = ProviderContainer(
       overrides: [
-        ..._overrides,
         offlineStoreProvider.overrideWithValue(store),
+        connectivityProvider.overrideWith((ref) => Stream.value(true)),
         trackingRepositoryProvider.overrideWithValue(
           TrackingMockRepository(backend),
         ),
@@ -126,7 +126,7 @@ void main() {
     );
 
     testWidgets('7 jours : total du jour et onglets', (tester) async {
-      await pumpWithMocks(tester, screen(), overrides: _overrides);
+      await pumpWithMocks(tester, screen(), overrides: _overrides());
       expect(find.text('Calories'), findsWidgets);
       expect(find.text('Sel'), findsWidgets);
       expect(find.textContaining('vs hier'), findsOne);
@@ -136,7 +136,7 @@ void main() {
       final container = await pumpWithMocks(
         tester,
         screen(),
-        overrides: _overrides,
+        overrides: _overrides(),
       );
       container
           .read(progressSelectionProvider.notifier)
@@ -153,7 +153,7 @@ void main() {
         tester,
         screen(),
         backend: instantBackend(scenario: MockScenario.emptyDay),
-        overrides: _overrides,
+        overrides: _overrides(),
       );
       expect(find.text('Tes courbes arrivent'), findsOne);
       expect(find.text('Scanner un repas'), findsOne);
@@ -161,7 +161,7 @@ void main() {
   });
 
   testWidgets('poids (PRO-06) : mesures avec leur source', (tester) async {
-    await pumpWithMocks(tester, const WeightScreen(), overrides: _overrides);
+    await pumpWithMocks(tester, const WeightScreen(), overrides: _overrides());
     expect(find.text('78,4 kg'), findsWidgets);
     expect(find.textContaining('Saisie manuelle'), findsOne);
     expect(find.textContaining('Health Connect'), findsWidgets);
@@ -171,7 +171,7 @@ void main() {
     await pumpWithMocks(
       tester,
       const Scaffold(body: WeighInSheet(initialKg: 78.4)),
-      overrides: _overrides,
+      overrides: _overrides(),
     );
     expect(find.text('78,4'), findsOne);
     await tester.tap(find.textContaining('0,1').first);

@@ -30,6 +30,9 @@ const yassaPoissonId = '1a2b3c4d-0001-4000-8000-000000000002';
 const rizPoissonId = '1a2b3c4d-0001-4000-8000-000000000003';
 const fonioPoissonId = '1a2b3c4d-0001-4000-8000-000000000004';
 const ndoleId = '1a2b3c4d-0001-4000-8000-000000000005';
+
+/// Recette liée au ndolé (voir content_fixtures.dart).
+const ndoleRecipeId = '3c4d5e6f-0004-4000-8000-000000000001';
 const allocoId = '1a2b3c4d-0001-4000-8000-000000000006';
 const pouletYassaId = '1a2b3c4d-0001-4000-8000-000000000007';
 const fonioLegumesId = '1a2b3c4d-0001-4000-8000-000000000008';
@@ -106,6 +109,7 @@ DishDetail dishDetailFixture(String id, {required bool favorite}) {
     ...d,
     'is_favorite': favorite,
     'aliases': id == ndoleId ? ['ndolè'] : <String>[],
+    if (id == ndoleId) 'recipe_id': ndoleRecipeId,
     'nutrients_per_portion': id == ndoleId
         ? _n(520, 29, 18, 38)
         : _n(kcal, 28, 64, 18),
@@ -266,7 +270,7 @@ Analysis analysisFixture({
     ],
     'totals': _n(640, 32, 86, 18),
     'suggested_meal_type': 'lunch',
-    'suggested_recipe_id': '3c4d5e6f-0004-4000-8000-000000000001',
+    'suggested_recipe_id': ndoleRecipeId,
   });
 }
 

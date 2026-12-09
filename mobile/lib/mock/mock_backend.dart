@@ -69,7 +69,9 @@ class MockBackend {
 
   /// Simule un appel : latence, réseau, erreurs du scénario, puis [body].
   Future<T> call<T>(FutureOr<T> Function() body, {Duration? delay}) async {
-    await Future<void>.delayed(delay ?? latency);
+    final wait = delay ?? latency;
+    // Sans latence, pas de minuteur : les tests n'en laissent aucun en cours.
+    if (wait > Duration.zero) await Future<void>.delayed(wait);
     if (isOffline) throw const NetworkFailure();
     final failure = _scenarioFailure();
     if (failure != null) throw failure;

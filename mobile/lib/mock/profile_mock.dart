@@ -194,10 +194,12 @@ final class ProfileMockRepository implements ProfileRepository {
   });
 }
 
-/// Dépôt simulé du profil et panneau de développement.
-List<Override> profileMockOverrides() => [
+/// Dépôt simulé du profil et panneau de développement. Les tests qui
+/// fournissent leur propre panneau passent [devPanel] à `false`.
+List<Override> profileMockOverrides({bool devPanel = true}) => [
   profileRepositoryProvider.overrideWith(
     (ref) => ProfileMockRepository(ref.watch(mockBackendProvider)),
   ),
-  devPanelProvider.overrideWithValue((context) => const DevPanelScreen()),
+  if (devPanel)
+    devPanelProvider.overrideWithValue((context) => const DevPanelScreen()),
 ];

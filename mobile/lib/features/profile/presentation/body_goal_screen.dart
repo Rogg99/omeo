@@ -65,7 +65,11 @@ class _BodyGoalFormState extends ConsumerState<_BodyGoalForm> {
   UnitSystem get _weightUnit => widget.me.preferences.weightSystem;
   UnitSystem get _heightUnit => widget.me.preferences.heightSystem;
 
-  String _one(double v) => ((v * 10).round() / 10).toString();
+  /// Une décimale au plus, sans « .0 » pour une valeur entière.
+  String _one(double v) {
+    final tenths = (v * 10).round();
+    return tenths % 10 == 0 ? '${tenths ~/ 10}' : '${tenths / 10}';
+  }
 
   @override
   void initState() {

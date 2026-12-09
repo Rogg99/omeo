@@ -10,6 +10,8 @@ import 'package:omeo/core/offline/offline_queue.dart';
 import 'package:omeo/core/offline/offline_store.dart';
 import 'package:omeo/core/theme/omeo_theme.dart';
 import 'package:omeo/core/theme/tokens.g.dart';
+import 'package:omeo/features/auth/application/session.dart';
+import 'package:omeo/mock/fixtures/auth_fixtures.dart';
 import 'package:omeo/mock/mock_backend.dart';
 import 'package:omeo/mock/mock_overrides.dart';
 
@@ -37,6 +39,10 @@ Future<ProviderContainer> _pumpMockApp(WidgetTester tester) async {
   );
   addTearDown(container.dispose);
   container.read(mockBackendProvider).latency = Duration.zero;
+  // Compte de démonstration déjà connecté : l'app s'ouvre sur l'accueil.
+  await container
+      .read(sessionProvider.notifier)
+      .signIn(authResult(meFixture()));
   await tester.pumpWidget(
     UncontrolledProviderScope(
       container: container,

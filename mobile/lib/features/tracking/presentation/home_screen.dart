@@ -5,6 +5,7 @@ import 'package:omeo/core/l10n/formatters.dart';
 import 'package:omeo/core/l10n/gen/app_localizations.dart';
 import 'package:omeo/core/theme/tokens.g.dart';
 import 'package:omeo/core/widgets/widgets.dart';
+import 'package:omeo/features/auth/presentation/consent_screens.dart';
 import 'package:omeo/features/tracking/application/home_controller.dart';
 import 'package:omeo/features/tracking/presentation/home_sections.dart';
 import 'package:omeo_api/omeo_api.dart';
@@ -125,6 +126,7 @@ class _HomeContent extends StatelessWidget {
             ],
           ),
         ),
+        const _HomeBanners(),
         const SizedBox(height: OmeoTokens.space4),
         DayStrip(
           selectedIndex: selectedIndex < 0 ? 0 : selectedIndex,
@@ -212,6 +214,31 @@ class _HomeContent extends StatelessWidget {
             onTap: navigation.openShortcut,
           ),
       ],
+    );
+  }
+}
+
+/// Bannières renvoyées par l'API en haut de l'accueil. Seule
+/// `verify_email` a un rendu dédié (ACC-06) ; les autres sont portées par
+/// leurs cartes.
+class _HomeBanners extends ConsumerWidget {
+  const _HomeBanners();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final banners = ref.watch(homeProvider).value?.banners ?? const [];
+    final verify = banners
+        .where((b) => b.kind == HomeBannersInnerKindEnum.verifyEmail)
+        .firstOrNull;
+    if (verify == null || ref.watch(verifyEmailDismissedProvider)) {
+      return const SizedBox.shrink();
+    }
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
+      child: VerifyEmailBanner(
+        message: verify.message,
+        onDismiss: ref.read(verifyEmailDismissedProvider.notifier).dismiss,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:omeo/features/tracking/data/home_repository.dart';
+import 'package:omeo/mock/auth_mock.dart';
 import 'package:omeo/mock/fixtures/home_fixtures.dart';
 import 'package:omeo/mock/mock_backend.dart';
 import 'package:omeo_api/omeo_api.dart';
@@ -24,6 +25,14 @@ final class HomeMockRepository implements HomeRepository {
       _ when day == today.subtract(const Duration(days: 1)) => HomeVariant.over,
       _ => HomeVariant.past,
     };
-    return homeFixture(variant, date: day, plus: plus);
+    final home = homeFixture(variant, date: day, plus: plus);
+    // Compte créé pendant la session, email pas encore confirmé (ACC-06).
+    if (currentMockMe(_backend).emailVerified) return home;
+    return Home.fromJson({
+      ...home.toJson(),
+      'banners': [
+        {'kind': 'verify_email', 'message': null, 'action': 'resend'},
+      ],
+    });
   });
 }

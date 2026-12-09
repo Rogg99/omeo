@@ -22,3 +22,15 @@ final homeProvider = FutureProvider<Home>((ref) {
   final date = ref.watch(selectedHomeDayProvider);
   return ref.watch(homeRepositoryProvider).getHome(date: date);
 });
+
+/// Rappel de vérification d'email fermé pour cette session (ACC-06) : il
+/// revient au prochain lancement tant que l'email n'est pas confirmé.
+class VerifyEmailDismissed extends Notifier<bool> {
+  @override
+  bool build() => false;
+
+  void dismiss() => state = true;
+}
+
+final verifyEmailDismissedProvider =
+    NotifierProvider<VerifyEmailDismissed, bool>(VerifyEmailDismissed.new);

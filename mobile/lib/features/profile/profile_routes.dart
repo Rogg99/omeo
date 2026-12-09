@@ -6,6 +6,7 @@ import 'package:omeo/app/bootstrap.dart';
 import 'package:omeo/app/navigation/feature_routes.dart';
 import 'package:omeo/core/platform/external_links.dart';
 import 'package:omeo/features/auth/auth_paths.dart';
+import 'package:omeo/features/gamification/gamification_paths.dart';
 import 'package:omeo/features/notifications/notifications_paths.dart';
 import 'package:omeo/features/profile/presentation/account_screen.dart';
 import 'package:omeo/features/profile/presentation/body_goal_screen.dart';
@@ -43,8 +44,7 @@ FeatureRoutes profileRoutes(Ref ref) {
                   context.push(SubscriptionPaths.subscription),
               discoverPlus: () => context.push(SubscriptionPaths.plus),
               openReferral: () => context.push(SubscriptionPaths.referral),
-              // Récompenses : branchées par leur module.
-              openRewards: null,
+              openRewards: () => context.push(GamificationPaths.rewards),
             ),
           ),
           routes: [

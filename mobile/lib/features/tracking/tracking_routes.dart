@@ -5,10 +5,13 @@ import 'package:go_router/go_router.dart';
 import 'package:omeo/app/navigation/app_shell.dart';
 import 'package:omeo/app/navigation/feature_routes.dart';
 import 'package:omeo/features/activity/activity_paths.dart';
+import 'package:omeo/features/content/content_paths.dart';
+import 'package:omeo/features/gamification/gamification_paths.dart';
 import 'package:omeo/features/meals/meals_paths.dart';
 import 'package:omeo/features/meals/meals_routes.dart';
 import 'package:omeo/features/notifications/application/notifications_controllers.dart';
 import 'package:omeo/features/notifications/notifications_paths.dart';
+import 'package:omeo/features/programs/programs_paths.dart';
 import 'package:omeo/features/subscription/subscription_paths.dart';
 import 'package:omeo/features/support/support_paths.dart';
 import 'package:omeo/features/tracking/application/tracking_controllers.dart';
@@ -44,15 +47,25 @@ FeatureRoutes trackingRoutes(Ref ref) => FeatureRoutes(
               openShortcut: (shortcut) {
                 final path = switch (shortcut) {
                   HomeShortcutsEnum.sport => ActivityPaths.sport,
-                  // Nutrition (journal), recettes et plantes : branchés par
-                  // leurs modules.
-                  _ => null,
+                  HomeShortcutsEnum.recipes => ContentPaths.recipes,
+                  HomeShortcutsEnum.plants => ContentPaths.plants,
+                  // Nutrition : le journal est un onglet.
+                  HomeShortcutsEnum.nutrition => null,
                 };
-                if (path != null) unawaited(context.push(path));
+                if (path != null) {
+                  unawaited(context.push(path));
+                } else {
+                  context.go(TrackingPaths.journal);
+                }
               },
-              openProgram: null,
-              openChallenge: null,
-              openRewards: null,
+              openProgram: () => unawaited(context.push(ProgramsPaths.day)),
+              openChallenge: (c) => unawaited(
+                context.push(
+                  GamificationPaths.participationOf(c.participationId),
+                ),
+              ),
+              openRewards: () =>
+                  unawaited(context.push(GamificationPaths.rewards)),
             ),
           ),
         ),

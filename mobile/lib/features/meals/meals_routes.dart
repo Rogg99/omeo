@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:omeo/app/navigation/feature_routes.dart';
 import 'package:omeo/core/l10n/gen/app_localizations.dart';
+import 'package:omeo/features/content/content_paths.dart';
 import 'package:omeo/features/meals/application/meal_writer.dart';
 import 'package:omeo/features/meals/meals_paths.dart';
 import 'package:omeo/features/meals/presentation/add_meal_sheet.dart';
@@ -118,7 +119,8 @@ FeatureRoutes mealsRoutes(Ref ref) {
               extra: (result: result, corrections: 0),
             ),
             onQueued: () => _queued(context),
-            openRecipe: null,
+            openRecipe: (id) =>
+                unawaited(context.push(ContentPaths.recipeOf(id))),
           ),
         ),
       ),

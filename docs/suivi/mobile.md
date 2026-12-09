@@ -37,15 +37,15 @@
 | Plus et Parrainage | B | 7 | 7 | | | |
 | Sport | B | 5 | 5 | | | |
 | Séances | B | 7 | 7 | | | |
-| Programmes | B | 6 | | | | 6 |
-| Challenges | B | 5 | | | | 5 |
-| Récompenses | B | 4 | | | | 4 |
-| Recettes | B | 4 | | | | 4 |
-| Plantes et Prévention | B | 4 | | | | 4 |
+| Programmes | B | 6 | 6 | | | |
+| Challenges | B | 5 | 5 | | | |
+| Récompenses | B | 4 | 4 | | | |
+| Recettes | B | 4 | 4 | | | |
+| Plantes et Prévention | B | 4 | 4 | | | |
 | États système | Socle, A, B | 10 | 10 | | | |
-| **Total** | | **127** | **104** | | | **23** |
+| **Total** | | **127** | **127** | | | |
 
-Avancement : **104 écrans terminés sur 127 (82 %)**, tous dans `main`.
+Avancement : **127 écrans terminés sur 127 (100 %)**, tous dans `main`.
 
 ## Détail par écran
 
@@ -108,11 +108,11 @@ Avancement : **104 écrans terminés sur 127 (82 %)**, tous dans `main`.
 | REF-01 | Parrainage | ✅ | `main` | `1f5a057` (voir B-04) |
 | SPO-01 à SPO-05 | Sport : aujourd'hui, ajout, fusion, balance de la semaine, analyses croisées | ✅ | `main` | `9ef27af` (voir B-03) |
 | EXO-01 à EXO-07 | Bibliothèque, fiche, séances guidées, détail, lecteur exercice, repos, séance terminée | ✅ | `main` | `1780394` (sans la carte du challenge lié de EXO-07, voir B-07 ; sans « Comment c'était ? », aucun endpoint ne le reçoit) |
-| PRG-01 à PRG-06 | Programmes | ⏳ | | |
-| CHA-01 à CHA-05 | Challenges | ⏳ | | |
-| REW-01 à REW-04 | Récompenses | ⏳ | | |
-| REC-01 à REC-04 | Recettes | ⏳ | | |
-| PLA-01, PLA-02, PRV-01, PRV-02 | Plantes et prévention | ⏳ | | |
+| PRG-01 à PRG-06 | Programmes | ✅ | `main` | repris dans `main` le 2026-12-09 |
+| CHA-01 à CHA-05 | Challenges | ✅ | `main` | repris dans `main` le 2026-12-09 |
+| REW-01 à REW-04 | Récompenses | ✅ | `main` | repris dans `main` le 2026-12-09 |
+| REC-01 à REC-04 | Recettes | ✅ | `main` | repris dans `main` le 2026-12-09 |
+| PLA-01, PLA-02, PRV-01, PRV-02 | Plantes et prévention | ✅ | `main` | repris dans `main` le 2026-12-09 |
 
 ## Blocages
 
@@ -151,4 +151,5 @@ Ces valeurs à renseigner ne bloquent pas le développement.
 | 2026-11-16 | `mobile-a` | Onboarding, Compte, SYS-05, Journal, Progression |
 | 2026-11-16 | `mobile-b` | MEA-04 à 07, Sport, dépôts et moteur des Séances |
 | 2026-11-16 | `mobile-b` | Séances (EXO-01 à 07) |
-| à faire | `mobile-b` | Programmes, Challenges, Récompenses, Contenus |
+| 2026-12-09 | `mobile-a` | Profil, Notifications, Support, bannière ACC-06 |
+| 2026-12-09 | `mobile-b` (travail non commité, repris dans `main`) | Programmes, Challenges, Récompenses, Recettes, Plantes et Prévention |

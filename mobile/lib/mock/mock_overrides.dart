@@ -3,10 +3,13 @@ import 'package:omeo/core/api/api_providers.dart';
 import 'package:omeo/core/api/token_store.dart';
 import 'package:omeo/mock/activity_mock.dart';
 import 'package:omeo/mock/auth_mock.dart';
+import 'package:omeo/mock/content_mock.dart';
+import 'package:omeo/mock/gamification_mock.dart';
 import 'package:omeo/mock/meals_mock.dart';
 import 'package:omeo/mock/notifications_mock.dart';
 import 'package:omeo/mock/offline_mock.dart';
 import 'package:omeo/mock/profile_mock.dart';
+import 'package:omeo/mock/programs_mock.dart';
 import 'package:omeo/mock/subscription_mock.dart';
 import 'package:omeo/mock/support_mock.dart';
 import 'package:omeo/mock/tracking_mock.dart';
@@ -27,4 +30,7 @@ List<Override> mockOverrides() => [
   ...profileMockOverrides(),
   ...notificationsMockOverrides(),
   ...supportMockOverrides(),
+  ...programsMockOverrides(),
+  ...gamificationMockOverrides(),
+  ...contentMockOverrides(),
 ];

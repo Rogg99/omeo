@@ -3454,5 +3454,641 @@
     }
   },
   "appSupportReplyByEmail": "Pour répondre, utilise l'email que tu as reçu : ta réponse s'ajoutera à cette demande.",
-  "@appSupportReplyByEmail": {}
+  "@appSupportReplyByEmail": {},
+  "appProgramsTitle": "Programmes",
+  "@appProgramsTitle": {},
+  "appProgramsInProgress": "En cours",
+  "@appProgramsInProgress": {},
+  "appProgramsDiscover": "Découvrir",
+  "@appProgramsDiscover": {},
+  "appProgramsFilterAll": "Tous",
+  "@appProgramsFilterAll": {},
+  "appProgramsGoal": "{goal, select, lose_weight {Perdre du poids} gain_muscle {Prendre de la masse} eat_balanced {Manger équilibré} prevent_diabetes {Prévenir le diabète} prevent_hypertension {Prévenir l'hypertension} other {Programme}}",
+  "@appProgramsGoal": {
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "appProgramsDayOf": "Jour {day} / {total}",
+  "@appProgramsDayOf": {
+    "placeholders": {
+      "day": {
+        "type": "num",
+        "format": "decimalPattern"
+      },
+      "total": {
+        "type": "num",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "appProgramsPercent": "{value} %",
+  "@appProgramsPercent": {
+    "placeholders": {
+      "value": {
+        "type": "num",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "appProgramsSeeDay": "Voir ma journée",
+  "@appProgramsSeeDay": {},
+  "appProgramsWeeks": "{count, plural, one {{count} semaine} other {{count} semaines}}",
+  "@appProgramsWeeks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "appProgramsEmpty": "Aucun programme pour cet objectif.",
+  "@appProgramsEmpty": {},
+  "appProgramsErrorTitle": "Les programmes n'ont pas pu être chargés",
+  "@appProgramsErrorTitle": {},
+  "appProgramsDetailError": "Ce programme n'a pas pu être chargé",
+  "@appProgramsDetailError": {},
+  "appProgramsEachDay": "Chaque jour",
+  "@appProgramsEachDay": {},
+  "appProgramsDailyMeals": "Repas suggérés",
+  "@appProgramsDailyMeals": {},
+  "appProgramsDailyMealsSub": "Ajoutés à ton journal en un geste",
+  "@appProgramsDailyMealsSub": {},
+  "appProgramsDailyWorkout": "Une séance guidée",
+  "@appProgramsDailyWorkout": {},
+  "appProgramsDailyWorkoutSub": "Adaptée à ton niveau",
+  "@appProgramsDailyWorkoutSub": {},
+  "appProgramsDailyTip": "Un conseil du jour",
+  "@appProgramsDailyTip": {},
+  "appProgramsDailyTipSub": "Court et pratique",
+  "@appProgramsDailyTipSub": {},
+  "appProgramsDailyTasks": "Des tâches",
+  "@appProgramsDailyTasks": {},
+  "appProgramsDailyTasksSub": "Validées automatiquement quand c'est possible",
+  "@appProgramsDailyTasksSub": {},
+  "appProgramsPreviewTitle": "Premiers jours",
+  "@appProgramsPreviewTitle": {},
+  "appProgramsPreviewDay": "Jour {day}",
+  "@appProgramsPreviewDay": {
+    "placeholders": {
+      "day": {
+        "type": "num",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "appProgramsDisclaimer": "Contenu informatif. Ne remplace pas un suivi médical.",
+  "@appProgramsDisclaimer": {},
+  "appProgramsStart": "Commencer le programme",
+  "@appProgramsStart": {},
+  "appProgramsActiveTag": "Programme en cours",
+  "@appProgramsActiveTag": {},
+  "appProgramsBadgeReward": "Badge « {name} »",
+  "@appProgramsBadgeReward": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "appProgramsPointsReward": "+{points} points",
+  "@appProgramsPointsReward": {
+    "placeholders": {
+      "points": {
+        "type": "num",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "appProgramsReplaceTitle": "Remplacer ton programme ?",
+  "@appProgramsReplaceTitle": {},
+  "appProgramsReplaceBody": "« {name} » ({percent} %) sera arrêté. Ta progression restera dans ton historique, mais tu ne pourras pas la reprendre.",
+  "@appProgramsReplaceBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "num",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "appProgramsReplaceConfirm": "Commencer « {name} »",
+  "@appProgramsReplaceConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "appProgramsReplaceKeep": "Garder mon programme",
+  "@appProgramsReplaceKeep": {},
+  "appProgramsWeekView": "Vue semaine",
+  "@appProgramsWeekView": {},
+  "appProgramsTasksTitle": "Tâches du jour",
+  "@appProgramsTasksTitle": {},
+  "appProgramsTaskAuto": "Auto",
+  "@appProgramsTaskAuto": {},
+  "appProgramsTaskManual": "À cocher toi-même",
+  "@appProgramsTaskManual": {},
+  "appProgramsTaskDone": "Fait",
+  "@appProgramsTaskDone": {},
+  "appProgramsSuggestedMeals": "Repas suggérés",
+  "@appProgramsSuggestedMeals": {},
+  "appProgramsWorkoutOfDay": "SÉANCE DU JOUR",
+  "@appProgramsWorkoutOfDay": {},
+  "appProgramsTipOfDay": "Conseil du jour",
+  "@appProgramsTipOfDay": {},
+  "appProgramsDayStatus": "{status, select, done {Réussi} partial {En partie} missed {Manqué · pas grave} today {Aujourd'hui} upcoming {À venir} other {À venir}}",
+  "@appProgramsDayStatus": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "appProgramsWeekTitle": "Cette semaine",
+  "@appProgramsWeekTitle": {},
+  "appProgramsProgress": "Avancement",
+  "@appProgramsProgress": {},
+  "appProgramsQuit": "Arrêter le programme",
+  "@appProgramsQuit": {},
+  "appProgramsQuitTitle": "Arrêter ce programme ?",
+  "@appProgramsQuitTitle": {},
+  "appProgramsQuitBody": "Ta progression restera dans ton historique, mais tu ne pourras pas la reprendre.",
+  "@appProgramsQuitBody": {},
+  "appProgramsQuitConfirm": "Arrêter",
+  "@appProgramsQuitConfirm": {},
+  "appProgramsNoneTitle": "Aucun programme en cours",
+  "@appProgramsNoneTitle": {},
+  "appProgramsNoneBody": "Choisis un parcours de plusieurs semaines pour avancer jour après jour.",
+  "@appProgramsNoneBody": {},
+  "appProgramsFinishedTag": "Programme terminé",
+  "@appProgramsFinishedTag": {},
+  "appProgramsFinishedTitle": "Bravo !",
+  "@appProgramsFinishedTitle": {},
+  "appProgramsAssiduity": "assiduité",
+  "@appProgramsAssiduity": {},
+  "appProgramsProgressLabel": "avancement",
+  "@appProgramsProgressLabel": {},
+  "appProgramsNext": "Voir les programmes",
+  "@appProgramsNext": {},
+  "appProgramsLater": "Plus tard",
+  "@appProgramsLater": {},
+  "appProgramsDayError": "Ta journée n'a pas pu être chargée",
+  "@appProgramsDayError": {},
+  "appProgramsWeeksLabel": "{count, plural, one {semaine} other {semaines}}",
+  "@appProgramsWeeksLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "appProgramsDaysLabel": "{count, plural, one {jour} other {jours}}",
+  "@appProgramsDaysLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "appProgramsDaySemantics": "{date} : {status}",
+  "@appProgramsDaySemantics": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "appChallengesTitle": "Challenges",
+  "@appChallengesTitle": {},
+  "appChallengesActive": "Actifs",
+  "@appChallengesActive": {},
+  "appChallengesDiscover": "À relever",
+  "@appChallengesDiscover": {},
+  "appChallengesDayOf": "Jour {day} / {total}",
+  "@appChallengesDayOf": {
+    "placeholders": {
+      "day": {
+        "type": "num",
+        "format": "decimalPattern"
+      },
+      "total": {
+        "type": "num",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "appChallengesStreak": "série de {count}",
+  "@appChallengesStreak": {
+    "placeholders": {
+      "count": {
+        "type": "num",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "appChallengesMeta": "{days, plural, one {{days} jour} other {{days} jours}} · {rule}",
+  "@appChallengesMeta": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "rule": {
+        "type": "String"
+      }
+    }
+  },
+  "appChallengesEmpty": "Aucun challenge disponible pour le moment.",
+  "@appChallengesEmpty": {},
+  "appChallengesErrorTitle": "Les challenges n'ont pas pu être chargés",
+  "@appChallengesErrorTitle": {},
+  "appChallengesDetailError": "Ce challenge n'a pas pu être chargé",
+  "@appChallengesDetailError": {},
+  "appChallengesToday": "Aujourd'hui",
+  "@appChallengesToday": {},
+  "appChallengesAutoBanner": "Validé automatiquement à partir de tes données.",
+  "@appChallengesAutoBanner": {},
+  "appChallengesStreakLabel": "jours de série",
+  "@appChallengesStreakLabel": {},
+  "appChallengesSuccessRate": "réussite",
+  "@appChallengesSuccessRate": {},
+  "appChallengesThreshold": "pour gagner",
+  "@appChallengesThreshold": {},
+  "appChallengesPercent": "{value} %",
+  "@appChallengesPercent": {
+    "placeholders": {
+      "value": {
+        "type": "num",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "appChallengesCalendar": "{count, plural, one {{count} jour} other {{count} jours}}",
+  "@appChallengesCalendar": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "appChallengesRewardTitle": "À la clé",
+  "@appChallengesRewardTitle": {},
+  "appChallengesRewardBadge": "Badge « {name} »",
+  "@appChallengesRewardBadge": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "appChallengesRewardPoints": "+{points} points",
+  "@appChallengesRewardPoints": {
+    "placeholders": {
+      "points": {
+        "type": "num",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "appChallengesLeave": "Abandonner le challenge",
+  "@appChallengesLeave": {},
+  "appChallengesLeaveTitle": "Abandonner ce challenge ?",
+  "@appChallengesLeaveTitle": {},
+  "appChallengesLeaveBody": "Ta série et tes jours réussis seront perdus.",
+  "@appChallengesLeaveBody": {},
+  "appChallengesLeaveConfirm": "Abandonner",
+  "@appChallengesLeaveConfirm": {},
+  "appChallengesJoin": "Relever le challenge",
+  "@appChallengesJoin": {},
+  "appChallengesCheckQuestion": "Journée réussie ?",
+  "@appChallengesCheckQuestion": {},
+  "appChallengesCheckYes": "Oui, journée réussie",
+  "@appChallengesCheckYes": {},
+  "appChallengesCheckNo": "Non, pas aujourd'hui",
+  "@appChallengesCheckNo": {},
+  "appChallengesDayStatus": "{status, select, success {Réussi} failed {Raté} pending {En cours} upcoming {À venir} other {À venir}}",
+  "@appChallengesDayStatus": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "appChallengesDaySemantics": "Jour {day} : {status}",
+  "@appChallengesDaySemantics": {
+    "placeholders": {
+      "day": {
+        "type": "num",
+        "format": "decimalPattern"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "appChallengesSuccessTitle": "Challenge réussi !",
+  "@appChallengesSuccessTitle": {},
+  "appChallengesSuccessRateLine": "{rate} % de réussite",
+  "@appChallengesSuccessRateLine": {
+    "placeholders": {
+      "rate": {
+        "type": "num",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "appChallengesContinue": "Continuer",
+  "@appChallengesContinue": {},
+  "appChallengesShare": "Partager",
+  "@appChallengesShare": {},
+  "appChallengesShareMessage": "J'ai réussi le challenge « {name} » sur Omeo !",
+  "@appChallengesShareMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "appChallengesFailedTitle": "Challenge terminé",
+  "@appChallengesFailedTitle": {},
+  "appChallengesFailedBody": "Pas cette fois. Tu peux en relever un autre quand tu veux.",
+  "@appChallengesFailedBody": {},
+  "appChallengesLimitTitle": "Un challenge à la fois",
+  "@appChallengesLimitTitle": {},
+  "appChallengesLimitBody": "En Free, tu peux suivre un challenge à la fois. Tu as déjà « {name} » en cours (jour {day}/{total}).",
+  "@appChallengesLimitBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "day": {
+        "type": "num",
+        "format": "decimalPattern"
+      },
+      "total": {
+        "type": "num",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "appChallengesLimitPlus": "Omeo Plus",
+  "@appChallengesLimitPlus": {},
+  "appChallengesLimitPlusSub": "Challenges illimités en parallèle",
+  "@appChallengesLimitPlusSub": {},
+  "appChallengesLimitTry": "Essayer",
+  "@appChallengesLimitTry": {},
+  "appChallengesLimitReplace": "Remplacer mon challenge actuel",
+  "@appChallengesLimitReplace": {},
+  "appRewardsTitle": "Mes récompenses",
+  "@appRewardsTitle": {},
+  "appRewardsLevel": "NIVEAU {rank}",
+  "@appRewardsLevel": {
+    "placeholders": {
+      "rank": {
+        "type": "num",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "appRewardsToNext": "{points} points avant « {name} »",
+  "@appRewardsToNext": {
+    "placeholders": {
+      "points": {
+        "type": "num",
+        "format": "decimalPattern"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "appRewardsMaxLevel": "Niveau maximum atteint",
+  "@appRewardsMaxLevel": {},
+  "appRewardsStreak": "jours de série",
+  "@appRewardsStreak": {},
+  "appRewardsWeekPoints": "pts cette sem.",
+  "@appRewardsWeekPoints": {},
+  "appRewardsBestStreak": "meilleure série",
+  "@appRewardsBestStreak": {},
+  "appRewardsBadges": "Badges",
+  "@appRewardsBadges": {},
+  "appRewardsBadgeState": "{state, select, earned {Obtenu} in_progress {En cours} locked {À débloquer} other {À débloquer}}",
+  "@appRewardsBadgeState": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "appRewardsLastPoints": "Derniers points",
+  "@appRewardsLastPoints": {},
+  "appRewardsHistory": "Historique",
+  "@appRewardsHistory": {},
+  "appRewardsErrorTitle": "Tes récompenses n'ont pas pu être chargées",
+  "@appRewardsErrorTitle": {},
+  "appRewardsUnderstood": "Compris",
+  "@appRewardsUnderstood": {},
+  "appRewardsNewLevel": "Nouveau niveau",
+  "@appRewardsNewLevel": {},
+  "appRewardsLevelUpCta": "Super !",
+  "@appRewardsLevelUpCta": {},
+  "appRewardsLevelSemantics": "Niveau {rank} : {name}",
+  "@appRewardsLevelSemantics": {
+    "placeholders": {
+      "rank": {
+        "type": "num",
+        "format": "decimalPattern"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "appRewardsHistoryTitle": "Historique des points",
+  "@appRewardsHistoryTitle": {},
+  "appRewardsHistoryEmpty": "Aucun point pour le moment.",
+  "@appRewardsHistoryEmpty": {},
+  "appRewardsLoadMore": "Voir plus",
+  "@appRewardsLoadMore": {},
+  "appRewardsBadgesEmpty": "Aucun badge pour le moment.",
+  "@appRewardsBadgesEmpty": {},
+  "appRewardsEarnedOn": "Obtenu le {date}",
+  "@appRewardsEarnedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "appContentRecipes": "Recettes",
+  "@appContentRecipes": {},
+  "appContentFavorites": "Favoris",
+  "@appContentFavorites": {},
+  "appContentSearchRecipes": "Plat, ingrédient…",
+  "@appContentSearchRecipes": {},
+  "appContentFilterAll": "Toutes",
+  "@appContentFilterAll": {},
+  "appContentFilterQuick": "< 30 min",
+  "@appContentFilterQuick": {},
+  "appContentRecipeMeta": "{minutes} min · {kcal} kcal",
+  "@appContentRecipeMeta": {
+    "placeholders": {
+      "minutes": {
+        "type": "num",
+        "format": "decimalPattern"
+      },
+      "kcal": {
+        "type": "num",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "appContentMinutes": "{value} min",
+  "@appContentMinutes": {
+    "placeholders": {
+      "value": {
+        "type": "num",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "appContentRecipesEmpty": "Aucune recette ne correspond.",
+  "@appContentRecipesEmpty": {},
+  "appContentRecipesError": "Les recettes n'ont pas pu être chargées",
+  "@appContentRecipesError": {},
+  "appContentRecipeError": "Cette recette n'a pas pu être chargée",
+  "@appContentRecipeError": {},
+  "appContentFavoriteAdd": "Ajouter aux favoris",
+  "@appContentFavoriteAdd": {},
+  "appContentFavoriteRemove": "Retirer des favoris",
+  "@appContentFavoriteRemove": {},
+  "appContentDifficulty": "{level, select, easy {Facile} medium {Moyen} hard {Difficile} other {Moyen}}",
+  "@appContentDifficulty": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "appContentServings": "{count, plural, one {{count} portion} other {{count} portions}}",
+  "@appContentServings": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "appContentPerServing": "PAR PORTION",
+  "@appContentPerServing": {},
+  "appContentPerServingCaption": "Apports pour 1 portion",
+  "@appContentPerServingCaption": {},
+  "appContentIngredients": "Ingrédients",
+  "@appContentIngredients": {},
+  "appContentGrams": "{value} g",
+  "@appContentGrams": {
+    "placeholders": {
+      "value": {
+        "type": "num",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "appContentSteps": "Étapes",
+  "@appContentSteps": {},
+  "appContentAddToMeal": "Ajouter à mon repas",
+  "@appContentAddToMeal": {},
+  "appContentAddTitle": "Ajouter au journal",
+  "@appContentAddTitle": {},
+  "appContentPortion": "Portion",
+  "@appContentPortion": {},
+  "appContentMeal": "Repas",
+  "@appContentMeal": {},
+  "appContentKcalPerServing": "{kcal} kcal / portion",
+  "@appContentKcalPerServing": {
+    "placeholders": {
+      "kcal": {
+        "type": "num",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "appContentLockedTitle": "Toutes les recettes avec Plus",
+  "@appContentLockedTitle": {},
+  "appContentLockedBody": "Des recettes locales, avec leurs apports calculés.",
+  "@appContentLockedBody": {},
+  "appContentLockedCta": "Essayer Plus",
+  "@appContentLockedCta": {},
+  "appContentPlants": "Plantes & nutrition",
+  "@appContentPlants": {},
+  "appContentPlantsDisclaimer": "Contenus informatifs. Ils ne remplacent pas un avis médical.",
+  "@appContentPlantsDisclaimer": {},
+  "appContentPlantTag": "{tag, select, traditional_use {Usage traditionnel} nutritional_support {Soutien nutritionnel} caution {Prudence} other {Autre}}",
+  "@appContentPlantTag": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
+  "appContentPlantsEmpty": "Aucune plante ne correspond.",
+  "@appContentPlantsEmpty": {},
+  "appContentPlantsError": "Les plantes n'ont pas pu être chargées",
+  "@appContentPlantsError": {},
+  "appContentPlantError": "Cette fiche n'a pas pu être chargée",
+  "@appContentPlantError": {},
+  "appContentSearchPlants": "Rechercher une plante",
+  "@appContentSearchPlants": {},
+  "appContentTraditionalUse": "Usage traditionnel",
+  "@appContentTraditionalUse": {},
+  "appContentBenefits": "Bienfaits nutritionnels",
+  "@appContentBenefits": {},
+  "appContentPrecautions": "Précautions d'usage",
+  "@appContentPrecautions": {},
+  "appContentContraindications": "Contre-indications",
+  "@appContentContraindications": {},
+  "appContentExpand": "Déplier",
+  "@appContentExpand": {},
+  "appContentCollapse": "Replier",
+  "@appContentCollapse": {},
+  "appContentRelatedRecipes": "Recettes avec {name}",
+  "@appContentRelatedRecipes": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "appContentPrevention": "Prévention",
+  "@appContentPrevention": {},
+  "appContentWeeklyReportLocked": "Ton bilan de la semaine, avec Plus.",
+  "@appContentWeeklyReportLocked": {},
+  "appContentNewTip": "Nouveau",
+  "@appContentNewTip": {},
+  "appContentUsefulRecipes": "Recettes utiles",
+  "@appContentUsefulRecipes": {},
+  "appContentUsefulPlants": "Plantes utiles",
+  "@appContentUsefulPlants": {},
+  "appContentNewTips": "Nouveaux conseils",
+  "@appContentNewTips": {},
+  "appContentPreventionError": "Tes conseils n'ont pas pu être chargés",
+  "@appContentPreventionError": {},
+  "appContentNoDataTitle": "Des conseils faits pour toi",
+  "@appContentNoDataTitle": {},
+  "appContentNoDataBody": "Scanne tes premiers repas : Omeo repère ce qui mérite ton attention (sel, sucre, fibres, eau…) et te propose des solutions locales.",
+  "@appContentNoDataBody": {},
+  "appContentScan": "Scanner un repas",
+  "@appContentScan": {},
+  "appContentBasics": "Conseils de base",
+  "@appContentBasics": {},
+  "appContentTipsEmpty": "Aucun conseil pour le moment. Continue comme ça !",
+  "@appContentTipsEmpty": {},
+  "appContentPlusTag": "Plus",
+  "@appContentPlusTag": {}
 }

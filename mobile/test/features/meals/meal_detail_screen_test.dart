@@ -46,6 +46,12 @@ void main() {
     );
     expect(find.text('Alloco & poisson braisé'), findsOneWidget);
     expect(find.text('810'), findsOneWidget);
+    // La photo du repas occupe le haut : on fait défiler jusqu'aux ingrédients.
+    await tester.scrollUntilVisible(
+      find.text('Banane plantain frite'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.text('Banane plantain frite'), findsOneWidget);
     expect(find.text('Déplacer'), findsOneWidget);
     // Sans écran de correction fourni, « Modifier » est masqué.

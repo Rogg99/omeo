@@ -1,5 +1,6 @@
 // Fixtures des repas, reprises des maquettes (previews/mobile/screens/
 // 03-repas.js). Les totaux sont précalculés, comme le ferait l'API.
+import 'package:omeo/mock/fixtures/mock_media.dart';
 import 'package:omeo_api/omeo_api.dart';
 
 Map<String, Object?> _n(int kcal, num p, num c, num f) => {
@@ -19,6 +20,7 @@ Map<String, Object?> _dish(
 }) => {
   'id': id,
   'name': name,
+  'image': mockPhoto(_dishPhotos[id]!),
   'country': country,
   'standard_portion_g': portion,
   'kcal_per_portion': kcal,
@@ -37,6 +39,19 @@ const allocoId = '1a2b3c4d-0001-4000-8000-000000000006';
 const pouletYassaId = '1a2b3c4d-0001-4000-8000-000000000007';
 const fonioLegumesId = '1a2b3c4d-0001-4000-8000-000000000008';
 const sauceGomboId = '1a2b3c4d-0001-4000-8000-000000000009';
+
+/// Photo des maquettes pour chaque plat.
+const _dishPhotos = <String, String>{
+  thieboudienneId: 'thieb',
+  yassaPoissonId: 'yassa',
+  rizPoissonId: 'poisson',
+  fonioPoissonId: 'fonio',
+  ndoleId: 'ndole',
+  allocoId: 'alloco',
+  pouletYassaId: 'yassa',
+  fonioLegumesId: 'fonio',
+  sauceGomboId: 'gombo',
+};
 
 final _dishes = <String, Map<String, Object?>>{
   thieboudienneId: _dish(thieboudienneId, 'Thiéboudienne', 'SN', 640, 450),
@@ -339,6 +354,7 @@ Meal allocoMealFixture({required String id, required DateTime now}) =>
       ).toUtc().toIso8601String(),
       'meal_type': 'lunch',
       'source': 'photo',
+      'photo': mockPhoto('alloco'),
       'title': 'Alloco & poisson braisé',
       'nutrients': _n(810, 41, 92, 31),
       'items': [

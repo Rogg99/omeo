@@ -1,5 +1,6 @@
 import 'package:omeo/mock/fixtures/activity_fixtures.dart';
 import 'package:omeo/mock/fixtures/content_fixtures.dart';
+import 'package:omeo/mock/fixtures/mock_media.dart';
 import 'package:omeo_api/omeo_api.dart';
 
 /// Programmes des maquettes (06-programmes.js). Avancement et assiduité sont
@@ -12,8 +13,6 @@ const selProgramId = '5f607182-0009-4000-8000-000000000004';
 
 /// Inscription en cours (même identifiant que l'accueil).
 const mincirEnrollmentId = '7d3c9a52-3a8e-4c5b-9b8e-1f2a3b4c5d6e';
-
-const _media = 'https://media.mock.omeo';
 
 String _d(DateTime d) =>
     '${d.year.toString().padLeft(4, '0')}-'
@@ -71,7 +70,7 @@ Map<String, Object?> _summaryJson(
   'description': p.$6,
   'goal': p.$3,
   'weeks': p.$4,
-  'cover': {'url': '$_media/programs/${p.$5}.jpg'},
+  'cover': mockPhoto(p.$5),
   'locked': !plus,
   'is_active': p.$1 == activeId,
 };

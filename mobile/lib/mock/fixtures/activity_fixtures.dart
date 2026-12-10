@@ -2,6 +2,7 @@
 // 05-sport.js). Les valeurs calculées sont précalculées, comme le ferait
 // l'API. Seules les dates suivent le jour courant (calcul toléré dans
 // lib/mock/).
+import 'package:omeo/mock/fixtures/mock_media.dart';
 import 'package:omeo_api/omeo_api.dart';
 
 String _d(DateTime d) =>
@@ -54,6 +55,7 @@ List<Map<String, Object?>> workoutSummariesJson({required bool plus}) => [
       'exercises_count': count,
       'estimated_kcal': kcal,
       'locked': locked && !plus,
+      'cover': mockPhoto(goal == 'mobility' ? 'sport2' : 'sport'),
     },
 ];
 

@@ -7,7 +7,16 @@ from typing import Any
 
 from django.db.models import Count, Prefetch, Q, QuerySet
 
-from apps.activity.models import Activity, Exercise, HealthConnection, Insight, WeightEntry, Workout, WorkoutStep
+from apps.activity.models import (
+    Activity,
+    Exercise,
+    HealthConnection,
+    Insight,
+    WeightEntry,
+    Workout,
+    WorkoutSession,
+    WorkoutStep,
+)
 from apps.core.models import ContentStatus
 
 
@@ -65,6 +74,10 @@ def workout(*, workout_id: Any) -> Workout | None:
         .prefetch_related(Prefetch("steps", queryset=WorkoutStep.objects.select_related("exercise").order_by("order")))
         .first()
     )
+
+
+def workouts_count_between(*, user: Any, start: date, end: date) -> int:
+    return WorkoutSession.objects.filter(user=user, date__gte=start, date__lte=end).count()
 
 
 def recommended_workouts(*, limit: int = 3) -> list[Workout]:

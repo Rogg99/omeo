@@ -130,7 +130,7 @@ class WebhooksApi {
   }
 
   /// Événements de l&#39;agrégateur de paiement web (signature HMAC vérifiée)
-  ///
+  /// Stripe (en-tête &#x60;Stripe-Signature&#x60;) ou Pulses Chariow (en-tête &#x60;x-chariow-signature&#x60;), selon l&#39;agrégateur configuré.
   ///
   /// Parameters:
   /// * [body]

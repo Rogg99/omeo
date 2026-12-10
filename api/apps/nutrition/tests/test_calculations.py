@@ -135,7 +135,7 @@ class TestTargets:
 class TestGauge:
     def test_under(self) -> None:
         g = calc.gauge(value=900, target=1800)
-        assert g == {"value": 900, "target": 1800, "remaining": 900, "percent": 50, "status": "under"}
+        assert g == {"value": 900, "target": 1800, "remaining": 900, "over_by": 0, "percent": 50, "status": "under"}
 
     def test_on_target(self) -> None:
         assert calc.gauge(value=1750, target=1800)["status"] == "on_target"
@@ -144,6 +144,7 @@ class TestGauge:
         g = calc.gauge(value=2100, target=1800)
         assert g["status"] == "over"
         assert g["remaining"] == 0
+        assert g["over_by"] == 300
 
     def test_upper_bound(self) -> None:
         assert calc.gauge(value=4.2, target=5.0, upper_bound=True)["status"] == "on_target"

@@ -3,6 +3,7 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:omeo_api/src/model/create_web_checkout_request_phone.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
 
@@ -25,6 +26,8 @@ class CreateWebCheckoutRequest {
     required this.successUrl,
 
     required this.cancelUrl,
+
+    this.phone,
   });
 
   @JsonKey(name: r'plan_code', required: true, includeIfNull: false)
@@ -39,6 +42,9 @@ class CreateWebCheckoutRequest {
   @JsonKey(name: r'cancel_url', required: true, includeIfNull: false)
   final String cancelUrl;
 
+  @JsonKey(name: r'phone', required: false, includeIfNull: false)
+  final CreateWebCheckoutRequestPhone? phone;
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -46,14 +52,16 @@ class CreateWebCheckoutRequest {
           other.planCode == planCode &&
           other.promoCode == promoCode &&
           other.successUrl == successUrl &&
-          other.cancelUrl == cancelUrl;
+          other.cancelUrl == cancelUrl &&
+          other.phone == phone;
 
   @override
   int get hashCode =>
       planCode.hashCode +
       promoCode.hashCode +
       successUrl.hashCode +
-      cancelUrl.hashCode;
+      cancelUrl.hashCode +
+      phone.hashCode;
 
   factory CreateWebCheckoutRequest.fromJson(Map<String, dynamic> json) =>
       _$CreateWebCheckoutRequestFromJson(json);

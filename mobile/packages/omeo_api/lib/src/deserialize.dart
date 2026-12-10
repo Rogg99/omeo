@@ -2,6 +2,7 @@ import 'package:omeo_api/src/model/activity.dart';
 import 'package:omeo_api/src/model/activity_input.dart';
 import 'package:omeo_api/src/model/activity_overview.dart';
 import 'package:omeo_api/src/model/activity_overview_balance_week_inner.dart';
+import 'package:omeo_api/src/model/activity_overview_week_summary.dart';
 import 'package:omeo_api/src/model/activity_write_result.dart';
 import 'package:omeo_api/src/model/add_water201_response.dart';
 import 'package:omeo_api/src/model/add_water_request.dart';
@@ -107,6 +108,7 @@ import 'package:omeo_api/src/model/check_promo_code200_response.dart';
 import 'package:omeo_api/src/model/check_promo_code_request.dart';
 import 'package:omeo_api/src/model/city.dart';
 import 'package:omeo_api/src/model/complete_workout_session201_response.dart';
+import 'package:omeo_api/src/model/complete_workout_session201_response_challenge.dart';
 import 'package:omeo_api/src/model/complete_workout_session_request.dart';
 import 'package:omeo_api/src/model/consent_input.dart';
 import 'package:omeo_api/src/model/consent_state.dart';
@@ -117,8 +119,10 @@ import 'package:omeo_api/src/model/create_ticket201_response.dart';
 import 'package:omeo_api/src/model/create_upload_request.dart';
 import 'package:omeo_api/src/model/create_web_checkout201_response.dart';
 import 'package:omeo_api/src/model/create_web_checkout_request.dart';
+import 'package:omeo_api/src/model/create_web_checkout_request_phone.dart';
 import 'package:omeo_api/src/model/cursor_page.dart';
 import 'package:omeo_api/src/model/data_export.dart';
+import 'package:omeo_api/src/model/day_activity.dart';
 import 'package:omeo_api/src/model/day_detail.dart';
 import 'package:omeo_api/src/model/day_detail_meals_by_type_inner.dart';
 import 'package:omeo_api/src/model/day_summary.dart';
@@ -147,6 +151,8 @@ import 'package:omeo_api/src/model/health_sync_input_weights_inner.dart';
 import 'package:omeo_api/src/model/health_sync_input_workouts_inner.dart';
 import 'package:omeo_api/src/model/home.dart';
 import 'package:omeo_api/src/model/home_banners_inner.dart';
+import 'package:omeo_api/src/model/home_getting_started.dart';
+import 'package:omeo_api/src/model/home_getting_started_items_inner.dart';
 import 'package:omeo_api/src/model/home_quick_actions_inner.dart';
 import 'package:omeo_api/src/model/image.dart';
 import 'package:omeo_api/src/model/insight.dart';
@@ -155,6 +161,7 @@ import 'package:omeo_api/src/model/kpi_series_series_inner.dart';
 import 'package:omeo_api/src/model/legal_document.dart';
 import 'package:omeo_api/src/model/legal_document_ref.dart';
 import 'package:omeo_api/src/model/level_info.dart';
+import 'package:omeo_api/src/model/link_social_account_request.dart';
 import 'package:omeo_api/src/model/list_activities200_response.dart';
 import 'package:omeo_api/src/model/list_consents200_response.dart';
 import 'package:omeo_api/src/model/list_exercises200_response.dart';
@@ -231,6 +238,7 @@ import 'package:omeo_api/src/model/referral_overview_referees_inner.dart';
 import 'package:omeo_api/src/model/refresh_token_request.dart';
 import 'package:omeo_api/src/model/register_push_device_request.dart';
 import 'package:omeo_api/src/model/register_request.dart';
+import 'package:omeo_api/src/model/reply_my_ticket_request.dart';
 import 'package:omeo_api/src/model/request_account_deletion200_response.dart';
 import 'package:omeo_api/src/model/request_account_deletion_request.dart';
 import 'package:omeo_api/src/model/request_deletion_by_email_request.dart';
@@ -324,6 +332,9 @@ ReturnType deserialize<ReturnType, BaseType>(
       return ActivityOverviewBalanceWeekInner.fromJson(
             value as Map<String, dynamic>,
           )
+          as ReturnType;
+    case 'ActivityOverviewWeekSummary':
+      return ActivityOverviewWeekSummary.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'ActivityWriteResult':
       return ActivityWriteResult.fromJson(value as Map<String, dynamic>)
@@ -661,6 +672,11 @@ ReturnType deserialize<ReturnType, BaseType>(
             value as Map<String, dynamic>,
           )
           as ReturnType;
+    case 'CompleteWorkoutSession201ResponseChallenge':
+      return CompleteWorkoutSession201ResponseChallenge.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
     case 'CompleteWorkoutSessionRequest':
       return CompleteWorkoutSessionRequest.fromJson(
             value as Map<String, dynamic>,
@@ -698,10 +714,17 @@ ReturnType deserialize<ReturnType, BaseType>(
     case 'CreateWebCheckoutRequest':
       return CreateWebCheckoutRequest.fromJson(value as Map<String, dynamic>)
           as ReturnType;
+    case 'CreateWebCheckoutRequestPhone':
+      return CreateWebCheckoutRequestPhone.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
     case 'CursorPage':
       return CursorPage.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'DataExport':
       return DataExport.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'DayActivity':
+      return DayActivity.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'DayDetail':
       return DayDetail.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'DayDetailMealsByTypeInner':
@@ -784,6 +807,14 @@ ReturnType deserialize<ReturnType, BaseType>(
     case 'HomeBannersInner':
       return HomeBannersInner.fromJson(value as Map<String, dynamic>)
           as ReturnType;
+    case 'HomeGettingStarted':
+      return HomeGettingStarted.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'HomeGettingStartedItemsInner':
+      return HomeGettingStartedItemsInner.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
     case 'HomeQuickActionsInner':
       return HomeQuickActionsInner.fromJson(value as Map<String, dynamic>)
           as ReturnType;
@@ -806,6 +837,9 @@ ReturnType deserialize<ReturnType, BaseType>(
     case 'Level':
     case 'LevelInfo':
       return LevelInfo.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'LinkSocialAccountRequest':
+      return LinkSocialAccountRequest.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
     case 'ListActivities200Response':
       return ListActivities200Response.fromJson(value as Map<String, dynamic>)
           as ReturnType;
@@ -1037,6 +1071,9 @@ ReturnType deserialize<ReturnType, BaseType>(
           as ReturnType;
     case 'RegisterRequest':
       return RegisterRequest.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'ReplyMyTicketRequest':
+      return ReplyMyTicketRequest.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'RequestAccountDeletion200Response':
       return RequestAccountDeletion200Response.fromJson(

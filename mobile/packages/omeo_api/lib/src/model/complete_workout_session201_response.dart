@@ -4,6 +4,7 @@
 
 // ignore_for_file: unused_element
 import 'package:omeo_api/src/model/day_summary.dart';
+import 'package:omeo_api/src/model/complete_workout_session201_response_challenge.dart';
 import 'package:omeo_api/src/model/reward_delta.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
@@ -31,6 +32,8 @@ class CompleteWorkoutSession201Response {
     required this.day,
 
     required this.rewards,
+
+    this.challenge,
   });
 
   @JsonKey(name: r'id', required: true, includeIfNull: false)
@@ -51,6 +54,9 @@ class CompleteWorkoutSession201Response {
   @JsonKey(name: r'rewards', required: true, includeIfNull: false)
   final RewardDelta rewards;
 
+  @JsonKey(name: r'challenge', required: false, includeIfNull: false)
+  final CompleteWorkoutSession201ResponseChallenge? challenge;
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -60,7 +66,8 @@ class CompleteWorkoutSession201Response {
           other.durationS == durationS &&
           other.completed == completed &&
           other.day == day &&
-          other.rewards == rewards;
+          other.rewards == rewards &&
+          other.challenge == challenge;
 
   @override
   int get hashCode =>
@@ -69,7 +76,8 @@ class CompleteWorkoutSession201Response {
       durationS.hashCode +
       completed.hashCode +
       day.hashCode +
-      rewards.hashCode;
+      rewards.hashCode +
+      (challenge == null ? 0 : challenge.hashCode);
 
   factory CompleteWorkoutSession201Response.fromJson(
     Map<String, dynamic> json,

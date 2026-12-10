@@ -12,7 +12,7 @@ from rest_framework.response import Response
 
 from apps.accounts.models import Referral, ReferralCode
 from apps.billing import serializers as s
-from apps.billing import subscriptions
+from apps.billing import services, subscriptions
 from apps.billing.models import Payment, Plan
 from apps.billing.presenters import subscription_state
 from apps.billing.providers.base import InvalidSignatureError
@@ -123,18 +123,21 @@ class ReferralView(AppAPIView):
         )
         share_url = f"{settings.WEB_BASE_URL.rstrip('/')}/invite/{code.code if code else ''}"
         first_name = user.profile.first_name
+        referee_trial_days = services.trial_days(with_invite=True)
         return Response(
             {
                 "code": code.code if code else "",
                 "share_url": share_url,
                 "share_message": _(
-                    "%(name)s t'invite sur Omeo : 7 jours d'essai offerts avec le code %(code)s. %(url)s"
+                    "%(name)s t'invite sur Omeo : %(days)s jours d'essai offerts avec le code %(code)s. %(url)s"
                 )
-                % {"name": first_name, "code": code.code if code else "", "url": share_url},
+                % {"name": first_name, "days": referee_trial_days, "code": code.code if code else "", "url": share_url},
                 "validated_count": sum(1 for r in referrals if r.status == "validated"),
                 "pending_count": sum(1 for r in referrals if r.status == "pending"),
                 "days_earned": sum(r.reward_days for r in referrals),
                 "days_cap": int(settings_store.get("referral.cap_days", 35)),
+                "days_per_referral": int(settings_store.get("referral.days_per_referral", 7)),
+                "referee_trial_days": referee_trial_days,
                 "referees": [
                     {"first_name": r.referee.profile.first_name, "status": r.status, "date": r.created_at.date()}
                     for r in referrals

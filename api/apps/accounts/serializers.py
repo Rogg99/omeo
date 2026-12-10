@@ -81,6 +81,12 @@ class SocialAuthSerializer(serializers.Serializer[Any]):
     device = DeviceInfoSerializer(required=False)
 
 
+class SocialLinkSerializer(serializers.Serializer[Any]):
+    provider = serializers.ChoiceField(choices=[("google", "google"), ("apple", "apple")])
+    id_token = serializers.CharField(max_length=8192)
+    nonce = serializers.CharField(max_length=255, required=False)
+
+
 class MfaVerifySerializer(serializers.Serializer[Any]):
     mfa_token = serializers.CharField(max_length=512)
     code = serializers.RegexField(MFA_CODE_REGEX)

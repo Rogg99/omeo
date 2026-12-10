@@ -4,6 +4,7 @@
 
 // ignore_for_file: unused_element
 import 'package:omeo_api/src/model/gauge.dart';
+import 'package:omeo_api/src/model/day_activity.dart';
 import 'package:omeo_api/src/model/balance.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
@@ -41,6 +42,8 @@ class DaySummary {
     this.balance,
 
     this.mealsCount,
+
+    this.activity,
   });
 
   @JsonKey(name: r'date', required: true, includeIfNull: false)
@@ -80,6 +83,9 @@ class DaySummary {
   @JsonKey(name: r'meals_count', required: false, includeIfNull: false)
   final int? mealsCount;
 
+  @JsonKey(name: r'activity', required: false, includeIfNull: false)
+  final DayActivity? activity;
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -94,7 +100,8 @@ class DaySummary {
           other.water == water &&
           other.targetAdjustedByActivityKcal == targetAdjustedByActivityKcal &&
           other.balance == balance &&
-          other.mealsCount == mealsCount;
+          other.mealsCount == mealsCount &&
+          other.activity == activity;
 
   @override
   int get hashCode =>
@@ -108,7 +115,8 @@ class DaySummary {
       water.hashCode +
       targetAdjustedByActivityKcal.hashCode +
       (balance == null ? 0 : balance.hashCode) +
-      mealsCount.hashCode;
+      mealsCount.hashCode +
+      (activity == null ? 0 : activity.hashCode);
 
   factory DaySummary.fromJson(Map<String, dynamic> json) =>
       _$DaySummaryFromJson(json);

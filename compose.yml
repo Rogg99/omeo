@@ -36,6 +36,8 @@ services:
 
   api:
     <<: *api
+    ports:
+      - "8000:8000"  # accès direct, sans nginx
 
   worker:
     <<: *api
@@ -51,6 +53,8 @@ services:
       context: ./admin
       dockerfile: ../docker/next.Dockerfile
       target: dev
+    ports:
+      - "3001:3000"  # accès direct, sans nginx
     volumes:
       - ./admin:/app
       - /app/node_modules
@@ -70,6 +74,8 @@ services:
       context: ./web
       dockerfile: ../docker/next.Dockerfile
       target: dev
+    ports:
+      - "3000:3000"  # accès direct, sans nginx
     volumes:
       - ./web:/app
       - /app/node_modules

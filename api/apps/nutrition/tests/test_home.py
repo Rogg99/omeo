@@ -52,7 +52,10 @@ class TestHome:
         log_meal(api)
         add_water(user=user, amount_ml=500)
         api.get("/api/v1/me/home")  # caches chauds : réglages, droits, règles de quotas, niveaux, documents
-        with django_assert_max_num_queries(8):
+        # Une requête par bloc, aucune par élément : session, résumés (semaine et premiers jours), quotas,
+        # programme, analyse croisée, conseil, challenges, connexion santé (contrat 1.2.0), récompenses,
+        # consentements.
+        with django_assert_max_num_queries(10):
             assert api.get("/api/v1/me/home").status_code == 200
 
     def test_verify_email_banner(self, make_user: Any) -> None:

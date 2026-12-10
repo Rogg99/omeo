@@ -86,6 +86,11 @@ def _water_ml(user: Any, day: date) -> int:
     return max(int(total), 0)
 
 
+def _grams(value: Any) -> Decimal:
+    """Grammes à un décimale, en Decimal comme le champ : l'objet renvoyé a les mêmes types qu'en base."""
+    return Decimal(str(calculations.round_1(float(value))))
+
+
 @transaction.atomic
 def recompute_day(*, user: Any, day: date) -> DailySummary:
     """Recalcule entièrement et de façon idempotente le résumé d'un jour à partir des données brutes."""
@@ -117,12 +122,12 @@ def recompute_day(*, user: Any, day: date) -> DailySummary:
         if target
         else 0,
         "consumed_kcal": calculations.round_int(float(values.get("consumed_kcal", 0))),
-        "protein_g": calculations.round_1(float(values.get("protein_g", 0))),
-        "carbs_g": calculations.round_1(float(values.get("carbs_g", 0))),
-        "fat_g": calculations.round_1(float(values.get("fat_g", 0))),
-        "fiber_g": calculations.round_1(float(values.get("fiber_g", 0))),
-        "salt_g": round(float(values.get("salt_g", 0)), 2),
-        "sugars_g": calculations.round_1(float(values.get("sugars_g", 0))),
+        "protein_g": _grams(values.get("protein_g", 0)),
+        "carbs_g": _grams(values.get("carbs_g", 0)),
+        "fat_g": _grams(values.get("fat_g", 0)),
+        "fiber_g": _grams(values.get("fiber_g", 0)),
+        "salt_g": Decimal(str(round(float(values.get("salt_g", 0)), 2))),
+        "sugars_g": _grams(values.get("sugars_g", 0)),
         "water_ml": values["water_ml"],
         "burned_kcal": burned,
         "active_kcal": int(values.get("active_kcal", 0)),

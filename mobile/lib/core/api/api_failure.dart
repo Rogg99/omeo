@@ -82,6 +82,10 @@ abstract final class ProblemCodes {
   static const accountSuspended = 'account_suspended';
   static const rateLimited = 'rate_limited';
   static const validationError = 'validation_error';
+  static const socialAlreadyLinked = 'social_already_linked';
+  static const socialInUse = 'social_in_use';
+  static const lastLoginMethod = 'last_login_method';
+  static const ticketClosed = 'ticket_closed';
 }
 
 /// Convertit une erreur Dio en [ApiFailure].

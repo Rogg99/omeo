@@ -163,6 +163,28 @@ void main() {
       expect(find.text('Appareil déconnecté'), findsOne);
     });
 
+    testWidgets('lier Apple puis délier Google après confirmation', (
+      tester,
+    ) async {
+      await pumpWithMocks(
+        tester,
+        const AccountScreen(),
+        overrides: _overrides(),
+      );
+      await tester.tap(find.bySemanticsLabel('Lier Apple'));
+      await tester.pumpAndSettle();
+      expect(find.text('Apple est lié à ton compte'), findsOne);
+      expect(find.text('Non lié'), findsNothing);
+
+      await tester.tap(find.bySemanticsLabel('Délier Google'));
+      await tester.pumpAndSettle();
+      expect(find.text('Délier Google ?'), findsOne);
+      await tester.tap(find.widgetWithText(OmeoButton, 'Délier'));
+      await tester.pumpAndSettle();
+      expect(find.text("Google n'est plus lié"), findsOne);
+      expect(find.text('Lié · awa.diallo@gmail.com'), findsNothing);
+    });
+
     testWidgets('mot de passe : règles en direct, erreur de l’API', (
       tester,
     ) async {

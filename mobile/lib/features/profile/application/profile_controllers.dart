@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:omeo/core/offline/offline_queue.dart';
 import 'package:omeo/features/auth/application/session.dart';
+import 'package:omeo/features/auth/data/social_sign_in.dart';
 import 'package:omeo/features/profile/application/app_settings.dart';
 import 'package:omeo/features/profile/data/photo_picker.dart';
 import 'package:omeo/features/profile/data/profile_repository.dart';
@@ -115,6 +116,64 @@ final AsyncNotifierProvider<AvatarController, void> avatarProvider =
 
 final FutureProvider<List<SocialAccount>> socialAccountsProvider =
     FutureProvider.autoDispose((ref) => _repo(ref).listSocialAccounts());
+
+/// Lier ou délier Google et Apple (PRF-03). Le jeton vient de la connexion
+/// native de l'appareil ; l'API le vérifie.
+class SocialLinker extends AsyncNotifier<void> {
+  @override
+  void build() {}
+
+  /// Fournisseurs que l'appareil sait ouvrir (aucun sans connexion native).
+  Set<LinkSocialAccountRequestProviderEnum> get available {
+    final social = ref.read(socialSignInProvider);
+    if (social == null) return const {};
+    return {
+      for (final p in social.available)
+        LinkSocialAccountRequestProviderEnum.values.firstWhere(
+          (e) => e.value == p.value,
+        ),
+    };
+  }
+
+  /// Compte lié, ou `null` si l'utilisateur a annulé chez le fournisseur.
+  Future<SocialAccount?> link(
+    LinkSocialAccountRequestProviderEnum provider,
+  ) async {
+    final social = ref.read(socialSignInProvider);
+    if (social == null) return null;
+    SocialAccount? linked;
+    state = const AsyncLoading();
+    state = await AsyncValue.guard(() async {
+      final credential = await social.signIn(
+        SocialAuthRequestProviderEnum.values.firstWhere(
+          (e) => e.value == provider.value,
+        ),
+      );
+      if (credential == null) return;
+      linked = await _repo(ref).linkSocialAccount(
+        LinkSocialAccountRequest(
+          provider: provider,
+          idToken: credential.idToken,
+          nonce: credential.nonce,
+        ),
+      );
+      ref.invalidate(socialAccountsProvider);
+    });
+    return linked;
+  }
+
+  Future<bool> unlink(LinkSocialAccountRequestProviderEnum provider) async {
+    state = const AsyncLoading();
+    state = await AsyncValue.guard(() async {
+      await _repo(ref).unlinkSocialAccount(provider);
+      ref.invalidate(socialAccountsProvider);
+    });
+    return !state.hasError;
+  }
+}
+
+final AsyncNotifierProvider<SocialLinker, void> socialLinkerProvider =
+    AsyncNotifierProvider(SocialLinker.new);
 
 final FutureProvider<List<Session>> sessionsProvider =
     FutureProvider.autoDispose((ref) => _repo(ref).listSessions());

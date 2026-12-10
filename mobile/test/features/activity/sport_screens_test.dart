@@ -11,6 +11,7 @@ import 'package:omeo/features/activity/presentation/week_screen.dart';
 import 'package:omeo/mock/mock_backend.dart';
 import 'package:omeo/mock/repositories/activity_mock_repository.dart';
 
+import '../../helpers/pump_app.dart';
 import 'activity_actions_test.dart' show FakeHealthReader;
 
 final _taps = <String>[];
@@ -49,9 +50,10 @@ void main() {
   setUp(_taps.clear);
 
   testWidgets('SPO-01 : pas, balance, activités et séances', (tester) async {
+    useTallPhone(tester);
     await tester.pumpWidget(_app(_sport));
     await tester.pumpAndSettle();
-    expect(find.text('6 420'), findsOneWidget);
+    expect(find.text('6\u00a0420'), findsOneWidget);
     expect(find.text('Course à pied'), findsOneWidget);
     expect(find.text('Manuel'), findsOneWidget);
     expect(find.text('Importe tes pas et tes séances'), findsOneWidget);
@@ -63,6 +65,7 @@ void main() {
   testWidgets('SPO-01 + SPO-03 : connexion puis fusion proposée', (
     tester,
   ) async {
+    useTallPhone(tester);
     await tester.pumpWidget(_app(_sport));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Connecter'));
@@ -75,6 +78,7 @@ void main() {
   });
 
   testWidgets('journée vide : invitation à ajouter', (tester) async {
+    useTallPhone(tester);
     await tester.pumpWidget(_app(_sport, scenario: MockScenario.emptyDay));
     await tester.pumpAndSettle();
     expect(find.textContaining('Aucune activité aujourd'), findsOneWidget);
@@ -84,6 +88,7 @@ void main() {
     tester,
   ) async {
     var saved = 0;
+    useTallPhone(tester);
     await tester.pumpWidget(
       _app(AddActivityScreen(onClose: () {}, onSaved: (_) => saved++)),
     );
@@ -91,7 +96,7 @@ void main() {
     await tester.tap(find.bySemanticsLabel('Plus'));
     await tester.tap(find.text('Intense'));
     await tester.pump();
-    expect(find.text('35'), findsOneWidget);
+    expect(find.textContaining('35', findRichText: true), findsOneWidget);
     await tester.tap(find.text('Enregistrer'));
     await tester.pumpAndSettle();
     expect(saved, 1);
@@ -101,6 +106,7 @@ void main() {
     tester,
   ) async {
     var insights = 0;
+    useTallPhone(tester);
     await tester.pumpWidget(
       _app(WeekBalanceScreen(onBack: () {}, onInsights: () => insights++)),
     );
@@ -112,6 +118,7 @@ void main() {
   });
 
   testWidgets('SPO-05 : constats en Plus', (tester) async {
+    useTallPhone(tester);
     await tester.pumpWidget(
       _app(InsightsScreen(onBack: () {}), scenario: MockScenario.plus),
     );

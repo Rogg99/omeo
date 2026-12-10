@@ -163,6 +163,7 @@ class _TwinBars extends StatelessWidget {
     );
 
     return Semantics(
+      container: true,
       label: l.appActivityWeekScreenChart,
       child: SizedBox(
         height: _height,
@@ -172,6 +173,7 @@ class _TwinBars extends StatelessWidget {
             for (final d in days)
               Expanded(
                 child: Semantics(
+                  container: true,
                   label: l.appActivityWeekScreenDay(
                     context.longDate(d.date),
                     d.consumedKcal,

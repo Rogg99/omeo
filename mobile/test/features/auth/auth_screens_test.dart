@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:omeo/core/widgets/widgets.dart';
 import 'package:omeo/features/auth/application/session.dart';
 import 'package:omeo/features/auth/presentation/consent_screens.dart';
 import 'package:omeo/features/auth/presentation/entry_screens.dart';
@@ -35,7 +36,8 @@ void main() {
       await tester.tap(find.text('Se connecter'));
       await tester.pumpAndSettle();
       expect(container.read(sessionProvider), SessionStatus.signedIn);
-      expect(container.read(meProvider).value?.email, demoEmail);
+      final me = await container.read(meProvider.future);
+      expect(me.email, demoEmail);
     });
 
     testWidgets('mot de passe oublié reçoit l’email saisi', (tester) async {
@@ -66,10 +68,13 @@ void main() {
   ) async {
     String? sent;
     await pumpWithMocks(tester, ForgotPasswordScreen(onSent: (e) => sent = e));
-    final button = find.widgetWithText(InkWell, 'Envoyer le lien');
-    expect(button, findsNothing);
+    OmeoButton button() => tester.widget<OmeoButton>(
+      find.widgetWithText(OmeoButton, 'Envoyer le lien'),
+    );
+    expect(button().onPressed, isNull);
     await tester.enterText(find.byType(TextField), 'awa@exemple.com');
     await tester.pump();
+    expect(button().onPressed, isNotNull);
     await tester.tap(find.text('Envoyer le lien'));
     await tester.pumpAndSettle();
     expect(sent, 'awa@exemple.com');

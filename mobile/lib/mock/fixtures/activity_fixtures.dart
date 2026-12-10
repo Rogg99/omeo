@@ -199,6 +199,15 @@ ActivityOverview activityOverviewFixture({
         ? <Object?>[]
         : (activities ?? todayActivitiesJson(today)),
     'recommended_workouts': workoutSummariesJson(plus: plus).take(2).toList(),
+    // Valeurs de la maquette SPO-04 (moyennes calculées par l'API).
+    'week_summary': {
+      'average_difference_kcal': -420,
+      'status': 'deficit',
+      'label': 'Déficit modéré',
+      'average_steps': 7180,
+      'average_burned_kcal': 2580,
+      'workouts_count': 4,
+    },
   });
 }
 

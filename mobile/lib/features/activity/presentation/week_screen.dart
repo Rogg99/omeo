@@ -77,6 +77,7 @@ class _WeekContent extends StatelessWidget {
     final t = context.omeo;
     final text = Theme.of(context).textTheme;
     final b = overview.balanceDay;
+    final week = overview.weekSummary;
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 0, 20, 120),
       children: [
@@ -84,20 +85,63 @@ class _WeekContent extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      context.signedNumber(b.differenceKcal),
-                      style: text.displaySmall?.copyWith(
-                        color: t.primaryText,
-                        fontWeight: FontWeight.w600,
+              // Écart moyen de la semaine (API) ; sans données, celui du jour.
+              if (week != null)
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            l.appActivityWeekScreenAverageGap,
+                            style: text.bodySmall?.copyWith(color: t.text2),
+                          ),
+                          Text.rich(
+                            TextSpan(
+                              children: [
+                                TextSpan(
+                                  text: context.signedNumber(
+                                    week.averageDifferenceKcal,
+                                  ),
+                                ),
+                                TextSpan(
+                                  text: ' ${l.appActivityWeekScreenPerDay}',
+                                  style: text.bodyLarge?.copyWith(
+                                    color: t.text3,
+                                  ),
+                                ),
+                              ],
+                            ),
+                            style: text.displaySmall?.copyWith(
+                              color: t.primaryText,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
-                  ),
-                  OmeoTag(l.appActivityWeekScreenTodayStatus(b.status.value)),
-                ],
-              ),
+                    OmeoTag(week.label),
+                  ],
+                )
+              else
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        context.signedNumber(b.differenceKcal),
+                        style: text.displaySmall?.copyWith(
+                          color: t.primaryText,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                    OmeoTag(
+                      l.appActivityWeekScreenTodayStatus(b.status.value),
+                    ),
+                  ],
+                ),
               const SizedBox(height: 20),
               RepaintBoundary(child: _TwinBars(days: overview.balanceWeek)),
               const SizedBox(height: OmeoTokens.space3),
@@ -114,6 +158,28 @@ class _WeekContent extends StatelessWidget {
             ],
           ),
         ),
+        if (week != null) ...[
+          const SizedBox(height: OmeoTokens.space3),
+          OmeoList(
+            children: [
+              _StatTile(
+                icon: OmeoIcons.footprints,
+                label: l.appActivityWeekScreenAverageSteps,
+                value: context.number(week.averageSteps),
+              ),
+              _StatTile(
+                icon: OmeoIcons.flame,
+                label: l.appActivityWeekScreenAverageBurned,
+                value: l.commonUnitKcal(week.averageBurnedKcal),
+              ),
+              _StatTile(
+                icon: OmeoIcons.pulse,
+                label: l.appActivityWeekScreenWorkouts,
+                value: context.number(week.workoutsCount),
+              ),
+            ],
+          ),
+        ],
         const SizedBox(height: OmeoTokens.space3),
         OmeoList(
           children: [
@@ -129,6 +195,28 @@ class _WeekContent extends StatelessWidget {
       ],
     );
   }
+}
+
+/// Moyenne de la semaine (valeur prête à afficher de l'API).
+class _StatTile extends StatelessWidget {
+  const _StatTile({
+    required this.icon,
+    required this.label,
+    required this.value,
+  });
+
+  final OmeoIcons icon;
+  final String label;
+  final String value;
+
+  @override
+  Widget build(BuildContext context) => OmeoListTile(
+    icon: icon,
+    iconTone: OmeoTone.neutral,
+    title: label,
+    showChevron: false,
+    trailing: Text(value, style: Theme.of(context).textTheme.titleSmall),
+  );
 }
 
 /// Barres jumelles mangé / dépensé. La hauteur des barres est mise à

@@ -112,6 +112,9 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.text('Mangé'), findsOneWidget);
+    expect(find.text('Déficit modéré'), findsOneWidget);
+    expect(find.text('7\u00a0180'), findsOneWidget);
+    expect(find.text('2\u00a0580 kcal'), findsOneWidget);
     expect(find.bySemanticsLabel('Mangé et dépensé, jour par jour'), findsOne);
     await tester.tap(find.text('Analyses de la semaine'));
     expect(insights, 1);

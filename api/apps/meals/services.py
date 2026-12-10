@@ -87,14 +87,24 @@ def _reject(upload: Upload, reason: str) -> None:
     transaction.on_commit(lambda: storage.delete(key=upload.storage_key))
 
 
-@transaction.atomic
 def consume_upload(*, user: Any, upload_id: Any, kind: str) -> Upload:
-    """Valide un téléversement de l'utilisateur et le rend utilisable. 404 s'il appartient à un autre utilisateur."""
+    """Valide un téléversement de l'utilisateur et le rend utilisable. 404 s'il appartient à un autre utilisateur.
+
+    Un rejet est validé AVANT de lever l'erreur : sinon le rollback l'annulerait et le fichier resterait stocké.
+    """
+    with transaction.atomic():
+        upload, rejection = _consume_locked(user=user, upload_id=upload_id, kind=kind)
+    if rejection is not None:
+        raise rejection
+    return upload
+
+
+def _consume_locked(*, user: Any, upload_id: Any, kind: str) -> tuple[Upload, ValidationFailed | None]:
     upload = Upload.objects.select_for_update().filter(pk=upload_id, user=user, kind=kind).first()
     if upload is None:
         raise NotFound()
     if upload.status == UploadStatus.READY:
-        return upload
+        return upload, None
     if upload.status == UploadStatus.REJECTED or upload.expires_at <= timezone.now():
         raise ValidationFailed(errors={"upload_id": [{"code": "upload_invalid", "message": "upload rejected"}]})
     head = storage.head(key=upload.storage_key)
@@ -102,20 +112,20 @@ def consume_upload(*, user: Any, upload_id: Any, kind: str) -> Upload:
         raise ValidationFailed(errors={"upload_id": [{"code": "upload_missing", "message": "file not uploaded"}]})
     if int(str(head["size"])) > settings.UPLOAD_MAX_BYTES:
         _reject(upload, "too_large")
-        raise ValidationFailed(errors={"upload_id": [{"code": "too_large", "message": "max 8 MB"}]})
+        return upload, ValidationFailed(errors={"upload_id": [{"code": "too_large", "message": "max 8 MB"}]})
     raw = storage.read_bytes(key=upload.storage_key)
     try:
         cleaned = images.sanitize(raw)
     except images.InvalidImageError as exc:
         _reject(upload, exc.reason)
-        raise ValidationFailed(errors={"upload_id": [{"code": exc.reason, "message": "invalid image"}]}) from None
+        return upload, ValidationFailed(errors={"upload_id": [{"code": exc.reason, "message": "invalid image"}]})
     storage.put_bytes(key=upload.storage_key, data=cleaned.data, content_type=cleaned.content_type)
     upload.content_type = cleaned.content_type
     upload.size = len(cleaned.data)
     upload.width, upload.height = cleaned.width, cleaned.height
     upload.status = UploadStatus.READY
     upload.save(update_fields=["content_type", "size", "width", "height", "status", "updated_at"])
-    return upload
+    return upload, None
 
 
 # ───────────────────────── Nutriments ─────────────────────────

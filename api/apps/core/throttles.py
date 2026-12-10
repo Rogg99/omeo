@@ -30,13 +30,21 @@ class AuthIpThrottle(IpThrottle):
 
 
 class AuthAccountThrottle(SimpleRateThrottle):
-    """Par compte visé (email ou jeton MFA), pour freiner le bourrage d'identifiants réparti sur plusieurs IP."""
+    """Par compte visé, pour freiner le bourrage d'identifiants réparti sur plusieurs IP.
+
+    Pour un jeton MFA, la clé est l'utilisateur qu'il désigne, pas le jeton : chaque connexion en émet un
+    nouveau, qui ne doit pas ouvrir un nouveau compteur (docs/technique/securite-force-brute.md, F1).
+    """
 
     scope = "auth"
 
     def get_cache_key(self, request: Request, view: APIView) -> str | None:
+        from apps.accounts.mfa import uid_from_mfa_token  # noqa: PLC0415 - ce module est chargé avant les apps
+
         data: Any = request.data if isinstance(request.data, dict) else {}
-        ident = str(data.get("email") or data.get("mfa_token") or "").strip().lower()
+        token = str(data.get("mfa_token") or "")
+        uid = uid_from_mfa_token(token) if token else None
+        ident = f"user:{uid}" if uid else str(data.get("email") or token).strip().lower()
         if not ident:
             return None
         digest = hashlib.sha256(ident.encode()).hexdigest()[:32]

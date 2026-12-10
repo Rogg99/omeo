@@ -346,6 +346,7 @@ def verify_mfa(*, mfa_token: str, code: str, device: dict[str, Any] | None, meta
     if not user.is_active:
         raise tokens.suspended_error()
     mfa.verify_code(user, code)
+    mfa.consume_mfa_token(mfa_token)
     session, pair = tokens.open_session(user=user, device=device, ip=meta.ip, mfa_verified=True)
     return AuthOutcome(user=user, session=session, tokens=pair, created=False)
 

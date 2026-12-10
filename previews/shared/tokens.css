@@ -4,7 +4,7 @@
    en alternance avec le noir. Thèmes clair et sombre. Compatible RTL.
    ========================================================================= */
 
-@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap");
 
 :root {
   /* Neutres chauds */
@@ -89,8 +89,8 @@
   --focus: 0 0 0 3px color-mix(in srgb, var(--orange-500) 45%, transparent);
 
   /* Typo */
-  --font-display: "Space Grotesk", "IBM Plex Sans Arabic", system-ui, sans-serif;
-  --font-body: "DM Sans", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-display: "Space Grotesk", "IBM Plex Sans Arabic", "Noto Sans SC", "Noto Sans JP", system-ui, sans-serif;
+  --font-body: "DM Sans", "IBM Plex Sans Arabic", "Noto Sans SC", "Noto Sans JP", system-ui, sans-serif;
   --font-accent: "Instrument Serif", Georgia, serif;
 
   /* Rayons, ombres, espacements */

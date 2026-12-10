@@ -7,8 +7,8 @@
 @import "../styles/tokens.css";
 
 :root {
-  --font-display: var(--font-face-display), var(--font-face-arabic), system-ui, sans-serif;
-  --font-body: var(--font-face-body), var(--font-face-arabic), system-ui, sans-serif;
+  --font-display: var(--font-face-display), var(--font-face-arabic, system-ui), system-ui, sans-serif;
+  --font-body: var(--font-face-body), var(--font-face-arabic, system-ui), system-ui, sans-serif;
   --side-w: 252px;
   --side-w-collapsed: 72px;
   color-scheme: light dark;

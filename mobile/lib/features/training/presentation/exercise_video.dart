@@ -32,6 +32,10 @@ class ExerciseVideo extends ConsumerStatefulWidget {
   ConsumerState<ExerciseVideo> createState() => _ExerciseVideoState();
 }
 
+/// Au-delà, la vidéo est jugée indisponible (réseau trop lent, flux bloqué) :
+/// l'écran affiche l'affiche au lieu d'un chargement sans fin.
+const videoOpenTimeout = Duration(seconds: 20);
+
 class _ExerciseVideoState extends ConsumerState<ExerciseVideo> {
   VideoPlayerController? _controller;
   bool _failed = false;
@@ -93,7 +97,7 @@ class _ExerciseVideoState extends ConsumerState<ExerciseVideo> {
             closedCaptionFile: _captions(languageCode),
           );
     try {
-      await controller.initialize();
+      await controller.initialize().timeout(videoOpenTimeout);
       await controller.setLooping(true);
       await controller.setVolume(0);
       if (widget.autoplay) await controller.play();
@@ -103,8 +107,9 @@ class _ExerciseVideoState extends ConsumerState<ExerciseVideo> {
       }
       setState(() => _controller = controller);
     } on Object {
-      await controller.dispose();
+      // L'état d'échec d'abord : la libération peut elle aussi rester bloquée.
       if (mounted) setState(() => _failed = true);
+      unawaited(controller.dispose());
     }
   }
 

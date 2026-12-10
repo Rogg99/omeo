@@ -22,7 +22,12 @@ CMD ["sh", "-c", "pnpm next dev --hostname 0.0.0.0 --port 3000"]
 FROM base AS build
 COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
-RUN pnpm build
+# Valeurs factices pour le build, site et admin (comme la CI) : la config est validée au build, mais aucun appel
+# à l'API n'a lieu. Les vraies valeurs sont lues au démarrage (env_file / environment de compose).
+RUN DATA_SOURCE=api API_URL_INTERNAL=http://api:8000 SITE_URL=http://localhost ADMIN_URL=http://admin.localhost \
+    REVALIDATE_SECRET=build-placeholder-0123456789abcdef SESSION_SECRET=build-placeholder-0123456789abcdef \
+    TURNSTILE_SITE_KEY=1x00000000000000000000AA \
+    pnpm build
 
 FROM node:22-alpine AS prod
 WORKDIR /app

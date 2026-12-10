@@ -81,8 +81,15 @@ class _SportScreenState extends ConsumerState<SportScreen> {
 
   Future<void> _offerMerge(List<MergeSuggestion> suggestions) async {
     if (suggestions.isEmpty || !mounted) return;
-    final overview = ref.read(activityOverviewProvider).value;
-    if (overview == null) return;
+    // La synchro vient d'invalider la vue : on attend la version qui contient
+    // la séance importée, sans laquelle la feuille ne peut pas la montrer.
+    final ActivityOverview overview;
+    try {
+      overview = await ref.read(activityOverviewProvider.future);
+    } on Object {
+      return; // l'écran affiche déjà l'erreur de chargement
+    }
+    if (!mounted) return;
     await showMergeSheet(
       context,
       suggestion: suggestions.first,

@@ -5,6 +5,8 @@ from __future__ import annotations
 from datetime import date, timedelta
 from typing import Any, Final
 
+from django.utils.translation import gettext_lazy as _
+
 from apps.activity import met, selectors, trends
 from apps.activity import serializers as s
 from apps.activity.models import Workout
@@ -16,6 +18,15 @@ from apps.nutrition.calculations import NutritionConstants
 from apps.nutrition.presenters import BALANCE_LABELS
 
 WEIGHT_RANGES: Final[dict[str, int | None]] = {"30d": 30, "90d": 90, "1y": 365, "all": None}
+# Écart moyen au-delà duquel le déficit ou l'excédent de la semaine est « marqué » plutôt que « modéré »
+MARKED_DIFFERENCE_KCAL: Final = 500
+WEEK_SUMMARY_LABELS: Final[dict[tuple[str, bool], Any]] = {
+    ("deficit", False): _("Déficit modéré"),
+    ("deficit", True): _("Déficit marqué"),
+    ("balanced", False): _("Semaine équilibrée"),
+    ("surplus", False): _("Excédent modéré"),
+    ("surplus", True): _("Excédent marqué"),
+}
 
 
 def weight_overview(*, user: Any, range_key: str, today: date) -> dict[str, Any]:
@@ -73,6 +84,24 @@ def activity_overview(*, user: Any, day: date, c: NutritionConstants, locked: bo
         # Sans dépense importée : dépense de base estimée + activité enregistrée
         return int(view.burned_kcal) if view.burned_kcal is not None else tdee + int(view.active_kcal)
 
+    def week_summary() -> dict[str, Any] | None:
+        # Moyennes sur les jours renseignés : un jour sans repas fausserait l'écart
+        logged = [v for v in views.values() if v.meals_count > 0]
+        if not logged:
+            return None
+        consumed = calculations.round_int(sum(v.consumed_kcal for v in logged) / len(logged))
+        spent = calculations.round_int(sum(burned(v) for v in logged) / len(logged))
+        average = calculations.balance(consumed_kcal=consumed, burned_kcal=spent) or {}
+        marked = abs(average["difference_kcal"]) > MARKED_DIFFERENCE_KCAL and average["status"] != "balanced"
+        return {
+            "average_difference_kcal": average["difference_kcal"],
+            "status": average["status"],
+            "label": str(WEEK_SUMMARY_LABELS[(average["status"], marked)]),
+            "average_steps": calculations.round_int(sum(v.steps for v in views.values()) / len(views)),
+            "average_burned_kcal": spent,
+            "workouts_count": selectors.workouts_count_between(user=user, start=day - timedelta(days=6), end=day),
+        }
+
     balance = calculations.balance(consumed_kcal=summary.consumed_kcal, burned_kcal=burned(summary)) or {}
     balance["label"] = str(BALANCE_LABELS[balance["status"]])
     goal = int(settings_store.get("activity.steps_goal", 8000))
@@ -91,4 +120,5 @@ def activity_overview(*, user: Any, day: date, c: NutritionConstants, locked: bo
         "recommended_workouts": [
             workout_summary_out(w, locked=locked and not w.is_free) for w in selectors.recommended_workouts()
         ],
+        "week_summary": week_summary(),
     }

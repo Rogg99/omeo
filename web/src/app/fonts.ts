@@ -20,15 +20,6 @@ export const body = localFont({
   fallback: ["system-ui", "sans-serif"],
 });
 
-export const accent = localFont({
-  src: "../../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2",
-  weight: "400",
-  style: "italic",
-  display: "swap",
-  variable: "--font-face-accent",
-  fallback: ["Georgia", "serif"],
-});
-
 export const arabic = localFont({
   src: [
     { path: "../../node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-400-normal.woff2", weight: "400" },

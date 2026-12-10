@@ -171,6 +171,77 @@ class TestStaffMfa:
             )
             assert response.status_code == expected
 
+    # ── Force brute sur le code (docs/technique/securite-force-brute.md, F1) ──
+
+    def test_mfa_token_single_use(self, anon: APIClient, make_staff: Callable[..., tuple[User, str]]) -> None:
+        staff, _ = make_staff("support")
+        _, _, codes = mfa.enroll(staff)
+        token = anon.post("/api/v1/auth/login", {"email": staff.email, "password": PASSWORD}, format="json")
+        mfa_token = token.json()["meta"]["mfa_token"]
+        first = anon.post("/api/v1/auth/mfa/verify", {"mfa_token": mfa_token, "code": codes[0]}, format="json")
+        assert first.status_code == 200
+        again = anon.post("/api/v1/auth/mfa/verify", {"mfa_token": mfa_token, "code": codes[1]}, format="json")
+        assert again.status_code == 401
+
+    def test_failed_code_keeps_token_usable(self, anon: APIClient, superadmin: tuple[User, str]) -> None:
+        staff, secret = superadmin
+        token = anon.post("/api/v1/auth/login", {"email": staff.email, "password": PASSWORD}, format="json")
+        mfa_token = token.json()["meta"]["mfa_token"]
+        wrong = anon.post("/api/v1/auth/mfa/verify", {"mfa_token": mfa_token, "code": "000000"}, format="json")
+        assert wrong.status_code == 401
+        right = anon.post("/api/v1/auth/mfa/verify", {"mfa_token": mfa_token, "code": totp_now(secret)}, format="json")
+        assert right.status_code == 200
+
+    def test_throttle_counts_per_user_not_per_token(self, superadmin: tuple[User, str]) -> None:
+        from types import SimpleNamespace
+
+        from apps.core.throttles import AuthAccountThrottle
+
+        staff, _ = superadmin
+        throttle = AuthAccountThrottle()
+        keys = {
+            throttle.get_cache_key(SimpleNamespace(data={"mfa_token": mfa.issue_mfa_token(staff)}), None)  # type: ignore[arg-type]
+            for _ in range(3)
+        }
+        assert len(keys) == 1
+
+    def test_code_lockout_survives_new_login(self, anon: APIClient, superadmin: tuple[User, str]) -> None:
+        from apps.accounts import lockout
+
+        staff, secret = superadmin
+        for _ in range(lockout.FREE_ATTEMPTS):
+            lockout.record_failure(str(staff.pk), scope=mfa.LOCKOUT_SCOPE)
+        token = anon.post("/api/v1/auth/login", {"email": staff.email, "password": PASSWORD}, format="json")
+        assert token.json()["code"] == "mfa_required"  # la connexion réussie ne remet pas le compteur à zéro
+        response = anon.post(
+            "/api/v1/auth/mfa/verify",
+            {"mfa_token": token.json()["meta"]["mfa_token"], "code": totp_now(secret)},
+            format="json",
+        )
+        assert response.status_code == 429
+        assert int(response["Retry-After"]) > 0
+
+    def test_failed_codes_trigger_lockout(self, superadmin: tuple[User, str]) -> None:
+        from apps.accounts import lockout
+        from apps.core.errors import InvalidCredentials, RateLimited
+
+        staff, secret = superadmin
+        for _ in range(lockout.FREE_ATTEMPTS):
+            with pytest.raises(InvalidCredentials):
+                mfa.verify_code(staff, "000000")
+        with pytest.raises(RateLimited):
+            mfa.verify_code(staff, totp_now(secret))
+
+    def test_step_up_subject_to_lockout(self, superadmin: tuple[User, str]) -> None:
+        from apps.accounts import lockout
+
+        staff, secret = superadmin
+        client = login_client(staff, mfa_verified=True)
+        for _ in range(lockout.FREE_ATTEMPTS):
+            lockout.record_failure(str(staff.pk), scope=mfa.LOCKOUT_SCOPE)
+        response = client.post("/api/v1/auth/mfa/step-up", {"code": totp_now(secret)}, format="json")
+        assert response.status_code == 429
+
     def test_staff_idle_timeout(self, superadmin: tuple[User, str]) -> None:
         staff, _ = superadmin
         client = login_client(staff, mfa_verified=True)

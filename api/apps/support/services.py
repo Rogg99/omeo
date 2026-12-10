@@ -20,7 +20,7 @@ from django.db import transaction
 from django.utils import timezone
 
 from apps.core import exports, settings_store, storage
-from apps.core.errors import NotFound, RateLimited, ValidationFailed
+from apps.core.errors import Conflict, NotFound, RateLimited, ValidationFailed
 from apps.meals.services import consume_upload
 from apps.support.models import (
     DataExport,
@@ -29,6 +29,7 @@ from apps.support.models import (
     Ticket,
     TicketCounter,
     TicketMessage,
+    TicketStatus,
 )
 
 EXPORT_TTL: Final = timedelta(hours=24)
@@ -83,6 +84,24 @@ def own_ticket(*, user: Any, ticket_id: Any) -> Ticket:
     ticket = Ticket.objects.filter(pk=ticket_id, user=user).first()
     if ticket is None:
         raise NotFound()
+    return ticket
+
+
+@transaction.atomic
+def reply_to_ticket(*, user: Any, ticket_id: Any, body: str, attachment_ids: list[Any]) -> Ticket:
+    """Réponse de l'utilisateur dans le fil : la demande repasse à traiter, sauf si elle est close."""
+    ticket = Ticket.objects.select_for_update().filter(pk=ticket_id, user=user).first()
+    if ticket is None:
+        raise NotFound()
+    if ticket.status == TicketStatus.CLOSED:
+        raise Conflict(code="ticket_closed", detail="this ticket is closed, open a new one")
+    message = TicketMessage.objects.create(ticket=ticket, author=user, direction=Direction.INBOUND, body=body.strip())
+    if attachment_ids:
+        message.attachments.set(
+            [consume_upload(user=user, upload_id=upload_id, kind="support_attachment") for upload_id in attachment_ids]
+        )
+    ticket.status = TicketStatus.OPEN
+    ticket.save(update_fields=["status", "updated_at"])
     return ticket
 
 

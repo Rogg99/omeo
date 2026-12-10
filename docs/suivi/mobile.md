@@ -54,7 +54,7 @@ Avancement : **127 écrans terminés sur 127 (100 %)**, tous dans `main`.
 | Écran | Titre | Statut | Commit |
 |---|---|---|---|
 | HOM-01 | Accueil · journée en cours | ✅ | `9c2a11e` |
-| HOM-02 | Accueil · premier jour | ✅ | `9c2a11e` (sans la checklist, voir B-01) |
+| HOM-02 | Accueil · premier jour | ✅ | `9c2a11e`, checklist `c4c7f71` |
 | HOM-03 | Accueil · jour passé | ✅ | `9c2a11e` |
 | HOM-04 | Accueil · objectif dépassé | ✅ | `751b782` |
 | HOM-05 | Accueil · calcul en attente | ✅ | `79622b6` (file hors connexion, session B) |
@@ -82,9 +82,9 @@ Avancement : **127 écrans terminés sur 127 (100 %)**, tous dans `main`.
 | PRO-05 | Autorisation santé | ✅ | `main` | `a6e7b1e` |
 | PRO-06 | Suivi du poids | ✅ | `main` | `a6e7b1e` |
 | PRO-07 | Nouvelle pesée | ✅ | `main` | `a6e7b1e` |
-| PRF-01 à PRF-13 | Profil, corps et objectif, compte, mot de passe, santé, paramètres, langue, unités, confidentialité, déconnexion, suppression (2), noter Omeo | ✅ | `main` | `1858a5a` (voir A-02) |
+| PRF-01 à PRF-13 | Profil, corps et objectif, compte, mot de passe, santé, paramètres, langue, unités, confidentialité, déconnexion, suppression (2), noter Omeo | ✅ | `main` | `1858a5a`, lier et délier `31cb901` |
 | NOT-01 à NOT-03 | Centre de notifications, aucune notification, réglages | ✅ | `main` | `d86eb51` (cloche de l'accueil branchée) |
-| SUP-01 à SUP-04 | Aide et contact, formulaire, message envoyé, réponse du support | ✅ | `main` | support (réponse dans l'app : voir A-03) |
+| SUP-01 à SUP-04 | Aide et contact, formulaire, message envoyé, réponse du support | ✅ | `main` | support (réponse dans l'app `937b67f`) |
 
 ### Session B
 
@@ -105,9 +105,9 @@ Avancement : **127 écrans terminés sur 127 (100 %)**, tous dans `main`.
 | PLS-01 | Présentation d'Omeo Plus (et SYS-10 en sombre) | ✅ | `main` | `1f29fa0` |
 | PLS-02, PLS-03 | Quota épuisé en Free, en Plus | ✅ | `main` | `a89d73e` |
 | PLS-04 à PLS-06 | Mon abonnement, paiement en échec, historique | ✅ | `main` | `7daf424` |
-| REF-01 | Parrainage | ✅ | `main` | `1f5a057` (voir B-04) |
-| SPO-01 à SPO-05 | Sport : aujourd'hui, ajout, fusion, balance de la semaine, analyses croisées | ✅ | `main` | `9ef27af` (voir B-03) |
-| EXO-01 à EXO-07 | Bibliothèque, fiche, séances guidées, détail, lecteur exercice, repos, séance terminée | ✅ | `main` | `1780394` (sans la carte du challenge lié de EXO-07, voir B-07 ; sans « Comment c'était ? », aucun endpoint ne le reçoit) |
+| REF-01 | Parrainage | ✅ | `main` | `1f5a057`, jours de l'API `ea5f225` |
+| SPO-01 à SPO-05 | Sport : aujourd'hui, ajout, fusion, balance de la semaine, analyses croisées | ✅ | `main` | `9ef27af`, résumé de la semaine `f2bdf69` |
+| EXO-01 à EXO-07 | Bibliothèque, fiche, séances guidées, détail, lecteur exercice, repos, séance terminée | ✅ | `main` | `1780394` (carte du challenge lié `7056b7d` ; sans « Comment c'était ? », aucun endpoint ne le reçoit) |
 | PRG-01 à PRG-06 | Programmes | ✅ | `main` | repris dans `main` le 2026-12-09 |
 | CHA-01 à CHA-05 | Challenges | ✅ | `main` | repris dans `main` le 2026-12-09 |
 | REW-01 à REW-04 | Récompenses | ✅ | `main` | repris dans `main` le 2026-12-09 |
@@ -120,16 +120,9 @@ Les décisions marquées « toi » attendent une réponse de l'utilisateur.
 
 | # | Sujet | Ce qui bloque | Impact | Qui |
 |---|---|---|---|---|
-| B-01 | Contrat `Home.getting_started` | Proposition dans [CHANGES.md](../../contracts/CHANGES.md), non validée | Checklist « Pour bien démarrer » de HOM-02 absente | toi, puis A |
-| B-02 | Contrat `DaySummary.activity` | Proposition non validée | Ligne des pas et de la synchro absente de la balance (HOM-01) | toi, puis A |
-| B-03 | Contrat `ActivityOverview.week_summary` | Proposition non validée (sur `mobile-b`) | Résumé de la semaine de SPO-04 | toi, puis B |
-| B-04 | Contrat `ReferralOverview.days_per_referral` et `referee_trial_days` | Proposition non validée (sur `mobile-b`) | Textes de REF-01 sur les jours gagnés | toi, puis B |
-| B-05 | Doublon dans CHANGES.md | Une ligne « servers / staging » est encore « Proposé » alors que le changement est appliqué (contrat 1.1.5) | Aucun ; ligne à clore | toi (validation) |
-| A-01 | Intégrations natives Google / Apple et Health Connect / HealthKit | Identifiants OAuth par flavor et paquet `health` à configurer | Boutons sociaux et connexion santé masqués hors mock | toi |
-| A-02 | Contrat : lier et délier Google ou Apple | Proposition dans [CHANGES.md](../../contracts/CHANGES.md), non validée | PRF-03 affiche l'état des comptes liés, sans les boutons Lier et Délier | toi, puis A |
-| A-03 | Contrat : répondre à une demande de support | Proposition dans [CHANGES.md](../../contracts/CHANGES.md), non validée | SUP-04 invite à répondre par email, sans champ de réponse | toi, puis A |
-| B-06 | `Gauge.over_by` côté API | Champ dans le contrat 1.1.5, pas encore renvoyé par l'API | HOM-04 vide hors mock | agent API |
-| B-07 | Contrat : `challenge` dans la réponse de POST /me/workout-sessions | Proposition non validée (sur `mobile-b`) | Carte du challenge lié de EXO-07 absente | toi, puis B |
+| A-01 | Intégrations natives Google / Apple et Health Connect / HealthKit | Identifiants OAuth par flavor et paquet `health` à configurer | Boutons sociaux (connexion, Lier sur PRF-03) et connexion santé masqués hors mock | toi |
+
+Levés le 2026-12-10 (contrat 1.2.0) : B-01 checklist de HOM-02, B-02 pas et synchro sur HOM-01, B-03 résumé de la semaine de SPO-04, B-04 jours du parrainage sur REF-01, B-05 doublon de CHANGES.md clos, B-06 `over_by` renvoyé par l'API, B-07 carte du challenge de EXO-07, A-02 lier et délier sur PRF-03, A-03 réponse dans le fil de SUP-04.
 
 ## Avant la mise en production
 

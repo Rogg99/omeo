@@ -2,6 +2,9 @@
 // (previews/mobile/screens/05-sport.js). Les vidéos pointent vers une
 // adresse simulée : sans réseau, le lecteur affiche l'affiche de l'exercice.
 import 'package:omeo/mock/fixtures/activity_fixtures.dart';
+import 'package:omeo/mock/fixtures/gamification_fixtures.dart'
+    show bougerChallengeId;
+import 'package:omeo/mock/fixtures/mock_media.dart';
 import 'package:omeo_api/omeo_api.dart';
 
 const squatId = 'ae1f2a3b-0011-4000-8000-000000000001';
@@ -123,9 +126,14 @@ const List<_Exercise> _exercises = [
   ),
 ];
 
+/// Photo des maquettes, en alternant les deux photos de sport.
+Map<String, Object?> _photo(_Exercise e) =>
+    mockPhoto(_exercises.indexOf(e).isEven ? 'sport' : 'sport2');
+
 Map<String, Object?> _summaryJson(_Exercise e, {required bool plusUser}) => {
   'id': e.id,
   'name': e.name,
+  'thumbnail': _photo(e),
   'muscles': e.muscles,
   'level': e.level,
   'equipment': e.equipment,
@@ -137,6 +145,7 @@ Map<String, Object?> _detailJson(_Exercise e, {required bool plusUser}) => {
   'instructions': e.instructions,
   'video': {
     'hls_url': 'https://media.mock.omeo/exercises/${e.id}/index.m3u8',
+    'poster': _photo(e),
     'duration_s': 40,
     'subtitles': [
       {
@@ -221,4 +230,11 @@ CompleteWorkoutSession201Response sessionFixture({
   'completed': true,
   'day': day.toJson(),
   'rewards': {'points': 30, 'total_points': 680},
+  // Maquette EXO-07 : la séance valide la journée du challenge lié.
+  'challenge': {
+    'id': bougerChallengeId,
+    'name': 'Bouger 20 minutes',
+    'day': 6,
+    'validated': true,
+  },
 });

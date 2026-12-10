@@ -67,31 +67,49 @@ class MyTicketsView(AppAPIView):
         return Response([ticket_summary_out(t) for t in tickets])
 
 
+def _ticket_detail_out(ticket: Ticket) -> dict[str, Any]:
+    """Fil vu par l'utilisateur : jamais les notes internes."""
+    messages = ticket.messages.exclude(direction=Direction.INTERNAL_NOTE).prefetch_related("attachments")
+    return {
+        **ticket_summary_out(ticket),
+        "email": ticket.email,
+        "user_id": ticket.user_id,
+        "priority": ticket.priority,
+        "meta": ticket.meta,
+        "messages": [
+            {
+                "id": m.id,
+                "direction": m.direction,
+                "author": None,
+                "body": m.body,
+                "attachments": [image for a in m.attachments.all() if (image := image_out(a))],
+                "created_at": m.created_at,
+            }
+            for m in messages
+        ],
+    }
+
+
 class MyTicketDetailView(AppAPIView):
     @extend_schema(operation_id="getMyTicket")
     def get(self, request: Request, id: Any) -> Response:  # noqa: A002 - nom imposé par le contrat
         ticket = services.own_ticket(user=request.user, ticket_id=id)
-        messages = ticket.messages.exclude(direction=Direction.INTERNAL_NOTE).prefetch_related("attachments")
-        body = {
-            **ticket_summary_out(ticket),
-            "email": ticket.email,
-            "user_id": ticket.user_id,
-            "priority": ticket.priority,
-            "meta": ticket.meta,
-            "messages": [
-                {
-                    "id": m.id,
-                    "direction": m.direction,
-                    "author": None,
-                    "body": m.body,
-                    "attachments": [image for a in m.attachments.all() if (image := image_out(a))],
-                    "created_at": m.created_at,
-                }
-                for m in messages
-            ],
-        }
+        body = _ticket_detail_out(ticket)
         services.mark_ticket_read(ticket)
         return Response(body)
+
+
+class MyTicketMessagesView(AppAPIView):
+    @extend_schema(operation_id="replyMyTicket", request=s.TicketReplySerializer)
+    @idempotent
+    def post(self, request: Request, id: Any) -> Response:  # noqa: A002 - nom imposé par le contrat
+        data = validated(s.TicketReplySerializer, request.data)
+        ticket = services.reply_to_ticket(
+            user=authenticated_user(request), ticket_id=id, body=data["body"], attachment_ids=data["attachment_ids"]
+        )
+        body = _ticket_detail_out(ticket)
+        services.mark_ticket_read(ticket)
+        return Response(body, status=status.HTTP_201_CREATED)
 
 
 class ExportsView(AppAPIView):

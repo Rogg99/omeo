@@ -13,6 +13,8 @@ import 'package:omeo/mock/mock_backend.dart';
 import 'package:omeo/mock/repositories/meals_mock_repository.dart';
 import 'package:omeo_api/omeo_api.dart' hide Locale;
 
+import '../../helpers/pump_app.dart';
+
 Analysis _analysis({bool low = false}) => analysisFixture(
   id: 'a1',
   status: 'succeeded',
@@ -29,8 +31,17 @@ Future<MealsMockRepository> _pump(
 }) async {
   final backend = MockBackend(latency: Duration.zero);
   final repo = MealsMockRepository(backend);
-  // L'analyse doit exister côté mock pour « Pas satisfait ? ».
-  await repo.createPhotoAnalysis(uploadId: 'u', idempotencyKey: 'k');
+  // L'analyse doit exister côté mock, sous le même identifiant, pour
+  // « Pas satisfait ? ».
+  final created = await repo.createPhotoAnalysis(
+    uploadId: 'u',
+    idempotencyKey: 'k',
+  );
+  final registered = Analysis.fromJson({
+    ...analysis.toJson(),
+    'id': created.id,
+  });
+  useTallPhone(tester);
   await tester.pumpWidget(
     ProviderScope(
       retry: (_, _) => null,
@@ -45,7 +56,7 @@ Future<MealsMockRepository> _pump(
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         theme: OmeoTheme.light(),
         home: ReviewScreen(
-          analysis: analysis,
+          analysis: registered,
           navigation: (
             onClose: () => _events.add('close'),
             onSaved: (r, c) => _events.add('saved:$c'),

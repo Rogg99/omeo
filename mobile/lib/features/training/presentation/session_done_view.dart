@@ -102,6 +102,34 @@ class SessionDoneView extends StatelessWidget {
                   ),
                 ],
               ),
+              if (result.challenge case final challenge?
+                  when challenge.validated) ...[
+                const SizedBox(height: OmeoTokens.space4),
+                OmeoCard(
+                  child: Row(
+                    children: [
+                      const BadgeIcon(OmeoIcons.trophy, tone: OmeoTone.accent),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              l.appTrainingFinishedChallenge(challenge.name),
+                              style: text.titleSmall,
+                            ),
+                            Text(
+                              l.appTrainingFinishedChallengeDay(challenge.day),
+                              style: text.bodySmall?.copyWith(color: t.text3),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SelectionMark(selected: true, square: false),
+                    ],
+                  ),
+                ),
+              ],
             ],
           ),
         ),

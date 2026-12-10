@@ -2,6 +2,7 @@
 // (previews/mobile/screens/04-suivi.js). Les valeurs calculées sont
 // précalculées ; seuls les dates et le petit recalcul de l'eau après un
 // ajout sont faits ici, pour une démo vivante (calcul toléré dans lib/mock/).
+import 'package:omeo/mock/fixtures/mock_media.dart';
 import 'package:omeo_api/omeo_api.dart';
 
 String _d(DateTime d) => d.toIso8601String().substring(0, 10);
@@ -28,6 +29,7 @@ Map<String, Object?> _meal(
   'date': _d(date),
   'meal_type': type,
   'source': 'photo',
+  if (title.startsWith('Alloco')) 'photo': mockPhoto('alloco'),
   'title': title,
   'nutrients': {'kcal': kcal, 'protein_g': 20, 'carbs_g': 60, 'fat_g': 15},
   'items': <Object?>[],

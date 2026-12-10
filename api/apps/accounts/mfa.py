@@ -2,7 +2,10 @@
 Double authentification du staff : TOTP (pyotp, secret chiffré) et codes de secours hachés (usage unique).
 
 Le `mfa_token` renvoyé par `/auth/login` est un jeton signé, valable 5 min, qui ne donne accès à rien d'autre
-que `/auth/mfa/verify`.
+que `/auth/mfa/verify`. Il est à usage unique : une fois la vérification réussie, il est refusé.
+
+Contre la force brute (docs/technique/securite-force-brute.md, F1), les codes ratés sont comptés par
+utilisateur (`lockout`, scope `mfa`), quel que soit le jeton ou la session, avec un délai croissant.
 """
 
 from __future__ import annotations
@@ -13,9 +16,11 @@ from typing import Final
 import pyotp
 from django.contrib.auth.hashers import check_password, make_password
 from django.core import signing
+from django.core.cache import cache
 from django.db import transaction
 from django.utils import timezone
 
+from apps.accounts import lockout
 from apps.accounts.models import RecoveryCode, TOTPDevice, User
 from apps.core import crypto
 from apps.core.errors import InvalidCredentials
@@ -27,19 +32,46 @@ RECOVERY_CODE_COUNT: Final = 10
 VALID_WINDOW: Final = 1  # ±30 s de dérive d'horloge
 
 
+LOCKOUT_SCOPE: Final = "mfa"
+
+
 def issue_mfa_token(user: User) -> str:
-    return signing.dumps({"uid": str(user.pk)}, salt=MFA_TOKEN_SALT)
+    return signing.dumps({"uid": str(user.pk), "jti": secrets.token_urlsafe(16)}, salt=MFA_TOKEN_SALT)
 
 
-def user_from_mfa_token(token: str) -> User:
+def _load_mfa_token(token: str) -> dict[str, str] | None:
     try:
         data = signing.loads(token, salt=MFA_TOKEN_SALT, max_age=MFA_TOKEN_MAX_AGE_S)
     except signing.BadSignature:
-        raise InvalidCredentials() from None
-    user = User.objects.filter(pk=data.get("uid"), is_staff=True).first()
+        return None
+    return data if isinstance(data, dict) else None
+
+
+def _used_key(jti: str) -> str:
+    return f"mfa-token-used:{jti}"
+
+
+def uid_from_mfa_token(token: str) -> str | None:
+    """Identifiant de l'utilisateur d'un jeton valide, sans requête en base (limite de débit par compte)."""
+    data = _load_mfa_token(token)
+    return str(data["uid"]) if data and data.get("uid") else None
+
+
+def user_from_mfa_token(token: str) -> User:
+    data = _load_mfa_token(token)
+    if not data or not data.get("jti") or cache.get(_used_key(data["jti"])):
+        raise InvalidCredentials()
+    user = User.objects.filter(pk=str(data.get("uid", "")), is_staff=True).first()
     if user is None:
         raise InvalidCredentials()
     return user
+
+
+def consume_mfa_token(token: str) -> None:
+    """Marque le jeton comme utilisé. `cache.add` est atomique : deux vérifications simultanées ne passent pas."""
+    data = _load_mfa_token(token)
+    if not data or not data.get("jti") or not cache.add(_used_key(data["jti"]), 1, MFA_TOKEN_MAX_AGE_S):
+        raise InvalidCredentials()
 
 
 def new_secret() -> str:
@@ -103,10 +135,14 @@ def _use_recovery_code(user: User, code: str) -> bool:
 
 @transaction.atomic
 def verify_code(user: User, code: str) -> None:
+    ident = str(user.pk)
+    lockout.check(ident, scope=LOCKOUT_SCOPE)
     device = TOTPDevice.objects.select_for_update().filter(user=user).first()
     if device is None:
         raise InvalidCredentials()
     code = code.strip()
     ok = _verify_totp(device, code) if code.isdigit() and len(code) == 6 else _use_recovery_code(user, code)
     if not ok:
+        lockout.record_failure(ident, scope=LOCKOUT_SCOPE)
         raise InvalidCredentials()
+    lockout.reset(ident, scope=LOCKOUT_SCOPE)

@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Omeo API
-  version: 1.1.6
+  version: 1.2.0
   summary: API unique d'Omeo (mobile, admin, site web).
   license:
     name: Propriétaire, tous droits réservés
@@ -177,10 +177,10 @@ paths:
                 code: { type: string, pattern: "^[0-9A-Za-z-]{6,12}$" }
       responses:
         "200":
-          description: Connecté
+          description: Connecté (staff uniquement ; un compte staff n'a pas forcément de profil, donc pas de `me`)
           content:
             application/json:
-              schema: { $ref: "#/components/schemas/AuthResult" }
+              schema: { $ref: "#/components/schemas/StaffAuthResult" }
         "400": { $ref: "#/components/responses/ValidationError" }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "429": { $ref: "#/components/responses/RateLimited" }
@@ -496,6 +496,51 @@ paths:
                     provider: { type: string, enum: [google, apple] }
                     email: { type: [string, "null"] }
         "401": { $ref: "#/components/responses/Unauthorized" }
+    post:
+      tags: [account]
+      operationId: linkSocialAccount
+      summary: Lie un compte Google ou Apple au compte connecté
+      description: |
+        Vérifie l'`id_token` auprès du fournisseur. 409 `social_already_linked` si ce fournisseur est déjà lié
+        à ce compte, 409 `social_in_use` si l'identité appartient à un autre compte Omeo.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [provider, id_token]
+              properties:
+                provider: { type: string, enum: [google, apple] }
+                id_token: { type: string }
+                nonce: { type: string, description: Apple }
+      responses:
+        "201":
+          description: Lié
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [provider, email]
+                properties:
+                  provider: { type: string, enum: [google, apple] }
+                  email: { type: [string, "null"] }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "409": { $ref: "#/components/responses/Conflict" }
+        "422": { $ref: "#/components/responses/ValidationError" }
+  /me/social-accounts/{provider}:
+    delete:
+      tags: [account]
+      operationId: unlinkSocialAccount
+      summary: Délie un compte Google ou Apple
+      description: 409 `last_login_method` si c'est le dernier moyen de connexion (aucun mot de passe et aucun autre compte lié).
+      parameters:
+        - { name: provider, in: path, required: true, schema: { type: string, enum: [google, apple] } }
+      responses:
+        "204": { description: Délié }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
   /me/sessions:
     get:
       tags: [account]
@@ -1491,6 +1536,17 @@ paths:
                   completed: { type: boolean }
                   day: { $ref: "#/components/schemas/DaySummary" }
                   rewards: { $ref: "#/components/schemas/RewardDelta" }
+                  challenge:
+                    description: Challenge actif dont la journée a été validée par cette séance, sinon null
+                    anyOf:
+                      - type: object
+                        required: [id, name, day, validated]
+                        properties:
+                          id: { type: string, format: uuid }
+                          name: { type: string }
+                          day: { type: integer, minimum: 1 }
+                          validated: { type: boolean }
+                      - type: "null"
         "401": { $ref: "#/components/responses/Unauthorized" }
         "422": { $ref: "#/components/responses/ValidationError" }
 
@@ -2329,6 +2385,35 @@ paths:
               schema: { $ref: "#/components/schemas/TicketDetail" }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "404": { $ref: "#/components/responses/NotFound" }
+  /me/tickets/{id}/messages:
+    post:
+      tags: [support]
+      operationId: replyMyTicket
+      summary: Répond au support dans le fil d'une demande
+      description: |
+        Ajoute un message de l'utilisateur et repasse la demande à `open` (y compris si elle était `resolved`).
+        409 `ticket_closed` si la demande est close : il faut en ouvrir une nouvelle.
+      parameters: [{ $ref: "#/components/parameters/Id" }, { $ref: "#/components/parameters/IdempotencyKey" }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [body]
+              properties:
+                body: { type: string, minLength: 1, maxLength: 5000 }
+                attachment_ids: { type: array, items: { type: string, format: uuid }, maxItems: 3 }
+      responses:
+        "201":
+          description: Fil mis à jour
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/TicketDetail" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+        "422": { $ref: "#/components/responses/ValidationError" }
 
   # ───────────────────────────── WEBHOOKS ─────────────────────────────
   /webhooks/google-play:
@@ -3775,6 +3860,11 @@ components:
         me: { $ref: "#/components/schemas/Me" }
         created: { type: boolean }
         invite_code_status: { type: string, enum: [none, valid, invalid] }
+    StaffAuthResult:
+      type: object
+      required: [tokens]
+      properties:
+        tokens: { $ref: "#/components/schemas/Tokens" }
     Targets:
       type: object
       required: [kcal, protein_g, carbs_g, fat_g, fiber_g, salt_max_g, water_ml]
@@ -3941,6 +4031,17 @@ components:
         target_adjusted_by_activity_kcal: { type: integer }
         balance: { anyOf: [{ $ref: "#/components/schemas/Balance" }, { type: "null" }] }
         meals_count: { type: integer }
+        activity: { anyOf: [{ $ref: "#/components/schemas/DayActivity" }, { type: "null" }] }
+    DayActivity:
+      type: object
+      description: Pas du jour et état de la synchronisation santé
+      required: [steps, steps_goal, steps_percent, source, synced_at]
+      properties:
+        steps: { type: integer, minimum: 0 }
+        steps_goal: { type: integer, minimum: 0 }
+        steps_percent: { type: integer, minimum: 0, description: "0-100+ (arrondi API)" }
+        source: { type: [string, "null"], enum: [health_connect, apple_health, manual, null] }
+        synced_at: { type: [string, "null"], format: date-time }
     Balance:
       type: object
       required: [consumed_kcal, burned_kcal, difference_kcal, status]
@@ -3990,6 +4091,23 @@ components:
               kind: { type: string, enum: [verify_email, trial_ending, reaccept_terms, connect_health, quota_low] }
               message: { type: string }
               action: { type: string }
+        getting_started:
+          description: Checklist des premiers jours, null une fois terminée ou passé 7 jours
+          anyOf:
+            - type: object
+              required: [done, total, items]
+              properties:
+                done: { type: integer, minimum: 0 }
+                total: { type: integer, minimum: 1 }
+                items:
+                  type: array
+                  items:
+                    type: object
+                    required: [kind, done]
+                    properties:
+                      kind: { type: string, enum: [profile, first_meal, connect_health, first_water] }
+                      done: { type: boolean }
+            - type: "null"
     DayDetail:
       type: object
       required: [day, meals_by_type, water, message]
@@ -4354,6 +4472,19 @@ components:
               burned_kcal: { type: integer }
         activities: { type: array, items: { $ref: "#/components/schemas/Activity" } }
         recommended_workouts: { type: array, items: { $ref: "#/components/schemas/WorkoutSummary" } }
+        week_summary:
+          description: Moyennes des 7 derniers jours (jours avec au moins un repas), null sans données
+          anyOf:
+            - type: object
+              required: [average_difference_kcal, status, label, average_steps, average_burned_kcal, workouts_count]
+              properties:
+                average_difference_kcal: { type: integer }
+                status: { type: string, enum: [deficit, balanced, surplus] }
+                label: { type: string, description: Texte traduit }
+                average_steps: { type: integer, minimum: 0 }
+                average_burned_kcal: { type: integer, minimum: 0 }
+                workouts_count: { type: integer, minimum: 0 }
+            - type: "null"
     Insight:
       type: object
       required: [id, week_start, message]
@@ -4743,7 +4874,7 @@ components:
         receipt_url: { type: [string, "null"], format: uri }
     ReferralOverview:
       type: object
-      required: [code, share_url, share_message, validated_count, days_earned, days_cap]
+      required: [code, share_url, share_message, validated_count, days_earned, days_cap, days_per_referral, referee_trial_days]
       properties:
         code: { type: string }
         share_url: { type: string, format: uri }
@@ -4752,6 +4883,8 @@ components:
         pending_count: { type: integer }
         days_earned: { type: integer }
         days_cap: { type: integer, examples: [35] }
+        days_per_referral: { type: integer, examples: [7], description: "Jours de Plus gagnés par filleul validé" }
+        referee_trial_days: { type: integer, examples: [7], description: "Durée de l'essai offert au filleul" }
         referees: { type: array, items: { type: object, properties: { first_name: { type: string }, status: { type: string, enum: [pending, validated, rejected] }, date: { type: string, format: date } } } }
 
     # ───────── Notifications / support

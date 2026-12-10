@@ -33,6 +33,10 @@ class ReferralOverview {
 
     required this.daysCap,
 
+    required this.daysPerReferral,
+
+    required this.refereeTrialDays,
+
     this.referees,
   });
 
@@ -57,6 +61,14 @@ class ReferralOverview {
   @JsonKey(name: r'days_cap', required: true, includeIfNull: false)
   final int daysCap;
 
+  /// Jours de Plus gagnés par filleul validé
+  @JsonKey(name: r'days_per_referral', required: true, includeIfNull: false)
+  final int daysPerReferral;
+
+  /// Durée de l'essai offert au filleul
+  @JsonKey(name: r'referee_trial_days', required: true, includeIfNull: false)
+  final int refereeTrialDays;
+
   @JsonKey(name: r'referees', required: false, includeIfNull: false)
   final List<ReferralOverviewRefereesInner>? referees;
 
@@ -71,6 +83,8 @@ class ReferralOverview {
           other.pendingCount == pendingCount &&
           other.daysEarned == daysEarned &&
           other.daysCap == daysCap &&
+          other.daysPerReferral == daysPerReferral &&
+          other.refereeTrialDays == refereeTrialDays &&
           other.referees == referees;
 
   @override
@@ -82,6 +96,8 @@ class ReferralOverview {
       pendingCount.hashCode +
       daysEarned.hashCode +
       daysCap.hashCode +
+      daysPerReferral.hashCode +
+      refereeTrialDays.hashCode +
       referees.hashCode;
 
   factory ReferralOverview.fromJson(Map<String, dynamic> json) =>

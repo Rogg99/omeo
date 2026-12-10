@@ -3,6 +3,7 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:omeo_api/src/model/home_getting_started.dart';
 import 'package:omeo_api/src/model/rewards_summary.dart';
 import 'package:omeo_api/src/model/week_day.dart';
 import 'package:omeo_api/src/model/home_quick_actions_inner.dart';
@@ -50,6 +51,8 @@ class Home {
     this.tip,
 
     this.banners,
+
+    this.gettingStarted,
   });
 
   @JsonKey(name: r'greeting', required: true, includeIfNull: false)
@@ -88,6 +91,9 @@ class Home {
   @JsonKey(name: r'banners', required: false, includeIfNull: false)
   final List<HomeBannersInner>? banners;
 
+  @JsonKey(name: r'getting_started', required: false, includeIfNull: false)
+  final HomeGettingStarted? gettingStarted;
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -103,7 +109,8 @@ class Home {
           other.rewards == rewards &&
           other.insight == insight &&
           other.tip == tip &&
-          other.banners == banners;
+          other.banners == banners &&
+          other.gettingStarted == gettingStarted;
 
   @override
   int get hashCode =>
@@ -118,7 +125,8 @@ class Home {
       rewards.hashCode +
       (insight == null ? 0 : insight.hashCode) +
       (tip == null ? 0 : tip.hashCode) +
-      banners.hashCode;
+      banners.hashCode +
+      (gettingStarted == null ? 0 : gettingStarted.hashCode);
 
   factory Home.fromJson(Map<String, dynamic> json) => _$HomeFromJson(json);
 

@@ -23,6 +23,11 @@ final class ProfileMockRepository implements ProfileRepository {
   static const _sessionsKey = 'profile.sessions';
   static const _marketingKey = 'profile.marketing';
   static const _exportsKey = 'profile.exports';
+  static const _socialKey = 'profile.social';
+
+  List<SocialAccount> get _social =>
+      (_backend.state[_socialKey] ??= socialAccountsFixture())
+          as List<SocialAccount>;
 
   List<Session> get _sessions =>
       (_backend.state[_sessionsKey] ??= sessionsFixture(DateTime.now()))
@@ -131,7 +136,42 @@ final class ProfileMockRepository implements ProfileRepository {
 
   @override
   Future<List<SocialAccount>> listSocialAccounts() =>
-      _backend.call(socialAccountsFixture);
+      _backend.call(() => List.of(_social));
+
+  @override
+  Future<SocialAccount> linkSocialAccount(LinkSocialAccountRequest request) =>
+      _backend.call(() {
+        if (_social.any((a) => a.provider.value == request.provider.value)) {
+          throw const ProblemFailure(
+            status: 409,
+            code: ProblemCodes.socialAlreadyLinked,
+          );
+        }
+        final account = SocialAccount.fromJson({
+          'provider': request.provider.value,
+          'email': 'awa.diallo@${request.provider.value}.example',
+        });
+        _social.add(account);
+        return account;
+      });
+
+  @override
+  Future<void> unlinkSocialAccount(
+    LinkSocialAccountRequestProviderEnum provider,
+  ) => _backend.call(() {
+    final hasPassword = currentMockMe(_backend).hasPassword ?? true;
+    final linked = _social.where((a) => a.provider.value == provider.value);
+    if (linked.isEmpty) {
+      throw const ProblemFailure(status: 404, code: 'not_found');
+    }
+    if (!hasPassword && _social.length == 1) {
+      throw const ProblemFailure(
+        status: 409,
+        code: ProblemCodes.lastLoginMethod,
+      );
+    }
+    _social.removeWhere((a) => a.provider.value == provider.value);
+  });
 
   @override
   Future<List<Session>> listSessions() =>

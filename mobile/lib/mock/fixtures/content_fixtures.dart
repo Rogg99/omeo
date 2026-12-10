@@ -1,4 +1,5 @@
 import 'package:omeo/mock/fixtures/meals_fixtures.dart' show ndoleRecipeId;
+import 'package:omeo/mock/fixtures/mock_media.dart';
 import 'package:omeo_api/omeo_api.dart';
 
 /// Recettes, plantes et conseils des maquettes (07-contenus.js). Les apports
@@ -14,12 +15,6 @@ const saladeFonioRecipeId = '3c4d5e6f-0004-4000-8000-000000000005';
 const baobabId = '4d5e6f70-0005-4000-8000-000000000001';
 const moringaId = '4d5e6f70-0005-4000-8000-000000000002';
 const bissapId = '4d5e6f70-0005-4000-8000-000000000003';
-
-const _media = 'https://media.mock.omeo';
-
-Map<String, Object?> _image(String name) => {
-  'url': '$_media/content/$name.jpg',
-};
 
 typedef _Recipe = ({
   String id,
@@ -99,7 +94,7 @@ Map<String, Object?> _recipeSummary(
   'id': r.id,
   'name': r.name,
   'country': r.country,
-  'image': _image(r.photo),
+  'image': mockPhoto(r.photo),
   'total_minutes': r.minutes,
   'difficulty': r.difficulty,
   'kcal_per_serving': r.kcal,
@@ -242,7 +237,7 @@ Map<String, Object?> _plantSummary(_Plant p, {required bool favorite}) => {
   'id': p.id,
   'common_name': p.name,
   'scientific_name': p.scientific,
-  'image': _image(p.photo),
+  'image': mockPhoto(p.photo),
   'tags': p.tags,
   'is_favorite': favorite,
 };

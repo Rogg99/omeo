@@ -301,9 +301,17 @@ class QuickAddSection extends StatelessWidget {
 
 /// Balance du jour : mangé, dépensé, écart (valeurs de l'API).
 class BalanceSection extends StatelessWidget {
-  const BalanceSection({required this.balance, this.onDetails, super.key});
+  const BalanceSection({
+    required this.balance,
+    this.activity,
+    this.onDetails,
+    super.key,
+  });
 
   final Balance balance;
+
+  /// Pas du jour et synchro santé, affichés sous la balance.
+  final DayActivity? activity;
   final VoidCallback? onDetails;
 
   @override
@@ -334,29 +342,38 @@ class BalanceSection extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: OmeoCard(
-            child: Row(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Expanded(
-                  child: cell(
-                    l.appHomeEaten,
-                    context.number(balance.consumedKcal),
-                  ),
+                Row(
+                  children: [
+                    Expanded(
+                      child: cell(
+                        l.appHomeEaten,
+                        context.number(balance.consumedKcal),
+                      ),
+                    ),
+                    Expanded(
+                      child: cell(
+                        l.appHomeBurned,
+                        context.number(balance.burnedKcal),
+                      ),
+                    ),
+                    Expanded(
+                      child: cell(
+                        l.appHomeDifference,
+                        context.signedNumber(balance.differenceKcal),
+                        color: balance.status == BalanceStatusEnum.surplus
+                            ? t.accentText
+                            : t.primaryText,
+                      ),
+                    ),
+                  ],
                 ),
-                Expanded(
-                  child: cell(
-                    l.appHomeBurned,
-                    context.number(balance.burnedKcal),
-                  ),
-                ),
-                Expanded(
-                  child: cell(
-                    l.appHomeDifference,
-                    context.signedNumber(balance.differenceKcal),
-                    color: balance.status == BalanceStatusEnum.surplus
-                        ? t.accentText
-                        : t.primaryText,
-                  ),
-                ),
+                if (activity != null) ...[
+                  const SizedBox(height: OmeoTokens.space4),
+                  DayActivityRow(activity: activity!),
+                ],
               ],
             ),
           ),
@@ -793,6 +810,158 @@ class FirstPhotoCard extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// Checklist « Pour bien démarrer » des premiers jours (HOM-02). Liste et
+/// décompte viennent de l'API ; une étape faite est barrée, les autres
+/// ouvrent l'action correspondante quand elle existe.
+class GettingStartedSection extends StatelessWidget {
+  const GettingStartedSection({
+    required this.checklist,
+    this.onItem,
+    super.key,
+  });
+
+  final HomeGettingStarted checklist;
+  final ValueChanged<HomeGettingStartedItemsInnerKindEnum>? onItem;
+
+  static const Map<HomeGettingStartedItemsInnerKindEnum, OmeoIcons> _icons = {
+    HomeGettingStartedItemsInnerKindEnum.profile: OmeoIcons.user,
+    HomeGettingStartedItemsInnerKindEnum.firstMeal: OmeoIcons.camera,
+    HomeGettingStartedItemsInnerKindEnum.connectHealth: OmeoIcons.heart,
+    HomeGettingStartedItemsInnerKindEnum.firstWater: OmeoIcons.drop,
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final ios = Theme.of(context).platform == TargetPlatform.iOS;
+
+    String label(HomeGettingStartedItemsInnerKindEnum kind) =>
+        kind == HomeGettingStartedItemsInnerKindEnum.connectHealth
+        ? l.appHomeGettingStartedHealth(ios ? 'ios' : 'android')
+        : l.appHomeGettingStartedItem(kind.value);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SectionTitle(
+          l.appHomeGettingStartedTitle,
+          trailingText: l.appHomeGettingStartedCount(
+            checklist.done,
+            checklist.total,
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          child: OmeoList(
+            children: [
+              for (final item in checklist.items)
+                if (item.done)
+                  Semantics(
+                    label: l.appHomeGettingStartedDone(label(item.kind)),
+                    excludeSemantics: true,
+                    child: OmeoListTile(
+                      leading: const SelectionMark(
+                        selected: true,
+                        square: false,
+                      ),
+                      title: label(item.kind),
+                      showChevron: false,
+                    ),
+                  )
+                else
+                  OmeoListTile(
+                    icon: _icons[item.kind],
+                    title: label(item.kind),
+                    showChevron: onItem != null,
+                    onTap: onItem == null ? null : () => onItem!(item.kind),
+                  ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// Pas du jour et état de la synchronisation santé, sous la balance (HOM-01).
+class DayActivityRow extends StatelessWidget {
+  const DayActivityRow({required this.activity, super.key});
+
+  final DayActivity activity;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final t = context.omeo;
+    final text = Theme.of(context).textTheme;
+    final source = activity.source_;
+    final synced = activity.syncedAt;
+    final imported = source != null && source != DayActivitySource_Enum.manual;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          children: [
+            const BadgeIcon(
+              OmeoIcons.footprints,
+              tone: OmeoTone.info,
+              size: BadgeSize.small,
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          l.appHomeSteps(activity.steps),
+                          style: text.titleSmall,
+                        ),
+                      ),
+                      Text(
+                        l.appHomeStepsGoal(activity.stepsGoal),
+                        style: text.bodySmall?.copyWith(color: t.text3),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 4),
+                  OmeoBar(
+                    progress: _fraction(activity.stepsPercent).clamp(0, 1),
+                    color: t.info,
+                    thickness: BarThickness.thin,
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+        if (imported && synced != null) ...[
+          const SizedBox(height: OmeoTokens.space3),
+          Row(
+            children: [
+              OmeoIcon(OmeoIcons.sync, size: 16, color: t.text3),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Text(
+                  l.appActivitySynced(
+                    source.value,
+                    MaterialLocalizations.of(
+                      context,
+                    ).formatTimeOfDay(TimeOfDay.fromDateTime(synced.toLocal())),
+                  ),
+                  style: text.labelSmall?.copyWith(color: t.text3),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ],
     );
   }
 }

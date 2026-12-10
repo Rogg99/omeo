@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:omeo/core/api/api_failure.dart';
 import 'package:omeo/core/l10n/error_messages.dart';
 import 'package:omeo/core/l10n/gen/app_localizations.dart';
 import 'package:omeo/core/theme/omeo_theme.dart';
@@ -85,45 +86,140 @@ class AccountScreen extends ConsumerWidget {
   }
 }
 
-/// Google et Apple : liés ou non. Lier et délier attendent un changement
-/// de contrat (contracts/CHANGES.md).
-class _SocialAccounts extends StatelessWidget {
+/// Google et Apple : liés ou non, avec Lier (si l'appareil sait ouvrir le
+/// fournisseur) et Délier (après confirmation).
+class _SocialAccounts extends ConsumerWidget {
   const _SocialAccounts({required this.accounts});
 
   final List<SocialAccount> accounts;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
+    final t = context.omeo;
+    final linker = ref.read(socialLinkerProvider.notifier);
+    final busy = ref.watch(socialLinkerProvider).isLoading;
+    final available = linker.available;
+
+    String name(LinkSocialAccountRequestProviderEnum p) =>
+        p == LinkSocialAccountRequestProviderEnum.google
+        ? l.appProfileProviderGoogle
+        : l.appProfileProviderApple;
+
+    String failure(Object error, String provider) => switch (error) {
+      ProblemFailure(code: ProblemCodes.socialAlreadyLinked) =>
+        l.appProfileSocialAlreadyLinked,
+      ProblemFailure(code: ProblemCodes.socialInUse) => l.appProfileSocialInUse(
+        provider,
+      ),
+      ProblemFailure(code: ProblemCodes.lastLoginMethod) =>
+        l.appProfileLastLoginMethod,
+      _ => failureMessage(l, error),
+    };
+
+    Future<void> link(LinkSocialAccountRequestProviderEnum p) async {
+      final account = await linker.link(p);
+      if (!context.mounted) return;
+      final error = ref.read(socialLinkerProvider).error;
+      if (error != null) {
+        showOmeoToast(context, failure(error, name(p)));
+      } else if (account != null) {
+        showOmeoToast(context, l.appProfileLinkedDone(name(p)));
+      }
+    }
+
+    Future<void> unlink(LinkSocialAccountRequestProviderEnum p) async {
+      final confirmed = await showUnlinkSheet(context, provider: name(p));
+      if (confirmed != true || !context.mounted) return;
+      final ok = await linker.unlink(p);
+      if (!context.mounted) return;
+      showOmeoToast(
+        context,
+        ok
+            ? l.appProfileUnlinkedDone(name(p))
+            : failure(ref.read(socialLinkerProvider).error!, name(p)),
+      );
+    }
+
     return OmeoList(
       children: [
-        for (final provider
-            in ListSocialAccounts200ResponseInnerProviderEnum.values)
+        for (final provider in LinkSocialAccountRequestProviderEnum.values)
           Builder(
             builder: (context) {
               final linked = accounts
-                  .where((a) => a.provider == provider)
+                  .where((a) => a.provider.value == provider.value)
                   .firstOrNull;
+              final Widget? action;
+              if (linked != null) {
+                action = TextButton(
+                  style: TextButton.styleFrom(foregroundColor: t.danger),
+                  onPressed: busy ? null : () => unawaited(unlink(provider)),
+                  child: Semantics(
+                    label: l.appProfileUnlinkLabel(name(provider)),
+                    excludeSemantics: true,
+                    child: Text(l.appProfileUnlink),
+                  ),
+                );
+              } else if (available.contains(provider)) {
+                action = TextButton(
+                  onPressed: busy ? null : () => unawaited(link(provider)),
+                  child: Semantics(
+                    label: l.appProfileLinkLabel(name(provider)),
+                    excludeSemantics: true,
+                    child: Text(l.appProfileLink),
+                  ),
+                );
+              } else {
+                action = null;
+              }
               return OmeoListTile(
                 icon: OmeoIcons.link,
                 iconTone: OmeoTone.neutral,
-                title:
-                    provider ==
-                        ListSocialAccounts200ResponseInnerProviderEnum.google
-                    ? l.appProfileProviderGoogle
-                    : l.appProfileProviderApple,
+                title: name(provider),
                 subtitle: linked == null
                     ? l.appProfileNotLinked
                     : linked.email == null
                     ? l.appProfileLinked
                     : l.appProfileLinkedEmail(linked.email!),
                 showChevron: false,
+                trailing: action,
               );
             },
           ),
       ],
     );
   }
+}
+
+/// Confirmation avant de délier : `true` si l'utilisateur confirme.
+Future<bool?> showUnlinkSheet(
+  BuildContext context, {
+  required String provider,
+}) {
+  final l = AppLocalizations.of(context);
+  return showOmeoSheet<bool>(
+    context: context,
+    title: l.appProfileUnlinkTitle(provider),
+    closeLabel: l.commonActionClose,
+    builder: (sheetContext) => Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(l.appProfileUnlinkBody(provider)),
+        const SizedBox(height: OmeoTokens.space5),
+        OmeoButton(
+          label: l.appProfileUnlink,
+          variant: OmeoButtonVariant.danger,
+          onPressed: () => Navigator.of(sheetContext).pop(true),
+        ),
+        const SizedBox(height: OmeoTokens.space2),
+        OmeoButton(
+          label: l.commonActionCancel,
+          variant: OmeoButtonVariant.ghost,
+          onPressed: () => Navigator.of(sheetContext).pop(false),
+        ),
+      ],
+    ),
+  );
 }
 
 class _Sessions extends ConsumerWidget {

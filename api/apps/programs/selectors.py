@@ -13,8 +13,10 @@ from apps.core.models import ContentStatus
 from apps.programs.models import (
     Challenge,
     ChallengeDay,
+    ChallengeDayStatus,
     ChallengeParticipation,
     Enrollment,
+    ParticipationStatus,
     Program,
     ProgramDay,
     ProgramTask,
@@ -111,3 +113,14 @@ def participations_for_home(*, user: Any, today: date) -> list[ChallengeParticip
         )
         .order_by("started_on")
     )
+
+
+def successful_challenge_days(*, user: Any, day: date) -> dict[Any, ChallengeDay]:
+    """Journées réussies à `day` des challenges actifs, par participation (pour repérer celles qu'une action valide)."""
+    rows = ChallengeDay.objects.filter(
+        participation__user=user,
+        participation__status=ParticipationStatus.ACTIVE,
+        date=day,
+        status=ChallengeDayStatus.SUCCESS,
+    ).select_related("participation__challenge")
+    return {row.participation_id: row for row in rows}

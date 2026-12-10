@@ -47,6 +47,7 @@
 - [Modèle de données](technique/modele-donnees.md)
 - [Scan des repas](technique/foodscan.md) : moteur IA orienté par le pays et les avis validés (`apps/foodscan`)
 - [Contrôle d'accès](technique/controle-acces.md) : permissions, step-up, validation à quatre yeux, droits Plus
+- [Protection contre la force brute](technique/securite-force-brute.md) : limites de débit, blocage, OTP, failles connues et correctifs
 - [Seeders](technique/seeders.md) : données de référence, catalogue d'aliments, données de démo
 - [Design tokens](technique/design-tokens.md) et [traductions](technique/i18n.md) : sources uniques dans [shared/](../shared/)
 - Contrat d'API : [contracts/openapi.yaml](../contracts/openapi.yaml)

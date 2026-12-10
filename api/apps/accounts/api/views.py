@@ -26,7 +26,7 @@ from apps.core.throttles import (
     PublicReadThrottle,
     RegisterThrottle,
 )
-from apps.core.views import AppAPIView, PublicAPIView, request_meta, validated
+from apps.core.views import AppAPIView, PublicAPIView, authenticated_user, request_meta, validated
 from apps.meals.services import create_upload
 
 
@@ -132,7 +132,8 @@ class MfaVerifyView(PublicAPIView):
         outcome = services.verify_mfa(
             mfa_token=data["mfa_token"], code=data["code"], device=data.get("device"), meta=request_meta(request)
         )
-        return Response(_auth_result(outcome))
+        # Pas de `me` : un compte staff (invitation, init_staff, create_superadmin) n'a pas de profil.
+        return Response({"tokens": s.tokens_out(outcome.tokens)})
 
 
 class MfaStepUpView(AppAPIView):
@@ -280,6 +281,24 @@ class SocialAccountsView(AppAPIView):
     def get(self, request: Request) -> Response:
         accounts = request.user.social_accounts.order_by("provider")  # type: ignore[union-attr]
         return Response([{"provider": a.provider, "email": a.email or None} for a in accounts])
+
+    @extend_schema(operation_id="linkSocialAccount", request=s.SocialLinkSerializer)
+    def post(self, request: Request) -> Response:
+        data = validated(s.SocialLinkSerializer, request.data)
+        account = services.link_social_account(
+            user=authenticated_user(request),
+            provider=data["provider"],
+            id_token=data["id_token"],
+            nonce=data.get("nonce"),
+        )
+        return Response({"provider": account.provider, "email": account.email or None}, status=status.HTTP_201_CREATED)
+
+
+class SocialAccountDetailView(AppAPIView):
+    @extend_schema(operation_id="unlinkSocialAccount")
+    def delete(self, request: Request, provider: str) -> Response:
+        services.unlink_social_account(user=authenticated_user(request), provider=provider)
+        return Response(status=status.HTTP_204_NO_CONTENT)
 
 
 class SessionsView(AppAPIView):

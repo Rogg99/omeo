@@ -125,7 +125,12 @@ class OmeoTextField extends StatelessWidget {
             hintText: hint,
             prefixIcon: icon == null
                 ? null
-                : OmeoIcon(icon!, size: 20, color: t.text3),
+                // Centrée : sinon la zone de 48 dp du préfixe étire le SVG.
+                : Center(
+                    widthFactor: 1,
+                    heightFactor: 1,
+                    child: OmeoIcon(icon!, size: 20, color: t.text3),
+                  ),
             suffixIcon: trailing,
             suffixText: unit,
             suffixStyle: big

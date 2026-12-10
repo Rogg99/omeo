@@ -15,7 +15,7 @@ import { pageMetadata } from "@/lib/seo";
 import source from "@/server/data/source";
 import { env, siteOrigin } from "@/server/env";
 
-import { accent, arabic, body, display } from "../fonts";
+import { arabic, body, display } from "../fonts";
 
 /**
  * Mise en page racine, par langue. La CSP à nonce impose un rendu à la requête : la page attend le
@@ -72,11 +72,13 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
     web: { error: (messages.web as Record<string, unknown>).error },
     common: { action: (messages.common as Record<string, unknown>).action },
   } as typeof messages;
-  const fonts = [display.variable, body.variable, accent.variable, locale === "ar" ? arabic.variable : ""].join(" ");
+  const fonts = [display.variable, body.variable, locale === "ar" ? arabic.variable : ""].join(" ");
   const analytics = env.ANALYTICS_PROVIDER === "none" ? undefined : env.ANALYTICS_PROVIDER;
 
   return (
-    <html lang={locale} dir={direction(locale)} className={fonts}>
+    // Extensions de navigateur (émulateurs, traducteurs) : elles ajoutent des attributs à <html>
+    // avant l'hydratation. Ne masque que les attributs de cette balise, pas ceux des enfants.
+    <html lang={locale} dir={direction(locale)} className={fonts} suppressHydrationWarning>
       <body>
         <NextIntlClientProvider messages={clientMessages}>
           <a className="skip" href="#main">

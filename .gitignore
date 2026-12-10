@@ -39,3 +39,5 @@ next-env.d.ts
 # --- Shared (tokens, i18n) ---
 shared/node_modules/
 shared/.build/
+
+foodscanner/

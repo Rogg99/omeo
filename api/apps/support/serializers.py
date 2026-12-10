@@ -21,6 +21,11 @@ class TicketInputSerializer(serializers.Serializer[Any]):
     meta = serializers.DictField(child=serializers.CharField(max_length=80), required=False, default=dict)
 
 
+class TicketReplySerializer(serializers.Serializer[Any]):
+    body = serializers.CharField(min_length=1, max_length=5000)
+    attachment_ids = serializers.ListField(child=serializers.UUIDField(), max_length=3, required=False, default=list)
+
+
 def export_out(export: DataExport) -> dict[str, Any]:
     return {
         "id": export.id,

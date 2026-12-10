@@ -46,6 +46,7 @@ SAMPLE_PATH_VALUES: dict[str, str] = {
     "token": "token-sample",
     "action": "schedule",
     "kind": "terms",
+    "provider": "google",
 }
 INTERNAL_ROUTES = {"/api/v1/health", "/api/v1/schema/", "/api/v1/docs/"}
 

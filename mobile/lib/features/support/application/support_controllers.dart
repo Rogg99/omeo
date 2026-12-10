@@ -123,3 +123,32 @@ class TicketSender extends AsyncNotifier<void> {
 
 final AsyncNotifierProvider<TicketSender, void> ticketSenderProvider =
     AsyncNotifierProvider(TicketSender.new);
+
+/// Réponse dans le fil d'une demande (SUP-04). La clé d'idempotence est
+/// gardée jusqu'au succès : un nouvel essai ne double pas le message.
+class TicketReplier extends AsyncNotifier<void> {
+  static const _uuid = Uuid();
+
+  String _key = _uuid.v4();
+
+  @override
+  void build() {}
+
+  /// `true` si la réponse est partie ; le fil est alors rechargé.
+  Future<bool> reply(String ticketId, String body) async {
+    state = const AsyncLoading();
+    state = await AsyncValue.guard(() async {
+      await _repo(
+        ref,
+      ).replyToTicket(ticketId, body.trim(), idempotencyKey: _key);
+      _key = _uuid.v4();
+      ref
+        ..invalidate(ticketProvider(ticketId))
+        ..invalidate(ticketsProvider);
+    });
+    return !state.hasError;
+  }
+}
+
+final AsyncNotifierProvider<TicketReplier, void> ticketReplierProvider =
+    AsyncNotifierProvider(TicketReplier.new);

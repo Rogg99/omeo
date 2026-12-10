@@ -157,6 +157,19 @@ void main() {
     expect(find.text('Répondu'), findsOne);
     expect(find.textContaining('Bonjour Awa'), findsOne);
     expect(find.textContaining('Autorisation « Pas » retirée'), findsNothing);
-    expect(find.textContaining("Pour répondre, utilise l'email"), findsOne);
+
+    await tester.enterText(
+      find.byType(TextField),
+      'Toujours le même souci après la mise à jour.',
+    );
+    await tester.pump();
+    await tester.tap(find.text('Envoyer'));
+    await tester.pumpAndSettle();
+    expect(find.text('Réponse envoyée'), findsOne);
+    expect(
+      find.textContaining('Toujours le même souci après la mise à jour.'),
+      findsOne,
+    );
+    expect(find.text('En cours'), findsOne);
   });
 }

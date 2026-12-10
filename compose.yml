@@ -49,37 +49,42 @@ services:
 
   admin:
     <<: *next
+    # Build de production (next build + serveur standalone), branché sur l'API réelle.
+    # Secrets (SESSION_SECRET) : admin/.env. Après une modification : docker compose up -d --build admin
+    env_file:
+      - path: ./admin/.env
+        required: false
+    environment:
+      API_URL_INTERNAL: http://api:8000
+      DATA_SOURCE: api
+      ADMIN_URL: http://admin.localhost
     build:
       context: ./admin
       dockerfile: ../docker/next.Dockerfile
-      target: dev
+      target: prod
     ports:
       - "3001:3000"  # accès direct, sans nginx
-    volumes:
-      - ./admin:/app
-      - /app/node_modules
-      - /app/.next
+    depends_on: [api]
 
   web:
     <<: *next
-    # Variables du site : web/.env (modèle : web/.env.example). Sans fichier, mode mock.
+    # Build de production (next build + serveur standalone), branché sur l'API réelle.
+    # Secrets (REVALIDATE_SECRET identique à l'API, TURNSTILE_SITE_KEY) : web/.env, modèle web/.env.example.
+    # Après une modification du site : docker compose up -d --build web
     env_file:
       - path: ./web/.env
         required: false
     environment:
       API_URL_INTERNAL: http://api:8000
-      DATA_SOURCE: ${WEB_DATA_SOURCE:-mock}
+      DATA_SOURCE: api
       SITE_URL: http://localhost
     build:
       context: ./web
       dockerfile: ../docker/next.Dockerfile
-      target: dev
+      target: prod
     ports:
       - "3000:3000"  # accès direct, sans nginx
-    volumes:
-      - ./web:/app
-      - /app/node_modules
-      - /app/.next
+    depends_on: [api]
 
   db:
     image: postgres:17

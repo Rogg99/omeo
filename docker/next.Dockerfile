@@ -3,7 +3,14 @@ FROM node:22-alpine AS base
 RUN corepack enable
 WORKDIR /app
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml* ./
-RUN pnpm install --frozen-lockfile
+# Caches pnpm (métadonnées du registre + store) gardés entre les builds :
+# la vérification supply-chain de pnpm 11 interroge le registre pour chaque paquet.
+# Réseau lent : délais et tentatives plus généreux que les défauts de pnpm.
+ENV pnpm_config_fetch_timeout=1800000 \
+    pnpm_config_fetch_retries=5
+RUN --mount=type=cache,id=pnpm-cache,target=/root/.cache/pnpm \
+    --mount=type=cache,id=pnpm-store,target=/root/.local/share/pnpm/store \
+    pnpm install --frozen-lockfile
 
 # --- Dev : code monté en volume, hot reload ---
 FROM base AS dev

@@ -174,10 +174,10 @@ paths:
                 code: { type: string, pattern: "^[0-9A-Za-z-]{6,12}$" }
       responses:
         "200":
-          description: Connecté
+          description: Connecté (staff uniquement ; un compte staff n'a pas forcément de profil, donc pas de `me`)
           content:
             application/json:
-              schema: { $ref: "#/components/schemas/AuthResult" }
+              schema: { $ref: "#/components/schemas/StaffAuthResult" }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "429": { $ref: "#/components/responses/RateLimited" }
   /auth/mfa/step-up:
@@ -3725,6 +3725,11 @@ components:
         me: { $ref: "#/components/schemas/Me" }
         created: { type: boolean }
         invite_code_status: { type: string, enum: [none, valid, invalid] }
+    StaffAuthResult:
+      type: object
+      required: [tokens]
+      properties:
+        tokens: { $ref: "#/components/schemas/Tokens" }
     Targets:
       type: object
       required: [kcal, protein_g, carbs_g, fat_g, fiber_g, salt_max_g, water_ml]

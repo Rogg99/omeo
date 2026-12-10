@@ -2815,6 +2815,9 @@ export interface components {
             /** @enum {string} */
             invite_code_status?: "none" | "valid" | "invalid";
         };
+        StaffAuthResult: {
+            tokens: components["schemas"]["Tokens"];
+        };
         Targets: {
             kcal: number;
             protein_g: number;
@@ -4698,13 +4701,13 @@ export interface operations {
             };
         };
         responses: {
-            /** @description Connecté */
+            /** @description Connecté (staff uniquement ; un compte staff n'a pas forcément de profil, donc pas de `me`) */
             200: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["AuthResult"];
+                    "application/json": components["schemas"]["StaffAuthResult"];
                 };
             };
             401: components["responses"]["Unauthorized"];

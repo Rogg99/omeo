@@ -132,7 +132,8 @@ class MfaVerifyView(PublicAPIView):
         outcome = services.verify_mfa(
             mfa_token=data["mfa_token"], code=data["code"], device=data.get("device"), meta=request_meta(request)
         )
-        return Response(_auth_result(outcome))
+        # Pas de `me` : un compte staff (invitation, init_staff, create_superadmin) n'a pas de profil.
+        return Response({"tokens": s.tokens_out(outcome.tokens)})
 
 
 class MfaStepUpView(AppAPIView):

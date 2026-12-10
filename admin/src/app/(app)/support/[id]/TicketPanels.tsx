@@ -25,7 +25,15 @@ type TicketInfo = {
 };
 
 /** Réglages de la demande : chaque changement est enregistré aussitôt (et journalisé par l'API). */
-export function TicketSettings({ ticket, canEdit, meta }: { ticket: TicketInfo; canEdit: boolean; meta?: Record<string, unknown> }) {
+export function TicketSettings({
+  ticket,
+  canEdit,
+  meta,
+}: {
+  ticket: TicketInfo;
+  canEdit: boolean;
+  meta?: Record<string, unknown>;
+}) {
   const t = useTranslations("admin.support");
   const { staff } = useStaff();
   const { run, busy } = useAction(updateTicket);
@@ -41,7 +49,12 @@ export function TicketSettings({ ticket, canEdit, meta }: { ticket: TicketInfo; 
       <div className="stack">
         <div className="f">
           <label htmlFor="ticket-status">{t("col_status")}</label>
-          <select id="ticket-status" disabled={!canEdit || busy} value={ticket.status} onChange={(e) => save({ status: e.target.value })}>
+          <select
+            id="ticket-status"
+            disabled={!canEdit || busy}
+            value={ticket.status}
+            onChange={(e) => save({ status: e.target.value })}
+          >
             {TICKET_STATUSES.map((s) => (
               <option key={s} value={s}>
                 {t(`status_${s}`)}
@@ -51,7 +64,12 @@ export function TicketSettings({ ticket, canEdit, meta }: { ticket: TicketInfo; 
         </div>
         <div className="f">
           <label htmlFor="ticket-priority">{t("col_priority")}</label>
-          <select id="ticket-priority" disabled={!canEdit || busy} value={ticket.priority ?? "normal"} onChange={(e) => save({ priority: e.target.value })}>
+          <select
+            id="ticket-priority"
+            disabled={!canEdit || busy}
+            value={ticket.priority ?? "normal"}
+            onChange={(e) => save({ priority: e.target.value })}
+          >
             {PRIORITIES.map((p) => (
               <option key={p} value={p}>
                 {t(`priority_${p}`)}
@@ -61,7 +79,12 @@ export function TicketSettings({ ticket, canEdit, meta }: { ticket: TicketInfo; 
         </div>
         <div className="f">
           <label htmlFor="ticket-category">{t("col_category")}</label>
-          <select id="ticket-category" disabled={!canEdit || busy} value={ticket.category ?? ""} onChange={(e) => save({ category: e.target.value })}>
+          <select
+            id="ticket-category"
+            disabled={!canEdit || busy}
+            value={ticket.category ?? ""}
+            onChange={(e) => save({ category: e.target.value })}
+          >
             {ticket.category ? null : <option value="">—</option>}
             {TICKET_CATEGORIES.map((c) => (
               <option key={c} value={c}>
@@ -75,12 +98,22 @@ export function TicketSettings({ ticket, canEdit, meta }: { ticket: TicketInfo; 
           <div className="row">
             <span className="grow">{ticket.assignee ?? <span className="faint">{t("unassigned")}</span>}</span>
             {canEdit && !mine ? (
-              <button type="button" className="btn sm ghost" disabled={busy} onClick={() => save({ assignee_id: staff.id })}>
+              <button
+                type="button"
+                className="btn sm ghost"
+                disabled={busy}
+                onClick={() => save({ assignee_id: staff.id })}
+              >
                 {t("assign_me")}
               </button>
             ) : null}
             {canEdit && ticket.assignee ? (
-              <button type="button" className="btn sm ghost" disabled={busy} onClick={() => save({ assignee_id: null })}>
+              <button
+                type="button"
+                className="btn sm ghost"
+                disabled={busy}
+                onClick={() => save({ assignee_id: null })}
+              >
                 {t("unassign")}
               </button>
             ) : null}
@@ -111,7 +144,13 @@ export function ReplyBox({ ticketId, status, templates }: { ticketId: string; st
 
   async function send(setStatus?: Status) {
     const result = await run(
-      { id: ticketId, kind, body, ...(templateId ? { template_id: templateId } : {}), ...(setStatus ? { set_status: setStatus } : {}) },
+      {
+        id: ticketId,
+        kind,
+        body,
+        ...(templateId ? { template_id: templateId } : {}),
+        ...(setStatus ? { set_status: setStatus } : {}),
+      },
       { success: kind === "reply" ? t("reply_sent") : t("note_added") },
     );
     if (result.ok) {
@@ -124,7 +163,14 @@ export function ReplyBox({ ticketId, status, templates }: { ticketId: string; st
     <section className="card">
       <div className="tabs" role="tablist" aria-label={t("compose")}>
         {(["reply", "internal_note"] as const).map((k) => (
-          <button key={k} type="button" role="tab" aria-selected={kind === k} className={kind === k ? "on" : undefined} onClick={() => setKind(k)}>
+          <button
+            key={k}
+            type="button"
+            role="tab"
+            aria-selected={kind === k}
+            className={kind === k ? "on" : undefined}
+            onClick={() => setKind(k)}
+          >
             {t(`kind_${k}`)}
           </button>
         ))}
@@ -169,7 +215,12 @@ export function ReplyBox({ ticketId, status, templates }: { ticketId: string; st
           {kind === "reply" ? t("send") : t("add_note")}
         </button>
         {kind === "reply" && status !== "resolved" ? (
-          <button type="button" className="btn primary" disabled={busy || !body.trim()} onClick={() => void send("resolved")}>
+          <button
+            type="button"
+            className="btn primary"
+            disabled={busy || !body.trim()}
+            onClick={() => void send("resolved")}
+          >
             <Icon name="check" />
             {t("send_and_resolve")}
           </button>

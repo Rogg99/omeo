@@ -45,7 +45,7 @@ export default async function TicketPage({ params }: PageProps<"/support/[id]">)
           </span>
         }
       />
-      <div className="grid g-21">
+      <div className="g-21 grid">
         <div className="stack">
           <section className="card" aria-label={t("thread")}>
             <ol className="stack" style={{ listStyle: "none", margin: 0, padding: 0 }}>
@@ -60,7 +60,11 @@ export default async function TicketPage({ params }: PageProps<"/support/[id]">)
                     <span className="faint">
                       {" · "}
                       {formatDateTime(m.created_at)}
-                      {m.direction === "internal_note" ? ` · ${t("internal_note")}` : m.direction === "outbound" ? ` · ${t("sent_reply")}` : ""}
+                      {m.direction === "internal_note"
+                        ? ` · ${t("internal_note")}`
+                        : m.direction === "outbound"
+                          ? ` · ${t("sent_reply")}`
+                          : ""}
                     </span>
                   </div>
                   <p className="mt1" style={{ whiteSpace: "pre-wrap" }}>
@@ -69,7 +73,13 @@ export default async function TicketPage({ params }: PageProps<"/support/[id]">)
                   {m.attachments?.length ? (
                     <div className="row">
                       {m.attachments.map((a, i) => (
-                        <a key={a.url} href={a.url} target="_blank" rel="noreferrer noopener" className="row-link small">
+                        <a
+                          key={a.url}
+                          href={a.url}
+                          target="_blank"
+                          rel="noreferrer noopener"
+                          className="row-link small"
+                        >
                           {t("attachment", { n: i + 1 })}
                         </a>
                       ))}
@@ -82,7 +92,13 @@ export default async function TicketPage({ params }: PageProps<"/support/[id]">)
           {canReply ? <ReplyBox ticketId={ticket.id} status={ticket.status} templates={templates} /> : null}
         </div>
         <TicketSettings
-          ticket={{ id: ticket.id, status: ticket.status, priority: ticket.priority, category: ticket.category, assignee: ticket.assignee ?? null }}
+          ticket={{
+            id: ticket.id,
+            status: ticket.status,
+            priority: ticket.priority,
+            category: ticket.category,
+            assignee: ticket.assignee ?? null,
+          }}
           canEdit={canReply}
           meta={ticket.meta}
         />

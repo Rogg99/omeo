@@ -13,7 +13,17 @@ import { formatRelative } from "@/lib/format";
 
 type Row = components["schemas"]["AdminTicketRow"];
 
-export function TicketsTable({ rows, total, page, pageSize }: { rows: Row[]; total: number; page: number; pageSize: number }) {
+export function TicketsTable({
+  rows,
+  total,
+  page,
+  pageSize,
+}: {
+  rows: Row[];
+  total: number;
+  page: number;
+  pageSize: number;
+}) {
   const t = useTranslations("admin.support");
   const tc = useTranslations("admin.common");
   const columns = useMemo<Column<Row>[]>(
@@ -30,15 +40,27 @@ export function TicketsTable({ rows, total, page, pageSize }: { rows: Row[]; tot
           </div>
         ),
       },
-      { id: "category", header: t("col_category"), cell: ({ row }) => (row.original.category ? t(`cat_${row.original.category}`) : "—") },
+      {
+        id: "category",
+        header: t("col_category"),
+        cell: ({ row }) => (row.original.category ? t(`cat_${row.original.category}`) : "—"),
+      },
       { id: "status", header: t("col_status"), cell: ({ row }) => <TicketStatusTag status={row.original.status} /> },
       {
         id: "priority",
         header: t("col_priority"),
         cell: ({ row }) =>
-          row.original.priority === "high" ? <Tag tone="red">{t("priority_high")}</Tag> : t(`priority_${row.original.priority ?? "normal"}`),
+          row.original.priority === "high" ? (
+            <Tag tone="red">{t("priority_high")}</Tag>
+          ) : (
+            t(`priority_${row.original.priority ?? "normal"}`)
+          ),
       },
-      { id: "assignee", header: t("col_assignee"), cell: ({ row }) => row.original.assignee ?? <span className="faint">{t("unassigned")}</span> },
+      {
+        id: "assignee",
+        header: t("col_assignee"),
+        cell: ({ row }) => row.original.assignee ?? <span className="faint">{t("unassigned")}</span>,
+      },
       { id: "updated_at", header: t("col_updated"), cell: ({ row }) => formatRelative(row.original.updated_at) },
     ],
     [t],
@@ -56,8 +78,18 @@ export function TicketsTable({ rows, total, page, pageSize }: { rows: Row[]; tot
       tools={
         <>
           <SearchFilter label={t("search")} />
-          <SelectFilter label={t("col_status")} param="status" allLabel={tc("all")} options={TICKET_STATUSES.map((v) => ({ value: v, label: t(`status_${v}`) }))} />
-          <SelectFilter label={t("col_category")} param="category" allLabel={tc("all")} options={TICKET_CATEGORIES.map((v) => ({ value: v, label: t(`cat_${v}`) }))} />
+          <SelectFilter
+            label={t("col_status")}
+            param="status"
+            allLabel={tc("all")}
+            options={TICKET_STATUSES.map((v) => ({ value: v, label: t(`status_${v}`) }))}
+          />
+          <SelectFilter
+            label={t("col_category")}
+            param="category"
+            allLabel={tc("all")}
+            options={TICKET_CATEGORIES.map((v) => ({ value: v, label: t(`cat_${v}`) }))}
+          />
           <SelectFilter
             label={t("col_assignee")}
             param="assignee"

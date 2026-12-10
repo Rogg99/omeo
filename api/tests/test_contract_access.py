@@ -62,7 +62,7 @@ class Operation:
 
     @property
     def url(self) -> str:
-        return "/api/v1" + re.sub(r"\{(\w+)\}", lambda m: SAMPLE_PATH_VALUES[m.group(1)], self.path)
+        return "/api/v1" + re.sub(r"\{(\w+)\}", lambda m: SAMPLE_PATH_VALUES[m.group(1)], self.path)  # type: ignore[index]
 
     def __str__(self) -> str:
         return self.operation_id
@@ -181,7 +181,10 @@ ADMIN_OPS = [
     if op.spec.get("x-permission") not in (None, AUTHENTICATED_STAFF) and "<" not in op.spec["x-permission"]
 ]
 ROLE_REFUSALS = [
-    (op, role) for op in ADMIN_OPS for role in Role.values if op.spec["x-permission"] not in ROLE_PERMISSIONS[role]
+    (op, role)
+    for op in ADMIN_OPS
+    for role in Role.values
+    if op.spec["x-permission"] not in ROLE_PERMISSIONS[role]  # type: ignore[index]
 ]
 
 

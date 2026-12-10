@@ -2661,6 +2661,13 @@
         "four_eyes__finance": "Finance",
         "four_eyes__settings": "Réglages"
       }
+    },
+    "translations": {
+      "title": "Traductions",
+      "subtitle": "Part des contenus traduits, par type et par langue.",
+      "col_type": "Type de contenu",
+      "missing": "{count, plural, one {# contenu} other {# contenus}} sur {total} sans cette langue",
+      "legend": "Clique sur une case incomplète pour voir les contenus à traduire. Le français est la langue de référence."
     }
   }
 }

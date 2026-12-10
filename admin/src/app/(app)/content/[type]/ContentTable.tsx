@@ -15,7 +15,19 @@ import { LOCALES } from "@/lib/locales";
 
 type Row = components["schemas"]["AdminContentRow"];
 
-export function ContentTable({ type, rows, total, page, pageSize }: { type: ContentType; rows: Row[]; total: number; page: number; pageSize: number }) {
+export function ContentTable({
+  type,
+  rows,
+  total,
+  page,
+  pageSize,
+}: {
+  type: ContentType;
+  rows: Row[];
+  total: number;
+  page: number;
+  pageSize: number;
+}) {
   const t = useTranslations("admin.content");
   const tc = useTranslations("admin.common");
   const columns = useMemo<Column<Row>[]>(
@@ -27,7 +39,9 @@ export function ContentTable({ type, rows, total, page, pageSize }: { type: Cont
         enableSorting: true,
         cell: ({ row }) => (
           <div className="row">
-            {row.original.thumbnail ? <Image src={row.original.thumbnail.url} alt="" width={48} height={48} className="thumb" unoptimized /> : null}
+            {row.original.thumbnail ? (
+              <Image src={row.original.thumbnail.url} alt="" width={48} height={48} className="thumb" unoptimized />
+            ) : null}
             <Link href={`/content/${type}/${row.original.id}`} className="row-link">
               {row.original.title}
             </Link>
@@ -42,7 +56,12 @@ export function ContentTable({ type, rows, total, page, pageSize }: { type: Cont
           row.original.missing_locales.length === 0 ? (
             <Tag tone="green">{t("translations_complete")}</Tag>
           ) : (
-            <Tag tone="orange">{t("translations_missing", { count: row.original.missing_locales.length, list: row.original.missing_locales.join(", ").toUpperCase() })}</Tag>
+            <Tag tone="orange">
+              {t("translations_missing", {
+                count: row.original.missing_locales.length,
+                list: row.original.missing_locales.join(", ").toUpperCase(),
+              })}
+            </Tag>
           ),
       },
       {
@@ -73,8 +92,18 @@ export function ContentTable({ type, rows, total, page, pageSize }: { type: Cont
       tools={
         <>
           <SearchFilter label={tc("search")} />
-          <SelectFilter label={t("col_status")} param="status" allLabel={tc("all")} options={CONTENT_STATUSES.map((s) => ({ value: s, label: t(`status_${s}`) }))} />
-          <SelectFilter label={t("missing_locale")} param="missing_locale" allLabel={tc("all")} options={LOCALES.map((l) => ({ value: l, label: l.toUpperCase() }))} />
+          <SelectFilter
+            label={t("col_status")}
+            param="status"
+            allLabel={tc("all")}
+            options={CONTENT_STATUSES.map((s) => ({ value: s, label: t(`status_${s}`) }))}
+          />
+          <SelectFilter
+            label={t("missing_locale")}
+            param="missing_locale"
+            allLabel={tc("all")}
+            options={LOCALES.map((l) => ({ value: l, label: l.toUpperCase() }))}
+          />
         </>
       }
     />

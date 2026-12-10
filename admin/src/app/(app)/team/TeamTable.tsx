@@ -192,7 +192,7 @@ export function TeamTable({ members, meId }: { members: Member[]; meId: string }
                     )}
                   </span>
                 </td>
-                <td>{formatRelative(m.last_login_at)}</td>
+                <td suppressHydrationWarning>{formatRelative(m.last_login_at)}</td>
                 <td>
                   <MemberActions member={m} isMe={m.id === meId} />
                 </td>

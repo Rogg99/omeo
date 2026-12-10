@@ -13,7 +13,17 @@ import { formatDate, formatRelative, initials } from "@/lib/format";
 
 type UserRow = components["schemas"]["AdminUserRow"];
 
-export function UsersTable({ rows, total, page, pageSize }: { rows: UserRow[]; total: number; page: number; pageSize: number }) {
+export function UsersTable({
+  rows,
+  total,
+  page,
+  pageSize,
+}: {
+  rows: UserRow[];
+  total: number;
+  page: number;
+  pageSize: number;
+}) {
   const t = useTranslations("admin.users");
   const tc = useTranslations("admin.common");
 
@@ -54,7 +64,7 @@ export function UsersTable({ rows, total, page, pageSize }: { rows: UserRow[]; t
         header: t("col_last_seen"),
         enableSorting: true,
         accessorKey: "last_seen_at",
-        cell: ({ row }) => formatRelative(row.original.last_seen_at),
+        cell: ({ row }) => <span suppressHydrationWarning>{formatRelative(row.original.last_seen_at)}</span>,
       },
     ],
     [t],
@@ -73,9 +83,24 @@ export function UsersTable({ rows, total, page, pageSize }: { rows: UserRow[]; t
       tools={
         <>
           <SearchFilter label={t("search")} />
-          <SelectFilter label={t("col_tier")} param="plan" allLabel={tc("all")} options={TIERS.map((v) => ({ value: v, label: t(`tier_${v}`) }))} />
-          <SelectFilter label={t("col_status")} param="status" allLabel={tc("all")} options={USER_STATUSES.map((v) => ({ value: v, label: t(`status_${v}`) }))} />
-          <SelectFilter label={t("col_country")} param="country" allLabel={tc("all")} options={COUNTRIES.map((c) => ({ value: c, label: c }))} />
+          <SelectFilter
+            label={t("col_tier")}
+            param="plan"
+            allLabel={tc("all")}
+            options={TIERS.map((v) => ({ value: v, label: t(`tier_${v}`) }))}
+          />
+          <SelectFilter
+            label={t("col_status")}
+            param="status"
+            allLabel={tc("all")}
+            options={USER_STATUSES.map((v) => ({ value: v, label: t(`status_${v}`) }))}
+          />
+          <SelectFilter
+            label={t("col_country")}
+            param="country"
+            allLabel={tc("all")}
+            options={COUNTRIES.map((c) => ({ value: c, label: c }))}
+          />
         </>
       }
     />

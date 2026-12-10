@@ -74,7 +74,11 @@ export function FeedbackTable({
           [row.original.country, row.original.locale?.toUpperCase()].filter(Boolean).join(" · ") || "—",
       },
       { id: "status", header: t("col_status"), cell: ({ row }) => <FeedbackStatusTag status={row.original.status} /> },
-      { id: "created_at", header: t("col_created"), cell: ({ row }) => formatRelative(row.original.created_at) },
+      {
+        id: "created_at",
+        header: t("col_created"),
+        cell: ({ row }) => <span suppressHydrationWarning>{formatRelative(row.original.created_at)}</span>,
+      },
     ],
     [t],
   );

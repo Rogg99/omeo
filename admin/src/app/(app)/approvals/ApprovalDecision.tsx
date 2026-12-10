@@ -57,7 +57,12 @@ export function ApprovalDecision({ id, mine }: { id: string; mine: boolean }) {
         description={t("approve_body")}
         confirmLabel={t("approve")}
         onConfirm={async () =>
-          (await decide.run({ id, decision: "approve", ...(comment.trim() ? { comment: comment.trim() } : {}) }, { success: t("approved") })).ok
+          (
+            await decide.run(
+              { id, decision: "approve", ...(comment.trim() ? { comment: comment.trim() } : {}) },
+              { success: t("approved") },
+            )
+          ).ok
         }
       >
         {field}
@@ -72,7 +77,12 @@ export function ApprovalDecision({ id, mine }: { id: string; mine: boolean }) {
         confirmLabel={t("reject")}
         danger
         onConfirm={async () =>
-          (await decide.run({ id, decision: "reject", ...(comment.trim() ? { comment: comment.trim() } : {}) }, { success: t("rejected") })).ok
+          (
+            await decide.run(
+              { id, decision: "reject", ...(comment.trim() ? { comment: comment.trim() } : {}) },
+              { success: t("rejected") },
+            )
+          ).ok
         }
       >
         {field}

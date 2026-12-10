@@ -81,7 +81,12 @@ export function UserActions({ user }: { user: User }) {
             min={1}
             max={spec.days.max}
             value={days[spec.action] ?? spec.days.fallback}
-            onChange={(e) => setDays((d) => ({ ...d, [spec.action]: Math.min(spec.days?.max ?? 1, Math.max(1, Number(e.target.value))) }))}
+            onChange={(e) =>
+              setDays((d) => ({
+                ...d,
+                [spec.action]: Math.min(spec.days?.max ?? 1, Math.max(1, Number(e.target.value))),
+              }))
+            }
           />
         </div>
       ) : null}

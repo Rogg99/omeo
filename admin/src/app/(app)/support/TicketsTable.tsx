@@ -61,7 +61,11 @@ export function TicketsTable({
         header: t("col_assignee"),
         cell: ({ row }) => row.original.assignee ?? <span className="faint">{t("unassigned")}</span>,
       },
-      { id: "updated_at", header: t("col_updated"), cell: ({ row }) => formatRelative(row.original.updated_at) },
+      {
+        id: "updated_at",
+        header: t("col_updated"),
+        cell: ({ row }) => <span suppressHydrationWarning>{formatRelative(row.original.updated_at)}</span>,
+      },
     ],
     [t],
   );

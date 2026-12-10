@@ -36,11 +36,23 @@ export default async function ContentPage({ params }: PageProps<"/content/[type]
         subtitle={
           <span className="row">
             <ContentStatusTag status={item.status} />
-            <span>{t("version_meta", { version: item.version, when: formatRelative(item.updated_at), by: item.updated_by ?? "—" })}</span>
+            <span>
+              {t("version_meta", {
+                version: item.version,
+                when: formatRelative(item.updated_at),
+                by: item.updated_by ?? "—",
+              })}
+            </span>
           </span>
         }
       />
-      <ContentEditor key={`${item.id}-${item.version}`} type={type} initial={item} initialData={item.data} revisions={revisions} />
+      <ContentEditor
+        key={`${item.id}-${item.version}`}
+        type={type}
+        initial={item}
+        initialData={item.data}
+        revisions={revisions}
+      />
     </div>
   );
 }

@@ -36,7 +36,7 @@ export default async function ContentHome() {
   return (
     <div className="page">
       <PageHeader title={t("title")} subtitle={t("subtitle")} />
-      <div className="grid g3">
+      <div className="g3 grid">
         {CONTENT_TYPES.map((type) => (
           <Link key={type} href={`/content/${type}`} className="card row" style={{ textDecoration: "none" }}>
             <span className="av" aria-hidden="true">

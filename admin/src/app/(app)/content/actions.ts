@@ -16,14 +16,15 @@ const id = z.uuid();
 /** Corps typé selon le type : vérifié par l'API (schémas Admin* du contrat). */
 const data = z.record(z.string(), z.unknown());
 
-export async function saveContent(
-  raw: unknown,
-): Promise<ActionResult<S["AdminContentItem"]>> {
+export async function saveContent(raw: unknown): Promise<ActionResult<S["AdminContentItem"]>> {
   return staffAction(
     raw,
     z.object({ type, id: id.optional(), version: z.number().int().min(1).optional(), data }),
     (input, ctx) => {
-      const payload = { data: input.data, ...(input.version ? { version: input.version } : {}) } as S["AdminContentPayload"];
+      const payload = {
+        data: input.data,
+        ...(input.version ? { version: input.version } : {}),
+      } as S["AdminContentPayload"];
       return input.id
         ? source.content.update(input.type, input.id, payload, ctx)
         : source.content.create(input.type, payload, ctx);

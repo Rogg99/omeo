@@ -31,7 +31,10 @@ export default async function ApprovalsPage({ searchParams }: PageProps<"/approv
     view === "mine"
       ? { ...pageOf(params), mine: true }
       : view === "history"
-        ? { ...pageOf(params), status: oneOf(params, "status", ["approved", "rejected", "expired", "canceled"] as const) ?? "approved" }
+        ? {
+            ...pageOf(params),
+            status: oneOf(params, "status", ["approved", "rejected", "expired", "canceled"] as const) ?? "approved",
+          }
         : { ...pageOf(params), status: "pending" as const };
   const data = await load(source.approvals.list(query, ctx));
 
@@ -40,9 +43,15 @@ export default async function ApprovalsPage({ searchParams }: PageProps<"/approv
       <PageHeader title={t("title")} subtitle={t("subtitle")} />
       <nav className="tabs" aria-label={t("title")}>
         {VIEWS.map((v) => (
-          <Link key={v} href={v === "todo" ? "/approvals" : `/approvals?view=${v}`} aria-current={view === v ? "page" : undefined}>
+          <Link
+            key={v}
+            href={v === "todo" ? "/approvals" : `/approvals?view=${v}`}
+            aria-current={view === v ? "page" : undefined}
+          >
             {t(`view_${v}`)}
-            {v === "todo" && (me.pending_approvals ?? 0) > 0 ? <span className="tag orange">{me.pending_approvals}</span> : null}
+            {v === "todo" && (me.pending_approvals ?? 0) > 0 ? (
+              <span className="tag orange">{me.pending_approvals}</span>
+            ) : null}
           </Link>
         ))}
       </nav>
@@ -56,7 +65,12 @@ export default async function ApprovalsPage({ searchParams }: PageProps<"/approv
                 <div>
                   <h3 id={`approval-${a.id}`}>{a.summary}</h3>
                   <p className="faint small">
-                    {t("meta", { kind: t(`kind_${a.kind}`), by: a.requested_by, date: formatDateTime(a.created_at), expires: formatDateTime(a.expires_at) })}
+                    {t("meta", {
+                      kind: t(`kind_${a.kind}`),
+                      by: a.requested_by,
+                      date: formatDateTime(a.created_at),
+                      expires: formatDateTime(a.expires_at),
+                    })}
                   </p>
                 </div>
                 <div className="r">

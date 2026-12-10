@@ -39,8 +39,9 @@ def stats_for(user: Any, *, for_update: bool = False) -> UserStats:
         # of=("self",) : seule la ligne UserStats est verrouillée ; PostgreSQL refuse FOR UPDATE
         # sur le côté nullable de la jointure externe vers le niveau.
         return queryset.select_for_update(of=("self",)).get(user=user)
+    # Lecture seule : sans projection encore, valeurs par défaut non enregistrées (pas d'écriture sur un GET).
     stats = queryset.filter(user=user).first()
-    return stats if stats is not None else UserStats.objects.get_or_create(user=user)[0]
+    return stats if stats is not None else UserStats(user=user)
 
 
 _LEVELS_CACHE_KEY: Final = "levels:v1"

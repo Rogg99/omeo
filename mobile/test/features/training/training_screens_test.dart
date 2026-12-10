@@ -226,7 +226,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.bySemanticsLabel('Exercice suivant'));
     await tester.pump();
-    expect(find.text('Repos'), findsOneWidget);
+    expect(find.text('REPOS'), findsOneWidget);
     expect(find.text('0:20'), findsOneWidget);
     expect(find.text('À SUIVRE'), findsOneWidget);
 
@@ -275,6 +275,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Séance terminée !'), findsOneWidget);
     expect(find.text('196'), findsOneWidget);
+    expect(find.text('Challenge « Bouger 20 minutes »'), findsOneWidget);
+    expect(find.text('Jour 6 validé automatiquement'), findsOneWidget);
     expect(find.textContaining('30'), findsWidgets);
 
     await tester.tap(find.text('Terminer'));

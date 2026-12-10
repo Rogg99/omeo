@@ -172,6 +172,24 @@ void main() {
     expect(_taps, ['quick:photo']);
   });
 
+  testWidgets('premier jour : checklist « Pour bien démarrer » de l’API', (
+    tester,
+  ) async {
+    _tallView(tester);
+    await tester.pumpWidget(
+      _app(_StubRepository((_) async => homeFixture(HomeVariant.firstDay))),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Pour bien démarrer'), findsOneWidget);
+    expect(find.text('1/4'), findsOneWidget);
+    expect(find.bySemanticsLabel('Créer ton profil : fait'), findsOneWidget);
+
+    await tester.tap(find.text('Scanner un premier repas'));
+    await tester.tap(find.text('Connecter Health Connect'));
+    await tester.tap(find.text("Ajouter un verre d'eau"));
+    expect(_taps, ['quick:photo', 'shortcut:sport', 'journal']);
+  });
+
   testWidgets(
     'dépassement : excédent renvoyé par l’API et message bienveillant',
     (

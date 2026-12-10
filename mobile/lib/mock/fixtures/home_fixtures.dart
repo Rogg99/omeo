@@ -100,6 +100,16 @@ Home homeFixture(
         'status': 'deficit',
       },
       'meals_count': 3,
+      'activity': {
+        'steps': 6420,
+        'steps_goal': 8000,
+        'steps_percent': 80,
+        'source': 'health_connect',
+        'synced_at': today
+            .subtract(const Duration(minutes: 4))
+            .toUtc()
+            .toIso8601String(),
+      },
     },
     HomeVariant.firstDay => {
       'date': _d(selected),
@@ -195,6 +205,17 @@ Home homeFixture(
             '+420 kcal en moyenne le samedi.',
       },
     },
+    if (firstDay)
+      'getting_started': {
+        'done': 1,
+        'total': 4,
+        'items': [
+          {'kind': 'profile', 'done': true},
+          {'kind': 'first_meal', 'done': false},
+          {'kind': 'connect_health', 'done': false},
+          {'kind': 'first_water', 'done': false},
+        ],
+      },
     'shortcuts': _shortcuts,
     'rewards': _rewards(),
   });

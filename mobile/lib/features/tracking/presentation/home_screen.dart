@@ -93,6 +93,30 @@ class _HomeContent extends StatelessWidget {
   final HomeNavigation navigation;
   final ValueChanged<DateTime?> onSelectDay;
 
+  /// Action rapide « photo », si le routeur sait l'ouvrir.
+  VoidCallback? get _takePhoto {
+    final open = navigation.quickAction;
+    if (open == null) return null;
+    final photo = home.quickActions
+        .where((a) => a.kind == HomeQuickActionsInnerKindEnum.photo)
+        .firstOrNull;
+    return photo == null ? null : () => open(photo);
+  }
+
+  /// Ouvre l'écran qui permet de cocher une étape de la checklist.
+  void _openStep(HomeGettingStartedItemsInnerKindEnum kind) {
+    switch (kind) {
+      case HomeGettingStartedItemsInnerKindEnum.firstMeal:
+        _takePhoto?.call();
+      case HomeGettingStartedItemsInnerKindEnum.connectHealth:
+        navigation.openShortcut?.call(HomeShortcutsEnum.sport);
+      case HomeGettingStartedItemsInnerKindEnum.firstWater:
+        navigation.openJournal?.call(home.date);
+      case HomeGettingStartedItemsInnerKindEnum.profile:
+        break; // créé à l'onboarding : toujours fait
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
@@ -150,22 +174,17 @@ class _HomeContent extends StatelessWidget {
         if (firstDay)
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
-            child: FirstPhotoCard(
-              onTakePhoto: navigation.quickAction == null
-                  ? null
-                  : () {
-                      for (final a in home.quickActions) {
-                        if (a.kind == HomeQuickActionsInnerKindEnum.photo) {
-                          navigation.quickAction!(a);
-                        }
-                      }
-                    },
-            ),
+            child: FirstPhotoCard(onTakePhoto: _takePhoto),
           ),
         Padding(
           padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
           child: NutritionCard(day: home.day, isToday: isToday),
         ),
+        if (isToday && home.gettingStarted != null)
+          GettingStartedSection(
+            checklist: home.gettingStarted!,
+            onItem: _openStep,
+          ),
         if (!isToday && navigation.openJournal != null)
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
@@ -185,6 +204,7 @@ class _HomeContent extends StatelessWidget {
         if (home.day.balance != null)
           BalanceSection(
             balance: home.day.balance!,
+            activity: home.day.activity,
             onDetails: navigation.openJournal == null
                 ? null
                 : () => navigation.openJournal!(home.date),

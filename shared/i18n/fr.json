@@ -192,7 +192,14 @@
       "load_error": "Impossible de charger ta journée.",
       "kcal_over": "kcal en plus",
       "ring_over": "{value, number} kcal en plus",
-      "over_tag": "+{value, number} kcal"
+      "over_tag": "+{value, number} kcal",
+      "getting_started_title": "Pour bien démarrer",
+      "getting_started_count": "{done, number}/{total, number}",
+      "getting_started_item": "{kind, select, profile {Créer ton profil} first_meal {Scanner un premier repas} first_water {Ajouter un verre d'eau} other {Connecter ton appli santé}}",
+      "getting_started_health": "{platform, select, ios {Connecter Apple Santé} other {Connecter Health Connect}}",
+      "getting_started_done": "{step} : fait",
+      "steps": "{steps, number} pas",
+      "steps_goal": "/ {goal, number}"
     },
     "meal": {
       "type": {
@@ -750,7 +757,18 @@
       "rate_store": "Noter sur {store}",
       "rate_later": "Plus tard",
       "rate_low_body": "Merci pour ta franchise. Dis-nous ce qui ne va pas : on lit chaque message.",
-      "rate_contact": "Écrire au support"
+      "rate_contact": "Écrire au support",
+      "link": "Lier",
+      "unlink": "Délier",
+      "link_label": "Lier {provider}",
+      "unlink_label": "Délier {provider}",
+      "linked_done": "{provider} est lié à ton compte",
+      "unlinked_done": "{provider} n'est plus lié",
+      "unlink_title": "Délier {provider} ?",
+      "unlink_body": "Tu ne pourras plus te connecter avec {provider}. Tu pourras le lier à nouveau quand tu veux.",
+      "social_already_linked": "Ce compte est déjà lié.",
+      "social_in_use": "Ce compte {provider} est déjà utilisé par un autre compte Omeo.",
+      "last_login_method": "C'est ton seul moyen de connexion : définis d'abord un mot de passe."
     },
     "journal": {
       "load_error": "Impossible de charger ce jour.",
@@ -924,7 +942,12 @@
         "day": "{date} : {eaten, number} kcal mangées, {burned, number} kcal dépensées",
         "today_status": "{status, select, deficit {Déficit aujourd'hui} surplus {Excédent aujourd'hui} other {Équilibre aujourd'hui}}",
         "insights": "Analyses de la semaine",
-        "insights_hint": "Constats nutrition × activité"
+        "insights_hint": "Constats nutrition × activité",
+        "average_gap": "Écart moyen",
+        "per_day": "kcal/j",
+        "average_steps": "Pas moyens",
+        "average_burned": "Dépense moyenne",
+        "workouts": "Séances"
       },
       "insights": {
         "title": "Analyses de la semaine",
@@ -992,7 +1015,9 @@
       "quit_title": "Quitter la séance ?",
       "quit_body": "Ta progression dans cette séance ne sera pas enregistrée.",
       "quit_confirm": "Quitter",
-      "quit_cancel": "Continuer"
+      "quit_cancel": "Continuer",
+      "finished_challenge": "Challenge « {name} »",
+      "finished_challenge_day": "Jour {day, number} validé automatiquement"
     },
     "notifications": {
       "title": "Notifications",
@@ -1064,7 +1089,11 @@
       "message_you": "Toi · {date}",
       "message_team": "{author} · Support Omeo · {date}",
       "message_team_default": "Support Omeo · {date}",
-      "reply_by_email": "Pour répondre, utilise l'email que tu as reçu : ta réponse s'ajoutera à cette demande."
+      "reply_label": "Ta réponse",
+      "reply_hint": "Écris ta réponse au support…",
+      "reply_send": "Envoyer",
+      "reply_sent": "Réponse envoyée",
+      "reply_closed": "Cette demande est close. Pour une nouvelle question, écris-nous depuis l'aide."
     },
     "programs": {
       "title": "Programmes",

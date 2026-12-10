@@ -573,6 +573,63 @@
       }
     }
   },
+  "appHomeGettingStartedTitle": "Pour bien démarrer",
+  "@appHomeGettingStartedTitle": {},
+  "appHomeGettingStartedCount": "{done}/{total}",
+  "@appHomeGettingStartedCount": {
+    "placeholders": {
+      "done": {
+        "type": "num",
+        "format": "decimalPattern"
+      },
+      "total": {
+        "type": "num",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "appHomeGettingStartedItem": "{kind, select, profile {Créer ton profil} first_meal {Scanner un premier repas} first_water {Ajouter un verre d'eau} other {Connecter ton appli santé}}",
+  "@appHomeGettingStartedItem": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "appHomeGettingStartedHealth": "{platform, select, ios {Connecter Apple Santé} other {Connecter Health Connect}}",
+  "@appHomeGettingStartedHealth": {
+    "placeholders": {
+      "platform": {
+        "type": "String"
+      }
+    }
+  },
+  "appHomeGettingStartedDone": "{step} : fait",
+  "@appHomeGettingStartedDone": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "appHomeSteps": "{steps} pas",
+  "@appHomeSteps": {
+    "placeholders": {
+      "steps": {
+        "type": "num",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "appHomeStepsGoal": "/ {goal}",
+  "@appHomeStepsGoal": {
+    "placeholders": {
+      "goal": {
+        "type": "num",
+        "format": "decimalPattern"
+      }
+    }
+  },
   "appMealTypeName": "{type, select, breakfast {Petit-déjeuner} lunch {Déjeuner} snack {Collation} dinner {Dîner} other {Repas}}",
   "@appMealTypeName": {
     "placeholders": {
@@ -2387,6 +2444,70 @@
   "@appProfileRateLowBody": {},
   "appProfileRateContact": "Écrire au support",
   "@appProfileRateContact": {},
+  "appProfileLink": "Lier",
+  "@appProfileLink": {},
+  "appProfileUnlink": "Délier",
+  "@appProfileUnlink": {},
+  "appProfileLinkLabel": "Lier {provider}",
+  "@appProfileLinkLabel": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "appProfileUnlinkLabel": "Délier {provider}",
+  "@appProfileUnlinkLabel": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "appProfileLinkedDone": "{provider} est lié à ton compte",
+  "@appProfileLinkedDone": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "appProfileUnlinkedDone": "{provider} n'est plus lié",
+  "@appProfileUnlinkedDone": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "appProfileUnlinkTitle": "Délier {provider} ?",
+  "@appProfileUnlinkTitle": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "appProfileUnlinkBody": "Tu ne pourras plus te connecter avec {provider}. Tu pourras le lier à nouveau quand tu veux.",
+  "@appProfileUnlinkBody": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "appProfileSocialAlreadyLinked": "Ce compte est déjà lié.",
+  "@appProfileSocialAlreadyLinked": {},
+  "appProfileSocialInUse": "Ce compte {provider} est déjà utilisé par un autre compte Omeo.",
+  "@appProfileSocialInUse": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "appProfileLastLoginMethod": "C'est ton seul moyen de connexion : définis d'abord un mot de passe.",
+  "@appProfileLastLoginMethod": {},
   "appJournalLoadError": "Impossible de charger ce jour.",
   "@appJournalLoadError": {},
   "appJournalCalendar": "Calendrier",
@@ -3005,6 +3126,16 @@
   "@appActivityWeekScreenInsights": {},
   "appActivityWeekScreenInsightsHint": "Constats nutrition × activité",
   "@appActivityWeekScreenInsightsHint": {},
+  "appActivityWeekScreenAverageGap": "Écart moyen",
+  "@appActivityWeekScreenAverageGap": {},
+  "appActivityWeekScreenPerDay": "kcal/j",
+  "@appActivityWeekScreenPerDay": {},
+  "appActivityWeekScreenAverageSteps": "Pas moyens",
+  "@appActivityWeekScreenAverageSteps": {},
+  "appActivityWeekScreenAverageBurned": "Dépense moyenne",
+  "@appActivityWeekScreenAverageBurned": {},
+  "appActivityWeekScreenWorkouts": "Séances",
+  "@appActivityWeekScreenWorkouts": {},
   "appActivityInsightsTitle": "Analyses de la semaine",
   "@appActivityInsightsTitle": {},
   "appActivityInsightsEyebrow": "Omeo Plus",
@@ -3222,6 +3353,23 @@
   "@appTrainingQuitConfirm": {},
   "appTrainingQuitCancel": "Continuer",
   "@appTrainingQuitCancel": {},
+  "appTrainingFinishedChallenge": "Challenge « {name} »",
+  "@appTrainingFinishedChallenge": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "appTrainingFinishedChallengeDay": "Jour {day} validé automatiquement",
+  "@appTrainingFinishedChallengeDay": {
+    "placeholders": {
+      "day": {
+        "type": "num",
+        "format": "decimalPattern"
+      }
+    }
+  },
   "appNotificationsTitle": "Notifications",
   "@appNotificationsTitle": {},
   "appNotificationsSettings": "Réglages des notifications",
@@ -3453,8 +3601,16 @@
       }
     }
   },
-  "appSupportReplyByEmail": "Pour répondre, utilise l'email que tu as reçu : ta réponse s'ajoutera à cette demande.",
-  "@appSupportReplyByEmail": {},
+  "appSupportReplyLabel": "Ta réponse",
+  "@appSupportReplyLabel": {},
+  "appSupportReplyHint": "Écris ta réponse au support…",
+  "@appSupportReplyHint": {},
+  "appSupportReplySend": "Envoyer",
+  "@appSupportReplySend": {},
+  "appSupportReplySent": "Réponse envoyée",
+  "@appSupportReplySent": {},
+  "appSupportReplyClosed": "Cette demande est close. Pour une nouvelle question, écris-nous depuis l'aide.",
+  "@appSupportReplyClosed": {},
   "appProgramsTitle": "Programmes",
   "@appProgramsTitle": {},
   "appProgramsInProgress": "En cours",

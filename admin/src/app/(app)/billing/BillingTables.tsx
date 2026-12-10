@@ -34,7 +34,12 @@ function useChannelFilter() {
   const t = useTranslations("admin.billing");
   const tc = useTranslations("admin.common");
   return (
-    <SelectFilter label={t("col_channel")} param="channel" allLabel={tc("all")} options={CHANNELS.map((v) => ({ value: v, label: t(`channel_${v}`) }))} />
+    <SelectFilter
+      label={t("col_channel")}
+      param="channel"
+      allLabel={tc("all")}
+      options={CHANNELS.map((v) => ({ value: v, label: t(`channel_${v}`) }))}
+    />
   );
 }
 
@@ -44,10 +49,18 @@ export function SubscriptionsTable({ rows, total, page, pageSize }: TableProps<S
   const channelFilter = useChannelFilter();
   const columns = useMemo<Column<Sub>[]>(
     () => [
-      { id: "user", header: t("col_user"), cell: ({ row }) => <UserCell id={row.original.user_id} email={row.original.user_email} /> },
+      {
+        id: "user",
+        header: t("col_user"),
+        cell: ({ row }) => <UserCell id={row.original.user_id} email={row.original.user_email} />,
+      },
       { id: "plan", header: t("col_plan"), cell: ({ row }) => row.original.plan_code },
       { id: "channel", header: t("col_channel"), cell: ({ row }) => t(`channel_${row.original.channel}`) },
-      { id: "status", header: t("col_status"), cell: ({ row }) => <SubscriptionStatusTag status={row.original.status} /> },
+      {
+        id: "status",
+        header: t("col_status"),
+        cell: ({ row }) => <SubscriptionStatusTag status={row.original.status} />,
+      },
       {
         id: "period_end",
         header: t("col_period_end"),
@@ -75,7 +88,12 @@ export function SubscriptionsTable({ rows, total, page, pageSize }: TableProps<S
       tools={
         <>
           <SearchFilter label={t("search")} />
-          <SelectFilter label={t("col_status")} param="status" allLabel={tc("all")} options={SUBSCRIPTION_STATUSES.map((v) => ({ value: v, label: t(`sub_status_${v}`) }))} />
+          <SelectFilter
+            label={t("col_status")}
+            param="status"
+            allLabel={tc("all")}
+            options={SUBSCRIPTION_STATUSES.map((v) => ({ value: v, label: t(`sub_status_${v}`) }))}
+          />
           {channelFilter}
         </>
       }
@@ -91,8 +109,16 @@ export function PaymentsTable({ rows, total, page, pageSize }: TableProps<Pay>) 
   const canRefund = can("billing.refund");
   const columns = useMemo<Column<Pay>[]>(
     () => [
-      { id: "paid_at", header: t("col_paid_at"), cell: ({ row }) => <span className="num">{formatDateTime(row.original.paid_at)}</span> },
-      { id: "user", header: t("col_user"), cell: ({ row }) => <UserCell id={row.original.user_id} email={row.original.user_email} /> },
+      {
+        id: "paid_at",
+        header: t("col_paid_at"),
+        cell: ({ row }) => <span className="num">{formatDateTime(row.original.paid_at)}</span>,
+      },
+      {
+        id: "user",
+        header: t("col_user"),
+        cell: ({ row }) => <UserCell id={row.original.user_id} email={row.original.user_email} />,
+      },
       {
         id: "description",
         header: t("col_description"),
@@ -110,7 +136,11 @@ export function PaymentsTable({ rows, total, page, pageSize }: TableProps<Pay>) 
         cell: ({ row }) => (
           <span className="num">
             {row.original.amount.formatted}
-            {row.original.refunded?.amount_cents ? <div className="faint small">{t("refunded_amount", { amount: row.original.refunded.formatted ?? "" })}</div> : null}
+            {row.original.refunded?.amount_cents ? (
+              <div className="faint small">
+                {t("refunded_amount", { amount: row.original.refunded.formatted ?? "" })}
+              </div>
+            ) : null}
           </span>
         ),
       },
@@ -118,7 +148,10 @@ export function PaymentsTable({ rows, total, page, pageSize }: TableProps<Pay>) 
       {
         id: "actions",
         header: tc("actions"),
-        cell: ({ row }) => (canRefund && row.original.channel === "web" && row.original.refundable ? <RefundButton payment={row.original} /> : null),
+        cell: ({ row }) =>
+          canRefund && row.original.channel === "web" && row.original.refundable ? (
+            <RefundButton payment={row.original} />
+          ) : null,
       },
     ],
     [t, tc, canRefund],
@@ -135,7 +168,12 @@ export function PaymentsTable({ rows, total, page, pageSize }: TableProps<Pay>) 
       empty={t("empty_payments")}
       tools={
         <>
-          <SelectFilter label={t("col_status")} param="status" allLabel={tc("all")} options={PAYMENT_STATUSES.map((v) => ({ value: v, label: t(`pay_status_${v}`) }))} />
+          <SelectFilter
+            label={t("col_status")}
+            param="status"
+            allLabel={tc("all")}
+            options={PAYMENT_STATUSES.map((v) => ({ value: v, label: t(`pay_status_${v}`) }))}
+          />
           {channelFilter}
         </>
       }
@@ -170,7 +208,12 @@ function RefundButton({ payment }: { payment: Pay }) {
       canConfirm={valid}
       onConfirm={async (reason) => {
         const result = await run(
-          { id: payment.id, reason, amount_cents: cents, ...(full && payment.user_email ? { confirm: payment.user_email } : {}) },
+          {
+            id: payment.id,
+            reason,
+            amount_cents: cents,
+            ...(full && payment.user_email ? { confirm: payment.user_email } : {}),
+          },
           { success: t("refund_done") },
         );
         return result.ok;
@@ -178,7 +221,13 @@ function RefundButton({ payment }: { payment: Pay }) {
     >
       <div className="f">
         <label htmlFor={`refund-${payment.id}`}>{t("refund_amount", { max: (remaining / 100).toFixed(2) })}</label>
-        <input id={`refund-${payment.id}`} inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value)} aria-invalid={!valid} />
+        <input
+          id={`refund-${payment.id}`}
+          inputMode="decimal"
+          value={amount}
+          onChange={(e) => setAmount(e.target.value)}
+          aria-invalid={!valid}
+        />
       </div>
     </ConfirmDialog>
   );

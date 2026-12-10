@@ -30,13 +30,25 @@ export default async function BillingPage({ searchParams }: PageProps<"/billing"
       <PageHeader title={t("title")} subtitle={t("subtitle")} />
       <nav className="tabs" aria-label={t("tabs")}>
         {TABS.map((key) => (
-          <Link key={key} href={key === "subscriptions" ? "/billing" : `/billing?tab=${key}`} aria-current={tab === key ? "page" : undefined}>
+          <Link
+            key={key}
+            href={key === "subscriptions" ? "/billing" : `/billing?tab=${key}`}
+            aria-current={tab === key ? "page" : undefined}
+          >
             {t(`tab_${key}`)}
           </Link>
         ))}
       </nav>
       {tab === "subscriptions" ? (
-        <Subscriptions query={{ ...pageOf(params), q: str(params, "q"), status: oneOf(params, "status", SUBSCRIPTION_STATUSES), channel }} ctx={ctx} />
+        <Subscriptions
+          query={{
+            ...pageOf(params),
+            q: str(params, "q"),
+            status: oneOf(params, "status", SUBSCRIPTION_STATUSES),
+            channel,
+          }}
+          ctx={ctx}
+        />
       ) : (
         <Payments
           query={{

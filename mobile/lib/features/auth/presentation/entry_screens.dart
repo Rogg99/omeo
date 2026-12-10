@@ -304,18 +304,24 @@ class _WelcomeHero extends StatelessWidget {
               Container(
                 width: 250,
                 height: 250,
+                // Dégradé de repli tant que la photo n'est pas décodée.
                 decoration: const BoxDecoration(
                   shape: BoxShape.circle,
                   gradient: RadialGradient(
                     colors: [OmeoTokens.brown700, OmeoTokens.ink950],
                   ),
-                ),
-                child: const Center(
-                  child: OmeoIcon(
-                    OmeoIcons.utensils,
-                    size: 72,
-                    color: OmeoTokens.cream50,
+                  image: DecorationImage(
+                    image: AssetImage('assets/images/thieb.jpg'),
+                    fit: BoxFit.cover,
                   ),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Color(0x99000000),
+                      offset: Offset(0, 30),
+                      blurRadius: 60,
+                      spreadRadius: -20,
+                    ),
+                  ],
                 ),
               ),
               PositionedDirectional(

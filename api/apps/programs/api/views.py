@@ -3,11 +3,11 @@
 from __future__ import annotations
 
 from datetime import date, timedelta
-from typing import Any, ClassVar, Final
+from typing import Any, Final
 
 from drf_spectacular.utils import extend_schema
 from rest_framework import status
-from rest_framework.permissions import BasePermission, IsAuthenticated
+from rest_framework.permissions import IsAuthenticated
 from rest_framework.request import Request
 from rest_framework.response import Response
 
@@ -94,7 +94,7 @@ class ProgramDetailView(AppAPIView):
 
 
 class EnrollView(AppAPIView):
-    permission_classes: ClassVar[list[type[BasePermission]]] = [IsAuthenticated, RequiresFeature("programs")]
+    permission_classes = (IsAuthenticated, RequiresFeature("programs"))
 
     @extend_schema(operation_id="enrollProgram", request=s.EnrollSerializer)
     def post(self, request: Request, id: Any) -> Response:  # noqa: A002
@@ -121,7 +121,7 @@ class ActiveProgramView(AppAPIView):
 
 
 class ProgramTaskView(AppAPIView):
-    permission_classes: ClassVar[list[type[BasePermission]]] = [IsAuthenticated, RequiresFeature("programs")]
+    permission_classes = (IsAuthenticated, RequiresFeature("programs"))
 
     @extend_schema(operation_id="checkProgramTask", request=s.CheckTaskSerializer)
     def put(self, request: Request, id: Any) -> Response:  # noqa: A002

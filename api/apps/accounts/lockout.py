@@ -30,7 +30,7 @@ def delay_for(failures: int) -> int:
     """Délai imposé après `failures` échecs (module pur)."""
     if failures < FREE_ATTEMPTS:
         return 0
-    return min(BASE_DELAY_S * 2 ** (failures - FREE_ATTEMPTS), MAX_DELAY_S)
+    return min(BASE_DELAY_S * 2 ** (failures - FREE_ATTEMPTS), MAX_DELAY_S)  # type: ignore[no-any-return]
 
 
 def check(identifier: str) -> None:

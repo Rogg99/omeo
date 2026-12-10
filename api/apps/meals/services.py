@@ -175,7 +175,7 @@ def _claim(analysis_id: Any) -> Analysis | None:
     """Passe l'analyse de `queued` à `processing` (une seule fois, même si la tâche est rejouée)."""
     with transaction.atomic():
         analysis = (
-            Analysis.objects.select_for_update()
+            Analysis.objects.select_for_update(of=("self",))
             .select_related("user__profile", "upload")
             .filter(pk=analysis_id)
             .first()
@@ -247,7 +247,7 @@ def run_analysis(*, analysis_id: Any) -> Analysis | None:
 
 @transaction.atomic
 def store_result(*, analysis_id: Any, result: foodscan.ScanResult) -> Analysis:
-    analysis = Analysis.objects.select_for_update().select_related("user__profile").get(pk=analysis_id)
+    analysis = Analysis.objects.select_for_update(of=("self",)).select_related("user__profile").get(pk=analysis_id)
     country = analysis.user.profile.country or None
     analysis.model = result.model
     analysis.prompt_version = result.prompt_version
@@ -282,7 +282,7 @@ def store_result(*, analysis_id: Any, result: foodscan.ScanResult) -> Analysis:
 def _own_analysis(*, user: Any, analysis_id: Any, for_update: bool = False) -> Analysis:
     queryset = Analysis.objects.filter(pk=analysis_id, user=user)
     if for_update:
-        queryset = queryset.select_for_update()
+        queryset = queryset.select_for_update(of=("self",))
     analysis = queryset.select_related("upload", "dish_guess").first()
     if analysis is None:
         raise NotFound()

@@ -718,4 +718,4 @@ def purge_account(*, user_id: Any) -> None:
         return
     keys = list(user.uploads.values_list("storage_key", flat=True))
     user.delete()
-    transaction.on_commit(lambda: [storage.delete(key=key) for key in keys])
+    transaction.on_commit(lambda: [storage.delete(key=key) for key in keys])  # type: ignore[func-returns-value]

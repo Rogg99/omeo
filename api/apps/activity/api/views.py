@@ -9,7 +9,7 @@ from django.conf import settings
 from django.utils import timezone
 from drf_spectacular.utils import extend_schema
 from rest_framework import status
-from rest_framework.permissions import BasePermission, IsAuthenticated
+from rest_framework.permissions import IsAuthenticated
 from rest_framework.request import Request
 from rest_framework.response import Response
 
@@ -186,7 +186,7 @@ class ActivityMergeView(AppAPIView):
 
 
 class InsightsView(AppAPIView):
-    permission_classes: ClassVar[list[type[BasePermission]]] = [IsAuthenticated, RequiresFeature("insights")]
+    permission_classes = (IsAuthenticated, RequiresFeature("insights"))
 
     @extend_schema(operation_id="listInsights")
     def get(self, request: Request) -> Response:
@@ -259,7 +259,7 @@ class WorkoutDetailView(AppAPIView):
 
 
 class WorkoutDownloadView(AppAPIView):
-    permission_classes: ClassVar[list[type[BasePermission]]] = [IsAuthenticated, RequiresFeature("offline_workouts")]
+    permission_classes = (IsAuthenticated, RequiresFeature("offline_workouts"))
 
     @extend_schema(operation_id="getWorkoutDownload")
     def get(self, request: Request, id: Any) -> Response:  # noqa: A002

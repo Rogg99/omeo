@@ -2,16 +2,13 @@
 
 from __future__ import annotations
 
-from typing import ClassVar
-
 from django.conf import settings
 from django.utils.translation import gettext as _
 from drf_spectacular.utils import extend_schema
 from rest_framework import status
-from rest_framework.permissions import BasePermission, IsAuthenticated
+from rest_framework.permissions import IsAuthenticated
 from rest_framework.request import Request
 from rest_framework.response import Response
-from rest_framework.throttling import BaseThrottle
 
 from apps.accounts.models import Referral, ReferralCode
 from apps.billing import serializers as s
@@ -26,11 +23,11 @@ from apps.core.idempotency import idempotent
 from apps.core.pagination import cursor_body, cursor_paginate
 from apps.core.permissions import RequiresVerifiedEmail
 from apps.core.throttles import PublicReadThrottle
-from apps.core.views import AppAPIView, PublicAPIView, validated
+from apps.core.views import AppAPIView, PublicAPIView, authenticated_user, validated
 
 
 class PlansView(PublicAPIView):
-    throttle_classes: ClassVar[list[type[BaseThrottle]]] = [PublicReadThrottle]
+    throttle_classes = (PublicReadThrottle,)
 
     @extend_schema(operation_id="listPlans")
     def get(self, request: Request) -> Response:
@@ -69,13 +66,15 @@ class RestoreView(AppAPIView):
 class PaymentsView(AppAPIView):
     @extend_schema(operation_id="listPayments")
     def get(self, request: Request) -> Response:
-        rows, next_cursor = cursor_paginate(request, Payment.objects.filter(user=request.user), order_field="paid_at")
+        rows, next_cursor = cursor_paginate(
+            request, Payment.objects.filter(user=authenticated_user(request)), order_field="paid_at"
+        )
         locale = active_locale()
         return Response(cursor_body([s.payment_out(p, locale=locale) for p in rows], next_cursor))
 
 
 class CheckoutView(AppAPIView):
-    permission_classes: ClassVar[list[type[BasePermission]]] = [IsAuthenticated, RequiresVerifiedEmail]
+    permission_classes = (IsAuthenticated, RequiresVerifiedEmail)
 
     @extend_schema(operation_id="createWebCheckout", request=s.CheckoutSerializer)
     @idempotent
@@ -105,7 +104,7 @@ class PromoCheckView(AppAPIView):
 
 
 class PortalView(AppAPIView):
-    permission_classes: ClassVar[list[type[BasePermission]]] = [IsAuthenticated, RequiresVerifiedEmail]
+    permission_classes = (IsAuthenticated, RequiresVerifiedEmail)
 
     @extend_schema(operation_id="createBillingPortal", request=s.PortalSerializer)
     def post(self, request: Request) -> Response:
@@ -117,7 +116,7 @@ class PortalView(AppAPIView):
 class ReferralView(AppAPIView):
     @extend_schema(operation_id="getReferral")
     def get(self, request: Request) -> Response:
-        user = request.user
+        user = authenticated_user(request)
         code = ReferralCode.objects.filter(user=user).first()
         referrals = list(
             Referral.objects.filter(referrer=user).select_related("referee__profile").order_by("-created_at")

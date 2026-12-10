@@ -99,7 +99,7 @@ def rotate(raw_refresh: str) -> TokenPair:
         token = RefreshToken(raw_refresh)  # type: ignore[arg-type]
     except TokenError:
         raise TokenExpired() from None
-    session = Session.objects.select_for_update().select_related("user").filter(pk=token.get("sid")).first()
+    session = Session.objects.select_for_update(of=("self",)).select_related("user").filter(pk=token.get("sid")).first()
     if session is None or session.revoked_at is not None:
         raise TokenExpired()
     if session.refresh_jti != token.get("jti"):

@@ -8,7 +8,7 @@ from django.db import transaction
 from django.db.models import Q
 from drf_spectacular.utils import extend_schema
 from rest_framework import serializers
-from rest_framework.permissions import BasePermission, IsAuthenticated
+from rest_framework.permissions import IsAuthenticated
 from rest_framework.request import Request
 from rest_framework.response import Response
 
@@ -19,7 +19,7 @@ from apps.core.models import ApprovalKind, ApprovalRequest, AuditLog
 from apps.core.pagination import apply_ordering, page_body, page_paginate
 from apps.core.permissions import AUTHENTICATED_STAFF, HasPermission, RequiresStepUp
 from apps.core.presenters import approval_out, staff_name
-from apps.core.views import AdminAPIView, validated
+from apps.core.views import AdminAPIView, authenticated_user, validated
 
 SETTING_SECTIONS: Final = (
     "four_eyes",
@@ -51,7 +51,7 @@ class ApprovalsView(AdminAPIView):
     @extend_schema(operation_id="adminListApprovals")
     def get(self, request: Request) -> Response:
         params = validated(ApprovalFilterSerializer, request.query_params)
-        user = request.user
+        user = authenticated_user(request)
         domains = [d for d in ("content", "finance", "settings") if access.can_decide_domain(user, d)]
         queryset = ApprovalRequest.objects.select_related("requested_by", "decided_by")
         queryset = (
@@ -66,7 +66,7 @@ class ApprovalsView(AdminAPIView):
 
 
 class ApprovalDecisionView(AdminAPIView):
-    permission_classes: ClassVar[list[type[BasePermission]]] = [IsAuthenticated, HasPermission, RequiresStepUp]
+    permission_classes = (IsAuthenticated, HasPermission, RequiresStepUp)
     required_permission = "approvals.decide"
 
     @extend_schema(operation_id="adminDecideApproval", request=DecisionSerializer)
@@ -156,7 +156,7 @@ def settings_out() -> dict[str, Any]:
 
 
 class SettingsView(AdminAPIView):
-    permission_classes: ClassVar[list[type[BasePermission]]] = [IsAuthenticated, HasPermission, RequiresStepUp]
+    permission_classes = (IsAuthenticated, HasPermission, RequiresStepUp)
     permission_map: ClassVar[dict[str, str] | None] = {"GET": "settings.view", "PATCH": "settings.edit"}
     step_up_actions: ClassVar[set[str]] = {"PATCH"}
 

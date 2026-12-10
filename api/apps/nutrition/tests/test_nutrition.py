@@ -78,7 +78,9 @@ class TestRecomputeDay:
         summary = services.recompute_day(user=user, day=local_today(user))
         assert summary.target_kcal == target.base_kcal + 200
         assert summary.target_water_ml == calc.adjusted_water_ml(
-            base_water_ml=target.water_ml, active_minutes=60, c=services.nutrition_constants()
+            base_water_ml=target.water_ml,
+            active_minutes=60,
+            c=services.nutrition_constants(),  # type: ignore[attr-defined]
         )
 
     def test_adjustment_disabled(self, user: User, meal_contributor: dict[str, Any]) -> None:
@@ -229,7 +231,7 @@ class TestCalendarAndProgress:
 
 class TestPureDayHelpers:
     def test_day_status(self, reference: None) -> None:
-        c = services.nutrition_constants()
+        c = services.nutrition_constants()  # type: ignore[attr-defined]
         assert calc.day_status(meals_count=0, consumed_kcal=0, target_kcal=1800, c=c) == "empty"
         assert calc.day_status(meals_count=2, consumed_kcal=900, target_kcal=1800, c=c) == "partial"
         assert calc.day_status(meals_count=3, consumed_kcal=1800, target_kcal=1800, c=c) == "on_target"

@@ -87,4 +87,4 @@ def export_weights(user: Any) -> list[dict[str, Any]]:
 
 
 def export_activities(user: Any) -> list[dict[str, Any]]:
-    return list(Activity.objects.filter(user=user).values("date", "type", "duration_s", "kcal", "source"))
+    return list(Activity.objects.filter(user=user).values("date", "type", "duration_s", "kcal", "source"))  # type: ignore[arg-type]

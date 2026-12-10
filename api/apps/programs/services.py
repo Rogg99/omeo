@@ -196,7 +196,7 @@ def join_challenge(*, user: Any, challenge_id: Any) -> ChallengeParticipation:
 def own_participation(*, user: Any, participation_id: Any, for_update: bool = False) -> ChallengeParticipation:
     queryset = ChallengeParticipation.objects.filter(pk=participation_id, user=user).select_related("challenge__rule")
     if for_update:
-        queryset = queryset.select_for_update()
+        queryset = queryset.select_for_update(of=("self",))
     participation = queryset.first()
     if participation is None:
         raise NotFound()
@@ -305,7 +305,7 @@ def close_day(*, user: Any, day: date) -> None:
     """Fin de journée locale : les jours encore en attente échouent, les participations échues sont clôturées."""
     today = day + timedelta(days=1)
     for participation in (
-        ChallengeParticipation.objects.select_for_update()
+        ChallengeParticipation.objects.select_for_update(of=("self",))
         .filter(user=user, status=ParticipationStatus.ACTIVE)
         .select_related("challenge__rule", "user")
     ):
@@ -315,7 +315,7 @@ def close_day(*, user: Any, day: date) -> None:
                 _set_day(participation, day, status=ChallengeDayStatus.FAILED, value=None, source=TaskSource.AUTO)
         finish_challenge_if_due(participation=participation, today=today)
     enrollment = (
-        Enrollment.objects.select_for_update()
+        Enrollment.objects.select_for_update(of=("self",))
         .filter(user=user, status=EnrollmentStatus.ACTIVE)
         .select_related("program", "user__profile")
         .first()

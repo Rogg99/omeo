@@ -8,7 +8,6 @@ from drf_spectacular.utils import extend_schema
 from rest_framework import status
 from rest_framework.request import Request
 from rest_framework.response import Response
-from rest_framework.throttling import BaseThrottle
 
 from apps.accounts.presenters import legal_ref_out
 from apps.accounts.selectors import latest_published_documents
@@ -141,7 +140,7 @@ class UserTipView(AppAPIView):
 
 
 class FaqView(PublicAPIView):
-    throttle_classes: ClassVar[list[type[BaseThrottle]]] = [PublicReadThrottle]
+    throttle_classes = (PublicReadThrottle,)
 
     @extend_schema(operation_id="listFaq")
     def get(self, request: Request) -> Response:
@@ -150,7 +149,7 @@ class FaqView(PublicAPIView):
 
 
 class LegalDocumentView(PublicAPIView):
-    throttle_classes: ClassVar[list[type[BaseThrottle]]] = [PublicReadThrottle]
+    throttle_classes = (PublicReadThrottle,)
 
     @extend_schema(operation_id="getLegalDocument")
     def get(self, request: Request, kind: str) -> Response:

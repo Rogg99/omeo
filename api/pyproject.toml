@@ -42,7 +42,7 @@ exclude = ["migrations/"]
 warn_unused_ignores = true
 
 [[tool.mypy.overrides]]
-module = ["pyotp.*", "pillow_heif.*", "storages.*", "environ.*", "celery.*", "factory.*", "schemathesis.*", "jwt.*"]
+module = ["pyotp.*", "pillow_heif.*", "storages.*", "environ.*", "celery.*", "factory.*", "schemathesis.*", "jwt.*", "firebase_admin.*"]
 ignore_missing_imports = true
 
 [tool.django-stubs]

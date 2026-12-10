@@ -70,7 +70,7 @@ def idempotent[F: Callable[..., Response]](view_method: F) -> F:
         stored = cache.get(cache_key)
         if stored is not None:
             return _replay(stored, body_hash)
-        record = IdempotencyRecord.objects.filter(user_id=user_id, key=key, expires_at__gt=timezone.now()).first()
+        record = IdempotencyRecord.objects.filter(user_id=user_id, key=key, expires_at__gt=timezone.now()).first()  # type: ignore[misc]
         if record is not None:
             return _replay(
                 {"body_hash": record.body_hash, "status": record.status_code, "body": record.response_body}, body_hash

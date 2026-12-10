@@ -79,7 +79,7 @@ class TestPure:
 @pytest.mark.django_db
 class TestWeights:
     def _post(self, client: APIClient, weight: float, **extra: Any) -> Any:
-        return client.post("/api/v1/me/weights", {"weight_kg": weight, **extra}, format="json", **idem())
+        return client.post("/api/v1/me/weights", {"weight_kg": weight, **extra}, format="json", **idem())  # type: ignore[arg-type]
 
     def test_add_updates_profile_and_targets(self, api: APIClient, user: User) -> None:
         before = NutritionTarget.objects.get(user=user).bmr_kcal
@@ -149,7 +149,7 @@ class TestHealthSync:
             ],
         }
         for _ in range(2):
-            response = api.post("/api/v1/me/health/sync", body, format="json", **idem())
+            response = api.post("/api/v1/me/health/sync", body, format="json", **idem())  # type: ignore[arg-type]
             assert response.status_code == 200
         assert DailyActivity.objects.filter(user=user).count() == 1
         assert Activity.objects.filter(user=user).count() == 1
@@ -165,7 +165,7 @@ class TestHealthSync:
             "/api/v1/me/health/sync",
             {"source": "health_connect", "days": [{"date": old, "steps": 1}]},
             format="json",
-            **idem(),
+            **idem(),  # type: ignore[arg-type]
         )
         assert response.status_code == 400
 
@@ -175,7 +175,7 @@ class TestHealthSync:
             "/api/v1/me/activities",
             {"type": "running", "duration_s": 1800, "intensity": "moderate", "started_at": start.isoformat()},
             format="json",
-            **idem(),
+            **idem(),  # type: ignore[arg-type]
         ).json()["activity"]
         sync = api.post(
             "/api/v1/me/health/sync",
@@ -187,7 +187,7 @@ class TestHealthSync:
                 ],
             },
             format="json",
-            **idem(),
+            **idem(),  # type: ignore[arg-type]
         ).json()
         suggestion = sync["merge_suggestions"][0]
         assert suggestion["manual_id"] == manual["id"]
@@ -205,7 +205,7 @@ class TestActivities:
             "/api/v1/me/activities",
             {"type": "walking", "duration_s": 3600, "intensity": "moderate"},
             format="json",
-            **idem(),
+            **idem(),  # type: ignore[arg-type]
         ).json()
         assert body["activity"]["kcal"] == 274  # 3,5 MET × 78,4 kg × 1 h
         assert body["activity"]["editable"] is True
@@ -276,7 +276,7 @@ class TestTraining:
                 "completed_steps": 2,
             },
             format="json",
-            **idem(),
+            **idem(),  # type: ignore[arg-type]
         )
         assert response.status_code == 201
         body = response.json()
@@ -295,7 +295,7 @@ class TestTraining:
                 "completed_steps": 1,
             },
             format="json",
-            **idem(),
+            **idem(),  # type: ignore[arg-type]
         ).json()
         assert body["completed"] is False
 

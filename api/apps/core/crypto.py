@@ -36,7 +36,7 @@ def decrypt(token: str) -> str:
         raise ValueError("Cannot decrypt field (wrong key?)") from exc
 
 
-class EncryptedDecimalField(models.TextField):
+class EncryptedDecimalField(models.TextField):  # type: ignore[type-arg]
     """Décimal chiffré, stocké en texte. `decimal_places` fixe l'arrondi avant chiffrement."""
 
     def __init__(self, *args: Any, decimal_places: int = 2, **kwargs: Any) -> None:
@@ -46,7 +46,7 @@ class EncryptedDecimalField(models.TextField):
     def deconstruct(self) -> tuple[str, str, list[Any], dict[str, Any]]:
         name, path, args, kwargs = super().deconstruct()
         kwargs["decimal_places"] = self.decimal_places
-        return name, path, args, kwargs
+        return name, path, args, kwargs  # type: ignore[return-value]
 
     def from_db_value(self, value: str | None, expression: Any, connection: Any) -> Decimal | None:
         if value is None:

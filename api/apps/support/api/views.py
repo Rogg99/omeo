@@ -7,7 +7,7 @@ from typing import Any, ClassVar
 from django.db.models import Max, Q
 from drf_spectacular.utils import extend_schema
 from rest_framework import status
-from rest_framework.permissions import AllowAny, BasePermission, IsAuthenticated
+from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.request import Request
 from rest_framework.response import Response
 from rest_framework.throttling import BaseThrottle
@@ -18,7 +18,7 @@ from apps.core.idempotency import idempotent
 from apps.core.permissions import RequiresVerifiedEmail
 from apps.core.presenters import image_out
 from apps.core.throttles import PublicFormThrottle, UserThrottle
-from apps.core.views import AppAPIView, validated
+from apps.core.views import AppAPIView, authenticated_user, validated
 from apps.support import serializers as s
 from apps.support import services
 from apps.support.models import DataExport, Direction, Ticket
@@ -28,7 +28,7 @@ from apps.support.presenters import ticket_summary_out
 class TicketCreateView(AppAPIView):
     """Authentification facultative (contrat : `bearer` ou rien). Sans compte : email et captcha obligatoires."""
 
-    permission_classes: ClassVar[list[type[BasePermission]]] = [AllowAny]
+    permission_classes = (AllowAny,)
 
     def get_throttles(self) -> list[BaseThrottle]:
         if self.request.user and self.request.user.is_authenticated:
@@ -60,7 +60,7 @@ class MyTicketsView(AppAPIView):
     @extend_schema(operation_id="listMyTickets")
     def get(self, request: Request) -> Response:
         tickets = (
-            Ticket.objects.filter(user=request.user)
+            Ticket.objects.filter(user=authenticated_user(request))
             .annotate(last_reply_at=Max("messages__created_at", filter=Q(messages__direction=Direction.OUTBOUND)))
             .order_by("-updated_at")
         )
@@ -95,7 +95,7 @@ class MyTicketDetailView(AppAPIView):
 
 
 class ExportsView(AppAPIView):
-    permission_classes: ClassVar[list[type[BasePermission]]] = [IsAuthenticated, RequiresVerifiedEmail]
+    permission_classes = (IsAuthenticated, RequiresVerifiedEmail)
     email_verified_methods: ClassVar[set[str]] = {"POST"}
 
     @extend_schema(operation_id="requestDataExport", request=None)
@@ -105,5 +105,5 @@ class ExportsView(AppAPIView):
 
     @extend_schema(operation_id="listDataExports")
     def get(self, request: Request) -> Response:
-        exports = DataExport.objects.filter(user=request.user).order_by("-requested_at")
+        exports = DataExport.objects.filter(user=authenticated_user(request)).order_by("-requested_at")
         return Response([s.export_out(e) for e in exports])

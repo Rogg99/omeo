@@ -158,7 +158,7 @@ class TestWebhookActivatesAccess:
         return APIClient().generic(
             "POST",
             "/api/v1/webhooks/payments",
-            body,
+            body,  # type: ignore[arg-type]
             content_type="application/json",
             HTTP_X_CHARIOW_SIGNATURE=signature if signature is not None else sign(body),
         )

@@ -20,7 +20,7 @@ from apps.core.i18n import validate_i18n_text
 from apps.core.models import ApprovalKind, ApprovalRequest
 from apps.core.pagination import page_body, page_paginate
 from apps.core.presenters import approval_out
-from apps.core.views import AdminAPIView, validated
+from apps.core.views import AdminAPIView, authenticated_user, validated
 from apps.notifications import selectors, services
 from apps.notifications.models import Campaign, CampaignStatus
 
@@ -108,7 +108,7 @@ class CampaignsView(AdminAPIView):
             deeplink=data.get("deeplink") or "",
             segment=_segment(dict(data["segment"])),
             scheduled_at=data.get("scheduled_at"),
-            created_by=request.user,
+            created_by=authenticated_user(request),
         )
         return Response(campaign_out(campaign, with_audience=True), status=status.HTTP_201_CREATED)
 

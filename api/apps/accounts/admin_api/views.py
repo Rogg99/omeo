@@ -2,13 +2,13 @@
 
 from __future__ import annotations
 
-from typing import Any, ClassVar
+from typing import Any
 
 from django.db.models import Count, Q, QuerySet
 from django.utils import timezone
 from drf_spectacular.utils import extend_schema
 from rest_framework import serializers, status
-from rest_framework.permissions import BasePermission, IsAuthenticated
+from rest_framework.permissions import IsAuthenticated
 from rest_framework.request import Request
 from rest_framework.response import Response
 
@@ -25,7 +25,7 @@ from apps.core.localtime import local_today
 from apps.core.models import ApprovalRequest
 from apps.core.pagination import apply_ordering, page_body, page_paginate
 from apps.core.permissions import AUTHENTICATED_STAFF, STEP_UP_WINDOW, HasPermission, RequiresStepUp
-from apps.core.views import AdminAPIView, validated
+from apps.core.views import AdminAPIView, authenticated_user, validated
 from apps.nutrition.selectors import target_on
 from apps.support.presenters import ticket_summary_out
 
@@ -88,7 +88,7 @@ class StaffUpdateSerializer(serializers.Serializer[Any]):
 
 
 class TeamView(AdminAPIView):
-    permission_classes: ClassVar[list[type[BasePermission]]] = [IsAuthenticated, HasPermission, RequiresStepUp]
+    permission_classes = (IsAuthenticated, HasPermission, RequiresStepUp)
     required_permission = "team.manage"
 
     @extend_schema(operation_id="adminListTeam")
@@ -100,13 +100,13 @@ class TeamView(AdminAPIView):
     def post(self, request: Request) -> Response:
         data = validated(InviteSerializer, request.data)
         member = admin_services.invite_staff(
-            actor=request.user, email=data["email"], roles=data["roles"], request=request
-        )  # type: ignore[arg-type]
+            actor=authenticated_user(request), email=data["email"], roles=data["roles"], request=request
+        )
         return Response(staff_out(member), status=status.HTTP_201_CREATED)
 
 
 class TeamMemberView(AdminAPIView):
-    permission_classes: ClassVar[list[type[BasePermission]]] = [IsAuthenticated, HasPermission, RequiresStepUp]
+    permission_classes = (IsAuthenticated, HasPermission, RequiresStepUp)
     required_permission = "team.manage"
 
     @extend_schema(operation_id="adminUpdateStaff", request=StaffUpdateSerializer)
@@ -240,7 +240,7 @@ class HealthQuerySerializer(serializers.Serializer[Any]):
 
 
 class UserHealthView(AdminAPIView):
-    permission_classes: ClassVar[list[type[BasePermission]]] = [IsAuthenticated, HasPermission, RequiresStepUp]
+    permission_classes = (IsAuthenticated, HasPermission, RequiresStepUp)
     required_permission = "users.view_health"
 
     @extend_schema(operation_id="adminRevealUserHealth")

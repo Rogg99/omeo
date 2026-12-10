@@ -50,7 +50,7 @@ class PresignedUpload:
 
 
 def _bucket_name(bucket: Bucket) -> str:
-    return settings.S3_PRIVATE_BUCKET if bucket == "private" else settings.S3_PUBLIC_BUCKET
+    return settings.S3_PRIVATE_BUCKET if bucket == "private" else settings.S3_PUBLIC_BUCKET  # type: ignore[no-any-return]
 
 
 def _make_client(endpoint_url: str | None) -> S3Client:

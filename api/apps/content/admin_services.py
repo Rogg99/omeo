@@ -50,7 +50,7 @@ def _snapshot(kind: admin_catalog.ContentType, obj: Any) -> dict[str, Any]:
 
 
 def get_object(kind: admin_catalog.ContentType, object_id: Any, *, for_update: bool = False) -> Any:
-    queryset = kind.model.objects.all()
+    queryset = kind.model.objects.all()  # type: ignore[attr-defined]
     if for_update:
         queryset = queryset.select_for_update()
     obj = queryset.filter(pk=object_id).first()

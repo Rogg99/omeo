@@ -51,7 +51,7 @@ def catalog() -> dict[str, Any]:
 @pytest.fixture(autouse=True)
 def no_broker(monkeypatch: pytest.MonkeyPatch) -> list[Any]:
     sent: list[Any] = []
-    monkeypatch.setattr(services.current_app, "send_task", lambda name, args: sent.append((name, args)))
+    monkeypatch.setattr(services.current_app, "send_task", lambda name, args: sent.append((name, args)))  # type: ignore[attr-defined]
     return sent
 
 
@@ -83,9 +83,9 @@ def scan(monkeypatch: pytest.MonkeyPatch) -> Iterator[dict[str, Any]]:
             cost_usd_micros=1500,
         )
     }
-    monkeypatch.setattr(services.foodscan, "scan_text", lambda **kw: state["result"])
-    monkeypatch.setattr(services.foodscan, "scan_photo", lambda **kw: state["result"])
-    return state
+    monkeypatch.setattr(services.foodscan, "scan_text", lambda **kw: state["result"])  # type: ignore[attr-defined]
+    monkeypatch.setattr(services.foodscan, "scan_photo", lambda **kw: state["result"])  # type: ignore[attr-defined]
+    return state  # type: ignore[return-value]
 
 
 def expire_trial(user: User) -> None:
@@ -94,7 +94,7 @@ def expire_trial(user: User) -> None:
 
 
 def text_analysis(client: APIClient, text: str = "attiéké poisson braisé") -> Any:
-    return client.post("/api/v1/me/analyses", {"kind": "text", "text": text}, format="json", **idem())
+    return client.post("/api/v1/me/analyses", {"kind": "text", "text": text}, format="json", **idem())  # type: ignore[arg-type]
 
 
 class TestAnalyses:
@@ -133,7 +133,12 @@ class TestAnalyses:
     @pytest.mark.parametrize("reason", ["blurry", "no_food", "provider_error", "timeout"])
     def test_failure_refunds_quota(self, api: APIClient, user: User, scan: dict[str, Any], reason: str) -> None:
         scan["result"] = foodscan.ScanResult(
-            succeeded=False, failure_reason=reason, output=None, low_confidence=False, model="m", prompt_version="v"
+            succeeded=False,
+            failure_reason=reason,  # type: ignore[arg-type]
+            output=None,
+            low_confidence=False,
+            model="m",
+            prompt_version="v",
         )
         analysis_id = text_analysis(api).json()["id"]
         services.run_analysis(analysis_id=analysis_id)
@@ -145,7 +150,7 @@ class TestAnalyses:
         assert not Analysis.objects.get().counted_in_quota
 
     def test_quota_exceeded(self, api: APIClient, user: User, scan: dict[str, Any]) -> None:
-        state = services.billing.quota_state(user=user, feature="text_analysis")
+        state = services.billing.quota_state(user=user, feature="text_analysis")  # type: ignore[attr-defined]
         QuotaUsage.objects.create(user=user, feature="text_analysis", period_start=state.period_start, used=state.limit)
         response = text_analysis(api)
         assert response.status_code == 429
@@ -176,7 +181,7 @@ class TestSelectDishAndFeedback:
         DishComponent.objects.create(dish=other, food=catalog["attieke"], grams=300)
         nutrition.refresh_dish(dish=other)
         used = QuotaUsage.objects.get(user=user).used
-        response = api.post(f"/api/v1/me/analyses/{done}/dish", {"dish_id": str(other.pk)}, format="json", **idem())
+        response = api.post(f"/api/v1/me/analyses/{done}/dish", {"dish_id": str(other.pk)}, format="json", **idem())  # type: ignore[arg-type]
         assert response.status_code == 200
         assert response.json()["dish_label"] == "Garba"
         assert [i["grams"] for i in response.json()["items"]] == [300]
@@ -190,10 +195,13 @@ class TestSelectDishAndFeedback:
             "/api/v1/me/meals",
             {"source": "text", "meal_type": "lunch", "analysis_id": done, "items": items},
             format="json",
-            **idem(),
+            **idem(),  # type: ignore[arg-type]
         )
         response = api.post(
-            f"/api/v1/me/analyses/{done}/dish", {"dish_id": str(catalog["dish"].pk)}, format="json", **idem()
+            f"/api/v1/me/analyses/{done}/dish",
+            {"dish_id": str(catalog["dish"].pk)},
+            format="json",
+            **idem(),  # type: ignore[arg-type]
         )
         assert response.status_code == 409
 
@@ -226,7 +234,7 @@ class TestSelectDishAndFeedback:
 
 class TestMeals:
     def _create(self, client: APIClient, **body: Any) -> Any:
-        return client.post("/api/v1/me/meals", body, format="json", **idem())
+        return client.post("/api/v1/me/meals", body, format="json", **idem())  # type: ignore[arg-type]
 
     def test_from_foods_recomputes_day(self, api: APIClient, user: User, catalog: dict[str, Any]) -> None:
         response = self._create(
@@ -299,7 +307,7 @@ class TestMeals:
             f"/api/v1/me/meals/{meal_id}/duplicate",
             {"date": str(local_today(user)), "meal_type": "dinner"},
             format="json",
-            **idem(),
+            **idem(),  # type: ignore[arg-type]
         )
         assert response.status_code == 201
         assert response.json()["meal"]["source"] == "duplicate"

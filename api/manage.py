@@ -5,7 +5,7 @@ import os
 import sys
 
 
-def main():
+def main():  # type: ignore[no-untyped-def]
     """Run administrative tasks."""
     os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.settings")
     try:
@@ -20,4 +20,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    main()  # type: ignore[no-untyped-call]

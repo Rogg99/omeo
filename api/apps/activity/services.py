@@ -79,7 +79,7 @@ def _sync_profile_weight(user: Any) -> None:
 @transaction.atomic
 def add_weight(*, user: Any, weight_kg: Decimal, day: date | None = None) -> WeightEntry:
     day = nutrition.resolve_day(user=user, day=day)
-    entry = WeightEntry.objects.create(
+    entry = WeightEntry.objects.create(  # type: ignore[misc]
         user=user, date=day, weight_kg=weight_kg, source=ActivitySource.MANUAL, measured_at=timezone.now()
     )
     _elect_effective(user, day)

@@ -2,8 +2,11 @@
 
 from __future__ import annotations
 
-from typing import Any, ClassVar
+from collections.abc import Sequence
+from typing import TYPE_CHECKING, Any, ClassVar
 
+from rest_framework.authentication import BaseAuthentication
+from rest_framework.exceptions import NotAuthenticated
 from rest_framework.permissions import AllowAny, BasePermission, IsAuthenticated
 from rest_framework.request import Request
 from rest_framework.serializers import Serializer
@@ -13,6 +16,16 @@ from rest_framework.views import APIView
 from apps.core.audit import RequestMeta, client_ip
 from apps.core.permissions import HasPermission
 from apps.core.throttles import UserThrottle
+
+if TYPE_CHECKING:
+    from apps.accounts.models import User
+
+
+def authenticated_user(request: Request) -> User:
+    """Utilisateur de la requête, déjà garanti par les permissions de la vue (`IsAuthenticated`)."""
+    if not request.user.is_authenticated:
+        raise NotAuthenticated()
+    return request.user
 
 
 def validated(serializer_class: type[Serializer[Any]], data: Any, **kwargs: Any) -> dict[str, Any]:
@@ -24,23 +37,23 @@ def validated(serializer_class: type[Serializer[Any]], data: Any, **kwargs: Any)
 class PublicAPIView(APIView):
     """Opération `security: []` du contrat."""
 
-    authentication_classes: ClassVar[list[type[Any]]] = []
-    permission_classes: ClassVar[list[type[BasePermission]]] = [AllowAny]
-    throttle_classes: ClassVar[list[type[BaseThrottle]]] = []
+    authentication_classes: Sequence[type[BaseAuthentication]] = ()
+    permission_classes: Sequence[type[BasePermission]] = (AllowAny,)
+    throttle_classes: Sequence[type[BaseThrottle]] = ()
 
 
 class AppAPIView(APIView):
     """Opération d'un utilisateur connecté (`/me/*`, catalogue)."""
 
-    permission_classes: ClassVar[list[type[BasePermission]]] = [IsAuthenticated]
-    throttle_classes: ClassVar[list[type[BaseThrottle]]] = [UserThrottle]
+    permission_classes: Sequence[type[BasePermission]] = (IsAuthenticated,)
+    throttle_classes: Sequence[type[BaseThrottle]] = (UserThrottle,)
 
 
 class AdminAPIView(APIView):
     """Opération `/admin/*` : `required_permission` (ou `permission_map`) est obligatoire."""
 
-    permission_classes: ClassVar[list[type[BasePermission]]] = [IsAuthenticated, HasPermission]
-    throttle_classes: ClassVar[list[type[BaseThrottle]]] = [UserThrottle]
+    permission_classes: Sequence[type[BasePermission]] = (IsAuthenticated, HasPermission)
+    throttle_classes: Sequence[type[BaseThrottle]] = (UserThrottle,)
     required_permission: ClassVar[str | None] = None
     permission_map: ClassVar[dict[str, str] | None] = None
 

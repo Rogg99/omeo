@@ -151,7 +151,7 @@ def evaluate_badges(*, user: Any, stats: UserStats | None = None) -> list[Badge]
         user_badge = owned.get(badge.pk) or UserBadge(user=user, badge=badge)
         if user_badge.earned_at is not None:
             continue
-        user_badge.progress = round(ratio, 3)  # type: ignore[assignment]
+        user_badge.progress = round(ratio, 3)
         if ratio >= 1:
             user_badge.earned_at = timezone.now()
             earned.append(badge)

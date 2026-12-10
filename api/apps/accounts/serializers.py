@@ -61,7 +61,7 @@ class RegisterSerializer(serializers.Serializer[Any]):
     password = serializers.CharField(min_length=10, max_length=128, trim_whitespace=False)
     invite_code = serializers.RegexField(INVITE_CODE_REGEX, required=False)
     profile = OnboardingProfileSerializer()
-    consents = ConsentInputSerializer(many=True, min_length=2)
+    consents = ConsentInputSerializer(many=True, min_length=2)  # type: ignore[call-arg]
     device = DeviceInfoSerializer(required=False)
 
 
@@ -159,7 +159,7 @@ class ChangeEmailSerializer(serializers.Serializer[Any]):
 
 
 class ConsentUpdateSerializer(serializers.Serializer[Any]):
-    consents = ConsentInputSerializer(many=True, min_length=1)
+    consents = ConsentInputSerializer(many=True, min_length=1)  # type: ignore[call-arg]
 
 
 class AccountDeletionSerializer(serializers.Serializer[Any]):
@@ -187,7 +187,7 @@ class UploadRequestSerializer(serializers.Serializer[Any]):
 
 
 def tokens_out(pair: Any) -> dict[str, Any]:
-    return pair.as_dict()
+    return pair.as_dict()  # type: ignore[no-any-return]
 
 
 def me_out(

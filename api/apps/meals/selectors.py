@@ -53,5 +53,5 @@ def foods_by_id(ids: Iterable[Any]) -> dict[str, Food]:
 
 def export_meals(user: Any) -> list[dict[str, Any]]:
     return list(
-        Meal.objects.filter(user=user).values("date", "meal_type", "title", "kcal", "protein_g", "carbs_g", "fat_g")
+        Meal.objects.filter(user=user).values("date", "meal_type", "title", "kcal", "protein_g", "carbs_g", "fat_g")  # type: ignore[arg-type]
     )

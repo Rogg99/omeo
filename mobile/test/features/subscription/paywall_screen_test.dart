@@ -10,6 +10,8 @@ import 'package:omeo/mock/mock_backend.dart';
 import 'package:omeo/mock/repositories/subscription_mock_repository.dart';
 import 'package:omeo/mock/services/fake_store_billing.dart';
 
+import '../../helpers/pump_app.dart';
+
 Widget _app(
   MockBackend backend, {
   required VoidCallback onClose,
@@ -35,6 +37,7 @@ void main() {
   testWidgets('essai : jours restants, annuel mis en avant, bénéfices', (
     tester,
   ) async {
+    useTallPhone(tester);
     await tester.pumpWidget(
       _app(
         MockBackend(latency: Duration.zero),
@@ -52,6 +55,7 @@ void main() {
   });
 
   testWidgets('choisir le mensuel puis acheter', (tester) async {
+    useTallPhone(tester);
     var subscribed = 0;
     await tester.pumpWidget(
       _app(
@@ -71,6 +75,7 @@ void main() {
   });
 
   testWidgets('restaurer sans achat, puis rester en Free', (tester) async {
+    useTallPhone(tester);
     var closed = 0;
     await tester.pumpWidget(
       _app(
@@ -87,6 +92,9 @@ void main() {
       find.text('Aucun achat à restaurer avec ce compte.'),
       findsOneWidget,
     );
+    // Le message recouvre le bas de l'écran le temps de son affichage.
+    await tester.pump(const Duration(seconds: 5));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Rester en Free'));
     expect(closed, 1);
   });

@@ -239,6 +239,7 @@ ListPayments200Response paymentsFixture() => ListPayments200Response.fromJson({
         'paid_at': '${date}T10:00:00Z',
       },
   ],
+  'next_cursor': null,
 });
 
 /// Parrainage (GET /me/referral).

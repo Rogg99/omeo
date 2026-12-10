@@ -11,6 +11,8 @@ import 'package:omeo/mock/mock_backend.dart';
 import 'package:omeo/mock/repositories/subscription_mock_repository.dart';
 import 'package:omeo/mock/services/fake_store_billing.dart';
 
+import '../../helpers/pump_app.dart';
+
 final _taps = <String>[];
 
 Widget _app(MockScenario scenario, Widget home) {
@@ -50,6 +52,7 @@ void main() {
   testWidgets('Plus actif : offre, quotas et gestion dans le store', (
     tester,
   ) async {
+    useTallPhone(tester);
     await tester.pumpWidget(_app(MockScenario.plus, _screen));
     await tester.pumpAndSettle();
     expect(find.text('Plus annuel'), findsOneWidget);
@@ -65,6 +68,7 @@ void main() {
   testWidgets('paiement en échec : bannière et correction sur le site', (
     tester,
   ) async {
+    useTallPhone(tester);
     await tester.pumpWidget(_app(MockScenario.plusGrace, _screen));
     await tester.pumpAndSettle();
     expect(
@@ -78,6 +82,7 @@ void main() {
   });
 
   testWidgets('sans abonnement : invitation à découvrir Plus', (tester) async {
+    useTallPhone(tester);
     await tester.pumpWidget(_app(MockScenario.free, _screen));
     await tester.pumpAndSettle();
     expect(find.text("Tu n'as pas d'abonnement"), findsOneWidget);
@@ -88,6 +93,7 @@ void main() {
   testWidgets('paiements : tous canaux, remboursement signalé', (
     tester,
   ) async {
+    useTallPhone(tester);
     await tester.pumpWidget(
       _app(
         MockScenario.plus,

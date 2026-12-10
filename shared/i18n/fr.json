@@ -510,7 +510,7 @@
     },
     "referral": {
       "title": "Parrainage",
-      "hero_title": "Offre des jours de Plus, gagnes-en aussi",
+      "hero_title": "Offre {trial, plural, one {# jour} other {# jours}} de Plus, gagnes-en {earn, number}",
       "hero_body": "Ton proche a un essai prolongé. Toi, tu gagnes des jours de Plus pour chaque ami, jusqu'à {cap, plural, one {# jour} other {# jours}}.",
       "your_code": "TON CODE",
       "copy": "Copier le code",

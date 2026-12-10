@@ -1592,8 +1592,18 @@
   "@appPlusQuotaOk": {},
   "appReferralTitle": "Parrainage",
   "@appReferralTitle": {},
-  "appReferralHeroTitle": "Offre des jours de Plus, gagnes-en aussi",
-  "@appReferralHeroTitle": {},
+  "appReferralHeroTitle": "Offre {trial, plural, one {{trial} jour} other {{trial} jours}} de Plus, gagnes-en {earn}",
+  "@appReferralHeroTitle": {
+    "placeholders": {
+      "trial": {
+        "type": "int"
+      },
+      "earn": {
+        "type": "num",
+        "format": "decimalPattern"
+      }
+    }
+  },
   "appReferralHeroBody": "Ton proche a un essai prolongé. Toi, tu gagnes des jours de Plus pour chaque ami, jusqu'à {cap, plural, one {{cap} jour} other {{cap} jours}}.",
   "@appReferralHeroBody": {
     "placeholders": {

@@ -506,7 +506,7 @@
     },
     "referral": {
       "title": "Referrals",
-      "hero_title": "Give days of Plus, earn some too",
+      "hero_title": "Give {trial, plural, one {# day} other {# days}} of Plus, earn {earn, number}",
       "hero_body": "Your friend gets a longer trial. You earn Plus days for each friend, up to {cap, plural, one {# day} other {# days}}.",
       "your_code": "YOUR CODE",
       "copy": "Copy the code",

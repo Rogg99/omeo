@@ -439,7 +439,7 @@
   "appPlusQuotaCatalogHint": "Free and unlimited",
   "appPlusQuotaOk": "Got it",
   "appReferralTitle": "Referrals",
-  "appReferralHeroTitle": "Give days of Plus, earn some too",
+  "appReferralHeroTitle": "Give {trial, plural, one {{trial} day} other {{trial} days}} of Plus, earn {earn}",
   "appReferralHeroBody": "Your friend gets a longer trial. You earn Plus days for each friend, up to {cap, plural, one {{cap} day} other {{cap} days}}.",
   "appReferralYourCode": "YOUR CODE",
   "appReferralCopy": "Copy the code",

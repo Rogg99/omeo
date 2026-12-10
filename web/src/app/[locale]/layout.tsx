@@ -76,7 +76,9 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   const analytics = env.ANALYTICS_PROVIDER === "none" ? undefined : env.ANALYTICS_PROVIDER;
 
   return (
-    <html lang={locale} dir={direction(locale)} className={fonts}>
+    // Extensions de navigateur (émulateurs, traducteurs) : elles ajoutent des attributs à <html>
+    // avant l'hydratation. Ne masque que les attributs de cette balise, pas ceux des enfants.
+    <html lang={locale} dir={direction(locale)} className={fonts} suppressHydrationWarning>
       <body>
         <NextIntlClientProvider messages={clientMessages}>
           <a className="skip" href="#main">

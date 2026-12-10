@@ -62,18 +62,11 @@ final class MemoryOfflineStore implements OfflineStore {
   /// État au moment de l'abonnement, puis chaque changement (comme la base
   /// réelle) : l'état initial est lu à l'abonnement, pas plus tard.
   @override
-  Stream<List<PendingWrite>> watch() {
-    StreamSubscription<List<PendingWrite>>? changes;
-    late final StreamController<List<PendingWrite>> out;
-    out = StreamController<List<PendingWrite>>(
-      onListen: () {
-        out.add(_sorted);
-        changes = _changes.stream.listen(out.add);
-      },
-      onCancel: () => changes?.cancel(),
-    );
-    return out.stream;
-  }
+  Stream<List<PendingWrite>> watch() => Stream.multi((listener) {
+    listener.add(_sorted);
+    final changes = _changes.stream.listen(listener.add);
+    listener.onCancel = () => unawaited(changes.cancel());
+  });
 
   @override
   Future<List<PendingWrite>> all() async => _sorted;

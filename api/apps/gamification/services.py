@@ -36,7 +36,9 @@ def stats_for(user: Any, *, for_update: bool = False) -> UserStats:
     queryset = UserStats.objects.select_related("level")
     if for_update:
         UserStats.objects.get_or_create(user=user)
-        return queryset.select_for_update().get(user=user)
+        # of=("self",) : seule la ligne UserStats est verrouillée ; PostgreSQL refuse FOR UPDATE
+        # sur le côté nullable de la jointure externe vers le niveau.
+        return queryset.select_for_update(of=("self",)).get(user=user)
     stats = queryset.filter(user=user).first()
     return stats if stats is not None else UserStats.objects.get_or_create(user=user)[0]
 
@@ -83,7 +85,9 @@ def _refresh_level(stats: UserStats) -> None:
     )
     new_level = by_rank[current.rank]
     if stats.level_id != new_level.pk:
-        leveled_up = stats.level is not None and new_level.rank > stats.level.rank
+        # Sans niveau enregistré, l'utilisateur est au premier rang : passer au-delà est une montée.
+        previous_rank = stats.level.rank if stats.level is not None else levels[0].rank
+        leveled_up = new_level.rank > previous_rank
         stats.level = new_level
         if leveled_up:
             rewards.set_totals(

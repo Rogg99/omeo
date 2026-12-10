@@ -2,20 +2,17 @@
 
 from __future__ import annotations
 
-from typing import ClassVar
-
 from django.conf import settings
 from django.utils.translation import gettext as _
 from drf_spectacular.utils import extend_schema
 from rest_framework import status
-from rest_framework.permissions import BasePermission, IsAuthenticated
+from rest_framework.permissions import IsAuthenticated
 from rest_framework.request import Request
 from rest_framework.response import Response
-from rest_framework.throttling import BaseThrottle
 
 from apps.accounts.models import Referral, ReferralCode
 from apps.billing import serializers as s
-from apps.billing import subscriptions
+from apps.billing import services, subscriptions
 from apps.billing.models import Payment, Plan
 from apps.billing.presenters import subscription_state
 from apps.billing.providers.base import InvalidSignatureError
@@ -26,11 +23,11 @@ from apps.core.idempotency import idempotent
 from apps.core.pagination import cursor_body, cursor_paginate
 from apps.core.permissions import RequiresVerifiedEmail
 from apps.core.throttles import PublicReadThrottle
-from apps.core.views import AppAPIView, PublicAPIView, validated
+from apps.core.views import AppAPIView, PublicAPIView, authenticated_user, validated
 
 
 class PlansView(PublicAPIView):
-    throttle_classes: ClassVar[list[type[BaseThrottle]]] = [PublicReadThrottle]
+    throttle_classes = (PublicReadThrottle,)
 
     @extend_schema(operation_id="listPlans")
     def get(self, request: Request) -> Response:
@@ -69,13 +66,15 @@ class RestoreView(AppAPIView):
 class PaymentsView(AppAPIView):
     @extend_schema(operation_id="listPayments")
     def get(self, request: Request) -> Response:
-        rows, next_cursor = cursor_paginate(request, Payment.objects.filter(user=request.user), order_field="paid_at")
+        rows, next_cursor = cursor_paginate(
+            request, Payment.objects.filter(user=authenticated_user(request)), order_field="paid_at"
+        )
         locale = active_locale()
         return Response(cursor_body([s.payment_out(p, locale=locale) for p in rows], next_cursor))
 
 
 class CheckoutView(AppAPIView):
-    permission_classes: ClassVar[list[type[BasePermission]]] = [IsAuthenticated, RequiresVerifiedEmail]
+    permission_classes = (IsAuthenticated, RequiresVerifiedEmail)
 
     @extend_schema(operation_id="createWebCheckout", request=s.CheckoutSerializer)
     @idempotent
@@ -105,7 +104,7 @@ class PromoCheckView(AppAPIView):
 
 
 class PortalView(AppAPIView):
-    permission_classes: ClassVar[list[type[BasePermission]]] = [IsAuthenticated, RequiresVerifiedEmail]
+    permission_classes = (IsAuthenticated, RequiresVerifiedEmail)
 
     @extend_schema(operation_id="createBillingPortal", request=s.PortalSerializer)
     def post(self, request: Request) -> Response:
@@ -117,25 +116,28 @@ class PortalView(AppAPIView):
 class ReferralView(AppAPIView):
     @extend_schema(operation_id="getReferral")
     def get(self, request: Request) -> Response:
-        user = request.user
+        user = authenticated_user(request)
         code = ReferralCode.objects.filter(user=user).first()
         referrals = list(
             Referral.objects.filter(referrer=user).select_related("referee__profile").order_by("-created_at")
         )
         share_url = f"{settings.WEB_BASE_URL.rstrip('/')}/invite/{code.code if code else ''}"
         first_name = user.profile.first_name
+        referee_trial_days = services.trial_days(with_invite=True)
         return Response(
             {
                 "code": code.code if code else "",
                 "share_url": share_url,
                 "share_message": _(
-                    "%(name)s t'invite sur Omeo : 7 jours d'essai offerts avec le code %(code)s. %(url)s"
+                    "%(name)s t'invite sur Omeo : %(days)s jours d'essai offerts avec le code %(code)s. %(url)s"
                 )
-                % {"name": first_name, "code": code.code if code else "", "url": share_url},
+                % {"name": first_name, "days": referee_trial_days, "code": code.code if code else "", "url": share_url},
                 "validated_count": sum(1 for r in referrals if r.status == "validated"),
                 "pending_count": sum(1 for r in referrals if r.status == "pending"),
                 "days_earned": sum(r.reward_days for r in referrals),
                 "days_cap": int(settings_store.get("referral.cap_days", 35)),
+                "days_per_referral": int(settings_store.get("referral.days_per_referral", 7)),
+                "referee_trial_days": referee_trial_days,
                 "referees": [
                     {"first_name": r.referee.profile.first_name, "status": r.status, "date": r.created_at.date()}
                     for r in referrals

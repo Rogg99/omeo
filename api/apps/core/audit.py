@@ -27,7 +27,7 @@ def client_ip(request: Request | None) -> str | None:
     proxies: int = settings.TRUSTED_PROXY_COUNT
     forwarded = [ip.strip() for ip in meta.get("HTTP_X_FORWARDED_FOR", "").split(",") if ip.strip()]
     if proxies and len(forwarded) >= proxies:
-        return forwarded[-proxies]
+        return forwarded[-proxies]  # type: ignore[no-any-return]
     return meta.get("REMOTE_ADDR") or None
 
 

@@ -30,7 +30,7 @@ class WeightRangeSerializer(serializers.Serializer[Any]):
 
 
 class HealthConnectionInputSerializer(serializers.Serializer[Any]):
-    source = serializers.ChoiceField(choices=["health_connect", "apple_health"])
+    source = serializers.ChoiceField(choices=["health_connect", "apple_health"])  # type: ignore[assignment]
     granted_types = serializers.ListField(child=serializers.ChoiceField(choices=GRANTED_TYPES), max_length=6)
 
 
@@ -58,10 +58,10 @@ class SyncWeightSerializer(serializers.Serializer[Any]):
 
 
 class HealthSyncSerializer(serializers.Serializer[Any]):
-    source = serializers.ChoiceField(choices=["health_connect", "apple_health"])
-    days = SyncDaySerializer(many=True, max_length=31)
-    workouts = SyncWorkoutSerializer(many=True, required=False, max_length=200)
-    weights = SyncWeightSerializer(many=True, required=False, max_length=100)
+    source = serializers.ChoiceField(choices=["health_connect", "apple_health"])  # type: ignore[assignment]
+    days = SyncDaySerializer(many=True, max_length=31)  # type: ignore[call-arg]
+    workouts = SyncWorkoutSerializer(many=True, required=False, max_length=200)  # type: ignore[call-arg]
+    weights = SyncWeightSerializer(many=True, required=False, max_length=100)  # type: ignore[call-arg]
 
 
 class ActivityInputSerializer(serializers.Serializer[Any]):
@@ -70,7 +70,7 @@ class ActivityInputSerializer(serializers.Serializer[Any]):
     intensity = serializers.ChoiceField(choices=Intensity.choices)
     started_at = serializers.DateTimeField(required=False)
     date = serializers.DateField(required=False)
-    label = serializers.CharField(max_length=60, required=False, allow_blank=True)
+    label = serializers.CharField(max_length=60, required=False, allow_blank=True)  # type: ignore[assignment]
 
 
 class ActivityListSerializer(serializers.Serializer[Any]):

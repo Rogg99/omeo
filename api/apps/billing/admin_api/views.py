@@ -7,7 +7,7 @@ from typing import Any, ClassVar
 
 from drf_spectacular.utils import extend_schema
 from rest_framework import serializers, status
-from rest_framework.permissions import BasePermission, IsAuthenticated
+from rest_framework.permissions import IsAuthenticated
 from rest_framework.request import Request
 from rest_framework.response import Response
 
@@ -206,7 +206,7 @@ class RefundSerializer(serializers.Serializer[Any]):
 
 
 class RefundView(AdminAPIView):
-    permission_classes: ClassVar[list[type[BasePermission]]] = [IsAuthenticated, HasPermission, RequiresStepUp]
+    permission_classes = (IsAuthenticated, HasPermission, RequiresStepUp)
     required_permission = "billing.refund"
 
     @extend_schema(operation_id="adminRefundPayment", request=RefundSerializer)

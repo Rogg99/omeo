@@ -19,6 +19,7 @@ Name | Type | Description | Notes
 **targetAdjustedByActivityKcal** | **int** |  | [optional] 
 **balance** | [**Balance**](Balance.md) |  | [optional] 
 **mealsCount** | **int** |  | [optional] 
+**activity** | [**DayActivity**](DayActivity.md) |  | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

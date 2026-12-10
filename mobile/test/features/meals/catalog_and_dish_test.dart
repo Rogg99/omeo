@@ -13,6 +13,8 @@ import 'package:omeo/mock/mock_backend.dart';
 import 'package:omeo/mock/repositories/meals_mock_repository.dart';
 import 'package:omeo_api/omeo_api.dart' show MealWriteResult;
 
+import '../../helpers/pump_app.dart';
+
 Widget _app(Widget home, MockBackend backend) => ProviderScope(
   retry: (_, _) => null,
   overrides: [
@@ -40,6 +42,7 @@ void main() {
     tester,
   ) async {
     final opened = <String>[];
+    useTallPhone(tester);
     await tester.pumpWidget(
       _app(
         CatalogScreen(onClose: () {}, onDish: (d) => opened.add(d.name)),
@@ -47,18 +50,24 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('Récents'), findsOneWidget);
-    expect(find.text('Favoris'), findsOneWidget);
+    expect(find.text('RÉCENTS'), findsOneWidget);
+    expect(find.text('FAVORIS'), findsOneWidget);
     expect(find.text('Ndolé'), findsOneWidget);
 
     await tester.enterText(find.byType(TextField), 'yassa');
     await tester.pump(const Duration(milliseconds: 400));
     await tester.pumpAndSettle();
-    expect(find.text('Résultats'), findsOneWidget);
+    expect(find.text('RÉSULTATS'), findsOneWidget);
     expect(find.text('Poulet yassa'), findsOneWidget);
     await tester.tap(find.text('Yassa poisson'));
     expect(opened, ['Yassa poisson']);
 
+    // Filtres pays en rangée défilante : Togo est hors champ sur un téléphone.
+    await tester.dragUntilVisible(
+      find.textContaining('Togo'),
+      find.textContaining('Sénégal'),
+      const Offset(-200, 0),
+    );
     await tester.tap(find.textContaining('Togo'));
     await tester.pumpAndSettle();
     expect(find.text('Aucun plat trouvé'), findsOneWidget);
@@ -68,6 +77,7 @@ void main() {
     tester,
   ) async {
     final saved = <MealWriteResult>[];
+    useTallPhone(tester);
     await tester.pumpWidget(
       _app(
         DishScreen(
@@ -98,6 +108,7 @@ void main() {
   testWidgets('sans réseau, le repas est mis en attente', (tester) async {
     var queued = 0;
     final backend = MockBackend(latency: Duration.zero);
+    useTallPhone(tester);
     await tester.pumpWidget(
       _app(
         DishScreen(

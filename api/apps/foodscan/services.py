@@ -114,10 +114,10 @@ def _run(
     try:
         completion: Completion = (client or default_client()).complete(messages=messages, model=model)
     except ProviderTimeoutError:
-        return ScanResult(succeeded=False, failure_reason="timeout", output=None, low_confidence=False, **base)
+        return ScanResult(succeeded=False, failure_reason="timeout", output=None, low_confidence=False, **base)  # type: ignore[arg-type]
     except ProviderError as exc:
         base["context"] = {**context, "error": str(exc)}
-        return ScanResult(succeeded=False, failure_reason="provider_error", output=None, low_confidence=False, **base)
+        return ScanResult(succeeded=False, failure_reason="provider_error", output=None, low_confidence=False, **base)  # type: ignore[arg-type]
 
     usage = {
         "model": completion.model or model,
@@ -131,7 +131,7 @@ def _run(
     try:
         output = parse_output(completion.content)
     except ProviderError:
-        return ScanResult(succeeded=False, failure_reason="provider_error", output=None, low_confidence=False, **usage)
+        return ScanResult(succeeded=False, failure_reason="provider_error", output=None, low_confidence=False, **usage)  # type: ignore[arg-type]
 
     failure: FailureReason | None = None
     if not output.contains_food:
@@ -147,7 +147,7 @@ def _run(
         failure_reason=failure,
         output=output,
         low_confidence=failure is None and output.confidence < threshold,
-        **usage,
+        **usage,  # type: ignore[arg-type]
     )
 
 

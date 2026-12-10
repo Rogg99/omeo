@@ -98,6 +98,7 @@ SearchDishes200Response dishSearchFixture({
             (country == null || _dishes[id]!['country'] == country))
           _dishes[id],
     ],
+    'next_cursor': null,
   });
 }
 

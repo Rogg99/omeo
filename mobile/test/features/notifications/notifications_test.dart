@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:omeo/core/widgets/widgets.dart';
 import 'package:omeo/features/notifications/application/notifications_controllers.dart';
 import 'package:omeo/features/notifications/notifications_routes.dart';
 import 'package:omeo/features/notifications/presentation/notification_settings_screen.dart';
@@ -90,8 +91,17 @@ void main() {
       expect(find.text('08:00 · 12:30 · 19:30'), findsOne);
       expect(find.text('Chaque lundi'), findsOne);
       expect(find.text('22:00 – 07:00'), findsOne);
-      expect(find.bySemanticsLabel('Toujours actif'), findsOne);
-      await tester.tap(find.bySemanticsLabel('Prévention'));
+      // La ligne est lue d'un bloc : titre, détail, puis l'état verrouillé.
+      expect(
+        find.bySemanticsLabel(RegExp(r'^Abonnement\n.*\nToujours actif\n')),
+        findsOne,
+      );
+      await tester.tap(
+        find.descendant(
+          of: find.widgetWithText(OmeoListTile, 'Prévention'),
+          matching: find.byType(OmeoSwitch),
+        ),
+      );
       await tester.pumpAndSettle();
       expect(
         container

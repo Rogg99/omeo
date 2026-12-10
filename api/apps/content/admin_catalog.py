@@ -32,7 +32,7 @@ I18N = {"validators": [validate_i18n_text]}
 
 
 def i18n(required: bool = True) -> serializers.JSONField:
-    return serializers.JSONField(required=required, **I18N)
+    return serializers.JSONField(required=required, **I18N)  # type: ignore[arg-type]
 
 
 @dataclass(frozen=True)
@@ -125,7 +125,7 @@ class FoodData(serializers.Serializer[Any]):
     fiber_g = serializers.DecimalField(max_digits=6, decimal_places=2, min_value=0, max_value=100, required=False)
     salt_g = serializers.DecimalField(max_digits=6, decimal_places=2, min_value=0, max_value=100, required=False)
     default_portion_g = serializers.DecimalField(max_digits=6, decimal_places=1, required=False, allow_null=True)
-    source = serializers.CharField(max_length=40, required=False, allow_blank=True)
+    source = serializers.CharField(max_length=40, required=False, allow_blank=True)  # type: ignore[assignment]
 
 
 class ItemData(serializers.Serializer[Any]):
@@ -210,7 +210,7 @@ class WorkoutData(serializers.Serializer[Any]):
     goal = serializers.ChoiceField(choices=["cardio", "strength", "mobility"])
     level = serializers.ChoiceField(choices=["beginner", "intermediate", "advanced"])
     is_free = serializers.BooleanField(required=False)
-    steps = WorkoutStepData(many=True, min_length=1)
+    steps = WorkoutStepData(many=True, min_length=1)  # type: ignore[call-arg]
 
 
 class RuleData(serializers.Serializer[Any]):
@@ -232,7 +232,7 @@ class RuleData(serializers.Serializer[Any]):
 
 
 class ProgramTaskData(serializers.Serializer[Any]):
-    label = i18n()
+    label = i18n()  # type: ignore[assignment]
     rule = RuleData(required=False, allow_null=True)
 
 
@@ -453,7 +453,7 @@ def _legal_prepare(document: LegalDocument, data: dict[str, Any]) -> None:
     if document.pk is None or document.published_at is not None:
         latest = LegalDocument.objects.filter(kind=document.kind).order_by("-version").first()
         document.pk = None
-        document.id = None  # type: ignore[assignment]
+        document.id = None
         document._state.adding = True
         document.version = (latest.version if latest else 0) + 1
         document.published_at = None
@@ -488,7 +488,7 @@ REGISTRY: dict[str, ContentType] = {
             "default_portion_g",
             "source",
         ),
-        after_save=lambda food: nutrition.save_food(food=food),
+        after_save=lambda food: nutrition.save_food(food=food),  # type: ignore[arg-type]
     ),
     "dishes": ContentType(
         "dishes",
@@ -502,7 +502,7 @@ REGISTRY: dict[str, ContentType] = {
             "components": [{"food_id": c.food_id, "grams": float(c.grams)} for c in d.components.all()]
         },
         computed=lambda d: {"nutrients_per_100g": d.nutrients_per_100g},
-        after_save=lambda dish: nutrition.refresh_dish(dish=dish),
+        after_save=lambda dish: nutrition.refresh_dish(dish=dish),  # type: ignore[arg-type]
         media=(("image_upload_id", "image"),),
     ),
     "recipes": ContentType(

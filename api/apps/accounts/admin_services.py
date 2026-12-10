@@ -159,7 +159,7 @@ def update_staff(
     if member is None:
         raise NotFound()
     before = {"roles": sorted(member.staff_roles.values_list("role", flat=True)), "active": member.is_active}
-    was_superadmin = Role.SUPERADMIN in before["roles"]
+    was_superadmin = Role.SUPERADMIN in before["roles"]  # type: ignore[operator]
     loses_superadmin = was_superadmin and ((roles is not None and Role.SUPERADMIN not in roles) or active is False)
     if loses_superadmin and member.pk == actor.pk:
         raise Conflict(code="self_demotion_forbidden", detail="cannot remove your own superadmin role")

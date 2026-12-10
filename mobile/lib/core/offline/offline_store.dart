@@ -51,21 +51,22 @@ abstract interface class OfflineStore {
 /// Stockage en mémoire (tests et flavor mock).
 final class MemoryOfflineStore implements OfflineStore {
   final _items = <String, PendingWrite>{};
-  late final _controller = StreamController<List<PendingWrite>>.broadcast(
-    onListen: _emit,
-  );
+  final _changes = StreamController<List<PendingWrite>>.broadcast();
 
   List<PendingWrite> get _sorted =>
       _items.values.toList()
         ..sort((a, b) => a.createdAt.compareTo(b.createdAt));
 
-  void _emit() => _controller.add(_sorted);
+  void _emit() => _changes.add(_sorted);
 
+  /// État au moment de l'abonnement, puis chaque changement (comme la base
+  /// réelle) : l'état initial est lu à l'abonnement, pas plus tard.
   @override
-  Stream<List<PendingWrite>> watch() async* {
-    yield _sorted;
-    yield* _controller.stream;
-  }
+  Stream<List<PendingWrite>> watch() => Stream.multi((listener) {
+    listener.add(_sorted);
+    final changes = _changes.stream.listen(listener.add);
+    listener.onCancel = () => unawaited(changes.cancel());
+  });
 
   @override
   Future<List<PendingWrite>> all() async => _sorted;

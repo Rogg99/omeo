@@ -18,7 +18,7 @@ from apps.core.i18n import LOCALES, resolve
 from apps.core.models import ApprovalRequest
 from apps.core.pagination import apply_ordering, page_body, page_paginate
 from apps.core.presenters import approval_out
-from apps.core.views import AdminAPIView, validated
+from apps.core.views import AdminAPIView, authenticated_user, validated
 from apps.meals.models import Upload, UploadKind
 
 MEDIA_TYPES: Final[dict[str, dict[str, str]]] = {
@@ -66,7 +66,7 @@ def item_out(kind: admin_catalog.ContentType, obj: Any) -> dict[str, Any]:
 
 class PayloadSerializer(serializers.Serializer[Any]):
     version = serializers.IntegerField(min_value=0, required=False)
-    data = serializers.DictField()
+    data = serializers.DictField()  # type: ignore[assignment]
 
 
 class ContentListView(AdminAPIView):
@@ -75,7 +75,7 @@ class ContentListView(AdminAPIView):
     @extend_schema(operation_id="adminListContent")
     def get(self, request: Request, type: str) -> Response:  # noqa: A002 - nom imposé par le contrat
         kind = _kind(type)
-        queryset = kind.model.objects.all()
+        queryset = kind.model.objects.all()  # type: ignore[attr-defined]
         params = request.query_params
         if params.get("status") and kind.has_status:
             queryset = queryset.filter(status=params["status"])
@@ -194,7 +194,7 @@ class TranslationCoverageView(AdminAPIView):
         for kind in admin_catalog.REGISTRY.values():
             if not kind.i18n_fields:
                 continue
-            queryset = kind.model.objects.all()
+            queryset = kind.model.objects.all()  # type: ignore[attr-defined]
             total = queryset.count()
             for locale in LOCALES:
                 present = queryset.filter(**{f"{kind.title_field}__has_key": locale}).count()
@@ -231,7 +231,7 @@ class MediaUploadView(AdminAPIView):
         key = storage.build_key(prefix=f"media/{data['kind']}", owner_id=None, extension=extension)
         ticket = storage.presign_upload(key=key, content_type=data["content_type"], size=data["size"], bucket="public")
         upload = Upload.objects.create(
-            user=request.user,
+            user=authenticated_user(request),
             kind=UploadKind.MEDIA,
             storage_key=key,
             content_type=data["content_type"],

@@ -9,7 +9,7 @@ from django.conf import settings
 from django.utils import timezone
 from drf_spectacular.utils import extend_schema
 from rest_framework import status
-from rest_framework.permissions import BasePermission, IsAuthenticated
+from rest_framework.permissions import IsAuthenticated
 from rest_framework.request import Request
 from rest_framework.response import Response
 
@@ -19,8 +19,9 @@ from apps.activity import serializers as s
 from apps.activity.presenters import insight_out, workout_summary_out
 from apps.billing.services import entitlement_for
 from apps.core.errors import NotFound, ValidationFailed
+from apps.core.i18n import resolve
 from apps.core.idempotency import idempotent
-from apps.core.localtime import local_today
+from apps.core.localtime import local_date_of, local_today
 from apps.core.pagination import cursor_body, cursor_paginate
 from apps.core.permissions import RequiresFeature, require_feature
 from apps.core.rewards import collect_rewards
@@ -30,6 +31,7 @@ from apps.nutrition import selectors as nutrition_selectors
 from apps.nutrition import services as nutrition
 from apps.nutrition.constants import nutrition_constants
 from apps.nutrition.presenters import day_summary_out
+from apps.programs.selectors import successful_challenge_days
 
 FULL_CATALOG: Final = "full_catalog"
 MAX_RANGE_DAYS: Final = 92
@@ -104,9 +106,10 @@ class HealthSyncView(AppAPIView):
                 weights=data.get("weights", []),
             )
         c = nutrition_constants()
+        health = selectors.health_connection(user=request.user)
         return Response(
             {
-                "days": [day_summary_out(d, c=c) for d in result.days],
+                "days": [day_summary_out(d, c=c, health=health) for d in result.days],
                 "merge_suggestions": [s.merge_out(m, i) for m, i in result.merge_suggestions],
                 "rewards": rewards.as_dict(),
                 "last_sync_at": result.last_sync_at,
@@ -186,7 +189,7 @@ class ActivityMergeView(AppAPIView):
 
 
 class InsightsView(AppAPIView):
-    permission_classes: ClassVar[list[type[BasePermission]]] = [IsAuthenticated, RequiresFeature("insights")]
+    permission_classes = (IsAuthenticated, RequiresFeature("insights"))
 
     @extend_schema(operation_id="listInsights")
     def get(self, request: Request) -> Response:
@@ -259,7 +262,7 @@ class WorkoutDetailView(AppAPIView):
 
 
 class WorkoutDownloadView(AppAPIView):
-    permission_classes: ClassVar[list[type[BasePermission]]] = [IsAuthenticated, RequiresFeature("offline_workouts")]
+    permission_classes = (IsAuthenticated, RequiresFeature("offline_workouts"))
 
     @extend_schema(operation_id="getWorkoutDownload")
     def get(self, request: Request, id: Any) -> Response:  # noqa: A002
@@ -285,6 +288,8 @@ class WorkoutSessionsView(AppAPIView):
     @idempotent
     def post(self, request: Request) -> Response:
         data = validated(s.WorkoutSessionInputSerializer, request.data)
+        day = local_date_of(request.user, data["started_at"])
+        before = successful_challenge_days(user=request.user, day=day)
         with collect_rewards() as rewards:
             write = services.complete_workout_session(
                 user=request.user,
@@ -302,6 +307,21 @@ class WorkoutSessionsView(AppAPIView):
                 "completed": session.completed,
                 "day": day_summary_out(write.day, c=nutrition_constants()),
                 "rewards": rewards.as_dict(),
+                "challenge": _validated_challenge(before, successful_challenge_days(user=request.user, day=day)),
             },
             status=status.HTTP_201_CREATED,
         )
+
+
+def _validated_challenge(before: dict[Any, Any], after: dict[Any, Any]) -> dict[str, Any] | None:
+    """Premier challenge dont la journée vient d'être validée par la séance (carte de EXO-07)."""
+    for participation_id, row in after.items():
+        if participation_id not in before:
+            participation = row.participation
+            return {
+                "id": participation.challenge_id,
+                "name": resolve(participation.challenge.name),
+                "day": (row.date - participation.started_on).days + 1,
+                "validated": True,
+            }
+    return None

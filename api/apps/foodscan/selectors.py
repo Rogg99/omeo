@@ -39,7 +39,7 @@ def dish_hints_for(*, country: str | None, limit: int) -> list[DishHint]:
                 visual_description=row["visual_description"],
                 distinguishing_tips=row["distinguishing_tips"],
                 aliases=tuple(str(a) for a in row["aliases"] or ()),
-                scope=row["scope"],
+                scope=row["scope"],  # type: ignore[arg-type]
             )
         )
         if len(hints) >= limit:

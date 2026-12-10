@@ -27,6 +27,15 @@ abstract interface class ProfileRepository {
 
   Future<List<SocialAccount>> listSocialAccounts();
 
+  /// Lie Google ou Apple au compte connecté (jeton vérifié par l'API).
+  Future<SocialAccount> linkSocialAccount(LinkSocialAccountRequest request);
+
+  /// Refusé (409 `last_login_method`) s'il ne reste aucun autre moyen de
+  /// connexion.
+  Future<void> unlinkSocialAccount(
+    LinkSocialAccountRequestProviderEnum provider,
+  );
+
   Future<List<Session>> listSessions();
 
   Future<void> revokeSession(String id);
@@ -99,6 +108,17 @@ final class ProfileApiRepository implements ProfileRepository {
   @override
   Future<List<SocialAccount>> listSocialAccounts() =>
       guardApi(_account.listSocialAccounts);
+
+  @override
+  Future<SocialAccount> linkSocialAccount(LinkSocialAccountRequest request) =>
+      guardApi(
+        () => _account.linkSocialAccount(linkSocialAccountRequest: request),
+      );
+
+  @override
+  Future<void> unlinkSocialAccount(
+    LinkSocialAccountRequestProviderEnum provider,
+  ) => guardApi(() => _account.unlinkSocialAccount(provider: provider.value));
 
   @override
   Future<List<Session>> listSessions() => guardApi(_account.listSessions);

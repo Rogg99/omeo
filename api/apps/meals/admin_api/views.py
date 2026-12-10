@@ -63,7 +63,7 @@ class FeedbackListView(AdminAPIView):
         if params.get("status"):
             queryset = queryset.filter(moderation_status=params["status"])
         if params.get("dish_id"):
-            queryset = queryset.filter(analysis__dish_guess_id=params["dish_id"])
+            queryset = queryset.filter(analysis__dish_guess_id=params["dish_id"])  # type: ignore[misc]
         if params.get("max_confidence"):
             queryset = queryset.filter(analysis__confidence__lte=float(params["max_confidence"]))
         if params.get("locale"):
@@ -151,7 +151,7 @@ class FeedbackResolveView(AdminAPIView):
                 created = nutrition.save_food(food=Food(name={"fr": label}, status=ContentStatus.DRAFT))
                 handled_action = HandledAction.FOOD_CREATED
             elif action == "add_alias":
-                dish = Dish.objects.select_for_update().filter(pk=data.get("dish_id")).first()
+                dish = Dish.objects.select_for_update().filter(pk=data.get("dish_id")).first()  # type: ignore[misc]
                 alias = (data.get("alias") or "").strip()
                 if dish is None or not alias:
                     raise ValidationFailed(errors={"alias": [{"code": "required", "message": "dish_id and alias"}]})

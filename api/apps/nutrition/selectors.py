@@ -99,7 +99,7 @@ def _dishes_base(user: Any) -> QuerySet[Dish]:
 def dishes_for(*, user: Any, q: str | None, country: str | None, scope: str) -> QuerySet[Dish]:
     queryset = _dishes_base(user)
     if scope == "favorites":
-        queryset = queryset.filter(is_favorite=True)
+        queryset = queryset.filter(is_favorite=True)  # type: ignore[misc]
     elif scope == "recent":
         queryset = queryset.filter(pk__in=projection.recent_dish_ids(user, 50))
     if country:
@@ -119,4 +119,4 @@ def dish_detail(*, user: Any, dish_id: Any) -> Dish | None:
 
 
 def export_water(user: Any) -> list[dict[str, Any]]:
-    return list(WaterEntry.objects.filter(user=user).values("date", "amount_ml"))
+    return list(WaterEntry.objects.filter(user=user).values("date", "amount_ml"))  # type: ignore[arg-type]

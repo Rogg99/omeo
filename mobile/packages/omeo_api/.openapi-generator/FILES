@@ -9,6 +9,7 @@ doc/ActivityApi.md
 doc/ActivityInput.md
 doc/ActivityOverview.md
 doc/ActivityOverviewBalanceWeekInner.md
+doc/ActivityOverviewWeekSummary.md
 doc/ActivityWriteResult.md
 doc/AddWater201Response.md
 doc/AddWaterRequest.md
@@ -129,6 +130,7 @@ doc/CheckPromoCode200Response.md
 doc/CheckPromoCodeRequest.md
 doc/City.md
 doc/CompleteWorkoutSession201Response.md
+doc/CompleteWorkoutSession201ResponseChallenge.md
 doc/CompleteWorkoutSessionRequest.md
 doc/ConsentInput.md
 doc/ConsentKind.md
@@ -143,8 +145,10 @@ doc/CreateTicket201Response.md
 doc/CreateUploadRequest.md
 doc/CreateWebCheckout201Response.md
 doc/CreateWebCheckoutRequest.md
+doc/CreateWebCheckoutRequestPhone.md
 doc/CursorPage.md
 doc/DataExport.md
+doc/DayActivity.md
 doc/DayDetail.md
 doc/DayDetailMealsByTypeInner.md
 doc/DaySummary.md
@@ -176,6 +180,8 @@ doc/HealthSyncInputWorkoutsInner.md
 doc/Home.md
 doc/HomeApi.md
 doc/HomeBannersInner.md
+doc/HomeGettingStarted.md
+doc/HomeGettingStartedItemsInner.md
 doc/HomeQuickActionsInner.md
 doc/Image.md
 doc/Insight.md
@@ -186,6 +192,7 @@ doc/LegalDocumentRef.md
 doc/LegalKind.md
 doc/Level.md
 doc/LevelInfo.md
+doc/LinkSocialAccountRequest.md
 doc/ListActivities200Response.md
 doc/ListConsents200Response.md
 doc/ListExercises200Response.md
@@ -268,6 +275,7 @@ doc/ReferralOverviewRefereesInner.md
 doc/RefreshTokenRequest.md
 doc/RegisterPushDeviceRequest.md
 doc/RegisterRequest.md
+doc/ReplyMyTicketRequest.md
 doc/RequestAccountDeletion200Response.md
 doc/RequestAccountDeletionRequest.md
 doc/RequestDeletionByEmailRequest.md
@@ -374,6 +382,7 @@ lib/src/model/activity.dart
 lib/src/model/activity_input.dart
 lib/src/model/activity_overview.dart
 lib/src/model/activity_overview_balance_week_inner.dart
+lib/src/model/activity_overview_week_summary.dart
 lib/src/model/activity_write_result.dart
 lib/src/model/add_water201_response.dart
 lib/src/model/add_water_request.dart
@@ -480,6 +489,7 @@ lib/src/model/check_promo_code200_response.dart
 lib/src/model/check_promo_code_request.dart
 lib/src/model/city.dart
 lib/src/model/complete_workout_session201_response.dart
+lib/src/model/complete_workout_session201_response_challenge.dart
 lib/src/model/complete_workout_session_request.dart
 lib/src/model/consent_input.dart
 lib/src/model/consent_kind.dart
@@ -493,8 +503,10 @@ lib/src/model/create_ticket201_response.dart
 lib/src/model/create_upload_request.dart
 lib/src/model/create_web_checkout201_response.dart
 lib/src/model/create_web_checkout_request.dart
+lib/src/model/create_web_checkout_request_phone.dart
 lib/src/model/cursor_page.dart
 lib/src/model/data_export.dart
+lib/src/model/day_activity.dart
 lib/src/model/day_detail.dart
 lib/src/model/day_detail_meals_by_type_inner.dart
 lib/src/model/day_summary.dart
@@ -525,6 +537,8 @@ lib/src/model/health_sync_input_weights_inner.dart
 lib/src/model/health_sync_input_workouts_inner.dart
 lib/src/model/home.dart
 lib/src/model/home_banners_inner.dart
+lib/src/model/home_getting_started.dart
+lib/src/model/home_getting_started_items_inner.dart
 lib/src/model/home_quick_actions_inner.dart
 lib/src/model/image.dart
 lib/src/model/insight.dart
@@ -535,6 +549,7 @@ lib/src/model/legal_document_ref.dart
 lib/src/model/legal_kind.dart
 lib/src/model/level.dart
 lib/src/model/level_info.dart
+lib/src/model/link_social_account_request.dart
 lib/src/model/list_activities200_response.dart
 lib/src/model/list_consents200_response.dart
 lib/src/model/list_exercises200_response.dart
@@ -614,6 +629,7 @@ lib/src/model/referral_overview_referees_inner.dart
 lib/src/model/refresh_token_request.dart
 lib/src/model/register_push_device_request.dart
 lib/src/model/register_request.dart
+lib/src/model/reply_my_ticket_request.dart
 lib/src/model/request_account_deletion200_response.dart
 lib/src/model/request_account_deletion_request.dart
 lib/src/model/request_deletion_by_email_request.dart
@@ -683,6 +699,7 @@ test/activity_api_test.dart
 test/activity_input_test.dart
 test/activity_overview_balance_week_inner_test.dart
 test/activity_overview_test.dart
+test/activity_overview_week_summary_test.dart
 test/activity_test.dart
 test/activity_write_result_test.dart
 test/add_water201_response_test.dart
@@ -803,6 +820,7 @@ test/check_program_task_request_test.dart
 test/check_promo_code200_response_test.dart
 test/check_promo_code_request_test.dart
 test/city_test.dart
+test/complete_workout_session201_response_challenge_test.dart
 test/complete_workout_session201_response_test.dart
 test/complete_workout_session_request_test.dart
 test/consent_input_test.dart
@@ -817,9 +835,11 @@ test/create_billing_portal_request_test.dart
 test/create_ticket201_response_test.dart
 test/create_upload_request_test.dart
 test/create_web_checkout201_response_test.dart
+test/create_web_checkout_request_phone_test.dart
 test/create_web_checkout_request_test.dart
 test/cursor_page_test.dart
 test/data_export_test.dart
+test/day_activity_test.dart
 test/day_detail_meals_by_type_inner_test.dart
 test/day_detail_test.dart
 test/day_summary_test.dart
@@ -850,6 +870,8 @@ test/health_sync_input_weights_inner_test.dart
 test/health_sync_input_workouts_inner_test.dart
 test/home_api_test.dart
 test/home_banners_inner_test.dart
+test/home_getting_started_items_inner_test.dart
+test/home_getting_started_test.dart
 test/home_quick_actions_inner_test.dart
 test/home_test.dart
 test/image_test.dart
@@ -861,6 +883,7 @@ test/legal_document_test.dart
 test/legal_kind_test.dart
 test/level_info_test.dart
 test/level_test.dart
+test/link_social_account_request_test.dart
 test/list_activities200_response_test.dart
 test/list_consents200_response_test.dart
 test/list_exercises200_response_test.dart
@@ -943,6 +966,7 @@ test/referral_overview_test.dart
 test/refresh_token_request_test.dart
 test/register_push_device_request_test.dart
 test/register_request_test.dart
+test/reply_my_ticket_request_test.dart
 test/request_account_deletion200_response_test.dart
 test/request_account_deletion_request_test.dart
 test/request_deletion_by_email_request_test.dart

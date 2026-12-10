@@ -171,4 +171,4 @@ def export_account(user: User) -> list[dict[str, Any]]:
 
 
 def export_consents(user: User) -> list[dict[str, Any]]:
-    return list(Consent.objects.filter(user=user).values("kind", "granted", "created_at"))
+    return list(Consent.objects.filter(user=user).values("kind", "granted", "created_at"))  # type: ignore[arg-type]

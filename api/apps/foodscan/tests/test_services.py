@@ -41,7 +41,7 @@ class FakeClient:
 
     @property
     def system_prompt(self) -> str:
-        return self.messages[0]["content"]
+        return self.messages[0]["content"]  # type: ignore[no-any-return]
 
 
 def answer(**overrides: Any) -> str:
@@ -64,7 +64,7 @@ class ScanTests(TestCase):
         self.assertTrue(result.succeeded)
         self.assertTrue(result.counted_in_quota)
         self.assertFalse(result.low_confidence)
-        self.assertEqual(result.output.dish_key, "ndole")
+        self.assertEqual(result.output.dish_key, "ndole")  # type: ignore[union-attr]
         self.assertEqual(result.cost_usd_micros, 900)
         self.assertEqual(result.prompt_version, "foodscan-v1.0")
 
@@ -158,8 +158,8 @@ class ScanTests(TestCase):
 class ReviewTests(TestCase):
     def setUp(self) -> None:
         User = get_user_model()
-        self.users = [User.objects.create(username=f"u{i}") for i in range(6)]
-        self.moderator = User.objects.create(username="modo", is_staff=True)
+        self.users = [User.objects.create(username=f"u{i}") for i in range(6)]  # type: ignore[misc]
+        self.moderator = User.objects.create(username="modo", is_staff=True)  # type: ignore[misc]
 
     def correct(
         self, user: Any, correct: str = "Eru", predicted: str = "Sauce gombo", analysis_id: Any = None

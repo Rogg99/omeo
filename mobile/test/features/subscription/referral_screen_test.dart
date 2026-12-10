@@ -9,6 +9,8 @@ import 'package:omeo/features/subscription/presentation/referral_screen.dart';
 import 'package:omeo/mock/mock_backend.dart';
 import 'package:omeo/mock/repositories/subscription_mock_repository.dart';
 
+import '../../helpers/pump_app.dart';
+
 void main() {
   testWidgets('code, partage WhatsApp, jours gagnés et filleuls', (
     tester,
@@ -24,6 +26,7 @@ void main() {
         return null;
       },
     );
+    useTallPhone(tester);
     await tester.pumpWidget(
       ProviderScope(
         retry: (_, _) => null,
@@ -49,6 +52,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
+    expect(find.text('Offre 7 jours de Plus, gagnes-en 7'), findsOneWidget);
     expect(find.text('AWA7'), findsOneWidget);
     expect(find.text('14 / 35'), findsOneWidget);
     expect(find.text('Fatou D.'), findsOneWidget);

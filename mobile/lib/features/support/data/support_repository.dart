@@ -26,6 +26,14 @@ abstract interface class SupportRepository {
     required String idempotencyKey,
   });
 
+  /// Réponse de l'utilisateur dans le fil ; la demande repasse à traiter.
+  /// Refusée (409 `ticket_closed`) si la demande est close.
+  Future<TicketDetail> replyToTicket(
+    String id,
+    String body, {
+    required String idempotencyKey,
+  });
+
   /// Envoie une capture d'écran (JPEG compressé) ; renvoie son identifiant.
   Future<String> uploadAttachment(
     Uint8List jpeg, {
@@ -54,6 +62,19 @@ final class SupportApiRepository implements SupportRepository {
   @override
   Future<TicketDetail> getTicket(String id) =>
       guardApi(() => _support.getMyTicket(id: id));
+
+  @override
+  Future<TicketDetail> replyToTicket(
+    String id,
+    String body, {
+    required String idempotencyKey,
+  }) => guardApi(
+    () => _support.replyMyTicket(
+      id: id,
+      idempotencyKey: idempotencyKey,
+      replyMyTicketRequest: ReplyMyTicketRequest(body: body),
+    ),
+  );
 
   @override
   Future<String> createTicket(

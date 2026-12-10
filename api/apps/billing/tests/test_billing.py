@@ -136,7 +136,7 @@ class TestSubscriptions:
             response = client.generic(
                 "POST",
                 "/api/v1/webhooks/payments",
-                body,
+                body,  # type: ignore[arg-type]
                 content_type="application/json",
                 HTTP_STRIPE_SIGNATURE=headers["stripe-signature"],
             )
@@ -149,7 +149,7 @@ class TestSubscriptions:
         response = APIClient().generic(
             "POST",
             "/api/v1/webhooks/payments",
-            b"{}",
+            b"{}",  # type: ignore[arg-type]
             content_type="application/json",
             HTTP_STRIPE_SIGNATURE="t=1,v1=x",
         )

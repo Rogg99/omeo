@@ -27,6 +27,7 @@ urlpatterns = [
     path("me/email", views.ChangeEmailView.as_view()),
     path("me/password", views.ChangePasswordView.as_view()),
     path("me/social-accounts", views.SocialAccountsView.as_view()),
+    path("me/social-accounts/<str:provider>", views.SocialAccountDetailView.as_view()),
     path("me/sessions", views.SessionsView.as_view()),
     path("me/sessions/<uuid:id>", views.SessionDetailView.as_view()),
     path("me/consents", views.ConsentsView.as_view()),

@@ -10,17 +10,18 @@ from __future__ import annotations
 from datetime import date, timedelta
 from typing import Any, Final
 
+from django.db.models import Max
 from django.utils.translation import gettext as _
 from django.utils.translation import gettext_lazy
 
 from apps.accounts.presenters import legal_ref_out
 from apps.accounts.selectors import pending_documents
 from apps.activity.presenters import insight_out
-from apps.activity.selectors import latest_unread_insight
+from apps.activity.selectors import health_connection, latest_unread_insight
 from apps.billing.services import entitlement_for, quota_states
 from apps.content.presenters import user_tip_out
 from apps.content.selectors import latest_tip
-from apps.core.localtime import local_now
+from apps.core.localtime import local_date_of, local_now
 from apps.gamification.services import rewards_summary
 from apps.meals.presenters import meal_out
 from apps.meals.selectors import meals_between
@@ -51,6 +52,7 @@ WEEKDAY_LABELS: Final = [
 EVENING_HOUR: Final = 18
 TRIAL_ENDING_HOURS: Final = 24
 QUOTA_LOW: Final = 1
+GETTING_STARTED_DAYS: Final = 7
 
 
 def _greeting(user: Any) -> str:
@@ -166,6 +168,23 @@ def _banners(
     return banners
 
 
+def _getting_started(user: Any, today: date, *, health: Any) -> dict[str, Any] | None:
+    """Checklist « Pour bien démarrer » : les premiers jours seulement, et tant qu'il reste une étape."""
+    if (today - local_date_of(user, user.created_at)).days >= GETTING_STARTED_DAYS:
+        return None
+    firsts = DailySummary.objects.filter(user=user).aggregate(meals=Max("meals_count"), water=Max("water_ml"))
+    items = [
+        {"kind": "profile", "done": True},  # créé à l'onboarding
+        {"kind": "first_meal", "done": bool(firsts["meals"])},
+        {"kind": "connect_health", "done": health is not None},
+        {"kind": "first_water", "done": bool(firsts["water"])},
+    ]
+    done = sum(1 for item in items if item["done"])
+    if done == len(items):
+        return None
+    return {"done": done, "total": len(items), "items": items}
+
+
 def build_home(*, user: Any, today: date) -> dict[str, Any]:
     c = nutrition_constants()
     monday = today - timedelta(days=today.weekday())
@@ -176,11 +195,12 @@ def build_home(*, user: Any, today: date) -> dict[str, Any]:
     insight = latest_unread_insight(user=user) if entitlement.allows("insights") else None
     tip = latest_tip(user=user)
     challenges = participations_for_home(user=user, today=today)
+    health = health_connection(user=user)
     return {
         "greeting": _greeting(user),
         "date": today,
         "week": _week(user, today, rows),
-        "day": day_summary_out(_today_view(user, today, rows), c=c),
+        "day": day_summary_out(_today_view(user, today, rows), c=c, health=health),
         "quick_actions": _quick_actions(entitlement, states),
         "active_program": program_today_out(enrollment, today=today) if enrollment else None,
         "active_challenges": [challenge_today_out(p, today=today) for p in challenges],
@@ -191,6 +211,7 @@ def build_home(*, user: Any, today: date) -> dict[str, Any]:
         if tip
         else None,
         "banners": _banners(user, entitlement, states["photo_analysis"].remaining, rows),
+        "getting_started": _getting_started(user, today, health=health),
     }
 
 
@@ -227,7 +248,7 @@ def build_day(*, user: Any, day: date, today: date) -> dict[str, Any]:
             }
         )
     return {
-        "day": day_summary_out(summary, c=c),
+        "day": day_summary_out(summary, c=c, health=health_connection(user=user)),
         "meals_by_type": by_type,
         "water": water_out(summary, c=c),
         "message": _message(summary, is_today=day == today),

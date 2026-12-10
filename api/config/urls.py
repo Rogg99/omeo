@@ -30,7 +30,7 @@ api_v1 = [
     path("", include("apps.content.admin_api.urls")),
 ]
 
-urlpatterns = [path("api/v1/", include(api_v1))]
+urlpatterns = [path("api/v1/", include(api_v1))]  # type: ignore[arg-type]
 
 if settings.ENV != "production":
     api_v1.append(path("docs/", SpectacularSwaggerView.as_view(url_name="schema")))

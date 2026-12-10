@@ -16,14 +16,14 @@ from apps.foodscan.models import ConfusionRule, DishKnowledge, ScanReview
 
 
 @admin.register(DishKnowledge)
-class DishKnowledgeAdmin(admin.ModelAdmin):
+class DishKnowledgeAdmin(admin.ModelAdmin):  # type: ignore[type-arg]
     list_display = ("name", "key", "scope", "country", "region", "origin", "is_active", "updated_at")
     list_filter = ("scope", "region", "country", "origin", "is_active")
     search_fields = ("name", "key", "visual_description")
 
 
 @admin.register(ScanReview)
-class ScanReviewAdmin(admin.ModelAdmin):
+class ScanReviewAdmin(admin.ModelAdmin):  # type: ignore[type-arg]
     list_display = ("__str__", "country", "status", "user", "created_at")
     list_filter = ("status", "country")
     search_fields = ("predicted_label", "correct_label", "predicted_key", "correct_key")
@@ -45,7 +45,7 @@ class ScanReviewAdmin(admin.ModelAdmin):
 
 
 @admin.register(ConfusionRule)
-class ConfusionRuleAdmin(admin.ModelAdmin):
+class ConfusionRuleAdmin(admin.ModelAdmin):  # type: ignore[type-arg]
     list_display = ("country", "predicted_label", "correct_label", "support", "agreement", "origin", "status")
     list_filter = ("status", "origin", "country")
     search_fields = ("predicted_label", "correct_label", "hint")

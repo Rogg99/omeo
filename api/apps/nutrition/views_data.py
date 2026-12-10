@@ -62,7 +62,7 @@ def progress(*, user: Any, metric: str, range_key: str, today: date, c: Nutritio
         value = _value(s, field, unit)
         logged.append(value)
         gauge = calculations.gauge(value=value, target=float(getattr(s, target_field)), c=c, upper_bound=upper_bound)
-        series.append({"date": d, "value": value, "status": gauge["status"]})
+        series.append({"date": d, "value": value, "status": gauge["status"]})  # type: ignore[dict-item]
 
     today_view, yesterday_view = views[today], views[today - timedelta(days=1)]
     today_value = _value(today_view, field, unit)

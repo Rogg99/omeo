@@ -27,7 +27,7 @@ class OnboardingController extends AsyncNotifier<OnboardingDraft> {
 
   /// Retient l'étape atteinte, pour reprendre au bon endroit.
   Future<void> reach(int step) =>
-      update((d) => step > d.step ? d.copyWith(step: step) : d);
+      answer((d) => step > d.step ? d.copyWith(step: step) : d);
 
   /// Ajoute ou retire un objectif ; un objectif incompatible déjà choisi
   /// empêche l'ajout (l'écran explique pourquoi).

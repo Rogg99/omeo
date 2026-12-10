@@ -362,6 +362,29 @@ def step_up(*, session: Session, code: str) -> datetime:
 
 
 @transaction.atomic
+def link_social_account(*, user: User, provider: str, id_token: str, nonce: str | None) -> SocialAccount:
+    if SocialAccount.objects.filter(user=user, provider=provider).exists():
+        raise Conflict(code="social_already_linked", detail="this provider is already linked")
+    identity = social.verify(provider, id_token, nonce=nonce)
+    if SocialAccount.objects.filter(provider=provider, subject=identity.subject).exists():
+        raise Conflict(code="social_in_use", detail="this identity belongs to another account")
+    return SocialAccount.objects.create(
+        user=user, provider=provider, subject=identity.subject, email=identity.email or ""
+    )
+
+
+@transaction.atomic
+def unlink_social_account(*, user: User, provider: str) -> None:
+    account = SocialAccount.objects.select_for_update().filter(user=user, provider=provider).first()
+    if account is None:
+        raise NotFound()
+    others = SocialAccount.objects.filter(user=user).exclude(pk=account.pk).exists()
+    if not user.has_usable_password() and not others:
+        raise Conflict(code="last_login_method", detail="set a password before unlinking your last sign-in method")
+    account.delete()
+
+
+@transaction.atomic
 def social_auth(
     *,
     provider: str,
@@ -719,4 +742,4 @@ def purge_account(*, user_id: Any) -> None:
         return
     keys = list(user.uploads.values_list("storage_key", flat=True))
     user.delete()
-    transaction.on_commit(lambda: [storage.delete(key=key) for key in keys])
+    transaction.on_commit(lambda: [storage.delete(key=key) for key in keys])  # type: ignore[func-returns-value]

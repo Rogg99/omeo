@@ -15,6 +15,7 @@ Method | HTTP request | Description
 [**createUpload**](AccountApi.md#createupload) | **POST** /me/uploads | Obtient une URL présignée pour téléverser un fichier directement vers le stockage
 [**deleteAvatar**](AccountApi.md#deleteavatar) | **DELETE** /me/avatar | Supprime la photo de profil
 [**getMe**](AccountApi.md#getme) | **GET** /me | Utilisateur, profil, objectifs, droits et préférences
+[**linkSocialAccount**](AccountApi.md#linksocialaccount) | **POST** /me/social-accounts | Lie un compte Google ou Apple au compte connecté
 [**listConsents**](AccountApi.md#listconsents) | **GET** /me/consents | État actuel des consentements et documents à (ré)accepter
 [**listDataExports**](AccountApi.md#listdataexports) | **GET** /me/exports | Exports de données demandés
 [**listSessions**](AccountApi.md#listsessions) | **GET** /me/sessions | Appareils connectés
@@ -24,6 +25,7 @@ Method | HTTP request | Description
 [**requestDeletionByEmail**](AccountApi.md#requestdeletionbyemail) | **POST** /account-deletion | Demande publique de suppression (page web exigée par Google Play)
 [**revokeSession**](AccountApi.md#revokesession) | **DELETE** /me/sessions/{id} | Révoque une session
 [**setAvatar**](AccountApi.md#setavatar) | **PUT** /me/avatar | Définit la photo de profil
+[**unlinkSocialAccount**](AccountApi.md#unlinksocialaccount) | **DELETE** /me/social-accounts/{provider} | Délie un compte Google ou Apple
 [**updateConsents**](AccountApi.md#updateconsents) | **POST** /me/consents | Accepte ou retire des consentements (ajout seul côté serveur)
 [**updateProfile**](AccountApi.md#updateprofile) | **PATCH** /me/profile | Modifie le profil (recalcule les objectifs si nécessaire)
 
@@ -266,6 +268,49 @@ This endpoint does not need any parameter.
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **linkSocialAccount**
+> ListSocialAccounts200ResponseInner linkSocialAccount(linkSocialAccountRequest)
+
+Lie un compte Google ou Apple au compte connecté
+
+Vérifie l'`id_token` auprès du fournisseur. 409 `social_already_linked` si ce fournisseur est déjà lié à ce compte, 409 `social_in_use` si l'identité appartient à un autre compte Omeo. 
+
+### Example
+```dart
+import 'package:omeo_api/api.dart';
+
+final api = OmeoApi().getAccountApi();
+final LinkSocialAccountRequest linkSocialAccountRequest = ; // LinkSocialAccountRequest | 
+
+try {
+    final response = api.linkSocialAccount(linkSocialAccountRequest);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling AccountApi->linkSocialAccount: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **linkSocialAccountRequest** | [**LinkSocialAccountRequest**](LinkSocialAccountRequest.md)|  | 
+
+### Return type
+
+[**ListSocialAccounts200ResponseInner**](ListSocialAccounts200ResponseInner.md)
+
+### Authorization
+
+[bearer](../README.md#bearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json, application/problem+json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **listConsents**
 > ListConsents200Response listConsents()
 
@@ -499,7 +544,7 @@ This endpoint does not need any parameter.
 
 Demande publique de suppression (page web exigée par Google Play)
 
-Envoie un lien de confirmation si le compte existe. Répond toujours 204.
+Envoie un lien de confirmation si le compte existe. Répond 204 que le compte existe ou non ; 400 si le captcha est refusé.
 
 ### Example
 ```dart
@@ -614,6 +659,48 @@ Name | Type | Description  | Notes
 
  - **Content-Type**: application/json
  - **Accept**: application/json, application/problem+json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **unlinkSocialAccount**
+> unlinkSocialAccount(provider)
+
+Délie un compte Google ou Apple
+
+409 `last_login_method` si c'est le dernier moyen de connexion (aucun mot de passe et aucun autre compte lié).
+
+### Example
+```dart
+import 'package:omeo_api/api.dart';
+
+final api = OmeoApi().getAccountApi();
+final String provider = provider_example; // String | 
+
+try {
+    api.unlinkSocialAccount(provider);
+} on DioException catch (e) {
+    print('Exception when calling AccountApi->unlinkSocialAccount: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **provider** | **String**|  | 
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[bearer](../README.md#bearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

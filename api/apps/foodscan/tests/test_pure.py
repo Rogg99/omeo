@@ -152,15 +152,15 @@ class ImageTests(SimpleTestCase):
             prepare_image(b"")
 
 
-def _completion(content: str, cost: float | None = 0.0012) -> dict:
+def _completion(content: str, cost: float | None = 0.0012) -> dict:  # type: ignore[type-arg]
     usage = {"prompt_tokens": 900, "completion_tokens": 120}
     if cost is not None:
-        usage["cost"] = cost
+        usage["cost"] = cost  # type: ignore[assignment]
     return {"model": "vision-x", "choices": [{"message": {"content": content}}], "usage": usage}
 
 
 class ClientTests(SimpleTestCase):
-    def make(self, handler, breaker: CircuitBreaker | None = None) -> OpenRouterClient:
+    def make(self, handler, breaker: CircuitBreaker | None = None) -> OpenRouterClient:  # type: ignore[no-untyped-def]
         return OpenRouterClient(
             api_key="k",
             transport=httpx.MockTransport(handler),

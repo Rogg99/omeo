@@ -15,6 +15,7 @@ import 'package:omeo_api/src/model/consent_state.dart';
 import 'package:omeo_api/src/model/create_upload_request.dart';
 import 'package:omeo_api/src/model/data_export.dart';
 import 'package:omeo_api/src/model/image.dart';
+import 'package:omeo_api/src/model/link_social_account_request.dart';
 import 'package:omeo_api/src/model/list_consents200_response.dart';
 import 'package:omeo_api/src/model/list_social_accounts200_response_inner.dart';
 import 'package:omeo_api/src/model/me.dart';
@@ -416,6 +417,97 @@ class AccountApi {
     }
 
     return Response<Me>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// Lie un compte Google ou Apple au compte connecté
+  /// Vérifie l&#39;&#x60;id_token&#x60; auprès du fournisseur. 409 &#x60;social_already_linked&#x60; si ce fournisseur est déjà lié à ce compte, 409 &#x60;social_in_use&#x60; si l&#39;identité appartient à un autre compte Omeo.
+  ///
+  /// Parameters:
+  /// * [linkSocialAccountRequest]
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [ListSocialAccounts200ResponseInner] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<ListSocialAccounts200ResponseInner>> linkSocialAccount({
+    required LinkSocialAccountRequest linkSocialAccountRequest,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/me/social-accounts';
+    final _options = Options(
+      method: r'POST',
+      headers: <String, dynamic>{...?headers},
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {'type': 'http', 'scheme': 'bearer', 'name': 'bearer'},
+        ],
+        ...?extra,
+      },
+      contentType: 'application/json',
+      validateStatus: validateStatus,
+    );
+
+    dynamic _bodyData;
+
+    try {
+      _bodyData = jsonEncode(linkSocialAccountRequest);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _options.compose(_dio.options, _path),
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    final _response = await _dio.request<Object>(
+      _path,
+      data: _bodyData,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    ListSocialAccounts200ResponseInner? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<
+              ListSocialAccounts200ResponseInner,
+              ListSocialAccounts200ResponseInner
+            >(rawData, 'ListSocialAccounts200ResponseInner', growable: true);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<ListSocialAccounts200ResponseInner>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -898,7 +990,7 @@ class AccountApi {
   }
 
   /// Demande publique de suppression (page web exigée par Google Play)
-  /// Envoie un lien de confirmation si le compte existe. Répond toujours 204.
+  /// Envoie un lien de confirmation si le compte existe. Répond 204 que le compte existe ou non ; 400 si le captcha est refusé.
   ///
   /// Parameters:
   /// * [requestDeletionByEmailRequest]
@@ -1092,6 +1184,58 @@ class AccountApi {
       statusMessage: _response.statusMessage,
       extra: _response.extra,
     );
+  }
+
+  /// Délie un compte Google ou Apple
+  /// 409 &#x60;last_login_method&#x60; si c&#39;est le dernier moyen de connexion (aucun mot de passe et aucun autre compte lié).
+  ///
+  /// Parameters:
+  /// * [provider]
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future]
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<void>> unlinkSocialAccount({
+    required String provider,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/me/social-accounts/{provider}'.replaceAll(
+      '{'
+      r'provider'
+      '}',
+      provider.toString(),
+    );
+    final _options = Options(
+      method: r'DELETE',
+      headers: <String, dynamic>{...?headers},
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {'type': 'http', 'scheme': 'bearer', 'name': 'bearer'},
+        ],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    return _response;
   }
 
   /// Accepte ou retire des consentements (ajout seul côté serveur)

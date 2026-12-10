@@ -4,6 +4,7 @@ import 'package:flutter/material.dart' hide Image;
 import 'package:flutter/material.dart' as material show Image;
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:omeo/core/api/api_failure.dart';
 import 'package:omeo/core/l10n/error_messages.dart';
 import 'package:omeo/core/l10n/gen/app_localizations.dart';
 import 'package:omeo/core/theme/omeo_theme.dart';
@@ -596,10 +597,82 @@ class _Thread extends StatelessWidget {
           _Message(message: m),
         ],
         const SizedBox(height: OmeoTokens.space4),
-        OmeoBanner(
-          icon: OmeoIcons.mail,
-          tone: OmeoTone.info,
-          child: Text(l.appSupportReplyByEmail),
+        if (ticket.status == TicketStatus.closed)
+          OmeoBanner(
+            icon: OmeoIcons.info,
+            tone: OmeoTone.info,
+            child: Text(l.appSupportReplyClosed),
+          )
+        else
+          _ReplyBox(ticketId: ticket.id),
+      ],
+    );
+  }
+}
+
+/// Réponse au support dans le fil (SUP-04).
+class _ReplyBox extends ConsumerStatefulWidget {
+  const _ReplyBox({required this.ticketId});
+
+  final String ticketId;
+
+  @override
+  ConsumerState<_ReplyBox> createState() => _ReplyBoxState();
+}
+
+class _ReplyBoxState extends ConsumerState<_ReplyBox> {
+  final _body = TextEditingController();
+
+  @override
+  void dispose() {
+    _body.dispose();
+    super.dispose();
+  }
+
+  Future<void> _send() async {
+    final l = AppLocalizations.of(context);
+    final replier = ref.read(ticketReplierProvider.notifier);
+    final ok = await replier.reply(widget.ticketId, _body.text);
+    if (!mounted) return;
+    if (ok) {
+      _body.clear();
+      showOmeoToast(context, l.appSupportReplySent);
+      return;
+    }
+    final error = ref.read(ticketReplierProvider).error!;
+    showOmeoToast(
+      context,
+      error is ProblemFailure && error.code == ProblemCodes.ticketClosed
+          ? l.appSupportReplyClosed
+          : failureMessage(l, error),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final sending = ref.watch(ticketReplierProvider).isLoading;
+    final ready = _body.text.trim().isNotEmpty;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        OmeoTextField(
+          controller: _body,
+          label: l.appSupportReplyLabel,
+          hint: l.appSupportReplyHint,
+          maxLines: 4,
+          maxLength: 5000,
+          keyboardType: TextInputType.multiline,
+          textCapitalization: TextCapitalization.sentences,
+          onChanged: (_) => setState(() {}),
+        ),
+        const SizedBox(height: OmeoTokens.space3),
+        OmeoButton(
+          label: l.appSupportReplySend,
+          icon: OmeoIcons.send,
+          size: OmeoButtonSize.medium,
+          loading: sending,
+          onPressed: sending || !ready ? null : () => unawaited(_send()),
         ),
       ],
     );

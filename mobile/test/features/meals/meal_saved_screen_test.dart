@@ -8,6 +8,8 @@ import 'package:omeo/features/meals/presentation/meal_saved_screen.dart';
 import 'package:omeo/mock/fixtures/meals_fixtures.dart';
 import 'package:omeo_api/omeo_api.dart' hide Locale;
 
+import '../../helpers/pump_app.dart';
+
 /// Seul l'envoi d'avis est appelé par cet écran.
 class _Spy implements MealsRepository {
   final sent = <FeedbackInput>[];
@@ -74,6 +76,7 @@ void main() {
     tester,
   ) async {
     final spy = _Spy();
+    useTallPhone(tester);
     await tester.pumpWidget(_app(spy, _result(analysisId: 'a1'), () {}));
     await tester.tap(find.text('Non'));
     await tester.pumpAndSettle();

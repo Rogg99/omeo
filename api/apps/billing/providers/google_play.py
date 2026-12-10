@@ -41,8 +41,8 @@ def _access_token() -> str:
     info = settings.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON
     if not info:
         raise ProviderError("GOOGLE_PLAY_SERVICE_ACCOUNT_JSON is not configured")
-    credentials = service_account.Credentials.from_service_account_info(json.loads(info), scopes=[SCOPE])
-    credentials.refresh(GoogleRequest())
+    credentials = service_account.Credentials.from_service_account_info(json.loads(info), scopes=[SCOPE])  # type: ignore[no-untyped-call]
+    credentials.refresh(GoogleRequest())  # type: ignore[no-untyped-call]
     return str(credentials.token)
 
 
@@ -80,7 +80,7 @@ def verify_push_token(authorization: str) -> None:
     if not token:
         raise InvalidSignatureError("missing OIDC token")
     try:
-        claims = google_id_token.verify_oauth2_token(token, GoogleRequest(), audience=settings.GOOGLE_PUBSUB_AUDIENCE)
+        claims = google_id_token.verify_oauth2_token(token, GoogleRequest(), audience=settings.GOOGLE_PUBSUB_AUDIENCE)  # type: ignore[no-untyped-call]
     except ValueError as exc:
         raise InvalidSignatureError("invalid OIDC token") from exc
     if claims.get("email") != settings.GOOGLE_PUBSUB_SERVICE_ACCOUNT or not claims.get("email_verified"):

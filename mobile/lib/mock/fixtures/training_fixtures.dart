@@ -2,6 +2,8 @@
 // (previews/mobile/screens/05-sport.js). Les vidéos pointent vers une
 // adresse simulée : sans réseau, le lecteur affiche l'affiche de l'exercice.
 import 'package:omeo/mock/fixtures/activity_fixtures.dart';
+import 'package:omeo/mock/fixtures/gamification_fixtures.dart'
+    show bougerChallengeId;
 import 'package:omeo_api/omeo_api.dart';
 
 const squatId = 'ae1f2a3b-0011-4000-8000-000000000001';
@@ -221,4 +223,11 @@ CompleteWorkoutSession201Response sessionFixture({
   'completed': true,
   'day': day.toJson(),
   'rewards': {'points': 30, 'total_points': 680},
+  // Maquette EXO-07 : la séance valide la journée du challenge lié.
+  'challenge': {
+    'id': bougerChallengeId,
+    'name': 'Bouger 20 minutes',
+    'day': 6,
+    'validated': true,
+  },
 });

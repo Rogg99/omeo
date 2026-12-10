@@ -50,9 +50,9 @@ def filter_recipes(
     if tags:
         queryset = queryset.filter(tags__contains=list(tags))
     if max_minutes:
-        queryset = queryset.filter(total_minutes__lte=max_minutes)
+        queryset = queryset.filter(total_minutes__lte=max_minutes)  # type: ignore[misc]
     if favorites:
-        queryset = queryset.filter(is_favorite=True)
+        queryset = queryset.filter(is_favorite=True)  # type: ignore[misc]
     return queryset
 
 
@@ -83,7 +83,7 @@ def filter_plants(queryset: QuerySet[Plant], *, q: str | None, tag: str | None, 
     if tag:
         queryset = queryset.filter(tags__contains=[tag])
     if favorites:
-        queryset = queryset.filter(is_favorite=True)
+        queryset = queryset.filter(is_favorite=True)  # type: ignore[misc]
     return queryset
 
 

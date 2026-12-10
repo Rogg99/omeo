@@ -233,7 +233,7 @@ SIMPLE_JWT = {
     "UPDATE_LAST_LOGIN": False,
 }
 # Contrat OpenAPI servi par /api/v1/schema/ (monté en lecture seule dans le conteneur, voir compose.yml)
-OPENAPI_CONTRACT_PATH = env("OPENAPI_CONTRACT_PATH", default=str(BASE_DIR.parent / "contracts" / "openapi.yaml"))
+OPENAPI_CONTRACT_PATH = env("OPENAPI_CONTRACT_PATH", default="") or str(BASE_DIR.parent / "contracts" / "openapi.yaml")
 SPECTACULAR_SETTINGS = {
     "TITLE": "Omeo API",
     "DESCRIPTION": "API unique d'Omeo (mobile, admin, site). Tous les calculs sont faits ici.",

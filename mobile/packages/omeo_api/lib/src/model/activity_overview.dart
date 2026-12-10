@@ -7,6 +7,7 @@ import 'package:omeo_api/src/model/gauge.dart';
 import 'package:omeo_api/src/model/activity.dart';
 import 'package:omeo_api/src/model/health_connection.dart';
 import 'package:omeo_api/src/model/activity_overview_balance_week_inner.dart';
+import 'package:omeo_api/src/model/activity_overview_week_summary.dart';
 import 'package:omeo_api/src/model/workout_summary.dart';
 import 'package:omeo_api/src/model/balance.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
@@ -43,6 +44,8 @@ class ActivityOverview {
     required this.activities,
 
     this.recommendedWorkouts,
+
+    this.weekSummary,
   });
 
   @JsonKey(name: r'date', required: true, includeIfNull: false)
@@ -75,6 +78,9 @@ class ActivityOverview {
   @JsonKey(name: r'recommended_workouts', required: false, includeIfNull: false)
   final List<WorkoutSummary>? recommendedWorkouts;
 
+  @JsonKey(name: r'week_summary', required: false, includeIfNull: false)
+  final ActivityOverviewWeekSummary? weekSummary;
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -88,7 +94,8 @@ class ActivityOverview {
           other.balanceDay == balanceDay &&
           other.balanceWeek == balanceWeek &&
           other.activities == activities &&
-          other.recommendedWorkouts == recommendedWorkouts;
+          other.recommendedWorkouts == recommendedWorkouts &&
+          other.weekSummary == weekSummary;
 
   @override
   int get hashCode =>
@@ -101,7 +108,8 @@ class ActivityOverview {
       balanceDay.hashCode +
       balanceWeek.hashCode +
       activities.hashCode +
-      recommendedWorkouts.hashCode;
+      recommendedWorkouts.hashCode +
+      (weekSummary == null ? 0 : weekSummary.hashCode);
 
   factory ActivityOverview.fromJson(Map<String, dynamic> json) =>
       _$ActivityOverviewFromJson(json);

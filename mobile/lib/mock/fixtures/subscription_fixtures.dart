@@ -239,6 +239,7 @@ ListPayments200Response paymentsFixture() => ListPayments200Response.fromJson({
         'paid_at': '${date}T10:00:00Z',
       },
   ],
+  'next_cursor': null,
 });
 
 /// Parrainage (GET /me/referral).
@@ -252,6 +253,8 @@ ReferralOverview referralFixture() => ReferralOverview.fromJson({
   'pending_count': 1,
   'days_earned': 14,
   'days_cap': 35,
+  'days_per_referral': 7,
+  'referee_trial_days': 7,
   'referees': [
     {'first_name': 'Fatou D.', 'status': 'validated', 'date': '2026-10-02'},
     {'first_name': 'Moussa K.', 'status': 'validated', 'date': '2026-10-20'},

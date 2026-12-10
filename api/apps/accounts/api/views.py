@@ -2,14 +2,13 @@
 
 from __future__ import annotations
 
-from typing import Any, ClassVar
+from typing import Any
 
 from drf_spectacular.utils import extend_schema
 from rest_framework import status
-from rest_framework.permissions import BasePermission, IsAuthenticated
+from rest_framework.permissions import IsAuthenticated
 from rest_framework.request import Request
 from rest_framework.response import Response
-from rest_framework.throttling import BaseThrottle
 
 from apps.accounts import selectors, services
 from apps.accounts import serializers as s
@@ -27,7 +26,7 @@ from apps.core.throttles import (
     PublicReadThrottle,
     RegisterThrottle,
 )
-from apps.core.views import AppAPIView, PublicAPIView, request_meta, validated
+from apps.core.views import AppAPIView, PublicAPIView, authenticated_user, request_meta, validated
 from apps.meals.services import create_upload
 
 
@@ -47,14 +46,15 @@ def _me_body(user_id: Any) -> dict[str, Any]:
 
 
 def _session(request: Request) -> Session:
-    return request.auth_session  # type: ignore[attr-defined, no-any-return]
+    session: Session = request.auth_session
+    return session
 
 
 # ───────────────────────── App ─────────────────────────
 
 
 class AppConfigView(PublicAPIView):
-    throttle_classes: ClassVar[list[type[BaseThrottle]]] = [PublicReadThrottle]
+    throttle_classes = (PublicReadThrottle,)
 
     @extend_schema(operation_id="getAppConfig")
     def get(self, request: Request) -> Response:
@@ -62,7 +62,7 @@ class AppConfigView(PublicAPIView):
 
 
 class CitySearchView(PublicAPIView):
-    throttle_classes: ClassVar[list[type[BaseThrottle]]] = [PublicReadThrottle]
+    throttle_classes = (PublicReadThrottle,)
 
     @extend_schema(operation_id="searchCities")
     def get(self, request: Request) -> Response:
@@ -75,7 +75,7 @@ class CitySearchView(PublicAPIView):
 
 
 class RegisterView(PublicAPIView):
-    throttle_classes: ClassVar[list[type[BaseThrottle]]] = [RegisterThrottle]
+    throttle_classes = (RegisterThrottle,)
 
     @extend_schema(operation_id="register", request=s.RegisterSerializer)
     def post(self, request: Request) -> Response:
@@ -93,7 +93,7 @@ class RegisterView(PublicAPIView):
 
 
 class LoginView(PublicAPIView):
-    throttle_classes: ClassVar[list[type[BaseThrottle]]] = [AuthIpThrottle, AuthAccountThrottle]
+    throttle_classes = (AuthIpThrottle, AuthAccountThrottle)
 
     @extend_schema(operation_id="login", request=s.LoginSerializer)
     def post(self, request: Request) -> Response:
@@ -105,7 +105,7 @@ class LoginView(PublicAPIView):
 
 
 class SocialAuthView(PublicAPIView):
-    throttle_classes: ClassVar[list[type[BaseThrottle]]] = [AuthIpThrottle]
+    throttle_classes = (AuthIpThrottle,)
 
     @extend_schema(operation_id="socialAuth", request=s.SocialAuthSerializer)
     def post(self, request: Request) -> Response:
@@ -124,7 +124,7 @@ class SocialAuthView(PublicAPIView):
 
 
 class MfaVerifyView(PublicAPIView):
-    throttle_classes: ClassVar[list[type[BaseThrottle]]] = [AuthIpThrottle, AuthAccountThrottle]
+    throttle_classes = (AuthIpThrottle, AuthAccountThrottle)
 
     @extend_schema(operation_id="verifyMfa", request=s.MfaVerifySerializer)
     def post(self, request: Request) -> Response:
@@ -137,8 +137,8 @@ class MfaVerifyView(PublicAPIView):
 
 
 class MfaStepUpView(AppAPIView):
-    permission_classes: ClassVar[list[type[BasePermission]]] = [IsAuthenticated, HasPermission]
-    throttle_classes: ClassVar[list[type[BaseThrottle]]] = [AuthIpThrottle]
+    permission_classes = (IsAuthenticated, HasPermission)
+    throttle_classes = (AuthIpThrottle,)
     required_permission = AUTHENTICATED_STAFF
 
     @extend_schema(operation_id="stepUpMfa", request=s.MfaCodeSerializer)
@@ -164,7 +164,7 @@ class LogoutView(AppAPIView):
 
 
 class ForgotPasswordView(PublicAPIView):
-    throttle_classes: ClassVar[list[type[BaseThrottle]]] = [AuthIpThrottle, AuthAccountThrottle]
+    throttle_classes = (AuthIpThrottle, AuthAccountThrottle)
 
     @extend_schema(operation_id="forgotPassword", request=s.EmailSerializer)
     def post(self, request: Request) -> Response:
@@ -174,7 +174,7 @@ class ForgotPasswordView(PublicAPIView):
 
 
 class ResetPasswordView(PublicAPIView):
-    throttle_classes: ClassVar[list[type[BaseThrottle]]] = [AuthIpThrottle]
+    throttle_classes = (AuthIpThrottle,)
 
     @extend_schema(operation_id="resetPassword", request=s.ResetPasswordSerializer)
     def post(self, request: Request) -> Response:
@@ -184,7 +184,7 @@ class ResetPasswordView(PublicAPIView):
 
 
 class VerifyEmailView(PublicAPIView):
-    throttle_classes: ClassVar[list[type[BaseThrottle]]] = [AuthIpThrottle]
+    throttle_classes = (AuthIpThrottle,)
 
     @extend_schema(operation_id="verifyEmail", request=s.TokenSerializer)
     def post(self, request: Request) -> Response:
@@ -194,7 +194,7 @@ class VerifyEmailView(PublicAPIView):
 
 
 class ResendVerificationView(AppAPIView):
-    throttle_classes: ClassVar[list[type[BaseThrottle]]] = [PublicFormThrottle]
+    throttle_classes = (PublicFormThrottle,)
 
     @extend_schema(operation_id="resendVerificationEmail", request=None)
     def post(self, request: Request) -> Response:
@@ -203,7 +203,7 @@ class ResendVerificationView(AppAPIView):
 
 
 class CheckInviteCodeView(PublicAPIView):
-    throttle_classes: ClassVar[list[type[BaseThrottle]]] = [AuthIpThrottle]
+    throttle_classes = (AuthIpThrottle,)
 
     @extend_schema(operation_id="checkInviteCode", request=s.InviteCodeSerializer)
     def post(self, request: Request) -> Response:
@@ -254,7 +254,7 @@ class AvatarView(AppAPIView):
 
 
 class ChangeEmailView(AppAPIView):
-    permission_classes: ClassVar[list[type[BasePermission]]] = [IsAuthenticated, RequiresVerifiedEmail]
+    permission_classes = (IsAuthenticated, RequiresVerifiedEmail)
 
     @extend_schema(operation_id="changeEmail", request=s.ChangeEmailSerializer)
     def post(self, request: Request) -> Response:
@@ -281,6 +281,24 @@ class SocialAccountsView(AppAPIView):
     def get(self, request: Request) -> Response:
         accounts = request.user.social_accounts.order_by("provider")  # type: ignore[union-attr]
         return Response([{"provider": a.provider, "email": a.email or None} for a in accounts])
+
+    @extend_schema(operation_id="linkSocialAccount", request=s.SocialLinkSerializer)
+    def post(self, request: Request) -> Response:
+        data = validated(s.SocialLinkSerializer, request.data)
+        account = services.link_social_account(
+            user=authenticated_user(request),
+            provider=data["provider"],
+            id_token=data["id_token"],
+            nonce=data.get("nonce"),
+        )
+        return Response({"provider": account.provider, "email": account.email or None}, status=status.HTTP_201_CREATED)
+
+
+class SocialAccountDetailView(AppAPIView):
+    @extend_schema(operation_id="unlinkSocialAccount")
+    def delete(self, request: Request, provider: str) -> Response:
+        services.unlink_social_account(user=authenticated_user(request), provider=provider)
+        return Response(status=status.HTTP_204_NO_CONTENT)
 
 
 class SessionsView(AppAPIView):
@@ -341,7 +359,7 @@ class UploadsView(AppAPIView):
 
 
 class DeletionByEmailView(PublicAPIView):
-    throttle_classes: ClassVar[list[type[BaseThrottle]]] = [PublicFormThrottle]
+    throttle_classes = (PublicFormThrottle,)
 
     @extend_schema(operation_id="requestDeletionByEmail", request=s.DeletionByEmailSerializer)
     def post(self, request: Request) -> Response:
@@ -352,7 +370,7 @@ class DeletionByEmailView(PublicAPIView):
 
 
 class ConfirmDeletionByEmailView(PublicAPIView):
-    throttle_classes: ClassVar[list[type[BaseThrottle]]] = [PublicFormThrottle]
+    throttle_classes = (PublicFormThrottle,)
 
     @extend_schema(operation_id="confirmDeletionByEmail", request=s.TokenSerializer)
     def post(self, request: Request) -> Response:

@@ -85,6 +85,38 @@ final class SupportMockRepository implements SupportRepository {
   });
 
   @override
+  Future<TicketDetail> replyToTicket(
+    String id,
+    String body, {
+    required String idempotencyKey,
+  }) => _backend.call(() {
+    final ticket = _tickets[id];
+    if (ticket == null) {
+      throw const ProblemFailure(status: 404, code: 'not_found');
+    }
+    if (ticket.status == TicketStatus.closed) {
+      throw const ProblemFailure(status: 409, code: ProblemCodes.ticketClosed);
+    }
+    // Même clé : la réponse déjà ajoutée n'est pas dupliquée.
+    if (ticket.messages.any((m) => m.id == idempotencyKey)) return ticket;
+    final now = DateTime.now().toUtc().toIso8601String();
+    final json = ticket.toJson()
+      ..['status'] = 'open'
+      ..['updated_at'] = now
+      ..['messages'] = [
+        for (final m in ticket.messages) m.toJson(),
+        {
+          'id': idempotencyKey,
+          'direction': 'inbound',
+          'author': null,
+          'body': body,
+          'created_at': now,
+        },
+      ];
+    return _tickets[id] = TicketDetail.fromJson(json);
+  });
+
+  @override
   Future<String> uploadAttachment(
     Uint8List jpeg, {
     required String idempotencyKey,

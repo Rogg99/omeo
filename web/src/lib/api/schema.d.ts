@@ -362,8 +362,33 @@ export interface paths {
         /** Comptes Google et Apple liés */
         get: operations["listSocialAccounts"];
         put?: never;
-        post?: never;
+        /**
+         * Lie un compte Google ou Apple au compte connecté
+         * @description Vérifie l'`id_token` auprès du fournisseur. 409 `social_already_linked` si ce fournisseur est déjà lié
+         *     à ce compte, 409 `social_in_use` si l'identité appartient à un autre compte Omeo.
+         */
+        post: operations["linkSocialAccount"];
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/me/social-accounts/{provider}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Délie un compte Google ou Apple
+         * @description 409 `last_login_method` si c'est le dernier moyen de connexion (aucun mot de passe et aucun autre compte lié).
+         */
+        delete: operations["unlinkSocialAccount"];
         options?: never;
         head?: never;
         patch?: never;
@@ -471,7 +496,7 @@ export interface paths {
         put?: never;
         /**
          * Demande publique de suppression (page web exigée par Google Play)
-         * @description Envoie un lien de confirmation si le compte existe. Répond toujours 204.
+         * @description Envoie un lien de confirmation si le compte existe. Répond 204 que le compte existe ou non ; 400 si le captcha est refusé.
          */
         post: operations["requestDeletionByEmail"];
         delete?: never;
@@ -1825,6 +1850,27 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/me/tickets/{id}/messages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Répond au support dans le fil d'une demande
+         * @description Ajoute un message de l'utilisateur et repasse la demande à `open` (y compris si elle était `resolved`).
+         *     409 `ticket_closed` si la demande est close : il faut en ouvrir une nouvelle.
+         */
+        post: operations["replyMyTicket"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/webhooks/google-play": {
         parameters: {
             query?: never;
@@ -3000,6 +3046,18 @@ export interface components {
             target_adjusted_by_activity_kcal?: number;
             balance?: components["schemas"]["Balance"] | null;
             meals_count?: number;
+            activity?: components["schemas"]["DayActivity"] | null;
+        };
+        /** @description Pas du jour et état de la synchronisation santé */
+        DayActivity: {
+            steps: number;
+            steps_goal: number;
+            /** @description 0-100+ (arrondi API) */
+            steps_percent: number;
+            /** @enum {string|null} */
+            source: "health_connect" | "apple_health" | "manual" | null;
+            /** Format: date-time */
+            synced_at: string | null;
         };
         Balance: {
             consumed_kcal: number;
@@ -3049,6 +3107,16 @@ export interface components {
                 message?: string;
                 action?: string;
             }[];
+            /** @description Checklist des premiers jours, null une fois terminée ou passé 7 jours */
+            getting_started?: {
+                done: number;
+                total: number;
+                items: {
+                    /** @enum {string} */
+                    kind: "profile" | "first_meal" | "connect_health" | "first_water";
+                    done: boolean;
+                }[];
+            } | null;
         };
         DayDetail: {
             day: components["schemas"]["DaySummary"];
@@ -3400,6 +3468,17 @@ export interface components {
             }[];
             activities: components["schemas"]["Activity"][];
             recommended_workouts?: components["schemas"]["WorkoutSummary"][];
+            /** @description Moyennes des 7 derniers jours (jours avec au moins un repas), null sans données */
+            week_summary?: {
+                average_difference_kcal: number;
+                /** @enum {string} */
+                status: "deficit" | "balanced" | "surplus";
+                /** @description Texte traduit */
+                label: string;
+                average_steps: number;
+                average_burned_kcal: number;
+                workouts_count: number;
+            } | null;
         };
         Insight: {
             /** Format: uuid */
@@ -3775,6 +3854,16 @@ export interface components {
             days_earned: number;
             /** @example 35 */
             days_cap: number;
+            /**
+             * @description Jours de Plus gagnés par filleul validé
+             * @example 7
+             */
+            days_per_referral: number;
+            /**
+             * @description Durée de l'essai offert au filleul
+             * @example 7
+             */
+            referee_trial_days: number;
             referees?: {
                 first_name?: string;
                 /** @enum {string} */
@@ -4602,6 +4691,7 @@ export interface operations {
                     };
                 };
             };
+            400: components["responses"]["ValidationError"];
             429: components["responses"]["RateLimited"];
         };
     };
@@ -4654,6 +4744,7 @@ export interface operations {
                     "application/json": components["schemas"]["AuthResult"];
                 };
             };
+            400: components["responses"]["ValidationError"];
             401: components["responses"]["Unauthorized"];
             403: components["responses"]["Forbidden"];
             429: components["responses"]["RateLimited"];
@@ -4683,6 +4774,7 @@ export interface operations {
             };
             400: components["responses"]["ValidationError"];
             401: components["responses"]["Unauthorized"];
+            429: components["responses"]["RateLimited"];
         };
     };
     verifyMfa: {
@@ -4710,6 +4802,7 @@ export interface operations {
                     "application/json": components["schemas"]["StaffAuthResult"];
                 };
             };
+            400: components["responses"]["ValidationError"];
             401: components["responses"]["Unauthorized"];
             429: components["responses"]["RateLimited"];
         };
@@ -4769,6 +4862,7 @@ export interface operations {
                     "application/json": components["schemas"]["Tokens"];
                 };
             };
+            400: components["responses"]["ValidationError"];
             401: components["responses"]["Unauthorized"];
         };
     };
@@ -4849,6 +4943,7 @@ export interface operations {
                 content?: never;
             };
             400: components["responses"]["ValidationError"];
+            429: components["responses"]["RateLimited"];
         };
     };
     verifyEmail: {
@@ -4874,6 +4969,7 @@ export interface operations {
                 content?: never;
             };
             400: components["responses"]["ValidationError"];
+            429: components["responses"]["RateLimited"];
         };
     };
     resendVerificationEmail: {
@@ -4892,6 +4988,7 @@ export interface operations {
                 };
                 content?: never;
             };
+            401: components["responses"]["Unauthorized"];
             429: components["responses"]["RateLimited"];
         };
     };
@@ -5009,6 +5106,7 @@ export interface operations {
                 };
             };
             400: components["responses"]["ValidationError"];
+            401: components["responses"]["Unauthorized"];
         };
     };
     setAvatar: {
@@ -5084,6 +5182,7 @@ export interface operations {
                 content?: never;
             };
             400: components["responses"]["ValidationError"];
+            401: components["responses"]["Unauthorized"];
         };
     };
     changePassword: {
@@ -5111,6 +5210,7 @@ export interface operations {
                 content?: never;
             };
             400: components["responses"]["ValidationError"];
+            401: components["responses"]["Unauthorized"];
         };
     };
     listSocialAccounts: {
@@ -5136,6 +5236,66 @@ export interface operations {
                 };
             };
             401: components["responses"]["Unauthorized"];
+        };
+    };
+    linkSocialAccount: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @enum {string} */
+                    provider: "google" | "apple";
+                    id_token: string;
+                    /** @description Apple */
+                    nonce?: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Lié */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {string} */
+                        provider: "google" | "apple";
+                        email: string | null;
+                    };
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            409: components["responses"]["Conflict"];
+            422: components["responses"]["ValidationError"];
+        };
+    };
+    unlinkSocialAccount: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                provider: "google" | "apple";
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Délié */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
         };
     };
     listSessions: {
@@ -5177,6 +5337,7 @@ export interface operations {
                 };
                 content?: never;
             };
+            401: components["responses"]["Unauthorized"];
             404: components["responses"]["NotFound"];
         };
     };
@@ -5271,6 +5432,7 @@ export interface operations {
                     "application/json": components["schemas"]["DataExport"];
                 };
             };
+            401: components["responses"]["Unauthorized"];
             429: components["responses"]["RateLimited"];
         };
     };
@@ -5306,6 +5468,7 @@ export interface operations {
                 };
             };
             400: components["responses"]["ValidationError"];
+            401: components["responses"]["Unauthorized"];
         };
     };
     requestDeletionByEmail: {
@@ -5333,6 +5496,7 @@ export interface operations {
                 };
                 content?: never;
             };
+            400: components["responses"]["ValidationError"];
             429: components["responses"]["RateLimited"];
         };
     };
@@ -5359,6 +5523,7 @@ export interface operations {
                 content?: never;
             };
             400: components["responses"]["ValidationError"];
+            429: components["responses"]["RateLimited"];
         };
     };
     getHome: {
@@ -5464,6 +5629,7 @@ export interface operations {
                     "application/json": components["schemas"]["Analysis"];
                 };
             };
+            401: components["responses"]["Unauthorized"];
             403: components["responses"]["Forbidden"];
             429: components["responses"]["QuotaExceeded"];
         };
@@ -5488,6 +5654,7 @@ export interface operations {
                     "application/json": components["schemas"]["Analysis"];
                 };
             };
+            401: components["responses"]["Unauthorized"];
             404: components["responses"]["NotFound"];
         };
     };
@@ -5521,6 +5688,7 @@ export interface operations {
                     "application/json": components["schemas"]["Analysis"];
                 };
             };
+            401: components["responses"]["Unauthorized"];
             404: components["responses"]["NotFound"];
             409: components["responses"]["Conflict"];
             422: components["responses"]["ValidationError"];
@@ -5633,6 +5801,7 @@ export interface operations {
                 };
             };
             400: components["responses"]["ValidationError"];
+            401: components["responses"]["Unauthorized"];
             403: components["responses"]["Forbidden"];
         };
     };
@@ -5656,6 +5825,7 @@ export interface operations {
                     "application/json": components["schemas"]["Meal"];
                 };
             };
+            401: components["responses"]["Unauthorized"];
             404: components["responses"]["NotFound"];
         };
     };
@@ -5709,6 +5879,7 @@ export interface operations {
                     "application/json": components["schemas"]["MealWriteResult"];
                 };
             };
+            401: components["responses"]["Unauthorized"];
             404: components["responses"]["NotFound"];
         };
     };
@@ -5870,6 +6041,7 @@ export interface operations {
                     "application/json": components["schemas"]["DishDetail"];
                 };
             };
+            401: components["responses"]["Unauthorized"];
             404: components["responses"]["NotFound"];
         };
     };
@@ -5977,6 +6149,7 @@ export interface operations {
                     "application/json": components["schemas"]["Progress"];
                 };
             };
+            401: components["responses"]["Unauthorized"];
             403: components["responses"]["Forbidden"];
         };
     };
@@ -6226,6 +6399,7 @@ export interface operations {
                 };
             };
             400: components["responses"]["ValidationError"];
+            401: components["responses"]["Unauthorized"];
         };
     };
     deleteActivity: {
@@ -6278,6 +6452,7 @@ export interface operations {
                     "application/json": components["schemas"]["ActivityWriteResult"];
                 };
             };
+            401: components["responses"]["Unauthorized"];
             409: components["responses"]["Conflict"];
         };
     };
@@ -6335,6 +6510,7 @@ export interface operations {
                     };
                 };
             };
+            401: components["responses"]["Unauthorized"];
             403: components["responses"]["Forbidden"];
         };
     };
@@ -6388,6 +6564,7 @@ export interface operations {
                     "application/json": components["schemas"]["ExerciseDetail"];
                 };
             };
+            401: components["responses"]["Unauthorized"];
             403: components["responses"]["Forbidden"];
             404: components["responses"]["NotFound"];
         };
@@ -6441,6 +6618,7 @@ export interface operations {
                     "application/json": components["schemas"]["WorkoutDetail"];
                 };
             };
+            401: components["responses"]["Unauthorized"];
             403: components["responses"]["Forbidden"];
         };
     };
@@ -6474,6 +6652,7 @@ export interface operations {
                     };
                 };
             };
+            401: components["responses"]["Unauthorized"];
             403: components["responses"]["Forbidden"];
         };
     };
@@ -6515,6 +6694,14 @@ export interface operations {
                         completed: boolean;
                         day: components["schemas"]["DaySummary"];
                         rewards: components["schemas"]["RewardDelta"];
+                        /** @description Challenge actif dont la journée a été validée par cette séance, sinon null */
+                        challenge?: {
+                            /** Format: uuid */
+                            id: string;
+                            name: string;
+                            day: number;
+                            validated: boolean;
+                        } | null;
                     };
                 };
             };
@@ -6596,6 +6783,7 @@ export interface operations {
                     "application/json": components["schemas"]["Enrollment"];
                 };
             };
+            401: components["responses"]["Unauthorized"];
             403: components["responses"]["Forbidden"];
             409: components["responses"]["Conflict"];
         };
@@ -6621,6 +6809,7 @@ export interface operations {
                     "application/json": components["schemas"]["Enrollment"];
                 };
             };
+            401: components["responses"]["Unauthorized"];
             404: components["responses"]["NotFound"];
         };
     };
@@ -6674,6 +6863,7 @@ export interface operations {
                     };
                 };
             };
+            401: components["responses"]["Unauthorized"];
             409: components["responses"]["Conflict"];
         };
     };
@@ -6742,6 +6932,7 @@ export interface operations {
                     "application/json": components["schemas"]["Participation"];
                 };
             };
+            401: components["responses"]["Unauthorized"];
             409: components["responses"]["Conflict"];
             429: components["responses"]["QuotaExceeded"];
         };
@@ -6845,6 +7036,7 @@ export interface operations {
                     };
                 };
             };
+            401: components["responses"]["Unauthorized"];
             409: components["responses"]["Conflict"];
         };
     };
@@ -6968,6 +7160,7 @@ export interface operations {
                     "application/json": components["schemas"]["RecipeDetail"];
                 };
             };
+            401: components["responses"]["Unauthorized"];
             403: components["responses"]["Forbidden"];
             404: components["responses"]["NotFound"];
         };
@@ -7065,6 +7258,7 @@ export interface operations {
                     "application/json": components["schemas"]["PlantDetail"];
                 };
             };
+            401: components["responses"]["Unauthorized"];
             404: components["responses"]["NotFound"];
         };
     };
@@ -7287,6 +7481,7 @@ export interface operations {
                 };
             };
             400: components["responses"]["ValidationError"];
+            401: components["responses"]["Unauthorized"];
             409: components["responses"]["Conflict"];
         };
     };
@@ -7390,6 +7585,7 @@ export interface operations {
                 };
             };
             400: components["responses"]["ValidationError"];
+            401: components["responses"]["Unauthorized"];
             409: components["responses"]["Conflict"];
         };
     };
@@ -7456,6 +7652,7 @@ export interface operations {
                     };
                 };
             };
+            401: components["responses"]["Unauthorized"];
             409: components["responses"]["Conflict"];
         };
     };
@@ -7736,6 +7933,42 @@ export interface operations {
             404: components["responses"]["NotFound"];
         };
     };
+    replyMyTicket: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description UUID v4. Rejouer la même clé renvoie la réponse d'origine (24 h). */
+                "Idempotency-Key": components["parameters"]["IdempotencyKey"];
+            };
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    body: string;
+                    attachment_ids?: string[];
+                };
+            };
+        };
+        responses: {
+            /** @description Fil mis à jour */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TicketDetail"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            422: components["responses"]["ValidationError"];
+        };
+    };
     googlePlayRtdn: {
         parameters: {
             query?: never;
@@ -7965,6 +8198,7 @@ export interface operations {
                     "application/json": components["schemas"]["AdminUserDetail"];
                 };
             };
+            401: components["responses"]["Unauthorized"];
             403: components["responses"]["Forbidden"];
         };
     };
@@ -8027,6 +8261,7 @@ export interface operations {
                 };
             };
             400: components["responses"]["ValidationError"];
+            401: components["responses"]["Unauthorized"];
         };
     };
     adminGetContent: {
@@ -8074,6 +8309,7 @@ export interface operations {
                 };
                 content?: never;
             };
+            401: components["responses"]["Unauthorized"];
             409: components["responses"]["Conflict"];
         };
     };
@@ -8102,6 +8338,7 @@ export interface operations {
                     "application/json": components["schemas"]["AdminContentItem"];
                 };
             };
+            401: components["responses"]["Unauthorized"];
             409: components["responses"]["Conflict"];
         };
     };
@@ -8142,6 +8379,7 @@ export interface operations {
                     "application/json": components["schemas"]["ApprovalRequest"];
                 };
             };
+            401: components["responses"]["Unauthorized"];
             409: components["responses"]["Conflict"];
         };
     };
@@ -8618,6 +8856,7 @@ export interface operations {
                     "application/json": components["schemas"]["ApprovalRequest"];
                 };
             };
+            401: components["responses"]["Unauthorized"];
             409: components["responses"]["Conflict"];
         };
     };
@@ -8995,6 +9234,7 @@ export interface operations {
                     "application/json": components["schemas"]["Campaign"];
                 };
             };
+            401: components["responses"]["Unauthorized"];
             409: components["responses"]["Conflict"];
         };
     };
@@ -9028,6 +9268,7 @@ export interface operations {
                     "application/json": components["schemas"]["ApprovalRequest"];
                 };
             };
+            401: components["responses"]["Unauthorized"];
             409: components["responses"]["Conflict"];
         };
     };
@@ -9085,6 +9326,7 @@ export interface operations {
                 };
             };
             400: components["responses"]["ValidationError"];
+            401: components["responses"]["Unauthorized"];
         };
     };
     adminListTeam: {
@@ -9266,6 +9508,7 @@ export interface operations {
                     "application/json": components["schemas"]["ApprovalRequest"];
                 };
             };
+            401: components["responses"]["Unauthorized"];
             403: components["responses"]["Forbidden"];
             409: components["responses"]["Conflict"];
         };

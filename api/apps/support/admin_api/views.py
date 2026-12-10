@@ -17,7 +17,7 @@ from apps.core import audit
 from apps.core.errors import NotFound, ValidationFailed
 from apps.core.pagination import page_body, page_paginate
 from apps.core.presenters import image_out
-from apps.core.views import AdminAPIView, validated
+from apps.core.views import AdminAPIView, authenticated_user, validated
 from apps.notifications.services import notify
 from apps.support.models import Direction, Priority, ReplyTemplate, Ticket, TicketCategory, TicketMessage, TicketStatus
 from apps.support.presenters import ticket_summary_out
@@ -66,7 +66,7 @@ class TicketsView(AdminAPIView):
             if params.get(field):
                 queryset = queryset.filter(**{field: params[field]})
         if params.get("assignee"):
-            queryset = queryset.filter(assignee_id=params["assignee"])
+            queryset = queryset.filter(assignee_id=params["assignee"])  # type: ignore[misc]
         if params.get("q"):
             term = params["q"]
             queryset = queryset.filter(
@@ -150,7 +150,9 @@ class TicketMessagesView(AdminAPIView):
         with transaction.atomic():
             ticket = _ticket(id)
             direction = Direction.OUTBOUND if data["kind"] == "reply" else Direction.INTERNAL_NOTE
-            TicketMessage.objects.create(ticket=ticket, author=request.user, direction=direction, body=data["body"])
+            TicketMessage.objects.create(
+                ticket=ticket, author=authenticated_user(request), direction=direction, body=data["body"]
+            )
             ticket.status = data.get("set_status") or (
                 TicketStatus.WAITING_USER if direction == Direction.OUTBOUND else ticket.status
             )

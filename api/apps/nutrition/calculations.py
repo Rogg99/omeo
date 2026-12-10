@@ -207,11 +207,13 @@ def gauge(
     else:
         status = "under"
     remaining = max(target - value, 0)
+    over_by = max(value - target, 0)
     integral = isinstance(value, int) and isinstance(target, int)
     return {
         "value": value,
         "target": target,
         "remaining": remaining if integral else round_1(float(remaining)),
+        "over_by": over_by if integral else round_1(float(over_by)),
         "percent": percent,
         "status": status,
     }

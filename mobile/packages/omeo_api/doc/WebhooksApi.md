@@ -99,6 +99,8 @@ No authorization required
 
 Événements de l'agrégateur de paiement web (signature HMAC vérifiée)
 
+Stripe (en-tête `Stripe-Signature`) ou Pulses Chariow (en-tête `x-chariow-signature`), selon l'agrégateur configuré.
+
 ### Example
 ```dart
 import 'package:omeo_api/api.dart';

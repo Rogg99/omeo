@@ -188,7 +188,14 @@
       "load_error": "Couldn't load your day.",
       "kcal_over": "kcal over",
       "ring_over": "{value, number} kcal over",
-      "over_tag": "+{value, number} kcal"
+      "over_tag": "+{value, number} kcal",
+      "getting_started_title": "Getting started",
+      "getting_started_count": "{done, number}/{total, number}",
+      "getting_started_item": "{kind, select, profile {Create your profile} first_meal {Scan a first meal} first_water {Add a glass of water} other {Connect your health app}}",
+      "getting_started_health": "{platform, select, ios {Connect Apple Health} other {Connect Health Connect}}",
+      "getting_started_done": "{step}: done",
+      "steps": "{steps, number} steps",
+      "steps_goal": "/ {goal, number}"
     },
     "meal": {
       "type": {
@@ -499,7 +506,7 @@
     },
     "referral": {
       "title": "Referrals",
-      "hero_title": "Give days of Plus, earn some too",
+      "hero_title": "Give {trial, plural, one {# day} other {# days}} of Plus, earn {earn, number}",
       "hero_body": "Your friend gets a longer trial. You earn Plus days for each friend, up to {cap, plural, one {# day} other {# days}}.",
       "your_code": "YOUR CODE",
       "copy": "Copy the code",
@@ -746,7 +753,18 @@
       "rate_store": "Rate on {store}",
       "rate_later": "Later",
       "rate_low_body": "Thanks for being honest. Tell us what's wrong: we read every message.",
-      "rate_contact": "Write to support"
+      "rate_contact": "Write to support",
+      "link": "Link",
+      "unlink": "Unlink",
+      "link_label": "Link {provider}",
+      "unlink_label": "Unlink {provider}",
+      "linked_done": "{provider} is linked to your account",
+      "unlinked_done": "{provider} is no longer linked",
+      "unlink_title": "Unlink {provider}?",
+      "unlink_body": "You won't be able to sign in with {provider} anymore. You can link it again at any time.",
+      "social_already_linked": "This account is already linked.",
+      "social_in_use": "This {provider} account is already used by another Omeo account.",
+      "last_login_method": "This is your only sign-in method: set a password first."
     },
     "journal": {
       "load_error": "Couldn't load this day.",
@@ -920,7 +938,12 @@
         "day": "{date}: {eaten, number} kcal eaten, {burned, number} kcal burned",
         "today_status": "{status, select, deficit {Deficit today} surplus {Surplus today} other {Balanced today}}",
         "insights": "This week's insights",
-        "insights_hint": "Nutrition × activity findings"
+        "insights_hint": "Nutrition × activity findings",
+        "average_gap": "Average gap",
+        "per_day": "kcal/day",
+        "average_steps": "Average steps",
+        "average_burned": "Average burn",
+        "workouts": "Workouts"
       },
       "insights": {
         "title": "This week's insights",
@@ -988,7 +1011,9 @@
       "quit_title": "Quit the workout?",
       "quit_body": "Your progress in this workout won't be saved.",
       "quit_confirm": "Quit",
-      "quit_cancel": "Keep going"
+      "quit_cancel": "Keep going",
+      "finished_challenge": "Challenge “{name}”",
+      "finished_challenge_day": "Day {day, number} completed automatically"
     },
     "notifications": {
       "title": "Notifications",
@@ -1060,7 +1085,11 @@
       "message_you": "You · {date}",
       "message_team": "{author} · Omeo support · {date}",
       "message_team_default": "Omeo support · {date}",
-      "reply_by_email": "To reply, use the email you received: your answer will be added to this request."
+      "reply_label": "Your reply",
+      "reply_hint": "Write your reply to support…",
+      "reply_send": "Send",
+      "reply_sent": "Reply sent",
+      "reply_closed": "This request is closed. For a new question, write to us from Help."
     },
     "programs": {
       "title": "Programs",

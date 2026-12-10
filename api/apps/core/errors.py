@@ -249,7 +249,7 @@ def problem_exception_handler(exc: Exception, context: Mapping[str, Any]) -> Res
     if isinstance(exc, drf_exceptions.ValidationError):
         return problem_response(ValidationFailed(errors=_flatten_drf_errors(exc.detail)))
     if isinstance(exc, drf_exceptions.Throttled):
-        wait = int(exc.wait or 1)
+        wait = int(exc.wait or 1)  # type: ignore[attr-defined]
         return problem_response(RateLimited(headers={"Retry-After": str(wait)}, meta={"retry_after": wait}))
     if isinstance(exc, drf_exceptions.AuthenticationFailed):
         token_code = getattr(exc, "get_codes", lambda: None)()

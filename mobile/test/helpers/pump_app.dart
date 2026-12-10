@@ -80,3 +80,12 @@ extension PumpOmeo on WidgetTester {
     await pumpAndSettle();
   }
 }
+
+/// Téléphone assez haut pour que les listes paresseuses construisent tout
+/// l'écran (la vue de test par défaut, 800 × 600, s'arrête au premier tiers).
+void useTallPhone(WidgetTester tester, {double height = 2400}) {
+  tester.view
+    ..physicalSize = Size(390, height)
+    ..devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+}

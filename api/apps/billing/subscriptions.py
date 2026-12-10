@@ -264,7 +264,7 @@ def handle_google_play(*, body: dict[str, Any], authorization: str) -> None:
     token = (notification.get("subscriptionNotification") or {}).get("purchaseToken")
     user = _user_for(Channel.GOOGLE_PLAY, token) if token else None
     if user is not None:
-        apply_verified(user=user, verified=google_play.verify_subscription(purchase_token=token))
+        apply_verified(user=user, verified=google_play.verify_subscription(purchase_token=token))  # type: ignore[arg-type]
     _mark_processed("google_play", message_id)
 
 

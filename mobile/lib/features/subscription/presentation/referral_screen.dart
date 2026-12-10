@@ -108,7 +108,10 @@ class _Content extends StatelessWidget {
               Semantics(
                 header: true,
                 child: Text(
-                  l.appReferralHeroTitle,
+                  l.appReferralHeroTitle(
+                    referral.refereeTrialDays,
+                    referral.daysPerReferral,
+                  ),
                   style: text.headlineMedium?.copyWith(color: t.onPrimary),
                 ),
               ),

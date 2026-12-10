@@ -40,7 +40,7 @@ class TestRules:
 
 @pytest.fixture(autouse=True)
 def _no_broker(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(services.current_app, "send_task", lambda name, args: None)
+    monkeypatch.setattr(services.current_app, "send_task", lambda name, args: None)  # type: ignore[attr-defined]
 
 
 @pytest.mark.django_db

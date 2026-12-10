@@ -55,7 +55,7 @@ class MealItemInputSerializer(serializers.Serializer[Any]):
 
 
 class MealInputSerializer(serializers.Serializer[Any]):
-    source = serializers.ChoiceField(choices=[c for c in MealSource.values if c != MealSource.DUPLICATE])
+    source = serializers.ChoiceField(choices=[c for c in MealSource.values if c != MealSource.DUPLICATE])  # type: ignore[assignment]
     meal_type = serializers.ChoiceField(choices=MealType.choices)
     date = serializers.DateField(required=False)
     eaten_at = serializers.DateTimeField(required=False)
@@ -63,14 +63,14 @@ class MealInputSerializer(serializers.Serializer[Any]):
     dish_id = serializers.UUIDField(required=False)
     recipe_id = serializers.UUIDField(required=False)
     portions = serializers.DecimalField(max_digits=4, decimal_places=2, min_value=0.25, max_value=10, required=False)
-    items = MealItemInputSerializer(many=True, required=False, max_length=40)
+    items = MealItemInputSerializer(many=True, required=False, max_length=40)  # type: ignore[call-arg]
     keep_photo = serializers.BooleanField(default=True)
 
 
 class MealUpdateSerializer(serializers.Serializer[Any]):
     meal_type = serializers.ChoiceField(choices=MealType.choices, required=False)
     date = serializers.DateField(required=False)
-    items = MealItemInputSerializer(many=True, required=False, min_length=1, max_length=40)
+    items = MealItemInputSerializer(many=True, required=False, min_length=1, max_length=40)  # type: ignore[call-arg]
     portions = serializers.DecimalField(max_digits=4, decimal_places=2, min_value=0.25, max_value=10, required=False)
 
     def validate(self, attrs: dict[str, Any]) -> dict[str, Any]:

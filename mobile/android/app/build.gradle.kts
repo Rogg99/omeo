@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "com.omeo.omeo"
+    namespace = "com.steps.app.omeo"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -21,7 +21,7 @@ android {
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.omeo.omeo"
+        applicationId = "com.steps.app.omeo"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         // 26 : requis par le plugin health (Health Connect).

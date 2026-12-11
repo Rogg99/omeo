@@ -1,4 +1,4 @@
-package com.omeo.omeo
+package com.steps.app.omeo
 
 import io.flutter.embedding.android.FlutterFragmentActivity
 

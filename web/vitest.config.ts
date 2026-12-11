@@ -19,6 +19,6 @@ export default defineConfig({
     server: { deps: { inline: ["next-intl"] } },
     include: ["tests/unit/**/*.test.ts"],
     setupFiles: ["tests/support/setup.ts"],
-    env: { DATA_SOURCE: "mock", NODE_ENV: "test", SITE_URL: "https://my-omeo.test", MOCK_LATENCY_MS: "0", ANDROID_PACKAGE: "app.omeo", IOS_APP_ID: "6740000000" },
+    env: { DATA_SOURCE: "mock", NODE_ENV: "test", SITE_URL: "https://my-omeo.test", MOCK_LATENCY_MS: "0", ANDROID_PACKAGE: "com.steps.app.omeo", IOS_APP_ID: "6740000000" },
   },
 });

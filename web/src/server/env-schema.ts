@@ -43,7 +43,7 @@ const schema = z
     APPLE_TEAM_ID: optional,
     APPLE_KEY_ID: optional,
     APPLE_PRIVATE_KEY: optional,
-    ANDROID_PACKAGE: z.string().default("app.omeo"),
+    ANDROID_PACKAGE: z.string().default("com.steps.app.omeo"),
     IOS_APP_ID: z.string().regex(/^\d+$/).default("6740000000"),
     ANALYTICS_PROVIDER: z.enum(["none", "plausible", "umami"]).default("none"),
     ANALYTICS_SCRIPT_URL: optional.pipe(z.url().optional()),

@@ -21,7 +21,7 @@ describe("stores", () => {
   });
   it("transmet le code à Google Play par le paramètre referrer", () => {
     const url = new URL(playStoreUrl("AWA2026"));
-    expect(url.searchParams.get("id")).toBe("app.omeo");
+    expect(url.searchParams.get("id")).toBe("com.steps.app.omeo");
     expect(url.searchParams.get("referrer")).toBe("utm_source=invite&utm_medium=web&invite_code=AWA2026");
     expect(new URL(playStoreUrl()).searchParams.has("referrer")).toBe(false);
   });

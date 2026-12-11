@@ -250,7 +250,8 @@ class TestStaffMfa:
         staff, _ = superadmin
         throttle = AuthUserThrottle()
         key = throttle.get_cache_key(SimpleNamespace(user=staff), None)  # type: ignore[arg-type]
-        assert key and str(staff.pk) in key
+        assert key
+        assert str(staff.pk) in key
         anon_user = SimpleNamespace(is_authenticated=False)
         assert throttle.get_cache_key(SimpleNamespace(user=anon_user), None) is None  # type: ignore[arg-type]
 

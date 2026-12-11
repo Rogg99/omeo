@@ -11,7 +11,7 @@ import { CookieConsent } from "@/components/layout/CookieConsent";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { direction, isLocale, LOCALES } from "@/i18n/routing";
-import { pageMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd, INDEXABLE_ROBOTS, localizedUrl, pageMetadata } from "@/lib/seo";
 import source from "@/server/data/source";
 import { env, siteOrigin } from "@/server/env";
 
@@ -27,6 +27,16 @@ export const instant = false;
 export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
 }
+
+/** Pages ayant un fil d'Ariane structuré (Omeo › page), avec la clé de leur titre dans web.meta. */
+const BREADCRUMBS: Record<string, string> = {
+  "/features": "features_title",
+  "/pricing": "pricing_title",
+  "/faq": "faq_title",
+  "/contact": "contact_title",
+  "/credits": "credits_title",
+  "/delete-account": "deletion_title",
+};
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -54,8 +64,11 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
       description: t("default_description"),
       absoluteTitle: true,
     }),
+    keywords: t("keywords"),
+    category: "health",
+    formatDetection: { telephone: false, email: false, address: false },
     // Pas d'indexation des environnements de démonstration
-    ...(source.demo ? { robots: { index: false, follow: false } } : {}),
+    robots: source.demo ? { index: false, follow: false } : INDEXABLE_ROBOTS,
   };
 }
 
@@ -65,7 +78,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   setRequestLocale(locale);
   // Lecture du nonce de la CSP : chaque page est rendue à la requête (une page statique n'aurait
   // pas de nonce et ses scripts seraient bloqués). Les données restent en cache ('use cache').
-  await headers();
+  const requestHeaders = await headers();
   const [t, messages] = await Promise.all([getTranslations("web"), getMessages()]);
   // Seuls les textes de la page d'erreur (composant client) partent au navigateur.
   const clientMessages = {
@@ -73,6 +86,8 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
     common: { action: (messages.common as Record<string, unknown>).action },
   } as typeof messages;
   const fonts = [display.variable, body.variable, locale === "ar" ? arabic.variable : ""].join(" ");
+  const pagePath = (requestHeaders.get("x-pathname") ?? "").replace(/^\/[^/]+/, "").replace(/\/$/, "");
+  const crumbKey = BREADCRUMBS[pagePath];
   const analytics = env.ANALYTICS_PROVIDER === "none" ? undefined : env.ANALYTICS_PROVIDER;
 
   return (
@@ -108,15 +123,36 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
           ) : null}
         </NextIntlClientProvider>
         <JsonLd
-          data={{
-            "@context": "https://schema.org",
-            "@type": "Organization",
-            name: "Omeo",
-            url: siteOrigin,
-            logo: `${siteOrigin}/icon.svg`,
-            description: t("meta.org_description"),
-          }}
+          data={[
+            {
+              "@context": "https://schema.org",
+              "@type": "Organization",
+              "@id": `${siteOrigin}/#organization`,
+              name: "Omeo",
+              url: siteOrigin,
+              logo: `${siteOrigin}/icon.svg`,
+              description: t("meta.org_description"),
+            },
+            {
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              "@id": `${siteOrigin}/#website`,
+              name: "Omeo",
+              url: localizedUrl(siteOrigin, locale, "/"),
+              inLanguage: locale,
+              description: t("meta.default_description"),
+              publisher: { "@id": `${siteOrigin}/#organization` },
+            },
+          ]}
         />
+        {crumbKey ? (
+          <JsonLd
+            data={breadcrumbJsonLd(siteOrigin, locale, [
+              { name: "Omeo", path: "/" },
+              { name: t(`meta.${crumbKey}` as "meta.faq_title"), path: pagePath },
+            ])}
+          />
+        ) : null}
       </body>
     </html>
   );

@@ -20,11 +20,15 @@ const PAGES: { path: string; priority: number; changeFrequency: "weekly" | "mont
   { path: "/credits", priority: 0.1, changeFrequency: "monthly" },
 ];
 
+/** Date de la mise en ligne de cette version : les pages changent avec le déploiement. */
+const BUILT_AT = new Date();
+
 export default function sitemap(): MetadataRoute.Sitemap {
   if (source.demo) return [];
   return PAGES.flatMap(({ path, priority, changeFrequency }) =>
     LOCALES.map((locale) => ({
       url: localizedUrl(siteOrigin, locale, path),
+      lastModified: BUILT_AT,
       changeFrequency,
       priority,
       alternates: { languages: languageAlternates(siteOrigin, path) },

@@ -12,6 +12,7 @@ import { PlanCards } from "@/components/PlanCards";
 import { QrCode } from "@/components/QrCode";
 import { StoreButtons } from "@/components/StoreButtons";
 import { Link } from "@/i18n/navigation";
+import { LOCALES } from "@/i18n/routing";
 import { metadataLocale, pageLocale } from "@/i18n/page";
 import { rich, richOnBrand } from "@/i18n/rich";
 import { pageMetadata } from "@/lib/seo";
@@ -259,9 +260,15 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       <JsonLd
         data={{
           "@context": "https://schema.org",
-          "@type": "SoftwareApplication",
+          "@type": "MobileApplication",
           name: "Omeo",
+          url: siteOrigin,
+          image: `${siteOrigin}/icon.svg`,
+          inLanguage: LOCALES,
+          screenshot: ["home", "photo", "balance", "journal"].map((name) => `${siteOrigin}/screens/${name}.webp`),
+          publisher: { "@id": `${siteOrigin}/#organization` },
           applicationCategory: "HealthApplication",
+          applicationSubCategory: "Nutrition",
           operatingSystem: "Android, iOS",
           description: t("meta.app_description"),
           downloadUrl: [playStoreUrl(), appStoreUrl()],

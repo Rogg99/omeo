@@ -45,3 +45,24 @@ export function pageMetadata({ origin, locale, path, title, description, absolut
     ...(noindex ? { robots: { index: false, follow: false } } : {}),
   };
 }
+
+/** Directives d'indexation des pages publiques : grands aperçus d'images et extraits complets. */
+export const INDEXABLE_ROBOTS: NonNullable<Metadata["robots"]> = {
+  index: true,
+  follow: true,
+  googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+};
+
+/** Fil d'Ariane schema.org (Accueil › page) : affiché par Google sous le titre du résultat. */
+export function breadcrumbJsonLd(origin: string, locale: Locale, items: { name: string; path: string }[]): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: item.name,
+      item: localizedUrl(origin, locale, item.path),
+    })),
+  };
+}

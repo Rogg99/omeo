@@ -18,7 +18,7 @@ const intl = createIntlMiddleware(routing);
 const SAFE_METHODS = new Set(["GET", "HEAD", "OPTIONS"]);
 
 /** Routes techniques, hors langue. */
-const TECHNICAL = /^\/(api|session|hooks|download|stats|auth)(\/|$)|^\/(sitemap\.xml|robots\.txt)$/;
+const TECHNICAL = /^\/(api|session|hooks|download|stats|auth)(\/|$)|^\/(sitemap\.xml|robots\.txt|manifest\.webmanifest)$/;
 
 /**
  * Mutations venues d'ailleurs par conception : le webhook de revalidation (signé HMAC) et le retour
@@ -109,7 +109,7 @@ export default function proxy(request: NextRequest) {
 export const config = {
   matcher: [
     {
-      source: "/((?!_next/static|_next/image|images/|screens/|fonts/|favicon.ico|icon.svg|apple-icon.png).*)",
+      source: "/((?!_next/static|_next/image|images/|screens/|fonts/|favicon.ico|icon.svg|apple-icon.png|manifest.webmanifest).*)",
       missing: [
         { type: "header", key: "next-router-prefetch" },
         { type: "header", key: "purpose", value: "prefetch" },

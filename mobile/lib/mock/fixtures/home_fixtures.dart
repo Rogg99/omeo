@@ -14,13 +14,17 @@ DateTime _today() {
   return DateTime(now.year, now.month, now.day);
 }
 
-const _dayLabels = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
+const _dayLabels = {
+  'fr': ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'],
+  'en': ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+};
 
 /// Semaine du lundi au dimanche contenant [selected].
 List<Map<String, Object?>> _week(
   DateTime selected, {
   required DateTime today,
   required bool firstDay,
+  required String language,
 }) {
   final monday = selected.subtract(Duration(days: selected.weekday - 1));
   return [
@@ -36,7 +40,7 @@ List<Map<String, Object?>> _week(
             : (i.isEven ? 'on_target' : 'under');
         return {
           'date': _d(date),
-          'label': _dayLabels[i],
+          'label': (_dayLabels[language] ?? _dayLabels['fr']!)[i],
           'day_number': date.day,
           'is_today': date == today,
           'status': status,
@@ -80,6 +84,8 @@ Home homeFixture(
   DateTime? date,
   DateTime? today,
   bool plus = false,
+  String firstName = 'Awa',
+  String language = 'fr',
 }) {
   today ??= _today();
   final selected = date ?? today;
@@ -161,9 +167,14 @@ Home homeFixture(
   };
 
   return Home.fromJson({
-    'greeting': 'Bonjour, Awa',
+    'greeting': '${language == 'en' ? 'Hello' : 'Bonjour'}, $firstName',
     'date': _d(selected),
-    'week': _week(selected, today: today, firstDay: firstDay),
+    'week': _week(
+      selected,
+      today: today,
+      firstDay: firstDay,
+      language: language,
+    ),
     'day': day,
     'quick_actions': [
       {'kind': 'photo', 'enabled': true, 'remaining': firstDay ? 3 : 2},

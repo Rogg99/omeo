@@ -3,6 +3,7 @@
 // précalculées ; seuls les dates et le petit recalcul de l'eau après un
 // ajout sont faits ici, pour une démo vivante (calcul toléré dans lib/mock/).
 import 'package:omeo/mock/fixtures/mock_media.dart';
+import 'package:omeo/mock/mock_language.dart';
 import 'package:omeo_api/omeo_api.dart';
 
 String _d(DateTime d) => d.toIso8601String().substring(0, 10);
@@ -48,10 +49,10 @@ DayDetail dayDetailFixture(
   int waterMl = defaultWaterMl,
 }) {
   final groups = [
-    ('breakfast', 'Petit-déjeuner'),
-    ('lunch', 'Déjeuner'),
-    ('snack', 'Collation'),
-    ('dinner', 'Dîner'),
+    ('breakfast', mockText('Petit-déjeuner', 'Breakfast')),
+    ('lunch', mockText('Déjeuner', 'Lunch')),
+    ('snack', mockText('Collation', 'Snack')),
+    ('dinner', mockText('Dîner', 'Dinner')),
   ];
   final meals = <String, List<Map<String, Object?>>>{
     if (!empty) ...{
@@ -60,14 +61,14 @@ DayDetail dayDetailFixture(
           'a1b2c3d4-0001-4000-8000-000000000001',
           date,
           'breakfast',
-          'Bouillie de mil',
+          mockText('Bouillie de mil', 'Millet porridge'),
           240,
         ),
         _meal(
           'a1b2c3d4-0001-4000-8000-000000000002',
           date,
           'breakfast',
-          'Beignets haricots',
+          mockText('Beignets haricots', 'Bean fritters'),
           400,
         ),
       ],
@@ -76,7 +77,7 @@ DayDetail dayDetailFixture(
           'a1b2c3d4-0001-4000-8000-000000000003',
           date,
           'lunch',
-          'Alloco & poisson braisé',
+          mockText('Alloco & poisson braisé', 'Alloco & grilled fish'),
           810,
         ),
       ],

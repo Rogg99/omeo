@@ -25,7 +25,13 @@ final class HomeMockRepository implements HomeRepository {
       _ when day == today.subtract(const Duration(days: 1)) => HomeVariant.over,
       _ => HomeVariant.past,
     };
-    final home = homeFixture(variant, date: day, plus: plus);
+    final home = homeFixture(
+      variant,
+      date: day,
+      plus: plus,
+      firstName: currentMockMe(_backend).profile.firstName,
+      language: _backend.language,
+    );
     // Compte créé pendant la session, email pas encore confirmé (ACC-06).
     if (currentMockMe(_backend).emailVerified) return home;
     return Home.fromJson({

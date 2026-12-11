@@ -1,13 +1,17 @@
 {
-  "feature": { "title": "Mange mieux.\nÀ ton rythme.", "subtitle": "Une photo de ton assiette suffit. Pensé pour les plats africains." },
+  "feature": {
+    "title": "Mange mieux.\nÀ ton rythme.",
+    "subtitle": "Une photo de ton assiette suffit. Pensé pour les plats africains.",
+    "screens": ["home", "recipes"]
+  },
   "screens": [
-    { "id": "HOM-01", "title": "Ta journée en un coup d'œil", "subtitle": "Calories restantes et macros, en grand" },
-    { "id": "MEA-02", "title": "Une photo suffit", "subtitle": "Omeo reconnaît ton plat et ses ingrédients" },
-    { "id": "MEA-04", "title": "Des portions justes", "subtitle": "Corrige chaque ingrédient en un geste" },
-    { "id": "HIS-01", "title": "Ton journal", "subtitle": "Repas et hydratation, jour après jour" },
-    { "id": "SPO-01", "title": "Ton activité, toute seule", "subtitle": "Pas et séances importés depuis Health Connect" },
-    { "id": "SPO-04", "title": "Mangé ou dépensé ?", "subtitle": "La balance du jour, sans calcul" },
-    { "id": "PRO-01", "title": "Vois tes progrès", "subtitle": "Poids, calories et nutriments dans le temps" },
-    { "id": "CHA-02", "title": "Relève des challenges", "subtitle": "De 7 à 30 jours, validés automatiquement" }
+    { "screen": "home", "title": "Ta journée en un coup d'œil", "subtitle": "Calories restantes et macros, en grand" },
+    { "screen": "journal", "title": "Ton journal", "subtitle": "Repas et hydratation, jour après jour" },
+    { "screen": "sport", "title": "Ton activité, toute seule", "subtitle": "Pas et séances importés depuis Health Connect" },
+    { "screen": "balance", "title": "Mangé ou dépensé ?", "subtitle": "La balance de ta semaine, sans calcul" },
+    { "screen": "progress", "title": "Vois tes progrès", "subtitle": "Calories et nutriments dans le temps" },
+    { "screen": "challenges", "title": "Relève des challenges", "subtitle": "De 7 à 30 jours, validés automatiquement" },
+    { "screen": "programs", "title": "Suis un programme", "subtitle": "Plusieurs semaines pour atteindre ton objectif" },
+    { "screen": "recipes", "title": "Des recettes d'ici", "subtitle": "Ndolé, yassa, gombo… en version équilibrée" }
   ]
 }

@@ -12,21 +12,22 @@ Tout ce qu'il faut pour remplir la fiche de `com.steps.app.omeo` dans la Play Co
 | Notes de version | `listings/<langue>/release-notes.txt` | 500 caractères max. |
 | Icône | `graphics/icon-512.png` | 512 × 512, PNG |
 | Bannière | `graphics/<langue>/feature-graphic.png` | 1024 × 500, sans transparence |
-| Captures téléphone (8) | `graphics/<langue>/phone/*.png` | 1080 × 1920 (9:16), 2 à 8 |
+| Captures téléphone (8 en français, 5 en anglais) | `graphics/<langue>/phone/*.png` | 1080 × 1920 (9:16), 2 à 8 |
 
 Langues : `fr-FR` (langue par défaut de la fiche) et `en-US`.
 
 ## Régénérer les visuels
 
-Les captures viennent des maquettes (`previews/mobile`) et leurs légendes de `listings/<langue>/screenshots.json`.
+Les captures sont celles de l'app elle-même : un test Flutter la lance en mode mock (compte d'Oumar), sur un écran Android 1080 × 1920, et enregistre chaque écran dans `raw/<langue>/`. Le script les habille ensuite (cadre Android, légende de `listings/<langue>/screenshots.json`).
 
 ```sh
-node playstore/scripts/build-media.mjs
+cd mobile && PLAY_SCREENSHOTS=1 fvm flutter test test/store --tags screenshots
+cd .. && node playstore/scripts/build-media.mjs
 ```
 
-Le script réutilise les dépendances déjà installées dans `admin/` (Playwright) et `web/` (sharp) : lancer `pnpm install` dans ces deux dossiers au préalable.
+Le script réutilise les dépendances déjà installées dans `admin/` (Playwright) et `web/` (sharp).
 
-> Les écrans des maquettes sont en français, y compris sur les captures `en-US`. Les remplacer par des captures de l'app en anglais dès qu'un build tourne.
+En anglais, seuls 5 écrans sont retenus : les contenus simulés des challenges, programmes et recettes n'existent qu'en français (`mobile/lib/mock/mock_language.dart`). En production, l'API les renvoie traduits : on pourra ajouter ces écrans quand le contenu anglais sera saisi.
 
 ## Champs de la Play Console
 
@@ -61,7 +62,9 @@ Chiffrement en transit : oui. Suppression du compte : dans l'app et sur le site.
 | Identifiants de l'appareil (jeton de notification) | Oui | Notifications |
 | Plantages et diagnostics | Selon l'outil de suivi retenu | Analyse des erreurs |
 
-À vérifier avant l'envoi : le sous-traitant d'analyse d'images (OpenRouter) reçoit les photos ; le déclarer comme « partage » s'il n'agit pas uniquement pour le compte d'Omeo.
+Photos et enregistrements vocaux : **collectés, non partagés**. Ils sont envoyés à OpenRouter pour l'analyse, mais Google ne compte pas comme « partage » un transfert à un sous-traitant qui traite les données pour le compte de l'app. L'API impose à OpenRouter des fournisseurs de modèles qui ne conservent pas les requêtes et ne s'en servent pas pour s'entraîner (`provider.data_collection: deny`, `api/apps/foodscan/client.py`). La politique de confidentialité doit citer OpenRouter comme sous-traitant.
+
+Tout autre fournisseur d'IA ajouté dans l'admin doit offrir la même garantie (aucune conservation, aucun entraînement), sinon la case « partagées » devient obligatoire.
 
 ## Health Connect
 

@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:omeo/core/api/api_failure.dart';
+import 'package:omeo/mock/mock_language.dart';
 
 /// Scénarios du panneau de développement (socle commun, « mock réaliste »).
 enum MockScenario {
@@ -36,6 +37,11 @@ class MockBackend {
 
   /// Latence des analyses IA (plus de 3 s, états queued puis processing).
   Duration analysisLatency = const Duration(milliseconds: 3200);
+
+  /// Langue des textes renvoyés par le faux serveur (en-tête Accept-Language
+  /// de la vraie API) : fr ou en.
+  String get language => mockLanguage;
+  set language(String value) => mockLanguage = value;
 
   /// Coupure réseau simulée, indépendante du scénario.
   bool networkDown = false;

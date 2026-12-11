@@ -3,6 +3,7 @@
 // l'API. Seules les dates suivent le jour courant (calcul toléré dans
 // lib/mock/).
 import 'package:omeo/mock/fixtures/mock_media.dart';
+import 'package:omeo/mock/mock_language.dart';
 import 'package:omeo_api/omeo_api.dart';
 
 String _d(DateTime d) =>
@@ -99,7 +100,7 @@ List<Map<String, Object?>> todayActivitiesJson(DateTime day) => [
     runningId,
     day,
     'running',
-    'Course à pied',
+    mockText('Course à pied', 'Running'),
     7,
     10,
     32,
@@ -185,8 +186,11 @@ ActivityOverview activityOverviewFixture({
       'difference_kcal': empty ? -410 : -1160,
       'status': 'deficit',
       'label': empty
-          ? 'Journée calme pour l’instant.'
-          : 'Journée active : ton objectif augmente de 135 kcal.',
+          ? mockText('Journée calme pour l’instant.', 'Quiet day so far.')
+          : mockText(
+              'Journée active : ton objectif augmente de 135 kcal.',
+              'Active day: your goal goes up by 135 kcal.',
+            ),
     },
     'balance_week': [
       for (var i = 0; i < 7; i++)
@@ -205,7 +209,7 @@ ActivityOverview activityOverviewFixture({
     'week_summary': {
       'average_difference_kcal': -420,
       'status': 'deficit',
-      'label': 'Déficit modéré',
+      'label': mockText('Déficit modéré', 'Moderate deficit'),
       'average_steps': 7180,
       'average_burned_kcal': 2580,
       'workouts_count': 4,

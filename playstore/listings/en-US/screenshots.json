@@ -1,13 +1,14 @@
 {
-  "feature": { "title": "Eat better.\nAt your pace.", "subtitle": "One photo of your plate is all it takes. Built for African food." },
+  "feature": {
+    "title": "Eat better.\nAt your pace.",
+    "subtitle": "One photo of your plate is all it takes. Built for African food.",
+    "screens": ["home", "journal"]
+  },
   "screens": [
-    { "id": "HOM-01", "title": "Your day at a glance", "subtitle": "Calories left and macros, big and clear" },
-    { "id": "MEA-02", "title": "One photo is enough", "subtitle": "Omeo recognizes your dish and its ingredients" },
-    { "id": "MEA-04", "title": "Accurate portions", "subtitle": "Adjust any ingredient in one tap" },
-    { "id": "HIS-01", "title": "Your food log", "subtitle": "Meals and hydration, day after day" },
-    { "id": "SPO-01", "title": "Activity, tracked for you", "subtitle": "Steps and workouts from Health Connect" },
-    { "id": "SPO-04", "title": "Eaten or burned?", "subtitle": "Your daily balance, no math needed" },
-    { "id": "PRO-01", "title": "See your progress", "subtitle": "Weight, calories and nutrients over time" },
-    { "id": "CHA-02", "title": "Take on challenges", "subtitle": "7 to 30 days, checked automatically" }
+    { "screen": "home", "title": "Your day at a glance", "subtitle": "Calories left and macros, big and clear" },
+    { "screen": "journal", "title": "Your food log", "subtitle": "Meals and hydration, day after day" },
+    { "screen": "sport", "title": "Activity, tracked for you", "subtitle": "Steps and workouts from Health Connect" },
+    { "screen": "balance", "title": "Eaten or burned?", "subtitle": "Your weekly balance, no math needed" },
+    { "screen": "progress", "title": "See your progress", "subtitle": "Calories and nutrients over time" }
   ]
 }

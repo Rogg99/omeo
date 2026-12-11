@@ -73,7 +73,7 @@ Une feature est transverse quand plusieurs pans y participent. L'API calcule et 
 | Révocation des jetons sur rejeu | ✅ | |
 | Téléversements (S3/MinIO), rejet conservé | ✅ | |
 | Tâches Celery (on_commit) | ✅ | |
-| Contrat OpenAPI 1.2.0, lint Redocly | ✅ | correctif de génération Dart `oneOf` ouvert |
+| Contrat OpenAPI 1.2.0, lint Redocly | ✅ | corps en `oneOf` envoyés par les dépôts mobiles (limite du générateur Dart, C-01 clos) |
 
 ## Features propres au mobile
 
@@ -121,9 +121,10 @@ Une feature est transverse quand plusieurs pans y participent. L'API calcule et 
 | # | Sujet | Ce qui bloque | Impact | Qui |
 |---|---|---|---|---|
 | A-01 | OAuth Google / Apple, Health Connect / HealthKit | Identifiants par flavor | T02, T13, T14 hors mock | toi |
-| C-01 | Génération Dart des `oneOf` | Générateur dart-dio | Contournement côté mobile à retirer | dev |
 | S-02 | F2 : IP falsifiable sans nginx | ✅ Ports de `compose.yml` sur 127.0.0.1 ; reste à vérifier au déploiement | Faible | dev |
 | S-03 | F3 : compteur non atomique ; F4 : step-up limité par IP | ✅ Corrigées (`cache.add`/`incr`, `AuthUserThrottle`) | Faible | dev |
+
+Levé le 2026-12-11 : C-01. Le générateur dart-dio avec json_serializable ne sait pas produire les variantes d'un `oneOf`, même avec des schémas nommés (testé). Le contournement des dépôts mobiles (analyse, achat) est conservé comme solution définitive.
 
 ## Avant la mise en production
 

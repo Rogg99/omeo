@@ -37,7 +37,7 @@ final omeoApiProvider = Provider<OmeoApi>((ref) {
       languageTag: () =>
           WidgetsBinding.instance.platformDispatcher.locale.toLanguageTag(),
       timezone: () => timezone,
-      pinnedCertificates: config.pinnedCertificates,
+      pinTls: config.pinTls,
     ),
     tokens: ref.watch(tokenStoreProvider),
     errors: ref.watch(globalErrorBusProvider),

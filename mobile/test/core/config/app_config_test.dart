@@ -2,17 +2,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:omeo/core/config/app_config.dart';
 
 void main() {
-  final pin = 'a' * 64;
-  final backup = 'b' * 64;
+  AppConfig config(Flavor flavor, String url) =>
+      AppConfig(flavor: flavor, dataSource: DataSource.api, apiBaseUrl: url);
 
-  AppConfig config(Flavor flavor, String url, List<String> pins) => AppConfig(
-    flavor: flavor,
-    dataSource: DataSource.api,
-    apiBaseUrl: url,
-    pinnedCertificates: pins,
-  );
-
-  test('mock et dev démarrent sans épinglage', () {
+  test('mock et dev démarrent sans HTTPS ni épinglage', () {
     expect(
       () => const AppConfig(
         flavor: Flavor.mock,
@@ -22,37 +15,29 @@ void main() {
       returnsNormally,
     );
     expect(
-      () => config(Flavor.dev, 'http://10.0.2.2/api/v1', []).validate(),
+      () => config(Flavor.dev, 'http://10.0.2.2/api/v1').validate(),
       returnsNormally,
     );
+    expect(config(Flavor.dev, 'x').pinTls, isFalse);
   });
 
-  test('prod exige HTTPS et deux empreintes valides', () {
+  test('staging et prod exigent HTTPS et épinglent le TLS', () {
     const url = 'https://api.my-omeo.app/api/v1';
+    expect(() => config(Flavor.prod, url).validate(), returnsNormally);
     expect(
-      () => config(Flavor.prod, url, [pin, backup]).validate(),
-      returnsNormally,
-    );
-    expect(() => config(Flavor.prod, url, [pin]).validate(), throwsStateError);
-    expect(
-      () => config(Flavor.prod, url, [pin, 'A_RENSEIGNER']).validate(),
+      () => config(Flavor.staging, 'http://api.my-omeo.app').validate(),
       throwsStateError,
     );
-    expect(
-      () => config(Flavor.staging, 'http://api.my-omeo.app', [
-        pin,
-        backup,
-      ]).validate(),
-      throwsStateError,
-    );
+    expect(config(Flavor.prod, url).pinTls, isTrue);
+    expect(config(Flavor.staging, url).pinTls, isTrue);
   });
 
   test('dev sans URL refusé', () {
-    expect(() => config(Flavor.dev, '', []).validate(), throwsStateError);
+    expect(() => config(Flavor.dev, '').validate(), throwsStateError);
   });
 
   test('outils de développement en mock et dev seulement', () {
-    expect(config(Flavor.dev, 'x', []).devToolsEnabled, isTrue);
-    expect(config(Flavor.prod, 'x', []).devToolsEnabled, isFalse);
+    expect(config(Flavor.dev, 'x').devToolsEnabled, isTrue);
+    expect(config(Flavor.prod, 'x').devToolsEnabled, isFalse);
   });
 }

@@ -130,8 +130,8 @@ Ces valeurs à renseigner ne bloquent pas le développement.
 
 | Sujet | Où | État |
 |---|---|---|
-| Empreintes TLS de l'API (deux, dont une de secours) | `mobile/config/staging.json`, `prod.json` : `API_PINS` | ⏳ `A_RENSEIGNER`, l'app refuse de démarrer sans |
-| Identifiant App Store | `IOS_APP_STORE_ID` | ⏳ vide |
+| Épinglage TLS de l'API | `lib/core/api/tls_roots.dart` : racines ISRG X1/X2 et GTS R1/R3/R4, actif en staging et prod | ✅ stable aux renouvellements de certificats |
+| Identifiant App Store | `IOS_APP_STORE_ID` | abandonné pour l'instant |
 | Traductions es, pt, ar, zh, ja, de | `shared/i18n/<langue>.json` | ⏳ repli sur l'anglais |
 | Icônes et écrans de démarrage, Fastlane, CI GitHub Actions | `mobile/` | ⏳ non commencés (livrables annexes) |
 | Liens profonds `omeo://`, App Links et Universal Links | routeur, fichiers `.well-known` du site | ⏳ non commencés |

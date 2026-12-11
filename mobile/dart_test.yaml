@@ -1,0 +1,3 @@
+tags:
+  # Tests qui joignent les vrais serveurs : `flutter test -x network` pour les exclure.
+  network:

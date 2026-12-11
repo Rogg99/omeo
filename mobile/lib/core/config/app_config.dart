@@ -10,7 +10,6 @@ final class AppConfig {
     required this.flavor,
     required this.dataSource,
     required this.apiBaseUrl,
-    this.pinnedCertificates = const [],
     this.iosAppStoreId = '',
     this.googleServerClientId = '',
   });
@@ -23,7 +22,6 @@ final class AppConfig {
       defaultValue: 'mock',
     );
     const apiBaseUrl = String.fromEnvironment('API_BASE_URL');
-    const pins = String.fromEnvironment('API_PINS');
     const iosAppStoreId = String.fromEnvironment('IOS_APP_STORE_ID');
     const googleServerClientId = String.fromEnvironment(
       'GOOGLE_SERVER_CLIENT_ID',
@@ -32,10 +30,6 @@ final class AppConfig {
       flavor: Flavor.values.byName(flavorName),
       dataSource: DataSource.values.byName(dataSourceName),
       apiBaseUrl: apiBaseUrl,
-      pinnedCertificates: [
-        for (final p in pins.split(','))
-          if (p.trim().isNotEmpty) p.trim(),
-      ],
       // Valeur lue à la compilation, vide par défaut.
       // ignore: avoid_redundant_argument_values
       iosAppStoreId: iosAppStoreId,
@@ -49,9 +43,9 @@ final class AppConfig {
   final DataSource dataSource;
   final String apiBaseUrl;
 
-  /// Empreintes SHA-256 des certificats de l'API (épinglage TLS), dont une
-  /// de secours. Obligatoires en staging et en production.
-  final List<String> pinnedCertificates;
+  /// Épinglage TLS sur les autorités racines de l'API : en staging et en
+  /// production.
+  bool get pinTls => flavor == Flavor.staging || flavor == Flavor.prod;
 
   /// Identifiant App Store (lien de mise à jour sur iOS).
   final String iosAppStoreId;
@@ -64,22 +58,15 @@ final class AppConfig {
   static const websiteUrl = 'https://my-omeo.app';
 
   /// Refuse de démarrer une configuration dangereuse : en staging et en
-  /// production, l'API est en HTTPS et au moins deux empreintes (dont une de
-  /// secours) sont fournies.
+  /// production, l'API est en HTTPS (l'épinglage TLS s'y applique).
   void validate() {
     if (flavor == Flavor.mock) return;
     if (apiBaseUrl.isEmpty) {
       throw StateError('API_BASE_URL manquant pour le flavor ${flavor.name}.');
     }
     if (flavor == Flavor.dev) return;
-    final sha256 = RegExp(r'^[0-9a-fA-F]{64}$');
-    if (!apiBaseUrl.startsWith('https://') ||
-        pinnedCertificates.length < 2 ||
-        !pinnedCertificates.every(sha256.hasMatch)) {
-      throw StateError(
-        'Flavor ${flavor.name} : HTTPS et deux empreintes SHA-256 '
-        '(API_PINS) sont obligatoires.',
-      );
+    if (!apiBaseUrl.startsWith('https://')) {
+      throw StateError('Flavor ${flavor.name} : HTTPS obligatoire.');
     }
   }
 

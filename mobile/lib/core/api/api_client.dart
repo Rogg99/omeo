@@ -1,10 +1,11 @@
+import 'dart:convert';
 import 'dart:io';
 
-import 'package:crypto/crypto.dart';
 import 'package:dio/dio.dart';
 import 'package:dio/io.dart';
 import 'package:omeo/core/api/global_errors.dart';
 import 'package:omeo/core/api/interceptors.dart';
+import 'package:omeo/core/api/tls_roots.dart';
 import 'package:omeo/core/api/token_store.dart';
 import 'package:omeo_api/omeo_api.dart';
 
@@ -15,9 +16,8 @@ typedef ApiClientOptions = ({
   String Function() languageTag,
   String Function() timezone,
 
-  /// Empreintes SHA-256 (hex) des certificats acceptés. Vide : pas
-  /// d'épinglage (mock, dev).
-  List<String> pinnedCertificates,
+  /// Épinglage TLS sur les autorités racines de l'API (staging, prod).
+  bool pinTls,
 });
 
 /// Construit le client généré avec les intercepteurs de l'app.
@@ -44,8 +44,10 @@ OmeoApi buildApiClient({
   // l'intercepteur d'authentification (pas d'attente circulaire).
   final refreshDio = Dio(base())..interceptors.add(headers);
   final dio = Dio(base());
-  _pin(refreshDio, options.pinnedCertificates);
-  _pin(dio, options.pinnedCertificates);
+  if (options.pinTls) {
+    _pin(refreshDio);
+    _pin(dio);
+  }
 
   final refreshApi = AuthApi(refreshDio);
   dio.interceptors.addAll([
@@ -67,17 +69,16 @@ OmeoApi buildApiClient({
   return OmeoApi(dio: dio);
 }
 
-/// Épinglage TLS : le certificat présenté doit faire partie de la liste.
-/// La validation système (chaîne, nom d'hôte) s'applique en plus.
-void _pin(Dio dio, List<String> fingerprints) {
-  if (fingerprints.isEmpty) return;
-  final allowed = fingerprints.map((f) => f.toLowerCase()).toSet();
+/// Épinglage TLS : seules les autorités racines de [apiTrustedRootsPem] sont
+/// reconnues, à la place du magasin du système. La validation de la chaîne
+/// et du nom d'hôte reste celle du système.
+void _pin(Dio dio) {
   dio.httpClientAdapter = IOHttpClientAdapter(
-    createHttpClient: () =>
-        HttpClient()..findProxy = HttpClient.findProxyFromEnvironment,
-    validateCertificate: (certificate, host, port) {
-      if (certificate == null) return false;
-      return allowed.contains(sha256.convert(certificate.der).toString());
+    createHttpClient: () {
+      final context = SecurityContext()
+        ..setTrustedCertificatesBytes(utf8.encode(apiTrustedRootsPem));
+      return HttpClient(context: context)
+        ..findProxy = HttpClient.findProxyFromEnvironment;
     },
   );
 }

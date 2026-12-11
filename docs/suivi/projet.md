@@ -84,7 +84,7 @@ Une feature est transverse quand plusieurs pans y participent. L'API calcule et 
 | Annuler une action (SYS-07) | ✅ | |
 | Health Connect / HealthKit | ⛔ | A-01 |
 | Noter l'app | ✅ | |
-| Épinglage TLS de l'API | ⏳ | `API_PINS` à renseigner |
+| Épinglage TLS de l'API | ✅ | autorités racines ISRG et GTS (Cloudflare), `lib/core/api/tls_roots.dart` |
 | Liens profonds `omeo://`, App Links, Universal Links | ⏳ | |
 | Icônes, écrans de démarrage, Fastlane, CI | ⏳ | |
 
@@ -133,7 +133,7 @@ Levé le 2026-12-11 : C-01. Le générateur dart-dio avec json_serializable ne s
 | Production sans staging (nginx, `compose.prod.yml`, CD par tag `vX.Y.Z-stable`, `my-omeo.app`) : plan dans [deploiement-prod.md](../technique/deploiement-prod.md), VPS audité, prérequis serveur à faire | API, Admin, Web | ⏳ |
 | Secrets (Chariow, stores, OpenRouter, email) | API | ⏳ |
 | Traductions es, pt, ar, zh, ja, de | tous | ⏳ |
-| Empreintes TLS, identifiant App Store, publication stores | Mobile | ⏳ |
+| Épinglage TLS ✅, fiche Google Play prête (`playstore/`), publication Play Store | Mobile | ⏳ |
 | CI admin | Admin | ✅ |
 
 ## Fusions

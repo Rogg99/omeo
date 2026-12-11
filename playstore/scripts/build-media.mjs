@@ -66,6 +66,11 @@ async function screen(id) {
     return true;
   }, id);
   if (!ok) throw new Error(`Écran introuvable : ${id}`);
+  // Prénom affiché sur les captures de la fiche.
+  await page.evaluate(() => {
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) walker.currentNode.nodeValue = walker.currentNode.nodeValue.replaceAll("Franck", "Oumar");
+  });
   await page.evaluate(() => Promise.all([...document.images].map((i) => i.decode().catch(() => {}))));
   await page.waitForTimeout(300);
   const png = await page.locator("#cap .screen").screenshot({ omitBackground: true });

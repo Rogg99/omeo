@@ -4,7 +4,13 @@ import * as Toast from "@radix-ui/react-toast";
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from "react";
 
 type Tone = "info" | "success" | "error";
-type ToastItem = { id: number; title: string; description?: string; tone: Tone; undo?: { label: string; run: () => void } };
+type ToastItem = {
+  id: number;
+  title: string;
+  description?: string;
+  tone: Tone;
+  undo?: { label: string; run: () => void };
+};
 type Show = (title: string, options?: { description?: string; tone?: Tone; undo?: ToastItem["undo"] }) => void;
 
 const ToastContext = createContext<Show | null>(null);
@@ -13,7 +19,10 @@ const ToastContext = createContext<Show | null>(null);
 export function ToastProvider({ children, closeLabel }: { children: ReactNode; closeLabel: string }) {
   const [items, setItems] = useState<ToastItem[]>([]);
   const show = useCallback<Show>((title, options = {}) => {
-    setItems((list) => [...list.slice(-3), { id: Date.now() + Math.random(), title, tone: options.tone ?? "info", ...options }]);
+    setItems((list) => [
+      ...list.slice(-3),
+      { id: Date.now() + Math.random(), title, tone: options.tone ?? "info", ...options },
+    ]);
   }, []);
   const remove = (id: number) => setItems((list) => list.filter((i) => i.id !== id));
   const value = useMemo(() => show, [show]);

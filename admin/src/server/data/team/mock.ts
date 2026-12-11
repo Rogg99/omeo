@@ -17,7 +17,15 @@ export const teamMock: TeamRepository = {
       if (store().staff.some((s) => s.email.toLowerCase() === input.email.toLowerCase())) {
         return problem(422, "validation_error", { errors: { email: [{ code: "unique", message: "Déjà membre" }] } });
       }
-      const member = { id: randomUUID(), email: input.email, name: input.email.split("@")[0], roles: input.roles, mfa_enabled: false, active: true, last_login_at: null };
+      const member = {
+        id: randomUUID(),
+        email: input.email,
+        name: input.email.split("@")[0],
+        roles: input.roles,
+        mfa_enabled: false,
+        active: true,
+        last_login_at: null,
+      };
       store().staff.push(member);
       audit(staff, "team.invite", { type: "staff", id: member.id }, null, { email: member.email, roles: member.roles });
       return staffMember(member);
@@ -31,16 +39,24 @@ export const teamMock: TeamRepository = {
         member.roles.includes("superadmin") &&
         ((input.roles && !input.roles.includes("superadmin")) || input.active === false);
       if (losesSuperadmin && member.id === staff.id) {
-        return problem(422, "validation_error", { errors: { roles: [{ code: "self", message: "Tu ne peux pas retirer ton propre rôle superadmin" }] } });
+        return problem(422, "validation_error", {
+          errors: { roles: [{ code: "self", message: "Tu ne peux pas retirer ton propre rôle superadmin" }] },
+        });
       }
       if (losesSuperadmin && activeSuperadmins().length <= 1) {
-        return problem(422, "validation_error", { errors: { roles: [{ code: "last_superadmin", message: "Dernier superadmin actif" }] } });
+        return problem(422, "validation_error", {
+          errors: { roles: [{ code: "last_superadmin", message: "Dernier superadmin actif" }] },
+        });
       }
       const before = { roles: member.roles, active: member.active, mfa_enabled: member.mfa_enabled };
       if (input.roles) member.roles = input.roles;
       if (input.active !== undefined) member.active = input.active;
       if (input.reset_mfa) member.mfa_enabled = false;
-      audit(staff, "team.update", { type: "staff", id }, before, { roles: member.roles, active: member.active, mfa_enabled: member.mfa_enabled });
+      audit(staff, "team.update", { type: "staff", id }, before, {
+        roles: member.roles,
+        active: member.active,
+        mfa_enabled: member.mfa_enabled,
+      });
       return staffMember(member);
     }),
 };

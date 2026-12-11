@@ -42,7 +42,10 @@ test.describe("Contenus", () => {
     const card = page.locator("article", { hasText: "Salade de fonio" });
     if ((await card.count()) > 0) {
       await card.getByRole("button", { name: "Approuver" }).click();
-      await page.getByRole("dialog", { name: "Approuver la demande" }).getByRole("button", { name: "Approuver" }).click();
+      await page
+        .getByRole("dialog", { name: "Approuver la demande" })
+        .getByRole("button", { name: "Approuver" })
+        .click();
       const stepUp = page.getByRole("dialog", { name: "Confirme ton identité" });
       if (await stepUp.isVisible().catch(() => false)) await confirmStepUp(page);
       await expect(page.getByText("Demande approuvée et appliquée.").first()).toBeVisible();

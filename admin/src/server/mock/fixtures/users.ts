@@ -34,7 +34,17 @@ export const USERS: UserDetail[] = [
     goals: ["lose_weight"],
     health_masked: true,
     subscription: {
-      entitlements: { tier: "trial", features: { text_analysis: true, progress_long_range: true, programs: true, insights: true, offline_workouts: false, streak_freeze: false } },
+      entitlements: {
+        tier: "trial",
+        features: {
+          text_analysis: true,
+          progress_long_range: true,
+          programs: true,
+          insights: true,
+          offline_workouts: false,
+          streak_freeze: false,
+        },
+      },
       subscription: null,
       trial_days_left: 2,
       granted_days_left: null,
@@ -101,7 +111,17 @@ export const USERS: UserDetail[] = [
     goals: ["eat_balanced"],
     health_masked: true,
     subscription: {
-      entitlements: { tier: "plus", features: { text_analysis: true, progress_long_range: true, programs: true, insights: true, offline_workouts: true, streak_freeze: false } },
+      entitlements: {
+        tier: "plus",
+        features: {
+          text_analysis: true,
+          progress_long_range: true,
+          programs: true,
+          insights: true,
+          offline_workouts: true,
+          streak_freeze: false,
+        },
+      },
       subscription: {
         plan_code: "plus_annual",
         plan_name: "Plus annuel",
@@ -190,7 +210,17 @@ export const USERS: UserDetail[] = [
     goals: ["gain_muscle"],
     health_masked: true,
     subscription: {
-      entitlements: { tier: "free", features: { text_analysis: false, progress_long_range: false, programs: false, insights: false, offline_workouts: false, streak_freeze: false } },
+      entitlements: {
+        tier: "free",
+        features: {
+          text_analysis: false,
+          progress_long_range: false,
+          programs: false,
+          insights: false,
+          offline_workouts: false,
+          streak_freeze: false,
+        },
+      },
       subscription: null,
       trial_days_left: null,
       granted_days_left: null,
@@ -246,7 +276,17 @@ export const USERS: UserDetail[] = [
     goals: ["prevent_diabetes"],
     health_masked: true,
     subscription: {
-      entitlements: { tier: "plus", features: { text_analysis: true, progress_long_range: true, programs: true, insights: true, offline_workouts: false, streak_freeze: false } },
+      entitlements: {
+        tier: "plus",
+        features: {
+          text_analysis: true,
+          progress_long_range: true,
+          programs: true,
+          insights: true,
+          offline_workouts: false,
+          streak_freeze: false,
+        },
+      },
       subscription: {
         plan_code: "plus_monthly",
         plan_name: "Plus mensuel",
@@ -330,7 +370,17 @@ export const USERS: UserDetail[] = [
     goals: ["eat_balanced"],
     health_masked: true,
     subscription: {
-      entitlements: { tier: "free", features: { text_analysis: false, progress_long_range: false, programs: false, insights: false, offline_workouts: false, streak_freeze: false } },
+      entitlements: {
+        tier: "free",
+        features: {
+          text_analysis: false,
+          progress_long_range: false,
+          programs: false,
+          insights: false,
+          offline_workouts: false,
+          streak_freeze: false,
+        },
+      },
       subscription: null,
       trial_days_left: null,
       granted_days_left: null,
@@ -387,7 +437,17 @@ export const USERS: UserDetail[] = [
     goals: ["lose_weight"],
     health_masked: true,
     subscription: {
-      entitlements: { tier: "free", features: { text_analysis: false, progress_long_range: false, programs: false, insights: false, offline_workouts: false, streak_freeze: false } },
+      entitlements: {
+        tier: "free",
+        features: {
+          text_analysis: false,
+          progress_long_range: false,
+          programs: false,
+          insights: false,
+          offline_workouts: false,
+          streak_freeze: false,
+        },
+      },
       subscription: null,
       trial_days_left: null,
       granted_days_left: null,

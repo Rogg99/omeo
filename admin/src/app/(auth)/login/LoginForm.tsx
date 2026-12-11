@@ -29,7 +29,8 @@ export function LoginForm({ next, reason }: { next: string; reason?: "idle" | "e
     setError(null);
     // Une réussite redirige (second facteur ou enrôlement) : seul un échec revient ici.
     const result = await login({ ...values, next, csrf });
-    if (!result.ok) setError(t.has(`errors.${result.problem.code}`) ? t(`errors.${result.problem.code}`) : t("errors.server_error"));
+    if (!result.ok)
+      setError(t.has(`errors.${result.problem.code}`) ? t(`errors.${result.problem.code}`) : t("errors.server_error"));
   }
 
   async function onForgot() {
@@ -53,7 +54,13 @@ export function LoginForm({ next, reason }: { next: string; reason?: "idle" | "e
       <form className="stack" onSubmit={handleSubmit(onSubmit)} noValidate>
         <div className="f">
           <label htmlFor="email">{t("admin.auth.email")}</label>
-          <input id="email" type="email" autoComplete="username" aria-invalid={errors.email ? true : undefined} {...register("email")} />
+          <input
+            id="email"
+            type="email"
+            autoComplete="username"
+            aria-invalid={errors.email ? true : undefined}
+            {...register("email")}
+          />
         </div>
         <div className="f">
           <label htmlFor="password">{t("admin.auth.password")}</label>

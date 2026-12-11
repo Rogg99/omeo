@@ -64,18 +64,99 @@ const food = (
 
 export const CONTENT: ContentSeed[] = [
   // Aliments (valeurs pour 100 g)
-  food(101, t("Feuilles de ndolé", { en: "Bitterleaf", es: "Hojas de ndolé", pt: "Folhas de ndolé", de: "Bitterblatt" }), ["bitterleaf", "ndolè"], { kcal: 58, protein_g: 5.1, carbs_g: 8.2, fat_g: 0.8, fiber_g: 4.1, salt_g: 0.04 }, "USDA adapté"),
-  food(102, t("Gombo frais", { en: "Fresh okra", es: "Quimbombó", pt: "Quiabo", ar: "بامية طازجة", zh: "秋葵", ja: "オクラ", de: "Okra" }), ["okra", "gombo", "lalo", "kandia"], { kcal: 33, protein_g: 1.9, carbs_g: 7.5, fat_g: 0.2, fiber_g: 3.2, salt_g: 0.02 }, "FAO/INFOODS"),
-  food(103, t("Attiéké", { en: "Attieke" }), ["garri fermenté"], { kcal: 158, protein_g: 0.9, carbs_g: 37.8, fat_g: 0.2, fiber_g: 1.8, salt_g: 0.01 }, "Table CI 2019"),
-  food(104, t("Banane plantain mûre frite", { en: "Fried ripe plantain" }), ["alloco", "dodo"], { kcal: 250, protein_g: 1.5, carbs_g: 38, fat_g: 11.2, fiber_g: 2.3, salt_g: 0.02 }, "FAO/INFOODS"),
-  food(105, t("Riz brisé cuit", { en: "Cooked broken rice" }), ["riz cassé"], { kcal: 139, protein_g: 2.6, carbs_g: 30.2, fat_g: 0.3, fiber_g: 0.4, salt_g: 0 }, "USDA"),
-  food(106, t("Mérou", { en: "Grouper" }), ["thiof"], { kcal: 92, protein_g: 19.4, carbs_g: 0, fat_g: 1, fiber_g: 0, salt_g: 0.13 }, "USDA"),
-  food(107, t("Crevettes", { en: "Shrimp" }), ["gambas"], { kcal: 99, protein_g: 24, carbs_g: 0.2, fat_g: 0.3, fiber_g: 0, salt_g: 0.28 }, "USDA"),
-  food(108, t("Pâte d'arachide", { en: "Peanut paste" }), ["beurre de cacahuète"], { kcal: 588, protein_g: 25, carbs_g: 20, fat_g: 50, fiber_g: 6, salt_g: 0.02 }, "USDA"),
-  food(109, t("Huile d'arachide", { en: "Peanut oil" }), [], { kcal: 884, protein_g: 0, carbs_g: 0, fat_g: 100, fiber_g: 0, salt_g: 0 }, "USDA"),
-  food(110, t("Poulet (blanc)", { en: "Chicken breast" }), [], { kcal: 165, protein_g: 31, carbs_g: 0, fat_g: 3.6, fiber_g: 0, salt_g: 0.17 }, "USDA"),
-  food(111, t("Oignon", { en: "Onion" }), [], { kcal: 40, protein_g: 1.1, carbs_g: 9.3, fat_g: 0.1, fiber_g: 1.7, salt_g: 0.01 }, "USDA"),
-  food(112, t("Fonio cuit"), ["acha"], { kcal: 120, protein_g: 2.2, carbs_g: 26, fat_g: 0.4, fiber_g: 1.1, salt_g: 0 }, "FAO/INFOODS", "draft"),
+  food(
+    101,
+    t("Feuilles de ndolé", { en: "Bitterleaf", es: "Hojas de ndolé", pt: "Folhas de ndolé", de: "Bitterblatt" }),
+    ["bitterleaf", "ndolè"],
+    { kcal: 58, protein_g: 5.1, carbs_g: 8.2, fat_g: 0.8, fiber_g: 4.1, salt_g: 0.04 },
+    "USDA adapté",
+  ),
+  food(
+    102,
+    t("Gombo frais", {
+      en: "Fresh okra",
+      es: "Quimbombó",
+      pt: "Quiabo",
+      ar: "بامية طازجة",
+      zh: "秋葵",
+      ja: "オクラ",
+      de: "Okra",
+    }),
+    ["okra", "gombo", "lalo", "kandia"],
+    { kcal: 33, protein_g: 1.9, carbs_g: 7.5, fat_g: 0.2, fiber_g: 3.2, salt_g: 0.02 },
+    "FAO/INFOODS",
+  ),
+  food(
+    103,
+    t("Attiéké", { en: "Attieke" }),
+    ["garri fermenté"],
+    { kcal: 158, protein_g: 0.9, carbs_g: 37.8, fat_g: 0.2, fiber_g: 1.8, salt_g: 0.01 },
+    "Table CI 2019",
+  ),
+  food(
+    104,
+    t("Banane plantain mûre frite", { en: "Fried ripe plantain" }),
+    ["alloco", "dodo"],
+    { kcal: 250, protein_g: 1.5, carbs_g: 38, fat_g: 11.2, fiber_g: 2.3, salt_g: 0.02 },
+    "FAO/INFOODS",
+  ),
+  food(
+    105,
+    t("Riz brisé cuit", { en: "Cooked broken rice" }),
+    ["riz cassé"],
+    { kcal: 139, protein_g: 2.6, carbs_g: 30.2, fat_g: 0.3, fiber_g: 0.4, salt_g: 0 },
+    "USDA",
+  ),
+  food(
+    106,
+    t("Mérou", { en: "Grouper" }),
+    ["thiof"],
+    { kcal: 92, protein_g: 19.4, carbs_g: 0, fat_g: 1, fiber_g: 0, salt_g: 0.13 },
+    "USDA",
+  ),
+  food(
+    107,
+    t("Crevettes", { en: "Shrimp" }),
+    ["gambas"],
+    { kcal: 99, protein_g: 24, carbs_g: 0.2, fat_g: 0.3, fiber_g: 0, salt_g: 0.28 },
+    "USDA",
+  ),
+  food(
+    108,
+    t("Pâte d'arachide", { en: "Peanut paste" }),
+    ["beurre de cacahuète"],
+    { kcal: 588, protein_g: 25, carbs_g: 20, fat_g: 50, fiber_g: 6, salt_g: 0.02 },
+    "USDA",
+  ),
+  food(
+    109,
+    t("Huile d'arachide", { en: "Peanut oil" }),
+    [],
+    { kcal: 884, protein_g: 0, carbs_g: 0, fat_g: 100, fiber_g: 0, salt_g: 0 },
+    "USDA",
+  ),
+  food(
+    110,
+    t("Poulet (blanc)", { en: "Chicken breast" }),
+    [],
+    { kcal: 165, protein_g: 31, carbs_g: 0, fat_g: 3.6, fiber_g: 0, salt_g: 0.17 },
+    "USDA",
+  ),
+  food(
+    111,
+    t("Oignon", { en: "Onion" }),
+    [],
+    { kcal: 40, protein_g: 1.1, carbs_g: 9.3, fat_g: 0.1, fiber_g: 1.7, salt_g: 0.01 },
+    "USDA",
+  ),
+  food(
+    112,
+    t("Fonio cuit"),
+    ["acha"],
+    { kcal: 120, protein_g: 2.2, carbs_g: 26, fat_g: 0.4, fiber_g: 1.1, salt_g: 0 },
+    "FAO/INFOODS",
+    "draft",
+  ),
 
   // Plats
   {
@@ -228,7 +309,9 @@ export const CONTENT: ContentSeed[] = [
         ja: "チキン・ヤッサ",
         de: "Hähnchen Yassa",
       }),
-      description: t("Poulet mariné au citron et aux oignons, version allégée.", { en: "Lemon and onion marinated chicken, lighter version." }),
+      description: t("Poulet mariné au citron et aux oignons, version allégée.", {
+        en: "Lemon and onion marinated chicken, lighter version.",
+      }),
       country: "SN",
       prep_minutes: 20,
       cook_minutes: 40,
@@ -244,7 +327,11 @@ export const CONTENT: ContentSeed[] = [
         { food_id: FOOD_IDS.riz, grams: 400 },
       ],
       steps: [
-        { text: t("Faire mariner le poulet 2 h avec le citron et les oignons.", { en: "Marinate the chicken for 2 hours with lemon and onions." }) },
+        {
+          text: t("Faire mariner le poulet 2 h avec le citron et les oignons.", {
+            en: "Marinate the chicken for 2 hours with lemon and onions.",
+          }),
+        },
         { text: t("Griller le poulet puis le mijoter avec les oignons.") },
       ],
     },
@@ -401,7 +488,15 @@ export const CONTENT: ContentSeed[] = [
     updatedAt: "2026-10-10T10:00:00Z",
     everPublished: true,
     data: {
-      name: t("Squat", { en: "Squat", es: "Sentadilla", pt: "Agachamento", ar: "القرفصاء", zh: "深蹲", ja: "スクワット", de: "Kniebeuge" }),
+      name: t("Squat", {
+        en: "Squat",
+        es: "Sentadilla",
+        pt: "Agachamento",
+        ar: "القرفصاء",
+        zh: "深蹲",
+        ja: "スクワット",
+        de: "Kniebeuge",
+      }),
       instructions: t("Pieds écartés à la largeur des épaules, descends comme pour t'asseoir.", {
         en: "Feet shoulder-width apart, lower as if sitting down.",
       }),
@@ -472,14 +567,24 @@ export const CONTENT: ContentSeed[] = [
           tip: t("Commence par noter tous tes repas aujourd'hui."),
           workout_id: null,
           recipe_ids: [uuid(301)],
-          tasks: [{ label: t("Enregistrer 3 repas"), rule: { metric: "meals_count", operator: "gte", threshold: 3, period: "day" } }],
+          tasks: [
+            {
+              label: t("Enregistrer 3 repas"),
+              rule: { metric: "meals_count", operator: "gte", threshold: 3, period: "day" },
+            },
+          ],
         },
         {
           day_index: 2,
           tip: t("Bois un grand verre d'eau à chaque repas."),
           workout_id: uuid(601),
           recipe_ids: [],
-          tasks: [{ label: t("Boire 2 L d'eau"), rule: { metric: "water_ml", operator: "gte", threshold: 2000, period: "day" } }],
+          tasks: [
+            {
+              label: t("Boire 2 L d'eau"),
+              rule: { metric: "water_ml", operator: "gte", threshold: 2000, period: "day" },
+            },
+          ],
         },
       ],
     },
@@ -545,17 +650,15 @@ export const CONTENT: ContentSeed[] = [
     ["Cuisinier", "Cook", 450],
     ["Chef de partie", "Chef de partie", 1000],
     ["Sous-chef", "Sous-chef", 1600],
-  ].map(
-    ([fr, en, min], i): ContentSeed => ({
-      id: uuid(1001 + i),
-      type: "levels",
-      status: "published",
-      authorId: AISSATOU,
-      updatedAt: "2026-09-01T10:00:00Z",
-      everPublished: true,
-      data: { rank: i + 1, name: t(String(fr), { en: String(en) }), min_points: Number(min) },
-    }),
-  ),
+  ].map(([fr, en, min], i): ContentSeed => ({
+    id: uuid(1001 + i),
+    type: "levels",
+    status: "published",
+    authorId: AISSATOU,
+    updatedAt: "2026-09-01T10:00:00Z",
+    everPublished: true,
+    data: { rank: i + 1, name: t(String(fr), { en: String(en) }), min_points: Number(min) },
+  })),
   ...[
     ["meal_logged", 10, 4, "day"],
     ["full_day", 20, 1, "day"],
@@ -569,17 +672,15 @@ export const CONTENT: ContentSeed[] = [
     ["program_completed", 300, null, "none"],
     ["analysis_feedback", 5, 3, "day"],
     ["referral_signup", 50, null, "none"],
-  ].map(
-    ([action, points, cap, period], i): ContentSeed => ({
-      id: uuid(1101 + i),
-      type: "point-rules",
-      status: "published",
-      authorId: AISSATOU,
-      updatedAt: "2026-09-01T10:00:00Z",
-      everPublished: true,
-      data: { action, points, cap, cap_period: period },
-    }),
-  ),
+  ].map(([action, points, cap, period], i): ContentSeed => ({
+    id: uuid(1101 + i),
+    type: "point-rules",
+    status: "published",
+    authorId: AISSATOU,
+    updatedAt: "2026-09-01T10:00:00Z",
+    everPublished: true,
+    data: { action, points, cap, cap_period: period },
+  })),
 
   // Prévention, FAQ, légal, villes
   {
@@ -650,15 +751,13 @@ export const CONTENT: ContentSeed[] = [
     ["Yaoundé", "CM", "Africa/Douala"],
     ["Dakar", "SN", "Africa/Dakar"],
     ["Abidjan", "CI", "Africa/Abidjan"],
-  ].map(
-    ([name, country, timezone], i): ContentSeed => ({
-      id: uuid(1501 + i),
-      type: "cities",
-      status: "published",
-      authorId: AISSATOU,
-      updatedAt: "2026-08-01T10:00:00Z",
-      everPublished: true,
-      data: { name: t(String(name), { en: String(name) }), country, timezone, is_suggested: true },
-    }),
-  ),
+  ].map(([name, country, timezone], i): ContentSeed => ({
+    id: uuid(1501 + i),
+    type: "cities",
+    status: "published",
+    authorId: AISSATOU,
+    updatedAt: "2026-08-01T10:00:00Z",
+    everPublished: true,
+    data: { name: t(String(name), { en: String(name) }), country, timezone, is_suggested: true },
+  })),
 ];

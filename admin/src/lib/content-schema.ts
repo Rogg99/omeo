@@ -126,7 +126,12 @@ export const CONTENT_FIELDS: Record<ContentType, readonly FieldSpec[]> = {
   ],
   badges: [
     { name: "code", kind: "text", pattern: "^[a-z0-9_]+$", required: true },
-    { name: "family", kind: "select", options: ["streak", "nutrition", "hydration", "activity", "challenge", "program", "discovery", "referral"], required: true },
+    {
+      name: "family",
+      kind: "select",
+      options: ["streak", "nutrition", "hydration", "activity", "challenge", "program", "discovery", "referral"],
+      required: true,
+    },
     { name: "name", kind: "i18n", required: true },
     { name: "description", kind: "i18n", long: true },
     { name: "condition", kind: "json", required: true },
@@ -147,7 +152,12 @@ export const CONTENT_FIELDS: Record<ContentType, readonly FieldSpec[]> = {
   ],
   "prevention-tips": [
     { name: "code", kind: "text", required: true },
-    { name: "topic", kind: "select", options: ["water", "salt", "sugar", "fiber", "activity", "protein"], required: true },
+    {
+      name: "topic",
+      kind: "select",
+      options: ["water", "salt", "sugar", "fiber", "activity", "protein"],
+      required: true,
+    },
     { name: "title", kind: "i18n", required: true },
     { name: "body", kind: "i18n", long: true, required: true },
     { name: "trigger", kind: "trigger", required: true },
@@ -180,7 +190,8 @@ export function emptyData(type: ContentType): Record<string, unknown> {
   const data: Record<string, unknown> = {};
   for (const f of CONTENT_FIELDS[type]) {
     if (f.kind === "i18n") data[f.name] = { fr: "" };
-    else if (["tags", "multi", "ingredients", "components", "steps", "workout_steps", "program_days"].includes(f.kind)) data[f.name] = [];
+    else if (["tags", "multi", "ingredients", "components", "steps", "workout_steps", "program_days"].includes(f.kind))
+      data[f.name] = [];
     else if (f.kind === "ref" && f.multiple) data[f.name] = [];
     else if (f.kind === "boolean") data[f.name] = false;
     else if (f.kind === "rule") data[f.name] = { metric: "steps", operator: "gte", threshold: 8000, period: "day" };

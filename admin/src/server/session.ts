@@ -42,7 +42,11 @@ export async function writeSession(store: CookieStore, tokens: Tokens, startedAt
   store.set(COOKIES.access, tokens.access, cookieOptions(accessMaxAge));
   store.set(COOKIES.expires, String(expiresAt), cookieOptions(accessMaxAge));
   store.set(COOKIES.refresh, tokens.refresh, cookieOptions(REFRESH_MAX_AGE_S));
-  store.set(COOKIES.meta, await encodeMeta({ startedAt: startedAt ?? now, lastSeenAt: now }), cookieOptions(REFRESH_MAX_AGE_S));
+  store.set(
+    COOKIES.meta,
+    await encodeMeta({ startedAt: startedAt ?? now, lastSeenAt: now }),
+    cookieOptions(REFRESH_MAX_AGE_S),
+  );
 }
 
 export function clearSession(store: CookieStore): void {

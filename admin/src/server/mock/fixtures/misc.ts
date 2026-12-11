@@ -105,7 +105,11 @@ const days = (values: number[]) =>
 
 /** Tableau de bord complet ; le mock met à null les blocs que la personne n'a pas le droit de voir. */
 export const DASHBOARD: Dashboard = {
-  signups: { total: 8412, delta_percent: 18, series: days([980, 1040, 1120, 1210, 1300, 1260, 1502, 1600, 1580, 1650, 1720, 1810, 1790, 1880]) },
+  signups: {
+    total: 8412,
+    delta_percent: 18,
+    series: days([980, 1040, 1120, 1210, 1300, 1260, 1502, 1600, 1580, 1650, 1720, 1810, 1790, 1880]),
+  },
   active_users: { dau: 6240, wau: 14820, mau: 21980 },
   retention: { d1: 0.62, d7: 0.38, d30: 0.21 },
   trial_to_plus_rate: 0.114,
@@ -115,7 +119,11 @@ export const DASHBOARD: Dashboard = {
     { channel: "web", amount: { amount_cents: 472000, currency: "USD", formatted: "$4,720" } },
   ],
   mrr: { amount_cents: 2487000, currency: "USD", formatted: "$24,870" },
-  analyses: { total: 14230, delta_percent: 6.4, series: days([12100, 12400, 12800, 13050, 13100, 12900, 13300, 13600, 13900, 14000, 14100, 14050, 14180, 14230]) },
+  analyses: {
+    total: 14230,
+    delta_percent: 6.4,
+    series: days([12100, 12400, 12800, 13050, 13100, 12900, 13300, 13600, 13900, 14000, 14100, 14050, 14180, 14230]),
+  },
   ai_cost: { amount_cents: 7115, currency: "USD", formatted: "$71.15" },
   negative_feedback_rate: 0.078,
   support_pending: 12,

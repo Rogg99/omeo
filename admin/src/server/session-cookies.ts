@@ -24,7 +24,13 @@ export const COOKIES = {
 } as const;
 
 /** Cookies effacés à la déconnexion (le jeton CSRF reste : il protège aussi la page de connexion). */
-export const SESSION_COOKIE_NAMES = [COOKIES.access, COOKIES.refresh, COOKIES.expires, COOKIES.meta, COOKIES.mfa] as const;
+export const SESSION_COOKIE_NAMES = [
+  COOKIES.access,
+  COOKIES.refresh,
+  COOKIES.expires,
+  COOKIES.meta,
+  COOKIES.mfa,
+] as const;
 
 export const CSRF_HEADER = "x-csrf-token";
 /** En-tête des appels d'arrière-plan (interrogation périodique) : ne prolongent pas la session. */
@@ -49,10 +55,13 @@ const encoder = new TextEncoder();
 let keyPromise: Promise<CryptoKey> | undefined;
 
 function key(): Promise<CryptoKey> {
-  keyPromise ??= crypto.subtle.importKey("raw", encoder.encode(sessionSecret), { name: "HMAC", hash: "SHA-256" }, false, [
-    "sign",
-    "verify",
-  ]);
+  keyPromise ??= crypto.subtle.importKey(
+    "raw",
+    encoder.encode(sessionSecret),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign", "verify"],
+  );
   return keyPromise;
 }
 

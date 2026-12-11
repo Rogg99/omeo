@@ -64,7 +64,11 @@ type Line = { food_id?: unknown; grams?: unknown };
 
 /** Nutriments d'une liste d'ingrédients (valeurs des aliments pour 100 g), divisés par `portions`. */
 function nutrients(lines: Line[], portions: number) {
-  const foods = new Map(store().content.filter((c) => c.type === "foods").map((f) => [f.id, f.data]));
+  const foods = new Map(
+    store()
+      .content.filter((c) => c.type === "foods")
+      .map((f) => [f.id, f.data]),
+  );
   const keys = ["kcal", "protein_g", "carbs_g", "fat_g", "fiber_g", "salt_g"] as const;
   const totals = Object.fromEntries(keys.map((k) => [k, 0])) as Record<(typeof keys)[number], number>;
   for (const line of lines) {
@@ -74,7 +78,14 @@ function nutrients(lines: Line[], portions: number) {
     for (const k of keys) totals[k] += ((Number(food[k]) || 0) * grams) / 100;
   }
   const round = (n: number, digits: number) => Math.round((n / Math.max(1, portions)) * 10 ** digits) / 10 ** digits;
-  return { kcal: round(totals.kcal, 0), protein_g: round(totals.protein_g, 1), carbs_g: round(totals.carbs_g, 1), fat_g: round(totals.fat_g, 1), fiber_g: round(totals.fiber_g, 1), salt_g: round(totals.salt_g, 2) };
+  return {
+    kcal: round(totals.kcal, 0),
+    protein_g: round(totals.protein_g, 1),
+    carbs_g: round(totals.carbs_g, 1),
+    fat_g: round(totals.fat_g, 1),
+    fiber_g: round(totals.fiber_g, 1),
+    salt_g: round(totals.salt_g, 2),
+  };
 }
 
 function computed(c: ContentState): Record<string, unknown> | undefined {
@@ -99,7 +110,12 @@ const find = (type: ContentType, id: string) => store().content.find((c) => c.ty
 
 function snapshot(c: ContentState, actor: Actor) {
   const list = store().revisions.get(c.id) ?? [];
-  list.unshift({ id: randomUUID(), author: actor.staff.name ?? actor.staff.email, created_at: c.updatedAt, snapshot: { version: c.version, status: c.status, data: structuredClone(c.data) } });
+  list.unshift({
+    id: randomUUID(),
+    author: actor.staff.name ?? actor.staff.email,
+    created_at: c.updatedAt,
+    snapshot: { version: c.version, status: c.status, data: structuredClone(c.data) },
+  });
   store().revisions.set(c.id, list);
 }
 
@@ -110,7 +126,13 @@ function publish(c: ContentState, actor: Actor) {
   c.version += 1;
   c.updatedAt = new Date().toISOString();
   snapshot(c, actor);
-  audit(actor.staff, "content.publish", { type: c.type, id: c.id }, { status: before }, { status: "published", version: c.version });
+  audit(
+    actor.staff,
+    "content.publish",
+    { type: c.type, id: c.id },
+    { status: before },
+    { status: "published", version: c.version },
+  );
 }
 
 const isType = (t: string): t is ContentType => (CONTENT_TYPES as readonly string[]).includes(t);
@@ -158,7 +180,10 @@ export const contentMock: ContentRepository = {
       const c = find(type, id);
       if (!c) return problem(404, "not_found");
       if (payload.version !== c.version) {
-        return problem(409, "conflict", { detail: "version_mismatch", meta: { current_version: c.version, current: item(c) } });
+        return problem(409, "conflict", {
+          detail: "version_mismatch",
+          meta: { current_version: c.version, current: item(c) },
+        });
       }
       const before = { version: c.version };
       c.data = payload.data as Record<string, unknown>;
@@ -184,7 +209,8 @@ export const contentMock: ContentRepository = {
     run(ctx, { permission: "content.edit" }, (actor) => {
       const c = find(type, id);
       if (!c) return problem(404, "not_found");
-      if (!NEXT_STATUSES[c.status].includes(input.to)) return problem(409, "conflict", { detail: "invalid_transition" });
+      if (!NEXT_STATUSES[c.status].includes(input.to))
+        return problem(409, "conflict", { detail: "invalid_transition" });
 
       if (input.to === "published") {
         const own = c.authorId === actor.staff.id;
@@ -192,12 +218,15 @@ export const contentMock: ContentRepository = {
           // Correction mineure de son propre contenu : uniquement avec content.publish_own et un motif.
           if (!actor.permissions.includes("content.publish_own")) return problem(403, "self_approval_forbidden");
           if (!input.comment?.trim()) {
-            return problem(422, "validation_error", { errors: { comment: [{ code: "required", message: "Motif obligatoire" }] } });
+            return problem(422, "validation_error", {
+              errors: { comment: [{ code: "required", message: "Motif obligatoire" }] },
+            });
           }
           publish(c, actor);
           return { status: "applied" as const, data: item(c) };
         }
-        if (!actor.permissions.includes("content.publish")) return problem(403, "forbidden_role", { meta: { permission: "content.publish" } });
+        if (!actor.permissions.includes("content.publish"))
+          return problem(403, "forbidden_role", { meta: { permission: "content.publish" } });
         publish(c, actor);
         return { status: "applied" as const, data: item(c) };
       }
@@ -205,7 +234,13 @@ export const contentMock: ContentRepository = {
       const before = c.status;
       c.status = input.to;
       c.updatedAt = new Date().toISOString();
-      audit(actor.staff, `content.${input.to}`, { type, id }, { status: before }, { status: input.to, comment: input.comment ?? null });
+      audit(
+        actor.staff,
+        `content.${input.to}`,
+        { type, id },
+        { status: before },
+        { status: input.to, comment: input.comment ?? null },
+      );
 
       // Passage en relecture : la publication devient une demande à valider par une autre personne.
       if (input.to === "review") {
@@ -229,7 +264,9 @@ export const contentMock: ContentRepository = {
     }),
 
   revisions: (type, id, ctx) =>
-    run(ctx, { permission: "content.view" }, () => (find(type, id) ? (store().revisions.get(id) ?? []) : problem(404, "not_found"))),
+    run(ctx, { permission: "content.view" }, () =>
+      find(type, id) ? (store().revisions.get(id) ?? []) : problem(404, "not_found"),
+    ),
 
   translate: (type, id, locales, ctx) =>
     run(ctx, { permission: "content.translate" }, () => {
@@ -253,7 +290,13 @@ export const contentMock: ContentRepository = {
         const items = store().content.filter((c) => c.type === type);
         return active.map((locale) => {
           const missing = items.filter((c) => missingLocales(c.data).includes(locale)).length;
-          return { type, locale, total: items.length, missing, percent: items.length ? (items.length - missing) / items.length : 1 };
+          return {
+            type,
+            locale,
+            total: items.length,
+            missing,
+            percent: items.length ? (items.length - missing) / items.length : 1,
+          };
         });
       });
     }),

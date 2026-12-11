@@ -26,7 +26,10 @@ const find = (id: string) => store().campaigns.find((c) => c.id === id);
 export const campaignsMock: CampaignsRepository = {
   list: (query, ctx) =>
     run(ctx, { permission: "campaigns.view" }, () =>
-      paginate([...store().campaigns].sort((a, b) => (b.created_at ?? "").localeCompare(a.created_at ?? "")), query),
+      paginate(
+        [...store().campaigns].sort((a, b) => (b.created_at ?? "").localeCompare(a.created_at ?? "")),
+        query,
+      ),
     ),
 
   get: (id, ctx) => run(ctx, { permission: "campaigns.view" }, () => find(id) ?? problem(404, "not_found")),
@@ -80,10 +83,17 @@ export const campaignsMock: CampaignsRepository = {
           audit(staff, "campaigns.cancel", { type: "campaign", id }, { status: "scheduled" }, { status: "canceled" });
           return { status: "applied" as const, data: c };
         }
-        if (c.status !== "draft" || !c.scheduled_at) return problem(409, "conflict", { detail: "schedule_requires_draft_and_date" });
+        if (c.status !== "draft" || !c.scheduled_at)
+          return problem(409, "conflict", { detail: "schedule_requires_draft_and_date" });
         const apply = () => {
           c.status = "scheduled";
-          audit(staff, "campaigns.schedule", { type: "campaign", id }, { status: "draft" }, { status: "scheduled", scheduled_at: c.scheduled_at });
+          audit(
+            staff,
+            "campaigns.schedule",
+            { type: "campaign", id },
+            { status: "draft" },
+            { status: "scheduled", scheduled_at: c.scheduled_at },
+          );
         };
         // Programmer la campagne d'une autre personne : c'est la seconde paire d'yeux, appliqué tout de suite.
         // Programmer la sienne : demande de validation par une autre personne (202).
@@ -99,7 +109,10 @@ export const campaignsMock: CampaignsRepository = {
             summary: `Programmer « ${c.title.fr ?? ""} »`,
             target_type: "campaign",
             target_id: id,
-            diff: { status: { before: "draft", after: "scheduled" }, scheduled_at: { before: null, after: c.scheduled_at } },
+            diff: {
+              status: { before: "draft", after: "scheduled" },
+              scheduled_at: { before: null, after: c.scheduled_at },
+            },
             reason: null,
           },
           apply,

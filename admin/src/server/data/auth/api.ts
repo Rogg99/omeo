@@ -27,7 +27,9 @@ export const authApi: AuthRepository = {
   },
 
   async verifyMfa(token, code, ctx) {
-    const result = await call(() => api.POST("/auth/mfa/verify", { body: { mfa_token: token, code }, ...anonymous(ctx) }));
+    const result = await call(() =>
+      api.POST("/auth/mfa/verify", { body: { mfa_token: token, code }, ...anonymous(ctx) }),
+    );
     return result.ok ? { ok: true, data: result.data.tokens } : result;
   },
 
@@ -39,5 +41,6 @@ export const authApi: AuthRepository = {
 
   setupMfa: (code, ctx) => call(() => api.POST("/admin/mfa/setup", { body: code ? { code } : {}, ...authed(ctx) })),
 
-  forgotPassword: (email, ctx) => callEmpty(() => api.POST("/auth/password/forgot", { body: { email }, ...anonymous(ctx) })),
+  forgotPassword: (email, ctx) =>
+    callEmpty(() => api.POST("/auth/password/forgot", { body: { email }, ...anonymous(ctx) })),
 };

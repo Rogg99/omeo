@@ -66,7 +66,11 @@ export function issueTokens(session: MockSession): Tokens {
   session.access = token("access");
   session.accessExpiresAt = Date.now() + ACCESS_TTL_MS;
   session.refresh = token("refresh");
-  return { access: session.access, refresh: session.refresh, access_expires_at: new Date(session.accessExpiresAt).toISOString() };
+  return {
+    access: session.access,
+    refresh: session.refresh,
+    access_expires_at: new Date(session.accessExpiresAt).toISOString(),
+  };
 }
 
 export function openSession(staffId: string, mfaVerified: boolean): Tokens {
@@ -187,13 +191,22 @@ export async function run<T>(
 export function paginate<T>(items: T[], query: { page?: number; page_size?: number }) {
   const page = Math.max(1, query.page ?? 1);
   const pageSize = Math.min(200, Math.max(1, query.page_size ?? 25));
-  return { results: items.slice((page - 1) * pageSize, page * pageSize), count: items.length, page, page_size: pageSize };
+  return {
+    results: items.slice((page - 1) * pageSize, page * pageSize),
+    count: items.length,
+    page,
+    page_size: pageSize,
+  };
 }
 
 /** Recherche simple insensible à la casse et aux accents. */
 export function matches(query: string | undefined, ...fields: (string | null | undefined)[]): boolean {
   if (!query) return true;
-  const fold = (v: string) => v.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
+  const fold = (v: string) =>
+    v
+      .normalize("NFD")
+      .replace(/\p{Diacritic}/gu, "")
+      .toLowerCase();
   const q = fold(query.trim());
   return fields.some((f) => f !== null && f !== undefined && fold(f).includes(q));
 }
@@ -262,6 +275,9 @@ export function requestApproval(
   store().approvals.unshift(approval);
   store().approvalAuthors.set(approval.id, actor.id);
   store().approvalActions.set(approval.id, apply);
-  audit(actor, "approvals.request", { type: "approval", id: approval.id }, null, { kind: input.kind, summary: input.summary });
+  audit(actor, "approvals.request", { type: "approval", id: approval.id }, null, {
+    kind: input.kind,
+    summary: input.summary,
+  });
   return approval;
 }

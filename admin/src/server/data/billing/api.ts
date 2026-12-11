@@ -9,8 +9,7 @@ export const billingApi: BillingRepository = {
     callApplied(() => api.PATCH("/admin/plans/{code}", { params: { path: { code } }, body, ...authed(ctx) })),
   quotas: (ctx) => call(() => api.GET("/admin/quotas", authed(ctx))),
   replaceQuotas: (body, ctx) => callApplied(() => api.PUT("/admin/quotas", { body, ...authed(ctx) })),
-  subscriptions: (query, ctx) =>
-    paged(() => api.GET("/admin/subscriptions", { params: { query }, ...authed(ctx) })),
+  subscriptions: (query, ctx) => paged(() => api.GET("/admin/subscriptions", { params: { query }, ...authed(ctx) })),
   payments: (query, ctx) => paged(() => api.GET("/admin/payments", { params: { query }, ...authed(ctx) })),
   refund: (id, body, ctx) =>
     callApplied(() => api.POST("/admin/payments/{id}/refund", { params: { path: { id } }, body, ...authed(ctx) })),

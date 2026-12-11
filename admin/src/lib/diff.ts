@@ -21,9 +21,7 @@ export function diffObjects(before: Json, after: Json): DiffLine[] {
   const a = flatten(before ?? {});
   const b = flatten(after ?? {});
   const keys = [...new Set([...Object.keys(a), ...Object.keys(b)])].sort();
-  return keys
-    .filter((k) => a[k] !== b[k])
-    .map((path) => ({ path, before: a[path] ?? null, after: b[path] ?? null }));
+  return keys.filter((k) => a[k] !== b[k]).map((path) => ({ path, before: a[path] ?? null, after: b[path] ?? null }));
 }
 
 /**

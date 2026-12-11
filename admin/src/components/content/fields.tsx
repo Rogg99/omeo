@@ -21,7 +21,14 @@ type Change = (value: Value) => void;
 type Obj = Record<string, unknown>;
 type I18n = Partial<Record<Locale, string>>;
 
-export type FieldProps = { spec: FieldSpec; value: Value; onChange: Change; locale: Locale; error?: string; disabled?: boolean };
+export type FieldProps = {
+  spec: FieldSpec;
+  value: Value;
+  onChange: Change;
+  locale: Locale;
+  error?: string;
+  disabled?: boolean;
+};
 
 const asObj = (v: Value): Obj => (v && typeof v === "object" && !Array.isArray(v) ? (v as Obj) : {});
 const asList = <T,>(v: Value): T[] => (Array.isArray(v) ? (v as T[]) : []);
@@ -32,7 +39,19 @@ function useLabel(name: string) {
   return t.has(`field_${name}`) ? t(`field_${name}`) : name;
 }
 
-function Shell({ label, htmlFor, error, hint, children }: { label: string; htmlFor?: string; error?: string; hint?: string; children: React.ReactNode }) {
+function Shell({
+  label,
+  htmlFor,
+  error,
+  hint,
+  children,
+}: {
+  label: string;
+  htmlFor?: string;
+  error?: string;
+  hint?: string;
+  children: React.ReactNode;
+}) {
   return (
     <div className="f">
       {htmlFor ? <label htmlFor={htmlFor}>{label}</label> : <span className="label">{label}</span>}
@@ -61,7 +80,8 @@ function I18nField({ spec, value, onChange, locale, error, disabled }: FieldProp
     dir: direction(locale),
     disabled,
     "aria-invalid": error ? true : undefined,
-    onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => onChange({ ...text, [locale]: e.target.value }),
+    onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+      onChange({ ...text, [locale]: e.target.value }),
   };
   return (
     <Shell
@@ -130,7 +150,12 @@ function SelectField({ spec, value, onChange, error, disabled }: FieldProps) {
   if (spec.kind !== "select") return null;
   return (
     <Shell label={label} htmlFor={id} error={error}>
-      <select id={id} value={typeof value === "string" ? value : ""} disabled={disabled} onChange={(e) => onChange(e.target.value || null)}>
+      <select
+        id={id}
+        value={typeof value === "string" ? value : ""}
+        disabled={disabled}
+        onChange={(e) => onChange(e.target.value || null)}
+      >
         <option value="">—</option>
         {spec.options.map((o) => (
           <option key={o} value={o}>
@@ -171,7 +196,12 @@ function BooleanField({ spec, value, onChange, disabled }: FieldProps) {
   const label = useLabel(spec.name);
   return (
     <label className="row">
-      <input type="checkbox" checked={value === true} disabled={disabled} onChange={(e) => onChange(e.target.checked)} />
+      <input
+        type="checkbox"
+        checked={value === true}
+        disabled={disabled}
+        onChange={(e) => onChange(e.target.checked)}
+      />
       {label}
     </label>
   );
@@ -225,7 +255,21 @@ function JsonField({ spec, value, onChange, error, disabled }: FieldProps) {
 }
 
 /** Choix de contenus liés (recherche côté API). */
-export function RefPicker({ type, value, onChange, multiple, label, disabled }: { type: ContentType; value: Value; onChange: Change; multiple?: boolean; label: string; disabled?: boolean }) {
+export function RefPicker({
+  type,
+  value,
+  onChange,
+  multiple,
+  label,
+  disabled,
+}: {
+  type: ContentType;
+  value: Value;
+  onChange: Change;
+  multiple?: boolean;
+  label: string;
+  disabled?: boolean;
+}) {
   const t = useTranslations("admin.content");
   const id = useId();
   const { run } = useAction(searchContent);
@@ -256,7 +300,13 @@ export function RefPicker({ type, value, onChange, multiple, label, disabled }: 
           <span key={s} className="tag">
             {titles[s] ?? s.slice(0, 8)}
             {disabled ? null : (
-              <button type="button" className="icon-b" style={{ width: 22, height: 22 }} aria-label={t("remove_item", { item: titles[s] ?? s })} onClick={() => remove(s)}>
+              <button
+                type="button"
+                className="icon-b"
+                style={{ width: 22, height: 22 }}
+                aria-label={t("remove_item", { item: titles[s] ?? s })}
+                onClick={() => remove(s)}
+              >
                 <Icon name="x" size={12} />
               </button>
             )}
@@ -284,7 +334,17 @@ export function RefPicker({ type, value, onChange, multiple, label, disabled }: 
 }
 
 /** Constructeur de règle : donnée, condition, seuil (sur la journée). */
-export function RuleEditor({ value, onChange, disabled, label }: { value: Value; onChange: Change; disabled?: boolean; label: string }) {
+export function RuleEditor({
+  value,
+  onChange,
+  disabled,
+  label,
+}: {
+  value: Value;
+  onChange: Change;
+  disabled?: boolean;
+  label: string;
+}) {
   const t = useTranslations("admin.content");
   const rule = asObj(value);
   const set = (patch: Obj) => onChange({ period: "day", ...rule, ...patch });
@@ -295,7 +355,11 @@ export function RuleEditor({ value, onChange, disabled, label }: { value: Value;
         <span>{t("rule_each_day")}</span>
         <label>
           <span className="sr-only">{t("rule_metric")}</span>
-          <select value={String(rule.metric ?? "")} disabled={disabled} onChange={(e) => set({ metric: e.target.value })}>
+          <select
+            value={String(rule.metric ?? "")}
+            disabled={disabled}
+            onChange={(e) => set({ metric: e.target.value })}
+          >
             {RULE_METRICS.map((m) => (
               <option key={m} value={m}>
                 {t(`metric_${m}`)}
@@ -305,7 +369,11 @@ export function RuleEditor({ value, onChange, disabled, label }: { value: Value;
         </label>
         <label>
           <span className="sr-only">{t("rule_operator")}</span>
-          <select value={String(rule.operator ?? "gte")} disabled={disabled} onChange={(e) => set({ operator: e.target.value })}>
+          <select
+            value={String(rule.operator ?? "gte")}
+            disabled={disabled}
+            onChange={(e) => set({ operator: e.target.value })}
+          >
             {RULE_OPERATORS.map((o) => (
               <option key={o} value={o}>
                 {t(`op_${o}`)}
@@ -342,7 +410,11 @@ function TriggerEditor({ spec, value, onChange, disabled }: FieldProps) {
       <div className="row" style={{ flexWrap: "wrap" }}>
         <label className="row small">
           {t("trigger_metric")}
-          <select value={String(trigger.metric ?? "")} disabled={disabled} onChange={(e) => set({ metric: e.target.value })}>
+          <select
+            value={String(trigger.metric ?? "")}
+            disabled={disabled}
+            onChange={(e) => set({ metric: e.target.value })}
+          >
             {["salt_g", "sugars_g", "fiber_g", "water_ml", "protein_g", "active_minutes"].map((m) => (
               <option key={m} value={m}>
                 {t(`metric_${m}`)}
@@ -350,17 +422,38 @@ function TriggerEditor({ spec, value, onChange, disabled }: FieldProps) {
             ))}
           </select>
         </label>
-        <select aria-label={t("rule_operator")} value={String(trigger.operator ?? "gte")} disabled={disabled} onChange={(e) => set({ operator: e.target.value })}>
+        <select
+          aria-label={t("rule_operator")}
+          value={String(trigger.operator ?? "gte")}
+          disabled={disabled}
+          onChange={(e) => set({ operator: e.target.value })}
+        >
           {RULE_OPERATORS.map((o) => (
             <option key={o} value={o}>
               {t(`op_${o}`)}
             </option>
           ))}
         </select>
-        <input aria-label={t("rule_threshold")} type="number" min={0} style={{ width: 100 }} disabled={disabled} value={typeof trigger.threshold === "number" ? trigger.threshold : ""} onChange={(e) => set({ threshold: Number(e.target.value) })} />
+        <input
+          aria-label={t("rule_threshold")}
+          type="number"
+          min={0}
+          style={{ width: 100 }}
+          disabled={disabled}
+          value={typeof trigger.threshold === "number" ? trigger.threshold : ""}
+          onChange={(e) => set({ threshold: Number(e.target.value) })}
+        />
         <label className="row small">
           {t("trigger_days")}
-          <input type="number" min={1} max={30} style={{ width: 80 }} disabled={disabled} value={typeof trigger.days === "number" ? trigger.days : ""} onChange={(e) => set({ days: Number(e.target.value) })} />
+          <input
+            type="number"
+            min={1}
+            max={30}
+            style={{ width: 80 }}
+            disabled={disabled}
+            value={typeof trigger.days === "number" ? trigger.days : ""}
+            onChange={(e) => set({ days: Number(e.target.value) })}
+          />
         </label>
       </div>
     </fieldset>
@@ -401,13 +494,30 @@ function ListEditor<T>({
           </div>
           {disabled ? null : (
             <div className="stack" style={{ gap: 4 }}>
-              <button type="button" className="icon-b" aria-label={t("move_up")} disabled={i === 0} onClick={() => move(i, i - 1)}>
+              <button
+                type="button"
+                className="icon-b"
+                aria-label={t("move_up")}
+                disabled={i === 0}
+                onClick={() => move(i, i - 1)}
+              >
                 <Icon name="chevU" />
               </button>
-              <button type="button" className="icon-b" aria-label={t("move_down")} disabled={i === items.length - 1} onClick={() => move(i, i + 1)}>
+              <button
+                type="button"
+                className="icon-b"
+                aria-label={t("move_down")}
+                disabled={i === items.length - 1}
+                onClick={() => move(i, i + 1)}
+              >
                 <Icon name="chevD" />
               </button>
-              <button type="button" className="icon-b" aria-label={t("remove")} onClick={() => onChange(items.filter((_, j) => j !== i))}>
+              <button
+                type="button"
+                className="icon-b"
+                aria-label={t("remove")}
+                onClick={() => onChange(items.filter((_, j) => j !== i))}
+              >
                 <Icon name="trash" />
               </button>
             </div>
@@ -415,7 +525,12 @@ function ListEditor<T>({
         </div>
       ))}
       {disabled ? null : (
-        <button type="button" className="btn ghost sm" onClick={() => onChange([...items, make()])} style={{ alignSelf: "flex-start" }}>
+        <button
+          type="button"
+          className="btn ghost sm"
+          onClick={() => onChange([...items, make()])}
+          style={{ alignSelf: "flex-start" }}
+        >
           <Icon name="plus" />
           {t("add")}
         </button>
@@ -436,11 +551,23 @@ function FoodLines({ spec, value, onChange, disabled }: FieldProps) {
       disabled={disabled}
       make={() => ({ food_id: "", grams: 100 })}
       render={(line, update) => (
-        <div className="grid g2">
-          <RefPicker type="foods" label={t("field_food")} value={line.food_id || null} disabled={disabled} onChange={(v) => update({ ...line, food_id: v ?? "" })} />
+        <div className="g2 grid">
+          <RefPicker
+            type="foods"
+            label={t("field_food")}
+            value={line.food_id || null}
+            disabled={disabled}
+            onChange={(v) => update({ ...line, food_id: v ?? "" })}
+          />
           <label className="f">
             <span className="label">{t("field_grams")}</span>
-            <input type="number" min={0} disabled={disabled} value={Number(line.grams ?? 0)} onChange={(e) => update({ ...line, grams: Number(e.target.value) })} />
+            <input
+              type="number"
+              min={0}
+              disabled={disabled}
+              value={Number(line.grams ?? 0)}
+              onChange={(e) => update({ ...line, grams: Number(e.target.value) })}
+            />
           </label>
         </div>
       )}
@@ -458,7 +585,13 @@ function StepsField({ spec, value, onChange, locale, disabled }: FieldProps) {
       disabled={disabled}
       make={() => ({ text: { fr: "" } })}
       render={(step, update) => (
-        <I18nField spec={{ name: "step_text", kind: "i18n", long: true }} locale={locale} disabled={disabled} value={step.text} onChange={(v) => update({ ...step, text: v })} />
+        <I18nField
+          spec={{ name: "step_text", kind: "i18n", long: true }}
+          locale={locale}
+          disabled={disabled}
+          value={step.text}
+          onChange={(v) => update({ ...step, text: v })}
+        />
       )}
     />
   );
@@ -476,26 +609,58 @@ function WorkoutSteps({ spec, value, onChange, disabled }: FieldProps) {
       make={() => ({ exercise_id: "", mode: "time", duration_s: 40, rest_s: 20 })}
       render={(step, update) => (
         <div className="stack">
-          <RefPicker type="exercises" label={t("field_exercise")} value={step.exercise_id || null} disabled={disabled} onChange={(v) => update({ ...step, exercise_id: v ?? "" })} />
+          <RefPicker
+            type="exercises"
+            label={t("field_exercise")}
+            value={step.exercise_id || null}
+            disabled={disabled}
+            onChange={(v) => update({ ...step, exercise_id: v ?? "" })}
+          />
           <div className="row" style={{ flexWrap: "wrap" }}>
-            <select aria-label={t("field_mode")} value={String(step.mode)} disabled={disabled} onChange={(e) => update({ ...step, mode: e.target.value })}>
+            <select
+              aria-label={t("field_mode")}
+              value={String(step.mode)}
+              disabled={disabled}
+              onChange={(e) => update({ ...step, mode: e.target.value })}
+            >
               <option value="time">{t("opt_time")}</option>
               <option value="reps">{t("opt_reps")}</option>
             </select>
             {step.mode === "reps" ? (
               <label className="row small">
                 {t("field_reps")}
-                <input type="number" min={1} style={{ width: 80 }} disabled={disabled} value={Number(step.reps ?? 10)} onChange={(e) => update({ ...step, reps: Number(e.target.value) })} />
+                <input
+                  type="number"
+                  min={1}
+                  style={{ width: 80 }}
+                  disabled={disabled}
+                  value={Number(step.reps ?? 10)}
+                  onChange={(e) => update({ ...step, reps: Number(e.target.value) })}
+                />
               </label>
             ) : (
               <label className="row small">
                 {t("field_duration_s")}
-                <input type="number" min={5} style={{ width: 80 }} disabled={disabled} value={Number(step.duration_s ?? 40)} onChange={(e) => update({ ...step, duration_s: Number(e.target.value) })} />
+                <input
+                  type="number"
+                  min={5}
+                  style={{ width: 80 }}
+                  disabled={disabled}
+                  value={Number(step.duration_s ?? 40)}
+                  onChange={(e) => update({ ...step, duration_s: Number(e.target.value) })}
+                />
               </label>
             )}
             <label className="row small">
               {t("field_rest_s")}
-              <input type="number" min={0} style={{ width: 80 }} disabled={disabled} value={Number(step.rest_s ?? 0)} onChange={(e) => update({ ...step, rest_s: Number(e.target.value) })} />
+              <input
+                type="number"
+                min={0}
+                style={{ width: 80 }}
+                disabled={disabled}
+                value={Number(step.rest_s ?? 0)}
+                onChange={(e) => update({ ...step, rest_s: Number(e.target.value) })}
+              />
             </label>
           </div>
         </div>
@@ -519,9 +684,28 @@ function ProgramDays({ spec, value, onChange, locale, disabled }: FieldProps) {
       render={(day, update, i) => (
         <div className="stack">
           <b>{t("day_n", { n: i + 1 })}</b>
-          <I18nField spec={{ name: "tip", kind: "i18n", long: true }} locale={locale} disabled={disabled} value={day.tip} onChange={(v) => update({ ...day, tip: v })} />
-          <RefPicker type="workouts" label={t("field_workout_id")} value={day.workout_id ?? null} disabled={disabled} onChange={(v) => update({ ...day, workout_id: v })} />
-          <RefPicker type="recipes" multiple label={t("field_recipe_ids")} value={day.recipe_ids} disabled={disabled} onChange={(v) => update({ ...day, recipe_ids: v })} />
+          <I18nField
+            spec={{ name: "tip", kind: "i18n", long: true }}
+            locale={locale}
+            disabled={disabled}
+            value={day.tip}
+            onChange={(v) => update({ ...day, tip: v })}
+          />
+          <RefPicker
+            type="workouts"
+            label={t("field_workout_id")}
+            value={day.workout_id ?? null}
+            disabled={disabled}
+            onChange={(v) => update({ ...day, workout_id: v })}
+          />
+          <RefPicker
+            type="recipes"
+            multiple
+            label={t("field_recipe_ids")}
+            value={day.recipe_ids}
+            disabled={disabled}
+            onChange={(v) => update({ ...day, recipe_ids: v })}
+          />
           <ListEditor<Obj>
             label={t("field_tasks")}
             items={asList<Obj>(day.tasks)}
@@ -530,11 +714,33 @@ function ProgramDays({ spec, value, onChange, locale, disabled }: FieldProps) {
             make={() => ({ label: { fr: "" }, rule: null })}
             render={(task, updateTask) => (
               <div className="stack">
-                <I18nField spec={{ name: "task_label", kind: "i18n" }} locale={locale} disabled={disabled} value={task.label} onChange={(v) => updateTask({ ...task, label: v })} />
+                <I18nField
+                  spec={{ name: "task_label", kind: "i18n" }}
+                  locale={locale}
+                  disabled={disabled}
+                  value={task.label}
+                  onChange={(v) => updateTask({ ...task, label: v })}
+                />
                 {task.rule ? (
-                  <RuleEditor label={t("field_rule")} value={task.rule} disabled={disabled} onChange={(rule) => updateTask({ ...task, rule })} />
+                  <RuleEditor
+                    label={t("field_rule")}
+                    value={task.rule}
+                    disabled={disabled}
+                    onChange={(rule) => updateTask({ ...task, rule })}
+                  />
                 ) : (
-                  <button type="button" className="btn ghost sm" disabled={disabled} onClick={() => updateTask({ ...task, rule: { metric: "meals_count", operator: "gte", threshold: 3, period: "day" } })} style={{ alignSelf: "flex-start" }}>
+                  <button
+                    type="button"
+                    className="btn ghost sm"
+                    disabled={disabled}
+                    onClick={() =>
+                      updateTask({
+                        ...task,
+                        rule: { metric: "meals_count", operator: "gte", threshold: 3, period: "day" },
+                      })
+                    }
+                    style={{ alignSelf: "flex-start" }}
+                  >
                     {t("add_rule")}
                   </button>
                 )}
@@ -569,7 +775,16 @@ export function Field(props: FieldProps & { type: ContentType }) {
     case "json":
       return <JsonField {...props} />;
     case "ref":
-      return <RefPicker type={spec.type} multiple={spec.multiple} label={label} value={props.value} onChange={props.onChange} disabled={props.disabled} />;
+      return (
+        <RefPicker
+          type={spec.type}
+          multiple={spec.multiple}
+          label={label}
+          value={props.value}
+          onChange={props.onChange}
+          disabled={props.disabled}
+        />
+      );
     case "rule":
       return <RuleEditor label={label} value={props.value} onChange={props.onChange} disabled={props.disabled} />;
     case "trigger":
@@ -584,8 +799,24 @@ export function Field(props: FieldProps & { type: ContentType }) {
     case "program_days":
       return <ProgramDays {...props} />;
     case "media":
-      return <MediaField label={label} media={spec.media} value={props.value} onChange={props.onChange} disabled={props.disabled} />;
+      return (
+        <MediaField
+          label={label}
+          media={spec.media}
+          value={props.value}
+          onChange={props.onChange}
+          disabled={props.disabled}
+        />
+      );
     case "subtitles":
-      return <SubtitlesField label={label} value={props.value} onChange={props.onChange} disabled={props.disabled} locales={LOCALES} />;
+      return (
+        <SubtitlesField
+          label={label}
+          value={props.value}
+          onChange={props.onChange}
+          disabled={props.disabled}
+          locales={LOCALES}
+        />
+      );
   }
 }

@@ -17,9 +17,7 @@ export type ActionProblem = {
 };
 
 export type ActionResult<T> =
-  | { ok: true; data: T }
-  | { ok: true; pending: ApprovalRequest }
-  | { ok: false; problem: ActionProblem };
+  { ok: true; data: T } | { ok: true; pending: ApprovalRequest } | { ok: false; problem: ActionProblem };
 
 export function isPending<T>(r: ActionResult<T>): r is { ok: true; pending: ApprovalRequest } {
   return r.ok && "pending" in r;

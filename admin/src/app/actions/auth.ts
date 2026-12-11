@@ -64,7 +64,9 @@ export async function forgotPassword(raw: unknown): Promise<ActionResult<null>> 
   if (!parsed.ok) return parsed;
   const result = await source.auth.forgotPassword(parsed.data.email, await requestContext());
   // Réponse identique que le compte existe ou non (pas d'énumération).
-  return result.ok || result.problem.status !== 429 ? { ok: true, data: null } : { ok: false, problem: toActionProblem(result.problem) };
+  return result.ok || result.problem.status !== 429
+    ? { ok: true, data: null }
+    : { ok: false, problem: toActionProblem(result.problem) };
 }
 
 export type Enrollment = { qrSvg: string; secret: string; recoveryCodes: string[] };
@@ -128,7 +130,9 @@ export async function switchDemoAccount(raw: unknown): Promise<ActionResult<null
   if (!login.ok) return { ok: false, problem: toActionProblem(login.problem) };
   const store = await cookies();
   const tokens =
-    login.data.kind === "session" ? login.data.tokens : await source.auth.verifyMfa(login.data.mfaToken, DEMO_CODE_HINT, ctx).then((r) => (r.ok ? r.data : null));
+    login.data.kind === "session"
+      ? login.data.tokens
+      : await source.auth.verifyMfa(login.data.mfaToken, DEMO_CODE_HINT, ctx).then((r) => (r.ok ? r.data : null));
   if (!tokens) return { ok: false, problem: { status: 401, code: "invalid_credentials" } };
   await writeSession(store, tokens);
   redirect(login.data.kind === "session" ? "/enroll" : safeNextPath(parsed.data.next));

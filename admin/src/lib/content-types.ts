@@ -22,7 +22,12 @@ export const CONTENT_TYPES = [
   "cities",
 ] as const satisfies readonly ContentType[];
 
-export const CONTENT_STATUSES = ["draft", "review", "published", "archived"] as const satisfies readonly ContentStatus[];
+export const CONTENT_STATUSES = [
+  "draft",
+  "review",
+  "published",
+  "archived",
+] as const satisfies readonly ContentStatus[];
 
 export function isContentType(value: unknown): value is ContentType {
   return typeof value === "string" && (CONTENT_TYPES as readonly string[]).includes(value);

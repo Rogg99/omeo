@@ -49,7 +49,10 @@ export function StepUpProvider({ children }: { children: ReactNode }) {
     const result = await stepUp({ code, csrf });
     setBusy(false);
     if (result.ok) settle(true);
-    else setError(t(result.problem.detail === "invalid_mfa_code" ? "errors.invalid_mfa_code" : "errors.invalid_credentials"));
+    else
+      setError(
+        t(result.problem.detail === "invalid_mfa_code" ? "errors.invalid_mfa_code" : "errors.invalid_credentials"),
+      );
   }
 
   return (

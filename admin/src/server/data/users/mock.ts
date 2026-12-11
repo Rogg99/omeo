@@ -34,7 +34,9 @@ export const usersMock: UsersRepository = {
   revealHealth: (id, reason, ctx) =>
     run(ctx, { permission: "users.view_health", stepUp: true }, ({ staff }) => {
       if (reason.trim().length < 5) {
-        return problem(422, "validation_error", { errors: { reason: [{ code: "min_length", message: "5 caractères minimum" }] } });
+        return problem(422, "validation_error", {
+          errors: { reason: [{ code: "min_length", message: "5 caractères minimum" }] },
+        });
       }
       const user = find(id);
       if (!user) return problem(404, "not_found");
@@ -49,7 +51,11 @@ export const usersMock: UsersRepository = {
       ({ staff }) => {
         const user = find(id);
         if (!user) return problem(404, "not_found");
-        const before = { status: user.status, tier: user.tier, trial_days_left: user.subscription?.trial_days_left ?? null };
+        const before = {
+          status: user.status,
+          tier: user.tier,
+          trial_days_left: user.subscription?.trial_days_left ?? null,
+        };
         switch (input.action) {
           case "suspend":
             if (user.status === "suspended") return problem(409, "conflict");
@@ -73,7 +79,8 @@ export const usersMock: UsersRepository = {
             const days = input.days ?? 0;
             if (days < 1) return problem(422, "validation_error");
             user.tier = "plus";
-            if (user.subscription) user.subscription.granted_days_left = (user.subscription.granted_days_left ?? 0) + days;
+            if (user.subscription)
+              user.subscription.granted_days_left = (user.subscription.granted_days_left ?? 0) + days;
             break;
           }
           case "reset_quota":

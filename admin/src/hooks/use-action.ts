@@ -44,7 +44,9 @@ export function useAction<I extends object, T>(action: (input: I & { csrf: strin
           result = await action({ ...input, csrf });
         }
         if (isPending(result)) {
-          toast(t("admin.approval.pending"), { description: t("admin.approval.pending_detail", { summary: result.pending.summary }) });
+          toast(t("admin.approval.pending"), {
+            description: t("admin.approval.pending_detail", { summary: result.pending.summary }),
+          });
           router.refresh();
         } else if (result.ok) {
           if (options.success) toast(options.success, { tone: "success", undo: options.undo });
@@ -59,7 +61,11 @@ export function useAction<I extends object, T>(action: (input: I & { csrf: strin
           } else if (code === PROBLEM.conflict && options.handleConflict) {
             // Conflit géré par l'appelant (rechargement ou fusion).
           } else {
-            const key = t.has(`errors.${code}`) ? `errors.${code}` : status >= 500 ? "errors.server_error" : "errors.forbidden";
+            const key = t.has(`errors.${code}`)
+              ? `errors.${code}`
+              : status >= 500
+                ? "errors.server_error"
+                : "errors.forbidden";
             toast(t(key), { tone: "error" });
           }
         }

@@ -9,8 +9,34 @@ import type { TicketSeed } from "@/server/mock/fixtures/support";
 import type { SupportRepository, TicketDetail, TicketRow } from ".";
 
 function row(t: TicketSeed): TicketRow {
-  const { id, number, subject, category, status, has_unread_reply, updated_at, email, assignee, priority, channel, created_at } = t;
-  return { id, number, subject, category, status, has_unread_reply, updated_at, email, assignee, priority, channel, created_at };
+  const {
+    id,
+    number,
+    subject,
+    category,
+    status,
+    has_unread_reply,
+    updated_at,
+    email,
+    assignee,
+    priority,
+    channel,
+    created_at,
+  } = t;
+  return {
+    id,
+    number,
+    subject,
+    category,
+    status,
+    has_unread_reply,
+    updated_at,
+    email,
+    assignee,
+    priority,
+    channel,
+    created_at,
+  };
 }
 
 function detail(t: TicketSeed): TicketDetail {
@@ -28,7 +54,13 @@ export const supportMock: SupportRepository = {
         .tickets.filter((t) => !query.status || t.status === query.status)
         .filter((t) => !query.category || t.category === query.category)
         .filter((t) =>
-          !query.assignee ? true : query.assignee === "me" ? t.assignee === me : query.assignee === "none" ? !t.assignee : t.assignee === query.assignee,
+          !query.assignee
+            ? true
+            : query.assignee === "me"
+              ? t.assignee === me
+              : query.assignee === "none"
+                ? !t.assignee
+                : t.assignee === query.assignee,
         )
         .filter((t) => matches(query.q, t.subject, t.email, t.number))
         .sort((a, b) => b.updated_at.localeCompare(a.updated_at))
@@ -54,7 +86,11 @@ export const supportMock: SupportRepository = {
         t.assignee = input.assignee_id ? (store().staff.find((s) => s.id === input.assignee_id)?.name ?? null) : null;
       }
       t.updated_at = new Date().toISOString();
-      audit(staff, "support.update", { type: "ticket", id }, before, { status: t.status, assignee: t.assignee, priority: t.priority });
+      audit(staff, "support.update", { type: "ticket", id }, before, {
+        status: t.status,
+        assignee: t.assignee,
+        priority: t.priority,
+      });
       return detail(t);
     }),
 

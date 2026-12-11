@@ -19,10 +19,16 @@ export const approvalsMock: ApprovalsRepository = {
       const toDecide = query.status === "pending" || !query.status ? pendingFor(staff) : [];
       const decidable = new Set(pendingFor(staff).map((a) => a.id));
       const domainHistory = store().approvals.filter(
-        (a) => a.status !== "pending" && store().approvalAuthors.get(a.id) !== staff.id && (decidable.has(a.id) || a.decided_by === staff.name),
+        (a) =>
+          a.status !== "pending" &&
+          store().approvalAuthors.get(a.id) !== staff.id &&
+          (decidable.has(a.id) || a.decided_by === staff.name),
       );
       const base = query.mine ? mine : query.status && query.status !== "pending" ? domainHistory : toDecide;
-      return paginate(base.filter((a) => !query.status || a.status === query.status), query);
+      return paginate(
+        base.filter((a) => !query.status || a.status === query.status),
+        query,
+      );
     }),
 
   decide: (id, input, ctx) =>
@@ -40,7 +46,13 @@ export const approvalsMock: ApprovalsRepository = {
       approval.decided_at = new Date().toISOString();
       if (input.decision === "approve") store().approvalActions.get(id)?.();
       store().approvalActions.delete(id);
-      audit(staff, `approvals.${input.decision}`, { type: "approval", id }, { status: "pending" }, { status: approval.status, comment: input.comment ?? null });
+      audit(
+        staff,
+        `approvals.${input.decision}`,
+        { type: "approval", id },
+        { status: "pending" },
+        { status: approval.status, comment: input.comment ?? null },
+      );
       return approval;
     }),
 

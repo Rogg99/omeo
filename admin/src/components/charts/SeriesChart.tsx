@@ -36,7 +36,12 @@ export function SeriesChart({ points, label }: { points: Point[]; label: string 
             />
             <Tooltip
               cursor={{ stroke: "var(--line-strong)" }}
-              contentStyle={{ background: "var(--bg-elev)", border: "1px solid var(--line)", borderRadius: 10, color: "var(--text)" }}
+              contentStyle={{
+                background: "var(--bg-elev)",
+                border: "1px solid var(--line)",
+                borderRadius: 10,
+                color: "var(--text)",
+              }}
               labelFormatter={(d) => formatDate(String(d))}
               formatter={(v) => [formatNumber(Number(v)), label]}
             />

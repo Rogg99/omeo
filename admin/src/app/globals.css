@@ -842,7 +842,9 @@ th.num {
   font-weight: 500;
 }
 .diff {
-  font: 12.5px/1.6 ui-monospace, monospace;
+  font:
+    12.5px/1.6 ui-monospace,
+    monospace;
   border-radius: 10px;
   padding: 10px 12px;
   background: var(--bg-elev);

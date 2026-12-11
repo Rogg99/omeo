@@ -7,7 +7,11 @@ import { store } from "@/server/mock/state";
 
 import type { BillingRepository, PaymentRow } from ".";
 
-const usd = (cents: number) => ({ amount_cents: cents, currency: "USD" as const, formatted: `$${(cents / 100).toFixed(2)}` });
+const usd = (cents: number) => ({
+  amount_cents: cents,
+  currency: "USD" as const,
+  formatted: `$${(cents / 100).toFixed(2)}`,
+});
 
 function doRefund(p: PaymentRow, cents: number) {
   p.refunded = usd((p.refunded?.amount_cents ?? 0) + cents);
@@ -25,7 +29,13 @@ export const billingMock: BillingRepository = {
       const next = { ...current, ...plan, code };
       const apply = () => {
         Object.assign(current, next);
-        audit(staff, "billing.plans_edit", { type: "plan", id: code }, { price_cents: current.price_cents }, { price_cents: next.price_cents });
+        audit(
+          staff,
+          "billing.plans_edit",
+          { type: "plan", id: code },
+          { price_cents: current.price_cents },
+          { price_cents: next.price_cents },
+        );
       };
       if (!fourEyesEnabled("finance")) {
         apply();
@@ -62,7 +72,15 @@ export const billingMock: BillingRepository = {
       }
       const approval = requestApproval(
         staff,
-        { kind: "quota_update", domain: "finance", summary: "Modifier les quotas", target_type: "quotas", target_id: "all", diff: { before, after: rules }, reason: null },
+        {
+          kind: "quota_update",
+          domain: "finance",
+          summary: "Modifier les quotas",
+          target_type: "quotas",
+          target_id: "all",
+          diff: { before, after: rules },
+          reason: null,
+        },
         apply,
       );
       return "code" in approval ? approval : { status: "pending" as const, approval };
@@ -100,15 +118,25 @@ export const billingMock: BillingRepository = {
       const remaining = p.amount.amount_cents - (p.refunded?.amount_cents ?? 0);
       const cents = input.amount_cents ?? remaining;
       if (cents > remaining) {
-        return problem(422, "validation_error", { errors: { amount_cents: [{ code: "max", message: "Supérieur au montant restant" }] } });
+        return problem(422, "validation_error", {
+          errors: { amount_cents: [{ code: "max", message: "Supérieur au montant restant" }] },
+        });
       }
       const full = cents === remaining;
       if (full && input.confirm?.trim().toLowerCase() !== p.user_email?.toLowerCase()) {
-        return problem(422, "validation_error", { errors: { confirm: [{ code: "mismatch", message: "Email de confirmation incorrect" }] } });
+        return problem(422, "validation_error", {
+          errors: { confirm: [{ code: "mismatch", message: "Email de confirmation incorrect" }] },
+        });
       }
       const apply = () => {
         doRefund(p, cents);
-        audit(staff, "billing.refund", { type: "payment", id }, { refunded: null }, { amount_cents: cents, reason: input.reason });
+        audit(
+          staff,
+          "billing.refund",
+          { type: "payment", id },
+          { refunded: null },
+          { amount_cents: cents, reason: input.reason },
+        );
       };
       const threshold = (store().settings.billing?.refund_approval_threshold_usd ?? 50) * 100;
       if (cents > threshold && fourEyesEnabled("finance")) {
@@ -136,7 +164,9 @@ export const billingMock: BillingRepository = {
   createPromo: (input, ctx) =>
     run(ctx, { permission: "billing.promo_manage" }, ({ staff }) => {
       if (store().promos.some((p) => p.code === input.code)) {
-        return problem(422, "validation_error", { errors: { code: [{ code: "unique", message: "Code déjà utilisé" }] } });
+        return problem(422, "validation_error", {
+          errors: { code: [{ code: "unique", message: "Code déjà utilisé" }] },
+        });
       }
       const promo = { ...input, id: randomUUID(), redeemed_count: 0, active: input.active ?? true };
       store().promos.unshift(promo);

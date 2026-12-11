@@ -12,9 +12,18 @@ import type { Locale } from "@/lib/locales";
  * Téléversement direct vers l'URL présignée renvoyée par POST /admin/media : le fichier ne passe
  * pas par le serveur de l'admin. Progression (XHR), aperçu local, identifiant enregistré dans le contenu.
  */
-const ACCEPT = { image: "image/jpeg,image/png,image/webp", video: "video/mp4,video/webm,video/quicktime", subtitles: "text/vtt" } as const;
+const ACCEPT = {
+  image: "image/jpeg,image/png,image/webp",
+  video: "video/mp4,video/webm,video/quicktime",
+  subtitles: "text/vtt",
+} as const;
 
-function put(url: string, file: File, headers: Record<string, string>, onProgress: (ratio: number) => void): Promise<boolean> {
+function put(
+  url: string,
+  file: File,
+  headers: Record<string, string>,
+  onProgress: (ratio: number) => void,
+): Promise<boolean> {
   return new Promise((resolve) => {
     const xhr = new XMLHttpRequest();
     xhr.open("PUT", url);
@@ -43,7 +52,19 @@ function useUploader(kind: keyof typeof ACCEPT) {
   return { upload, progress, failed };
 }
 
-export function MediaField({ label, media, value, onChange, disabled }: { label: string; media: "image" | "video"; value: unknown; onChange: (v: unknown) => void; disabled?: boolean }) {
+export function MediaField({
+  label,
+  media,
+  value,
+  onChange,
+  disabled,
+}: {
+  label: string;
+  media: "image" | "video";
+  value: unknown;
+  onChange: (v: unknown) => void;
+  disabled?: boolean;
+}) {
   const t = useTranslations("admin.content");
   const id = useId();
   const { upload, progress, failed } = useUploader(media);
@@ -52,8 +73,24 @@ export function MediaField({ label, media, value, onChange, disabled }: { label:
   return (
     <div className="f">
       <label htmlFor={id}>{label}</label>
-      {preview ? media === "image" ? <Image src={preview} alt="" width={160} height={120} className="thumb" style={{ width: 160, height: 120 }} unoptimized /> : <video src={preview} controls style={{ maxWidth: 320 }} /> : null}
-      {typeof value === "string" && value ? <span className="faint small">{t("media_attached", { id: value.slice(0, 8) })}</span> : null}
+      {preview ? (
+        media === "image" ? (
+          <Image
+            src={preview}
+            alt=""
+            width={160}
+            height={120}
+            className="thumb"
+            style={{ width: 160, height: 120 }}
+            unoptimized
+          />
+        ) : (
+          <video src={preview} controls style={{ maxWidth: 320 }} />
+        )
+      ) : null}
+      {typeof value === "string" && value ? (
+        <span className="faint small">{t("media_attached", { id: value.slice(0, 8) })}</span>
+      ) : null}
       <input
         id={id}
         type="file"
@@ -78,14 +115,26 @@ export function MediaField({ label, media, value, onChange, disabled }: { label:
 }
 
 /** Sous-titres VTT, un fichier par langue (exercices vidéo). */
-export function SubtitlesField({ label, value, onChange, disabled, locales }: { label: string; value: unknown; onChange: (v: unknown) => void; disabled?: boolean; locales: readonly Locale[] }) {
+export function SubtitlesField({
+  label,
+  value,
+  onChange,
+  disabled,
+  locales,
+}: {
+  label: string;
+  value: unknown;
+  onChange: (v: unknown) => void;
+  disabled?: boolean;
+  locales: readonly Locale[];
+}) {
   const t = useTranslations("admin.content");
   const { upload, progress } = useUploader("subtitles");
   const map = (value && typeof value === "object" ? value : {}) as Record<string, string>;
   return (
     <fieldset className="f" style={{ border: 0, padding: 0, margin: 0 }}>
       <legend className="label">{label}</legend>
-      <div className="grid g4">
+      <div className="g4 grid">
         {locales.map((l) => (
           <label key={l} className="f small">
             <span className="row">

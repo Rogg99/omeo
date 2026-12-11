@@ -39,7 +39,17 @@ function changedKeys(local: Data, base: Data): string[] {
   return Object.keys(local).filter((k) => JSON.stringify(local[k]) !== JSON.stringify(base[k]));
 }
 
-export function ContentEditor({ type, initial, initialData, revisions = [] }: { type: ContentType; initial: Item | null; initialData: Data; revisions?: Revision[] }) {
+export function ContentEditor({
+  type,
+  initial,
+  initialData,
+  revisions = [],
+}: {
+  type: ContentType;
+  initial: Item | null;
+  initialData: Data;
+  revisions?: Revision[];
+}) {
   const t = useTranslations("admin.content");
   const tc = useTranslations("common.action");
   const router = useRouter();
@@ -60,7 +70,10 @@ export function ContentEditor({ type, initial, initialData, revisions = [] }: { 
   const dirty = JSON.stringify(data) !== JSON.stringify(initialData);
   const missingCount = useMemo(() => {
     const values = i18nValues(data);
-    return Object.fromEntries(LOCALES.map((l) => [l, values.filter((v) => !v[l]?.trim()).length])) as Record<Locale, number>;
+    return Object.fromEntries(LOCALES.map((l) => [l, values.filter((v) => !v[l]?.trim()).length])) as Record<
+      Locale,
+      number
+    >;
   }, [data]);
 
   function validate(): boolean {
@@ -68,10 +81,16 @@ export function ContentEditor({ type, initial, initialData, revisions = [] }: { 
     for (const f of fields) {
       const v = data[f.name];
       if (f.required && f.kind === "i18n" && !(isI18n(v) && v.fr?.trim())) next[f.name] = t("required_fr");
-      else if (f.required && (v === undefined || v === null || v === "" || (Array.isArray(v) && v.length === 0))) next[f.name] = t("required");
-      else if (f.kind === "number" && typeof v === "number" && ((f.min !== undefined && v < f.min) || (f.max !== undefined && v > f.max))) {
+      else if (f.required && (v === undefined || v === null || v === "" || (Array.isArray(v) && v.length === 0)))
+        next[f.name] = t("required");
+      else if (
+        f.kind === "number" &&
+        typeof v === "number" &&
+        ((f.min !== undefined && v < f.min) || (f.max !== undefined && v > f.max))
+      ) {
         next[f.name] = t("range", { min: f.min ?? "—", max: f.max ?? "—" });
-      } else if (f.kind === "text" && f.pattern && typeof v === "string" && v && !new RegExp(f.pattern).test(v)) next[f.name] = t("format");
+      } else if (f.kind === "text" && f.pattern && typeof v === "string" && v && !new RegExp(f.pattern).test(v))
+        next[f.name] = t("format");
     }
     setErrors(next);
     if (Object.keys(next).length) setLocale(REFERENCE_LOCALE);
@@ -80,11 +99,19 @@ export function ContentEditor({ type, initial, initialData, revisions = [] }: { 
 
   async function onSave() {
     if (!validate()) return;
-    const result = await save.run({ type, id: initial?.id, version: initial ? (conflict?.version ?? initial.version) : undefined, data }, { handleConflict: true, handleValidation: true, success: t("saved") });
+    const result = await save.run(
+      { type, id: initial?.id, version: initial ? (conflict?.version ?? initial.version) : undefined, data },
+      { handleConflict: true, handleValidation: true, success: t("saved") },
+    );
     if (!result.ok) {
       const current = result.problem.meta?.current as Item | undefined;
       if (result.problem.code === PROBLEM.conflict && current) setConflict(current);
-      if (result.problem.errors) setErrors(Object.fromEntries(Object.entries(result.problem.errors).map(([k, v]) => [k.replace(/^data\./, ""), v.join(" ")])));
+      if (result.problem.errors)
+        setErrors(
+          Object.fromEntries(
+            Object.entries(result.problem.errors).map(([k, v]) => [k.replace(/^data\./, ""), v.join(" ")]),
+          ),
+        );
       return;
     }
     setConflict(null);
@@ -128,7 +155,10 @@ export function ContentEditor({ type, initial, initialData, revisions = [] }: { 
       {
         success: t(`moved_${to}`),
         // Archiver se défait en repassant en brouillon (seule transition permise depuis « archivé »).
-        undo: to === "archived" ? { label: t("undo"), run: () => void move.run({ type, id: initial.id, to: "draft" }) } : undefined,
+        undo:
+          to === "archived"
+            ? { label: t("undo"), run: () => void move.run({ type, id: initial.id, to: "draft" }) }
+            : undefined,
       },
     );
     return result.ok || isPending(result);
@@ -141,7 +171,7 @@ export function ContentEditor({ type, initial, initialData, revisions = [] }: { 
   const title = data.name ?? data.common_name ?? data.title ?? data.question;
 
   return (
-    <div className="grid g-21">
+    <div className="g-21 grid">
       <div className="stack">
         <div className="card stack">
           <div className="row" style={{ flexWrap: "wrap", justifyContent: "space-between" }}>
@@ -157,7 +187,11 @@ export function ContentEditor({ type, initial, initialData, revisions = [] }: { 
                   title={missingCount[l] ? t("missing_n", { count: missingCount[l] }) : t("translations_complete")}
                 >
                   {l.toUpperCase()}
-                  {missingCount[l] ? <span className="tag orange">{missingCount[l]}</span> : <Icon name="check" size={14} />}
+                  {missingCount[l] ? (
+                    <span className="tag orange">{missingCount[l]}</span>
+                  ) : (
+                    <Icon name="check" size={14} />
+                  )}
                 </button>
               ))}
             </div>
@@ -168,7 +202,9 @@ export function ContentEditor({ type, initial, initialData, revisions = [] }: { 
               </button>
             ) : null}
           </div>
-          {dirty && initial && can("content.translate") ? <p className="faint small">{t("save_before_translate")}</p> : null}
+          {dirty && initial && can("content.translate") ? (
+            <p className="faint small">{t("save_before_translate")}</p>
+          ) : null}
           <div role="tabpanel" className="stack" lang={locale} dir={direction(locale)}>
             {fields.map((spec) => (
               <Field
@@ -189,7 +225,12 @@ export function ContentEditor({ type, initial, initialData, revisions = [] }: { 
       <aside className="stack">
         {editable ? (
           <section className="card stack">
-            <button type="button" className="btn primary" onClick={onSave} disabled={save.busy || (!dirty && Boolean(initial))}>
+            <button
+              type="button"
+              className="btn primary"
+              onClick={onSave}
+              disabled={save.busy || (!dirty && Boolean(initial))}
+            >
               <Icon name="check" />
               {tc("save")}
             </button>
@@ -225,7 +266,11 @@ export function ContentEditor({ type, initial, initialData, revisions = [] }: { 
                   return (
                     <ConfirmDialog
                       key={to}
-                      trigger={<button type="button" className="btn primary">{t("action_published")}</button>}
+                      trigger={
+                        <button type="button" className="btn primary">
+                          {t("action_published")}
+                        </button>
+                      }
                       title={t("publish_own_title")}
                       description={t("publish_own_body")}
                       confirmLabel={t("action_published")}
@@ -250,7 +295,13 @@ export function ContentEditor({ type, initial, initialData, revisions = [] }: { 
               }
               if (!can("content.edit") && to !== "published") return null;
               return (
-                <button key={to} type="button" className={`btn ${to === "published" ? "primary" : "ghost"}`} disabled={move.busy || dirty} onClick={() => void onTransition(to)}>
+                <button
+                  key={to}
+                  type="button"
+                  className={`btn ${to === "published" ? "primary" : "ghost"}`}
+                  disabled={move.busy || dirty}
+                  onClick={() => void onTransition(to)}
+                >
                   {t(`action_${to}`)}
                 </button>
               );
@@ -263,7 +314,12 @@ export function ContentEditor({ type, initial, initialData, revisions = [] }: { 
           <section className="card stack" aria-labelledby="computed">
             <h3 id="computed">{t("computed")}</h3>
             <dl className="kv">
-              {Object.entries((initial.computed.per_serving ?? initial.computed.per_portion ?? initial.computed) as Record<string, unknown>).map(([k, v]) => (
+              {Object.entries(
+                (initial.computed.per_serving ?? initial.computed.per_portion ?? initial.computed) as Record<
+                  string,
+                  unknown
+                >,
+              ).map(([k, v]) => (
                 <div key={k} style={{ display: "contents" }}>
                   <dt>{t.has(`field_${k}`) ? t(`field_${k}`) : k}</dt>
                   <dd className="num">{String(v)}</dd>
@@ -277,7 +333,7 @@ export function ContentEditor({ type, initial, initialData, revisions = [] }: { 
         <section className="card stack" aria-labelledby="preview">
           <h3 id="preview">{t("preview", { locale: locale.toUpperCase() })}</h3>
           <div lang={locale} dir={direction(locale)} className="note lock" style={{ display: "block" }}>
-            <b>{isI18n(title) ? (title[locale] || title.fr) : "—"}</b>
+            <b>{isI18n(title) ? title[locale] || title.fr : "—"}</b>
           </div>
         </section>
 
@@ -302,12 +358,21 @@ export function ContentEditor({ type, initial, initialData, revisions = [] }: { 
             <Dialog.Title asChild>
               <h2>{t("conflict_title")}</h2>
             </Dialog.Title>
-            <Dialog.Description className="muted">{t("conflict_body", { by: conflict?.updated_by ?? "—" })}</Dialog.Description>
+            <Dialog.Description className="muted">
+              {t("conflict_body", { by: conflict?.updated_by ?? "—" })}
+            </Dialog.Description>
             <div className="foot">
               <button type="button" className="btn ghost" onClick={() => router.refresh()}>
                 {t("conflict_reload")}
               </button>
-              <button type="button" className="btn primary" onClick={() => { merge(); void onSave(); }}>
+              <button
+                type="button"
+                className="btn primary"
+                onClick={() => {
+                  merge();
+                  void onSave();
+                }}
+              >
                 {t("conflict_merge")}
               </button>
             </div>
@@ -326,7 +391,11 @@ export function ContentEditor({ type, initial, initialData, revisions = [] }: { 
             {Object.entries(proposals ?? {}).map(([key, text]) => (
               <label key={key} className="card stack" style={{ padding: 12 }}>
                 <span className="row">
-                  <input type="checkbox" checked={accepted[key] ?? false} onChange={(e) => setAccepted((a) => ({ ...a, [key]: e.target.checked }))} />
+                  <input
+                    type="checkbox"
+                    checked={accepted[key] ?? false}
+                    onChange={(e) => setAccepted((a) => ({ ...a, [key]: e.target.checked }))}
+                  />
                   <b>{t.has(`field_${key}`) ? t(`field_${key}`) : key}</b>
                 </span>
                 {Object.entries(text).map(([l, v]) => (

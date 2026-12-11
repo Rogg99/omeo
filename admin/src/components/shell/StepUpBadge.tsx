@@ -21,7 +21,10 @@ export function StepUpBadge() {
   const minutes = Math.ceil((until - now) / 60_000);
   const active = minutes > 0;
   return (
-    <span className={`tag ${active ? "green" : ""}`} title={active ? t("step_up_active", { minutes }) : t("step_up_inactive")}>
+    <span
+      className={`tag ${active ? "green" : ""}`}
+      title={active ? t("step_up_active", { minutes }) : t("step_up_inactive")}
+    >
       <Icon name={active ? "shieldCheck" : "shield"} />
       <span>{active ? `${minutes} min` : "2FA"}</span>
       <span className="sr-only">{active ? t("step_up_active", { minutes }) : t("step_up_inactive")}</span>

@@ -36,7 +36,11 @@ export const feedbackMock: FeedbackRepository = {
     }),
 
   get: (id, ctx) =>
-    run(ctx, { permission: "feedback.view" }, () => store().feedback.find((f) => f.id === id) ?? problem(404, "not_found")),
+    run(
+      ctx,
+      { permission: "feedback.view" },
+      () => store().feedback.find((f) => f.id === id) ?? problem(404, "not_found"),
+    ),
 
   resolve: (id, input, ctx) =>
     run(ctx, { permission: "feedback.resolve" }, ({ staff }) => {
@@ -63,7 +67,13 @@ export const feedbackMock: FeedbackRepository = {
           version: 1,
           data:
             input.action === "create_dish"
-              ? { name: { fr: label }, aliases: [], country: f.country ?? "", standard_portion_g: 350, components: f.corrected_items?.map((i) => ({ food_id: i.food_id, grams: i.grams })) ?? [] }
+              ? {
+                  name: { fr: label },
+                  aliases: [],
+                  country: f.country ?? "",
+                  standard_portion_g: 350,
+                  components: f.corrected_items?.map((i) => ({ food_id: i.food_id, grams: i.grams })) ?? [],
+                }
               : { name: { fr: label }, aliases: [], category: "base", kcal: 0, protein_g: 0, carbs_g: 0, fat_g: 0 },
         });
       }
@@ -71,7 +81,11 @@ export const feedbackMock: FeedbackRepository = {
         const dish = store().content.find((c) => c.id === input.dish_id && c.type === "dishes");
         if (dish) dish.data.aliases = [...((dish.data.aliases as string[]) ?? []), input.alias.trim()];
       }
-      audit(staff, `feedback.${input.action}`, { type: "feedback", id }, before, { status: f.status, note: input.note ?? null, created_content_id: created });
+      audit(staff, `feedback.${input.action}`, { type: "feedback", id }, before, {
+        status: f.status,
+        note: input.note ?? null,
+        created_content_id: created,
+      });
       return { status: f.status, created_content_id: created };
     }),
 

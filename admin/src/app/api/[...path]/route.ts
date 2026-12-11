@@ -36,7 +36,10 @@ function problem(status: number, code: string): Response {
 type Params = { params: Promise<{ path: string[] }> };
 
 /** Lectures servies en mode mock (mêmes réponses que l'API, par la couche de données). */
-const MOCK_ROUTES: Record<string, (ctx: Parameters<typeof source.me.get>[0], search: URLSearchParams) => Promise<unknown>> = {
+const MOCK_ROUTES: Record<
+  string,
+  (ctx: Parameters<typeof source.me.get>[0], search: URLSearchParams) => Promise<unknown>
+> = {
   "admin/me": (ctx) => source.me.get(ctx),
 };
 
@@ -56,10 +59,17 @@ async function handle(request: NextRequest, { params }: Params): Promise<Respons
   if (source.demo) {
     const route = request.method === "GET" ? MOCK_ROUTES[joined] : undefined;
     if (!route) return problem(404, "not_found");
-    const result = (await route(ctx, request.nextUrl.searchParams)) as { ok: boolean; data?: unknown; problem?: { status: number } };
+    const result = (await route(ctx, request.nextUrl.searchParams)) as {
+      ok: boolean;
+      data?: unknown;
+      problem?: { status: number };
+    };
     return result.ok
       ? Response.json(result.data, { headers: { "cache-control": "private, no-store" } })
-      : Response.json(result.problem, { status: result.problem?.status ?? 500, headers: { "content-type": "application/problem+json" } });
+      : Response.json(result.problem, {
+          status: result.problem?.status ?? 500,
+          headers: { "content-type": "application/problem+json" },
+        });
   }
 
   const headers = new Headers();

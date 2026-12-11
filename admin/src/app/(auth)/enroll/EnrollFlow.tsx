@@ -46,7 +46,10 @@ export function EnrollFlow({ email }: { email: string }) {
     setError(null);
     const result = await confirmEnrollment({ code, csrf });
     setBusy(false);
-    if (!result.ok) setError(result.problem.code === "validation_error" ? t("errors.invalid_mfa_code") : message(result.problem.code));
+    if (!result.ok)
+      setError(
+        result.problem.code === "validation_error" ? t("errors.invalid_mfa_code") : message(result.problem.code),
+      );
   }
 
   return (

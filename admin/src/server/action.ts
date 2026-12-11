@@ -34,7 +34,11 @@ export function toActionProblem(problem: Problem): ActionProblem {
   };
 }
 
-const fail = (status: number, code: string, errors?: Record<string, string[]>): { ok: false; problem: ActionProblem } => ({
+const fail = (
+  status: number,
+  code: string,
+  errors?: Record<string, string[]>,
+): { ok: false; problem: ActionProblem } => ({
   ok: false,
   problem: { status, code, ...(errors ? { errors } : {}) },
 });

@@ -29,7 +29,10 @@ export function headers(ctx: RequestContext, extra?: Record<string, string>): Re
 
 /** En-têtes et délai d'un appel authentifié. */
 export function authed(ctx: StaffContext) {
-  return { headers: headers(ctx, { Authorization: `Bearer ${ctx.accessToken}` }), signal: AbortSignal.timeout(TIMEOUT_MS) };
+  return {
+    headers: headers(ctx, { Authorization: `Bearer ${ctx.accessToken}` }),
+    signal: AbortSignal.timeout(TIMEOUT_MS),
+  };
 }
 
 /** En-têtes et délai d'un appel anonyme (connexion, second facteur, renouvellement). */

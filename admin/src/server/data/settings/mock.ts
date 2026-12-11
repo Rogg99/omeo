@@ -35,7 +35,9 @@ export const settingsMock: SettingsRepository = {
     run(ctx, { permission: "settings.edit", stepUp: true }, ({ staff }) => {
       const { reason, ...changes } = input;
       if (!reason || reason.trim().length < 3) {
-        return problem(400, "validation_error", { errors: { reason: [{ code: "required", message: "Motif obligatoire" }] } });
+        return problem(400, "validation_error", {
+          errors: { reason: [{ code: "required", message: "Motif obligatoire" }] },
+        });
       }
       const errors = outOfBounds(changes.nutrition);
       if (Object.keys(errors).length) return problem(400, "validation_error", { errors });

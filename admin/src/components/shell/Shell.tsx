@@ -120,7 +120,13 @@ export function Shell({ children }: { children: ReactNode }) {
       </aside>
       <div className="main">
         <header className="top">
-          <button type="button" className="icon-b menu-toggle" onClick={() => setOpen((o) => !o)} aria-label={t("a11y.open_menu")} aria-expanded={open}>
+          <button
+            type="button"
+            className="icon-b menu-toggle"
+            onClick={() => setOpen((o) => !o)}
+            aria-label={t("a11y.open_menu")}
+            aria-expanded={open}
+          >
             <Icon name="list" />
           </button>
           <button type="button" className="search-trigger" onClick={() => setPalette(true)}>

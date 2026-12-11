@@ -23,7 +23,13 @@ export const NAVIGATION: readonly NavGroup[] = [
     label: "group_pilot",
     items: [
       { href: "/", icon: "dashboard", label: "dashboard", permissions: ["dashboard.product"] },
-      { href: "/approvals", icon: "shieldCheck", label: "approvals", permissions: ["approvals.decide"], badge: "approvals" },
+      {
+        href: "/approvals",
+        icon: "shieldCheck",
+        label: "approvals",
+        permissions: ["approvals.decide"],
+        badge: "approvals",
+      },
     ],
   },
   {

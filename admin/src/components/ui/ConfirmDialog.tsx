@@ -95,7 +95,13 @@ export function ConfirmDialog({
             {confirmValue ? (
               <div className="f">
                 <label htmlFor={`${id}-typed`}>{t("admin.common.type_to_confirm", { value: confirmValue })}</label>
-                <input id={`${id}-typed`} value={typed} onChange={(e) => setTyped(e.target.value)} autoComplete="off" required />
+                <input
+                  id={`${id}-typed`}
+                  value={typed}
+                  onChange={(e) => setTyped(e.target.value)}
+                  autoComplete="off"
+                  required
+                />
               </div>
             ) : null}
             <div className="foot">

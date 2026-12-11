@@ -9,10 +9,10 @@
 | Machine | Contabo, 6 vCPU, 15 Go RAM (7,7 Go dispo), 391 Go disque (53 %), **pas de swap** | Suffisant ; ajouter 4 Go de swap (builds Next) |
 | OS | **Ubuntu 20.04** (support standard fini), noyau 5.4, 104 paquets à jour en attente, `unattended-upgrades` inactif | Risque sécu ; migration 22.04/24.04 à planifier hors Omeo |
 | Docker | 28.1.1, compose v2.33.1 | OK |
-| nginx (hôte) | **1.18.0**, sites : kams-bejwelry, steps-technologies, vaultian | **Bloquant** : `deploy/nginx/install.sh` exige ≥ 1.19.4 |
+| nginx (hôte) | ✅ **1.28.0** (nginx.org) depuis le 2026-12-11, sites kams-bejwelry, steps-technologies, vaultian inchangés ; sauvegarde `/root/nginx-backup-*.tgz` | Avertissements `listen … http2` obsolète (sites voisins), sans effet |
 | Certificats | certbot (snap), renouvellement auto actif ; rien pour `my-omeo.app` | À créer (DNS-01 Cloudflare) |
 | DNS | `my-omeo.app`, `api.`, `admin.` résolvent via Cloudflare (proxy) ; `staging.` existe aussi, inutile ici | Vérifier que l'origine pointe sur 195.26.244.215 |
-| Pare-feu | **aucun** (`ufw` absent, `INPUT ACCEPT`, `DOCKER-USER` vide), fail2ban **inactif** | Postgres/Redis d'autres projets ouverts sur Internet (5422, 5427, 5432, 6327, 6372, 10032, 20032, 54132…) |
+| Pare-feu | ✅ `vps-firewall.service` (voir § 2 bis) ; fail2ban **inactif** | Bases, Redis, outils internes fermés depuis Internet |
 | SSH | `PermitRootLogin yes`, `PasswordAuthentication yes` | À durcir |
 | Voisins | ~35 conteneurs (Coolify, muntur, findlove, nextcloud, grafana…) | Ports pris : 3000, 8000, 80/443 (nginx hôte), 447, 5432… |
 | `~/omeo` | Clone HTTPS figé au 2026-11-15 (`6e75cc7`), sans `deploy/`, sans `.env`, rien ne tourne | À remplacer par la structure ci-dessous |
@@ -20,13 +20,30 @@
 ## 2. Prérequis avant la première mise en prod
 
 Bloquants :
-1. **nginx ≥ 1.19.4** : passer au dépôt officiel nginx.org (stable 1.28). Les trois sites existants sont repris tels quels ; `nginx -t` avant rechargement, fenêtre de maintenance courte.
-2. **Pare-feu** : ufw ou nftables, entrée autorisée sur 22, 80, 443 et les ports mail (25, 465, 587, 993) ; et une règle `DOCKER-USER` qui bloque l'accès externe aux ports publiés par Docker (sinon ufw est contourné).
-3. **`compose.prod.yml`** : le `compose.yml` actuel est un compose de dev (code monté, mots de passe en dur, cible `dev`). Version prod : images `target: prod`, aucun volume de code, secrets dans `.env` hors git, ports publiés uniquement sur `127.0.0.1` et hors des ports occupés (plage 181xx), `restart: unless-stopped`, limites mémoire, healthchecks sur api/web/admin.
+1. ✅ **nginx 1.28** (dépôt nginx.org). Piège rencontré : le paquet remplace `nginx.conf` (qui n'inclut plus `sites-enabled`) ; on remet celui de la sauvegarde.
+2. ✅ **Pare-feu** (§ 2 bis).
+3. ✅ **`compose.prod.yml`** : images `target: prod`, secrets dans `/etc/omeo/{api,web,admin,db,minio}.env`, ports sur `127.0.0.1` uniquement (10200 web, 10201 admin, 10202 api, 10203 médias), aucun port pour Postgres/Redis, `restart: unless-stopped`, limites mémoire, healthchecks, journaux plafonnés.
 4. **Secrets** dans `/etc/omeo/` (600, propriétaire `deployci`) : `.env` prod, Chariow, stores, OpenRouter, email, `MEDIA_URL_SECRET`, jeton Cloudflare.
 5. **Clé de déploiement GitHub** en lecture seule sur `Rogg99/omeo`, dédiée au VPS.
 
 Recommandés (même passage) : swap 4 Go, fail2ban sur sshd, `PasswordAuthentication no` et `PermitRootLogin prohibit-password` (vérifier d'abord que toutes les clés d'accès sont en place), `unattended-upgrades` sécurité seulement.
+
+## 2 bis. Pare-feu (en place depuis le 2026-12-11)
+
+Script `/usr/local/sbin/vps-firewall.sh apply|flush`, lancé au démarrage par `vps-firewall.service` (après Docker). Ne filtre que `eth0` : le trafic local et entre conteneurs n'est pas touché.
+
+| Ouvert depuis Internet | Usage |
+|---|---|
+| 22, 80, 443 | SSH, nginx de l'hôte |
+| 25, 465, 587, 993 | Mail (vaultian / Stalwart) |
+| 447, 10023, 10030 | Muntur (nginx_ssl, API) |
+| 8000, 6001-6002 | Coolify |
+
+Tout le reste est fermé, notamment : Postgres (5422, 5427, 5432, 10032, 20032, 54132), Redis (6327, 6372), Elasticsearch 9202, Kibana 5622, Ollama 11444 et 32768, node_exporter 9100, blackbox 9115, ClamAV UI 28082, runserver Django 10040/10050, code-server 8800, Streamlit 8501, Grafana 3000, Nextcloud 18087, vaultian 8444. Accès par tunnel SSH (`ssh -L 3000:127.0.0.1:3000 deployci@…`).
+
+Ouvrir un port : l'ajouter à `HOST_TCP` (service de l'hôte) ou `DOCKER_TCP` (port publié par Docker) dans le script, puis `sudo systemctl restart vps-firewall`.
+
+**Ports Omeo** : 10200-10203 sur `127.0.0.1`, libres sur le VPS, non ouverts au pare-feu (nginx seul y accède).
 
 ## 3. Disposition sur le serveur
 

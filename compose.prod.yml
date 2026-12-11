@@ -1,0 +1,164 @@
+# Stack de production Omeo (VPS, utilisateur deployci). Pas de staging.
+#   docker compose -f compose.prod.yml -p omeo-prod up -d --build
+# Ports publiés sur 127.0.0.1 uniquement, derrière le nginx de l'hôte (deploy/nginx, ports 10200-10203).
+# Ports déjà pris sur le VPS : 3000, 8000, 5432, 10023, 10030-10050, 18xxx… : ne pas en réutiliser.
+# Secrets hors git dans ${OMEO_SECRETS:-/etc/omeo} (600, deployci) : api.env, web.env, admin.env, db.env, minio.env.
+# Voir docs/technique/deploiement-prod.md.
+
+x-restart: &restart
+  restart: unless-stopped
+  logging:
+    driver: json-file
+    options: { max-size: "10m", max-file: "3" }
+
+x-api: &api
+  <<: *restart
+  image: omeo-api:${OMEO_TAG:-latest}
+  build:
+    context: ./api
+    target: prod
+  env_file: ${OMEO_SECRETS:-/etc/omeo}/api.env
+  environment:
+    ENV: production
+    DEBUG: "false"
+    SEED_DEMO: "false"
+    REDIS_URL: redis://redis:6379/0
+    S3_ENDPOINT_URL: http://minio:9000
+    OPENAPI_CONTRACT_PATH: /contracts/openapi.yaml
+    WEB_INTERNAL_URL: http://web:3000
+    TRUSTED_PROXY_COUNT: "1"
+  volumes:
+    - ./contracts:/contracts:ro
+  depends_on:
+    db: { condition: service_healthy }
+    redis: { condition: service_healthy }
+    minio-init: { condition: service_completed_successfully }
+
+x-next: &next
+  <<: *restart
+  environment: &next-env
+    API_URL_INTERNAL: http://api:8000
+    DATA_SOURCE: api
+  healthcheck:
+    test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:3000/"]
+    interval: 30s
+    timeout: 5s
+    start_period: 30s
+    retries: 3
+  depends_on:
+    api: { condition: service_healthy }
+
+services:
+  api:
+    <<: *api
+    ports:
+      - "127.0.0.1:10202:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=4)"]
+      interval: 30s
+      timeout: 5s
+      start_period: 60s   # migrations au démarrage (docker-entrypoint.sh)
+      retries: 3
+    mem_limit: 1g
+
+  worker:
+    <<: *api
+    command: celery -A config worker -l info -Q celery,ai --concurrency 2
+    healthcheck:
+      test: ["CMD-SHELL", "celery -A config inspect ping -d celery@$$HOSTNAME --timeout 10 | grep -q pong"]
+      interval: 60s
+      timeout: 20s
+      start_period: 30s
+      retries: 3
+    mem_limit: 1g
+
+  beat:
+    <<: *api
+    command: celery -A config beat -l info --schedule /tmp/celerybeat-schedule
+    healthcheck:
+      disable: true
+    mem_limit: 256m
+
+  web:
+    <<: *next
+    image: omeo-web:${OMEO_TAG:-latest}
+    build:
+      context: ./web
+      dockerfile: ../docker/next.Dockerfile
+      target: prod
+    env_file: ${OMEO_SECRETS:-/etc/omeo}/web.env
+    environment:
+      <<: *next-env
+      SITE_URL: https://my-omeo.app
+    ports:
+      - "127.0.0.1:10200:3000"
+    mem_limit: 512m
+
+  admin:
+    <<: *next
+    image: omeo-admin:${OMEO_TAG:-latest}
+    build:
+      context: ./admin
+      dockerfile: ../docker/next.Dockerfile
+      target: prod
+    env_file: ${OMEO_SECRETS:-/etc/omeo}/admin.env
+    environment:
+      <<: *next-env
+      ADMIN_URL: https://admin.my-omeo.app
+    ports:
+      - "127.0.0.1:10201:3000"
+    mem_limit: 512m
+
+  db:
+    <<: *restart
+    image: postgres:17
+    env_file: ${OMEO_SECRETS:-/etc/omeo}/db.env   # POSTGRES_USER, POSTGRES_PASSWORD, POSTGRES_DB
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    mem_limit: 1g
+    # Aucun port publié : accès admin par `docker compose exec db psql` ou tunnel SSH.
+
+  redis:
+    <<: *restart
+    image: redis:7
+    command: redis-server --appendonly yes
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    mem_limit: 256m
+
+  # Stockage S3. Seule l'API S3 est publiée (media.my-omeo.app via nginx) ; console non exposée.
+  minio:
+    <<: *restart
+    image: cgr.dev/chainguard/minio@sha256:18c8fa28697b25e0f34c6faae171079e88a03efb8e76a21d3b5d07b4e3cbef3e
+    command: server /data
+    env_file: ${OMEO_SECRETS:-/etc/omeo}/minio.env   # MINIO_ROOT_USER, MINIO_ROOT_PASSWORD
+    volumes:
+      - miniodata:/data
+    ports:
+      - "127.0.0.1:10203:9000"
+    mem_limit: 512m
+    # Image sans shell ni client HTTP : pas de healthcheck, minio-init attend qu'il réponde.
+
+  minio-init:
+    image: cgr.dev/chainguard/minio-client@sha256:1f2e722c3a6761c537f760e49136c769dddc0cfe21819db0ce2600c1d0ac2c6a
+    env_file: ${OMEO_SECRETS:-/etc/omeo}/minio.env
+    entrypoint: ["/bin/sh", "/init.sh"]
+    volumes:
+      - ./docker/minio/init.sh:/init.sh:ro
+    depends_on:
+      minio: { condition: service_started }
+
+volumes:
+  pgdata:
+  redisdata:
+  miniodata:

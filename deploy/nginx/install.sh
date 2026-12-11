@@ -13,9 +13,8 @@ CF_CREDENTIALS=/etc/letsencrypt/cloudflare.ini
 SECRETS_DIR=/etc/omeo
 BACKUP="$(mktemp -d /tmp/omeo-nginx-backup.XXXXXX)"
 
-# Ports des conteneurs sur 127.0.0.1 : web admin api media
+# Ports des conteneurs sur 127.0.0.1 : web admin api media (compose.prod.yml). Pas de staging.
 PROD_PORTS=(10200 10201 10202 10203)
-STAGING_PORTS=(10210 10211 10212 10213)
 
 die() { echo "erreur : $*" >&2; exit 1; }
 
@@ -47,8 +46,6 @@ media_secret() {
   printf '%s' "$value"
 }
 PROD_MEDIA_SECRET="$(media_secret prod)"
-STAGING_MEDIA_SECRET="$(media_secret staging)"
-[[ "$PROD_MEDIA_SECRET" != "$STAGING_MEDIA_SECRET" ]] || die "les secrets de médias prod et staging doivent différer"
 
 # ─────────────────────────── Certificat Let's Encrypt ───────────────────────────
 # Défi DNS-01 via l'API Cloudflare : fonctionne derrière le proxy, sans port ouvert, et couvre le wildcard.
@@ -113,9 +110,7 @@ staged=(
   "snippets/omeo-tls.conf"
   "snippets/omeo-proxy.conf"
   "sites-available/my-omeo.app"
-  "sites-available/staging.my-omeo.app"
   "sites-enabled/my-omeo.app"
-  "sites-enabled/staging.my-omeo.app"
 )
 for f in "${staged[@]}"; do
   [[ -e "$NGINX/$f" || -L "$NGINX/$f" ]] && { mkdir -p "$BACKUP/$(dirname "$f")"; cp -P "$NGINX/$f" "$BACKUP/$f"; }
@@ -141,12 +136,9 @@ install -m 644 "$SRC/snippets/omeo-proxy.conf" "$NGINX/snippets/"
 umask 077
 render "$DOMAIN" "www.$DOMAIN" "api.$DOMAIN" "admin.$DOMAIN" "media.$DOMAIN" \
   no public "$PROD_MEDIA_SECRET" "${PROD_PORTS[@]}" > "$NGINX/sites-available/$DOMAIN"
-render "staging.$DOMAIN" "www-staging.$DOMAIN" "staging-api.$DOMAIN" "staging-admin.$DOMAIN" "staging-media.$DOMAIN" \
-  yes restricted "$STAGING_MEDIA_SECRET" "${STAGING_PORTS[@]}" > "$NGINX/sites-available/staging.$DOMAIN"
 umask 022
 
 ln -sfn "$NGINX/sites-available/$DOMAIN"         "$NGINX/sites-enabled/$DOMAIN"
-ln -sfn "$NGINX/sites-available/staging.$DOMAIN" "$NGINX/sites-enabled/staging.$DOMAIN"
 
 nginx -t || restore
 systemctl reload nginx

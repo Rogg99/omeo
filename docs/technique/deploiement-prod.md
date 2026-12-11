@@ -23,14 +23,14 @@ Bloquants :
 1. **nginx ≥ 1.19.4** : passer au dépôt officiel nginx.org (stable 1.28). Les trois sites existants sont repris tels quels ; `nginx -t` avant rechargement, fenêtre de maintenance courte.
 2. **Pare-feu** : ufw ou nftables, entrée autorisée sur 22, 80, 443 et les ports mail (25, 465, 587, 993) ; et une règle `DOCKER-USER` qui bloque l'accès externe aux ports publiés par Docker (sinon ufw est contourné).
 3. **`compose.prod.yml`** : le `compose.yml` actuel est un compose de dev (code monté, mots de passe en dur, cible `dev`). Version prod : images `target: prod`, aucun volume de code, secrets dans `.env` hors git, ports publiés uniquement sur `127.0.0.1` et hors des ports occupés (plage 181xx), `restart: unless-stopped`, limites mémoire, healthchecks sur api/web/admin.
-4. **Secrets** dans `/etc/omeo/` (600, root) : `.env` prod, Chariow, stores, OpenRouter, email, `MEDIA_URL_SECRET`, jeton Cloudflare.
+4. **Secrets** dans `/etc/omeo/` (600, propriétaire `deployci`) : `.env` prod, Chariow, stores, OpenRouter, email, `MEDIA_URL_SECRET`, jeton Cloudflare.
 5. **Clé de déploiement GitHub** en lecture seule sur `Rogg99/omeo`, dédiée au VPS.
 
 Recommandés (même passage) : swap 4 Go, fail2ban sur sshd, `PasswordAuthentication no` et `PermitRootLogin prohibit-password` (vérifier d'abord que toutes les clés d'accès sont en place), `unattended-upgrades` sécurité seulement.
 
 ## 3. Disposition sur le serveur
 
-Utilisateur système dédié `omeo` (groupe docker, sans sudo) plutôt que `deployci`, partagé avec les autres projets.
+Tout tourne sous `deployci` (créé pour les déploiements : groupes docker et sudo). Le timer systemd s'exécute en `User=deployci`.
 
 ```
 /srv/omeo/
@@ -81,7 +81,7 @@ Aucune clé SSH du serveur n'est stockée dans GitHub ; le VPS n'a besoin que d'
 git tag -s v1.2.0-stable -m "…"  && git push origin v1.2.0-stable  # → prod
 ```
 
-Retour arrière manuel : `sudo -u omeo /srv/omeo/current/deploy/cd/deploy.sh v1.1.3-stable --force`.
+Retour arrière manuel : `/srv/omeo/current/deploy/cd/deploy.sh v1.1.3-stable --force`.
 
 ### CI à ajouter
 
@@ -101,7 +101,7 @@ Un workflow `release.yml` sur `push: tags: ['v*']` qui rejoue lint, tests et bui
 | 1 | Pare-feu, fail2ban, swap, durcissement SSH | VPS (sudo) |
 | 2 | nginx.org 1.28, reprise des 3 sites existants | VPS (sudo) |
 | 3 | `compose.prod.yml`, `deploy/cd/{probe,deploy}.sh`, unités systemd, `release.yml` | dépôt |
-| 4 | Utilisateur `omeo`, `/srv/omeo`, clé de déploiement, secrets `/etc/omeo` | VPS |
+| 4 | `/srv/omeo` (propriétaire `deployci`), clé de déploiement, secrets `/etc/omeo` | VPS |
 | 5 | `install.sh` nginx Omeo + certificat `*.my-omeo.app` | VPS |
 | 6 | Recette complète en local (`compose.prod.yml`) sur le commit à livrer | dev |
 | 7 | Tag `v1.0.0-stable` → prod (déploiement manuel surveillé), puis activation du timer | tous |

@@ -50,6 +50,7 @@ LOCAL_APPS = [
     "apps.billing",  # offres, quotas, abonnements, paiements
     "apps.notifications",  # push, centre de notifications, campagnes
     "apps.support",  # tickets de support
+    "apps.beta",  # testeurs bêta inscrits depuis le site
 ]
 INSTALLED_APPS = DJANGO_APPS + THIRD_PARTY_APPS + LOCAL_APPS
 
@@ -252,16 +253,12 @@ CORS_ALLOWED_ORIGINS = env.list("CORS_ALLOWED_ORIGINS", default=[])
 GOOGLE_CLIENT_IDS = env.list("GOOGLE_CLIENT_IDS", default=[])
 APPLE_CLIENT_IDS = env.list("APPLE_CLIENT_IDS", default=[])
 TURNSTILE_SECRET_KEY = env("TURNSTILE_SECRET_KEY", default="")
+# Hôtes du site autorisés dans la réponse de siteverify (vide = pas de contrôle, dev uniquement)
+TURNSTILE_HOSTNAMES = env.list("TURNSTILE_HOSTNAMES", default=[])
 
 # ───────────────────────── Paiements et stores ─────────────────────────
-# Agrégateur du paiement web : stripe, ou chariow (paiement unique, durée d'accès gérée par l'API).
-# Stripe : clé secrète et secret du webhook. Chariow : clé API sk_live_… (droit checkout.write)
-# et secret whsec_… de la Pulse (webhook) pointée sur /api/v1/webhooks/payments.
-PAYMENTS_PROVIDER = env("PAYMENTS_PROVIDER", default="stripe")
-if PAYMENTS_PROVIDER not in ("stripe", "chariow"):
-    raise ImproperlyConfigured("PAYMENTS_PROVIDER doit valoir stripe ou chariow")
-PAYMENTS_SECRET_KEY = env("PAYMENTS_SECRET_KEY", default="")
-PAYMENTS_WEBHOOK_SECRET = env("PAYMENTS_WEBHOOK_SECRET", default="")
+# Agrégateur du paiement web (Stripe, Chariow) : configuré UNIQUEMENT depuis l'admin (apps/core/integrations.py),
+# jamais par l'environnement. Webhook : /api/v1/webhooks/payments.
 # Google Play : compte de service (JSON) de la Play Developer API, et push Pub/Sub des RTDN
 GOOGLE_PLAY_PACKAGE_NAME = env("GOOGLE_PLAY_PACKAGE_NAME", default="com.steps.app.omeo")
 GOOGLE_PLAY_SERVICE_ACCOUNT_JSON = env("GOOGLE_PLAY_SERVICE_ACCOUNT_JSON", default="")
@@ -287,6 +284,7 @@ EMAIL_PORT = env.int("EMAIL_PORT", default=587)
 EMAIL_HOST_USER = env("EMAIL_HOST_USER", default="")
 EMAIL_HOST_PASSWORD = env("EMAIL_HOST_PASSWORD", default="")
 EMAIL_USE_TLS = env.bool("EMAIL_USE_TLS", default=True)
+EMAIL_USE_SSL = env.bool("EMAIL_USE_SSL", default=False)  # TLS direct (port 465), exclusif avec EMAIL_USE_TLS
 
 # ───────────────────────── Celery ─────────────────────────
 CELERY_BROKER_URL = env("REDIS_URL", default="redis://localhost:6379/0")
@@ -318,13 +316,10 @@ CELERY_BEAT_SCHEDULE = {
 }
 
 # ───────────────────────── IA ─────────────────────────
-OPENROUTER_API_KEY = env("OPENROUTER_API_KEY", default="")
-OPENROUTER_VISION_MODEL = env("OPENROUTER_VISION_MODEL", default="")
-OPENROUTER_TEXT_MODEL = env("OPENROUTER_TEXT_MODEL", default="")
-OPENROUTER_BASE_URL = env("OPENROUTER_BASE_URL", default="https://openrouter.ai/api/v1")
+# Fournisseurs IA (OpenRouter, RodiumAI…) : configurés UNIQUEMENT depuis l'admin (apps/core/integrations.py),
+# essayés par priorité. Les modèles par défaut sont les réglages ai.vision_model / ai.text_model.
 
 # Scan des repas (apps/foodscan, voir docs/technique/foodscan.md)
-FOODSCAN_VISION_MODEL = env("FOODSCAN_VISION_MODEL", default=OPENROUTER_VISION_MODEL)
 FOODSCAN_TIMEOUT_S = env.float("FOODSCAN_TIMEOUT_S", default=30.0)
 FOODSCAN_LOW_CONFIDENCE = env.float("FOODSCAN_LOW_CONFIDENCE", default=0.6)
 FOODSCAN_MAX_DISH_HINTS = env.int("FOODSCAN_MAX_DISH_HINTS", default=40)

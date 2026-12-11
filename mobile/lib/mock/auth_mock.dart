@@ -157,13 +157,15 @@ final class OnboardingMockRepository implements OnboardingRepository {
       });
 }
 
-/// Fausse connexion Google / Apple : un jeton d'exemple, sans compte réel.
+/// Fausse connexion Google : un jeton d'exemple, sans compte réel. Apple
+/// reste masqué tant que la partie iOS n'est pas prête.
 final class FakeSocialSignIn implements SocialSignIn {
   const FakeSocialSignIn();
 
   @override
-  Set<SocialAuthRequestProviderEnum> get available =>
-      SocialAuthRequestProviderEnum.values.toSet();
+  Set<SocialAuthRequestProviderEnum> get available => const {
+    SocialAuthRequestProviderEnum.google,
+  };
 
   @override
   Future<SocialCredential?> signIn(

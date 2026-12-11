@@ -11,7 +11,7 @@
 | Docker | 28.1.1, compose v2.33.1 | OK |
 | nginx (hôte) | **1.18.0**, sites : kams-bejwelry, steps-technologies, vaultian | **Bloquant** : `deploy/nginx/install.sh` exige ≥ 1.19.4 |
 | Certificats | certbot (snap), renouvellement auto actif ; rien pour `my-omeo.app` | À créer (DNS-01 Cloudflare) |
-| DNS | `my-omeo.app`, `api.`, `admin.`, `staging.` résolvent via Cloudflare (proxy) | Vérifier que l'origine pointe sur 195.26.244.215 |
+| DNS | `my-omeo.app`, `api.`, `admin.` résolvent via Cloudflare (proxy) ; `staging.` existe aussi, inutile ici | Vérifier que l'origine pointe sur 195.26.244.215 |
 | Pare-feu | **aucun** (`ufw` absent, `INPUT ACCEPT`, `DOCKER-USER` vide), fail2ban **inactif** | Postgres/Redis d'autres projets ouverts sur Internet (5422, 5427, 5432, 6327, 6372, 10032, 20032, 54132…) |
 | SSH | `PermitRootLogin yes`, `PasswordAuthentication yes` | À durcir |
 | Voisins | ~35 conteneurs (Coolify, muntur, findlove, nextcloud, grafana…) | Ports pris : 3000, 8000, 80/443 (nginx hôte), 447, 5432… |
@@ -23,7 +23,7 @@ Bloquants :
 1. **nginx ≥ 1.19.4** : passer au dépôt officiel nginx.org (stable 1.28). Les trois sites existants sont repris tels quels ; `nginx -t` avant rechargement, fenêtre de maintenance courte.
 2. **Pare-feu** : ufw ou nftables, entrée autorisée sur 22, 80, 443 et les ports mail (25, 465, 587, 993) ; et une règle `DOCKER-USER` qui bloque l'accès externe aux ports publiés par Docker (sinon ufw est contourné).
 3. **`compose.prod.yml`** : le `compose.yml` actuel est un compose de dev (code monté, mots de passe en dur, cible `dev`). Version prod : images `target: prod`, aucun volume de code, secrets dans `.env` hors git, ports publiés uniquement sur `127.0.0.1` et hors des ports occupés (plage 181xx), `restart: unless-stopped`, limites mémoire, healthchecks sur api/web/admin.
-4. **Secrets** dans `/etc/omeo/` (600, root) : `.env` prod et staging, Chariow, stores, OpenRouter, email, `MEDIA_URL_SECRET`, jeton Cloudflare.
+4. **Secrets** dans `/etc/omeo/` (600, root) : `.env` prod, Chariow, stores, OpenRouter, email, `MEDIA_URL_SECRET`, jeton Cloudflare.
 5. **Clé de déploiement GitHub** en lecture seule sur `Rogg99/omeo`, dédiée au VPS.
 
 Recommandés (même passage) : swap 4 Go, fail2ban sur sshd, `PasswordAuthentication no` et `PermitRootLogin prohibit-password` (vérifier d'abord que toutes les clés d'accès sont en place), `unattended-upgrades` sécurité seulement.
@@ -40,10 +40,10 @@ Utilisateur système dédié `omeo` (groupe docker, sans sudo) plutôt que `depl
   previous -> releases/v1.1.3-stable
   backups/               pg_dump avant chaque migration (14 jours)
   deploy.log
-/etc/omeo/prod.env, staging.env
+/etc/omeo/prod.env
 ```
 
-Projets compose distincts : `omeo-prod` et `omeo-staging` (volumes séparés, même nginx hôte).
+Un seul projet compose : `omeo-prod`. Pas de staging sur ce serveur : la recette se fait en local avant de poser le tag.
 
 ## 4. CD par tag `vX.Y.Z-stable`
 
@@ -51,7 +51,7 @@ Projets compose distincts : `omeo-prod` et `omeo-staging` (volumes séparés, m�
 
 Un timer systemd (`omeo-deploy.timer`, toutes les 2 min) lance `deploy/cd/probe.sh` :
 
-1. `git ls-remote --tags` ; ne retient que les tags `^v[0-9]+\.[0-9]+\.[0-9]+-stable$` (prod) ou `-rc[0-9]+$` (staging).
+1. `git ls-remote --tags` ; ne retient que les tags `^v[0-9]+\.[0-9]+\.[0-9]+-stable$`.
 2. Ignore les tags déjà déployés ou déjà en échec (`/srv/omeo/state/`).
 3. **Contrôles d'acceptation** :
    - le tag est signé par une clé autorisée (`git verify-tag` avec `gpg.ssh.allowedSignersFile`) ;
@@ -78,7 +78,6 @@ Aucune clé SSH du serveur n'est stockée dans GitHub ; le VPS n'a besoin que d'
 ### Côté développeur
 
 ```bash
-git tag -s v1.2.0-rc1 -m "…"     && git push origin v1.2.0-rc1     # → staging
 git tag -s v1.2.0-stable -m "…"  && git push origin v1.2.0-stable  # → prod
 ```
 
@@ -104,5 +103,5 @@ Un workflow `release.yml` sur `push: tags: ['v*']` qui rejoue lint, tests et bui
 | 3 | `compose.prod.yml`, `deploy/cd/{probe,deploy}.sh`, unités systemd, `release.yml` | dépôt |
 | 4 | Utilisateur `omeo`, `/srv/omeo`, clé de déploiement, secrets `/etc/omeo` | VPS |
 | 5 | `install.sh` nginx Omeo + certificat `*.my-omeo.app` | VPS |
-| 6 | Tag `v1.0.0-rc1` → staging, recette complète | tous |
-| 7 | Tag `v1.0.0-stable` → prod, puis activation du timer | tous |
+| 6 | Recette complète en local (`compose.prod.yml`) sur le commit à livrer | dev |
+| 7 | Tag `v1.0.0-stable` → prod (déploiement manuel surveillé), puis activation du timer | tous |

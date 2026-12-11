@@ -101,9 +101,10 @@ test("identifiants refusés, puis connexion sociale simulée d'un compte inconnu
   await expect(page.locator(".note.danger")).toContainText("Aucun compte Omeo n'est associé");
 });
 
-test("connexion Apple simulée puis déconnexion", async ({ page }) => {
+test("connexion Google simulée puis déconnexion, Apple masqué", async ({ page }) => {
   await page.goto("/fr/subscription/login");
-  await page.getByRole("link", { name: "Continuer avec Apple" }).click();
+  await expect(page.getByRole("link", { name: "Continuer avec Apple" })).toHaveCount(0);
+  await page.getByRole("link", { name: "Continuer avec Google" }).click();
   await page.getByRole("button", { name: /plus@omeo\.demo/ }).click();
   await expect(page).toHaveURL(/\/fr\/subscription\/manage/);
   await page.getByRole("button", { name: "Se déconnecter" }).click();

@@ -87,7 +87,8 @@ class AccountScreen extends ConsumerWidget {
 }
 
 /// Google et Apple : liés ou non, avec Lier (si l'appareil sait ouvrir le
-/// fournisseur) et Délier (après confirmation).
+/// fournisseur) et Délier (après confirmation). Un fournisseur ni lié ni
+/// disponible sur l'appareil (Apple pour l'instant) n'est pas affiché.
 class _SocialAccounts extends ConsumerWidget {
   const _SocialAccounts({required this.accounts});
 
@@ -144,48 +145,50 @@ class _SocialAccounts extends ConsumerWidget {
     return OmeoList(
       children: [
         for (final provider in LinkSocialAccountRequestProviderEnum.values)
-          Builder(
-            builder: (context) {
-              final linked = accounts
-                  .where((a) => a.provider.value == provider.value)
-                  .firstOrNull;
-              final Widget? action;
-              if (linked != null) {
-                action = TextButton(
-                  style: TextButton.styleFrom(foregroundColor: t.danger),
-                  onPressed: busy ? null : () => unawaited(unlink(provider)),
-                  child: Semantics(
-                    label: l.appProfileUnlinkLabel(name(provider)),
-                    excludeSemantics: true,
-                    child: Text(l.appProfileUnlink),
-                  ),
+          if (available.contains(provider) ||
+              accounts.any((a) => a.provider.value == provider.value))
+            Builder(
+              builder: (context) {
+                final linked = accounts
+                    .where((a) => a.provider.value == provider.value)
+                    .firstOrNull;
+                final Widget? action;
+                if (linked != null) {
+                  action = TextButton(
+                    style: TextButton.styleFrom(foregroundColor: t.danger),
+                    onPressed: busy ? null : () => unawaited(unlink(provider)),
+                    child: Semantics(
+                      label: l.appProfileUnlinkLabel(name(provider)),
+                      excludeSemantics: true,
+                      child: Text(l.appProfileUnlink),
+                    ),
+                  );
+                } else if (available.contains(provider)) {
+                  action = TextButton(
+                    onPressed: busy ? null : () => unawaited(link(provider)),
+                    child: Semantics(
+                      label: l.appProfileLinkLabel(name(provider)),
+                      excludeSemantics: true,
+                      child: Text(l.appProfileLink),
+                    ),
+                  );
+                } else {
+                  action = null;
+                }
+                return OmeoListTile(
+                  icon: OmeoIcons.link,
+                  iconTone: OmeoTone.neutral,
+                  title: name(provider),
+                  subtitle: linked == null
+                      ? l.appProfileNotLinked
+                      : linked.email == null
+                      ? l.appProfileLinked
+                      : l.appProfileLinkedEmail(linked.email!),
+                  showChevron: false,
+                  trailing: action,
                 );
-              } else if (available.contains(provider)) {
-                action = TextButton(
-                  onPressed: busy ? null : () => unawaited(link(provider)),
-                  child: Semantics(
-                    label: l.appProfileLinkLabel(name(provider)),
-                    excludeSemantics: true,
-                    child: Text(l.appProfileLink),
-                  ),
-                );
-              } else {
-                action = null;
-              }
-              return OmeoListTile(
-                icon: OmeoIcons.link,
-                iconTone: OmeoTone.neutral,
-                title: name(provider),
-                subtitle: linked == null
-                    ? l.appProfileNotLinked
-                    : linked.email == null
-                    ? l.appProfileLinked
-                    : l.appProfileLinkedEmail(linked.email!),
-                showChevron: false,
-                trailing: action,
-              );
-            },
-          ),
+              },
+            ),
       ],
     );
   }

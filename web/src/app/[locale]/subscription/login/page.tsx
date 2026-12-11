@@ -29,7 +29,8 @@ export default async function LoginPage({ params, searchParams }: PageProps<"/[l
   const error = typeof query.error === "string" && SOCIAL_ERRORS.has(query.error) ? (query.error as "social_no_account" | "social_failed") : undefined;
   const demo = source.demo;
   const google = googleSignInEnabled || Boolean(demo);
-  const apple = appleSignInEnabled || Boolean(demo);
+  // Apple masqué en démo tant que la partie iOS n'est pas prête ; affiché seulement si configuré.
+  const apple = appleSignInEnabled;
   const startUrl = (provider: string) => `/auth/${provider}/start?locale=${locale}${next ? `&next=${encodeURIComponent(next)}` : ""}`;
 
   return (

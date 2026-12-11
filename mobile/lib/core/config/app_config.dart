@@ -12,6 +12,7 @@ final class AppConfig {
     required this.apiBaseUrl,
     this.pinnedCertificates = const [],
     this.iosAppStoreId = '',
+    this.googleServerClientId = '',
   });
 
   /// Lit les valeurs passées par --dart-define ou --dart-define-from-file.
@@ -24,6 +25,9 @@ final class AppConfig {
     const apiBaseUrl = String.fromEnvironment('API_BASE_URL');
     const pins = String.fromEnvironment('API_PINS');
     const iosAppStoreId = String.fromEnvironment('IOS_APP_STORE_ID');
+    const googleServerClientId = String.fromEnvironment(
+      'GOOGLE_SERVER_CLIENT_ID',
+    );
     return AppConfig(
       flavor: Flavor.values.byName(flavorName),
       dataSource: DataSource.values.byName(dataSourceName),
@@ -35,6 +39,9 @@ final class AppConfig {
       // Valeur lue à la compilation, vide par défaut.
       // ignore: avoid_redundant_argument_values
       iosAppStoreId: iosAppStoreId,
+      // Valeur lue à la compilation, vide par défaut.
+      // ignore: avoid_redundant_argument_values
+      googleServerClientId: googleServerClientId,
     );
   }
 
@@ -48,6 +55,10 @@ final class AppConfig {
 
   /// Identifiant App Store (lien de mise à jour sur iOS).
   final String iosAppStoreId;
+
+  /// Client OAuth « Web » de Google : audience du jeton d'identité que
+  /// l'API vérifie. Vide : connexion Google masquée.
+  final String googleServerClientId;
 
   /// Site public : support, pages légales, liens d'invitation.
   static const websiteUrl = 'https://my-omeo.app';

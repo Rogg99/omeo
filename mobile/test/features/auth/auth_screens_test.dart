@@ -51,7 +51,7 @@ void main() {
       expect(forwarded, 'awa@exemple.com');
     });
 
-    testWidgets('boutons Google et Apple avec une connexion sociale', (
+    testWidgets('bouton Google avec une connexion sociale, Apple masqué', (
       tester,
     ) async {
       await pumpWithMocks(
@@ -59,7 +59,7 @@ void main() {
         LoginScreen(onForgotPassword: (_) {}, onStart: () {}),
       );
       expect(find.text('Continuer avec Google'), findsOne);
-      expect(find.text('Continuer avec Apple'), findsOne);
+      expect(find.text('Continuer avec Apple'), findsNothing);
     });
   });
 

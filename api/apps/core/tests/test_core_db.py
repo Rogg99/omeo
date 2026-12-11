@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import uuid
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from decimal import Decimal
 from typing import Any
 
@@ -16,7 +16,7 @@ from django.utils import timezone
 from rest_framework.test import APIClient
 
 from apps.accounts.models import LegalDocument, User
-from apps.core import crypto, settings_store, storage
+from apps.core import approvals, crypto, settings_store, storage
 from apps.core.approvals import ApprovalService, register_executor
 from apps.core.errors import ApprovalPending, ForbiddenRole, SelfApprovalForbidden
 from apps.core.management.commands.seed_reference import clean_legal_markdown, placeholders_in
@@ -80,12 +80,17 @@ class TestIdempotency:
 
 class TestFourEyes:
     @pytest.fixture(autouse=True)
-    def _executor(self) -> None:
+    def _executor(self) -> Iterator[None]:
+        previous = approvals._executors.get("settings_nutrition")
+
         def apply(approval: ApprovalRequest, decider: Any) -> dict[str, Any]:
             settings_store.set_value(approval.payload["key"], approval.payload["value"], updated_by_id=decider.pk)
             return {"value": approval.payload["value"]}
 
         register_executor("settings_nutrition", apply)
+        yield
+        if previous is not None:
+            register_executor("settings_nutrition", previous)
 
     def _request(self, requester: User) -> ApprovalRequest:
         return ApprovalService.create(

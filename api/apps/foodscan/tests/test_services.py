@@ -158,8 +158,8 @@ class ScanTests(TestCase):
 class ReviewTests(TestCase):
     def setUp(self) -> None:
         User = get_user_model()
-        self.users = [User.objects.create(username=f"u{i}") for i in range(6)]  # type: ignore[misc]
-        self.moderator = User.objects.create(username="modo", is_staff=True)  # type: ignore[misc]
+        self.users = [User.objects.create(email=f"u{i}@example.com") for i in range(6)]
+        self.moderator = User.objects.create(email="modo@example.com", is_staff=True)
 
     def correct(
         self, user: Any, correct: str = "Eru", predicted: str = "Sauce gombo", analysis_id: Any = None

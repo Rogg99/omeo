@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import uuid
 from collections.abc import Callable
+from datetime import timedelta
 from typing import Any
 
 import pytest
@@ -11,6 +12,7 @@ from rest_framework.test import APIClient
 
 from apps.accounts import social
 from apps.accounts.models import SocialAccount, User
+from apps.core.localtime import local_today
 from apps.nutrition.services import add_water
 from apps.support.models import Ticket, TicketStatus
 
@@ -35,6 +37,14 @@ class TestHome:
         add_water(user=user, amount_ml=250)
         checklist = api.get("/api/v1/me/home").json()["getting_started"]
         assert checklist["done"] == 2
+        assert next(i for i in checklist["items"] if i["kind"] == "first_water")["done"] is True
+
+    def test_getting_started_sees_days_before_this_week(self, api: APIClient, user: User) -> None:
+        # Inscrit il y a 6 jours, eau bue le jour de l'inscription : peut tomber la semaine précédente.
+        signup_day = local_today(user) - timedelta(days=6)
+        User.objects.filter(pk=user.pk).update(created_at=user.created_at - timedelta(days=6))
+        add_water(user=user, amount_ml=250, day=signup_day)
+        checklist = api.get("/api/v1/me/home").json()["getting_started"]
         assert next(i for i in checklist["items"] if i["kind"] == "first_water")["done"] is True
 
     def test_day_activity_and_over_by(self, api: APIClient) -> None:

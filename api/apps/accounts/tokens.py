@@ -93,27 +93,35 @@ def open_session(
     return session, _issue(session, user)
 
 
-@transaction.atomic
 def rotate(raw_refresh: str) -> TokenPair:
+    """Rotation du jeton. Les révocations sont validées AVANT de lever l'erreur : sinon le rollback les annulerait."""
     try:
         token = RefreshToken(raw_refresh)  # type: ignore[arg-type]
     except TokenError:
         raise TokenExpired() from None
+    with transaction.atomic():
+        pair, error = _rotate_locked(token)
+    if pair is None:
+        raise error or TokenExpired()
+    return pair
+
+
+def _rotate_locked(token: RefreshToken) -> tuple[TokenPair | None, Exception | None]:
     session = Session.objects.select_for_update(of=("self",)).select_related("user").filter(pk=token.get("sid")).first()
     if session is None or session.revoked_at is not None:
-        raise TokenExpired()
+        return None, TokenExpired()
     if session.refresh_jti != token.get("jti"):
         revoke(session, reason="refresh_reuse")
-        raise TokenExpired(meta={"reason": "refresh_reuse"})
+        return None, TokenExpired(meta={"reason": "refresh_reuse"})
     user = session.user
     if not user.is_active:
         revoke(session, reason="suspended")
-        raise suspended_error()
+        return None, suspended_error()
     now = timezone.now()
     if session.expires_at <= now or (user.is_staff and now - session.last_used_at > STAFF_IDLE_TIMEOUT):
         revoke(session, reason="expired")
-        raise TokenExpired()
-    return _issue(session, user)
+        return None, TokenExpired()
+    return _issue(session, user), None
 
 
 def revoke(session: Session, *, reason: str) -> None:

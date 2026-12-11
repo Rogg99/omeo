@@ -10,7 +10,6 @@ from __future__ import annotations
 from datetime import date, timedelta
 from typing import Any, Final
 
-from django.db.models import Max
 from django.utils.translation import gettext as _
 from django.utils.translation import gettext_lazy
 
@@ -168,16 +167,18 @@ def _banners(
     return banners
 
 
-def _getting_started(user: Any, today: date, *, health: Any) -> dict[str, Any] | None:
-    """Checklist « Pour bien démarrer » : les premiers jours seulement, et tant qu'il reste une étape."""
+def _getting_started(user: Any, today: date, *, health: Any, rows: dict[date, DailySummary]) -> dict[str, Any] | None:
+    """
+    Checklist « Pour bien démarrer » : les premiers jours seulement, et tant qu'il reste une étape.
+    `rows` couvre tous les jours depuis l'inscription (voir build_home) : aucune requête de plus.
+    """
     if (today - local_date_of(user, user.created_at)).days >= GETTING_STARTED_DAYS:
         return None
-    firsts = DailySummary.objects.filter(user=user).aggregate(meals=Max("meals_count"), water=Max("water_ml"))
     items = [
         {"kind": "profile", "done": True},  # créé à l'onboarding
-        {"kind": "first_meal", "done": bool(firsts["meals"])},
+        {"kind": "first_meal", "done": any(row.meals_count for row in rows.values())},
         {"kind": "connect_health", "done": health is not None},
-        {"kind": "first_water", "done": bool(firsts["water"])},
+        {"kind": "first_water", "done": any(row.water_ml for row in rows.values())},
     ]
     done = sum(1 for item in items if item["done"])
     if done == len(items):
@@ -188,7 +189,12 @@ def _getting_started(user: Any, today: date, *, health: Any) -> dict[str, Any] |
 def build_home(*, user: Any, today: date) -> dict[str, Any]:
     c = nutrition_constants()
     monday = today - timedelta(days=today.weekday())
-    rows = selectors.summaries_between(user=user, start=monday, end=today)
+    # Une seule requête pour la semaine et, les premiers jours, la checklist depuis l'inscription
+    # (au plus GETTING_STARTED_DAYS jours avant aujourd'hui : un compte ancien reste à la semaine).
+    signup = local_date_of(user, user.created_at)
+    start = min(monday, signup) if (today - signup).days < GETTING_STARTED_DAYS else monday
+    all_rows = selectors.summaries_between(user=user, start=start, end=today)
+    rows = {day: row for day, row in all_rows.items() if day >= monday}
     entitlement = entitlement_for(user)
     states = {s.feature: s for s in quota_states(user=user, features=["photo_analysis", "text_analysis"])}
     enrollment = enrollment_for_home(user=user, today=today)
@@ -211,7 +217,7 @@ def build_home(*, user: Any, today: date) -> dict[str, Any]:
         if tip
         else None,
         "banners": _banners(user, entitlement, states["photo_analysis"].remaining, rows),
-        "getting_started": _getting_started(user, today, health=health),
+        "getting_started": _getting_started(user, today, health=health, rows=all_rows),
     }
 
 

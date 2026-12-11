@@ -159,7 +159,7 @@ class TestSubscriptions:
 @pytest.mark.django_db
 class TestWebCheckout:
     @pytest.fixture(autouse=True)
-    def provider_calls(self, monkeypatch: pytest.MonkeyPatch) -> list[dict[str, Any]]:
+    def provider_calls(self, monkeypatch: pytest.MonkeyPatch, reference: None) -> list[dict[str, Any]]:
         calls: list[dict[str, Any]] = []
 
         class Fake:

@@ -25,7 +25,11 @@ export default async function UserPage({ params, searchParams }: PageProps<"/use
   const { ctx, can } = await requirePermission("users.view");
   const [{ id }, query] = await Promise.all([params, searchParams]);
   const tab = oneOf(query as RawParams, "tab", TABS) ?? "overview";
-  const [user, t, tn] = await Promise.all([load(source.users.get(id, ctx)), getTranslations("admin.users"), getTranslations("admin.nav")]);
+  const [user, t, tn] = await Promise.all([
+    load(source.users.get(id, ctx)),
+    getTranslations("admin.users"),
+    getTranslations("admin.nav"),
+  ]);
   const sub = user.subscription;
 
   return (
@@ -40,13 +44,25 @@ export default async function UserPage({ params, searchParams }: PageProps<"/use
             {user.name}
           </span>
         }
-        subtitle={t("detail_subtitle", { email: user.email, id: user.id.slice(0, 8), date: formatDate(user.created_at) })}
-        actions={<UserActions user={{ id: user.id, name: user.name, email: user.email, status: user.status, tier: user.tier }} />}
+        subtitle={t("detail_subtitle", {
+          email: user.email,
+          id: user.id.slice(0, 8),
+          date: formatDate(user.created_at),
+        })}
+        actions={
+          <UserActions
+            user={{ id: user.id, name: user.name, email: user.email, status: user.status, tier: user.tier }}
+          />
+        }
       />
 
       <nav className="tabs" aria-label={t("tabs")}>
         {TABS.map((key) => (
-          <Link key={key} href={key === "overview" ? `/users/${id}` : `/users/${id}?tab=${key}`} aria-current={tab === key ? "page" : undefined}>
+          <Link
+            key={key}
+            href={key === "overview" ? `/users/${id}` : `/users/${id}?tab=${key}`}
+            aria-current={tab === key ? "page" : undefined}
+          >
             {t(`tab_${key}`)}
             {key === "tickets" && user.tickets?.length ? <span className="tag">{user.tickets.length}</span> : null}
           </Link>
@@ -54,14 +70,18 @@ export default async function UserPage({ params, searchParams }: PageProps<"/use
       </nav>
 
       {tab === "overview" ? (
-        <div className="grid g-21">
+        <div className="g-21 grid">
           <div className="stack">
             <section className="card">
               <div className="ch">
                 <h3>{t("profile")}</h3>
                 <div className="r">
                   <UserStatusTag status={user.status} />
-                  {user.email_verified ? <Tag tone="green">{t("email_verified")}</Tag> : <Tag tone="amber">{t("email_unverified")}</Tag>}
+                  {user.email_verified ? (
+                    <Tag tone="green">{t("email_verified")}</Tag>
+                  ) : (
+                    <Tag tone="amber">{t("email_unverified")}</Tag>
+                  )}
                 </div>
               </div>
               <dl className="kv">
@@ -82,7 +102,7 @@ export default async function UserPage({ params, searchParams }: PageProps<"/use
               <div className="ch">
                 <h3>{t("stats")}</h3>
               </div>
-              <div className="grid g4">
+              <div className="g4 grid">
                 {(["meals", "analyses", "streak", "points"] as const).map((k) => (
                   <div key={k} className="kpi">
                     <div className="l">{t(`stat_${k}`)}</div>
@@ -107,9 +127,13 @@ export default async function UserPage({ params, searchParams }: PageProps<"/use
               <div key={q.feature} className="stack" style={{ gap: 6 }}>
                 <div className="row" style={{ justifyContent: "space-between" }}>
                   <span>{t(`quota_${q.feature}`)}</span>
-                  <b className="num small">{q.limit === null ? t("unlimited") : t("quota_used", { used: q.used, limit: q.limit })}</b>
+                  <b className="num small">
+                    {q.limit === null ? t("unlimited") : t("quota_used", { used: q.used, limit: q.limit })}
+                  </b>
                 </div>
-                {q.limit ? <Bar ratio={q.used / q.limit} label={t("quota_used", { used: q.used, limit: q.limit })} /> : null}
+                {q.limit ? (
+                  <Bar ratio={q.used / q.limit} label={t("quota_used", { used: q.used, limit: q.limit })} />
+                ) : null}
               </div>
             ))}
             {sub?.subscription ? (
@@ -177,7 +201,9 @@ export default async function UserPage({ params, searchParams }: PageProps<"/use
           {user.referral.referees?.map((r, i) => (
             <div key={`${r.first_name}-${i}`} className="list-i">
               <span style={{ flex: 1 }}>{r.first_name}</span>
-              <Tag tone={r.status === "validated" ? "green" : r.status === "rejected" ? "red" : "amber"}>{t(`referee_${r.status ?? "pending"}`)}</Tag>
+              <Tag tone={r.status === "validated" ? "green" : r.status === "rejected" ? "red" : "amber"}>
+                {t(`referee_${r.status ?? "pending"}`)}
+              </Tag>
               <span className="faint small">{formatDate(r.date)}</span>
             </div>
           ))}
@@ -220,7 +246,11 @@ export default async function UserPage({ params, searchParams }: PageProps<"/use
             user.tickets.map((tk) => (
               <div key={tk.id} className="list-i">
                 <span style={{ flex: 1 }}>
-                  {can("support.view") ? <Link href={`/support/${tk.id}`} className="row-link">{`#${tk.number} · ${tk.subject}`}</Link> : `#${tk.number} · ${tk.subject}`}
+                  {can("support.view") ? (
+                    <Link href={`/support/${tk.id}`} className="row-link">{`#${tk.number} · ${tk.subject}`}</Link>
+                  ) : (
+                    `#${tk.number} · ${tk.subject}`
+                  )}
                 </span>
                 <TicketStatusTag status={tk.status} />
                 <span className="faint small">{formatRelative(tk.updated_at)}</span>

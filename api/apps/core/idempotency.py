@@ -70,7 +70,12 @@ def idempotent[F: Callable[..., Response]](view_method: F) -> F:
         stored = cache.get(cache_key)
         if stored is not None:
             return _replay(stored, body_hash)
-        record = IdempotencyRecord.objects.filter(user_id=user_id, key=key, expires_at__gt=timezone.now()).first()  # type: ignore[misc]
+        # Sans compte (formulaire public), la clé ne vit que dans le cache : la table exige un utilisateur.
+        record = (
+            IdempotencyRecord.objects.filter(user_id=user_id, key=key, expires_at__gt=timezone.now()).first()
+            if user_id is not None
+            else None
+        )
         if record is not None:
             return _replay(
                 {"body_hash": record.body_hash, "status": record.status_code, "body": record.response_body}, body_hash
@@ -84,18 +89,19 @@ def idempotent[F: Callable[..., Response]](view_method: F) -> F:
             if 200 <= response.status_code < 300:
                 stored = {"body_hash": body_hash, "status": response.status_code, "body": response.data}
                 expires_at = timezone.now() + TTL
-                IdempotencyRecord.objects.update_or_create(
-                    user_id=user_id,
-                    key=key,
-                    defaults={
-                        "method": request.method or "POST",
-                        "path": request.path[:255],
-                        "body_hash": body_hash,
-                        "status_code": response.status_code,
-                        "response_body": json.loads(json.dumps(response.data, default=str)),
-                        "expires_at": expires_at,
-                    },
-                )
+                if user_id is not None:
+                    IdempotencyRecord.objects.update_or_create(
+                        user_id=user_id,
+                        key=key,
+                        defaults={
+                            "method": request.method or "POST",
+                            "path": request.path[:255],
+                            "body_hash": body_hash,
+                            "status_code": response.status_code,
+                            "response_body": json.loads(json.dumps(response.data, default=str)),
+                            "expires_at": expires_at,
+                        },
+                    )
                 cache.set(cache_key, stored, int(TTL.total_seconds()))
             return response
         finally:

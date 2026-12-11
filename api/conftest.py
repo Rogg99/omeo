@@ -10,6 +10,7 @@ import pyotp
 import pytest
 from django.core.cache import cache
 from django.core.management import call_command
+from django.db import transaction
 from django.utils import timezone
 from rest_framework.test import APIClient
 
@@ -18,6 +19,8 @@ from apps.accounts.models import Role, StaffRole, User
 from apps.accounts.tokens import open_session
 from apps.core.audit import RequestMeta
 from config.celery import app as celery_app
+
+celery_app.autodiscover_tasks(force=True)
 
 PASSWORD = "Sup3r-Secret!"  # noqa: S105 - mot de passe de test
 META = RequestMeta(ip="127.0.0.1", user_agent="pytest")
@@ -64,6 +67,17 @@ def _eager_tasks(monkeypatch: pytest.MonkeyPatch) -> None:
         return celery_app.tasks[name].apply(args=args or (), kwargs=kwargs or {})
 
     monkeypatch.setattr(celery_app, "send_task", run)
+    monkeypatch.setattr(celery_app.conf, "task_always_eager", True)
+
+
+@pytest.fixture(autouse=True)
+def _run_on_commit(monkeypatch: pytest.MonkeyPatch) -> None:
+    """La transaction d'un test n'est jamais validée : on exécute les callbacks `on_commit` tout de suite."""
+
+    def run(func: Callable[[], Any], using: str | None = None, robust: bool = False) -> None:
+        func()
+
+    monkeypatch.setattr(transaction, "on_commit", run)
 
 
 @pytest.fixture

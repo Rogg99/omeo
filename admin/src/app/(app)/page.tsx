@@ -56,7 +56,9 @@ export default async function DashboardPage({ searchParams }: PageProps<"/">) {
   );
 
   const delta = (value: number | null | undefined) =>
-    value === null || value === undefined ? undefined : t("delta", { value: Math.abs(value), sign: value >= 0 ? "plus" : "minus" });
+    value === null || value === undefined
+      ? undefined
+      : t("delta", { value: Math.abs(value), sign: value >= 0 ? "plus" : "minus" });
 
   return (
     <div className="page">
@@ -73,7 +75,12 @@ export default async function DashboardPage({ searchParams }: PageProps<"/">) {
         }
       />
       <div className="row" style={{ flexWrap: "wrap", marginBottom: 16 }}>
-        <SelectFilter label={t("country")} param="country" allLabel={tc("all")} options={COUNTRIES.map((c) => ({ value: c, label: c }))} />
+        <SelectFilter
+          label={t("country")}
+          param="country"
+          allLabel={tc("all")}
+          options={COUNTRIES.map((c) => ({ value: c, label: c }))}
+        />
         <SelectFilter
           label={t("locale")}
           param="locale"
@@ -88,7 +95,7 @@ export default async function DashboardPage({ searchParams }: PageProps<"/">) {
         />
       </div>
 
-      <div className="grid g4">
+      <div className="g4 grid">
         {d.signups ? (
           <Kpi
             icon="users"
@@ -98,14 +105,21 @@ export default async function DashboardPage({ searchParams }: PageProps<"/">) {
             trend={(d.signups.delta_percent ?? 0) >= 0 ? "up" : "down"}
           />
         ) : null}
-        {d.active_users ? <Kpi icon="pulse" label={t("mau")} value={formatNumber(d.active_users.mau)} delta={t("dau_wau", { dau: d.active_users.dau ?? 0, wau: d.active_users.wau ?? 0 })} /> : null}
+        {d.active_users ? (
+          <Kpi
+            icon="pulse"
+            label={t("mau")}
+            value={formatNumber(d.active_users.mau)}
+            delta={t("dau_wau", { dau: d.active_users.dau ?? 0, wau: d.active_users.wau ?? 0 })}
+          />
+        ) : null}
         {d.trial_to_plus_rate !== null && d.trial_to_plus_rate !== undefined ? (
           <Kpi icon="crown" label={t("trial_to_plus")} value={formatRatio(d.trial_to_plus_rate)} />
         ) : null}
         {d.mrr ? <Kpi icon="dollar" label={t("mrr")} value={d.mrr.formatted ?? "—"} /> : null}
       </div>
 
-      <div className="grid g-21" style={{ marginTop: 16 }}>
+      <div className="g-21 grid" style={{ marginTop: 16 }}>
         {d.signups?.series ? (
           <section className="card" aria-labelledby="chart-signups">
             <div className="ch">
@@ -136,7 +150,7 @@ export default async function DashboardPage({ searchParams }: PageProps<"/">) {
         ) : null}
       </div>
 
-      <div className="grid g3" style={{ marginTop: 16 }}>
+      <div className="g3 grid" style={{ marginTop: 16 }}>
         {d.analyses ? (
           <section className="card" aria-labelledby="analyses">
             <div className="ch">

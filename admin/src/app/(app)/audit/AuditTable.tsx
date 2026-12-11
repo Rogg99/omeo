@@ -13,15 +13,51 @@ import { formatDateTime } from "@/lib/format";
 
 type Entry = components["schemas"]["AuditEntry"];
 
-const DOMAINS = ["users", "content", "feedback", "billing", "support", "campaigns", "settings", "team", "approvals"] as const;
-const TARGETS = ["user", "payment", "plan", "quotas", "promo", "ticket", "campaign", "settings", "staff", "approval", "feedback"] as const;
+const DOMAINS = [
+  "users",
+  "content",
+  "feedback",
+  "billing",
+  "support",
+  "campaigns",
+  "settings",
+  "team",
+  "approvals",
+] as const;
+const TARGETS = [
+  "user",
+  "payment",
+  "plan",
+  "quotas",
+  "promo",
+  "ticket",
+  "campaign",
+  "settings",
+  "staff",
+  "approval",
+  "feedback",
+] as const;
 
-export function AuditTable({ rows, total, page, pageSize }: { rows: Entry[]; total: number; page: number; pageSize: number }) {
+export function AuditTable({
+  rows,
+  total,
+  page,
+  pageSize,
+}: {
+  rows: Entry[];
+  total: number;
+  page: number;
+  pageSize: number;
+}) {
   const t = useTranslations("admin.audit");
   const tc = useTranslations("admin.common");
   const columns = useMemo<Column<Entry>[]>(
     () => [
-      { id: "created_at", header: t("col_when"), cell: ({ row }) => <span className="num">{formatDateTime(row.original.created_at)}</span> },
+      {
+        id: "created_at",
+        header: t("col_when"),
+        cell: ({ row }) => <span className="num">{formatDateTime(row.original.created_at)}</span>,
+      },
       { id: "actor", header: t("col_who"), cell: ({ row }) => row.original.actor ?? t("system") },
       { id: "action", header: t("col_action"), cell: ({ row }) => <Tag>{row.original.action}</Tag> },
       {
@@ -48,7 +84,11 @@ export function AuditTable({ rows, total, page, pageSize }: { rows: Entry[]; tot
           );
         },
       },
-      { id: "ip", header: t("col_ip"), cell: ({ row }) => <span className="faint small num">{row.original.ip ?? "—"}</span> },
+      {
+        id: "ip",
+        header: t("col_ip"),
+        cell: ({ row }) => <span className="faint small num">{row.original.ip ?? "—"}</span>,
+      },
     ],
     [t],
   );
@@ -64,8 +104,18 @@ export function AuditTable({ rows, total, page, pageSize }: { rows: Entry[]; tot
       tools={
         <>
           <SearchFilter label={t("search_target")} param="target_id" />
-          <SelectFilter label={t("col_action")} param="action" allLabel={tc("all")} options={DOMAINS.map((d) => ({ value: d, label: t(`domain_${d}`) }))} />
-          <SelectFilter label={t("col_target")} param="target_type" allLabel={tc("all")} options={TARGETS.map((d) => ({ value: d, label: d }))} />
+          <SelectFilter
+            label={t("col_action")}
+            param="action"
+            allLabel={tc("all")}
+            options={DOMAINS.map((d) => ({ value: d, label: t(`domain_${d}`) }))}
+          />
+          <SelectFilter
+            label={t("col_target")}
+            param="target_type"
+            allLabel={tc("all")}
+            options={TARGETS.map((d) => ({ value: d, label: d }))}
+          />
         </>
       }
     />

@@ -148,7 +148,7 @@ class TestCheckout:
 @pytest.mark.django_db
 class TestWebhookActivatesAccess:
     @pytest.fixture(autouse=True)
-    def chariow(self, settings: Any) -> None:
+    def chariow(self, settings: Any, reference: None) -> None:
         settings.PAYMENTS_PROVIDER = "chariow"
         settings.PAYMENTS_WEBHOOK_SECRET = SECRET
         Plan.objects.filter(code="plus_monthly").update(web_price_id="prd_m")

@@ -38,20 +38,29 @@ def delay_for(failures: int) -> int:
 
 
 def check(identifier: str, *, scope: str = "login") -> None:
-    state = cache.get(_key(identifier, scope))
-    if not state:
+    key = _key(identifier, scope)
+    state = cache.get_many([key, key + ":at"])
+    failures, last_failure = state.get(key), state.get(key + ":at")
+    if not failures or last_failure is None:
         return
-    failures, last_failure = state
-    remaining = int(last_failure + delay_for(failures) - time.time())
+    remaining = int(last_failure + delay_for(int(failures)) - time.time())
     if remaining > 0:
         raise RateLimited(headers={"Retry-After": str(remaining)}, meta={"retry_after": remaining})
 
 
 def record_failure(identifier: str, *, scope: str = "login") -> None:
+    """Compte un échec avec `add` puis `incr`, atomiques dans Redis : des requêtes parallèles sont
+    toutes comptées (securite-force-brute.md, F3)."""
     key = _key(identifier, scope)
-    failures, _last = cache.get(key) or (0, 0.0)
-    cache.set(key, (failures + 1, time.time()), WINDOW_S)
+    cache.add(key, 0, WINDOW_S)
+    try:
+        cache.incr(key)
+    except ValueError:  # clé expirée entre add et incr
+        cache.add(key, 1, WINDOW_S)
+    cache.touch(key, WINDOW_S)
+    cache.set(key + ":at", time.time(), WINDOW_S)
 
 
 def reset(identifier: str, *, scope: str = "login") -> None:
-    cache.delete(_key(identifier, scope))
+    key = _key(identifier, scope)
+    cache.delete_many([key, key + ":at"])

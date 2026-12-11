@@ -22,6 +22,7 @@ from apps.core.presenters import image_out
 from apps.core.throttles import (
     AuthAccountThrottle,
     AuthIpThrottle,
+    AuthUserThrottle,
     PublicFormThrottle,
     PublicReadThrottle,
     RegisterThrottle,
@@ -138,7 +139,7 @@ class MfaVerifyView(PublicAPIView):
 
 class MfaStepUpView(AppAPIView):
     permission_classes = (IsAuthenticated, HasPermission)
-    throttle_classes = (AuthIpThrottle,)
+    throttle_classes = (AuthIpThrottle, AuthUserThrottle)
     required_permission = AUTHENTICATED_STAFF
 
     @extend_schema(operation_id="stepUpMfa", request=s.MfaCodeSerializer)

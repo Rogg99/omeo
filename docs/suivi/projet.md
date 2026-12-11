@@ -69,7 +69,7 @@ Une feature est transverse quand plusieurs pans y participent. L'API calcule et 
 | Idempotency-Key sur les écritures | ✅ | |
 | Contrôle d'accès staff : permissions, step-up MFA, quatre yeux | ✅ | |
 | Journal d'audit (avant, après) | ✅ | |
-| Protection contre la force brute | 🚧 | F1 corrigée ; F2, F3, F4 ouvertes (faibles) |
+| Protection contre la force brute | 🚧 | F1, F3, F4 corrigées ; F2 corrigée en dev, à vérifier au déploiement |
 | Révocation des jetons sur rejeu | ✅ | |
 | Téléversements (S3/MinIO), rejet conservé | ✅ | |
 | Tâches Celery (on_commit) | ✅ | |
@@ -122,8 +122,8 @@ Une feature est transverse quand plusieurs pans y participent. L'API calcule et 
 |---|---|---|---|---|
 | A-01 | OAuth Google / Apple, Health Connect / HealthKit | Identifiants par flavor | T02, T13, T14 hors mock | toi |
 | C-01 | Génération Dart des `oneOf` | Générateur dart-dio | Contournement côté mobile à retirer | dev |
-| S-02 | F2 : IP falsifiable sans nginx | Vérification au déploiement | Faible | dev |
-| S-03 | F3 : compteur non atomique ; F4 : step-up limité par IP | Correctifs prévus | Faible | dev |
+| S-02 | F2 : IP falsifiable sans nginx | ✅ Ports de `compose.yml` sur 127.0.0.1 ; reste à vérifier au déploiement | Faible | dev |
+| S-03 | F3 : compteur non atomique ; F4 : step-up limité par IP | ✅ Corrigées (`cache.add`/`incr`, `AuthUserThrottle`) | Faible | dev |
 
 ## Avant la mise en production
 

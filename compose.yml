@@ -37,7 +37,7 @@ services:
   api:
     <<: *api
     ports:
-      - "8000:8000"  # accès direct, sans nginx
+      - "127.0.0.1:8000:8000"  # accès direct, sans nginx
 
   worker:
     <<: *api
@@ -63,7 +63,7 @@ services:
       dockerfile: ../docker/next.Dockerfile
       target: prod
     ports:
-      - "3001:3000"  # accès direct, sans nginx
+      - "127.0.0.1:3001:3000"  # accès direct, sans nginx
     depends_on: [api]
 
   web:
@@ -83,7 +83,7 @@ services:
       dockerfile: ../docker/next.Dockerfile
       target: prod
     ports:
-      - "3000:3000"  # accès direct, sans nginx
+      - "127.0.0.1:3000:3000"  # accès direct, sans nginx
     depends_on: [api]
 
   db:
@@ -93,7 +93,7 @@ services:
       POSTGRES_PASSWORD: omeo
       POSTGRES_DB: omeo
     ports:
-      - "5432:5432"  # accès depuis un client SQL sur l'hôte
+      - "127.0.0.1:5432:5432"  # accès depuis un client SQL sur l'hôte
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:

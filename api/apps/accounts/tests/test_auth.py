@@ -242,6 +242,18 @@ class TestStaffMfa:
         response = client.post("/api/v1/auth/mfa/step-up", {"code": totp_now(secret)}, format="json")
         assert response.status_code == 429
 
+    def test_step_up_throttled_per_user(self, superadmin: tuple[User, str]) -> None:
+        from types import SimpleNamespace
+
+        from apps.core.throttles import AuthUserThrottle
+
+        staff, _ = superadmin
+        throttle = AuthUserThrottle()
+        key = throttle.get_cache_key(SimpleNamespace(user=staff), None)  # type: ignore[arg-type]
+        assert key and str(staff.pk) in key
+        anon_user = SimpleNamespace(is_authenticated=False)
+        assert throttle.get_cache_key(SimpleNamespace(user=anon_user), None) is None  # type: ignore[arg-type]
+
     def test_staff_idle_timeout(self, superadmin: tuple[User, str]) -> None:
         staff, _ = superadmin
         client = login_client(staff, mfa_verified=True)
@@ -430,3 +442,15 @@ def test_lockout_after_failures(anon: APIClient, user: User) -> None:
         lockout.check(user.email)
     lockout.reset(user.email)
     lockout.check(user.email)
+
+
+def test_parallel_failures_all_counted(user: User) -> None:
+    from concurrent.futures import ThreadPoolExecutor
+
+    from django.core.cache import cache
+
+    from apps.accounts import lockout
+
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        list(pool.map(lambda _: lockout.record_failure(user.email), range(40)))
+    assert cache.get(lockout._key(user.email, "login")) == 40

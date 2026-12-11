@@ -51,6 +51,19 @@ class AuthAccountThrottle(SimpleRateThrottle):
         return self.cache_format % {"scope": f"{self.scope}_account", "ident": digest}
 
 
+class AuthUserThrottle(SimpleRateThrottle):
+    """Par utilisateur connecté, pour le code redemandé avant une action sensible
+    (docs/technique/securite-force-brute.md, F4). Ignore les requêtes anonymes."""
+
+    scope = "auth"
+
+    def get_cache_key(self, request: Request, view: APIView) -> str | None:
+        user = getattr(request, "user", None)
+        if not (user and user.is_authenticated):
+            return None
+        return self.cache_format % {"scope": f"{self.scope}_user", "ident": user.pk}
+
+
 class RegisterThrottle(IpThrottle):
     scope = "register"
 

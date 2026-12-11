@@ -83,8 +83,9 @@ N'importe qui peut bloquer le compte d'une victime jusqu'à 15 min en ratant vol
 | 1 | ✅ Fait. Les essais de code sont comptés par **utilisateur** : `AuthAccountThrottle` lit l'identifiant contenu dans le `mfa_token` au lieu du jeton brut. | F1 |
 | 2 | ✅ Fait. **Blocage progressif dédié aux codes ratés** (`lockout`, scope `mfa`, clé `mfa-fail:<empreinte de l'id>`), qu'une connexion réussie ne remet pas à zéro. Il s'applique à `/auth/mfa/verify` et au code redemandé avant une action sensible. | F1, F4 |
 | 3 | ✅ Fait. Le `mfa_token` est **à usage unique** : il porte un identifiant (`jti`) marqué comme utilisé dans Redis (`cache.add`, opération atomique) après une vérification **réussie**. Un code raté ne consomme pas le jeton, pour qu'une faute de frappe n'oblige pas à ressaisir le mot de passe : le blocage par utilisateur suffit contre la force brute. | F1 |
-| 4 | Publier les ports de `compose.yml` sur `127.0.0.1` seulement. Après chaque déploiement, vérifier depuis l'extérieur que les ports 10200 à 10213 ne répondent pas. | F2 |
-| 5 | Compter les échecs avec `cache.add` et `cache.incr` (opérations atomiques de Redis). | F3 |
+| 4 | ✅ Fait en dev. Publier les ports de `compose.yml` sur `127.0.0.1` seulement. Après chaque déploiement, vérifier depuis l'extérieur que les ports 10200 à 10213 ne répondent pas. | F2 |
+| 5 | ✅ Fait. Compter les échecs avec `cache.add` et `cache.incr` (opérations atomiques de Redis). | F3 |
+| 6 | ✅ Fait. `AuthUserThrottle` (5/min par utilisateur connecté) sur le code redemandé avant une action sensible. | F4 |
 
 Effet : les correctifs 1 à 3 font tomber la probabilité de deviner un code TOTP à moins de 1 % par an.
 
@@ -99,4 +100,5 @@ Dans `api/apps/accounts/tests/test_auth.py` (`TestStaffMfa`) :
 - `test_mfa_token_single_use` : un `mfa_token` déjà utilisé est refusé.
 - `test_failed_code_keeps_token_usable` : un code raté ne consomme pas le jeton.
 
-Reste à écrire avec le correctif 5 : des échecs de connexion envoyés en parallèle sont tous comptés.
+- `test_parallel_failures_all_counted` : des échecs envoyés en parallèle sont tous comptés.
+- `test_step_up_throttled_per_user` : le step-up est limité par utilisateur.

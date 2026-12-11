@@ -1,0 +1,108 @@
+# Déploiement en production
+
+> État du VPS relevé le 2026-12-11 (lecture seule, `deployci@195.26.244.215`). Plan de mise en prod et de CD par tag.
+
+## 1. État du serveur
+
+| Élément | Constat | Impact |
+|---|---|---|
+| Machine | Contabo, 6 vCPU, 15 Go RAM (7,7 Go dispo), 391 Go disque (53 %), **pas de swap** | Suffisant ; ajouter 4 Go de swap (builds Next) |
+| OS | **Ubuntu 20.04** (support standard fini), noyau 5.4, 104 paquets à jour en attente, `unattended-upgrades` inactif | Risque sécu ; migration 22.04/24.04 à planifier hors Omeo |
+| Docker | 28.1.1, compose v2.33.1 | OK |
+| nginx (hôte) | **1.18.0**, sites : kams-bejwelry, steps-technologies, vaultian | **Bloquant** : `deploy/nginx/install.sh` exige ≥ 1.19.4 |
+| Certificats | certbot (snap), renouvellement auto actif ; rien pour `my-omeo.app` | À créer (DNS-01 Cloudflare) |
+| DNS | `my-omeo.app`, `api.`, `admin.`, `staging.` résolvent via Cloudflare (proxy) | Vérifier que l'origine pointe sur 195.26.244.215 |
+| Pare-feu | **aucun** (`ufw` absent, `INPUT ACCEPT`, `DOCKER-USER` vide), fail2ban **inactif** | Postgres/Redis d'autres projets ouverts sur Internet (5422, 5427, 5432, 6327, 6372, 10032, 20032, 54132…) |
+| SSH | `PermitRootLogin yes`, `PasswordAuthentication yes` | À durcir |
+| Voisins | ~35 conteneurs (Coolify, muntur, findlove, nextcloud, grafana…) | Ports pris : 3000, 8000, 80/443 (nginx hôte), 447, 5432… |
+| `~/omeo` | Clone HTTPS figé au 2026-11-15 (`6e75cc7`), sans `deploy/`, sans `.env`, rien ne tourne | À remplacer par la structure ci-dessous |
+
+## 2. Prérequis avant la première mise en prod
+
+Bloquants :
+1. **nginx ≥ 1.19.4** : passer au dépôt officiel nginx.org (stable 1.28). Les trois sites existants sont repris tels quels ; `nginx -t` avant rechargement, fenêtre de maintenance courte.
+2. **Pare-feu** : ufw ou nftables, entrée autorisée sur 22, 80, 443 et les ports mail (25, 465, 587, 993) ; et une règle `DOCKER-USER` qui bloque l'accès externe aux ports publiés par Docker (sinon ufw est contourné).
+3. **`compose.prod.yml`** : le `compose.yml` actuel est un compose de dev (code monté, mots de passe en dur, cible `dev`). Version prod : images `target: prod`, aucun volume de code, secrets dans `.env` hors git, ports publiés uniquement sur `127.0.0.1` et hors des ports occupés (plage 181xx), `restart: unless-stopped`, limites mémoire, healthchecks sur api/web/admin.
+4. **Secrets** dans `/etc/omeo/` (600, root) : `.env` prod et staging, Chariow, stores, OpenRouter, email, `MEDIA_URL_SECRET`, jeton Cloudflare.
+5. **Clé de déploiement GitHub** en lecture seule sur `Rogg99/omeo`, dédiée au VPS.
+
+Recommandés (même passage) : swap 4 Go, fail2ban sur sshd, `PasswordAuthentication no` et `PermitRootLogin prohibit-password` (vérifier d'abord que toutes les clés d'accès sont en place), `unattended-upgrades` sécurité seulement.
+
+## 3. Disposition sur le serveur
+
+Utilisateur système dédié `omeo` (groupe docker, sans sudo) plutôt que `deployci`, partagé avec les autres projets.
+
+```
+/srv/omeo/
+  repo/                  clone nu (git fetch --tags)
+  releases/v1.2.0-stable/ worktree du tag
+  current -> releases/v1.2.0-stable
+  previous -> releases/v1.1.3-stable
+  backups/               pg_dump avant chaque migration (14 jours)
+  deploy.log
+/etc/omeo/prod.env, staging.env
+```
+
+Projets compose distincts : `omeo-prod` et `omeo-staging` (volumes séparés, même nginx hôte).
+
+## 4. CD par tag `vX.Y.Z-stable`
+
+### Principe : le VPS tire, GitHub ne pousse pas
+
+Un timer systemd (`omeo-deploy.timer`, toutes les 2 min) lance `deploy/cd/probe.sh` :
+
+1. `git ls-remote --tags` ; ne retient que les tags `^v[0-9]+\.[0-9]+\.[0-9]+-stable$` (prod) ou `-rc[0-9]+$` (staging).
+2. Ignore les tags déjà déployés ou déjà en échec (`/srv/omeo/state/`).
+3. **Contrôles d'acceptation** :
+   - le tag est signé par une clé autorisée (`git verify-tag` avec `gpg.ssh.allowedSignersFile`) ;
+   - le commit est un ancêtre de `origin/main` ;
+   - la CI est au vert sur ce commit (`GET /repos/…/commits/<sha>/check-runs`, jeton GitHub en lecture seule) ;
+   - le tag est plus récent que la version en place (pas de retour arrière involontaire).
+4. Verrou `flock` : un seul déploiement à la fois.
+5. Lance `deploy/cd/deploy.sh <tag>`.
+
+Aucune clé SSH du serveur n'est stockée dans GitHub ; le VPS n'a besoin que d'un accès en lecture au dépôt.
+
+### `deploy.sh <tag>`
+
+1. `git worktree add releases/<tag> <tag>`.
+2. `docker compose -f compose.prod.yml build` (images taguées `omeo-api:<tag>` etc., le service courant tourne toujours).
+3. `pg_dump -Fc` vers `backups/pre_<tag>_<date>.dump` ; échec = arrêt.
+4. `docker compose run --rm api python manage.py migrate --noinput` (migrations **rétrocompatibles** obligatoires : ajout d'abord, suppression à la version suivante).
+5. `collectstatic`, puis `up -d` des services api, worker, beat, web, admin.
+6. **Contrôle de santé** (90 s max) : `/health/` de l'API, page d'accueil du site, page de connexion de l'admin, via nginx en local (`curl --resolve`).
+7. Succès : `current` → nouveau tag, `previous` → ancien ; nettoyage des releases au-delà de 3 et `docker image prune` des tags non utilisés.
+8. Échec : **retour arrière automatique** vers `previous` (`up -d` des anciennes images). Si une migration a déjà tourné et casse l'ancienne version, restauration du dump uniquement à la main (jamais automatique).
+9. Notification (Telegram, déjà utilisé sur ce serveur par `et_watch.sh`, ou email) : succès, échec, retour arrière.
+
+### Côté développeur
+
+```bash
+git tag -s v1.2.0-rc1 -m "…"     && git push origin v1.2.0-rc1     # → staging
+git tag -s v1.2.0-stable -m "…"  && git push origin v1.2.0-stable  # → prod
+```
+
+Retour arrière manuel : `sudo -u omeo /srv/omeo/current/deploy/cd/deploy.sh v1.1.3-stable --force`.
+
+### CI à ajouter
+
+Un workflow `release.yml` sur `push: tags: ['v*']` qui rejoue lint, tests et build Docker de l'API, du site et de l'admin. Le probe attend ce résultat avant de déployer.
+
+## 5. Données et exploitation
+
+- **Sauvegardes** : `pg_dump` quotidien hors déploiement, copie hors du VPS (bucket S3 ou Nextcloud distant), test de restauration mensuel.
+- **MinIO / médias** : volume dédié, inclus dans la sauvegarde distante.
+- **Supervision** : `blackbox_exporter` et grafana sont déjà présents, ajouter les sondes `my-omeo.app` et `api.my-omeo.app` ; alerte si un certificat expire sous 15 jours.
+- **Journaux** : `logging: json-file` avec `max-size: 10m`, `max-file: 3` (sinon le disque se remplit).
+
+## 6. Ordre de mise en œuvre
+
+| # | Étape | Qui |
+|---|---|---|
+| 1 | Pare-feu, fail2ban, swap, durcissement SSH | VPS (sudo) |
+| 2 | nginx.org 1.28, reprise des 3 sites existants | VPS (sudo) |
+| 3 | `compose.prod.yml`, `deploy/cd/{probe,deploy}.sh`, unités systemd, `release.yml` | dépôt |
+| 4 | Utilisateur `omeo`, `/srv/omeo`, clé de déploiement, secrets `/etc/omeo` | VPS |
+| 5 | `install.sh` nginx Omeo + certificat `*.my-omeo.app` | VPS |
+| 6 | Tag `v1.0.0-rc1` → staging, recette complète | tous |
+| 7 | Tag `v1.0.0-stable` → prod, puis activation du timer | tous |

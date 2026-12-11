@@ -6,7 +6,7 @@
 server {
     listen 80;
     listen [::]:80;
-    server_name {{SITE}} {{WWW}} {{API}} {{ADMIN}} {{MEDIA}};
+    server_name {{SITE}} {{WWW}} {{API}} {{ADMIN}};
     return 301 https://$host$request_uri;
 }
 
@@ -58,6 +58,35 @@ server {
         proxy_pass http://127.0.0.1:{{PORT_API}};
     }
 
+    # ───── Médias (MinIO n'est jamais exposé ; toute autre requête répond 404) ─────
+    #   /medias/m/{expire}/{jeton}/{dossier}/-/{fichier}  média publié, URL signée par l'API (secure_link)
+    #   /omeo-{public,private}/{clé}?X-Amz-...            URL présignée S3 (envoi PUT, lecture d'un privé)
+    # Les URL présignées restent à la racine : leur signature couvre le chemin exact, et MinIO
+    # n'accepte pas de préfixe. Le Host arrive intact (il fait aussi partie de la signature).
+    location ~ "^/medias/m/(?<m_exp>[0-9]{10})/(?<m_tok>[A-Za-z0-9_-]{22})/(?<m_scope>[A-Za-z0-9._/-]+?)/-/(?<m_file>[A-Za-z0-9._/-]+)$" {
+        limit_except GET HEAD { deny all; }
+        secure_link $m_tok,$m_exp;
+        secure_link_md5 "$m_exp:$m_scope:{{MEDIA_SECRET}}";
+        if ($secure_link = "")  { return 403; }  # jeton faux
+        if ($secure_link = "0") { return 410; }  # URL expirée
+        include snippets/omeo-media.conf;
+        proxy_set_header Authorization "";
+        # URI explicite : la query string du client n'est jamais transmise
+        proxy_pass http://127.0.0.1:{{PORT_MEDIA}}/omeo-public/$m_scope/$m_file;
+    }
+
+    location ~ "^/omeo-(public|private)/[A-Za-z0-9._/-]+$" {
+        limit_except GET HEAD PUT { deny all; }
+        if ($omeo_s3_presigned = 0) { return 403; }
+        client_max_body_size 600m;  # vidéos d'exercices (100 Mo max via Cloudflare gratuit)
+        proxy_request_buffering off;
+        include snippets/omeo-media.conf;
+        proxy_pass http://127.0.0.1:{{PORT_MEDIA}};
+    }
+
+    location /medias/ { return 404; }
+    location @omeo_media_denied { return 404; }
+
     location / {
         limit_req zone=omeo_api burst=40 nodelay;
         include snippets/omeo-proxy.conf;
@@ -81,54 +110,4 @@ server {
         include snippets/omeo-proxy.conf;
         proxy_pass http://127.0.0.1:{{PORT_ADMIN}};
     }
-}
-
-# Médias. MinIO n'est jamais exposé : seules trois formes de requêtes passent, tout le reste répond 404.
-#   /m/{expire}/{jeton}/{dossier}/-/{fichier}   média publié, URL signée par l'API (secure_link)
-#   /omeo-{public,private}/{clé}?X-Amz-...      URL présignée S3 (envoi PUT, lecture d'un fichier privé)
-# Le Host arrive intact : il fait partie de la signature des URL présignées.
-server {
-    listen 443 ssl;
-    listen [::]:443 ssl;
-    server_name {{MEDIA}};
-    {{HTTP2}}
-    include snippets/omeo-tls.conf;
-    add_header X-Robots-Tag "noindex, nofollow" always;
-
-    client_max_body_size 600m;  # vidéos d'exercices (attention : 100 Mo max via Cloudflare gratuit)
-    proxy_request_buffering off;
-    proxy_buffering off;
-
-    # Rien ne trahit MinIO : ni ses en-têtes, ni ses pages d'erreur XML
-    proxy_hide_header X-Amz-Request-Id;
-    proxy_hide_header X-Amz-Id-2;
-    proxy_hide_header X-Amz-Version-Id;
-    proxy_hide_header X-Amz-Bucket-Region;
-    proxy_hide_header X-Minio-Deployment-Id;
-    proxy_hide_header X-Xss-Protection;
-    proxy_intercept_errors on;
-    error_page 400 401 403 404 405 409 410 411 412 413 416 = @omeo_media_denied;
-
-    location ~ "^/m/(?<m_exp>[0-9]{10})/(?<m_tok>[A-Za-z0-9_-]{22})/(?<m_scope>[A-Za-z0-9._/-]+?)/-/(?<m_file>[A-Za-z0-9._/-]+)$" {
-        limit_except GET HEAD { deny all; }
-        secure_link $m_tok,$m_exp;
-        secure_link_md5 "$m_exp:$m_scope:{{MEDIA_SECRET}}";
-        if ($secure_link = "")  { return 403; }  # jeton faux
-        if ($secure_link = "0") { return 410; }  # URL expirée
-        include snippets/omeo-proxy.conf;
-        proxy_set_header Authorization "";
-        # URI explicite : la query string du client n'est jamais transmise
-        proxy_pass http://127.0.0.1:{{PORT_MEDIA}}/omeo-public/$m_scope/$m_file;
-    }
-
-    location ~ "^/omeo-(public|private)/[A-Za-z0-9._/-]+$" {
-        limit_except GET HEAD PUT { deny all; }
-        if ($omeo_s3_presigned = 0) { return 403; }
-        include snippets/omeo-proxy.conf;
-        proxy_pass http://127.0.0.1:{{PORT_MEDIA}};
-    }
-
-    location / { return 404; }
-
-    location @omeo_media_denied { return 404; }
 }

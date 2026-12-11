@@ -109,6 +109,7 @@ staged=(
   "conf.d/10-omeo-http.conf"
   "snippets/omeo-tls.conf"
   "snippets/omeo-proxy.conf"
+  "snippets/omeo-media.conf"
   "sites-available/my-omeo.app"
   "sites-enabled/my-omeo.app"
 )
@@ -131,10 +132,11 @@ install -m 644 "$SRC/conf.d/10-omeo-http.conf"    "$NGINX/conf.d/"
 printf '%s\n' "$realip" > "$NGINX/conf.d/05-cloudflare-realip.conf"
 install -m 644 "$SRC/snippets/omeo-tls.conf"   "$NGINX/snippets/"
 install -m 644 "$SRC/snippets/omeo-proxy.conf" "$NGINX/snippets/"
+install -m 644 "$SRC/snippets/omeo-media.conf" "$NGINX/snippets/"
 
 # Les vhosts contiennent le secret des médias : lisibles par root uniquement (nginx les lit en root)
 umask 077
-render "$DOMAIN" "www.$DOMAIN" "api.$DOMAIN" "admin.$DOMAIN" "media.$DOMAIN" \
+render "$DOMAIN" "www.$DOMAIN" "api.$DOMAIN" "admin.$DOMAIN" "-" \
   no public "$PROD_MEDIA_SECRET" "${PROD_PORTS[@]}" > "$NGINX/sites-available/$DOMAIN"
 umask 022
 

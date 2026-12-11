@@ -11,7 +11,7 @@ Pas de staging sur ce serveur. Ports publiés par `compose.prod.yml` :
 | Site `my-omeo.app` | 10200 |
 | Admin `admin.my-omeo.app` | 10201 |
 | API `api.my-omeo.app` | 10202 |
-| Médias (MinIO) `media.my-omeo.app` | 10203 |
+| Médias (MinIO) `api.my-omeo.app/medias/` et URL présignées `api.my-omeo.app/omeo-*/` | 10203 |
 
 - Accès direct par l'IP ou hôte inconnu : connexion coupée (`444`, poignée de main TLS refusée).
 - Admin : réservé aux IP de `snippets/omeo-admin-allow.conf`.
@@ -20,9 +20,9 @@ Pas de staging sur ce serveur. Ports publiés par `compose.prod.yml` :
 
 ## Médias : rien n'est public, MinIO est invisible
 
-`media.*` n'accepte que deux formes de requêtes ; tout le reste répond `404`, sans en-tête ni page d'erreur MinIO.
+Les médias (sur `api.my-omeo.app`) n'acceptent que deux formes de requêtes ; tout le reste répond `404`, sans en-tête ni page d'erreur MinIO.
 
-1. **Média publié** : `/m/{expire}/{jeton}/{dossier}/-/{fichier}`, URL signée par l'API (`public_url()` dans
+1. **Média publié** : `/medias/m/{expire}/{jeton}/{dossier}/-/{fichier}`, URL signée par l'API (`public_url()` dans
    `api/apps/core/storage.py`) et vérifiée par le module `secure_link`. Le jeton couvre le dossier : les
    segments et variantes d'un manifeste HLS restent valides. Durée : entre 1 et 2 × `MEDIA_URL_TTL_SECONDS`.
 2. **URL présignée S3** (`X-Amz-Signature`) : envois `PUT` et lecture des fichiers privés. `GET`, `HEAD` et
@@ -65,4 +65,4 @@ Vérifier le renouvellement : `sudo certbot renew --dry-run`.
 ## Limites
 
 Cloudflare gratuit refuse les corps de requête de plus de 100 Mo : les vidéos d'exercices plus lourdes ne
-passent pas par `media.my-omeo.app`.
+passent pas par `api.my-omeo.app`.

@@ -136,7 +136,7 @@ services:
       retries: 5
     mem_limit: 256m
 
-  # Stockage S3. Seule l'API S3 est publiée (media.my-omeo.app via nginx) ; console non exposée.
+  # Stockage S3. Seule l'API S3 est publiée (api.my-omeo.app/medias/ via nginx) ; console non exposée.
   minio:
     <<: *restart
     image: cgr.dev/chainguard/minio@sha256:18c8fa28697b25e0f34c6faae171079e88a03efb8e76a21d3b5d07b4e3cbef3e

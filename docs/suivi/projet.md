@@ -1,139 +1,142 @@
-# Suivi du projet Omeo (tous les pans)
+# Suivi du projet Omeo : API, Mobile, Admin, Web
 
-> Mis à jour le 11 décembre 2026 (après la fusion de l'admin dans `main`). Le détail écran par écran du mobile est dans [mobile.md](mobile.md).
-> **Mise à jour :** chaque session modifie ce fichier dans le commit qui termine un module, avec le statut et la date de la ligne concernée.
+> Mis à jour le 11 décembre 2026, après la fusion de l'admin et du site dans `main`. Le détail écran par écran du mobile est dans [mobile.md](mobile.md).
+> Les features viennent du [catalogue](../produit/01-catalogue-features.md), de [admin.md](../produit/admin.md) et de [site-vitrine.md](../produit/site-vitrine.md).
+> **Mise à jour :** chaque session modifie ce fichier dans le commit qui termine une feature, avec le statut de la case concernée.
 
 ## Légende
 
 | Statut | Signification |
 |---|---|
-| ✅ Fait | Terminé et fusionné dans `main` |
-| 🔀 À fusionner | Terminé sur une branche, pas encore dans `main` |
-| 🚧 En cours | Commencé |
-| ⏳ À faire | Pas commencé |
-| ⛔ Bloqué | Attend une décision ou un élément externe (voir [Blocages](#blocages)) |
+| ✅ | Fait, dans `main` |
+| 🔎 | Livré, mais un point de la spec reste à vérifier (voir la note) |
+| 🚧 | En cours |
+| ⏳ | À faire |
+| ⛔ | Bloqué (voir [Blocages](#blocages)) |
+| — | Ce pan n'est pas concerné |
 
 ## Vue d'ensemble
 
-| Pan | Dossier | Spécification | État | Avancement |
+| Pan | Dossier | Features propres | Part dans les features transverses | État |
 |---|---|---|---|---|
-| Contrat OpenAPI | `contracts/` | [CHANGES.md](../../contracts/CHANGES.md) | ✅ version 1.2.0, lint Redocly propre | 100 % (1 correctif de génération Dart ouvert) |
-| API (Django) | `api/` | [prompts/api.md](../prompts/api.md) | ✅ 13 apps, mypy strict, couverture 90 % | ~95 % |
-| Mobile (Flutter) | `mobile/` | [mobile.md](mobile.md) | ✅ 127 écrans sur 127 | 100 % des écrans, mise en prod à préparer |
-| Admin (Next.js) | `admin/` | [produit/admin.md](../produit/admin.md) | ✅ tous les modules dans `main` | ~90 % |
-| Site web (Next.js) | `web/` | [produit/site-vitrine.md](../produit/site-vitrine.md) | ✅ refonte dans `main` | ~90 % |
-| Foodscan (IA photo) | `foodscanner/` | [technique/foodscan.md](../technique/foodscan.md) | ✅ déployé à part (Contabo), hors git | en production |
-| Partagé (i18n, tokens) | `shared/` | [technique/i18n.md](../technique/i18n.md), [design-tokens.md](../technique/design-tokens.md) | 🚧 fr et en complets, 6 langues en repli anglais | ~60 % des traductions |
-| Infra, CI, déploiement | `compose.yml`, `docker/`, `deploy/`, `.github/` | [technique/domaines.md](../technique/domaines.md) | 🚧 compose complet, CI api et web, nginx prêt | ~60 % |
-| Sécurité | transversal | [technique/securite-force-brute.md](../technique/securite-force-brute.md), [controle-acces.md](../technique/controle-acces.md) | 🚧 F1 corrigée, F2 à F4 ouvertes (faibles) | ~80 % |
+| API (Django) | `api/` | ✅ (force brute 🚧) | ✅ | 13 apps, mypy strict, couverture des tests 90 %, CI au vert |
+| Mobile (Flutter) | `mobile/` | ✅ (mise en prod ⏳) | ✅ (⛔ social et santé hors mock) | 127 écrans sur 127 |
+| Admin (Next.js) | `admin/` | ✅ (🔎 tableau de bord, CI ⏳) | 🔎 3 points à vérifier | tous les modules, e2e Playwright |
+| Web (Next.js) | `web/` | 🔎 cookies | ✅ | toutes les pages, Lighthouse en CI |
 
-## Branches
+## Features transverses
 
-| Branche | Contenu | État |
+Une feature est transverse quand plusieurs pans y participent. L'API calcule et décide ; les clients affichent.
+
+| # | Feature | Prio | API | Mobile | Admin | Web | Note |
+|---|---|---|---|---|---|---|---|
+| T01 | Inscription email et mot de passe, vérification de l'email | P0 | ✅ | ✅ | ✅ renvoi de l'email | ✅ connexion à l'abonnement | |
+| T02 | Connexion Google / Apple, lier et délier | P0 | ✅ | ⛔ A-01 | — | ✅ (mock) | identifiants OAuth à fournir |
+| T03 | Mot de passe oublié et changement | P0 | ✅ | ✅ | ✅ réinitialisation par le support | — | |
+| T04 | Suppression du compte et export des données | P0 | ✅ | ✅ | ✅ | ✅ page publique | |
+| T05 | CGU, confidentialité, consentements versionnés | P0 | ✅ | ✅ SYS-05 | ✅ contenus | ✅ pages légales | |
+| T06 | Code d'invitation et parrainage | P0 | ✅ | ✅ REF-01 | ✅ réglages | ✅ `/i/{code}` | |
+| T07 | Photo analysée par l'IA (foodscan) et quotas | P0 | ✅ | ✅ | ✅ réglages du modèle | — | service IA à part, sur Contabo |
+| T08 | Correction des ingrédients, avis sur une analyse | P0 | ✅ | ✅ | ✅ module Avis | — | |
+| T09 | Saisie vocale et en texte | P1 | ✅ | ✅ | — | — | |
+| T10 | Catalogue de plats et aliments | P0 | ✅ | ✅ | ✅ contenus | — | |
+| T11 | Accueil, journal du jour, hydratation | P0 | ✅ | ✅ | — | — | |
+| T12 | Progression 7 jours, puis 30 j, 90 j, 1 an (Plus) | P0/P1 | ✅ | ✅ | — | — | |
+| T13 | Suivi du poids et import santé | P0 | ✅ | ⛔ A-01 | — | — | saisie manuelle faite |
+| T14 | Pas, dépense, balance, résumé de la semaine | P0 | ✅ | ⛔ A-01 | — | — | saisie manuelle faite |
+| T15 | Exercices en vidéo et séances guidées | P1 | ✅ | ✅ | ✅ contenus | — | |
+| T16 | Programmes | P1 | ✅ | ✅ | ✅ contenus jour par jour | — | |
+| T17 | Challenges validés automatiquement | P1 | ✅ | ✅ | ✅ contenus et règles | — | |
+| T18 | Points, niveaux, badges, séries, récompenses | P1 | ✅ | ✅ | ✅ barème et niveaux | — | |
+| T19 | Recettes, plantes, prévention | P0/P1 | ✅ | ✅ | ✅ contenus | — | |
+| T20 | FAQ | P0 | ✅ | ✅ | ✅ | ✅ | |
+| T21 | Traductions des contenus (8 langues) | P0 | ✅ | ✅ | 🔎 traduction automatique à relire | ✅ | es, pt, ar, zh, ja, de en repli anglais |
+| T22 | Abonnement Plus via les stores | P0 | ✅ | ✅ | ✅ | ✅ renvoi vers les stores | |
+| T23 | Paiement sur le site (Chariow) et remboursements | P0 | ✅ | — | ✅ | ✅ | |
+| T24 | Offres, prix USD, quotas, codes promo | P0 | ✅ | ✅ affichage | ✅ | ✅ tarifs | |
+| T25 | Notifications push et centre | P0 | ✅ | ✅ | 🔎 campagnes (suivi des ouvertures) | — | |
+| T26 | Support : contact, fil de la demande | P0 | ✅ | ✅ | 🔎 modèles de réponse | ✅ formulaire | |
+| T27 | Version minimale de l'app exigée | P0 | ✅ | ✅ SYS-04 | ✅ réglages | — | |
+| T28 | Langue et thème (RTL, sombre) | P0 | ✅ | ✅ | ✅ | ✅ | |
+
+## Features propres à l'API
+
+| Feature | État | Note |
 |---|---|---|
-| `main` | Tout le projet : mobile, API, contrat 1.2.0, admin, site | à jour |
-| `feat/complete/admin` | Modules admin, tests API à 90 % | ✅ fusionnée le 2026-12-11, à supprimer |
-| `feat/refonte-web` | Landing 3D CSS, Chariow, Lighthouse | ✅ fusionnée (via la branche admin), à supprimer |
-| `origin/feat/suite-mobile` | Suite mobile | ✅ fusionnée, à supprimer |
+| Calculs nutritionnels (besoins, objectifs, jauges, `over_by`) | ✅ | Decimal, accueil en 10 requêtes |
+| Droits et quotas par offre (`x-entitlement`, `x-quota`) | ✅ | |
+| Webhooks des stores et Pulses Chariow signées | ✅ | |
+| Idempotency-Key sur les écritures | ✅ | |
+| Contrôle d'accès staff : permissions, step-up MFA, quatre yeux | ✅ | |
+| Journal d'audit (avant, après) | ✅ | |
+| Protection contre la force brute | 🚧 | F1 corrigée ; F2, F3, F4 ouvertes (faibles) |
+| Révocation des jetons sur rejeu | ✅ | |
+| Téléversements (S3/MinIO), rejet conservé | ✅ | |
+| Tâches Celery (on_commit) | ✅ | |
+| Contrat OpenAPI 1.2.0, lint Redocly | ✅ | correctif de génération Dart `oneOf` ouvert |
 
-## Fusions
+## Features propres au mobile
 
-| Date | Branche → `main` | Contenu |
+| Feature | État | Note |
 |---|---|---|
-| 2026-12-11 | `feat/complete/admin` (avec `feat/refonte-web`) | Admin complet, refonte du site, tests API au vert, suivi du projet |
+| File hors connexion et calcul en attente (HOM-05, SYS-02) | ✅ | |
+| Caméra, viseur, permission refusée | ✅ | |
+| Annuler une action (SYS-07) | ✅ | |
+| Health Connect / HealthKit | ⛔ | A-01 |
+| Noter l'app | ✅ | |
+| Épinglage TLS de l'API | ⏳ | `API_PINS` à renseigner |
+| Liens profonds `omeo://`, App Links, Universal Links | ⏳ | |
+| Icônes, écrans de démarrage, Fastlane, CI | ⏳ | |
 
-## API (Django)
+## Features propres à l'admin
 
-| App | Rôle | Tests | État |
-|---|---|---|---|
-| `accounts` | Inscription, connexion, social, MFA staff, `/me` | `test_auth`, `test_me`, `test_social` | ✅ (lier et délier en 1.2.0) |
-| `nutrition` | Calculs, accueil, résumé du jour | `test_calculations`, `test_home`, `test_nutrition` | ✅ accueil en 10 requêtes, Decimal |
-| `meals` | Repas, téléversements | `test_meals`, `test_uploads` | ✅ |
-| `foodscan` | Pont vers le service IA, avis | `test_pure`, `test_services` | ✅ |
-| `activity` | Pas, sport, résumé de la semaine | `test_activity` | ✅ |
-| `programs` | Programmes, séances | `test_programs` | ✅ |
-| `gamification` | Challenges, points, niveaux, récompenses | `test_gamification` | ✅ (fichier temporaire `test_probe_tmp.py` non suivi à supprimer) |
-| `billing` | Stores, Chariow, droits, codes promo | `test_billing`, `test_chariow`, `test_entitlements` | ✅ |
-| `content` | Plats, recettes, plantes, FAQ, légal | `test_content`, `test_content_services` | ✅ |
-| `notifications` | Centre, préférences, campagnes | `test_notifications` | ✅ |
-| `support` | Demandes, réponses dans le fil | `test_support` | ✅ |
-| `core` | Socle, i18n, audit | `test_core_db`, `test_pure` | ✅ |
-
-Qualité : ruff, mypy strict, migrations initiales générées, CI `api.yml` au vert.
-
-## Admin (Next.js)
-
-| Module (spec) | Route | État |
+| Feature | État | Note |
 |---|---|---|
-| Connexion et 2FA obligatoire | `(auth)/login`, `(auth)/enroll` | ✅ |
-| Tableau de bord | `(app)/` | ✅ (vérifier les filtres pays, langue, plateforme) |
-| Utilisateurs | `users`, `users/[id]` | ✅ |
-| Contenus (cycle brouillon → archivé, par langue) | `content/[type]` | ✅ |
-| Traductions (couverture par type et langue) | `translations` | ✅ traduction automatique à relire : à vérifier |
-| Avis sur les analyses | `feedback`, `feedback/[id]` | ✅ |
-| Abonnements et paiements, offres, codes promo | `billing`, `billing/plans`, `billing/promo` | ✅ |
-| Support (file, fiche, notes internes) | `support`, `support/[id]` | ✅ modèles de réponse : à vérifier |
-| Notifications et campagnes | `campaigns`, `campaigns/new`, `campaigns/[id]` | ✅ suivi des ouvertures : à vérifier |
-| Réglages (sections, quatre yeux) | `settings`, `approvals` | ✅ |
-| Équipe (invitation, rôles, 2FA) | `team` | ✅ |
-| Journal d'audit | `audit` | ✅ |
-| Tests e2e Playwright | `tests/e2e` (auth, content, users, modules) | ✅ |
-| CI GitHub Actions | `.github/workflows/` | ⏳ pas de `admin.yml` |
+| Connexion avec 2FA obligatoire | ✅ | |
+| Tableau de bord | 🔎 | vérifier les filtres pays, langue, plateforme |
+| Utilisateurs : recherche, fiche, suspendre, offrir des jours, remettre un quota | ✅ | |
+| Données de santé masquées, consultation historisée | ✅ | |
+| Cycle des contenus : brouillon, relecture, publié, archivé | ✅ | |
+| Couverture des traductions par type et par langue | ✅ | |
+| Équipe : invitation, rôles, 2FA, accès | ✅ | |
+| Réglages par section et approbations à quatre yeux | ✅ | |
+| Journal d'audit | ✅ | |
+| Tests e2e Playwright | ✅ | |
+| CI GitHub Actions | ⏳ | pas de `admin.yml` |
 
-## Site web (Next.js)
+## Features propres au site web
 
-| Page (spec) | Route | État |
+| Feature | État | Note |
 |---|---|---|
-| Accueil | `[locale]/` | ✅ vrais écrans en 3D CSS |
-| Fonctionnalités | `features` | ✅ |
-| Tarifs | `pricing` | ✅ |
-| Abonnement (connexion, offre, paiement, gestion, succès, échec) | `subscription/*` | ✅ Chariow branché ; pages `mock-*` pour le développement |
-| FAQ | `faq` | ✅ |
-| Contact | `contact` | ✅ |
-| Pages légales | `legal/[kind]` | ✅ |
-| Suppression de compte | `delete-account`, `delete-account/confirm` | ✅ |
-| Lien d'invitation | `i/[code]` | ✅ |
-| Crédits, 404 | `credits`, `[...rest]` | ✅ |
-| Tests (unit, contrat Prism, e2e, a11y) | `web/tests` | ✅ |
-| Lighthouse en CI | `web.yml`, `lighthouserc.json` | ✅ |
-| Bandeau cookies, mesure d'audience | — | ⏳ à vérifier |
-
-## Infra, CI et déploiement
-
-| Sujet | État |
-|---|---|
-| `compose.yml` : api, web (3000), admin (3001), minio, nginx | ✅ builds de production branchés sur l'API |
-| CI api, CI web | ✅ |
-| CI admin, CI mobile (GitHub Actions), Fastlane | ⏳ |
-| nginx de production (`deploy/nginx`, `install.sh`) | 🚧 prêt, non déployé |
-| Domaines `my-omeo.app`, `staging-api.my-omeo.app` | ✅ choisis ; déploiement staging ⏳ |
-| Liens profonds `omeo://`, fichiers `.well-known` | ⏳ |
-| Foodscan sur Contabo (`DEPLOIEMENT_CONTABO.md`) | ✅ |
+| Accueil avec les vrais écrans en 3D CSS, QR code, liens stores | ✅ | |
+| Fonctionnalités, Tarifs, Crédits, 404 | ✅ | |
+| Adresse par langue (`/fr`, `/en`…), arabe RTL | ✅ | |
+| Pré-rendu, aperçus de partage, plan du site | ✅ | |
+| Bandeau de cookies, mesure d'audience | 🔎 | à vérifier |
+| Lighthouse en CI (API simulée par Prism) | ✅ | |
+| Tests unit, contrat, e2e, accessibilité | ✅ | |
 
 ## Blocages
 
 | # | Sujet | Ce qui bloque | Impact | Qui |
 |---|---|---|---|---|
-| A-01 | OAuth Google / Apple, Health Connect / HealthKit | Identifiants par flavor | Connexion sociale et santé masquées hors mock | toi |
+| A-01 | OAuth Google / Apple, Health Connect / HealthKit | Identifiants par flavor | T02, T13, T14 hors mock | toi |
 | C-01 | Génération Dart des `oneOf` | Générateur dart-dio | Contournement côté mobile à retirer | dev |
 | S-02 | F2 : IP falsifiable sans nginx | Vérification au déploiement | Faible | dev |
-| S-03 | F3 : compteur d'échecs non atomique ; F4 : step-up limité par IP | Correctifs prévus | Faible | dev |
+| S-03 | F3 : compteur non atomique ; F4 : step-up limité par IP | Correctifs prévus | Faible | dev |
 
 ## Avant la mise en production
 
-| Sujet | Où | État |
+| Sujet | Pan | État |
 |---|---|---|
-| Empreintes TLS de l'API | `mobile/config/*.json` : `API_PINS` | ⏳ |
-| Identifiant App Store | `IOS_APP_STORE_ID` | ⏳ |
-| Traductions es, pt, ar, zh, ja, de | `shared/i18n/` | ⏳ |
-| Icônes, écrans de démarrage, publication stores | `mobile/` | ⏳ |
-| Staging puis production (api, web, admin) | `deploy/` | ⏳ |
-| Secrets de production (Chariow, stores, OpenRouter, email) | serveur | ⏳ |
+| Staging puis production (nginx, compose, `my-omeo.app`) | API, Admin, Web | ⏳ |
+| Secrets (Chariow, stores, OpenRouter, email) | API | ⏳ |
+| Traductions es, pt, ar, zh, ja, de | tous | ⏳ |
+| Empreintes TLS, identifiant App Store, publication stores | Mobile | ⏳ |
+| CI admin et mobile | Admin, Mobile | ⏳ |
 
-## Prochaines étapes conseillées
+## Fusions
 
-1. Supprimer `api/apps/gamification/tests/test_probe_tmp.py` et les branches fusionnées.
-2. Ajouter la CI admin.
-3. Vérifier les points « à vérifier » de l'admin et du site face à la spec.
-4. Déployer le staging (nginx, compose) et corriger F2 à cette occasion.
-5. Traductions des 6 langues restantes, puis préparation des stores.
+| Date | Branche → `main` | Contenu |
+|---|---|---|
+| 2026-12-11 | `feat/complete/admin` (avec `feat/refonte-web`) | Admin complet, refonte du site, tests API au vert |

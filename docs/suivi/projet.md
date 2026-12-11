@@ -21,7 +21,7 @@
 |---|---|---|---|---|
 | API (Django) | `api/` | ✅ (force brute 🚧) | ✅ | 13 apps, mypy strict, couverture des tests 90 %, CI au vert |
 | Mobile (Flutter) | `mobile/` | ✅ (mise en prod ⏳) | ✅ (⛔ social et santé hors mock) | 127 écrans sur 127 |
-| Admin (Next.js) | `admin/` | ✅ (🔎 tableau de bord, CI ⏳) | 🔎 3 points à vérifier | tous les modules, e2e Playwright |
+| Admin (Next.js) | `admin/` | ✅ (🔎 tableau de bord) | 🔎 3 points à vérifier | tous les modules, e2e Playwright |
 | Web (Next.js) | `web/` | 🔎 cookies | ✅ | toutes les pages, Lighthouse en CI |
 
 ## Features transverses
@@ -102,7 +102,7 @@ Une feature est transverse quand plusieurs pans y participent. L'API calcule et 
 | Réglages par section et approbations à quatre yeux | ✅ | |
 | Journal d'audit | ✅ | |
 | Tests e2e Playwright | ✅ | |
-| CI GitHub Actions | ⏳ | pas de `admin.yml` |
+| CI GitHub Actions | ✅ | `admin.yml` : traductions, contrat, lint, types, build, e2e (pas encore de tests unitaires) |
 
 ## Features propres au site web
 
@@ -134,7 +134,7 @@ Levé le 2026-12-11 : C-01. Le générateur dart-dio avec json_serializable ne s
 | Secrets (Chariow, stores, OpenRouter, email) | API | ⏳ |
 | Traductions es, pt, ar, zh, ja, de | tous | ⏳ |
 | Empreintes TLS, identifiant App Store, publication stores | Mobile | ⏳ |
-| CI admin et mobile | Admin, Mobile | ⏳ |
+| CI admin | Admin | ✅ |
 
 ## Fusions
 

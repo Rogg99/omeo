@@ -1,0 +1,74 @@
+name: Admin
+
+on:
+  push:
+    branches: [main]
+    paths: ["admin/**", "shared/**", "contracts/**", ".github/workflows/admin.yml"]
+  pull_request:
+    paths: ["admin/**", "shared/**", "contracts/**", ".github/workflows/admin.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: admin-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: admin
+
+env:
+  NEXT_TELEMETRY_DISABLED: 1
+  # Valeurs factices pour le build de production (aucun appel à l'API pendant le build)
+  BUILD_ENV: >-
+    DATA_SOURCE=api API_URL_INTERNAL=http://127.0.0.1:4010 ADMIN_URL=http://localhost:3001
+    SESSION_SECRET=ci-session-secret-0123456789abcdef0123456789
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+        with: { package_json_file: admin/package.json }
+      - uses: actions/setup-node@v5
+        with: { node-version: 22, cache: pnpm, cache-dependency-path: admin/pnpm-lock.yaml }
+      - run: pnpm install --frozen-lockfile
+      - name: Catalogues de traduction à jour
+        working-directory: shared
+        run: pnpm install --frozen-lockfile && pnpm build:i18n && git diff --exit-code -- ../admin/messages
+      - name: Client généré à jour avec le contrat
+        run: pnpm gen:api && git diff --exit-code -- src/lib/api/schema.d.ts
+      - run: pnpm lint
+      - run: pnpm typecheck
+
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+        with: { package_json_file: admin/package.json }
+      - uses: actions/setup-node@v5
+        with: { node-version: 22, cache: pnpm, cache-dependency-path: admin/pnpm-lock.yaml }
+      - run: pnpm install --frozen-lockfile
+      - name: Le build refuse le mode mock
+        run: "! env $BUILD_ENV DATA_SOURCE=mock pnpm build"
+      - name: Build de production
+        run: env $BUILD_ENV pnpm build
+
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+        with: { package_json_file: admin/package.json }
+      - uses: actions/setup-node@v5
+        with: { node-version: 22, cache: pnpm, cache-dependency-path: admin/pnpm-lock.yaml }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Parcours de bout en bout (mode mock)
+        run: pnpm test:e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with: { name: playwright-report, path: admin/playwright-report, retention-days: 7 }

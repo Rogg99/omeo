@@ -146,7 +146,11 @@ def topic(pillars):
 def test_write_creates_review_article_never_published(topic):
     sid = str(topic.sources.get().pk)
     en = _draft(sid, words=300, title="Walking every day for your heart", slug="walk-every-day")
-    client = FakeClient(_draft(sid, quotes=[{"text": "Faux", "author": "X", "source_id": "nope"}]), _draft(sid), en)
+    client = FakeClient(
+        _draft(sid, quotes=[{"text": "Une citation inventée.", "author": "Xavier", "source_id": "nope"}]),
+        _draft(sid),
+        en,
+    )
     now = datetime(2026, 12, 14, 9, tzinfo=UTC)  # lundi
     result = writer.write(topic, client=client, now=now)
     article = result.article
@@ -168,7 +172,7 @@ def test_write_creates_review_article_never_published(topic):
 
 @pytest.mark.parametrize(
     ("override", "error"),
-    [({"body": "## T\n\n" + "guérit " * 900}, "banned:guérit"), ({"body": "## T\n\n" + "mot " * 100}, "length:")],
+    [({"body": "## T\n\n" + "guérit " * 900}, "banned:guérit"), ({"body": "## T\n\n" + "mot " * 200}, "length:")],
 )
 def test_validation_rejects(topic, override, error):
     sid = str(topic.sources.get().pk)
@@ -203,6 +207,7 @@ def test_publish_only_validated_and_postpones_pending(topic, monkeypatch):
     assert pending.status == ContentStatus.REVIEW
     assert pending.published_at > timezone.now()
     Article.objects.filter(pk=pending.pk).update(status=ContentStatus.PUBLISHED, published_at=past)
+    sent.clear()
     assert tasks.publish() == 1
     assert sent == [["blog"]]
     topic.refresh_from_db()

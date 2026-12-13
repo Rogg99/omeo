@@ -9,6 +9,14 @@ import 'package:omeo_api/src/model/add_water_request.dart';
 import 'package:omeo_api/src/model/add_weight201_response.dart';
 import 'package:omeo_api/src/model/add_weight_request.dart';
 import 'package:omeo_api/src/model/admin_badge.dart';
+import 'package:omeo_api/src/model/admin_blog_article.dart';
+import 'package:omeo_api/src/model/admin_blog_article_faq_inner.dart';
+import 'package:omeo_api/src/model/admin_blog_article_quotes_inner.dart';
+import 'package:omeo_api/src/model/admin_blog_comment_row.dart';
+import 'package:omeo_api/src/model/admin_blog_comment_row_article.dart';
+import 'package:omeo_api/src/model/admin_blog_comment_row_author.dart';
+import 'package:omeo_api/src/model/admin_blog_pillar.dart';
+import 'package:omeo_api/src/model/admin_blog_source.dart';
 import 'package:omeo_api/src/model/admin_challenge.dart';
 import 'package:omeo_api/src/model/admin_city.dart';
 import 'package:omeo_api/src/model/admin_content_item.dart';
@@ -37,6 +45,8 @@ import 'package:omeo_api/src/model/admin_legal.dart';
 import 'package:omeo_api/src/model/admin_level.dart';
 import 'package:omeo_api/src/model/admin_list_approvals200_response.dart';
 import 'package:omeo_api/src/model/admin_list_audit200_response.dart';
+import 'package:omeo_api/src/model/admin_list_blog_comments200_response.dart';
+import 'package:omeo_api/src/model/admin_list_blog_comments200_response_all_of_counts.dart';
 import 'package:omeo_api/src/model/admin_list_campaigns200_response.dart';
 import 'package:omeo_api/src/model/admin_list_content200_response.dart';
 import 'package:omeo_api/src/model/admin_list_feedback200_response.dart';
@@ -48,6 +58,7 @@ import 'package:omeo_api/src/model/admin_list_subscriptions200_response.dart';
 import 'package:omeo_api/src/model/admin_list_tickets200_response.dart';
 import 'package:omeo_api/src/model/admin_list_users200_response.dart';
 import 'package:omeo_api/src/model/admin_machine_translate_request.dart';
+import 'package:omeo_api/src/model/admin_moderate_blog_comment_request.dart';
 import 'package:omeo_api/src/model/admin_payment_row.dart';
 import 'package:omeo_api/src/model/admin_plan.dart';
 import 'package:omeo_api/src/model/admin_plant.dart';
@@ -372,6 +383,30 @@ ReturnType deserialize<ReturnType, BaseType>(
           as ReturnType;
     case 'AdminBadge':
       return AdminBadge.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'AdminBlogArticle':
+      return AdminBlogArticle.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'AdminBlogArticleFaqInner':
+      return AdminBlogArticleFaqInner.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'AdminBlogArticleQuotesInner':
+      return AdminBlogArticleQuotesInner.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'AdminBlogCommentRow':
+      return AdminBlogCommentRow.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'AdminBlogCommentRowArticle':
+      return AdminBlogCommentRowArticle.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'AdminBlogCommentRowAuthor':
+      return AdminBlogCommentRowAuthor.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'AdminBlogPillar':
+      return AdminBlogPillar.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'AdminBlogSource':
+      return AdminBlogSource.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
     case 'AdminChallenge':
       return AdminChallenge.fromJson(value as Map<String, dynamic>)
           as ReturnType;
@@ -464,6 +499,16 @@ ReturnType deserialize<ReturnType, BaseType>(
     case 'AdminListAudit200Response':
       return AdminListAudit200Response.fromJson(value as Map<String, dynamic>)
           as ReturnType;
+    case 'AdminListBlogComments200Response':
+      return AdminListBlogComments200Response.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
+    case 'AdminListBlogComments200ResponseAllOfCounts':
+      return AdminListBlogComments200ResponseAllOfCounts.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
     case 'AdminListCampaigns200Response':
       return AdminListCampaigns200Response.fromJson(
             value as Map<String, dynamic>,
@@ -510,6 +555,11 @@ ReturnType deserialize<ReturnType, BaseType>(
           as ReturnType;
     case 'AdminMachineTranslateRequest':
       return AdminMachineTranslateRequest.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
+    case 'AdminModerateBlogCommentRequest':
+      return AdminModerateBlogCommentRequest.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;

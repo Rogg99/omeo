@@ -1,6 +1,6 @@
 # Blog Omeo et bot « Omeo Fit »
 
-> Statut : étape 1 livrée (2026-12-13) : API, site et seeder. Étapes suivantes : interactions, mobile, admin, bot. Un article par semaine, généré en brouillon par un bot interne, relu par un humain, publié avec un SEO entièrement automatisé.
+> Statut : étapes 1 à 5 livrées (2026-12-13) : API, site, seeder, interactions, mobile, admin, bot. Étapes suivantes : couvertures et IndexNow, Search Console. Un article par semaine, généré en brouillon par un bot interne, relu par un humain, publié avec un SEO entièrement automatisé.
 
 ## 1. Objectifs
 
@@ -62,6 +62,12 @@ Mar 07:00  publish         → publie si l'article est validé, sinon reporte à
 ```
 
 **Aucun article n'est publié sans validation humaine.**
+
+> Implémentation (étape 5) : `apps/blog/bot/` (`veille.py`, `topics.py`, `writer.py`) et `apps/blog/tasks.py`.
+> - Réglages admin : `blog.bot_enabled`, `blog.veille_feeds` (liste `{url, publisher}`, https uniquement), `blog.pubmed_terms` (requête par rubrique), `ai.blog_model` (sinon `ai.text_model`). Clé : celle d'OpenRouter (Réglages > IA), donc un modèle Claude via OpenRouter.
+> - Le brouillon est écrit en français puis traduit en anglais ; le JSON est refusé s'il cite une source absente, contient une formule interdite, un lien ou du HTML, n'a pas 4 à 6 questions de FAQ ou sort de 700 à 2 200 mots. Trois essais, sinon le sujet repasse en idée (rejeté au troisième échec). Chaque appel est journalisé (`GenerationLog` : modèle, jetons, coût).
+> - L'article créé est « à relire », signé « Omeo Fit », daté du mardi suivant 07:00. Le mardi, `publish` ne fait que rafraîchir le site pour les articles déjà validés dans l'admin ; un brouillon non validé glisse d'une semaine.
+> - Pas encore branchés : Google Trends et sociétés savantes (pas d'API ouverte fiable), image de couverture (étape 6).
 
 ### 4.1 Veille (`veille_scan`)
 

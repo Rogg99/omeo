@@ -9,9 +9,12 @@ import 'dart:convert';
 import 'package:omeo_api/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
+import 'package:omeo_api/src/model/admin_blog_comment_row.dart';
 import 'package:omeo_api/src/model/admin_feedback_detail.dart';
 import 'package:omeo_api/src/model/admin_feedback_stats.dart';
+import 'package:omeo_api/src/model/admin_list_blog_comments200_response.dart';
 import 'package:omeo_api/src/model/admin_list_feedback200_response.dart';
+import 'package:omeo_api/src/model/admin_moderate_blog_comment_request.dart';
 import 'package:omeo_api/src/model/admin_resolve_feedback200_response.dart';
 import 'package:omeo_api/src/model/admin_resolve_feedback_request.dart';
 import 'package:omeo_api/src/model/feedback_reason.dart';
@@ -189,6 +192,96 @@ class AdminFeedbackApi {
     );
   }
 
+  /// File de modération des commentaires du blog
+  ///
+  ///
+  /// Parameters:
+  /// * [queue]
+  /// * [q]
+  /// * [page]
+  /// * [pageSize]
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [AdminListBlogComments200Response] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<AdminListBlogComments200Response>> adminListBlogComments({
+    String? queue = 'pending',
+    String? q,
+    int? page = 1,
+    int? pageSize = 25,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/admin/blog/comments';
+    final _options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{...?headers},
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {'type': 'http', 'scheme': 'bearer', 'name': 'bearer'},
+        ],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final _queryParameters = <String, dynamic>{
+      if (queue != null) r'queue': queue,
+      if (q != null) r'q': q,
+      if (page != null) r'page': page,
+      if (pageSize != null) r'page_size': pageSize,
+    };
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      queryParameters: _queryParameters,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    AdminListBlogComments200Response? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<
+              AdminListBlogComments200Response,
+              AdminListBlogComments200Response
+            >(rawData, 'AdminListBlogComments200Response', growable: true);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<AdminListBlogComments200Response>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
   /// Avis sur les analyses
   ///
   ///
@@ -286,6 +379,105 @@ class AdminFeedbackApi {
     }
 
     return Response<AdminListFeedback200Response>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// Approuver (solde les signalements), masquer ou supprimer un commentaire (journalisé)
+  ///
+  ///
+  /// Parameters:
+  /// * [id]
+  /// * [adminModerateBlogCommentRequest]
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [AdminBlogCommentRow] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<AdminBlogCommentRow>> adminModerateBlogComment({
+    required String id,
+    required AdminModerateBlogCommentRequest adminModerateBlogCommentRequest,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/admin/blog/comments/{id}/moderate'.replaceAll(
+      '{'
+      r'id'
+      '}',
+      id.toString(),
+    );
+    final _options = Options(
+      method: r'POST',
+      headers: <String, dynamic>{...?headers},
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {'type': 'http', 'scheme': 'bearer', 'name': 'bearer'},
+        ],
+        ...?extra,
+      },
+      contentType: 'application/json',
+      validateStatus: validateStatus,
+    );
+
+    dynamic _bodyData;
+
+    try {
+      _bodyData = jsonEncode(adminModerateBlogCommentRequest);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _options.compose(_dio.options, _path),
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    final _response = await _dio.request<Object>(
+      _path,
+      data: _bodyData,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    AdminBlogCommentRow? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<AdminBlogCommentRow, AdminBlogCommentRow>(
+              rawData,
+              'AdminBlogCommentRow',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<AdminBlogCommentRow>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

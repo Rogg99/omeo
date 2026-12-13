@@ -35,7 +35,13 @@ enum ContentTypeName {
   @JsonValue(r'legal')
   legal(r'legal'),
   @JsonValue(r'cities')
-  cities(r'cities');
+  cities(r'cities'),
+  @JsonValue(r'blog-articles')
+  blogArticles(r'blog-articles'),
+  @JsonValue(r'blog-pillars')
+  blogPillars(r'blog-pillars'),
+  @JsonValue(r'blog-sources')
+  blogSources(r'blog-sources');
 
   const ContentTypeName(this.value);
 

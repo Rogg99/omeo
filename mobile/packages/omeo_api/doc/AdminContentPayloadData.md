@@ -26,7 +26,7 @@ Name | Type | Description | Notes
 **imageUploadId** | **String** |  | [optional] 
 **recipeId** | **String** |  | [optional] 
 **components** | [**List&lt;MealItemInput&gt;**](MealItemInput.md) |  | 
-**description** | **Map&lt;String, String&gt;** | Admin uniquement. Clés = codes de langue. | [optional] 
+**description** | **Map&lt;String, String&gt;** | Admin uniquement. Clés = codes de langue. | 
 **prepMinutes** | **int** |  | [optional] 
 **cookMinutes** | **int** |  | [optional] 
 **difficulty** | **String** |  | [optional] 
@@ -72,7 +72,7 @@ Name | Type | Description | Notes
 **cap** | **int** |  | [optional] 
 **capPeriod** | **String** |  | [optional] 
 **topic** | **String** |  | 
-**title** | **Map&lt;String, String&gt;** | Admin uniquement. Clés = codes de langue. | 
+**title** | **String** |  | 
 **body** | **Map&lt;String, String&gt;** | Admin uniquement. Clés = codes de langue. | 
 **trigger** | **Map&lt;String, Object&gt;** |  | 
 **tier** | **String** |  | 
@@ -85,6 +85,25 @@ Name | Type | Description | Notes
 **requiresReaccept** | **bool** |  | [optional] 
 **timezone** | **String** |  | 
 **isSuggested** | **bool** |  | [optional] 
+**pillarId** | **String** |  | 
+**slug** | **String** |  | 
+**excerpt** | **Map&lt;String, String&gt;** | Admin uniquement. Clés = codes de langue. | 
+**keyPoints** | [**Map&lt;String, List&lt;String&gt;&gt;**](List.md) |  | [optional] 
+**faq** | [**List&lt;AdminBlogArticleFaqInner&gt;**](AdminBlogArticleFaqInner.md) |  | [optional] 
+**seoTitle** | **Map&lt;String, String&gt;** | Admin uniquement. Clés = codes de langue. | [optional] 
+**seoDescription** | **Map&lt;String, String&gt;** | Admin uniquement. Clés = codes de langue. | [optional] 
+**keyword** | **Map&lt;String, String&gt;** | Admin uniquement. Clés = codes de langue. | [optional] 
+**coverAlt** | **Map&lt;String, String&gt;** | Admin uniquement. Clés = codes de langue. | [optional] 
+**authorName** | **String** |  | 
+**reviewedByName** | **String** |  | [optional] 
+**sourceIds** | **List&lt;String&gt;** |  | [optional] 
+**quotes** | [**List&lt;AdminBlogArticleQuotesInner&gt;**](AdminBlogArticleQuotesInner.md) |  | [optional] 
+**publishedAt** | [**DateTime**](DateTime.md) |  | [optional] 
+**color** | **String** |  | 
+**publisher** | **String** |  | 
+**url** | **String** |  | 
+**doi** | **String** |  | [optional] 
+**year** | **int** |  | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

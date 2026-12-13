@@ -29,6 +29,7 @@ class PlanUpdateSerializer(serializers.Serializer[Any]):
     price_cents = serializers.IntegerField(min_value=0, required=False)
     interval = serializers.ChoiceField(choices=["month", "year", "none"], required=False)
     is_featured = serializers.BooleanField(required=False)
+    is_public = serializers.BooleanField(required=False)
     store_product_ids = serializers.DictField(child=serializers.CharField(max_length=120), required=False)
     web_price_id = serializers.CharField(max_length=120, required=False, allow_null=True, allow_blank=True)
     active = serializers.BooleanField(required=False)

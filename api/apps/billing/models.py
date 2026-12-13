@@ -31,7 +31,9 @@ class Plan(BaseModel):
     currency = models.CharField(max_length=3, default="USD")
     interval = models.CharField(max_length=5, choices=Interval.choices, default=Interval.NONE)
     is_featured = models.BooleanField(default=False)
+    is_public = models.BooleanField(default=False)  # affichée dans le catalogue public (site, app)
     store_product_ids = models.JSONField(default=dict)
+    # Produit Chariow (ou prix Stripe) : vide = pas de paiement sur le site
     web_price_id = models.CharField(max_length=120, blank=True)
     active = models.BooleanField(default=True)
 

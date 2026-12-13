@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Omeo API
-  version: 1.2.0
+  version: 1.3.0
   summary: API unique d'Omeo (mobile, admin, site web).
   license:
     name: Propriétaire, tous droits réservés
@@ -40,6 +40,7 @@ tags:
   - { name: challenges, description: "Challenges" }
   - { name: rewards, description: "Points, niveaux, badges, séries" }
   - { name: content, description: "Recettes, plantes, prévention, FAQ, légal" }
+  - { name: blog, description: "Blog : piliers et articles (lecture publique)" }
   - { name: billing, description: "Offres, abonnements, paiements, parrainage" }
   - { name: notifications, description: "Push et centre de notifications" }
   - { name: support, description: "Demandes de support" }
@@ -1990,6 +1991,94 @@ paths:
                           question: { type: string }
                           answer: { type: string, description: Markdown }
         "429": { $ref: "#/components/responses/RateLimited" }
+  /blog/pillars:
+    get:
+      tags: [blog]
+      operationId: listBlogPillars
+      summary: Piliers du blog, avec leur nombre d'articles parus
+      security: []
+      responses:
+        "200":
+          description: OK, dans l'ordre de la rotation
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/BlogPillar" } }
+        "429": { $ref: "#/components/responses/RateLimited" }
+  /blog/articles:
+    get:
+      tags: [blog]
+      operationId: listBlogArticles
+      summary: Articles parus, du plus récent au plus ancien
+      security: []
+      parameters:
+        - { name: pillar, in: query, description: Slug du pilier, schema: { type: string, maxLength: 40 } }
+        - { $ref: "#/components/parameters/Cursor" }
+        - { $ref: "#/components/parameters/Limit" }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/CursorPage"
+                  - type: object
+                    required: [results]
+                    properties:
+                      results: { type: array, items: { $ref: "#/components/schemas/BlogArticleSummary" } }
+        "422": { $ref: "#/components/responses/ValidationError" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+  /blog/articles/home:
+    get:
+      tags: [blog]
+      operationId: listHomeBlogArticles
+      summary: Les 8 derniers articles (carrousel de l'accueil)
+      security: []
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { type: array, maxItems: 8, items: { $ref: "#/components/schemas/BlogArticleSummary" } }
+        "429": { $ref: "#/components/responses/RateLimited" }
+  /blog/articles/{slug}:
+    get:
+      tags: [blog]
+      operationId: getBlogArticle
+      summary: Article (adresse dans l'une des langues rédigées)
+      description: Texte dans la langue demandée si elle est rédigée, sinon en anglais puis en français (`locale` indique la langue servie).
+      security: []
+      parameters:
+        - { name: slug, in: path, required: true, schema: { type: string, maxLength: 200 } }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/BlogArticle" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+  /blog/sitemap:
+    get:
+      tags: [blog]
+      operationId: getBlogSitemap
+      summary: Adresses de tous les articles parus (plan du site)
+      security: []
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  required: [pillar, slugs, updated_at]
+                  properties:
+                    pillar: { type: string }
+                    slugs: { $ref: "#/components/schemas/BlogSlugs" }
+                    updated_at: { type: string, format: date-time }
+        "429": { $ref: "#/components/responses/RateLimited" }
   /legal/{kind}:
     get:
       tags: [content]
@@ -3695,6 +3784,88 @@ components:
         amount_cents: { type: integer }
         currency: { type: string, const: USD }
         formatted: { type: string, examples: ["$4.49"], description: "Formaté selon Accept-Language" }
+    BlogPillarRef:
+      type: object
+      required: [slug, name, color]
+      properties:
+        slug: { type: string }
+        name: { type: string }
+        color: { type: string, pattern: "^#[0-9a-fA-F]{6}$" }
+    BlogPillar:
+      allOf:
+        - $ref: "#/components/schemas/BlogPillarRef"
+        - type: object
+          required: [description, articles_count]
+          properties:
+            description: { type: string }
+            articles_count: { type: integer, minimum: 0 }
+    BlogSlugs:
+      type: object
+      description: Adresse de l'article par langue rédigée (clés = codes de langue)
+      additionalProperties: { type: string }
+    BlogArticleSummary:
+      type: object
+      required: [id, slug, locale, pillar, title, excerpt, cover, cover_alt, reading_minutes, published_at, updated_at]
+      properties:
+        id: { type: string, format: uuid }
+        slug: { type: string, description: Adresse dans la langue servie }
+        locale: { type: string, description: Langue du texte servi }
+        pillar: { $ref: "#/components/schemas/BlogPillarRef" }
+        title: { type: string }
+        excerpt: { type: string }
+        cover: { oneOf: [{ $ref: "#/components/schemas/Image" }, { type: "null" }] }
+        cover_alt: { type: string }
+        reading_minutes: { type: integer, minimum: 1 }
+        published_at: { type: string, format: date-time }
+        updated_at: { type: string, format: date-time }
+    BlogArticle:
+      allOf:
+        - $ref: "#/components/schemas/BlogArticleSummary"
+        - type: object
+          required: [locales, slugs, body, key_points, faq, quotes, sources, seo, author_name, reviewed_by_name, related]
+          properties:
+            locales: { type: array, items: { type: string }, description: Langues rédigées (les autres sont servies par repli) }
+            slugs: { $ref: "#/components/schemas/BlogSlugs" }
+            body: { type: string, description: "Markdown, titres à partir de ##" }
+            key_points: { type: array, items: { type: string } }
+            faq:
+              type: array
+              items:
+                type: object
+                required: [question, answer]
+                properties:
+                  question: { type: string }
+                  answer: { type: string }
+            quotes:
+              type: array
+              items:
+                type: object
+                required: [text, author, source_url]
+                properties:
+                  text: { type: string }
+                  author: { type: string }
+                  source_url: { type: string, format: uri }
+            sources:
+              type: array
+              items:
+                type: object
+                required: [title, publisher, url, doi, year]
+                properties:
+                  title: { type: string }
+                  publisher: { type: string }
+                  url: { type: string, format: uri }
+                  doi: { type: [string, "null"] }
+                  year: { type: [integer, "null"] }
+            seo:
+              type: object
+              required: [title, description, keyword]
+              properties:
+                title: { type: string }
+                description: { type: string }
+                keyword: { type: string }
+            author_name: { type: string }
+            reviewed_by_name: { type: [string, "null"] }
+            related: { type: array, maxItems: 3, items: { $ref: "#/components/schemas/BlogArticleSummary" } }
     Image:
       type: object
       required: [url]
@@ -4826,6 +4997,7 @@ components:
               interval: { type: string, enum: [month, year, none] }
               featured: { type: boolean }
               store_product_ids: { type: object, properties: { google: { type: string }, apple: { type: string } } }
+              web_available: { type: boolean, description: "Paiement possible sur le site (produit Chariow renseigné)." }
         comparison:
           type: array
           items:
@@ -5329,6 +5501,7 @@ components:
         price_cents: { type: integer, minimum: 0 }
         interval: { type: string, enum: [month, year, none] }
         is_featured: { type: boolean }
+        is_public: { type: boolean, description: "Affichée dans le catalogue public (site, app)." }
         store_product_ids: { type: object, properties: { google: { type: string }, apple: { type: string } } }
         web_price_id: { type: [string, "null"] }
         active: { type: boolean }

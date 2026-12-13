@@ -107,6 +107,7 @@ class Command(BaseCommand):
                     "price_cents": row.get("price_cents", 0),
                     "interval": row.get("interval", "none"),
                     "is_featured": row.get("is_featured", False),
+                    "is_public": row.get("is_public", False),
                     "store_product_ids": row.get("store_product_ids", {}),
                 },
             )

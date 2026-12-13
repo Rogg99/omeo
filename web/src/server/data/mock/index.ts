@@ -7,6 +7,7 @@ import { env, phoneRequired, siteOrigin } from "@/server/env";
 
 import type { AuthedContext, DataSource, Problem, Result } from "../types";
 import { ACCOUNTS, DEMO_PASSWORD, findAccount, me, planName, planPrice, PROMO_CODES, type AccountFixture } from "./fixtures/accounts";
+import { mockArticle, mockArticles, mockPillars, mockSitemap } from "./fixtures/blog";
 import { contentFor } from "./fixtures/content";
 import { usd } from "./money";
 import { fieldError, problem } from "./problems";
@@ -91,8 +92,9 @@ const source: DataSource = {
             savings_percent: 13,
             interval: "year",
             featured: true,
+            web_available: true,
           },
-          { code: "plus_monthly", name: c.planNames.plus_monthly, price: planPrice("plus_monthly", locale), interval: "month", featured: false },
+          { code: "plus_monthly", name: c.planNames.plus_monthly, price: planPrice("plus_monthly", locale), interval: "month", featured: false, web_available: true },
         ],
         comparison: c.comparison,
       });
@@ -102,6 +104,16 @@ const source: DataSource = {
       const doc = contentFor(locale).legal[kind];
       return doc ? respond({ kind, locale, ...doc }) : fail(problem(404, "not_found"));
     },
+  },
+
+  blog: {
+    pillars: (locale) => respond(mockPillars(locale)),
+    articles: (locale, { pillar, limit }) => respond({ results: mockArticles(locale, pillar).slice(0, limit ?? 20), next_cursor: null }),
+    article: (locale, slug) => {
+      const article = mockArticle(locale, slug);
+      return article ? respond(article) : fail(problem(404, "not_found"));
+    },
+    sitemap: () => respond(mockSitemap()),
   },
 
   referral: {

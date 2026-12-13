@@ -267,3 +267,15 @@ def test_plans_public(reference: None) -> None:
     annual = body["plans"][1]
     assert annual["savings_percent"] == 13
     assert annual["monthly_equivalent"]["amount_cents"] == 392
+
+
+@pytest.mark.django_db
+def test_plans_public_follows_is_public_and_web_product(reference: None) -> None:
+    Plan.objects.filter(code="plus_monthly").update(is_public=False)
+    Plan.objects.filter(code="plus_annual").update(web_price_id="prod_chariow_annual")
+    Plan.objects.filter(code="trial").update(is_public=True)
+    plans = APIClient().get("/api/v1/billing/plans").json()["plans"]
+    by_code = {p["code"]: p for p in plans}
+    assert set(by_code) == {"trial", "plus_annual"}
+    assert by_code["plus_annual"]["web_available"] is True
+    assert by_code["trial"]["web_available"] is False

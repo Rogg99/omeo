@@ -3801,6 +3801,8 @@ export interface components {
                     google?: string;
                     apple?: string;
                 };
+                /** @description Paiement possible sur le site (produit Chariow renseigné). */
+                web_available?: boolean;
             }[];
             comparison: {
                 feature: string;
@@ -4346,6 +4348,8 @@ export interface components {
             /** @enum {string} */
             interval?: "month" | "year" | "none";
             is_featured?: boolean;
+            /** @description Affichée dans le catalogue public (site, app). */
+            is_public?: boolean;
             store_product_ids?: {
                 google?: string;
                 apple?: string;

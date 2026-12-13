@@ -59,13 +59,14 @@ export async function PlanCards({ plans, comparison }: { plans: CatalogPlan[]; c
                 </li>
               ) : null}
             </ul>
-            {isFree ? (
-              <Link className="btn ghost" href="/#download">
-                {t("download_cta")}
-              </Link>
-            ) : (
+            {/* Souscription sur le site seulement si le produit Chariow de l'offre est renseigné ; sinon, dans l'app. */}
+            {plan.web_available && !isFree ? (
               <Link className={`btn ${plan.featured ? "light" : "green"}`} href={{ pathname: "/subscription", query: { plan: plan.code } }}>
                 {t("subscribe_cta")}
+              </Link>
+            ) : (
+              <Link className="btn ghost" href="/#download">
+                {t("download_cta")}
               </Link>
             )}
           </article>

@@ -68,8 +68,6 @@ def plan_catalog_out(plans: list[Plan], *, locale: str) -> dict[str, Any]:
     monthly = next((p for p in plans if p.interval == "month"), None)
     out = []
     for plan in plans:
-        if plan.code in ("trial", "free"):
-            continue
         equivalent = pricing.monthly_equivalent(plan.price_cents, plan.interval)
         body: dict[str, Any] = {
             "code": plan.code,
@@ -81,6 +79,8 @@ def plan_catalog_out(plans: list[Plan], *, locale: str) -> dict[str, Any]:
             if monthly and plan.interval == "year"
             else None,
             "store_product_ids": plan.store_product_ids or {},
+            # Paiement sur le site possible : le produit du prestataire web (Chariow) est renseigné
+            "web_available": bool(plan.web_price_id),
         }
         if equivalent is not None:
             body["monthly_equivalent"] = pricing.money(equivalent, locale)

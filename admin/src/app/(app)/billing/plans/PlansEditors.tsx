@@ -62,6 +62,7 @@ export function PlansTable({ plans, canEdit }: { plans: Plan[]; canEdit: boolean
                   <span className="r">
                     {p.active === false ? <Tag>{t("inactive")}</Tag> : <Tag tone="green">{t("active")}</Tag>}
                     {p.is_featured ? <Tag tone="blue">{t("featured")}</Tag> : null}
+                    {p.is_public ? <Tag tone="blue">{t("public")}</Tag> : null}
                   </span>
                 </td>
                 {canEdit ? (
@@ -84,6 +85,8 @@ function PlanEdit({ plan }: { plan: Plan }) {
   const [price, setPrice] = useState(((plan.price_cents ?? 0) / 100).toFixed(2));
   const [active, setActive] = useState(plan.active !== false);
   const [featured, setFeatured] = useState(Boolean(plan.is_featured));
+  const [isPublic, setIsPublic] = useState(Boolean(plan.is_public));
+  const [webProduct, setWebProduct] = useState(plan.web_price_id ?? "");
   const cents = Math.round(Number(price.replace(",", ".")) * 100);
   const valid = Number.isFinite(cents) && cents >= 0;
 
@@ -101,7 +104,7 @@ function PlanEdit({ plan }: { plan: Plan }) {
       canConfirm={valid}
       onConfirm={async () => {
         const result = await run(
-          { code: plan.code ?? "", price_cents: cents, active, is_featured: featured },
+          { code: plan.code ?? "", price_cents: cents, active, is_featured: featured, is_public: isPublic, web_price_id: webProduct.trim() },
           { success: t("saved") },
         );
         return result.ok;
@@ -125,6 +128,25 @@ function PlanEdit({ plan }: { plan: Plan }) {
         <input type="checkbox" checked={featured} onChange={(e) => setFeatured(e.target.checked)} />
         {t("featured")}
       </label>
+      <label className="row">
+        <input type="checkbox" checked={isPublic} onChange={(e) => setIsPublic(e.target.checked)} />
+        {t("public")}
+      </label>
+      <div className="f">
+        <label htmlFor={`web-${plan.code}`}>{t("web_product_id")}</label>
+        <input
+          id={`web-${plan.code}`}
+          value={webProduct}
+          onChange={(e) => setWebProduct(e.target.value)}
+          maxLength={120}
+          autoComplete="off"
+          spellCheck={false}
+          aria-describedby={`web-hint-${plan.code}`}
+        />
+        <p id={`web-hint-${plan.code}`} className="xs muted">
+          {t("web_product_hint")}
+        </p>
+      </div>
     </ConfirmDialog>
   );
 }

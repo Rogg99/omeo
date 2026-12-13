@@ -31,7 +31,7 @@ class PlansView(PublicAPIView):
 
     @extend_schema(operation_id="listPlans")
     def get(self, request: Request) -> Response:
-        plans = list(Plan.objects.filter(active=True).order_by("price_cents"))
+        plans = list(Plan.objects.filter(active=True, is_public=True).order_by("price_cents"))
         return Response(s.plan_catalog_out(plans, locale=active_locale()))
 
 

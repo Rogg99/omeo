@@ -20,6 +20,7 @@ def plan_out(plan: Plan) -> dict[str, Any]:
         "price_cents": plan.price_cents,
         "interval": plan.interval,
         "is_featured": plan.is_featured,
+        "is_public": plan.is_public,
         "store_product_ids": plan.store_product_ids,
         "web_price_id": plan.web_price_id or None,
         "active": plan.active,

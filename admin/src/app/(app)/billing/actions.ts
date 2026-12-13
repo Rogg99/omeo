@@ -24,9 +24,16 @@ const planSchema = z.object({
   price_cents: z.number().int().min(0).max(100_000),
   active: z.boolean(),
   is_featured: z.boolean(),
+  is_public: z.boolean(),
+  // Identifiant du produit Chariow : vide = pas de paiement sur le site
+  web_price_id: z
+    .string()
+    .trim()
+    .max(120)
+    .regex(/^[\w.-]*$/),
 });
 
-/** Modification d'une offre (prix, mise en avant, activation) : toujours à quatre yeux. */
+/** Modification d'une offre (prix, mise en avant, publication, produit Chariow, activation) : toujours à quatre yeux. */
 export async function updatePlan(raw: unknown): Promise<ActionResult<components["schemas"]["AdminPlan"]>> {
   return staffAppliedAction(raw, planSchema, ({ code, ...plan }, ctx) => source.billing.updatePlan(code, plan, ctx));
 }

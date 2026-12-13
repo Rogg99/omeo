@@ -11,10 +11,12 @@
   name: { fr: Omeo Plus mensuel, en: Omeo Plus monthly }
   price_cents: 449
   interval: month
+  is_public: true
   store_product_ids: { google: omeo_plus_monthly, apple: app.omeo.plus.monthly }
 - code: plus_annual
   name: { fr: Omeo Plus annuel, en: Omeo Plus annual }
   price_cents: 4699
   interval: year
+  is_public: true
   is_featured: true
   store_product_ids: { google: omeo_plus_annual, apple: app.omeo.plus.annual }

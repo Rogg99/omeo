@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { normalize } from "@/components/FaqSearch";
 import { headingsOf, slugify } from "@/components/Markdown";
 import { languageAlternates, localizedUrl } from "@/lib/seo";
-import { normalizeInviteCode, platformOf, playStoreUrl, storeUrlFor } from "@/server/stores";
+import { anyAvailable, availableUrl, normalizeInviteCode, platformOf, storeLinks } from "@/server/stores";
 import { stepFor } from "@/server/subscription";
 
 describe("stores", () => {
@@ -19,15 +19,19 @@ describe("stores", () => {
     expect(normalizeInviteCode("AWA 2026")).toBeUndefined();
     expect(normalizeInviteCode("<script>")).toBeUndefined();
   });
-  it("transmet le code à Google Play par le paramètre referrer", () => {
-    const url = new URL(playStoreUrl("AWA2026"));
+  it("transmet le code à Google Play par le paramètre referrer", async () => {
+    const url = new URL(availableUrl(await storeLinks("AWA2026"), "android") ?? "");
     expect(url.searchParams.get("id")).toBe("com.steps.app.omeo");
     expect(url.searchParams.get("referrer")).toBe("utm_source=invite&utm_medium=web&invite_code=AWA2026");
-    expect(new URL(playStoreUrl()).searchParams.has("referrer")).toBe(false);
+    expect(new URL(availableUrl(await storeLinks(), "android") ?? "").searchParams.has("referrer")).toBe(false);
   });
-  it("ne renvoie vers aucun store sur ordinateur", () => {
-    expect(storeUrlFor("other")).toBeUndefined();
-    expect(storeUrlFor("ios")).toBe("https://apps.apple.com/app/id6740000000");
+  it("affiche « Bientôt disponible » pour un store sans lien et aucun store sur ordinateur", async () => {
+    const links = await storeLinks();
+    expect(links.map((l) => l.platform)).toEqual(["android", "ios"]);
+    expect(availableUrl(links, "ios")).toBeUndefined();
+    expect(availableUrl(links, "other")).toBeUndefined();
+    expect(anyAvailable(links)).toBe(true);
+    expect(anyAvailable([{ platform: "ios", url: null }])).toBe(false);
   });
 });
 

@@ -18,7 +18,7 @@ import { rich, richOnBrand } from "@/i18n/rich";
 import { pageMetadata } from "@/lib/seo";
 import source from "@/server/data/source";
 import { siteOrigin } from "@/server/env";
-import { appStoreUrl, playStoreUrl } from "@/server/stores";
+import { storeLinks } from "@/server/stores";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]">): Promise<Metadata> {
   const locale = await metadataLocale(params);
@@ -31,7 +31,9 @@ const CITIES = ["Dakar", "Abidjan", "Yaoundé", "Douala", "Lomé", "Cotonou", "P
 
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const locale = await pageLocale(params);
-  const [t, plans, faq] = await Promise.all([getTranslations("web"), source.content.plans(locale), source.content.faq(locale)]);
+  const [t, plans, faq, stores] = await Promise.all([getTranslations("web"), source.content.plans(locale), source.content.faq(locale), storeLinks()]);
+  // Données structurées : seulement les liens réellement disponibles
+  const downloadUrls = stores.flatMap((s) => (s.url ? [s.url] : []));
   const faqItems = faq.ok ? faq.data.flatMap((c) => c.items).slice(0, 4) : [];
 
   const tiles: { tone: "dark" | "light" | "black"; key: string; screen: ScreenName }[] = [
@@ -67,12 +69,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             </p>
             <div className="row wrapf mt32" id="download" style={{ scrollMarginBlockStart: 96 }}>
               <StoreButtons />
-              <div className="row hide-m" style={{ marginInlineStart: "var(--space-3)" }}>
-                <QrCode />
-                <span className="small hero-note" style={{ maxInlineSize: 110 }}>
-                  {t("store.qr_hint")}
-                </span>
-              </div>
+              <QrCode hint={t("store.qr_hint")} />
             </div>
             <p className="small mt24 hero-note">{t("home.hero_note")}</p>
           </div>
@@ -271,7 +268,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           applicationSubCategory: "Nutrition",
           operatingSystem: "Android, iOS",
           description: t("meta.app_description"),
-          downloadUrl: [playStoreUrl(), appStoreUrl()],
+          ...(downloadUrls.length ? { downloadUrl: downloadUrls } : {}),
           offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
         }}
       />

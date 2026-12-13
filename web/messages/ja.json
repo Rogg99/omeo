@@ -156,7 +156,8 @@
       "play_label": "Google PlayでOmeoをダウンロード",
       "apple_label": "App StoreでOmeoをダウンロード",
       "qr_label": "QRコード：スマホでスキャンしてOmeoをダウンロード",
-      "qr_hint": "スキャンしてダウンロード"
+      "qr_hint": "スキャンしてダウンロード",
+      "soon": "近日公開"
     },
     "home": {
       "hero_lead": "お皿を撮るだけ。Omeoが料理を認識し、量を推定して、今の状況を教えてくれます。ンドレ、チェブジェン、アチェケ…どれも知っています。",

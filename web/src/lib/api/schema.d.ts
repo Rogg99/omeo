@@ -2933,9 +2933,15 @@ export interface components {
             };
             /** Format: email */
             support_email?: string;
+            /** @description Liens des stores (vide : pas encore disponible). */
             store_urls?: {
                 google_play?: string;
                 app_store?: string;
+            };
+            /** @description Affichage de chaque bouton de store sur le site. */
+            store_visible?: {
+                google_play?: boolean;
+                app_store?: boolean;
             };
         };
         City: {

@@ -1412,6 +1412,17 @@ select.input {
 .store:hover::after {
   translate: 120% 0;
 }
+/* Store pas encore disponible (aucun lien dans l'admin) : badge non cliquable, sans effet au survol */
+.store.soon {
+  opacity: 0.7;
+  cursor: default;
+}
+.store.soon:hover {
+  transform: none;
+}
+.store.soon::after {
+  content: none;
+}
 
 /* Apparition au défilement, sans JavaScript ; les navigateurs sans animation-timeline affichent tout. */
 @supports (animation-timeline: view()) {

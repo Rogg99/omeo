@@ -156,7 +156,8 @@
       "play_label": "在 Google Play 下载 Omeo",
       "apple_label": "在 App Store 下载 Omeo",
       "qr_label": "二维码：用手机扫描下载 Omeo",
-      "qr_hint": "扫码下载"
+      "qr_hint": "扫码下载",
+      "soon": "即将登陆"
     },
     "home": {
       "hero_lead": "拍下你的餐盘：Omeo 识别菜品、估算份量，并告诉你今天的进度。恩多莱、塞内加尔鱼饭、木薯粒饭……我们都认识。",

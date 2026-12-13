@@ -27,6 +27,7 @@ TAGS_BY_MODEL: dict[str, tuple[str, ...]] = {
     "accounts.LegalDocument": ("legal",),
     "billing.Plan": ("plans",),
     "billing.QuotaRule": ("plans",),
+    "core.Setting": ("config",),
 }
 
 

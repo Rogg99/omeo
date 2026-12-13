@@ -156,7 +156,8 @@
       "play_label": "Descargar Omeo en Google Play",
       "apple_label": "Descargar Omeo en el App Store",
       "qr_label": "Código QR: escanéalo con tu teléfono para descargar Omeo",
-      "qr_hint": "Escanea para descargar"
+      "qr_hint": "Escanea para descargar",
+      "soon": "Próximamente en"
     },
     "home": {
       "hero_lead": "Fotografía tu plato: Omeo reconoce el plato, estima las porciones y te dice cómo vas. Ndolé, thieboudienne, attiéké… los conocemos.",

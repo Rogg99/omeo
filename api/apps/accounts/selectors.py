@@ -70,7 +70,8 @@ def app_config() -> dict[str, Any]:
         "quotas_display": quotas,
         "legal_versions": {kind: doc.version for kind, doc in latest_published_documents().items()},
         "support_email": app.get("support_email", "support@my-omeo.app"),
-        "store_urls": app.get("store_urls", {}),
+        "store_urls": dict(app.get("store_urls", {})),
+        "store_visible": {k: bool(v) for k, v in dict(app.get("store_visible", {})).items()},
     }
 
 

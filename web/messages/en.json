@@ -156,7 +156,8 @@
       "play_label": "Download Omeo on Google Play",
       "apple_label": "Download Omeo on the App Store",
       "qr_label": "QR code: scan it with your phone to download Omeo",
-      "qr_hint": "Scan to download"
+      "qr_hint": "Scan to download",
+      "soon": "Coming soon on"
     },
     "home": {
       "hero_lead": "Snap your plate: Omeo recognizes the dish, estimates portions and tells you where you stand. Ndolé, thieboudienne, attiéké… we know them.",

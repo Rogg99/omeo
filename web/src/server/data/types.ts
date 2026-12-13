@@ -37,6 +37,8 @@ export type PromoCheck = Json<operations["checkPromoCode"]["responses"][200]>;
 export type PlanCode = CheckoutInput["plan_code"];
 export type SocialProvider = Schemas["SocialAuthRequest"]["provider"];
 export type TicketCreated = Json<operations["createTicket"]["responses"][201]>;
+/** Liens et visibilité des stores (réglages publics de l'admin). */
+export type StoreSettings = Pick<Schemas["AppConfig"], "store_urls" | "store_visible">;
 
 /** Réponse d'un appel : la donnée, ou l'erreur problem+json du contrat. */
 export type Result<T> = { ok: true; data: T } | { ok: false; problem: Problem };
@@ -58,6 +60,8 @@ export interface ContentRepository {
   faq(locale: Locale): Promise<Result<FaqCategory[]>>;
   /** Dernière version publiée d'un document légal. Mise en cache, tag `legal`. */
   legal(locale: Locale, kind: LegalKind): Promise<Result<LegalDocument>>;
+  /** Liens et visibilité des stores, depuis les réglages de l'admin. Mis en cache, tag `config`. */
+  stores(): Promise<Result<StoreSettings>>;
 }
 
 export interface ReferralRepository {

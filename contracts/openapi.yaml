@@ -3949,7 +3949,8 @@ components:
         quotas_display: { type: object, additionalProperties: true }
         legal_versions: { type: object, additionalProperties: { type: integer } }
         support_email: { type: string, format: email }
-        store_urls: { type: object, properties: { google_play: { type: string }, app_store: { type: string } } }
+        store_urls: { type: object, description: "Liens des stores (vide : pas encore disponible).", properties: { google_play: { type: string }, app_store: { type: string } } }
+        store_visible: { type: object, description: "Affichage de chaque bouton de store sur le site.", properties: { google_play: { type: boolean }, app_store: { type: boolean } } }
     City:
       type: object
       required: [id, name, country]

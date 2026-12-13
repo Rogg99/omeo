@@ -10,7 +10,7 @@ import { metadataLocale, pageLocale } from "@/i18n/page";
 import { rich } from "@/i18n/rich";
 import { pageMetadata } from "@/lib/seo";
 import { siteOrigin } from "@/server/env";
-import { appStoreUrl, platformOf, playStoreUrl } from "@/server/stores";
+import { availableUrl, platformOf, storeLinks } from "@/server/stores";
 
 import { CopyCode } from "./CopyCode";
 import { loadInvite } from "./invite";
@@ -48,7 +48,7 @@ export default async function InvitePage({ params }: PageProps<"/[locale]/i/[cod
   const code = check ? invite?.code : undefined;
   const days = check?.trial_days ?? 3;
   // Téléphone reconnu : le bon store en premier (le code suit le lien Google Play).
-  const primaryStore = platform === "android" ? playStoreUrl(code) : platform === "ios" ? appStoreUrl() : undefined;
+  const primaryStore = availableUrl(await storeLinks(code), platform);
 
   const reasons: [IconName, "why1" | "why2" | "why3"][] = [
     ["camera", "why1"],

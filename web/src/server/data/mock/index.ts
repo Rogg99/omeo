@@ -104,6 +104,12 @@ const source: DataSource = {
       const doc = contentFor(locale).legal[kind];
       return doc ? respond({ kind, locale, ...doc }) : fail(problem(404, "not_found"));
     },
+    // Démo : Google Play disponible, App Store « Bientôt disponible »
+    stores: () =>
+      respond({
+        store_urls: { google_play: "https://play.google.com/store/apps/details?id=com.steps.app.omeo", app_store: "" },
+        store_visible: { google_play: true, app_store: true },
+      }),
   },
 
   blog: {

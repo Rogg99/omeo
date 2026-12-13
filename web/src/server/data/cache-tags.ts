@@ -3,6 +3,7 @@ export const CACHE_TAGS = {
   plans: "plans",
   faq: "faq",
   legal: "legal",
+  config: "config",
 } as const;
 
 export type CacheTag = (typeof CACHE_TAGS)[keyof typeof CACHE_TAGS];

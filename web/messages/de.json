@@ -156,7 +156,8 @@
       "play_label": "Omeo bei Google Play herunterladen",
       "apple_label": "Omeo im App Store herunterladen",
       "qr_label": "QR-Code: Scanne ihn mit deinem Handy, um Omeo herunterzuladen",
-      "qr_hint": "Zum Herunterladen scannen"
+      "qr_hint": "Zum Herunterladen scannen",
+      "soon": "Demnächst bei"
     },
     "home": {
       "hero_lead": "Fotografiere deinen Teller: Omeo erkennt das Gericht, schätzt die Portionen und zeigt dir, wo du stehst. Ndolé, Thieboudienne, Attiéké… kennen wir.",

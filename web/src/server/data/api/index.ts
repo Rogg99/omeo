@@ -35,6 +35,15 @@ async function cachedLegal(locale: Locale, kind: LegalKind) {
   );
 }
 
+/** Liens et visibilité des stores, extraits de la configuration publique (réglages de l'admin). */
+async function cachedStores() {
+  "use cache";
+  cacheLife("content");
+  cacheTag(CACHE_TAGS.config);
+  const config = await orThrow(callWithBody(() => api.GET("/app/config", { headers: headers({ locale: "en" }), ...requestInit() })));
+  return { store_urls: config.store_urls, store_visible: config.store_visible };
+}
+
 const source: DataSource = {
   captchaRequired: true,
 
@@ -42,6 +51,7 @@ const source: DataSource = {
     plans: (locale) => settle(cachedPlans(locale)),
     faq: (locale) => settle(cachedFaq(locale)),
     legal: (locale, kind) => settle(cachedLegal(locale, kind)),
+    stores: () => settle(cachedStores()),
   },
 
   referral: {

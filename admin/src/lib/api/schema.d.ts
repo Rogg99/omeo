@@ -1523,6 +1523,94 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/blog/pillars": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Piliers du blog, avec leur nombre d'articles parus */
+        get: operations["listBlogPillars"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/blog/articles": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Articles parus, du plus récent au plus ancien */
+        get: operations["listBlogArticles"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/blog/articles/home": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Les 8 derniers articles (carrousel de l'accueil) */
+        get: operations["listHomeBlogArticles"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/blog/articles/{slug}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Article (adresse dans l'une des langues rédigées)
+         * @description Texte dans la langue demandée si elle est rédigée, sinon en anglais puis en français (`locale` indique la langue servie).
+         */
+        get: operations["getBlogArticle"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/blog/sitemap": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Adresses de tous les articles parus (plan du site) */
+        get: operations["getBlogSitemap"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/legal/{kind}": {
         parameters: {
             query?: never;
@@ -2678,6 +2766,71 @@ export interface components {
              */
             formatted?: string;
         };
+        BlogPillarRef: {
+            slug: string;
+            name: string;
+            color: string;
+        };
+        BlogPillar: components["schemas"]["BlogPillarRef"] & {
+            description: string;
+            articles_count: number;
+        };
+        /** @description Adresse de l'article par langue rédigée (clés = codes de langue) */
+        BlogSlugs: {
+            [key: string]: string;
+        };
+        BlogArticleSummary: {
+            /** Format: uuid */
+            id: string;
+            /** @description Adresse dans la langue servie */
+            slug: string;
+            /** @description Langue du texte servi */
+            locale: string;
+            pillar: components["schemas"]["BlogPillarRef"];
+            title: string;
+            excerpt: string;
+            cover: components["schemas"]["Image"] | null;
+            cover_alt: string;
+            reading_minutes: number;
+            /** Format: date-time */
+            published_at: string;
+            /** Format: date-time */
+            updated_at: string;
+        };
+        BlogArticle: components["schemas"]["BlogArticleSummary"] & {
+            /** @description Langues rédigées (les autres sont servies par repli) */
+            locales: string[];
+            slugs: components["schemas"]["BlogSlugs"];
+            /** @description Markdown, titres à partir de ## */
+            body: string;
+            key_points: string[];
+            faq: {
+                question: string;
+                answer: string;
+            }[];
+            quotes: {
+                text: string;
+                author: string;
+                /** Format: uri */
+                source_url: string;
+            }[];
+            sources: {
+                title: string;
+                publisher: string;
+                /** Format: uri */
+                url: string;
+                doi: string | null;
+                year: number | null;
+            }[];
+            seo: {
+                title: string;
+                description: string;
+                keyword: string;
+            };
+            author_name: string;
+            reviewed_by_name: string | null;
+            related: components["schemas"]["BlogArticleSummary"][];
+        };
         Image: {
             /** Format: uri */
             url: string;
@@ -2780,9 +2933,15 @@ export interface components {
             };
             /** Format: email */
             support_email?: string;
+            /** @description Liens des stores (vide : pas encore disponible). */
             store_urls?: {
                 google_play?: string;
                 app_store?: string;
+            };
+            /** @description Affichage de chaque bouton de store sur le site. */
+            store_visible?: {
+                google_play?: boolean;
+                app_store?: boolean;
             };
         };
         City: {
@@ -4487,6 +4646,8 @@ export interface components {
                 vision_model?: string;
                 text_model?: string;
                 translation_model?: string;
+                /** @description Modèle du scan des repas ; vide : vision_model */
+                foodscan_model?: string;
                 prompt_version?: string;
                 system_prompt?: string;
                 low_confidence_threshold?: number;
@@ -7387,6 +7548,127 @@ export interface operations {
                             /** @description Markdown */
                             answer: string;
                         }[];
+                    }[];
+                };
+            };
+            429: components["responses"]["RateLimited"];
+        };
+    };
+    listBlogPillars: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK, dans l'ordre de la rotation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BlogPillar"][];
+                };
+            };
+            429: components["responses"]["RateLimited"];
+        };
+    };
+    listBlogArticles: {
+        parameters: {
+            query?: {
+                /** @description Slug du pilier */
+                pillar?: string;
+                cursor?: components["parameters"]["Cursor"];
+                limit?: components["parameters"]["Limit"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CursorPage"] & {
+                        results: components["schemas"]["BlogArticleSummary"][];
+                    };
+                };
+            };
+            422: components["responses"]["ValidationError"];
+            429: components["responses"]["RateLimited"];
+        };
+    };
+    listHomeBlogArticles: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BlogArticleSummary"][];
+                };
+            };
+            429: components["responses"]["RateLimited"];
+        };
+    };
+    getBlogArticle: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BlogArticle"];
+                };
+            };
+            404: components["responses"]["NotFound"];
+            429: components["responses"]["RateLimited"];
+        };
+    };
+    getBlogSitemap: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        pillar: string;
+                        slugs: components["schemas"]["BlogSlugs"];
+                        /** Format: date-time */
+                        updated_at: string;
                     }[];
                 };
             };

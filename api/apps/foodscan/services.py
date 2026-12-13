@@ -23,6 +23,7 @@ from django.db import transaction
 from django.utils import timezone
 from pydantic import ValidationError
 
+from apps.core import settings_store
 from apps.foodscan import consensus, prompting, selectors
 from apps.foodscan.client import (
     Completion,
@@ -67,6 +68,15 @@ def _setting(name: str, default: Any) -> Any:
     return getattr(settings, name, default)
 
 
+def scan_model() -> str:
+    """Modèle choisi dans l'admin : `ai.foodscan_model`, sinon `ai.vision_model`, sinon le réglage Django."""
+    for key in ("ai.foodscan_model", "ai.vision_model"):
+        value = str(settings_store.get(key, "") or "").strip()
+        if value:
+            return value
+    return str(_setting("FOODSCAN_VISION_MODEL", ""))
+
+
 def default_client() -> VisionClient:
     return OpenRouterClient(
         api_key=settings.OPENROUTER_API_KEY,
@@ -108,7 +118,7 @@ def _run(
     context: dict[str, Any],
     check_image_quality: bool,
 ) -> ScanResult:
-    model = str(_setting("FOODSCAN_VISION_MODEL", "") or settings.OPENROUTER_VISION_MODEL)
+    model = scan_model()
     base = {"model": model, "prompt_version": prompting.PROMPT_VERSION, "context": context}
 
     try:

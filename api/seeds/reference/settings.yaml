@@ -15,9 +15,10 @@ nutrition:
   activity_bonus_ratio: 0.5            # moitié de l'excédent d'activité ajoutée à l'objectif
   kcal_target_tolerance: 0.10          # « objectif respecté » à 10 % près
 ai:
-  vision_model: ""                     # à choisir (question ouverte n°10)
-  text_model: ""
-  translation_model: ""
+  vision_model: qwen/qwen3.8-flash      # choix conseillés : admin/src/lib/ai-models.ts
+  text_model: deepseek/deepseek-v4.1-flash
+  translation_model: ""                # vide : text_model
+  foodscan_model: google/gemini-3.5-flash-lite
   prompt_version: meal-v1
   low_confidence_threshold: 0.6
   monthly_budget_usd: 0

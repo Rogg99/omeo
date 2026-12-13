@@ -80,6 +80,7 @@ export const SETTINGS: Settings = {
     vision_model: "google/gemini-2.5-flash",
     text_model: "openai/gpt-4.1-mini",
     translation_model: "openai/gpt-4.1-mini",
+    foodscan_model: "google/gemini-3.5-flash-lite",
     prompt_version: "scan-v14",
     system_prompt:
       "Tu analyses une photo de repas d'Afrique de l'Ouest et centrale. Identifie le plat, ses composants et leurs grammages.",

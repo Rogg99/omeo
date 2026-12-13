@@ -5,6 +5,12 @@ import { useState } from "react";
 
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { useAction } from "@/hooks/use-action";
+import {
+  AI_MODEL_SETTINGS,
+  type AIModelCategory,
+  suggestionAIModel,
+  suggestionAIModelCheckedAt,
+} from "@/lib/ai-models";
 import type { components } from "@/lib/api/schema";
 
 import { updateSettings } from "./actions";
@@ -112,6 +118,19 @@ function Leaf({
       </div>
     );
   }
+  const category = AI_MODEL_SETTINGS[key];
+  if (category) {
+    return (
+      <ModelPicker
+        id={id}
+        label={label ?? key}
+        category={category}
+        value={String(value ?? "")}
+        onChange={onChange}
+        disabled={disabled}
+      />
+    );
+  }
   return (
     <div className="f">
       <label htmlFor={id}>{label}</label>
@@ -126,6 +145,68 @@ function Leaf({
       ) : (
         <input id={id} disabled={disabled} value={String(value ?? "")} onChange={(e) => onChange(e.target.value)} />
       )}
+    </div>
+  );
+}
+
+const CUSTOM = "__custom__";
+const usd = (n: number) => `${n.toFixed(2)} $`;
+
+/** Choix d'un modèle IA parmi les suggestions de sa catégorie, ou saisie libre d'un identifiant OpenRouter. */
+function ModelPicker({
+  id,
+  label,
+  category,
+  value,
+  onChange,
+  disabled,
+}: {
+  id: string;
+  label: string;
+  category: AIModelCategory;
+  value: string;
+  onChange: (v: Json) => void;
+  disabled: boolean;
+}) {
+  const t = useTranslations("admin.settings");
+  const options = suggestionAIModel[category];
+  const known = options.find((m) => m.id === value);
+  const [custom, setCustom] = useState(value !== "" && !known);
+
+  return (
+    <div className="f">
+      <label htmlFor={id}>{label}</label>
+      <select
+        id={id}
+        disabled={disabled}
+        value={custom ? CUSTOM : value}
+        onChange={(e) => {
+          const v = e.target.value;
+          setCustom(v === CUSTOM);
+          if (v !== CUSTOM) onChange(v);
+        }}
+      >
+        <option value="">{t("model_default")}</option>
+        {options.map((m, i) => (
+          <option key={m.id} value={m.id}>
+            {`${m.label} · ${usd(m.inputUsdPerM)} / ${usd(m.outputUsdPerM)}${i === 0 ? ` · ${t("model_recommended")}` : ""}`}
+          </option>
+        ))}
+        <option value={CUSTOM}>{t("model_custom")}</option>
+      </select>
+      {custom ? (
+        <input
+          aria-label={t("model_custom_id")}
+          placeholder="fournisseur/modele"
+          disabled={disabled}
+          value={value}
+          onChange={(e) => onChange(e.target.value.trim())}
+        />
+      ) : null}
+      <span className="hint">
+        {known ? `${known.note} ` : ""}
+        {t("model_price_hint", { date: suggestionAIModelCheckedAt })}
+      </span>
     </div>
   );
 }

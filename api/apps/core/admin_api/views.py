@@ -158,7 +158,9 @@ def settings_out() -> dict[str, Any]:
 
 
 # Champs en lecture seule renvoyés à la place des secrets : ignorés en écriture.
-_SECRET_VIEW_KEYS: Final = frozenset(f"{k}{suffix}" for k in secret_settings.SECRET_KEYS for suffix in ("_set", "_hint"))
+_SECRET_VIEW_KEYS: Final = frozenset(
+    f"{k}{suffix}" for k in secret_settings.SECRET_KEYS for suffix in ("_set", "_hint")
+)
 
 
 def _split_secrets(changes: dict[str, Any]) -> dict[str, str | None]:

@@ -1,57 +1,168 @@
 pillar: research
 author_name: Omeo
-sources: [hall-2018, zeevi-2015, shah-2019]
+sources:
+- hall-2018
+- zeevi-2015
+- shah-2019
 slug:
   fr: capteur-glycemie-non-diabetique-interet-ou-mode
   en: continuous-glucose-monitor-without-diabetes
+  es: medidor-continuo-de-glucosa-sin-diabetes
+  pt: sensor-glicemia-sem-diabetes
+  ar: continuous-glucose-monitor-without-diabetes
+  zh: continuous-glucose-monitor-without-diabetes
+  ja: continuous-glucose-monitor-without-diabetes
+  de: glukosesensor-ohne-diabetes-nutzen-oder-trend
 title:
-  fr: "Capteur de glycémie sans diabète : vrai intérêt ou effet de mode ?"
-  en: "Glucose monitors without diabetes: real benefit or hype?"
+  fr: 'Capteur de glycémie sans diabète : vrai intérêt ou effet de mode ?'
+  en: 'Glucose monitors without diabetes: real benefit or hype?'
+  es: 'Medidor de glucosa sin diabetes: ¿beneficio real o moda?'
+  pt: 'Sensor de glicemia sem diabetes: interesse real ou moda?'
+  ar: 'جهاز قياس سكر الدم دون مرض السكري: فائدة حقيقية أم موضة عابرة؟'
+  zh: 没有糖尿病也戴血糖仪：真有用还是跟风？
+  ja: 糖尿病でない人の血糖センサー：本当に役立つ？それとも流行？
+  de: 'Glukosesensor ohne Diabetes: echter Nutzen oder Modeerscheinung?'
 excerpt:
   fr: Les capteurs de glycémie en continu, conçus pour les personnes diabétiques, séduisent désormais les adeptes du bien-être. Ce que montrent les études, et ce qu'elles ne montrent pas encore.
   en: Continuous glucose monitors, designed for people with diabetes, now appeal to wellness fans. What studies show, and what they don't show yet.
+  es: Los medidores continuos de glucosa, diseñados para personas con diabetes, ahora seducen a los aficionados al bienestar. Lo que muestran los estudios, y lo que todavía no muestran.
+  pt: Os sensores de glicemia contínua, concebidos para pessoas com diabetes, atraem agora os adeptos do bem-estar. O que os estudos mostram, e o que ainda não mostram.
+  ar: أجهزة القياس المستمر لسكر الدم، المصممة أصلاً لمرضى السكري، باتت تستهوي عشاق العافية. إليك ما تُظهره الدراسات، وما لم تُظهره بعد.
+  zh: 连续血糖监测仪原本为糖尿病患者设计，如今也吸引了不少健康爱好者。研究表明了什么，又还有哪些尚未证实。
+  ja: 糖尿病の人のために開発された持続血糖センサーが、いまウェルネス愛好家の間で人気です。研究でわかっていること、そしてまだわかっていないことを紹介します。
+  de: Kontinuierliche Glukosesensoren, entwickelt für Menschen mit Diabetes, begeistern inzwischen auch Wellness-Fans. Was Studien zeigen – und was sie noch nicht zeigen.
 seo_title:
-  fr: "Capteur de glycémie en continu sans diabète : utile ou pas ?"
-  en: "Continuous glucose monitor without diabetes: is it worth it?"
+  fr: 'Capteur de glycémie en continu sans diabète : utile ou pas ?'
+  en: 'Continuous glucose monitor without diabetes: is it worth it?'
+  es: 'Medidor continuo de glucosa sin diabetes: ¿útil o no?'
+  pt: 'Sensor de glicemia contínua sem diabetes: útil ou não?'
+  ar: 'جهاز القياس المستمر لسكر الدم دون مرض السكري: هل هو مفيد؟'
+  zh: 没有糖尿病戴连续血糖监测仪：有没有用？
+  ja: 糖尿病でなくても持続血糖センサーは役立つ？
+  de: 'Kontinuierlicher Glukosesensor ohne Diabetes: sinnvoll oder nicht?'
 seo_description:
   fr: Faut-il porter un capteur de glycémie en continu quand on n'est pas diabétique ? Valeurs normales, pics après les repas, réponses individuelles et limites selon les études.
   en: Should you wear a continuous glucose monitor without diabetes? Normal values, post-meal spikes, individual responses and limitations according to research.
+  es: ¿Conviene llevar un medidor continuo de glucosa si no tienes diabetes? Valores normales, picos después de las comidas, respuestas individuales y límites según los estudios.
+  pt: Deves usar um sensor de glicemia contínua quando não tens diabetes? Valores normais, picos depois das refeições, respostas individuais e limites segundo os estudos.
+  ar: هل يجب أن ترتدي جهازاً لقياس سكر الدم باستمرار وأنت غير مصاب بالسكري؟ القيم الطبيعية، والارتفاعات بعد الوجبات، والاستجابات الفردية، والحدود وفق الدراسات.
+  zh: 没有糖尿病，需要戴连续血糖监测仪吗？正常数值、餐后高峰、个体差异，以及研究揭示的局限。
+  ja: 糖尿病でない人が持続血糖センサーを着けるべき？正常値、食後の血糖スパイク、個人差、研究から見える限界を解説します。
+  de: Lohnt sich ein kontinuierlicher Glukosesensor, wenn man keinen Diabetes hat? Normalwerte, Spitzen nach dem Essen, individuelle Reaktionen und Grenzen laut Studien.
 keyword:
   fr: capteur de glycémie sans diabète
   en: glucose monitor without diabetes
+  es: medidor de glucosa sin diabetes
+  pt: sensor de glicemia sem diabetes
+  ar: جهاز قياس سكر الدم دون مرض السكري
+  zh: 无糖尿病血糖监测仪
+  ja: 糖尿病でない人の血糖センサー
+  de: Glukosesensor ohne Diabetes
 cover_alt:
   fr: Capteur de glycémie posé à l'arrière du bras
   en: Glucose sensor worn on the back of the arm
+  es: Sensor de glucosa colocado en la parte posterior del brazo
+  pt: Sensor de glicemia colocado na parte de trás do braço
+  ar: جهاز استشعار لسكر الدم مثبت على الجزء الخلفي من الذراع
+  zh: 贴在上臂后侧的血糖传感器
+  ja: 腕の裏側に装着された血糖センサー
+  de: Glukosesensor an der Rückseite des Oberarms
 key_points:
   fr:
-    - Chez les personnes sans diabète, la glycémie reste la plupart du temps dans une plage étroite.
-    - Des pics après les repas sont normaux, y compris chez des personnes en bonne santé.
-    - Les réponses à un même aliment varient beaucoup d'une personne à l'autre.
-    - Aucune étude n'a encore montré qu'un capteur améliore la santé à long terme des personnes non diabétiques.
+  - Chez les personnes sans diabète, la glycémie reste la plupart du temps dans une plage étroite.
+  - Des pics après les repas sont normaux, y compris chez des personnes en bonne santé.
+  - Les réponses à un même aliment varient beaucoup d'une personne à l'autre.
+  - Aucune étude n'a encore montré qu'un capteur améliore la santé à long terme des personnes non diabétiques.
   en:
-    - In people without diabetes, blood sugar stays within a narrow range most of the time.
-    - Post-meal spikes are normal, even in healthy people.
-    - Responses to the same food vary widely between people.
-    - No study has yet shown that a monitor improves long-term health in people without diabetes.
+  - In people without diabetes, blood sugar stays within a narrow range most of the time.
+  - Post-meal spikes are normal, even in healthy people.
+  - Responses to the same food vary widely between people.
+  - No study has yet shown that a monitor improves long-term health in people without diabetes.
+  es:
+  - En las personas sin diabetes, la glucemia se mantiene la mayor parte del tiempo en un rango estrecho.
+  - Los picos después de las comidas son normales, incluso en personas sanas.
+  - Las respuestas a un mismo alimento varían mucho de una persona a otra.
+  - Ningún estudio ha demostrado todavía que un medidor mejore la salud a largo plazo de las personas sin diabetes.
+  pt:
+  - Nas pessoas sem diabetes, a glicemia mantém-se a maior parte do tempo dentro de um intervalo estreito.
+  - Picos depois das refeições são normais, incluindo em pessoas saudáveis.
+  - As respostas a um mesmo alimento variam muito de uma pessoa para outra.
+  - Nenhum estudo mostrou ainda que um sensor melhore a saúde a longo prazo das pessoas sem diabetes.
+  ar:
+  - لدى الأشخاص غير المصابين بالسكري، يبقى سكر الدم في معظم الأوقات ضمن نطاق ضيق.
+  - الارتفاعات بعد الوجبات طبيعية، حتى لدى الأشخاص الأصحاء.
+  - تختلف الاستجابة للطعام نفسه كثيراً من شخص لآخر.
+  - لم تُثبت أي دراسة حتى الآن أن الجهاز يحسّن الصحة على المدى الطويل لدى غير المصابين بالسكري.
+  zh:
+  - 没有糖尿病的人，血糖大部分时间都保持在一个较窄的范围内。
+  - 餐后血糖高峰是正常的，健康人也会出现。
+  - 同一种食物引起的反应因人而异，差别很大。
+  - 目前还没有研究证明，血糖仪能改善非糖尿病人群的长期健康。
+  ja:
+  - 糖尿病でない人の血糖値は、ほとんどの時間、狭い範囲に収まっています。
+  - 食後の血糖スパイクは、健康な人でも起こる正常な反応です。
+  - 同じ食べ物への反応は、人によって大きく異なります。
+  - センサーが糖尿病でない人の長期的な健康を改善すると示した研究は、まだありません。
+  de:
+  - Bei Menschen ohne Diabetes bleibt der Blutzucker die meiste Zeit in einem engen Bereich.
+  - Spitzen nach dem Essen sind normal, auch bei gesunden Menschen.
+  - Die Reaktionen auf dasselbe Lebensmittel unterscheiden sich stark von Mensch zu Mensch.
+  - Bisher hat keine Studie gezeigt, dass ein Sensor die langfristige Gesundheit von Menschen ohne Diabetes verbessert.
 faq:
-  - question:
-      fr: Un pic de glycémie après un repas est-il dangereux ?
-      en: Is a blood sugar spike after a meal dangerous?
-    answer:
-      fr: Non, c'est une réponse normale à l'alimentation. Ce qui compte pour la santé, c'est la glycémie moyenne et sa régulation dans le temps, évaluées par une prise de sang chez ton médecin.
-      en: No, it is a normal response to food. What matters for health is average blood sugar and its regulation over time, assessed by a blood test with your doctor.
-  - question:
-      fr: Comment savoir si je risque un diabète ?
-      en: How do I know if I am at risk of diabetes?
-    answer:
-      fr: Une prise de sang (glycémie à jeun ou hémoglobine glyquée) est la référence. Elle est conseillée en cas de surpoids, d'antécédents familiaux, de diabète pendant une grossesse ou d'hypertension.
-      en: A blood test (fasting glucose or HbA1c) is the reference. It is advised with excess weight, family history, gestational diabetes or high blood pressure.
-  - question:
-      fr: Comment limiter les pics sans capteur ?
-      en: How can I limit spikes without a monitor?
-    answer:
-      fr: Associer fibres, protéines et légumes aux féculents, préférer les céréales complètes, limiter les boissons sucrées et marcher quelques minutes après le repas sont des stratégies simples et bien étudiées.
-      en: Pairing starches with fibre, protein and vegetables, choosing whole grains, limiting sugary drinks and walking for a few minutes after meals are simple, well-studied strategies.
+- question:
+    fr: Un pic de glycémie après un repas est-il dangereux ?
+    en: Is a blood sugar spike after a meal dangerous?
+    es: ¿Es peligroso un pico de glucosa después de una comida?
+    pt: Um pico de glicemia depois de uma refeição é perigoso?
+    ar: هل ارتفاع سكر الدم بعد الوجبة خطير؟
+    zh: 餐后血糖高峰危险吗？
+    ja: 食後の血糖スパイクは危険ですか？
+    de: Ist eine Blutzuckerspitze nach dem Essen gefährlich?
+  answer:
+    fr: Non, c'est une réponse normale à l'alimentation. Ce qui compte pour la santé, c'est la glycémie moyenne et sa régulation dans le temps, évaluées par une prise de sang chez ton médecin.
+    en: No, it is a normal response to food. What matters for health is average blood sugar and its regulation over time, assessed by a blood test with your doctor.
+    es: No, es una respuesta normal a la alimentación. Lo que importa para la salud es la glucemia media y su regulación en el tiempo, evaluadas con un análisis de sangre en tu médico.
+    pt: Não, é uma resposta normal à alimentação. O que conta para a saúde é a glicemia média e a sua regulação ao longo do tempo, avaliadas por uma análise ao sangue no teu médico.
+    ar: لا، إنها استجابة طبيعية للطعام. ما يهم للصحة هو متوسط سكر الدم وتنظيمه مع الوقت، ويُقيَّم ذلك بتحليل دم لدى طبيبك.
+    zh: 不危险，这是对进食的正常反应。对健康真正重要的是平均血糖及其长期调节情况，这需要在医生处通过验血来评估。
+    ja: いいえ、食事に対する正常な反応です。健康にとって大切なのは平均血糖値と長期的な調節で、これはかかりつけ医での血液検査で評価します。
+    de: Nein, das ist eine normale Reaktion auf die Nahrung. Für die Gesundheit zählen der durchschnittliche Blutzucker und seine Regulation über die Zeit, die per Blutabnahme bei deinem Arzt bestimmt werden.
+- question:
+    fr: Comment savoir si je risque un diabète ?
+    en: How do I know if I am at risk of diabetes?
+    es: ¿Cómo saber si tengo riesgo de diabetes?
+    pt: Como sei se corro o risco de ter diabetes?
+    ar: كيف أعرف إن كنت معرضاً لخطر الإصابة بالسكري؟
+    zh: 怎么知道自己有没有糖尿病风险？
+    ja: 糖尿病のリスクがあるかどうかは、どうすればわかりますか？
+    de: Wie erfahre ich, ob ich ein Diabetesrisiko habe?
+  answer:
+    fr: Une prise de sang (glycémie à jeun ou hémoglobine glyquée) est la référence. Elle est conseillée en cas de surpoids, d'antécédents familiaux, de diabète pendant une grossesse ou d'hypertension.
+    en: A blood test (fasting glucose or HbA1c) is the reference. It is advised with excess weight, family history, gestational diabetes or high blood pressure.
+    es: Un análisis de sangre (glucemia en ayunas o hemoglobina glicosilada) es la referencia. Se recomienda en caso de sobrepeso, antecedentes familiares, diabetes durante un embarazo o hipertensión.
+    pt: Uma análise ao sangue (glicemia em jejum ou hemoglobina glicada) é a referência. É aconselhada em caso de excesso de peso, antecedentes familiares, diabetes durante a gravidez ou hipertensão.
+    ar: تحليل الدم (سكر الدم الصائم أو الهيموغلوبين السكري) هو المرجع. ويُنصح به في حال زيادة الوزن، أو وجود تاريخ عائلي، أو سكري الحمل، أو ارتفاع ضغط الدم.
+    zh: 验血（空腹血糖或糖化血红蛋白）是标准方法。如果你超重、有家族史、怀孕期间患过糖尿病或有高血压，建议进行检查。
+    ja: 血液検査（空腹時血糖またはHbA1c）が基準です。体重過多、家族歴、妊娠糖尿病の経験、高血圧がある場合にすすめられます。
+    de: Eine Blutuntersuchung (Nüchternblutzucker oder HbA1c) ist der Goldstandard. Sie wird bei Übergewicht, familiärer Vorbelastung, Schwangerschaftsdiabetes oder Bluthochdruck empfohlen.
+- question:
+    fr: Comment limiter les pics sans capteur ?
+    en: How can I limit spikes without a monitor?
+    es: ¿Cómo limitar los picos sin medidor?
+    pt: Como limitar os picos sem sensor?
+    ar: كيف أحدّ من الارتفاعات دون جهاز؟
+    zh: 不戴血糖仪，怎样减少血糖高峰？
+    ja: センサーなしで血糖スパイクを抑えるには？
+    de: Wie kann ich Spitzen ohne Sensor begrenzen?
+  answer:
+    fr: Associer fibres, protéines et légumes aux féculents, préférer les céréales complètes, limiter les boissons sucrées et marcher quelques minutes après le repas sont des stratégies simples et bien étudiées.
+    en: Pairing starches with fibre, protein and vegetables, choosing whole grains, limiting sugary drinks and walking for a few minutes after meals are simple, well-studied strategies.
+    es: Combinar fibra, proteínas y verduras con los almidones, preferir los cereales integrales, limitar las bebidas azucaradas y caminar unos minutos después de comer son estrategias sencillas y bien estudiadas.
+    pt: Associar fibras, proteínas e legumes aos alimentos ricos em amido, preferir cereais integrais, limitar as bebidas açucaradas e caminhar alguns minutos depois da refeição são estratégias simples e bem estudadas.
+    ar: الجمع بين الألياف والبروتينات والخضار مع النشويات، وتفضيل الحبوب الكاملة، والحد من المشروبات المحلاة، والمشي بضع دقائق بعد الوجبة، كلها استراتيجيات بسيطة ومدروسة جيداً.
+    zh: 淀粉类食物搭配膳食纤维、蛋白质和蔬菜，优先选择全谷物，少喝含糖饮料，饭后散步几分钟，这些都是简单且经过充分研究的策略。
+    ja: でんぷん質に食物繊維・たんぱく質・野菜を組み合わせる、全粒穀物を選ぶ、甘い飲み物を控える、食後に数分歩く。どれもシンプルで、よく研究された方法です。
+    de: Stärkehaltige Lebensmittel mit Ballaststoffen, Eiweiß und Gemüse kombinieren, Vollkorn bevorzugen, zuckerhaltige Getränke einschränken und nach dem Essen ein paar Minuten gehen sind einfache und gut untersuchte Strategien.
 body:
   fr: |
     Petit disque collé à l'arrière du bras, le **capteur de glycémie en continu** mesure le sucre dans le liquide interstitiel toutes les quelques minutes. Il a changé la vie de nombreuses personnes diabétiques. Depuis peu, il s'invite aussi chez des personnes en bonne santé, curieuses de voir l'effet de leurs repas. Que sait-on vraiment ?
@@ -117,3 +228,195 @@ body:
     For a curious and relaxed person, wearing a monitor for two weeks can be an instructive experiment to understand the effect of meals, walking after eating or sleep. It is, however, **neither a screening tool nor a necessity**.
 
     If you are worried about your blood sugar, the right step is a **blood test** ordered by your doctor. And to limit spikes day to day, the basics remain the most effective: meals balanced with fibre and protein, fewer sugary drinks, and a short walk after eating. Omeo's photo analysis of your meals helps you see exactly how balanced your plate is.
+  es: |
+    Pequeño disco pegado en la parte posterior del brazo, el **medidor continuo de glucosa** mide el azúcar en el líquido intersticial cada pocos minutos. Ha cambiado la vida de muchas personas con diabetes. Desde hace poco, también llega a personas sanas, curiosas por ver el efecto de sus comidas. ¿Qué se sabe realmente?
+
+    ## ¿Cómo es una glucemia «normal»?
+
+    En 2019, un estudio multicéntrico publicado en *The Journal of Clinical Endocrinology & Metabolism* equipó con sensores a más de 150 adultos y niños sin diabetes durante unos diez días. Su glucemia se mantenía **la gran mayoría del tiempo entre 70 y 140 mg/dl** (3,9 a 7,8 mmol/l), con una media cercana a 100 mg/dl.
+
+    Estos datos sirven hoy como referencia para interpretar las curvas de las personas sin diabetes.
+
+    ## Picos, incluso en personas sanas
+
+    En 2018, investigadores de la Universidad de Stanford publicaron en *PLOS Biology* un estudio sobre los «**glucotipos**». Siguiendo a 57 personas, muchas de las cuales no tenían diabetes según las pruebas clásicas, observaron que algunas presentaban **picos regulares** en zonas habitualmente asociadas a la prediabetes, sobre todo después de ciertos desayunos ricos en carbohidratos.
+
+    Interesante, pero hay que interpretarlo con prudencia: **un pico aislado después de una comida es una respuesta normal**. El estudio no permite afirmar que estas variaciones provoquen enfermedades.
+
+    ## No todos reaccionamos igual
+
+    El estudio más llamativo sigue siendo el del Instituto Weizmann, publicado en *Cell* en 2015. Los investigadores siguieron la glucemia de **800 personas** y observaron que las respuestas a alimentos idénticos variaban **enormemente de un individuo a otro**: para algunos, el pan subía la glucemia más que el plátano; para otros, ocurría lo contrario.
+
+    Estos trabajos alimentaron la idea de una **nutrición personalizada**, que sigue siendo un campo de investigación activo.
+
+    ## Lo que los estudios todavía no muestran
+
+    - Hasta la fecha, no existe ningún ensayo que demuestre que un medidor **mejora la salud a largo plazo** de las personas sin diabetes.
+    - Las mediciones tienen un **margen de error** y pueden variar según la ubicación del sensor.
+    - Obsesionarse con cada pico puede llevar a **restricciones innecesarias** o a una relación ansiosa con la comida, y hacer que evites alimentos muy sanos como la fruta o los cereales integrales.
+
+    ## Entonces, ¿útil o no?
+
+    Para una persona curiosa y tranquila, llevar un medidor dos semanas puede ser una experiencia instructiva para entender el efecto de sus comidas, de caminar después de comer o del sueño. En cambio, **no es ni una herramienta de cribado ni una necesidad**.
+
+    Si te preocupa tu glucemia, lo correcto es un **análisis de sangre** prescrito por tu médico. Y para limitar los picos en el día a día, las reglas básicas siguen siendo las más eficaces: comidas equilibradas en fibra y proteínas, menos bebidas azucaradas y un poco de caminata después de comer. El análisis por foto de tus comidas en Omeo te ayuda precisamente a ver el equilibrio de tu plato.
+  pt: |
+    Pequeno disco colado na parte de trás do braço, o **sensor de glicemia contínua** mede o açúcar no líquido intersticial a cada poucos minutos. Mudou a vida de muitas pessoas com diabetes. Há pouco tempo, começou também a aparecer em pessoas saudáveis, curiosas por ver o efeito das suas refeições. O que se sabe realmente?
+
+    ## Como é uma glicemia «normal»?
+
+    Em 2019, um estudo multicêntrico publicado no *The Journal of Clinical Endocrinology & Metabolism* equipou com sensores mais de 150 adultos e crianças sem diabetes durante cerca de dez dias. A sua glicemia mantinha-se **na grande maioria do tempo entre 70 e 140 mg/dl** (3,9 a 7,8 mmol/l), com uma média próxima de 100 mg/dl.
+
+    Estes dados servem hoje de referência para interpretar as curvas das pessoas sem diabetes.
+
+    ## Picos, mesmo nas pessoas saudáveis
+
+    Em 2018, investigadores da Universidade de Stanford publicaram na *PLOS Biology* um estudo sobre os «**glucotipos**». Ao acompanharem 57 pessoas, muitas das quais não apresentavam diabetes segundo os testes clássicos, observaram que algumas tinham **picos regulares** em zonas habitualmente associadas à pré-diabetes, nomeadamente depois de certos pequenos-almoços ricos em hidratos de carbono.
+
+    Interessante, mas a interpretar com prudência: **um pico isolado depois de uma refeição é uma resposta normal**. O estudo não permite dizer que estas variações provocam doenças.
+
+    ## Não reagimos todos da mesma forma
+
+    O estudo mais marcante continua a ser o do Instituto Weizmann, publicado na *Cell* em 2015. Os investigadores acompanharam a glicemia de **800 pessoas** e observaram que as respostas a alimentos idênticos variavam **enormemente de um indivíduo para outro**: para alguns, o pão fazia subir a glicemia mais do que a banana, para outros era o contrário.
+
+    Estes trabalhos alimentaram a ideia de uma **nutrição personalizada**, que continua a ser um campo de investigação ativo.
+
+    ## O que os estudos ainda não mostram
+
+    - Não existe, até hoje, nenhum ensaio que demonstre que um sensor **melhora a saúde a longo prazo** das pessoas sem diabetes.
+    - As medições têm uma **margem de erro** e podem variar consoante o local do sensor.
+    - Focar-se em cada pico pode levar a **restrições inúteis** ou a uma relação ansiosa com a comida, e fazer evitar alimentos muito saudáveis como a fruta ou os cereais integrais.
+
+    ## Então, útil ou não?
+
+    Para uma pessoa curiosa e tranquila, usar um sensor durante duas semanas pode ser uma experiência instrutiva para compreender o efeito das refeições, da caminhada depois de comer ou do sono. Não é, no entanto, **nem uma ferramenta de rastreio nem uma necessidade**.
+
+    Se estás preocupado com a tua glicemia, o caminho certo é uma **análise ao sangue** prescrita pelo teu médico. E para limitar os picos no dia a dia, as regras básicas continuam a ser as mais eficazes: refeições equilibradas em fibras e proteínas, menos bebidas açucaradas e um pouco de caminhada depois da refeição. A análise por foto das tuas refeições no Omeo ajuda-te precisamente a ver o equilíbrio do teu prato.
+  ar: |
+    قرص صغير يُلصق على الجزء الخلفي من الذراع، يقيس **جهاز القياس المستمر لسكر الدم** نسبة السكر في السائل الخلالي كل بضع دقائق. لقد غيّر حياة كثير من مرضى السكري. ومنذ فترة قريبة، صار يدخل أيضاً حياة أشخاص أصحاء يريدون معرفة تأثير وجباتهم. فماذا نعرف حقاً؟
+
+    ## كيف يبدو سكر الدم «الطبيعي»؟
+
+    في عام 2019، زوّدت دراسة متعددة المراكز نُشرت في *The Journal of Clinical Endocrinology & Metabolism* أكثر من 150 بالغاً وطفلاً غير مصابين بالسكري بأجهزة استشعار لمدة عشرة أيام تقريباً. وبقي سكر الدم لديهم **في الغالبية العظمى من الوقت بين 70 و140 mg/dl** (من 3.9 إلى 7.8 mmol/l)، بمتوسط قريب من 100 mg/dl.
+
+    تُستخدم هذه البيانات اليوم مرجعاً لتفسير منحنيات الأشخاص غير المصابين بالسكري.
+
+    ## ارتفاعات، حتى لدى الأصحاء
+
+    في عام 2018، نشر باحثون من جامعة ستانفورد في *PLOS Biology* دراسة عن «**الأنماط السكرية**» (glucotypes). وبمتابعة 57 شخصاً، كثير منهم لم يكن مصاباً بالسكري وفق الاختبارات التقليدية، لاحظوا أن بعضهم كان يعاني من **ارتفاعات منتظمة** تبلغ مستويات ترتبط عادةً بمقدمات السكري، لا سيما بعد بعض وجبات الفطور الغنية بالكربوهيدرات.
+
+    نتيجة مثيرة للاهتمام، لكن يجب تفسيرها بحذر: **الارتفاع المنفرد بعد الوجبة استجابة طبيعية**. ولا تسمح الدراسة بالقول إن هذه التقلبات تسبب الأمراض.
+
+    ## لسنا جميعاً نستجيب بالطريقة نفسها
+
+    تبقى الدراسة الأبرز هي دراسة معهد وايزمان، المنشورة في *Cell* عام 2015. تابع الباحثون سكر الدم لدى **800 شخص** ولاحظوا أن الاستجابة لأطعمة متطابقة تختلف **اختلافاً هائلاً من فرد لآخر**: فلدى بعضهم كان الخبز يرفع سكر الدم أكثر من الموز، ولدى آخرين كان العكس.
+
+    غذّت هذه الأبحاث فكرة **التغذية المخصصة**، التي لا تزال مجال بحث نشطاً.
+
+    ## ما لم تُظهره الدراسات بعد
+
+    - لا توجد حتى اليوم تجربة تُثبت أن الجهاز **يحسّن الصحة على المدى الطويل** لدى غير المصابين بالسكري.
+    - للقياسات **هامش خطأ** وقد تختلف حسب موضع الجهاز.
+    - التركيز على كل ارتفاع قد يؤدي إلى **قيود غير ضرورية** أو إلى علاقة قلقة مع الطعام، ويدفع إلى تجنب أطعمة صحية جداً مثل الفواكه أو الحبوب الكاملة.
+
+    ## إذن، مفيد أم لا؟
+
+    بالنسبة لشخص فضولي ومطمئن، قد يكون ارتداء الجهاز لمدة أسبوعين تجربة مفيدة لفهم تأثير وجباته، والمشي بعد الأكل، أو النوم. لكنه في المقابل **ليس أداة للكشف المبكر ولا ضرورة**.
+
+    إذا كنت قلقاً بشأن سكر دمك، فالخطوة الصحيحة هي **تحليل دم** يصفه لك طبيبك. وللحد من الارتفاعات يومياً، تبقى القواعد الأساسية هي الأكثر فعالية: وجبات متوازنة بالألياف والبروتينات، ومشروبات محلاة أقل، وقليل من المشي بعد الوجبة. ويساعدك تحليل صور وجباتك في Omeo تحديداً على رؤية مدى توازن طبقك.
+  zh: |
+    **连续血糖监测仪**是一个贴在上臂后侧的小圆片，每隔几分钟测量一次组织间液中的糖分。它改变了许多糖尿病患者的生活。最近，一些健康人也开始佩戴它，好奇自己的饮食会带来什么影响。我们真正知道些什么？
+
+    ## “正常”的血糖是什么样的？
+
+    2019 年，一项发表在 *The Journal of Clinical Endocrinology & Metabolism* 上的多中心研究，让 150 多名非糖尿病成人和儿童佩戴监测仪约十天。他们的血糖**绝大部分时间都在 70 至 140 mg/dl 之间**（3.9 至 7.8 mmol/l），平均值接近 100 mg/dl。
+
+    这些数据如今被用作解读非糖尿病人群血糖曲线的参考。
+
+    ## 健康人也会出现高峰
+
+    2018 年，斯坦福大学的研究人员在 *PLOS Biology* 上发表了一项关于“**血糖类型**”（glucotypes）的研究。他们跟踪了 57 人，其中许多人按常规检测并无糖尿病，却发现有些人会**经常出现高峰**，达到通常与糖尿病前期相关的区间，尤其是在某些富含碳水化合物的早餐之后。
+
+    这很有意思，但需谨慎解读：**餐后偶尔出现一次高峰是正常反应**。这项研究并不能说明这些波动会导致疾病。
+
+    ## 我们的反应并不相同
+
+    最引人注目的仍是魏茨曼科学研究所 2015 年发表在 *Cell* 上的研究。研究人员追踪了 **800 人**的血糖，发现对相同食物的反应**因人而异，差别巨大**：有些人吃面包后血糖升得比吃香蕉还高，另一些人则正好相反。
+
+    这些研究推动了**个性化营养**的理念，这一领域至今仍在积极研究中。
+
+    ## 研究尚未证明的事
+
+    - 到目前为止，还没有试验证明血糖仪能**改善非糖尿病人群的长期健康**。
+    - 测量结果存在**误差**，并可能因传感器位置不同而变化。
+    - 盯着每一个高峰，可能导致**不必要的限制**或与食物之间的焦虑关系，甚至让人回避水果、全谷物等非常健康的食物。
+
+    ## 那么，到底有没有用？
+
+    对于好奇又心态平和的人来说，戴两周血糖仪可以是一次有益的体验，帮助你了解饮食、饭后散步或睡眠的影响。不过，它**既不是筛查工具，也不是必需品**。
+
+    如果你担心自己的血糖，正确的做法是请医生开一次**验血**。而要在日常生活中减少血糖高峰，最有效的仍是基本原则：富含膳食纤维和蛋白质的均衡饮食、少喝含糖饮料、饭后散散步。Omeo 的餐食拍照分析正好能帮你看清餐盘是否均衡。
+  ja: |
+    腕の裏に貼る小さな円盤、**持続血糖センサー**は、数分ごとに間質液中の糖を測定します。多くの糖尿病の人の生活を変えてきました。最近では、自分の食事の影響を知りたい健康な人にも使われ始めています。本当のところ、何がわかっているのでしょうか？
+
+    ## 「正常な」血糖値とは？
+
+    2019年、*The Journal of Clinical Endocrinology & Metabolism* に掲載された多施設研究では、糖尿病でない成人と子ども150人以上に約10日間センサーを装着しました。彼らの血糖値は**大部分の時間、70〜140 mg/dl**（3.9〜7.8 mmol/l）の範囲にあり、平均は100 mg/dl前後でした。
+
+    このデータは現在、糖尿病でない人の血糖曲線を読み解く基準として使われています。
+
+    ## 健康な人にもスパイクはある
+
+    2018年、スタンフォード大学の研究者たちが *PLOS Biology* に「**グルコタイプ**」に関する研究を発表しました。57人を追跡したところ、その多くは通常の検査では糖尿病ではなかったにもかかわらず、一部の人には、とくに炭水化物の多い朝食のあとなどに、通常は前糖尿病に関連づけられる範囲まで達する**定期的なスパイク**が見られました。
+
+    興味深い結果ですが、慎重に解釈する必要があります。**食後の一時的なスパイクは正常な反応**です。この研究から、こうした変動が病気を引き起こすとは言えません。
+
+    ## 反応は人それぞれ
+
+    もっとも印象的なのは、2015年に *Cell* に掲載されたワイツマン研究所の研究です。研究者たちは**800人**の血糖値を追跡し、同じ食べ物への反応が**個人によって大きく異なる**ことを発見しました。ある人ではパンのほうがバナナより血糖値を上げ、別の人ではその逆でした。
+
+    この研究は、今も活発に研究が続く**個別化栄養**という考え方を後押ししました。
+
+    ## 研究がまだ示していないこと
+
+    - 現時点で、センサーが糖尿病でない人の**長期的な健康を改善する**ことを示した試験はありません。
+    - 測定値には**誤差**があり、センサーの装着位置によっても変わることがあります。
+    - スパイクの一つひとつにこだわると、**不要な食事制限**や食べ物への不安につながり、果物や全粒穀物のようなとても健康的な食品まで避けてしまうことがあります。
+
+    ## 結局、役立つの？
+
+    好奇心があり、気楽に構えられる人なら、2週間センサーを着けてみるのは、食事や食後のウォーキング、睡眠の影響を理解するための学びの多い体験になるでしょう。ただし、**スクリーニングの道具でも、必要不可欠なものでもありません**。
+
+    血糖値が心配なら、正しい方法はかかりつけ医が指示する**血液検査**です。そして日々のスパイクを抑えるには、基本がいちばん効果的です。食物繊維とたんぱく質のバランスがとれた食事、甘い飲み物を減らすこと、そして食後に少し歩くこと。Omeo の食事写真分析は、あなたのお皿のバランスを確かめるのに役立ちます。
+  de: |
+    Eine kleine Scheibe an der Rückseite des Oberarms: Der **kontinuierliche Glukosesensor** misst alle paar Minuten den Zucker in der Gewebeflüssigkeit. Er hat das Leben vieler Menschen mit Diabetes verändert. Seit Kurzem tragen ihn auch gesunde Menschen, die neugierig sind, wie ihre Mahlzeiten wirken. Was weiß man wirklich?
+
+    ## Wie sieht ein „normaler“ Blutzucker aus?
+
+    2019 stattete eine im *The Journal of Clinical Endocrinology & Metabolism* veröffentlichte multizentrische Studie über 150 Erwachsene und Kinder ohne Diabetes etwa zehn Tage lang mit Sensoren aus. Ihr Blutzucker lag **die allermeiste Zeit zwischen 70 und 140 mg/dl** (3,9 bis 7,8 mmol/l), mit einem Mittelwert um 100 mg/dl.
+
+    Diese Daten dienen heute als Referenz, um die Kurven von Menschen ohne Diabetes zu interpretieren.
+
+    ## Spitzen, auch bei gesunden Menschen
+
+    2018 veröffentlichten Forschende der Stanford University in *PLOS Biology* eine Studie über „**Glukotypen**“. Bei der Beobachtung von 57 Personen, von denen viele laut klassischen Tests keinen Diabetes hatten, stellten sie fest, dass manche **regelmäßige Spitzen** in Bereichen hatten, die üblicherweise mit Prädiabetes verbunden sind, vor allem nach bestimmten kohlenhydratreichen Frühstücken.
+
+    Interessant, aber mit Vorsicht zu interpretieren: **Eine einzelne Spitze nach dem Essen ist eine normale Reaktion**. Die Studie erlaubt nicht die Aussage, dass diese Schwankungen Krankheiten verursachen.
+
+    ## Wir reagieren nicht alle gleich
+
+    Die bemerkenswerteste Studie bleibt die des Weizmann-Instituts, 2015 in *Cell* veröffentlicht. Die Forschenden verfolgten den Blutzucker von **800 Personen** und beobachteten, dass die Reaktionen auf identische Lebensmittel **von Mensch zu Mensch enorm unterschiedlich** waren: Bei manchen ließ Brot den Blutzucker stärker steigen als eine Banane, bei anderen war es umgekehrt.
+
+    Diese Arbeiten haben die Idee einer **personalisierten Ernährung** befeuert, die weiterhin ein aktives Forschungsfeld ist.
+
+    ## Was die Studien noch nicht zeigen
+
+    - Bis heute gibt es keine Studie, die belegt, dass ein Sensor bei Menschen ohne Diabetes **die langfristige Gesundheit verbessert**.
+    - Die Messungen haben eine **Fehlertoleranz** und können je nach Position des Sensors schwanken.
+    - Sich auf jede Spitze zu fixieren, kann zu **unnötigen Einschränkungen** oder einem ängstlichen Verhältnis zum Essen führen und dazu, sehr gesunde Lebensmittel wie Obst oder Vollkorn zu meiden.
+
+    ## Also: sinnvoll oder nicht?
+
+    Für eine neugierige und gelassene Person kann es eine lehrreiche Erfahrung sein, zwei Wochen lang einen Sensor zu tragen, um die Wirkung der eigenen Mahlzeiten, eines Spaziergangs nach dem Essen oder des Schlafs zu verstehen. Es ist jedoch **weder ein Screening-Instrument noch eine Notwendigkeit**.
+
+    Wenn du dir Sorgen um deinen Blutzucker machst, ist eine von deinem Arzt verordnete **Blutuntersuchung** der richtige Weg. Und um Spitzen im Alltag zu begrenzen, bleiben die Grundregeln am wirksamsten: ausgewogene Mahlzeiten mit Ballaststoffen und Eiweiß, weniger zuckerhaltige Getränke und ein kleiner Spaziergang nach dem Essen. Die Fotoanalyse deiner Mahlzeiten in Omeo hilft dir genau dabei, die Ausgewogenheit deines Tellers zu sehen.

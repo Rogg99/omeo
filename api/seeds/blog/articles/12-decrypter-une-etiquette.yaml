@@ -1,57 +1,168 @@
 pillar: nutrition
 author_name: Omeo
-sources: [eu-inco-2011, who-sugars-2015, who-salt]
+sources:
+- eu-inco-2011
+- who-sugars-2015
+- who-salt
 slug:
   fr: decrypter-etiquette-alimentaire
   en: how-to-read-a-food-label
+  es: leer-etiqueta-alimentaria
+  pt: ler-rotulo-alimentar
+  ar: how-to-read-a-food-label
+  zh: how-to-read-a-food-label
+  ja: how-to-read-a-food-label
+  de: lebensmitteletikett-lesen
 title:
   fr: Décrypter une étiquette alimentaire en 30 secondes
   en: How to read a food label in 30 seconds
+  es: Descifrar una etiqueta alimentaria en 30 segundos
+  pt: Decifrar um rótulo alimentar em 30 segundos
+  ar: فك رموز الملصق الغذائي في 30 ثانية
+  zh: 30 秒看懂食品标签
+  ja: 食品ラベルを30秒で読み解く
+  de: Ein Lebensmitteletikett in 30 Sekunden entschlüsseln
 excerpt:
   fr: Liste d'ingrédients, tableau nutritionnel, allégations... Une méthode en quatre regards pour savoir ce que tu achètes, sans calculatrice.
   en: Ingredient list, nutrition table, claims... A four-glance method to know what you are buying, no calculator needed.
+  es: Lista de ingredientes, tabla nutricional, declaraciones... Un método en cuatro miradas para saber lo que compras, sin calculadora.
+  pt: Lista de ingredientes, tabela nutricional, alegações... Um método em quatro olhares para saberes o que compras, sem calculadora.
+  ar: قائمة المكونات، والجدول الغذائي، والادعاءات... طريقة من أربع نظرات لتعرف ما تشتريه، دون آلة حاسبة.
+  zh: 配料表、营养成分表、宣传声明……一套“四看”方法，让你不用计算器也知道自己买的是什么。
+  ja: 原材料リスト、栄養成分表、強調表示…。電卓なしで、買うものの中身がわかる「4つのチェック」の方法を紹介します。
+  de: Zutatenliste, Nährwerttabelle, Werbeaussagen... Eine Methode mit vier Blicken, um zu wissen, was du kaufst, ganz ohne Taschenrechner.
 seo_title:
-  fr: "Lire une étiquette alimentaire : la méthode en 4 étapes"
-  en: "How to read a food label: a 4-step method"
+  fr: 'Lire une étiquette alimentaire : la méthode en 4 étapes'
+  en: 'How to read a food label: a 4-step method'
+  es: 'Leer una etiqueta alimentaria: el método en 4 pasos'
+  pt: 'Ler um rótulo alimentar: o método em 4 passos'
+  ar: 'قراءة الملصق الغذائي: الطريقة في 4 خطوات'
+  zh: 看懂食品标签：四步法
+  ja: 食品ラベルの読み方：4ステップの方法
+  de: 'Lebensmitteletikett lesen: die Methode in 4 Schritten'
 seo_description:
   fr: Comment lire une étiquette alimentaire rapidement - ingrédients, sucres, sel, portions et allégations - avec les repères de l'OMS pour comparer deux produits.
   en: How to read a food label quickly - ingredients, sugars, salt, portions and claims - with WHO benchmarks to compare two products.
+  es: Cómo leer una etiqueta alimentaria rápidamente - ingredientes, azúcares, sal, porciones y declaraciones - con las referencias de la OMS para comparar dos productos.
+  pt: Como ler um rótulo alimentar rapidamente - ingredientes, açúcares, sal, porções e alegações - com as referências da OMS para comparar dois produtos.
+  ar: كيف تقرأ الملصق الغذائي بسرعة - المكونات، والسكريات، والملح، والحصص، والادعاءات - مع مؤشرات منظمة الصحة العالمية للمقارنة بين منتجين.
+  zh: 如何快速阅读食品标签——配料、糖、盐、份量和宣传声明——并借助世卫组织的参考值比较两款产品。
+  ja: 原材料、糖類、塩分、1回分の量、強調表示。食品ラベルをすばやく読む方法と、2つの商品を比べるためのWHOの目安を紹介します。
+  de: Wie du ein Lebensmitteletikett schnell liest - Zutaten, Zucker, Salz, Portionen und Werbeaussagen - mit den Richtwerten der WHO, um zwei Produkte zu vergleichen.
 keyword:
   fr: lire une étiquette alimentaire
   en: how to read food labels
+  es: leer una etiqueta alimentaria
+  pt: ler um rótulo alimentar
+  ar: قراءة الملصق الغذائي
+  zh: 看懂食品标签
+  ja: 食品ラベルの読み方
+  de: Lebensmitteletikett lesen
 cover_alt:
   fr: Main tenant un paquet de céréales pour lire l'étiquette au supermarché
   en: Hand holding a cereal box to read the label in a supermarket
+  es: Mano sosteniendo un paquete de cereales para leer la etiqueta en el supermercado
+  pt: Mão a segurar uma embalagem de cereais para ler o rótulo no supermercado
+  ar: يد تمسك علبة حبوب لقراءة الملصق في السوبرماركت
+  zh: 在超市里，一只手拿着一盒麦片阅读标签
+  ja: スーパーでシリアルの箱を手に取り、ラベルを読む様子
+  de: Hand hält im Supermarkt eine Müslipackung, um das Etikett zu lesen
 key_points:
   fr:
-    - Les ingrédients sont listés du plus présent au moins présent.
-    - Compare toujours les valeurs pour 100 g, pas par portion.
-    - "Repères de l'OMS : moins de 5 g de sel par jour, et des sucres libres sous 10 % de tes calories."
-    - Une allégation (« riche en fibres », « allégé ») ne dit pas si le produit est équilibré.
+  - Les ingrédients sont listés du plus présent au moins présent.
+  - Compare toujours les valeurs pour 100 g, pas par portion.
+  - 'Repères de l''OMS : moins de 5 g de sel par jour, et des sucres libres sous 10 % de tes calories.'
+  - Une allégation (« riche en fibres », « allégé ») ne dit pas si le produit est équilibré.
   en:
-    - Ingredients are listed from most to least present.
-    - Always compare values per 100 g, not per serving.
-    - "WHO benchmarks: under 5 g of salt a day, and free sugars below 10% of your calories."
-    - A claim ("high fibre", "light") does not tell you whether the product is balanced.
+  - Ingredients are listed from most to least present.
+  - Always compare values per 100 g, not per serving.
+  - 'WHO benchmarks: under 5 g of salt a day, and free sugars below 10% of your calories.'
+  - A claim ("high fibre", "light") does not tell you whether the product is balanced.
+  es:
+  - Los ingredientes se enumeran del más presente al menos presente.
+  - Compara siempre los valores por 100 g, no por porción.
+  - 'Referencias de la OMS: menos de 5 g de sal al día, y azúcares libres por debajo del 10 % de tus calorías.'
+  - Una declaración («rico en fibra», «light») no dice si el producto es equilibrado.
+  pt:
+  - Os ingredientes estão listados do mais presente para o menos presente.
+  - Compara sempre os valores por 100 g, não por porção.
+  - 'Referências da OMS: menos de 5 g de sal por dia, e açúcares livres abaixo de 10 % das tuas calorias.'
+  - Uma alegação («rico em fibra», «light») não diz se o produto é equilibrado.
+  ar:
+  - تُدرج المكونات من الأكثر وجوداً إلى الأقل.
+  - قارن دائماً القيم لكل 100 غ، لا لكل حصة.
+  - 'مؤشرات منظمة الصحة العالمية: أقل من 5 غ من الملح يومياً، وسكريات حرة أقل من 10 % من سعراتك.'
+  - الادعاء («غني بالألياف»، «خفيف») لا يخبرك إن كان المنتج متوازناً.
+  zh:
+  - 配料按含量从多到少排列。
+  - 始终比较每 100 克的数值，而不是每份的数值。
+  - 世卫组织参考值：每天盐少于 5 克，游离糖低于总热量的 10%。
+  - 宣传声明（“高纤维”“低脂”）并不能说明产品是否均衡。
+  ja:
+  - 原材料は、多く含まれるものから順に記載されています。
+  - 比べるときは、1回分ではなく、必ず100gあたりの値で。
+  - WHOの目安：塩分は1日5g未満、遊離糖類は摂取カロリーの10%未満。
+  - 強調表示（「食物繊維たっぷり」「低カロリー」）は、その食品のバランスがよいかどうかを教えてくれません。
+  de:
+  - Die Zutaten sind vom größten zum kleinsten Anteil aufgeführt.
+  - Vergleiche immer die Werte pro 100 g, nicht pro Portion.
+  - 'Richtwerte der WHO: weniger als 5 g Salz pro Tag und freie Zucker unter 10 % deiner Kalorien.'
+  - Eine Werbeaussage („ballaststoffreich“, „light“) sagt nicht, ob das Produkt ausgewogen ist.
 faq:
-  - question:
-      fr: Comment repérer les sucres cachés ?
-      en: How do I spot hidden sugars?
-    answer:
-      fr: "Cherche les mots en -ose (glucose, fructose, dextrose), les sirops (de glucose, de maïs) et le miel. S'il y en a plusieurs, le sucre total peut être élevé même si aucun n'est en tête."
-      en: "Look for words ending in -ose (glucose, fructose, dextrose), syrups (glucose, corn) and honey. If there are several, total sugar can be high even if none is listed first."
-  - question:
-      fr: Sel ou sodium, quelle différence ?
-      en: Salt or sodium, what's the difference?
-    answer:
-      fr: Le sel contient environ 40 % de sodium. En Europe, l'étiquette indique le sel ; si tu ne vois que le sodium, multiplie-le par 2,5 pour obtenir le sel.
-      en: Salt is about 40% sodium. In Europe, labels show salt; if you only see sodium, multiply it by 2.5 to get salt.
-  - question:
-      fr: Un produit « sans sucres ajoutés » est-il sans sucre ?
-      en: Is a "no added sugar" product sugar-free?
-    answer:
-      fr: Non. Il peut contenir des sucres naturellement présents, par exemple ceux des fruits ou du lait. Regarde la ligne « dont sucres ».
-      en: No. It can contain naturally occurring sugars, for example from fruit or milk. Check the "of which sugars" line.
+- question:
+    fr: Comment repérer les sucres cachés ?
+    en: How do I spot hidden sugars?
+    es: ¿Cómo detectar los azúcares ocultos?
+    pt: Como detetar os açúcares escondidos?
+    ar: كيف أكتشف السكريات المخفية؟
+    zh: 如何识别隐藏的糖？
+    ja: 隠れた糖類はどうやって見つければいいですか？
+    de: Wie erkenne ich versteckten Zucker?
+  answer:
+    fr: Cherche les mots en -ose (glucose, fructose, dextrose), les sirops (de glucose, de maïs) et le miel. S'il y en a plusieurs, le sucre total peut être élevé même si aucun n'est en tête.
+    en: Look for words ending in -ose (glucose, fructose, dextrose), syrups (glucose, corn) and honey. If there are several, total sugar can be high even if none is listed first.
+    es: Busca las palabras terminadas en -osa (glucosa, fructosa, dextrosa), los jarabes (de glucosa, de maíz) y la miel. Si hay varios, el azúcar total puede ser alto aunque ninguno esté en primer lugar.
+    pt: Procura as palavras terminadas em -ose (glicose, frutose, dextrose), os xaropes (de glicose, de milho) e o mel. Se houver vários, o açúcar total pode ser elevado mesmo que nenhum esteja à cabeça.
+    ar: ابحث عن الكلمات المنتهية بـ «وز» (غلوكوز، فركتوز، دكستروز)، والشراب المركّز (شراب الغلوكوز، شراب الذرة) والعسل. وإن وُجد عدد منها، فقد يكون السكر الإجمالي مرتفعاً حتى لو لم يتصدر أي منها القائمة.
+    zh: 留意以“-糖”结尾的词（葡萄糖、果糖、右旋糖）、各种糖浆（葡萄糖浆、玉米糖浆）和蜂蜜。如果出现好几种，即使没有一种排在最前面，总糖量也可能很高。
+    ja: 「-ose」で終わる言葉（ブドウ糖＝グルコース、果糖＝フルクトース、デキストロース）、シロップ類（ブドウ糖シロップ、コーンシロップ）、はちみつを探しましょう。いくつも入っていれば、どれも先頭になくても、糖類の合計は多いかもしれません。
+    de: Achte auf Wörter auf -ose (Glukose, Fruktose, Dextrose), auf Sirupe (Glukose-, Maissirup) und Honig. Wenn mehrere davon auftauchen, kann der Gesamtzucker hoch sein, auch wenn keiner an erster Stelle steht.
+- question:
+    fr: Sel ou sodium, quelle différence ?
+    en: Salt or sodium, what's the difference?
+    es: Sal o sodio, ¿qué diferencia hay?
+    pt: Sal ou sódio, qual é a diferença?
+    ar: الملح أم الصوديوم، ما الفرق؟
+    zh: 盐和钠有什么区别？
+    ja: 食塩とナトリウムの違いは？
+    de: Salz oder Natrium, was ist der Unterschied?
+  answer:
+    fr: Le sel contient environ 40 % de sodium. En Europe, l'étiquette indique le sel ; si tu ne vois que le sodium, multiplie-le par 2,5 pour obtenir le sel.
+    en: Salt is about 40% sodium. In Europe, labels show salt; if you only see sodium, multiply it by 2.5 to get salt.
+    es: La sal contiene alrededor de un 40 % de sodio. En Europa, la etiqueta indica la sal; si solo ves el sodio, multiplícalo por 2,5 para obtener la sal.
+    pt: O sal contém cerca de 40 % de sódio. Na Europa, o rótulo indica o sal; se só vires o sódio, multiplica-o por 2,5 para obter o sal.
+    ar: يحتوي الملح على نحو 40 % من الصوديوم. في أوروبا، يذكر الملصق الملح؛ وإذا لم ترَ إلا الصوديوم، فاضربه في 2.5 لتحصل على الملح.
+    zh: 盐中约含 40% 的钠。在欧洲，标签上标注的是盐；如果你只看到钠，把它乘以 2.5 就得到盐的含量。
+    ja: 食塩には約40%のナトリウムが含まれます。ヨーロッパではラベルに食塩が表示されます。ナトリウムしか書かれていない場合は、2.5倍すると食塩の量になります。
+    de: Salz enthält etwa 40 % Natrium. In Europa gibt das Etikett Salz an; wenn du nur Natrium siehst, multipliziere es mit 2,5, um den Salzgehalt zu erhalten.
+- question:
+    fr: Un produit « sans sucres ajoutés » est-il sans sucre ?
+    en: Is a "no added sugar" product sugar-free?
+    es: ¿Un producto «sin azúcares añadidos» no tiene azúcar?
+    pt: Um produto «sem açúcares adicionados» não tem açúcar?
+    ar: هل المنتج «بدون سكر مضاف» خالٍ من السكر؟
+    zh: “无添加糖”的产品就不含糖吗？
+    ja: 「砂糖不使用」の商品には糖類が入っていませんか？
+    de: Ist ein Produkt „ohne Zuckerzusatz“ zuckerfrei?
+  answer:
+    fr: Non. Il peut contenir des sucres naturellement présents, par exemple ceux des fruits ou du lait. Regarde la ligne « dont sucres ».
+    en: No. It can contain naturally occurring sugars, for example from fruit or milk. Check the "of which sugars" line.
+    es: No. Puede contener azúcares presentes de forma natural, por ejemplo los de la fruta o la leche. Mira la línea «de los cuales azúcares».
+    pt: Não. Pode conter açúcares naturalmente presentes, por exemplo os da fruta ou do leite. Olha para a linha «dos quais açúcares».
+    ar: لا. فقد يحتوي على سكريات موجودة طبيعياً، مثل سكريات الفواكه أو الحليب. انظر إلى سطر «منها سكريات».
+    zh: 不是。它可能含有天然存在的糖，比如水果或牛奶中的糖。请看“其中糖”这一行。
+    ja: いいえ。果物や牛乳に由来する糖類など、もともと含まれている糖類が入っていることがあります。「うち糖類」の行を確認しましょう。
+    de: Nein. Es kann natürlich vorkommenden Zucker enthalten, zum Beispiel aus Obst oder Milch. Schau auf die Zeile „davon Zucker“.
 body:
   fr: |
     Devant un rayon, on choisit souvent en quelques secondes, sur la foi d'un emballage. Pourtant, tout ce qu'il faut savoir est écrit au dos. Voici une méthode simple, en **quatre regards**.
@@ -137,3 +248,255 @@ body:
     ## In practice
 
     Ingredients, per-100 g table, sugar and salt benchmarks, real portion: with a little practice, these four glances take less than 30 seconds. And for home-cooked dishes without a label, Omeo estimates the intake from a simple photo.
+  es: |
+    Delante de un estante, a menudo elegimos en pocos segundos, fiándonos de un envase. Sin embargo, todo lo que hay que saber está escrito en la parte de atrás. Aquí tienes un método sencillo, en **cuatro miradas**.
+
+    ## 1. La lista de ingredientes
+
+    En Europa, el reglamento sobre la información al consumidor (INCO, 2011) obliga a enumerar los ingredientes **por orden decreciente de peso**. El primer ingrediente es, por tanto, el más presente.
+
+    - Si el azúcar, el aceite o la harina refinada van en cabeza, el producto está compuesto sobre todo de ellos.
+    - Una lista corta, con palabras que reconoces, suele ser buena señal.
+    - Los **alérgenos** principales están destacados (negrita, mayúsculas o color).
+
+    ## 2. La tabla nutricional, por 100 g
+
+    La tabla es obligatoria y da los valores **por 100 g o 100 ml**. Es la única base que permite **comparar dos productos** entre sí, porque las porciones indicadas por los fabricantes varían mucho.
+
+    Mira prioritariamente:
+
+    - **la energía** (kcal);
+    - **los azúcares** (línea «de los cuales azúcares»);
+    - **la sal**;
+    - **la fibra y las proteínas**, que sacian.
+
+    ## 3. Las referencias para juzgar
+
+    La Organización Mundial de la Salud recomienda:
+
+    - limitar los **azúcares libres a menos del 10 % de la ingesta energética**, idealmente menos del 5 %; para un adulto con 2000 kcal, el 10 % representa unos 50 g al día;
+    - consumir **menos de 5 g de sal al día**, es decir, apenas una cucharadita.
+
+    Con estas referencias, un plato preparado que contiene 2 g de sal por 100 g aporta 7 g en una bandeja de 350 g: **más que el límite de todo el día**.
+
+    ## 4. La porción real
+
+    Última mirada: ¿cuánto vas a comer realmente? Un paquete de galletas «4 galletas = 1 porción» suele acabarse más rápido. Multiplica los valores por 100 g por tu porción real para saber lo que consumes.
+
+    ## Desconfía de las declaraciones
+
+    «Rico en fibra», «fuente de vitaminas», «light»... Estas menciones están reguladas, pero solo hablan de **un único nutriente**. Una galleta «rica en fibra» puede seguir siendo muy dulce. Los logotipos nutricionales globales, cuando existen, dan una visión de conjunto más fiable para comparar productos de la misma categoría.
+
+    ## En la práctica
+
+    Ingredientes, tabla por 100 g, referencias de azúcar y sal, porción real: con un poco de práctica, estas cuatro miradas llevan menos de 30 segundos. Y para los platos caseros, sin etiqueta, Omeo estima los aportes a partir de una simple foto.
+  pt: |
+    Diante de uma prateleira, escolhemos muitas vezes em poucos segundos, com base numa embalagem. No entanto, tudo o que é preciso saber está escrito no verso. Eis um método simples, em **quatro olhares**.
+
+    ## 1. A lista de ingredientes
+
+    Na Europa, o regulamento relativo à informação aos consumidores (INCO, 2011) obriga a listar os ingredientes **por ordem decrescente de peso**. O primeiro ingrediente é, portanto, o mais presente.
+
+    - Se o açúcar, o óleo ou a farinha refinada aparecem à cabeça, o produto é sobretudo composto por eles.
+    - Uma lista curta, com palavras que reconheces, é geralmente bom sinal.
+    - Os principais **alergénios** são destacados (negrito, maiúsculas ou cor).
+
+    ## 2. A tabela nutricional, por 100 g
+
+    A tabela é obrigatória e dá os valores **por 100 g ou 100 ml**. É a única base que permite **comparar dois produtos** entre si, porque as porções indicadas pelos fabricantes variam muito.
+
+    Olha prioritariamente para:
+
+    - **a energia** (kcal);
+    - **os açúcares** (linha «dos quais açúcares»);
+    - **o sal**;
+    - **as fibras e as proteínas**, que saciam.
+
+    ## 3. As referências para avaliar
+
+    A Organização Mundial da Saúde recomenda:
+
+    - limitar os **açúcares livres a menos de 10 % do consumo energético**, idealmente menos de 5 %; para um adulto com 2000 kcal, 10 % representam cerca de 50 g por dia;
+    - consumir **menos de 5 g de sal por dia**, ou seja, mal uma colher de chá.
+
+    Com estas referências, um prato pré-cozinhado que contém 2 g de sal por 100 g fornece 7 g numa embalagem de 350 g: **mais do que o limite de todo o dia**.
+
+    ## 4. A porção real
+
+    Último olhar: quanto vais realmente comer? Um pacote de bolachas «4 bolachas = 1 porção» acaba muitas vezes mais depressa. Multiplica os valores por 100 g pela tua porção real para saberes o que consomes.
+
+    ## Desconfia das alegações
+
+    «Rico em fibra», «fonte de vitaminas», «light»... Estas menções são regulamentadas, mas só falam de **um único nutriente**. Uma bolacha «rica em fibra» pode continuar a ser muito doce. Os logótipos nutricionais globais, quando existem, dão uma visão de conjunto mais fiável para comparar produtos da mesma categoria.
+
+    ## Na prática
+
+    Ingredientes, tabela por 100 g, referências de açúcar e sal, porção real: com um pouco de hábito, estes quatro olhares levam menos de 30 segundos. E para os pratos caseiros, sem rótulo, o Omeo estima os valores a partir de uma simples foto.
+  ar: |
+    أمام رفوف المتجر، كثيراً ما نختار في ثوانٍ، اعتماداً على الغلاف. ومع ذلك، كل ما تحتاج إلى معرفته مكتوب على الظهر. إليك طريقة بسيطة، من **أربع نظرات**.
+
+    ## 1. قائمة المكونات
+
+    في أوروبا، يفرض النظام الخاص بإعلام المستهلكين (INCO، 2011) إدراج المكونات **بترتيب تنازلي حسب الوزن**. فالمكوّن الأول إذن هو الأكثر وجوداً.
+
+    - إذا تصدّر السكر أو الزيت أو الدقيق المكرر القائمة، فالمنتج مكوّن منه أساساً.
+    - القائمة القصيرة، بكلمات تعرفها، علامة جيدة عموماً.
+    - تُبرَز **مسببات الحساسية** الرئيسية (بخط عريض، أو أحرف كبيرة، أو لون).
+
+    ## 2. الجدول الغذائي، لكل 100 غ
+
+    الجدول إلزامي ويعطي القيم **لكل 100 غ أو 100 مل**. وهو الأساس الوحيد الذي يسمح **بالمقارنة بين منتجين**، لأن الحصص التي يحددها المصنّعون تختلف كثيراً.
+
+    انظر أولاً إلى:
+
+    - **الطاقة** (kcal)؛
+    - **السكريات** (سطر «منها سكريات»)؛
+    - **الملح**؛
+    - **الألياف والبروتينات**، التي تمنح الشبع.
+
+    ## 3. المؤشرات للحكم
+
+    توصي منظمة الصحة العالمية بما يلي:
+
+    - الحد من **السكريات الحرة إلى أقل من 10 % من الطاقة المستهلكة**، ويفضّل أقل من 5 %؛ فلبالغ يستهلك 2 000 kcal، تمثل 10 % نحو 50 غ يومياً؛
+    - استهلاك **أقل من 5 غ من الملح يومياً**، أي بالكاد ملعقة صغيرة.
+
+    بهذه المؤشرات، فإن طبقاً جاهزاً يحتوي على 2 غ من الملح لكل 100 غ يمنحك 7 غ في علبة من 350 غ: **أكثر من حد اليوم كله**.
+
+    ## 4. الحصة الفعلية
+
+    النظرة الأخيرة: كم ستأكل منه حقاً؟ علبة بسكويت «4 قطع = حصة واحدة» كثيراً ما تنتهي أسرع. اضرب القيم لكل 100 غ في حصتك الفعلية لتعرف ما تستهلكه.
+
+    ## احذر من الادعاءات
+
+    «غني بالألياف»، «مصدر للفيتامينات»، «خفيف»... هذه العبارات مؤطَّرة قانونياً، لكنها لا تتحدث إلا عن **عنصر غذائي واحد**. فبسكويت «غني بالألياف» قد يبقى حلواً جداً. والشعارات الغذائية الشاملة، حين توجد، تعطي صورة إجمالية أكثر موثوقية للمقارنة بين منتجات الفئة نفسها.
+
+    ## عملياً
+
+    المكونات، والجدول لكل 100 غ، ومؤشرات السكر والملح، والحصة الفعلية: مع قليل من التعود، تستغرق هذه النظرات الأربع أقل من 30 ثانية. وبالنسبة للأطباق المنزلية، التي لا ملصق لها، يقدّر Omeo القيم الغذائية انطلاقاً من صورة بسيطة.
+  zh: |
+    站在货架前，我们常常凭包装在几秒钟内做出选择。然而，你需要知道的一切都写在背面。这里有一个简单的方法，只需**四看**。
+
+    ## 1. 配料表
+
+    在欧洲，消费者信息法规（INCO，2011 年）要求配料**按重量递减的顺序**排列。所以第一种配料就是含量最多的。
+
+    - 如果糖、油或精制面粉排在最前面，产品主要就是由它们构成的。
+    - 配料表短、用词你都认识，通常是个好兆头。
+    - 主要**过敏原**会被突出标示（加粗、大写或使用颜色）。
+
+    ## 2. 营养成分表，看每 100 克
+
+    营养成分表是强制性的，标注的是**每 100 克或 100 毫升**的数值。这是**比较两款产品**的唯一依据，因为厂商标注的份量差别很大。
+
+    优先看：
+
+    - **能量**（千卡）；
+    - **糖**（“其中糖”这一行）；
+    - **盐**；
+    - **膳食纤维和蛋白质**，它们能带来饱腹感。
+
+    ## 3. 判断的参考值
+
+    世界卫生组织建议：
+
+    - 将**游离糖控制在总能量摄入的 10% 以下**，最好低于 5%；对于每天摄入 2000 千卡的成年人，10% 约相当于每天 50 克；
+    - **每天摄入少于 5 克盐**，也就是差不多一茶匙。
+
+    有了这些参考值你会发现，一份每 100 克含 2 克盐的预制菜，350 克的一盒就含有 7 克盐：**超过了一整天的限量**。
+
+    ## 4. 实际份量
+
+    最后一看：你实际会吃多少？一包写着“4 块饼干 = 1 份”的饼干，往往很快就被吃完。用每 100 克的数值乘以你的实际份量，才知道自己吃进了多少。
+
+    ## 警惕宣传声明
+
+    “高纤维”“维生素来源”“低脂”……这些说法受到法规约束，但它们只涉及**一种营养素**。一块“高纤维”饼干可能仍然很甜。如果有综合营养标识，它能更可靠地帮你比较同类产品。
+
+    ## 实际操作
+
+    配料表、每 100 克营养成分、糖和盐的参考值、实际份量：稍加练习，这四看不到 30 秒就能完成。至于没有标签的自制菜肴，Omeo 只需一张照片就能估算营养摄入。
+  ja: |
+    売り場の前では、パッケージの印象を頼りに数秒で選んでしまいがちです。でも、知るべきことはすべて裏面に書かれています。**4つのチェック**でできる、シンプルな方法を紹介します。
+
+    ## 1. 原材料リスト
+
+    ヨーロッパでは、消費者への食品情報提供に関する規則（INCO、2011年）により、原材料を**重量の多い順**に記載することが義務づけられています。つまり、最初の原材料がもっとも多く含まれています。
+
+    - 砂糖、油、精製小麦粉が先頭にあれば、その食品は主にそれらでできています。
+    - 短くて、知っている言葉が並ぶリストは、たいていよいサインです。
+    - 主要な**アレルゲン**は強調表示されています（太字、大文字、色）。
+
+    ## 2. 栄養成分表は100gあたりで
+
+    栄養成分表は義務で、**100gまたは100mlあたり**の値が示されています。メーカーが示す1回分の量は大きく異なるので、**2つの商品を比べる**ことができるのはこの基準だけです。
+
+    優先して見るのは次の項目です。
+
+    - **エネルギー**（kcal）
+    - **糖類**（「うち糖類」の行）
+    - **食塩**
+    - 満腹感をもたらす**食物繊維とたんぱく質**
+
+    ## 3. 判断のための目安
+
+    世界保健機関は次のことを推奨しています。
+
+    - **遊離糖類をエネルギー摂取量の10%未満**、理想的には5%未満に抑えること。2,000 kcalの成人なら、10%は1日約50gです。
+    - **食塩を1日5g未満**、つまりティースプーンにすりきり1杯弱に抑えること。
+
+    この目安で考えると、100gあたり2gの食塩を含む調理済み食品は、350gのトレー1つで7gになります。**1日全体の上限を超えてしまう**のです。
+
+    ## 4. 実際に食べる量
+
+    最後のチェック：実際にどれだけ食べますか？「ビスケット4枚＝1回分」のパッケージは、たいていもっと早くなくなります。100gあたりの値に実際に食べる量をかけて、どれだけ摂っているかを確かめましょう。
+
+    ## 強調表示に気をつけて
+
+    「食物繊維たっぷり」「ビタミン源」「低カロリー」…。これらの表示にはルールがありますが、語っているのは**ひとつの栄養素だけ**です。「食物繊維たっぷり」のビスケットでも、とても甘いことがあります。総合的な栄養ロゴがある場合は、同じカテゴリーの商品を比べるうえで、より信頼できる全体像を示してくれます。
+
+    ## 実践では
+
+    原材料、100gあたりの成分表、糖類と食塩の目安、実際に食べる量。少し慣れれば、この4つのチェックは30秒もかかりません。そしてラベルのない手作りの料理なら、Omeo が写真1枚から栄養摂取量を推定します。
+  de: |
+    Vor einem Regal entscheidet man oft in wenigen Sekunden, im Vertrauen auf eine Verpackung. Dabei steht alles, was man wissen muss, auf der Rückseite. Hier ist eine einfache Methode mit **vier Blicken**.
+
+    ## 1. Die Zutatenliste
+
+    In Europa schreibt die Lebensmittelinformationsverordnung (LMIV, 2011) vor, die Zutaten **in absteigender Reihenfolge ihres Gewichts** aufzuführen. Die erste Zutat ist also die mengenmäßig wichtigste.
+
+    - Stehen Zucker, Öl oder Auszugsmehl an erster Stelle, besteht das Produkt vor allem daraus.
+    - Eine kurze Liste mit Wörtern, die du kennst, ist in der Regel ein gutes Zeichen.
+    - Die wichtigsten **Allergene** sind hervorgehoben (fett, in Großbuchstaben oder farbig).
+
+    ## 2. Die Nährwerttabelle, pro 100 g
+
+    Die Tabelle ist Pflicht und gibt die Werte **pro 100 g oder 100 ml** an. Das ist die einzige Grundlage, mit der du **zwei Produkte miteinander vergleichen** kannst, denn die von den Herstellern angegebenen Portionen variieren stark.
+
+    Schau vorrangig auf:
+
+    - **die Energie** (kcal);
+    - **den Zucker** (Zeile „davon Zucker“);
+    - **das Salz**;
+    - **Ballaststoffe und Eiweiß**, die satt machen.
+
+    ## 3. Die Richtwerte zur Beurteilung
+
+    Die Weltgesundheitsorganisation empfiehlt:
+
+    - **freie Zucker auf weniger als 10 % der Energiezufuhr** zu begrenzen, idealerweise weniger als 5 %; für einen Erwachsenen mit 2.000 kcal entsprechen 10 % etwa 50 g pro Tag;
+    - **weniger als 5 g Salz pro Tag** zu verzehren, also knapp einen Teelöffel.
+
+    Mit diesen Richtwerten liefert ein Fertiggericht mit 2 g Salz pro 100 g in einer 350-g-Schale 7 g: **mehr als die Obergrenze für den ganzen Tag**.
+
+    ## 4. Die tatsächliche Portion
+
+    Letzter Blick: Wie viel wirst du wirklich davon essen? Eine Packung Kekse mit „4 Kekse = 1 Portion“ ist oft schneller leer. Multipliziere die Werte pro 100 g mit deiner tatsächlichen Portion, um zu wissen, was du zu dir nimmst.
+
+    ## Sei skeptisch bei Werbeaussagen
+
+    „Ballaststoffreich“, „Vitaminquelle“, „light“... Diese Angaben sind geregelt, beziehen sich aber nur auf **einen einzigen Nährstoff**. Ein „ballaststoffreicher“ Keks kann trotzdem sehr süß sein. Gesamtbewertende Nährwertlogos geben, wo es sie gibt, einen verlässlicheren Überblick, um Produkte derselben Kategorie zu vergleichen.
+
+    ## In der Praxis
+
+    Zutaten, Tabelle pro 100 g, Richtwerte für Zucker und Salz, tatsächliche Portion: Mit etwas Übung dauern diese vier Blicke weniger als 30 Sekunden. Und für selbst gekochte Gerichte ohne Etikett schätzt Omeo die Nährwerte anhand eines einfachen Fotos.

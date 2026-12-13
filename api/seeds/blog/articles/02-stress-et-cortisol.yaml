@@ -1,57 +1,168 @@
 pillar: wellbeing
 author_name: Omeo
-sources: [mcewen-1998, zaccaro-2018, who-pa-2020]
+sources:
+- mcewen-1998
+- zaccaro-2018
+- who-pa-2020
 slug:
   fr: stress-et-cortisol-comprendre-pour-agir
   en: stress-and-cortisol-explained
+  es: estres-y-cortisol-entender-para-actuar
+  pt: stress-e-cortisol-compreender-para-agir
+  ar: stress-and-cortisol-explained
+  zh: stress-and-cortisol-explained
+  ja: stress-and-cortisol-explained
+  de: stress-und-cortisol-verstehen-und-handeln
 title:
-  fr: "Stress et cortisol : comprendre pour mieux agir"
-  en: "Stress and cortisol: understand it to act on it"
+  fr: 'Stress et cortisol : comprendre pour mieux agir'
+  en: 'Stress and cortisol: understand it to act on it'
+  es: 'Estrés y cortisol: entender para actuar mejor'
+  pt: 'Stress e cortisol: compreender para agir melhor'
+  ar: 'التوتر والكورتيزول: افهم لتتصرف بشكل أفضل'
+  zh: 压力与皮质醇：了解它，才能更好地应对
+  ja: ストレスとコルチゾール：理解して、上手に付き合う
+  de: 'Stress und Cortisol: verstehen, um besser zu handeln'
 excerpt:
   fr: Le stress n'est pas un ennemi, c'est un système de survie. Le problème, c'est quand il ne s'éteint plus. Ce qui se passe dans ton corps, et des outils simples et étudiés pour retrouver l'équilibre.
   en: Stress is not the enemy, it is a survival system. The problem is when it never switches off. What happens in your body, and simple, researched tools to regain balance.
+  es: El estrés no es un enemigo, es un sistema de supervivencia. El problema es cuando ya no se apaga. Lo que pasa en tu cuerpo, y herramientas sencillas y estudiadas para recuperar el equilibrio.
+  pt: O stress não é um inimigo, é um sistema de sobrevivência. O problema é quando já não se desliga. O que se passa no teu corpo, e ferramentas simples e estudadas para recuperar o equilíbrio.
+  ar: التوتر ليس عدواً، بل هو نظام للبقاء. المشكلة حين لا ينطفئ. إليك ما يحدث في جسمك، وأدوات بسيطة ومدروسة لاستعادة التوازن.
+  zh: 压力不是敌人，而是一套生存系统。问题在于它停不下来的时候。看看你的身体里发生了什么，以及一些简单且经过研究的方法，帮你重获平衡。
+  ja: ストレスは敵ではなく、生き延びるためのしくみです。問題は、それがオフにならなくなったとき。体の中で何が起きているのか、そしてバランスを取り戻すためのシンプルで研究に裏づけられた方法を紹介します。
+  de: Stress ist kein Feind, sondern ein Überlebenssystem. Das Problem beginnt, wenn er nicht mehr abschaltet. Was in deinem Körper passiert – und einfache, erforschte Werkzeuge, um wieder ins Gleichgewicht zu kommen.
 seo_title:
-  fr: "Stress chronique et cortisol : effets sur le corps et solutions"
-  en: "Chronic stress and cortisol: effects on the body and what helps"
+  fr: 'Stress chronique et cortisol : effets sur le corps et solutions'
+  en: 'Chronic stress and cortisol: effects on the body and what helps'
+  es: 'Estrés crónico y cortisol: efectos en el cuerpo y soluciones'
+  pt: 'Stress crónico e cortisol: efeitos no corpo e soluções'
+  ar: 'التوتر المزمن والكورتيزول: آثاره على الجسم والحلول'
+  zh: 慢性压力与皮质醇：对身体的影响及应对方法
+  ja: 慢性ストレスとコルチゾール：体への影響と対策
+  de: 'Chronischer Stress und Cortisol: Wirkung auf den Körper und Lösungen'
 seo_description:
   fr: Comment le stress et le cortisol agissent sur le corps, pourquoi le stress chronique pèse sur la santé, et des solutions étudiées - respiration lente, activité physique, sommeil.
   en: How stress and cortisol affect the body, why chronic stress weighs on health, and researched solutions - slow breathing, physical activity, sleep.
+  es: Cómo actúan el estrés y el cortisol en el cuerpo, por qué el estrés crónico pesa sobre la salud, y soluciones estudiadas - respiración lenta, actividad física, sueño.
+  pt: Como o stress e o cortisol atuam no corpo, porque é que o stress crónico pesa na saúde, e soluções estudadas - respiração lenta, atividade física, sono.
+  ar: كيف يؤثر التوتر والكورتيزول في الجسم، ولماذا يُثقل التوتر المزمن على الصحة، وحلول مدروسة - التنفس البطيء، والنشاط البدني، والنوم.
+  zh: 压力和皮质醇如何作用于身体，为什么慢性压力会影响健康，以及经过研究的应对方法——慢呼吸、运动、睡眠。
+  ja: ストレスとコルチゾールが体にどう作用するのか、なぜ慢性ストレスが健康の負担になるのか、そして研究に基づく対策（ゆっくりした呼吸、運動、睡眠）を解説します。
+  de: Wie Stress und Cortisol auf den Körper wirken, warum chronischer Stress die Gesundheit belastet, und erforschte Lösungen - langsames Atmen, Bewegung, Schlaf.
 keyword:
   fr: stress et cortisol
   en: stress and cortisol
+  es: estrés y cortisol
+  pt: stress e cortisol
+  ar: التوتر والكورتيزول
+  zh: 压力与皮质醇
+  ja: ストレスとコルチゾール
+  de: Stress und Cortisol
 cover_alt:
   fr: Personne assise au bord d'un lac, les yeux fermés, respirant calmement
   en: Person sitting by a lake with eyes closed, breathing calmly
+  es: Persona sentada a orillas de un lago, con los ojos cerrados, respirando con calma
+  pt: Pessoa sentada à beira de um lago, de olhos fechados, a respirar calmamente
+  ar: شخص جالس على ضفة بحيرة، مغمض العينين، يتنفس بهدوء
+  zh: 一个人坐在湖边，闭着眼睛平静地呼吸
+  ja: 湖のほとりに座り、目を閉じて静かに呼吸する人
+  de: Person sitzt mit geschlossenen Augen am Ufer eines Sees und atmet ruhig
 key_points:
   fr:
-    - Le cortisol est indispensable : il mobilise l'énergie face à un défi.
-    - Le problème est le stress qui dure, sans retour au calme.
-    - La respiration lente, autour de 6 respirations par minute, active les mécanismes d'apaisement.
-    - L'activité physique et le sommeil sont deux des meilleurs régulateurs du stress.
+  - 'Le cortisol est indispensable : il mobilise l''énergie face à un défi.'
+  - Le problème est le stress qui dure, sans retour au calme.
+  - La respiration lente, autour de 6 respirations par minute, active les mécanismes d'apaisement.
+  - L'activité physique et le sommeil sont deux des meilleurs régulateurs du stress.
   en:
-    - Cortisol is essential; it mobilises energy to face a challenge.
-    - The problem is stress that lasts, with no return to calm.
-    - Slow breathing, around 6 breaths a minute, activates calming mechanisms.
-    - Physical activity and sleep are two of the best stress regulators.
+  - Cortisol is essential; it mobilises energy to face a challenge.
+  - The problem is stress that lasts, with no return to calm.
+  - Slow breathing, around 6 breaths a minute, activates calming mechanisms.
+  - Physical activity and sleep are two of the best stress regulators.
+  es:
+  - 'El cortisol es indispensable: moviliza la energía ante un desafío.'
+  - El problema es el estrés que dura, sin vuelta a la calma.
+  - La respiración lenta, en torno a 6 respiraciones por minuto, activa los mecanismos de relajación.
+  - La actividad física y el sueño son dos de los mejores reguladores del estrés.
+  pt:
+  - 'O cortisol é indispensável: mobiliza a energia perante um desafio.'
+  - O problema é o stress que dura, sem regresso à calma.
+  - A respiração lenta, cerca de 6 respirações por minuto, ativa os mecanismos de acalmia.
+  - A atividade física e o sono são dois dos melhores reguladores do stress.
+  ar:
+  - 'الكورتيزول ضروري: فهو يحشد الطاقة لمواجهة التحديات.'
+  - المشكلة هي التوتر الذي يدوم دون العودة إلى الهدوء.
+  - التنفس البطيء، بمعدل 6 أنفاس في الدقيقة تقريباً، ينشّط آليات التهدئة.
+  - النشاط البدني والنوم من أفضل منظِّمات التوتر.
+  zh:
+  - 皮质醇不可或缺：它在面对挑战时调动能量。
+  - 问题在于持续不退、无法恢复平静的压力。
+  - 慢呼吸（每分钟约 6 次）能激活身体的放松机制。
+  - 运动和睡眠是调节压力的两大最佳手段。
+  ja:
+  - コルチゾールは欠かせないホルモンです。困難に立ち向かうためのエネルギーを動員します。
+  - 問題なのは、落ち着きを取り戻せないまま続くストレスです。
+  - 1分間に約6回のゆっくりした呼吸は、心を落ち着かせるしくみを働かせます。
+  - 運動と睡眠は、ストレスを整える最良の方法のふたつです。
+  de:
+  - 'Cortisol ist unverzichtbar: Es mobilisiert Energie, wenn eine Herausforderung ansteht.'
+  - Das Problem ist Stress, der anhält, ohne Rückkehr zur Ruhe.
+  - Langsames Atmen, etwa 6 Atemzüge pro Minute, aktiviert die beruhigenden Mechanismen.
+  - Bewegung und Schlaf gehören zu den besten Stressregulatoren.
 faq:
-  - question:
-      fr: Les compléments « anti-cortisol » fonctionnent-ils ?
-      en: Do "anti-cortisol" supplements work?
-    answer:
-      fr: Les preuves sont faibles ou absentes pour la plupart. Les leviers les mieux étudiés restent le sommeil, l'activité physique, la respiration et le soutien social.
-      en: Evidence is weak or absent for most. The best-studied levers remain sleep, physical activity, breathing and social support.
-  - question:
-      fr: Le stress fait-il grossir ?
-      en: Does stress make you gain weight?
-    answer:
-      fr: Il peut y contribuer indirectement, en perturbant le sommeil, en augmentant l'envie d'aliments réconfortants et en réduisant le temps consacré au sport ou à la cuisine.
-      en: It can contribute indirectly, by disrupting sleep, increasing cravings for comfort food and reducing time for exercise or cooking.
-  - question:
-      fr: Quand faut-il demander de l'aide ?
-      en: When should I ask for help?
-    answer:
-      fr: Si le stress t'empêche de dormir, de travailler ou de profiter de ta vie pendant plusieurs semaines, ou si tu as des idées noires, parles-en à ton médecin ou à un professionnel de santé mentale. Tu n'as pas à gérer ça seul(e).
-      en: If stress stops you sleeping, working or enjoying life for several weeks, or if you have dark thoughts, talk to your doctor or a mental health professional. You don't have to handle it alone.
+- question:
+    fr: Les compléments « anti-cortisol » fonctionnent-ils ?
+    en: Do "anti-cortisol" supplements work?
+    es: ¿Funcionan los suplementos «anticortisol»?
+    pt: Os suplementos «anticortisol» funcionam?
+    ar: هل تنجح المكملات «المضادة للكورتيزول»؟
+    zh: “抗皮质醇”补充剂有用吗？
+    ja: 「抗コルチゾール」サプリメントは効きますか？
+    de: Wirken „Anti-Cortisol“-Nahrungsergänzungsmittel?
+  answer:
+    fr: Les preuves sont faibles ou absentes pour la plupart. Les leviers les mieux étudiés restent le sommeil, l'activité physique, la respiration et le soutien social.
+    en: Evidence is weak or absent for most. The best-studied levers remain sleep, physical activity, breathing and social support.
+    es: Las pruebas son débiles o inexistentes para la mayoría. Las palancas mejor estudiadas siguen siendo el sueño, la actividad física, la respiración y el apoyo social.
+    pt: As provas são fracas ou inexistentes para a maioria. As alavancas mais bem estudadas continuam a ser o sono, a atividade física, a respiração e o apoio social.
+    ar: الأدلة ضعيفة أو غائبة بالنسبة لمعظمها. تبقى الوسائل الأكثر دراسة هي النوم والنشاط البدني والتنفس والدعم الاجتماعي.
+    zh: 大多数补充剂的证据很弱或根本没有。研究最充分的方法仍是睡眠、运动、呼吸和社会支持。
+    ja: ほとんどのものは、根拠が弱いか、まったくありません。もっともよく研究されている方法は、今も睡眠、運動、呼吸、そして周囲からのサポートです。
+    de: Für die meisten sind die Belege schwach oder fehlen ganz. Die am besten untersuchten Hebel bleiben Schlaf, Bewegung, Atmung und soziale Unterstützung.
+- question:
+    fr: Le stress fait-il grossir ?
+    en: Does stress make you gain weight?
+    es: ¿El estrés hace engordar?
+    pt: O stress faz engordar?
+    ar: هل يسبب التوتر زيادة الوزن؟
+    zh: 压力会让人发胖吗？
+    ja: ストレスで太りますか？
+    de: Macht Stress dick?
+  answer:
+    fr: Il peut y contribuer indirectement, en perturbant le sommeil, en augmentant l'envie d'aliments réconfortants et en réduisant le temps consacré au sport ou à la cuisine.
+    en: It can contribute indirectly, by disrupting sleep, increasing cravings for comfort food and reducing time for exercise or cooking.
+    es: Puede contribuir indirectamente, al alterar el sueño, aumentar las ganas de comida reconfortante y reducir el tiempo dedicado al deporte o a cocinar.
+    pt: Pode contribuir indiretamente, ao perturbar o sono, aumentar a vontade de comidas reconfortantes e reduzir o tempo dedicado ao desporto ou à cozinha.
+    ar: قد يساهم فيها بشكل غير مباشر، عبر اضطراب النوم، وزيادة الرغبة في الأطعمة المريحة، وتقليص الوقت المخصص للرياضة أو الطبخ.
+    zh: 它可能间接起作用：扰乱睡眠、增加对安慰性食物的渴望，并减少你用于运动或做饭的时间。
+    ja: 間接的に影響することがあります。睡眠を乱し、癒やしを求める食べ物への欲求を高め、運動や料理に使う時間を減らしてしまうからです。
+    de: Er kann indirekt dazu beitragen, indem er den Schlaf stört, die Lust auf Trostessen steigert und die Zeit für Sport oder Kochen verringert.
+- question:
+    fr: Quand faut-il demander de l'aide ?
+    en: When should I ask for help?
+    es: ¿Cuándo hay que pedir ayuda?
+    pt: Quando devo pedir ajuda?
+    ar: متى يجب طلب المساعدة؟
+    zh: 什么时候应该寻求帮助？
+    ja: どんなときに助けを求めるべきですか？
+    de: Wann sollte ich mir Hilfe holen?
+  answer:
+    fr: Si le stress t'empêche de dormir, de travailler ou de profiter de ta vie pendant plusieurs semaines, ou si tu as des idées noires, parles-en à ton médecin ou à un professionnel de santé mentale. Tu n'as pas à gérer ça seul(e).
+    en: If stress stops you sleeping, working or enjoying life for several weeks, or if you have dark thoughts, talk to your doctor or a mental health professional. You don't have to handle it alone.
+    es: Si el estrés te impide dormir, trabajar o disfrutar de tu vida durante varias semanas, o si tienes pensamientos oscuros, habla con tu médico o con un profesional de salud mental. No tienes que gestionarlo solo/a.
+    pt: Se o stress te impede de dormir, de trabalhar ou de aproveitar a vida durante várias semanas, ou se tens pensamentos sombrios, fala com o teu médico ou com um profissional de saúde mental. Não tens de lidar com isto sozinho(a).
+    ar: إذا كان التوتر يمنعك من النوم أو العمل أو الاستمتاع بحياتك لعدة أسابيع، أو إذا راودتك أفكار سوداوية، فتحدث إلى طبيبك أو إلى مختص في الصحة النفسية. لست مضطراً لمواجهة ذلك وحدك.
+    zh: 如果压力让你连续几周无法入睡、工作或享受生活，或者你出现了消极念头，请告诉你的医生或心理健康专业人士。你不必独自面对。
+    ja: ストレスのせいで数週間にわたって眠れない、働けない、生活を楽しめない場合や、暗い考えが浮かぶ場合は、かかりつけ医やメンタルヘルスの専門家に相談してください。ひとりで抱え込む必要はありません。
+    de: Wenn der Stress dich über mehrere Wochen am Schlafen, Arbeiten oder Genießen deines Lebens hindert, oder wenn du düstere Gedanken hast, sprich mit deinem Arzt oder einer Fachperson für psychische Gesundheit. Du musst das nicht allein bewältigen.
 body:
   fr: |
     « Je suis stressé(e) » : on le dit tous, souvent. Mais que se passe-t-il vraiment dans le corps, et pourquoi le stress qui dure pose-t-il problème ?
@@ -153,3 +264,303 @@ body:
     ## In short
 
     Stress is a normal response. What matters is giving it moments to come back down, every day. Breathing, movement, sleep, relationships: four simple, free and researched levers.
+  es: |
+    «Estoy estresado/a»: todos lo decimos, a menudo. Pero ¿qué pasa realmente en el cuerpo, y por qué el estrés que dura es un problema?
+
+    ## Un sistema de supervivencia bien diseñado
+
+    Ante un peligro o un desafío, tu cerebro desencadena una respuesta en dos tiempos:
+
+    - en pocos segundos, la **adrenalina** acelera el corazón y la respiración;
+    - en pocos minutos, el **cortisol** moviliza la energía (azúcar en sangre) y pone en pausa las funciones no urgentes.
+
+    Es muy útil para correr detrás de un autobús, hacer un examen o dar una presentación. Una vez superado el desafío, el cuerpo vuelve a la calma.
+
+    ## Cuando el estrés ya no se apaga
+
+    En 1998, el neuroendocrinólogo Bruce McEwen describió en el *New England Journal of Medicine* la noción de **carga alostática**: el desgaste del organismo cuando los sistemas de estrés se activan con demasiada frecuencia, durante demasiado tiempo, o no se apagan correctamente.
+
+    A la larga, este estrés crónico se asocia a:
+
+    - trastornos del sueño;
+    - una tensión arterial más elevada;
+    - una glucemia peor regulada y una tendencia a acumular grasa abdominal;
+    - un bajón de ánimo y de concentración.
+
+    Así que el objetivo no es eliminar el estrés, sino **permitirle bajar**.
+
+    ## Herramienta n.º 1: la respiración lenta
+
+    Una revisión sistemática publicada en 2018 en *Frontiers in Human Neuroscience* analizó los estudios sobre la **respiración lenta**, en torno a **6 respiraciones por minuto**. Se asocia a un aumento de la variabilidad cardíaca (señal de activación del sistema de relajación), a una sensación de calma y a una disminución de la ansiedad.
+
+    Para probar, 5 minutos:
+
+    1. Inspira por la nariz durante **4 segundos**.
+    2. Espira lentamente por la boca durante **6 segundos**.
+    3. Repite, sin forzar.
+
+    ## Herramienta n.º 2: moverse
+
+    La actividad física «consume» la respuesta de estrés para la que el cuerpo se ha preparado, mejora el sueño y el estado de ánimo. Las recomendaciones de la OMS destacan sus beneficios para la salud mental, incluidos los síntomas de ansiedad y depresión. Un paseo de 20 minutos después de un día tenso suele hacer más de lo que imaginas.
+
+    ## Herramienta n.º 3: proteger tu sueño
+
+    El estrés altera el sueño, y la falta de sueño te hace más sensible al estrés: es un círculo vicioso. Unos horarios regulares y un verdadero tiempo de desconexión antes de acostarte ayudan a romperlo.
+
+    ## Herramienta n.º 4: el vínculo social
+
+    Hablar, compartir una comida, reír con tus seres queridos: el apoyo social es uno de los factores de protección más constantes frente al estrés.
+
+    ## En resumen
+
+    El estrés es una respuesta normal. Lo que importa es dejarle momentos para bajar, cada día. Respiración, movimiento, sueño, relaciones: cuatro palancas sencillas, gratuitas y estudiadas.
+  pt: |
+    «Estou stressado(a)»: todos o dizemos, muitas vezes. Mas o que se passa realmente no corpo, e porque é que o stress que dura é um problema?
+
+    ## Um sistema de sobrevivência bem concebido
+
+    Perante um perigo ou um desafio, o teu cérebro desencadeia uma resposta em dois tempos:
+
+    - em poucos segundos, a **adrenalina** acelera o coração e a respiração;
+    - em poucos minutos, o **cortisol** mobiliza a energia (açúcar no sangue) e coloca em pausa as funções não urgentes.
+
+    É muito útil para correr atrás de um autocarro, fazer um exame ou uma apresentação. Passado o desafio, o corpo regressa à calma.
+
+    ## Quando o stress já não se desliga
+
+    Em 1998, o neuroendocrinologista Bruce McEwen descreveu no *New England Journal of Medicine* a noção de **carga alostática**: o desgaste do organismo quando os sistemas de stress são ativados demasiadas vezes, durante demasiado tempo, ou não se desligam corretamente.
+
+    A longo prazo, este stress crónico está associado a:
+
+    - perturbações do sono;
+    - uma tensão arterial mais elevada;
+    - uma glicemia menos bem regulada e uma tendência para armazenar gordura abdominal;
+    - uma quebra de ânimo e de concentração.
+
+    O objetivo não é, portanto, eliminar o stress, mas **permitir-lhe descer**.
+
+    ## Ferramenta n.º 1: a respiração lenta
+
+    Uma revisão sistemática publicada em 2018 na *Frontiers in Human Neuroscience* analisou os estudos sobre a **respiração lenta**, cerca de **6 respirações por minuto**. Está associada a um aumento da variabilidade cardíaca (sinal de ativação do sistema de acalmia), a uma sensação de relaxamento e a uma diminuição da ansiedade.
+
+    Experimenta, 5 minutos:
+
+    1. Inspira pelo nariz durante **4 segundos**.
+    2. Expira lentamente pela boca durante **6 segundos**.
+    3. Recomeça, sem forçar.
+
+    ## Ferramenta n.º 2: mexer-se
+
+    A atividade física «consome» a resposta de stress para a qual o corpo se preparou, melhora o sono e o humor. As recomendações da OMS sublinham os seus benefícios para a saúde mental, incluindo nos sintomas de ansiedade e depressão. Uma caminhada de 20 minutos depois de um dia tenso faz muitas vezes mais do que se imagina.
+
+    ## Ferramenta n.º 3: proteger o sono
+
+    O stress perturba o sono, e a falta de sono torna-nos mais sensíveis ao stress: é um círculo vicioso. Horários regulares e um verdadeiro tempo de descompressão antes de deitar ajudam a quebrá-lo.
+
+    ## Ferramenta n.º 4: a ligação social
+
+    Conversar, partilhar uma refeição, rir com pessoas próximas: o apoio social é um dos fatores de proteção mais constantes perante o stress.
+
+    ## Em resumo
+
+    O stress é uma resposta normal. O que conta é dar-lhe momentos para descer, todos os dias. Respiração, movimento, sono, relações: quatro alavancas simples, gratuitas e estudadas.
+  ar: |
+    «أنا متوتر»: كلنا نقولها، وكثيراً. لكن ماذا يحدث فعلاً في الجسم، ولماذا يشكّل التوتر الذي يدوم مشكلة؟
+
+    ## نظام بقاء مصمَّم بإتقان
+
+    أمام خطر أو تحدٍّ، يطلق دماغك استجابة على مرحلتين:
+
+    - في غضون ثوانٍ، يُسرّع **الأدرينالين** القلب والتنفس؛
+    - في غضون دقائق، يحشد **الكورتيزول** الطاقة (السكر في الدم) ويضع الوظائف غير العاجلة في وضع الاستعداد.
+
+    هذا مفيد جداً للركض خلف حافلة، أو اجتياز امتحان، أو تقديم عرض. وبعد انقضاء التحدي، يعود الجسم إلى الهدوء.
+
+    ## حين لا ينطفئ التوتر
+
+    في عام 1998، وصف عالم الغدد الصماء العصبية بروس ماكيوين في *New England Journal of Medicine* مفهوم **الحمل التوازني** (allostatic load): أي إنهاك الجسم حين تُنشَّط أنظمة التوتر كثيراً جداً، أو لفترة طويلة جداً، أو لا تنطفئ كما ينبغي.
+
+    على المدى الطويل، يرتبط هذا التوتر المزمن بما يلي:
+
+    - اضطرابات النوم؛
+    - ارتفاع ضغط الدم؛
+    - تنظيم أسوأ لسكر الدم وميل إلى تخزين الدهون في البطن؛
+    - تراجع المعنويات والتركيز.
+
+    الهدف إذن ليس إلغاء التوتر، بل **السماح له بالانخفاض**.
+
+    ## الأداة رقم 1: التنفس البطيء
+
+    حللت مراجعة منهجية نُشرت عام 2018 في *Frontiers in Human Neuroscience* الدراسات حول **التنفس البطيء**، بمعدل **6 أنفاس في الدقيقة** تقريباً. ويرتبط هذا التنفس بزيادة تقلب معدل ضربات القلب (علامة على تنشيط نظام التهدئة)، وبالشعور بالاسترخاء، وبانخفاض القلق.
+
+    جرّبه لمدة 5 دقائق:
+
+    1. استنشق من أنفك لمدة **4 ثوانٍ**.
+    2. ازفر ببطء من فمك لمدة **6 ثوانٍ**.
+    3. كرّر، دون إجهاد.
+
+    ## الأداة رقم 2: الحركة
+
+    النشاط البدني «يستهلك» استجابة التوتر التي استعد لها الجسم، ويحسّن النوم والمزاج. وتؤكد توصيات منظمة الصحة العالمية فوائده على الصحة النفسية، بما في ذلك أعراض القلق والاكتئاب. والمشي لمدة 20 دقيقة بعد يوم متوتر يفعل غالباً أكثر مما نتخيل.
+
+    ## الأداة رقم 3: حماية النوم
+
+    التوتر يُخلّ بالنوم، وقلة النوم تجعلك أكثر حساسية للتوتر: إنها حلقة مفرغة. والمواعيد المنتظمة ووقت حقيقي للاسترخاء قبل النوم يساعدان على كسرها.
+
+    ## الأداة رقم 4: الروابط الاجتماعية
+
+    التحدث، ومشاركة وجبة، والضحك مع المقربين: الدعم الاجتماعي من أكثر عوامل الحماية ثباتاً في مواجهة التوتر.
+
+    ## باختصار
+
+    التوتر استجابة طبيعية. ما يهم هو أن تمنحه لحظات لينخفض، كل يوم. التنفس، والحركة، والنوم، والعلاقات: أربع وسائل بسيطة ومجانية ومدروسة.
+  zh: |
+    “我压力好大”：我们都常这么说。但身体里到底发生了什么？为什么持续的压力会成为问题？
+
+    ## 一套设计精良的生存系统
+
+    面对危险或挑战时，你的大脑会分两步作出反应：
+
+    - 几秒钟内，**肾上腺素**让心跳和呼吸加快；
+    - 几分钟内，**皮质醇**调动能量（血液中的糖分），并让非紧急功能进入待机状态。
+
+    这在追公交、考试或做演讲时非常有用。挑战过去后，身体就会恢复平静。
+
+    ## 当压力停不下来
+
+    1998 年，神经内分泌学家 Bruce McEwen 在 *New England Journal of Medicine* 上提出了**应变稳态负荷**（allostatic load）的概念：当压力系统被激活得太频繁、太久，或无法正常关闭时，身体就会被磨损。
+
+    长期下来，这种慢性压力与以下情况相关：
+
+    - 睡眠障碍；
+    - 血压升高；
+    - 血糖调节变差，更容易囤积腹部脂肪；
+    - 情绪低落、注意力下降。
+
+    所以，目标不是消除压力，而是**让它能够降下来**。
+
+    ## 方法一：慢呼吸
+
+    2018 年发表在 *Frontiers in Human Neuroscience* 上的一篇系统综述分析了关于**慢呼吸**的研究，频率约为**每分钟 6 次**。慢呼吸与心率变异性升高（放松系统被激活的信号）、放松感以及焦虑减轻相关。
+
+    试试看，5 分钟：
+
+    1. 用鼻子吸气 **4 秒**。
+    2. 用嘴慢慢呼气 **6 秒**。
+    3. 重复，不要勉强。
+
+    ## 方法二：动起来
+
+    运动能“消耗”身体为之做好准备的压力反应，还能改善睡眠和情绪。世卫组织的建议强调了运动对心理健康的益处，包括缓解焦虑和抑郁症状。紧张的一天之后散步 20 分钟，效果往往超出你的想象。
+
+    ## 方法三：守护睡眠
+
+    压力扰乱睡眠，而睡眠不足又让人对压力更敏感：这是一个恶性循环。规律的作息和睡前真正的放松时间有助于打破它。
+
+    ## 方法四：人际联系
+
+    聊天、一起吃饭、和亲友开怀大笑：社会支持是应对压力最稳定的保护因素之一。
+
+    ## 总结
+
+    压力是一种正常反应。重要的是每天给它留出降下来的时间。呼吸、运动、睡眠、人际关系：四个简单、免费且经过研究的手段。
+  ja: |
+    「ストレスがたまってる」。誰もがよく口にする言葉です。でも、体の中では実際に何が起きていて、なぜ長引くストレスが問題になるのでしょうか？
+
+    ## よくできた生き残りのしくみ
+
+    危険や困難に直面すると、脳は2段階の反応を起こします。
+
+    - 数秒のうちに、**アドレナリン**が心拍と呼吸を速めます。
+    - 数分のうちに、**コルチゾール**がエネルギー（血中の糖）を動員し、急ぎでない機能を一時停止させます。
+
+    バスを追いかけるとき、試験を受けるとき、プレゼンをするときには、とても役立ちます。困難が過ぎれば、体は落ち着きを取り戻します。
+
+    ## ストレスがオフにならないとき
+
+    1998年、神経内分泌学者のブルース・マキューエンは *New England Journal of Medicine* で**アロスタティック負荷**という概念を説明しました。ストレスのしくみがあまりに頻繁に、あまりに長く働きすぎたり、うまくオフにならなかったりしたときに生じる、体の消耗のことです。
+
+    長い目で見ると、この慢性的なストレスは次のようなことと関連しています。
+
+    - 睡眠の乱れ
+    - 血圧の上昇
+    - 血糖調節の悪化と、お腹まわりに脂肪をためやすい傾向
+    - 気分や集中力の低下
+
+    つまり目標はストレスをなくすことではなく、**ストレスが下がっていけるようにすること**です。
+
+    ## 方法その1：ゆっくりした呼吸
+
+    2018年に *Frontiers in Human Neuroscience* に掲載されたシステマティックレビューは、**1分間に約6回**の**ゆっくりした呼吸**に関する研究を分析しました。この呼吸は、心拍変動の増加（心を落ち着かせるしくみが働いているサイン）、リラックス感、不安の軽減と関連していました。
+
+    5分間、試してみましょう。
+
+    1. 鼻から**4秒**かけて息を吸います。
+    2. 口から**6秒**かけてゆっくり吐きます。
+    3. 無理をせず、これを繰り返します。
+
+    ## 方法その2：体を動かす
+
+    運動は、体が備えたストレス反応を「使い切り」、睡眠と気分を改善します。WHOの推奨でも、不安やうつの症状を含め、メンタルヘルスへの効果が強調されています。緊張した一日のあとの20分の散歩は、想像以上の効果をもたらすことがよくあります。
+
+    ## 方法その3：睡眠を守る
+
+    ストレスは睡眠を乱し、睡眠不足はストレスへの感受性を高めます。まさに悪循環です。規則正しい生活時間と、寝る前にしっかり気持ちをほどく時間が、この循環を断ち切る助けになります。
+
+    ## 方法その4：人とのつながり
+
+    話す、食事を共にする、身近な人と笑う。周囲からのサポートは、ストレスに対するもっとも安定した防御要因のひとつです。
+
+    ## まとめ
+
+    ストレスは正常な反応です。大切なのは、毎日ストレスが下がっていく時間をつくること。呼吸、運動、睡眠、人間関係。シンプルで、お金がかからず、研究に裏づけられた4つの方法です。
+  de: |
+    „Ich bin gestresst“: Das sagen wir alle, und oft. Aber was passiert dabei wirklich im Körper, und warum ist anhaltender Stress ein Problem?
+
+    ## Ein gut durchdachtes Überlebenssystem
+
+    Bei einer Gefahr oder Herausforderung löst dein Gehirn eine Reaktion in zwei Stufen aus:
+
+    - innerhalb von Sekunden beschleunigt **Adrenalin** Herzschlag und Atmung;
+    - innerhalb von Minuten mobilisiert **Cortisol** Energie (Zucker im Blut) und schaltet nicht dringende Funktionen auf Standby.
+
+    Das ist sehr nützlich, um einem Bus hinterherzulaufen, eine Prüfung abzulegen oder eine Präsentation zu halten. Ist die Herausforderung vorbei, kommt der Körper wieder zur Ruhe.
+
+    ## Wenn der Stress nicht mehr abschaltet
+
+    1998 beschrieb der Neuroendokrinologe Bruce McEwen im *New England Journal of Medicine* das Konzept der **allostatischen Last**: den Verschleiß des Organismus, wenn die Stresssysteme zu oft, zu lange aktiviert werden oder nicht richtig abschalten.
+
+    Auf Dauer wird dieser chronische Stress in Verbindung gebracht mit:
+
+    - Schlafstörungen;
+    - höherem Blutdruck;
+    - schlechter regulierten Blutzuckerwerten und einer Neigung, Bauchfett einzulagern;
+    - gedrückter Stimmung und nachlassender Konzentration.
+
+    Das Ziel ist also nicht, Stress abzuschaffen, sondern **ihn wieder abklingen zu lassen**.
+
+    ## Werkzeug Nr. 1: langsames Atmen
+
+    Eine 2018 in *Frontiers in Human Neuroscience* veröffentlichte systematische Übersichtsarbeit analysierte die Studien zum **langsamen Atmen** mit etwa **6 Atemzügen pro Minute**. Es geht mit einer erhöhten Herzfrequenzvariabilität (Zeichen für die Aktivierung des Beruhigungssystems), einem Gefühl der Entspannung und weniger Angst einher.
+
+    Zum Ausprobieren, 5 Minuten:
+
+    1. Atme **4 Sekunden** lang durch die Nase ein.
+    2. Atme **6 Sekunden** lang langsam durch den Mund aus.
+    3. Wiederhole das, ohne zu forcieren.
+
+    ## Werkzeug Nr. 2: sich bewegen
+
+    Bewegung „verbraucht“ die Stressreaktion, auf die sich der Körper vorbereitet hat, und verbessert Schlaf und Stimmung. Die Empfehlungen der WHO betonen ihren Nutzen für die psychische Gesundheit, auch bei Symptomen von Angst und Depression. Ein 20-minütiger Spaziergang nach einem angespannten Tag bewirkt oft mehr, als man denkt.
+
+    ## Werkzeug Nr. 3: den Schlaf schützen
+
+    Stress stört den Schlaf, und Schlafmangel macht stressanfälliger: ein Teufelskreis. Regelmäßige Schlafenszeiten und eine echte Entspannungsphase vor dem Zubettgehen helfen, ihn zu durchbrechen.
+
+    ## Werkzeug Nr. 4: soziale Bindungen
+
+    Reden, gemeinsam essen, mit Nahestehenden lachen: Soziale Unterstützung ist einer der beständigsten Schutzfaktoren gegen Stress.
+
+    ## Zusammengefasst
+
+    Stress ist eine normale Reaktion. Entscheidend ist, ihm jeden Tag Momente zu lassen, in denen er abklingen kann. Atmung, Bewegung, Schlaf, Beziehungen: vier einfache, kostenlose und erforschte Hebel.

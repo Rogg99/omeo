@@ -1,61 +1,178 @@
 pillar: sport
 author_name: Omeo
-sources: [who-pa-2020]
+sources:
+- who-pa-2020
 quotes:
-  - text: { fr: Chaque mouvement compte., en: Every move counts. }
-    author: Organisation mondiale de la Santé
-    source: who-pa-2020
+- text:
+    fr: Chaque mouvement compte.
+    en: Every move counts.
+    es: Cada movimiento cuenta.
+    pt: Cada movimento conta.
+    ar: كل حركة لها قيمة.
+    zh: 每一次活动都有意义。
+    ja: すべての動きに意味がある。
+    de: Jede Bewegung zählt.
+  author: Organisation mondiale de la Santé
+  source: who-pa-2020
 slug:
   fr: programme-sport-debutant-4-semaines
   en: beginner-workout-plan-4-weeks
+  es: rutina-de-ejercicio-para-principiantes-4-semanas
+  pt: plano-treino-iniciante-4-semanas
+  ar: beginner-workout-plan-4-weeks
+  zh: beginner-workout-plan-4-weeks
+  ja: beginner-workout-plan-4-weeks
+  de: trainingsplan-anfaenger-4-wochen
 title:
-  fr: "Programme débutant : 4 semaines pour se (re)mettre au sport"
-  en: "Beginner plan: 4 weeks to get (back) into exercise"
+  fr: 'Programme débutant : 4 semaines pour se (re)mettre au sport'
+  en: 'Beginner plan: 4 weeks to get (back) into exercise'
+  es: 'Programa para principiantes: 4 semanas para (volver a) hacer deporte'
+  pt: 'Programa para iniciantes: 4 semanas para (re)começar a fazer desporto'
+  ar: 'برنامج للمبتدئين: 4 أسابيع للبدء (أو العودة) إلى الرياضة'
+  zh: 新手计划：4 周（重新）开始运动
+  ja: 初心者プログラム：4週間で運動を始める（再開する）
+  de: 'Anfängerprogramm: 4 Wochen, um (wieder) mit Sport anzufangen'
 excerpt:
   fr: Tu veux bouger plus mais ne sais pas par où commencer ? Un plan progressif de quatre semaines, sans matériel, pour installer l'habitude sans te dégoûter ni te blesser.
   en: Want to move more but don't know where to start? A progressive four-week plan, no equipment needed, to build the habit without burning out or getting hurt.
+  es: ¿Quieres moverte más pero no sabes por dónde empezar? Un plan progresivo de cuatro semanas, sin material, para instalar el hábito sin aborrecerlo ni lesionarte.
+  pt: Queres mexer-te mais mas não sabes por onde começar? Um plano progressivo de quatro semanas, sem material, para criar o hábito sem te desmotivares nem te lesionares.
+  ar: تريد أن تتحرك أكثر لكنك لا تعرف من أين تبدأ؟ خطة تدريجية لأربعة أسابيع، دون معدات، لترسيخ العادة دون أن تملّ أو تُصاب.
+  zh: 想多动一动，却不知道从哪里开始？一份循序渐进的四周计划，无需器械，帮你养成习惯，既不会厌倦，也不会受伤。
+  ja: もっと体を動かしたいけれど、何から始めればいいかわからない？器具なしでできる4週間の段階的なプランで、嫌になったりケガをしたりせずに習慣をつくりましょう。
+  de: Du willst dich mehr bewegen, weißt aber nicht, wo du anfangen sollst? Ein schrittweiser Vier-Wochen-Plan ohne Geräte, um die Gewohnheit aufzubauen, ohne die Lust zu verlieren oder dich zu verletzen.
 seo_title:
-  fr: "Programme sport débutant : plan de 4 semaines sans matériel"
-  en: "Beginner workout plan: 4 weeks, no equipment"
+  fr: 'Programme sport débutant : plan de 4 semaines sans matériel'
+  en: 'Beginner workout plan: 4 weeks, no equipment'
+  es: 'Rutina de ejercicio para principiantes: plan de 4 semanas sin material'
+  pt: 'Treino para iniciantes: plano de 4 semanas sem material'
+  ar: 'برنامج رياضي للمبتدئين: خطة 4 أسابيع دون معدات'
+  zh: 新手运动计划：4 周无器械训练方案
+  ja: 初心者向け運動プログラム：器具なしの4週間プラン
+  de: 'Trainingsplan für Anfänger: 4-Wochen-Plan ohne Geräte'
 seo_description:
   fr: Un programme sportif pour débutant sur 4 semaines, sans matériel, qui combine marche, cardio léger et renforcement, aligné sur les recommandations de l'OMS.
   en: A 4-week beginner workout plan, no equipment, combining walking, light cardio and strength, in line with WHO recommendations.
+  es: Un programa deportivo para principiantes de 4 semanas, sin material, que combina caminar, cardio ligero y fortalecimiento, alineado con las recomendaciones de la OMS.
+  pt: Um programa de desporto para iniciantes de 4 semanas, sem material, que combina caminhada, cardio leve e fortalecimento, alinhado com as recomendações da OMS.
+  ar: برنامج رياضي للمبتدئين على مدى 4 أسابيع، دون معدات، يجمع بين المشي والتمارين الهوائية الخفيفة وتمارين التقوية، وفق توصيات منظمة الصحة العالمية.
+  zh: 一份为期 4 周、无需器械的新手运动计划，结合步行、轻度有氧和力量训练，符合世卫组织的建议。
+  ja: ウォーキング、軽い有酸素運動、筋力トレーニングを組み合わせた、器具なしでできる初心者向け4週間プログラム。WHOの推奨に沿った内容です。
+  de: Ein 4-wöchiges Trainingsprogramm für Anfänger ohne Geräte, das Gehen, leichtes Cardio und Krafttraining kombiniert und sich an den Empfehlungen der WHO orientiert.
 keyword:
   fr: programme sport débutant
   en: beginner workout plan
+  es: rutina de ejercicio para principiantes
+  pt: treino para iniciantes
+  ar: برنامج رياضي للمبتدئين
+  zh: 新手运动计划
+  ja: 初心者向け運動プログラム
+  de: Trainingsplan Anfänger
 cover_alt:
   fr: Personne faisant des étirements sur un tapis dans son salon
   en: Person stretching on a mat in their living room
+  es: Persona haciendo estiramientos sobre una esterilla en su salón
+  pt: Pessoa a fazer alongamentos num tapete na sala
+  ar: شخص يقوم بتمارين الإطالة على بساط في غرفة المعيشة
+  zh: 一个人在客厅的垫子上做拉伸
+  ja: リビングのマットの上でストレッチをする人
+  de: Person macht Dehnübungen auf einer Matte in ihrem Wohnzimmer
 key_points:
   fr:
-    - "Objectif à terme : 150 minutes d'activité modérée et 2 séances de renforcement par semaine."
-    - Commencer petit et progresser chaque semaine évite les blessures et l'abandon.
-    - Trois créneaux fixes dans l'agenda valent mieux qu'une grande motivation.
-    - Un peu d'essoufflement est normal, une douleur articulaire ne l'est pas.
+  - 'Objectif à terme : 150 minutes d''activité modérée et 2 séances de renforcement par semaine.'
+  - Commencer petit et progresser chaque semaine évite les blessures et l'abandon.
+  - Trois créneaux fixes dans l'agenda valent mieux qu'une grande motivation.
+  - Un peu d'essoufflement est normal, une douleur articulaire ne l'est pas.
   en:
-    - "Long-term goal: 150 minutes of moderate activity and 2 strength sessions a week."
-    - Starting small and progressing each week prevents injury and dropping out.
-    - Three fixed slots in your calendar beat lots of motivation.
-    - Some breathlessness is normal; joint pain is not.
+  - 'Long-term goal: 150 minutes of moderate activity and 2 strength sessions a week.'
+  - Starting small and progressing each week prevents injury and dropping out.
+  - Three fixed slots in your calendar beat lots of motivation.
+  - Some breathlessness is normal; joint pain is not.
+  es:
+  - 'Objetivo a largo plazo: 150 minutos de actividad moderada y 2 sesiones de fortalecimiento por semana.'
+  - Empezar poco a poco y progresar cada semana evita las lesiones y el abandono.
+  - Tres huecos fijos en la agenda valen más que una gran motivación.
+  - Quedarse un poco sin aliento es normal; un dolor articular no lo es.
+  pt:
+  - 'Objetivo a prazo: 150 minutos de atividade moderada e 2 sessões de fortalecimento por semana.'
+  - Começar devagar e progredir todas as semanas evita lesões e desistências.
+  - Três horários fixos na agenda valem mais do que uma grande motivação.
+  - Um pouco de falta de ar é normal, uma dor articular não é.
+  ar:
+  - 'الهدف على المدى البعيد: 150 دقيقة من النشاط المعتدل وحصتان من تمارين التقوية أسبوعياً.'
+  - البدء بخطوات صغيرة والتقدم كل أسبوع يجنّبك الإصابات والانقطاع.
+  - ثلاثة مواعيد ثابتة في جدولك أفضل من حماس كبير.
+  - قليل من ضيق التنفس أمر طبيعي، أما ألم المفاصل فلا.
+  zh:
+  - 长期目标：每周 150 分钟中等强度活动和 2 次力量训练。
+  - 从小处开始、每周进步一点，可以避免受伤和半途而废。
+  - 日程中固定的三个时段，比满腔热情更管用。
+  - 有点气喘是正常的，关节疼痛则不正常。
+  ja:
+  - 最終的な目標：週150分の中強度の運動と、週2回の筋力トレーニング。
+  - 小さく始めて毎週少しずつ進めることで、ケガや挫折を防げます。
+  - 大きなやる気より、予定表に固定した3つの時間枠のほうが効果的です。
+  - 少し息が上がるのは正常ですが、関節の痛みは正常ではありません。
+  de:
+  - 'Langfristiges Ziel: 150 Minuten moderate Aktivität und 2 Krafttrainingseinheiten pro Woche.'
+  - Klein anfangen und jede Woche steigern beugt Verletzungen und Aufgeben vor.
+  - Drei feste Termine im Kalender sind mehr wert als große Motivation.
+  - Etwas außer Atem zu sein ist normal, Gelenkschmerzen sind es nicht.
 faq:
-  - question:
-      fr: Et si je rate une séance ?
-      en: What if I miss a session?
-    answer:
-      fr: Ce n'est pas grave. Reprends à la séance suivante, sans essayer de rattraper. Ce qui compte, c'est la régularité sur plusieurs semaines.
-      en: No problem. Pick up at the next session without trying to catch up. What matters is consistency over several weeks.
-  - question:
-      fr: Faut-il s'échauffer ?
-      en: Should I warm up?
-    answer:
-      fr: Oui, 5 minutes de marche ou de mouvements doux (rotations des épaules, montées de genoux légères) préparent le corps et réduisent le risque de blessure.
-      en: Yes, 5 minutes of walking or gentle movement (shoulder rolls, light knee raises) prepares the body and lowers injury risk.
-  - question:
-      fr: Faut-il voir un médecin avant de commencer ?
-      en: Should I see a doctor before starting?
-    answer:
-      fr: C'est recommandé si tu as une maladie chronique, des douleurs thoraciques à l'effort, des vertiges, si tu es enceinte ou si tu n'as pas bougé depuis longtemps et as plus de 50 ans.
-      en: It is recommended if you have a chronic illness, chest pain on exertion, dizziness, are pregnant, or haven't exercised in a long time and are over 50.
+- question:
+    fr: Et si je rate une séance ?
+    en: What if I miss a session?
+    es: ¿Y si me salto una sesión?
+    pt: E se falhar uma sessão?
+    ar: وماذا لو فاتتني حصة؟
+    zh: 错过一次训练怎么办？
+    ja: 1回休んでしまったら？
+    de: Und wenn ich eine Einheit verpasse?
+  answer:
+    fr: Ce n'est pas grave. Reprends à la séance suivante, sans essayer de rattraper. Ce qui compte, c'est la régularité sur plusieurs semaines.
+    en: No problem. Pick up at the next session without trying to catch up. What matters is consistency over several weeks.
+    es: No pasa nada. Retoma en la sesión siguiente, sin intentar recuperarla. Lo que importa es la regularidad durante varias semanas.
+    pt: Não faz mal. Retoma na sessão seguinte, sem tentar recuperar. O que conta é a regularidade ao longo de várias semanas.
+    ar: لا بأس. استأنف من الحصة التالية، دون محاولة التعويض. ما يهم هو الانتظام على مدى عدة أسابيع.
+    zh: 没关系。下一次照常继续，不必试图补回来。重要的是几周下来的规律性。
+    ja: 大丈夫です。取り戻そうとせず、次のセッションから再開しましょう。大切なのは、数週間にわたって続けることです。
+    de: Das ist nicht schlimm. Mach bei der nächsten Einheit weiter, ohne nachholen zu wollen. Was zählt, ist die Regelmäßigkeit über mehrere Wochen.
+- question:
+    fr: Faut-il s'échauffer ?
+    en: Should I warm up?
+    es: ¿Hay que calentar?
+    pt: É preciso aquecer?
+    ar: هل يجب الإحماء؟
+    zh: 需要热身吗？
+    ja: ウォームアップは必要ですか？
+    de: Muss ich mich aufwärmen?
+  answer:
+    fr: Oui, 5 minutes de marche ou de mouvements doux (rotations des épaules, montées de genoux légères) préparent le corps et réduisent le risque de blessure.
+    en: Yes, 5 minutes of walking or gentle movement (shoulder rolls, light knee raises) prepares the body and lowers injury risk.
+    es: Sí, 5 minutos de caminata o de movimientos suaves (rotaciones de hombros, elevaciones de rodillas ligeras) preparan el cuerpo y reducen el riesgo de lesión.
+    pt: Sim, 5 minutos de caminhada ou de movimentos suaves (rotações dos ombros, elevações de joelhos leves) preparam o corpo e reduzem o risco de lesão.
+    ar: نعم، 5 دقائق من المشي أو الحركات اللطيفة (تدوير الكتفين، رفع الركبتين بخفة) تهيّئ الجسم وتقلل خطر الإصابة.
+    zh: 需要，5 分钟步行或轻柔动作（转肩、轻度高抬腿）能让身体做好准备，降低受伤风险。
+    ja: はい。5分間のウォーキングや軽い動き（肩回し、軽いもも上げ）で体を準備すると、ケガのリスクが下がります。
+    de: Ja, 5 Minuten Gehen oder sanfte Bewegungen (Schulterkreisen, leichtes Knieheben) bereiten den Körper vor und senken das Verletzungsrisiko.
+- question:
+    fr: Faut-il voir un médecin avant de commencer ?
+    en: Should I see a doctor before starting?
+    es: ¿Hay que ir al médico antes de empezar?
+    pt: Devo ir ao médico antes de começar?
+    ar: هل يجب زيارة الطبيب قبل البدء؟
+    zh: 开始之前需要看医生吗？
+    ja: 始める前に医師に相談すべきですか？
+    de: Sollte ich vor dem Start zum Arzt gehen?
+  answer:
+    fr: C'est recommandé si tu as une maladie chronique, des douleurs thoraciques à l'effort, des vertiges, si tu es enceinte ou si tu n'as pas bougé depuis longtemps et as plus de 50 ans.
+    en: It is recommended if you have a chronic illness, chest pain on exertion, dizziness, are pregnant, or haven't exercised in a long time and are over 50.
+    es: Se recomienda si tienes una enfermedad crónica, dolor en el pecho al hacer esfuerzo, mareos, si estás embarazada o si no te has movido desde hace mucho tiempo y tienes más de 50 años.
+    pt: É recomendado se tens uma doença crónica, dores no peito durante o esforço, tonturas, se estás grávida ou se não te mexes há muito tempo e tens mais de 50 anos.
+    ar: يُنصح بذلك إذا كنت تعاني من مرض مزمن، أو آلام في الصدر عند المجهود، أو دوار، أو في حال الحمل، أو إذا لم تتحرك منذ مدة طويلة وتجاوزت الخمسين.
+    zh: 如果你有慢性疾病、运动时胸痛、头晕、正在怀孕，或者很久没运动且年龄超过 50 岁，建议先看医生。
+    ja: 持病がある、運動時に胸の痛みがある、めまいがある、妊娠中である、または50歳以上で長い間運動していない場合は、相談することをおすすめします。
+    de: Das ist empfehlenswert, wenn du eine chronische Erkrankung, Brustschmerzen bei Belastung oder Schwindel hast, schwanger bist oder dich lange nicht bewegt hast und über 50 bist.
 body:
   fr: |
     Le plus difficile n'est pas de faire du sport, c'est d'**en faire encore dans un mois**. Ce programme mise sur la progressivité : des séances courtes au début, un peu plus longues chaque semaine.
@@ -155,3 +272,297 @@ body:
     4. **Celebrate consistency**, not performance.
 
     As WHO puts it, every move counts. Log your sessions in Omeo to see your progress week after week and keep your streak going.
+  es: |
+    Lo más difícil no es hacer deporte, es **seguir haciéndolo dentro de un mes**. Este programa apuesta por la progresión: sesiones cortas al principio, un poco más largas cada semana.
+
+    ## El objetivo a largo plazo
+
+    Las directrices de la Organización Mundial de la Salud (2020) recomiendan a los adultos:
+
+    - **de 150 a 300 minutos de actividad de intensidad moderada** por semana (o de 75 a 150 minutos de actividad intensa);
+    - **fortalecimiento muscular al menos 2 días por semana**;
+    - **limitar el tiempo sentado**.
+
+    También recuerdan que cualquier actividad es mejor que nada, incluso por debajo de esos umbrales. Estas cuatro semanas te acercan al objetivo, sin saltarte etapas.
+
+    ## Antes de empezar
+
+    - Elige **tres huecos fijos** en tu semana, por ejemplo lunes, miércoles y sábado.
+    - Ten a mano unas zapatillas cómodas y una botella de agua.
+    - Cada sesión empieza con **5 minutos de calentamiento** (caminar, movimientos suaves) y termina con 5 minutos de vuelta a la calma.
+
+    ## Semana 1: instalar el hábito
+
+    - **Sesión A** (×2): 20 minutos de caminata rápida.
+    - **Sesión B** (×1): 2 vueltas de 8 sentadillas en silla, 8 flexiones contra la pared, 20 segundos de plancha sobre las rodillas.
+
+    ## Semana 2: alargar un poco
+
+    - **Sesión A** (×2): 25 minutos de caminata rápida, con 3 × 1 minuto un poco más rápido.
+    - **Sesión B** (×1): 3 vueltas de 10 sentadillas, 10 flexiones contra la pared, 25 segundos de plancha.
+
+    ## Semana 3: pasar a 2 sesiones de fortalecimiento
+
+    - **Sesión A** (×2): 30 minutos de caminata rápida o bici, con 4 × 2 minutos más intensos.
+    - **Sesión B** (×2): 3 vueltas de 12 sentadillas, 8 flexiones inclinadas sobre una mesa, 10 puentes de glúteos, 30 segundos de plancha.
+
+    ## Semana 4: consolidar
+
+    - **Sesión A** (×2): 35 minutos de resistencia, a un ritmo en el que todavía puedas hablar.
+    - **Sesión B** (×2): 3 vueltas de 12 sentadillas, 10 flexiones inclinadas, 12 puentes de glúteos, 12 zancadas (6 por pierna), 35 segundos de plancha.
+
+    Al final de la semana 4, acumulas unos **140 minutos** de actividad, muy cerca de la recomendación.
+
+    ## Las reglas de oro
+
+    1. **Tienes que poder hablar** durante las sesiones de resistencia.
+    2. **Un dolor articular significa parar**: quedarse sin aliento y la fatiga muscular son normales, el dolor agudo no lo es.
+    3. **Si una semana es demasiado dura, repítela** antes de pasar a la siguiente.
+    4. **Celebra la regularidad**, no el rendimiento.
+
+    Como resume la OMS, cada movimiento cuenta. Registra tus sesiones en Omeo para ver tu progreso semana tras semana y mantener tu racha activa.
+  pt: |
+    O mais difícil não é fazer desporto, é **continuar a fazê-lo daqui a um mês**. Este programa aposta na progressividade: sessões curtas no início, um pouco mais longas todas as semanas.
+
+    ## O objetivo a prazo
+
+    As diretrizes da Organização Mundial da Saúde (2020) recomendam aos adultos:
+
+    - **150 a 300 minutos de atividade de intensidade moderada** por semana (ou 75 a 150 minutos de atividade intensa);
+    - **fortalecimento muscular pelo menos 2 dias por semana**;
+    - **limitar o tempo sentado**.
+
+    Lembram também que qualquer atividade é melhor do que nenhuma, mesmo abaixo destes limiares. Estas quatro semanas aproximam-te do objetivo, sem queimar etapas.
+
+    ## Antes de começar
+
+    - Escolhe **três horários fixos** na tua semana, por exemplo segunda, quarta e sábado.
+    - Prepara uns sapatos confortáveis e uma garrafa de água.
+    - Cada sessão começa com **5 minutos de aquecimento** (caminhada, movimentos suaves) e termina com 5 minutos de retorno à calma.
+
+    ## Semana 1: criar o hábito
+
+    - **Sessão A** (×2): 20 minutos de caminhada rápida.
+    - **Sessão B** (×1): 2 voltas de 8 agachamentos na cadeira, 8 flexões contra a parede, 20 segundos de prancha sobre os joelhos.
+
+    ## Semana 2: alongar um pouco
+
+    - **Sessão A** (×2): 25 minutos de caminhada rápida, incluindo 3 × 1 minuto um pouco mais rápido.
+    - **Sessão B** (×1): 3 voltas de 10 agachamentos, 10 flexões contra a parede, 25 segundos de prancha.
+
+    ## Semana 3: passar a 2 sessões de fortalecimento
+
+    - **Sessão A** (×2): 30 minutos de caminhada rápida ou de bicicleta, incluindo 4 × 2 minutos mais intensos.
+    - **Sessão B** (×2): 3 voltas de 12 agachamentos, 8 flexões inclinadas numa mesa, 10 pontes de glúteos, 30 segundos de prancha.
+
+    ## Semana 4: consolidar
+
+    - **Sessão A** (×2): 35 minutos de resistência, a um ritmo em que ainda consegues falar.
+    - **Sessão B** (×2): 3 voltas de 12 agachamentos, 10 flexões inclinadas, 12 pontes de glúteos, 12 afundos (6 por perna), 35 segundos de prancha.
+
+    No fim da semana 4, acumulas cerca de **140 minutos** de atividade, muito perto da recomendação.
+
+    ## As regras de ouro
+
+    1. **Tens de conseguir falar** durante as sessões de resistência.
+    2. **Dor articular é para parar**: a falta de ar e o cansaço muscular são normais, a dor aguda não é.
+    3. **Se uma semana for demasiado dura, repete-a** antes de passares à seguinte.
+    4. **Celebra a regularidade**, não o desempenho.
+
+    Como resume a OMS, cada movimento conta. Regista as tuas sessões no Omeo para veres a tua progressão semana após semana e manteres a tua série ativa.
+  ar: |
+    الأصعب ليس ممارسة الرياضة، بل **الاستمرار فيها بعد شهر**. يراهن هذا البرنامج على التدرج: حصص قصيرة في البداية، تطول قليلاً كل أسبوع.
+
+    ## الهدف على المدى البعيد
+
+    توصي الإرشادات التوجيهية لمنظمة الصحة العالمية (2020) البالغين بما يلي:
+
+    - **150 إلى 300 دقيقة من النشاط المعتدل الشدة** أسبوعياً (أو 75 إلى 150 دقيقة من النشاط الشديد)؛
+    - **تمارين تقوية العضلات يومين على الأقل في الأسبوع**؛
+    - **الحد من وقت الجلوس**.
+
+    وتذكّر أيضاً بأن أي نشاط أفضل من لا شيء، حتى دون هذه العتبات. هذه الأسابيع الأربعة تقرّبك من الهدف، دون حرق المراحل.
+
+    ## قبل البدء
+
+    - اختر **ثلاثة مواعيد ثابتة** في أسبوعك، مثلاً الاثنين والأربعاء والسبت.
+    - جهّز حذاءً مريحاً وزجاجة ماء.
+    - تبدأ كل حصة بـ **5 دقائق من الإحماء** (مشي، حركات لطيفة) وتنتهي بـ 5 دقائق من التهدئة.
+
+    ## الأسبوع 1: ترسيخ العادة
+
+    - **الحصة A** (×2): 20 دقيقة من المشي السريع.
+    - **الحصة B** (×1): جولتان من 8 قرفصاءات على كرسي، و8 تمارين ضغط على الحائط، و20 ثانية من تمرين البلانك على الركبتين.
+
+    ## الأسبوع 2: الإطالة قليلاً
+
+    - **الحصة A** (×2): 25 دقيقة من المشي السريع، منها 3 × دقيقة واحدة بسرعة أكبر قليلاً.
+    - **الحصة B** (×1): 3 جولات من 10 قرفصاءات، و10 تمارين ضغط على الحائط، و25 ثانية من البلانك.
+
+    ## الأسبوع 3: الانتقال إلى حصتين من التقوية
+
+    - **الحصة A** (×2): 30 دقيقة من المشي السريع أو ركوب الدراجة، منها 4 × دقيقتين بوتيرة أعلى.
+    - **الحصة B** (×2): 3 جولات من 12 قرفصاء، و8 تمارين ضغط مائلة على طاولة، و10 تمارين جسر الألوية، و30 ثانية من البلانك.
+
+    ## الأسبوع 4: التثبيت
+
+    - **الحصة A** (×2): 35 دقيقة من التحمّل، بوتيرة تسمح لك بالكلام.
+    - **الحصة B** (×2): 3 جولات من 12 قرفصاء، و10 تمارين ضغط مائلة، و12 جسر ألوية، و12 طعنة (6 لكل ساق)، و35 ثانية من البلانك.
+
+    في نهاية الأسبوع 4، تكون قد جمعت نحو **140 دقيقة** من النشاط، وهو قريب جداً من التوصية.
+
+    ## القواعد الذهبية
+
+    1. **يجب أن تتمكن من الكلام** أثناء حصص التحمّل.
+    2. **ألم المفاصل يعني التوقف**: ضيق التنفس وتعب العضلات طبيعيان، أما الألم الحاد فلا.
+    3. **إذا كان أسبوع ما صعباً جداً، أعِده** قبل الانتقال إلى التالي.
+    4. **احتفِ بالانتظام**، لا بالأداء.
+
+    كما تلخص منظمة الصحة العالمية، كل حركة لها قيمة. سجّل حصصك في Omeo لترى تقدمك أسبوعاً بعد أسبوع، وتحافظ على سلسلتك نشطة.
+  zh: |
+    最难的不是运动，而是**一个月后还在坚持**。这个计划注重循序渐进：一开始训练时间很短，每周稍微延长一点。
+
+    ## 长期目标
+
+    世界卫生组织的指南（2020 年）建议成年人：
+
+    - 每周进行 **150 至 300 分钟中等强度活动**（或 75 至 150 分钟高强度活动）；
+    - **每周至少 2 天进行肌肉力量训练**；
+    - **减少久坐时间**。
+
+    指南也提醒，任何活动都比不动好，即使达不到这些标准。这四周会让你逐步接近目标，而不必操之过急。
+
+    ## 开始之前
+
+    - 在一周中选好**三个固定时段**，例如周一、周三和周六。
+    - 准备一双舒适的鞋和一瓶水。
+    - 每次训练以 **5 分钟热身**（步行、轻柔动作）开始，以 5 分钟放松结束。
+
+    ## 第 1 周：养成习惯
+
+    - **训练 A**（×2）：快走 20 分钟。
+    - **训练 B**（×1）：2 组，每组 8 次椅子深蹲、8 次靠墙俯卧撑、跪姿平板支撑 20 秒。
+
+    ## 第 2 周：稍微延长
+
+    - **训练 A**（×2）：快走 25 分钟，其中 3 × 1 分钟稍快一些。
+    - **训练 B**（×1）：3 组，每组 10 次深蹲、10 次靠墙俯卧撑、平板支撑 25 秒。
+
+    ## 第 3 周：增加到 2 次力量训练
+
+    - **训练 A**（×2）：快走或骑车 30 分钟，其中 4 × 2 分钟强度稍高。
+    - **训练 B**（×2）：3 组，每组 12 次深蹲、8 次扶桌上斜俯卧撑、10 次臀桥、平板支撑 30 秒。
+
+    ## 第 4 周：巩固
+
+    - **训练 A**（×2）：耐力运动 35 分钟，保持在还能说话的速度。
+    - **训练 B**（×2）：3 组，每组 12 次深蹲、10 次上斜俯卧撑、12 次臀桥、12 次弓步（每条腿 6 次）、平板支撑 35 秒。
+
+    第 4 周结束时，你每周累计约 **140 分钟**活动，已非常接近建议标准。
+
+    ## 黄金法则
+
+    1. 耐力训练时，**你应该还能说话**。
+    2. **关节疼痛就停下**：气喘和肌肉疲劳是正常的，剧烈疼痛则不正常。
+    3. **如果某一周太难，就再练一遍**，然后再进入下一周。
+    4. **为坚持喝彩**，而不是为成绩。
+
+    正如世卫组织所说，每一次活动都有意义。在 Omeo 中记录你的训练，一周周看到自己的进步，让连续打卡不断线。
+  ja: |
+    いちばん難しいのは運動をすることではなく、**1か月後もまだ続けていること**です。このプログラムは段階的な進め方を重視しています。最初は短いセッションから始め、毎週少しずつ長くしていきます。
+
+    ## 最終的な目標
+
+    世界保健機関（WHO）のガイドライン（2020年）は、成人に次のことを推奨しています。
+
+    - 週**150〜300分の中強度の運動**（または75〜150分の高強度の運動）
+    - **週2日以上の筋力トレーニング**
+    - **座っている時間を減らす**こと
+
+    また、この基準を下回っていても、どんな運動も何もしないよりはよいと強調しています。この4週間で、段階を飛ばさずに目標へ近づいていきましょう。
+
+    ## 始める前に
+
+    - 1週間のうち**3つの固定した時間枠**を選びましょう。たとえば月曜、水曜、土曜です。
+    - 履き心地のよい靴と水のボトルを用意しましょう。
+    - 各セッションは**5分間のウォームアップ**（ウォーキング、軽い動き）から始め、5分間のクールダウンで終えます。
+
+    ## 第1週：習慣をつくる
+
+    - **セッションA**（×2）：20分間の早歩き。
+    - **セッションB**（×1）：椅子を使ったスクワット8回、壁腕立て伏せ8回、膝つきプランク20秒を2周。
+
+    ## 第2週：少し長くする
+
+    - **セッションA**（×2）：25分間の早歩き。そのうち1分×3回は少しペースを上げます。
+    - **セッションB**（×1）：スクワット10回、壁腕立て伏せ10回、プランク25秒を3周。
+
+    ## 第3週：筋力トレーニングを週2回に
+
+    - **セッションA**（×2）：30分間の早歩きまたはサイクリング。そのうち2分×4回はしっかりめに。
+    - **セッションB**（×2）：スクワット12回、テーブルを使った斜め腕立て伏せ8回、ヒップリフト10回、プランク30秒を3周。
+
+    ## 第4週：定着させる
+
+    - **セッションA**（×2）：まだ会話ができるペースで35分間の持久運動。
+    - **セッションB**（×2）：スクワット12回、斜め腕立て伏せ10回、ヒップリフト12回、ランジ12回（片脚6回ずつ）、プランク35秒を3周。
+
+    第4週の終わりには、合計約**140分**の運動になり、推奨量にかなり近づきます。
+
+    ## 大切なルール
+
+    1. 持久系のセッション中は**会話ができること**。
+    2. **関節が痛んだらストップ**：息切れや筋肉の疲れは正常ですが、鋭い痛みは正常ではありません。
+    3. **きつすぎる週があれば、もう一度やり直して**から次の週に進みましょう。
+    4. 成績ではなく、**続けられたことを祝いましょう**。
+
+    WHOが言うように、すべての動きに意味があります。Omeo にセッションを記録して、週ごとの進歩を確かめ、連続記録をキープしましょう。
+  de: |
+    Das Schwierigste ist nicht, Sport zu machen, sondern **in einem Monat immer noch Sport zu machen**. Dieses Programm setzt auf Steigerung: anfangs kurze Einheiten, jede Woche etwas längere.
+
+    ## Das langfristige Ziel
+
+    Die Leitlinien der Weltgesundheitsorganisation (2020) empfehlen Erwachsenen:
+
+    - **150 bis 300 Minuten Aktivität mit moderater Intensität** pro Woche (oder 75 bis 150 Minuten intensive Aktivität);
+    - **Muskelkräftigung an mindestens 2 Tagen pro Woche**;
+    - die **Sitzzeit zu begrenzen**.
+
+    Sie betonen auch, dass jede Aktivität besser ist als keine, selbst unterhalb dieser Schwellen. Diese vier Wochen bringen dich dem Ziel näher, ohne Etappen zu überspringen.
+
+    ## Bevor du anfängst
+
+    - Wähle **drei feste Termine** in deiner Woche, zum Beispiel Montag, Mittwoch und Samstag.
+    - Halte bequeme Schuhe und eine Wasserflasche bereit.
+    - Jede Einheit beginnt mit **5 Minuten Aufwärmen** (Gehen, sanfte Bewegungen) und endet mit 5 Minuten Cool-down.
+
+    ## Woche 1: die Gewohnheit aufbauen
+
+    - **Einheit A** (×2): 20 Minuten zügiges Gehen.
+    - **Einheit B** (×1): 2 Runden mit 8 Kniebeugen an einem Stuhl, 8 Liegestützen an der Wand, 20 Sekunden Unterarmstütz auf den Knien.
+
+    ## Woche 2: etwas verlängern
+
+    - **Einheit A** (×2): 25 Minuten zügiges Gehen, davon 3 × 1 Minute etwas schneller.
+    - **Einheit B** (×1): 3 Runden mit 10 Kniebeugen, 10 Liegestützen an der Wand, 25 Sekunden Unterarmstütz.
+
+    ## Woche 3: auf 2 Krafteinheiten umsteigen
+
+    - **Einheit A** (×2): 30 Minuten zügiges Gehen oder Radfahren, davon 4 × 2 Minuten intensiver.
+    - **Einheit B** (×2): 3 Runden mit 12 Kniebeugen, 8 erhöhten Liegestützen an einem Tisch, 10 Glute Bridges, 30 Sekunden Unterarmstütz.
+
+    ## Woche 4: festigen
+
+    - **Einheit A** (×2): 35 Minuten Ausdauer, in einem Tempo, bei dem du noch sprechen kannst.
+    - **Einheit B** (×2): 3 Runden mit 12 Kniebeugen, 10 erhöhten Liegestützen, 12 Glute Bridges, 12 Ausfallschritten (6 pro Bein), 35 Sekunden Unterarmstütz.
+
+    Am Ende von Woche 4 kommst du auf etwa **140 Minuten** Aktivität, sehr nah an der Empfehlung.
+
+    ## Die goldenen Regeln
+
+    1. **Du musst sprechen können** während der Ausdauereinheiten.
+    2. **Gelenkschmerzen heißen Stopp**: Außer Atem sein und Muskelermüdung sind normal, akuter Schmerz ist es nicht.
+    3. **Wenn eine Woche zu hart ist, wiederhole sie**, bevor du zur nächsten übergehst.
+    4. **Feiere die Regelmäßigkeit**, nicht die Leistung.
+
+    Wie die WHO es zusammenfasst: Jede Bewegung zählt. Erfasse deine Einheiten in Omeo, um deinen Fortschritt Woche für Woche zu sehen und deine Serie am Laufen zu halten.

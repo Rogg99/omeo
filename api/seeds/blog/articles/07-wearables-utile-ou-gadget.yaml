@@ -1,57 +1,167 @@
 pillar: research
 author_name: Omeo
-sources: [perez-2019, shcherbina-2017]
+sources:
+- perez-2019
+- shcherbina-2017
 slug:
   fr: montres-connectees-sante-utile-ou-gadget
   en: health-wearables-useful-or-gimmick
+  es: relojes-inteligentes-salud-util-o-gadget
+  pt: relogios-inteligentes-saude-util-ou-gadget
+  ar: health-wearables-useful-or-gimmick
+  zh: health-wearables-useful-or-gimmick
+  ja: health-wearables-useful-or-gimmick
+  de: smartwatch-gesundheit-nuetzlich-oder-spielerei
 title:
-  fr: "Montres et bagues connectées : ce qui est utile, ce qui est gadget"
-  en: "Smartwatches and rings: what's useful, what's a gimmick"
+  fr: 'Montres et bagues connectées : ce qui est utile, ce qui est gadget'
+  en: 'Smartwatches and rings: what''s useful, what''s a gimmick'
+  es: 'Relojes y anillos inteligentes: lo que es útil y lo que es un gadget'
+  pt: 'Relógios e anéis inteligentes: o que é útil, o que é gadget'
+  ar: 'الساعات والخواتم الذكية: ما المفيد منها وما مجرد أداة استعراضية'
+  zh: 智能手表和智能戒指：哪些有用，哪些是噱头
+  ja: スマートウォッチとスマートリング：役立つもの、ただのガジェットなもの
+  de: 'Smartwatches und smarte Ringe: was nützlich ist, was Spielerei'
 excerpt:
   fr: Pas, fréquence cardiaque, ECG, oxygène, sommeil, calories... Les objets connectés mesurent tout. Ce que la recherche dit de la fiabilité de chaque mesure, et comment t'en servir.
   en: Steps, heart rate, ECG, oxygen, sleep, calories... Wearables measure everything. What research says about the reliability of each metric, and how to use them.
+  es: Pasos, frecuencia cardíaca, ECG, oxígeno, sueño, calorías... Los dispositivos conectados lo miden todo. Lo que dice la investigación sobre la fiabilidad de cada medición, y cómo usarla.
+  pt: Passos, frequência cardíaca, ECG, oxigénio, sono, calorias... Os dispositivos inteligentes medem tudo. O que a investigação diz sobre a fiabilidade de cada medição, e como os usar.
+  ar: الخطوات، ومعدل ضربات القلب، وتخطيط القلب، والأكسجين، والنوم، والسعرات... الأجهزة الذكية تقيس كل شيء. ما يقوله البحث العلمي عن موثوقية كل قياس، وكيف تستفيد منه.
+  zh: 步数、心率、心电图、血氧、睡眠、卡路里……智能设备什么都测。研究如何评价每项测量的可靠性，以及你该如何利用它们。
+  ja: 歩数、心拍数、心電図、酸素、睡眠、カロリー…。ウェアラブル端末はあらゆるものを測ります。それぞれの測定の信頼性について研究が示していること、そして上手な使い方を紹介します。
+  de: Schritte, Herzfrequenz, EKG, Sauerstoff, Schlaf, Kalorien... Wearables messen alles. Was die Forschung über die Zuverlässigkeit jeder Messung sagt und wie du sie nutzen kannst.
 seo_title:
-  fr: "Montre connectée santé : quelles mesures sont fiables ?"
-  en: "Health smartwatches: which measurements can you trust?"
+  fr: 'Montre connectée santé : quelles mesures sont fiables ?'
+  en: 'Health smartwatches: which measurements can you trust?'
+  es: 'Reloj inteligente y salud: ¿qué mediciones son fiables?'
+  pt: 'Relógio inteligente e saúde: que medições são fiáveis?'
+  ar: 'الساعة الذكية والصحة: أي القياسات موثوقة؟'
+  zh: 健康智能手表：哪些测量可靠？
+  ja: 健康用スマートウォッチ：信頼できる測定はどれ？
+  de: 'Smartwatch und Gesundheit: Welche Messungen sind zuverlässig?'
 seo_description:
   fr: Fiabilité des montres connectées passée au crible des études - fréquence cardiaque, calories, ECG, fibrillation atriale, sommeil, SpO2 - et conseils pour bien les utiliser.
   en: Smartwatch reliability under the lens of research - heart rate, calories, ECG, atrial fibrillation, sleep, SpO2 - and tips to use them well.
+  es: La fiabilidad de los relojes inteligentes bajo la lupa de los estudios - frecuencia cardíaca, calorías, ECG, fibrilación auricular, sueño, SpO2 - y consejos para usarlos bien.
+  pt: Fiabilidade dos relógios inteligentes à luz dos estudos - frequência cardíaca, calorias, ECG, fibrilhação auricular, sono, SpO2 - e conselhos para os usar bem.
+  ar: موثوقية الساعات الذكية تحت مجهر الدراسات - معدل ضربات القلب، والسعرات، وتخطيط القلب، والرجفان الأذيني، والنوم، وSpO2 - ونصائح لحسن استخدامها.
+  zh: 用研究检验智能手表的可靠性——心率、卡路里、心电图、心房颤动、睡眠、血氧，以及正确使用的建议。
+  ja: 心拍数、カロリー、心電図、心房細動、睡眠、SpO2。スマートウォッチの信頼性を研究から検証し、上手に使うためのコツを紹介します。
+  de: Die Zuverlässigkeit von Smartwatches im Licht der Studien - Herzfrequenz, Kalorien, EKG, Vorhofflimmern, Schlaf, SpO2 - und Tipps für die richtige Nutzung.
 keyword:
   fr: montre connectée santé
   en: health smartwatch
+  es: reloj inteligente salud
+  pt: relógio inteligente saúde
+  ar: الساعة الذكية والصحة
+  zh: 健康智能手表
+  ja: 健康用スマートウォッチ
+  de: Smartwatch Gesundheit
 cover_alt:
   fr: Poignet portant une montre connectée affichant des données de santé
   en: Wrist wearing a smartwatch showing health data
+  es: Muñeca con un reloj inteligente que muestra datos de salud
+  pt: Pulso com um relógio inteligente a mostrar dados de saúde
+  ar: معصم يرتدي ساعة ذكية تعرض بيانات صحية
+  zh: 手腕上戴着一块显示健康数据的智能手表
+  ja: 健康データを表示するスマートウォッチを着けた手首
+  de: Handgelenk mit einer Smartwatch, die Gesundheitsdaten anzeigt
 key_points:
   fr:
-    - La fréquence cardiaque au repos et le nombre de pas sont en général fiables.
-    - Les calories dépensées sont l'une des mesures les moins précises.
-    - Les alertes de rythme irrégulier peuvent orienter vers un médecin, sans poser de diagnostic.
-    - Les tendances sur plusieurs semaines valent plus que les chiffres d'un jour.
+  - La fréquence cardiaque au repos et le nombre de pas sont en général fiables.
+  - Les calories dépensées sont l'une des mesures les moins précises.
+  - Les alertes de rythme irrégulier peuvent orienter vers un médecin, sans poser de diagnostic.
+  - Les tendances sur plusieurs semaines valent plus que les chiffres d'un jour.
   en:
-    - Resting heart rate and step counts are generally reliable.
-    - Calories burned is one of the least accurate measurements.
-    - Irregular rhythm alerts can point you to a doctor, without making a diagnosis.
-    - Trends over several weeks are worth more than a single day's numbers.
+  - Resting heart rate and step counts are generally reliable.
+  - Calories burned is one of the least accurate measurements.
+  - Irregular rhythm alerts can point you to a doctor, without making a diagnosis.
+  - Trends over several weeks are worth more than a single day's numbers.
+  es:
+  - La frecuencia cardíaca en reposo y el número de pasos suelen ser fiables.
+  - Las calorías gastadas son una de las mediciones menos precisas.
+  - Las alertas de ritmo irregular pueden orientar hacia un médico, sin establecer un diagnóstico.
+  - Las tendencias durante varias semanas valen más que las cifras de un día.
+  pt:
+  - A frequência cardíaca em repouso e o número de passos são em geral fiáveis.
+  - As calorias gastas são uma das medições menos precisas.
+  - Os alertas de ritmo irregular podem encaminhar para um médico, sem fazer diagnóstico.
+  - As tendências ao longo de várias semanas valem mais do que os números de um dia.
+  ar:
+  - معدل ضربات القلب أثناء الراحة وعدد الخطوات موثوقان عموماً.
+  - السعرات المحروقة من أقل القياسات دقة.
+  - تنبيهات عدم انتظام النبض قد توجّهك إلى الطبيب، دون أن تشكّل تشخيصاً.
+  - الاتجاهات على مدى عدة أسابيع أهم من أرقام يوم واحد.
+  zh:
+  - 静息心率和步数通常是可靠的。
+  - 消耗的卡路里是最不准确的测量之一。
+  - 心律不齐提醒可以引导你去看医生，但不能作为诊断。
+  - 几周的趋势比某一天的数字更有价值。
+  ja:
+  - 安静時心拍数と歩数は、おおむね信頼できます。
+  - 消費カロリーは、もっとも精度の低い測定のひとつです。
+  - 不規則な心拍リズムのアラートは、診断を下すものではありませんが、受診のきっかけになります。
+  - 1日の数字より、数週間にわたる傾向のほうが価値があります。
+  de:
+  - Ruhepuls und Schrittzahl sind in der Regel zuverlässig.
+  - Der Kalorienverbrauch gehört zu den ungenauesten Messungen.
+  - Warnungen vor unregelmäßigem Herzrhythmus können zum Arzt führen, ohne eine Diagnose zu stellen.
+  - Trends über mehrere Wochen sind mehr wert als die Zahlen eines Tages.
 faq:
-  - question:
-      fr: Faut-il une montre pour utiliser Omeo ?
-      en: Do I need a watch to use Omeo?
-    answer:
-      fr: Non. Ton téléphone compte déjà tes pas, et tu peux enregistrer tes séances à la main. Une montre ajoute surtout du confort et de la continuité.
-      en: No. Your phone already counts your steps, and you can log workouts manually. A watch mainly adds convenience and continuity.
-  - question:
-      fr: Mon application m'indique un âge cardiaque ou un score de forme, est-ce fiable ?
-      en: My app shows a heart age or fitness score, is it reliable?
-    answer:
-      fr: Ce sont des estimations calculées par chaque fabricant, rarement validées de façon indépendante. Utilise-les pour suivre une tendance personnelle, pas comme une mesure médicale.
-      en: These are estimates calculated by each manufacturer and rarely validated independently. Use them to follow a personal trend, not as a medical measurement.
-  - question:
-      fr: Que faire si ma montre détecte un rythme irrégulier ?
-      en: What should I do if my watch detects an irregular rhythm?
-    answer:
-      fr: "Ne panique pas, mais ne l'ignore pas : prends rendez-vous avec ton médecin, qui pourra confirmer ou non avec un électrocardiogramme médical. En cas de douleur thoracique ou de malaise, appelle les secours."
-      en: "Don't panic, but don't ignore it: see your doctor, who can confirm or rule it out with a medical ECG. If you have chest pain or feel faint, call emergency services."
+- question:
+    fr: Faut-il une montre pour utiliser Omeo ?
+    en: Do I need a watch to use Omeo?
+    es: ¿Hace falta un reloj para usar Omeo?
+    pt: É preciso um relógio para usar o Omeo?
+    ar: هل أحتاج إلى ساعة لاستخدام Omeo؟
+    zh: 使用 Omeo 需要手表吗？
+    ja: Omeo を使うのに時計は必要ですか？
+    de: Brauche ich eine Uhr, um Omeo zu nutzen?
+  answer:
+    fr: Non. Ton téléphone compte déjà tes pas, et tu peux enregistrer tes séances à la main. Une montre ajoute surtout du confort et de la continuité.
+    en: No. Your phone already counts your steps, and you can log workouts manually. A watch mainly adds convenience and continuity.
+    es: No. Tu teléfono ya cuenta tus pasos, y puedes registrar tus sesiones a mano. Un reloj aporta sobre todo comodidad y continuidad.
+    pt: Não. O teu telemóvel já conta os teus passos, e podes registar as tuas sessões à mão. Um relógio acrescenta sobretudo conforto e continuidade.
+    ar: لا. هاتفك يحسب خطواتك أصلاً، ويمكنك تسجيل حصصك يدوياً. الساعة تضيف أساساً الراحة والاستمرارية.
+    zh: 不需要。你的手机已经能记录步数，你也可以手动记录训练。手表主要是增加便利性和连续性。
+    ja: いいえ。スマートフォンがすでに歩数を数えていますし、運動は手動で記録することもできます。時計があると、主に便利さと記録の継続性が増します。
+    de: Nein. Dein Handy zählt bereits deine Schritte, und du kannst deine Einheiten von Hand erfassen. Eine Uhr bringt vor allem Komfort und Kontinuität.
+- question:
+    fr: Mon application m'indique un âge cardiaque ou un score de forme, est-ce fiable ?
+    en: My app shows a heart age or fitness score, is it reliable?
+    es: Mi aplicación me indica una edad cardíaca o una puntuación de forma, ¿es fiable?
+    pt: A minha aplicação indica-me uma idade cardíaca ou uma pontuação de forma, é fiável?
+    ar: يعرض تطبيقي عمراً للقلب أو درجة لياقة، فهل هذا موثوق؟
+    zh: 我的应用显示了心脏年龄或体能评分，可靠吗？
+    ja: アプリが心臓年齢やフィットネススコアを表示します。信頼できますか？
+    de: Meine App zeigt mir ein Herzalter oder einen Fitness-Score an, ist das zuverlässig?
+  answer:
+    fr: Ce sont des estimations calculées par chaque fabricant, rarement validées de façon indépendante. Utilise-les pour suivre une tendance personnelle, pas comme une mesure médicale.
+    en: These are estimates calculated by each manufacturer and rarely validated independently. Use them to follow a personal trend, not as a medical measurement.
+    es: Son estimaciones calculadas por cada fabricante, rara vez validadas de forma independiente. Úsalas para seguir una tendencia personal, no como una medición médica.
+    pt: São estimativas calculadas por cada fabricante, raramente validadas de forma independente. Usa-as para acompanhar uma tendência pessoal, não como uma medição médica.
+    ar: هذه تقديرات تحسبها كل شركة مصنّعة، ونادراً ما يُتحقق منها بشكل مستقل. استخدمها لمتابعة اتجاه شخصي، لا كقياس طبي.
+    zh: 这些是各厂商自行计算的估算值，很少经过独立验证。用它们来追踪个人趋势，而不是当作医学测量。
+    ja: これらは各メーカーが算出した推定値で、独立した検証を受けていることはまれです。医学的な測定値としてではなく、自分の傾向を追うために使いましょう。
+    de: Das sind Schätzungen, die jeder Hersteller selbst berechnet und die selten unabhängig validiert sind. Nutze sie, um einen persönlichen Trend zu verfolgen, nicht als medizinische Messung.
+- question:
+    fr: Que faire si ma montre détecte un rythme irrégulier ?
+    en: What should I do if my watch detects an irregular rhythm?
+    es: ¿Qué hago si mi reloj detecta un ritmo irregular?
+    pt: O que fazer se o meu relógio detetar um ritmo irregular?
+    ar: ماذا أفعل إذا رصدت ساعتي نبضاً غير منتظم؟
+    zh: 如果手表检测到心律不齐，该怎么办？
+    ja: 時計が不規則なリズムを検出したらどうすればいいですか？
+    de: Was tun, wenn meine Uhr einen unregelmäßigen Rhythmus erkennt?
+  answer:
+    fr: 'Ne panique pas, mais ne l''ignore pas : prends rendez-vous avec ton médecin, qui pourra confirmer ou non avec un électrocardiogramme médical. En cas de douleur thoracique ou de malaise, appelle les secours.'
+    en: 'Don''t panic, but don''t ignore it: see your doctor, who can confirm or rule it out with a medical ECG. If you have chest pain or feel faint, call emergency services.'
+    es: 'No entres en pánico, pero no lo ignores: pide cita con tu médico, que podrá confirmarlo o no con un electrocardiograma médico. En caso de dolor en el pecho o malestar, llama a emergencias.'
+    pt: 'Não entres em pânico, mas não ignores: marca consulta com o teu médico, que poderá confirmar ou não com um eletrocardiograma médico. Em caso de dor no peito ou mal-estar, pede ajuda de emergência.'
+    ar: 'لا تهلع، لكن لا تتجاهل الأمر: احجز موعداً مع طبيبك، الذي يمكنه التأكد من ذلك أو نفيه بتخطيط قلب طبي. وفي حال ألم في الصدر أو إغماء، اتصل بالإسعاف.'
+    zh: 别慌，但也别忽视：预约你的医生，医生可以通过医用心电图来确认。如果出现胸痛或不适，请拨打急救电话。
+    ja: パニックにならず、でも無視もしないでください。かかりつけ医を予約しましょう。医療用の心電図で確認してもらえます。胸の痛みや気分の悪さがある場合は、救急に連絡してください。
+    de: 'Keine Panik, aber ignoriere es nicht: Vereinbare einen Termin bei deinem Arzt, der es mit einem medizinischen Elektrokardiogramm bestätigen oder ausschließen kann. Bei Brustschmerzen oder Schwächeanfall ruf den Notruf.'
 body:
   fr: |
     Une montre ou une bague connectée affiche aujourd'hui des dizaines de chiffres sur ta santé. Certains sont précieux, d'autres beaucoup moins fiables qu'ils n'en ont l'air. Faisons le tri, mesure par mesure.
@@ -129,3 +239,231 @@ body:
     4. **See a doctor if you have symptoms**, even if your watch shows normal values.
 
     Used well, these devices are great motivation tools. Omeo connects to Health Connect and Apple Health to fetch your steps and activity, without you having to enter them.
+  es: |
+    Un reloj o un anillo inteligente muestra hoy decenas de cifras sobre tu salud. Algunas son valiosas, otras mucho menos fiables de lo que parecen. Hagamos limpieza, medición por medición.
+
+    ## Lo que es bastante fiable
+
+    **Los pasos.** Para seguir una tendencia de actividad, el podómetro de un reloj o de un teléfono cumple bien. Hay diferencias, pero se mantienen constantes de un día a otro para un mismo aparato.
+
+    **La frecuencia cardíaca, sobre todo en reposo.** Un estudio de la Universidad de Stanford publicado en 2017 en el *Journal of Personalized Medicine* probó siete aparatos de muñeca. Para la frecuencia cardíaca, la mayoría mostraba un error mediano inferior al 5 % en condiciones de laboratorio. La precisión baja durante los esfuerzos intensos o los movimientos de brazos irregulares.
+
+    ## Lo que es poco fiable
+
+    **Las calorías gastadas.** En el mismo estudio, **ningún aparato** estimaba el gasto energético de forma aceptable: los errores medianos iban de un 27 % a un 93 % aproximadamente según los modelos. Moraleja: no comas «en función» de las calorías que muestra tu reloj.
+
+    **Las fases del sueño.** La duración total del sueño se estima bastante bien. En cambio, la división en sueño ligero, profundo y paradójico es mucho menos precisa que una prueba en laboratorio.
+
+    ## El caso de las alertas cardíacas
+
+    Aquí es donde los relojes han demostrado su interés más concreto. El *Apple Heart Study*, publicado en 2019 en el *New England Journal of Medicine*, incluyó a **más de 400 000 participantes**. Solo un 0,5 % aproximadamente recibió una notificación de pulso irregular. Entre quienes después llevaron un parche de ECG de control, se confirmó una fibrilación auricular en aproximadamente un tercio.
+
+    Quedémonos con dos cosas:
+
+    - estas alertas pueden **detectar trastornos del ritmo** que habían pasado desapercibidos;
+    - una alerta **no es un diagnóstico**: solo una consulta permite sacar conclusiones.
+
+    Las funciones de electrocardiograma integradas en algunos relojes han obtenido autorizaciones de las autoridades sanitarias para detectar la fibrilación auricular. Siguen siendo una herramienta de alerta, no un sustituto del ECG realizado por un médico.
+
+    ## El oxígeno en sangre (SpO2)
+
+    Las mediciones de oxígeno en la muñeca son funciones de **bienestar**. No sustituyen a un oxímetro médico, y una cifra aislada, baja o normal, nunca debe tranquilizarte o preocuparte por sí sola.
+
+    ## Usar bien tu dispositivo conectado
+
+    1. **Mira las tendencias** durante varias semanas en lugar de las cifras del día.
+    2. **Mantén el mismo aparato**, llevado de la misma manera, para comparar lo que es comparable.
+    3. **Desconfía de las puntuaciones propias de la marca** (edad cardíaca, nivel de energía): rara vez están validadas de forma independiente.
+    4. **Consulta si tienes síntomas**, aunque tu reloj muestre valores normales.
+
+    Bien usados, estos aparatos son formidables herramientas de motivación. Omeo se conecta a Health Connect y Apple Salud para recuperar tus pasos y tu actividad, sin que tengas que introducirlos.
+  pt: |
+    Um relógio ou um anel inteligente mostra hoje dezenas de números sobre a tua saúde. Alguns são preciosos, outros muito menos fiáveis do que parecem. Vamos fazer a triagem, medição a medição.
+
+    ## O que é bastante fiável
+
+    **Os passos.** Para acompanhar uma tendência de atividade, o pedómetro de um relógio ou de um telemóvel faz bem o trabalho. Há diferenças, mas mantêm-se constantes de um dia para o outro no mesmo aparelho.
+
+    **A frequência cardíaca, sobretudo em repouso.** Um estudo da Universidade de Stanford publicado em 2017 no *Journal of Personalized Medicine* testou sete aparelhos de pulso. Para a frequência cardíaca, a maioria apresentava um erro mediano inferior a 5 % em condições de laboratório. A precisão baixa durante esforços intensos ou movimentos de braço irregulares.
+
+    ## O que é pouco fiável
+
+    **As calorias gastas.** No mesmo estudo, **nenhum aparelho** estimava o gasto energético de forma aceitável: os erros medianos iam de cerca de 27 % a 93 % consoante os modelos. Moral da história: não comas «em função» das calorias mostradas pelo teu relógio.
+
+    **As fases do sono.** A duração total do sono é bastante bem estimada. A divisão em sono leve, profundo e REM é, pelo contrário, muito menos precisa do que um exame em laboratório.
+
+    ## O caso dos alertas cardíacos
+
+    É aqui que os relógios mostraram o seu interesse mais concreto. O *Apple Heart Study*, publicado em 2019 no *New England Journal of Medicine*, incluiu **mais de 400 000 participantes**. Apenas cerca de 0,5 % receberam uma notificação de pulso irregular. Entre os que depois usaram um adesivo de ECG de controlo, foi confirmada uma fibrilhação auricular em cerca de um terço.
+
+    Retenhamos duas coisas:
+
+    - estes alertas podem **detetar perturbações do ritmo** que passaram despercebidas;
+    - um alerta **não é um diagnóstico**: só uma consulta permite concluir.
+
+    As funções de eletrocardiograma integradas em certos relógios obtiveram autorizações das autoridades de saúde para detetar a fibrilhação auricular. Continuam a ser uma ferramenta de alerta, não um substituto do ECG feito por um médico.
+
+    ## O oxigénio no sangue (SpO2)
+
+    As medições de oxigénio no pulso são funções de **bem-estar**. Não substituem um oxímetro médico, e um número isolado, baixo ou normal, nunca deve tranquilizar ou preocupar por si só.
+
+    ## Usar bem o teu dispositivo inteligente
+
+    1. **Olha para as tendências** ao longo de várias semanas em vez dos números do dia.
+    2. **Mantém o mesmo aparelho**, usado da mesma forma, para comparar o que é comparável.
+    3. **Desconfia das pontuações próprias** (idade cardíaca, nível de energia): raramente são validadas de forma independente.
+    4. **Consulta um médico em caso de sintoma**, mesmo que o teu relógio mostre valores normais.
+
+    Bem usados, estes aparelhos são ferramentas de motivação formidáveis. O Omeo liga-se ao Health Connect e ao Apple Saúde para recolher os teus passos e a tua atividade, sem que tenhas de os introduzir.
+  ar: |
+    تعرض الساعة أو الخاتم الذكي اليوم عشرات الأرقام عن صحتك. بعضها ثمين، وبعضها أقل موثوقية بكثير مما يبدو. لنفرز الأمر، قياساً بقياس.
+
+    ## ما هو موثوق إلى حد ما
+
+    **الخطوات.** لمتابعة اتجاه النشاط، يؤدي عدّاد الخطوات في الساعة أو الهاتف المهمة جيداً. توجد فروقات، لكنها تبقى ثابتة من يوم لآخر بالنسبة للجهاز نفسه.
+
+    **معدل ضربات القلب، خاصة أثناء الراحة.** اختبرت دراسة لجامعة ستانفورد نُشرت عام 2017 في *Journal of Personalized Medicine* سبعة أجهزة تُرتدى على المعصم. وبالنسبة لمعدل ضربات القلب، أظهر معظمها خطأً وسيطاً أقل من 5 % في ظروف المختبر. وتنخفض الدقة أثناء المجهود الشديد أو حركات الذراع غير المنتظمة.
+
+    ## ما هو قليل الموثوقية
+
+    **السعرات المحروقة.** في الدراسة نفسها، **لم يقدّر أي جهاز** استهلاك الطاقة بشكل مقبول: تراوحت الأخطاء الوسيطة بين نحو 27 % و93 % حسب الطرازات. العبرة: لا تأكل «بناءً على» السعرات التي تعرضها ساعتك.
+
+    **مراحل النوم.** المدة الإجمالية للنوم مقدَّرة بشكل جيد إلى حد ما. أما تقسيمها إلى نوم خفيف وعميق ونوم حركة العين السريعة فهو أقل دقة بكثير من فحص في المختبر.
+
+    ## حالة التنبيهات القلبية
+
+    هنا أظهرت الساعات فائدتها الأكثر واقعية. شملت *Apple Heart Study*، المنشورة عام 2019 في *New England Journal of Medicine*، **أكثر من 400 000 مشارك**. ولم يتلقَّ إلا نحو 0.5 % منهم إشعاراً بنبض غير منتظم. ومن بين الذين ارتدوا بعد ذلك لصقة تخطيط قلب للتحقق، تأكد الرجفان الأذيني لدى نحو الثلث.
+
+    لنحتفظ بأمرين:
+
+    - هذه التنبيهات قد **ترصد اضطرابات في النظم** مرّت دون أن يُلاحظها أحد؛
+    - التنبيه **ليس تشخيصاً**: وحدها الاستشارة الطبية تسمح بالحسم.
+
+    حصلت وظائف تخطيط القلب المدمجة في بعض الساعات على موافقات من السلطات الصحية لرصد الرجفان الأذيني. لكنها تبقى أداة تنبيه، لا بديلاً عن تخطيط القلب الذي يجريه الطبيب.
+
+    ## الأكسجين في الدم (SpO2)
+
+    قياسات الأكسجين على المعصم هي وظائف **للعافية**. لا تحل محل مقياس التأكسج الطبي، ولا ينبغي لرقم منفرد، منخفضاً كان أو طبيعياً، أن يطمئنك أو يقلقك وحده.
+
+    ## أحسِن استخدام جهازك الذكي
+
+    1. **راقب الاتجاهات** على مدى عدة أسابيع بدلاً من أرقام اليوم.
+    2. **احتفظ بالجهاز نفسه**، مرتدياً إياه بالطريقة نفسها، لتقارن ما يمكن مقارنته.
+    3. **احذر من الدرجات الخاصة بالشركات** (عمر القلب، مستوى الطاقة): نادراً ما يُتحقق منها بشكل مستقل.
+    4. **استشر الطبيب عند ظهور أعراض**، حتى لو عرضت ساعتك قيماً طبيعية.
+
+    إذا أُحسن استخدامها، تكون هذه الأجهزة أدوات تحفيز رائعة. يتصل Omeo بـ Health Connect وApple Santé لجلب خطواتك ونشاطك، دون أن تضطر إلى إدخالها.
+  zh: |
+    如今，一块智能手表或一枚智能戒指能显示几十个关于你健康的数字。有些很有价值，有些则远没有看上去那么可靠。我们来逐项梳理。
+
+    ## 比较可靠的
+
+    **步数。**要追踪活动趋势，手表或手机的计步器完全够用。误差确实存在，但对同一台设备来说，每天的误差是稳定的。
+
+    **心率，尤其是静息心率。**斯坦福大学 2017 年发表在 *Journal of Personalized Medicine* 上的一项研究测试了七款腕戴设备。在实验室条件下，大多数设备的心率中位误差低于 5%。在高强度运动或手臂动作不规律时，准确度会下降。
+
+    ## 不太可靠的
+
+    **消耗的卡路里。**在同一项研究中，**没有一款设备**能以可接受的准确度估算能量消耗：不同型号的中位误差约为 27% 到 93%。结论：别“根据”手表显示的卡路里来决定吃多少。
+
+    **睡眠阶段。**总睡眠时长的估算相当准确。但浅睡、深睡和快速眼动睡眠的划分，远不如实验室检查精确。
+
+    ## 心脏提醒的情况
+
+    这正是手表展现出最实际价值的地方。2019 年发表在 *New England Journal of Medicine* 上的 *Apple Heart Study* 纳入了**超过 40 万名参与者**。只有约 0.5% 的人收到了脉搏不规则的通知。在随后佩戴心电图贴片进行检查的人中，约三分之一被确诊为心房颤动。
+
+    记住两点：
+
+    - 这些提醒可以**发现此前未被察觉的心律失常**；
+    - 提醒**不等于诊断**：只有就医才能下结论。
+
+    一些手表内置的心电图功能已获得卫生监管机构批准，可用于检测心房颤动。但它们仍只是提醒工具，不能代替医生做的心电图。
+
+    ## 血氧（SpO2）
+
+    手腕上的血氧测量属于**健康保健**功能。它们不能代替医用血氧仪，单独一个数字，无论偏低还是正常，都不应单凭它就让你放心或担心。
+
+    ## 用好你的智能设备
+
+    1. **看几周的趋势**，而不是当天的数字。
+    2. **始终使用同一台设备**，用同样的方式佩戴，才能进行有意义的比较。
+    3. **警惕厂商自创的评分**（心脏年龄、能量水平）：它们很少经过独立验证。
+    4. **有症状就就医**，即使手表显示数值正常。
+
+    用得好，这些设备是很棒的激励工具。Omeo 可以连接 Health Connect 和 Apple 健康，自动获取你的步数和活动数据，无需手动输入。
+  ja: |
+    いまやスマートウォッチやスマートリングは、健康に関する何十もの数字を表示します。貴重なものもあれば、見た目ほど信頼できないものもあります。測定ごとに整理してみましょう。
+
+    ## わりと信頼できるもの
+
+    **歩数。** 活動量の傾向を追うなら、時計やスマートフォンの歩数計で十分です。誤差はありますが、同じ機器なら日によってほぼ一定です。
+
+    **心拍数、とくに安静時。** 2017年に *Journal of Personalized Medicine* に掲載されたスタンフォード大学の研究では、手首に着ける7つの機器をテストしました。心拍数については、実験室条件でほとんどの機器の誤差の中央値が5%未満でした。激しい運動中や、腕の動きが不規則なときには精度が下がります。
+
+    ## あまり信頼できないもの
+
+    **消費カロリー。** 同じ研究で、エネルギー消費量を許容できる精度で推定できた機器は**ひとつもありませんでした**。誤差の中央値は、機種によって約27%から93%でした。教訓：時計に表示されたカロリーに「合わせて」食べるのはやめましょう。
+
+    **睡眠段階。** 総睡眠時間はかなりよく推定されます。一方、浅い睡眠、深い睡眠、レム睡眠への分類は、実験室での検査よりはるかに精度が低くなります。
+
+    ## 心臓のアラートについて
+
+    時計がもっとも具体的に価値を示したのはこの分野です。2019年に *New England Journal of Medicine* に掲載された *Apple Heart Study* には、**40万人以上の参加者**が含まれていました。不規則な脈拍の通知を受けたのは約0.5%だけでした。そのうち確認用の心電図パッチを装着した人では、約3分の1で心房細動が確認されました。
+
+    覚えておきたいことは2つです。
+
+    - これらのアラートは、見過ごされていた**リズムの異常を見つける**ことがあります。
+    - アラートは**診断ではありません**。結論を出せるのは診察だけです。
+
+    一部の時計に搭載された心電図機能は、心房細動の検出について保健当局の認可を受けています。それでも、医師が行う心電図の代わりではなく、あくまでアラートのための道具です。
+
+    ## 血中酸素（SpO2）
+
+    手首での酸素測定は**ウェルネス**機能です。医療用のパルスオキシメーターの代わりにはならず、低くても正常でも、1回の数字だけで安心したり心配したりしてはいけません。
+
+    ## ウェアラブル端末を上手に使うには
+
+    1. その日の数字より、数週間にわたる**傾向を見ましょう**。
+    2. 比較できるものを比べるために、**同じ機器を、同じ着け方で**使い続けましょう。
+    3. **独自のスコア**（心臓年齢、エネルギーレベル）には注意しましょう。独立した検証を受けていることはまれです。
+    4. 時計が正常な値を示していても、**症状があれば受診しましょう**。
+
+    上手に使えば、これらの機器はやる気を高めるすばらしい道具になります。Omeo は Health Connect や Apple ヘルスケアと連携し、あなたが入力しなくても歩数や活動量を取り込みます。
+  de: |
+    Eine Smartwatch oder ein smarter Ring zeigt heute Dutzende Zahlen zu deiner Gesundheit an. Manche sind wertvoll, andere viel weniger zuverlässig, als sie aussehen. Sortieren wir aus, Messung für Messung.
+
+    ## Was eher zuverlässig ist
+
+    **Die Schritte.** Um einen Aktivitätstrend zu verfolgen, erledigt der Schrittzähler einer Uhr oder eines Handys seine Arbeit gut. Abweichungen gibt es, aber sie bleiben bei ein und demselben Gerät von Tag zu Tag konstant.
+
+    **Die Herzfrequenz, vor allem in Ruhe.** Eine 2017 im *Journal of Personalized Medicine* veröffentlichte Studie der Stanford University testete sieben Geräte am Handgelenk. Bei der Herzfrequenz zeigten die meisten unter Laborbedingungen einen medianen Fehler von unter 5 %. Die Genauigkeit sinkt bei intensiver Belastung oder unregelmäßigen Armbewegungen.
+
+    ## Was wenig zuverlässig ist
+
+    **Der Kalorienverbrauch.** In derselben Studie schätzte **kein Gerät** den Energieverbrauch in akzeptabler Weise: Die medianen Fehler lagen je nach Modell zwischen etwa 27 % und 93 %. Die Moral: Iss nicht „entsprechend“ den Kalorien, die deine Uhr anzeigt.
+
+    **Die Schlafphasen.** Die Gesamtschlafdauer wird recht gut geschätzt. Die Aufteilung in leichten, tiefen und REM-Schlaf ist dagegen viel ungenauer als eine Untersuchung im Schlaflabor.
+
+    ## Der Fall der Herzwarnungen
+
+    Hier haben die Uhren ihren konkretesten Nutzen gezeigt. Die *Apple Heart Study*, 2019 im *New England Journal of Medicine* veröffentlicht, umfasste **mehr als 400.000 Teilnehmende**. Nur etwa 0,5 % erhielten eine Benachrichtigung über einen unregelmäßigen Puls. Bei denjenigen, die anschließend ein EKG-Kontrollpflaster trugen, wurde bei etwa einem Drittel Vorhofflimmern bestätigt.
+
+    Zwei Dinge halten wir fest:
+
+    - diese Warnungen können **Herzrhythmusstörungen erkennen**, die unbemerkt geblieben sind;
+    - eine Warnung ist **keine Diagnose**: Nur ein Arztbesuch bringt Gewissheit.
+
+    Die in manche Uhren integrierten EKG-Funktionen haben Zulassungen der Gesundheitsbehörden zur Erkennung von Vorhofflimmern erhalten. Sie bleiben ein Warninstrument, kein Ersatz für das vom Arzt durchgeführte EKG.
+
+    ## Der Sauerstoff im Blut (SpO2)
+
+    Sauerstoffmessungen am Handgelenk sind **Wellness**-Funktionen. Sie ersetzen kein medizinisches Pulsoximeter, und ein einzelner Wert, ob niedrig oder normal, sollte für sich allein nie beruhigen oder beunruhigen.
+
+    ## Dein Wearable richtig nutzen
+
+    1. **Schau auf die Trends** über mehrere Wochen statt auf die Tageswerte.
+    2. **Bleib beim selben Gerät**, auf dieselbe Weise getragen, um Vergleichbares zu vergleichen.
+    3. **Sei skeptisch bei hauseigenen Scores** (Herzalter, Energielevel): Sie sind selten unabhängig validiert.
+    4. **Geh bei Symptomen zum Arzt**, auch wenn deine Uhr normale Werte anzeigt.
+
+    Richtig genutzt sind diese Geräte großartige Motivationshilfen. Omeo verbindet sich mit Health Connect und Apple Health, um deine Schritte und deine Aktivität abzurufen, ohne dass du sie eingeben musst.

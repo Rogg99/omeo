@@ -25,7 +25,7 @@ from django.db import transaction
 from django.utils import timezone
 
 from apps.blog.models import Article, Pillar, Quote, Source
-from apps.core.i18n import fill_missing_locales
+from apps.core.i18n import LOCALES, fill_missing_locales, with_missing_locales
 from apps.core.models import ContentStatus
 
 DEFAULT_FOLDER: Final = Path(settings.BASE_DIR) / "seeds" / "blog"
@@ -77,10 +77,17 @@ class Command(BaseCommand):
         files = sorted((folder / "articles").glob("*.yaml"))
         latest = last_publication_slot(timezone.localtime())
         created = 0
+        slug_owner: dict[str, str] = {}
         for index, path in enumerate(files):
             data = _yaml(path)
             _check_article(path.name, data, sources)
-            if Article.objects.filter(slug__fr=data["slug"]["fr"]).exists():
+            # L'API retrouve un article par son slug dans n'importe quelle langue : il ne doit désigner qu'un article.
+            for slug in set(data["slug"].values()):
+                if slug_owner.setdefault(slug, path.name) != path.name:
+                    raise CommandError(f"{path.name} : slug « {slug} » déjà pris par {slug_owner[slug]}")
+            existing = Article.objects.filter(slug__fr=data["slug"]["fr"]).first()
+            if existing is not None:
+                self._complete_locales(existing, data)
                 continue
             pillar = pillars.get(data["pillar"])
             if pillar is None:
@@ -120,6 +127,29 @@ class Command(BaseCommand):
             )
             out[key] = source
         return out
+
+    def _complete_locales(self, article: Article, data: dict[str, Any]) -> None:
+        """Article déjà en base : ajoute les langues absentes, sans remplacer un texte existant."""
+        fill_missing_locales(article, {field: data[field] for field in I18N_FIELDS})
+        changed: list[str] = []
+        key_points = dict(article.key_points or {})
+        for locale, points in (data.get("key_points") or {}).items():
+            if locale in LOCALES and points and not key_points.get(locale):
+                key_points[locale] = points
+                changed.append("key_points")
+        faq = [dict(item) for item in article.faq or []]
+        for item, seed in zip(faq, data.get("faq") or [], strict=False):
+            for part in ("question", "answer"):
+                merged = with_missing_locales(item.get(part), seed.get(part))
+                if merged is not None:
+                    item[part] = merged
+                    changed.append("faq")
+        if changed:
+            article.key_points, article.faq = key_points, faq
+            article.save(update_fields=[*dict.fromkeys(changed), "updated_at"])
+        quotes = list(article.quotes.order_by("order"))
+        for quote, seed in zip(quotes, data.get("quotes") or [], strict=False):
+            fill_missing_locales(quote, {"text": seed["text"]})
 
     def _article(self, data: dict[str, Any], *, pillar: Pillar, sources: dict[str, Source], published_at: Any) -> None:
         article = Article(

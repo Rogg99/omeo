@@ -50,7 +50,7 @@ Une feature est transverse quand plusieurs pans y participent. L'API calcule et 
 | T18 | Points, niveaux, badges, séries, récompenses | P1 | ✅ | ✅ | ✅ barème et niveaux | — | |
 | T19 | Recettes, plantes, prévention | P0/P1 | ✅ | ✅ | ✅ contenus | — | |
 | T20 | FAQ | P0 | ✅ | ✅ | ✅ | ✅ | |
-| T21 | Traductions des contenus (8 langues) | P0 | ✅ | ✅ | ✅ traduction IA proposée, relue avant publication | ✅ | contenus de base (seeds) dans les 8 langues ; les seeds complètent les langues manquantes en base sans rien écraser. Articles du blog : fr et en |
+| T21 | Traductions des contenus (8 langues) | P0 | ✅ | ✅ | ✅ traduction IA proposée, relue avant publication | ✅ | contenus de base (seeds) dans les 8 langues ; les seeds complètent les langues manquantes en base sans rien écraser. Articles du blog aussi dans les 8 langues |
 | T22 | Abonnement Plus via les stores | P0 | ✅ | ✅ | ✅ | ✅ renvoi vers les stores | |
 | T23 | Paiement sur le site (Chariow) et remboursements | P0 | ✅ | — | ✅ | ✅ | |
 | T24 | Offres, prix USD, quotas, codes promo | P0 | ✅ | ✅ affichage | ✅ | ✅ tarifs | |
@@ -132,7 +132,7 @@ Levé le 2026-12-11 : C-01. Le générateur dart-dio avec json_serializable ne s
 |---|---|---|
 | Production sans staging (nginx, `compose.prod.yml`, CD par tag `vX.Y.Z-stable`, `my-omeo.app`) : plan dans [deploiement-prod.md](../technique/deploiement-prod.md), VPS audité, prérequis serveur à faire | API, Admin, Web | ⏳ |
 | Secrets (Chariow, stores, OpenRouter, email) | API | ⏳ |
-| Traductions es, pt, ar, zh, ja, de : interface ✅ et contenus de base ✅ ; restent la relecture par des locuteurs natifs et les articles du blog (fr, en) | tous | 🔎 |
+| Traductions es, pt, ar, zh, ja, de : interface ✅, contenus de base ✅, articles du blog ✅ ; reste la relecture par des locuteurs natifs | tous | 🔎 |
 | Épinglage TLS ✅, fiche Google Play prête (`playstore/`), publication Play Store | Mobile | ⏳ |
 | CI admin | Admin | ✅ |
 

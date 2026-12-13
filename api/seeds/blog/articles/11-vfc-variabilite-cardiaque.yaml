@@ -1,57 +1,167 @@
 pillar: cardio
 author_name: Omeo
-sources: [taskforce-hrv-1996, shaffer-2017]
+sources:
+- taskforce-hrv-1996
+- shaffer-2017
 slug:
   fr: vfc-variabilite-frequence-cardiaque
   en: heart-rate-variability-hrv-explained
+  es: vfc-variabilidad-frecuencia-cardiaca
+  pt: vfc-variabilidade-frequencia-cardiaca
+  ar: heart-rate-variability-hrv-explained
+  zh: heart-rate-variability-hrv-explained
+  ja: heart-rate-variability-hrv-explained
+  de: hrv-herzfrequenzvariabilitaet
 title:
-  fr: "VFC : l'indicateur de forme que ta montre mesure déjà"
-  en: "HRV: the fitness metric your watch already measures"
+  fr: 'VFC : l''indicateur de forme que ta montre mesure déjà'
+  en: 'HRV: the fitness metric your watch already measures'
+  es: 'VFC: el indicador de forma que tu reloj ya mide'
+  pt: 'VFC: o indicador de forma que o teu relógio já mede'
+  ar: 'تقلب معدل ضربات القلب: مؤشر اللياقة الذي تقيسه ساعتك أصلاً'
+  zh: HRV：你的手表早已在测量的状态指标
+  ja: HRV：あなたの時計がすでに測っているコンディション指標
+  de: 'HRV: der Fitnessindikator, den deine Uhr schon misst'
 excerpt:
   fr: La variabilité de la fréquence cardiaque reflète la façon dont ton corps récupère et encaisse le stress. Comment la lire, et surtout comment ne pas la surinterpréter.
   en: Heart rate variability reflects how your body recovers and copes with stress. How to read it and, above all, how not to over-interpret it.
+  es: La variabilidad de la frecuencia cardíaca refleja cómo se recupera tu cuerpo y cómo encaja el estrés. Cómo leerla, y sobre todo cómo no sobreinterpretarla.
+  pt: A variabilidade da frequência cardíaca reflete a forma como o teu corpo recupera e aguenta o stress. Como a ler e, sobretudo, como não a sobreinterpretar.
+  ar: يعكس تقلب معدل ضربات القلب طريقة تعافي جسمك وتحمّله للتوتر. كيف تقرؤه، والأهم من ذلك كيف لا تبالغ في تفسيره.
+  zh: 心率变异性反映了你的身体如何恢复、如何承受压力。如何解读它，尤其是如何避免过度解读。
+  ja: 心拍変動は、体がどのように回復し、ストレスを受け止めているかを映し出します。その読み方と、何より読みすぎないためのコツを紹介します。
+  de: Die Herzfrequenzvariabilität zeigt, wie sich dein Körper erholt und Stress verkraftet. Wie du sie liest und vor allem, wie du sie nicht überinterpretierst.
 seo_title:
-  fr: "VFC (variabilité cardiaque) : définition et interprétation"
-  en: "Heart rate variability (HRV): what it means and how to read it"
+  fr: 'VFC (variabilité cardiaque) : définition et interprétation'
+  en: 'Heart rate variability (HRV): what it means and how to read it'
+  es: 'VFC (variabilidad cardíaca): definición e interpretación'
+  pt: 'VFC (variabilidade cardíaca): definição e interpretação'
+  ar: 'تقلب معدل ضربات القلب (HRV): التعريف والتفسير'
+  zh: HRV（心率变异性）：定义与解读
+  ja: HRV（心拍変動）：定義と読み解き方
+  de: 'HRV (Herzfrequenzvariabilität): Definition und Interpretation'
 seo_description:
   fr: La VFC mesure les variations entre deux battements du cœur. Ce qu'elle indique sur la récupération et le stress, ce qui la fait varier, et comment suivre la tienne.
   en: HRV measures the variation between heartbeats. What it says about recovery and stress, what affects it, and how to track yours.
+  es: La VFC mide las variaciones entre dos latidos del corazón. Lo que indica sobre la recuperación y el estrés, qué la hace variar, y cómo seguir la tuya.
+  pt: A VFC mede as variações entre dois batimentos do coração. O que indica sobre a recuperação e o stress, o que a faz variar, e como acompanhar a tua.
+  ar: يقيس تقلب معدل ضربات القلب الفروقات بين نبضتين. ما يدل عليه بشأن التعافي والتوتر، وما يجعله يتغير، وكيف تتابع تقلب قلبك.
+  zh: HRV 衡量的是两次心跳之间的间隔变化。它能说明恢复和压力的哪些情况，哪些因素会让它变化，以及如何跟踪你自己的 HRV。
+  ja: HRVは心拍と心拍の間隔の変動を測ります。回復やストレスについて何を示すのか、何によって変動するのか、そして自分のHRVの追い方を解説します。
+  de: Die HRV misst die Schwankungen zwischen zwei Herzschlägen. Was sie über Erholung und Stress verrät, was sie schwanken lässt und wie du deine eigene verfolgst.
 keyword:
   fr: variabilité de la fréquence cardiaque
   en: heart rate variability
+  es: variabilidad de la frecuencia cardíaca
+  pt: variabilidade da frequência cardíaca
+  ar: تقلب معدل ضربات القلب
+  zh: 心率变异性
+  ja: 心拍変動
+  de: Herzfrequenzvariabilität
 cover_alt:
   fr: Montre connectée affichant une courbe de fréquence cardiaque
   en: Smartwatch showing a heart rate curve
+  es: Reloj inteligente que muestra una curva de frecuencia cardíaca
+  pt: Relógio inteligente a mostrar uma curva de frequência cardíaca
+  ar: ساعة ذكية تعرض منحنى لمعدل ضربات القلب
+  zh: 智能手表上显示着一条心率曲线
+  ja: 心拍数のグラフを表示するスマートウォッチ
+  de: Smartwatch zeigt eine Herzfrequenzkurve an
 key_points:
   fr:
-    - Un cœur en bonne santé ne bat pas comme un métronome : l'intervalle entre deux battements varie.
-    - Une VFC plus élevée que ta moyenne signale en général une bonne récupération.
-    - Compare-toi à toi-même, jamais aux autres : les valeurs varient énormément d'une personne à l'autre.
-    - Mauvais sommeil, alcool, maladie et stress font baisser la VFC.
+  - 'Un cœur en bonne santé ne bat pas comme un métronome : l''intervalle entre deux battements varie.'
+  - Une VFC plus élevée que ta moyenne signale en général une bonne récupération.
+  - 'Compare-toi à toi-même, jamais aux autres : les valeurs varient énormément d''une personne à l''autre.'
+  - Mauvais sommeil, alcool, maladie et stress font baisser la VFC.
   en:
-    - A healthy heart does not beat like a metronome; the interval between beats varies.
-    - HRV above your own average usually signals good recovery.
-    - Compare yourself to yourself, never to others; values vary hugely between people.
-    - Poor sleep, alcohol, illness and stress lower HRV.
+  - A healthy heart does not beat like a metronome; the interval between beats varies.
+  - HRV above your own average usually signals good recovery.
+  - Compare yourself to yourself, never to others; values vary hugely between people.
+  - Poor sleep, alcohol, illness and stress lower HRV.
+  es:
+  - 'Un corazón sano no late como un metrónomo: el intervalo entre dos latidos varía.'
+  - Una VFC más alta que tu media suele indicar una buena recuperación.
+  - 'Compárate contigo mismo/a, nunca con los demás: los valores varían enormemente de una persona a otra.'
+  - El mal sueño, el alcohol, la enfermedad y el estrés hacen bajar la VFC.
+  pt:
+  - 'Um coração saudável não bate como um metrónomo: o intervalo entre dois batimentos varia.'
+  - Uma VFC mais elevada do que a tua média sinaliza em geral uma boa recuperação.
+  - 'Compara-te contigo próprio, nunca com os outros: os valores variam enormemente de uma pessoa para outra.'
+  - Sono fraco, álcool, doença e stress fazem baixar a VFC.
+  ar:
+  - 'القلب السليم لا ينبض مثل الميترونوم: الفاصل بين نبضتين يتغير.'
+  - التقلب الأعلى من متوسطك يدل عموماً على تعافٍ جيد.
+  - 'قارن نفسك بنفسك، وليس بالآخرين أبداً: القيم تختلف اختلافاً هائلاً من شخص لآخر.'
+  - النوم السيئ والكحول والمرض والتوتر تخفّض التقلب.
+  zh:
+  - 健康的心脏不像节拍器那样跳动：两次心跳之间的间隔是变化的。
+  - HRV 高于你的平均值，通常说明恢复良好。
+  - 只和自己比，永远不要和别人比：不同人之间的数值差异巨大。
+  - 睡眠差、饮酒、生病和压力都会让 HRV 下降。
+  ja:
+  - 健康な心臓はメトロノームのようには打ちません。心拍と心拍の間隔は変動しています。
+  - HRVがふだんの平均より高いときは、たいてい回復が順調なサインです。
+  - 比べるのは自分自身とだけ。他人とは比べないでください。値は人によって大きく異なります。
+  - 睡眠不足、アルコール、病気、ストレスはHRVを下げます。
+  de:
+  - 'Ein gesundes Herz schlägt nicht wie ein Metronom: Der Abstand zwischen zwei Schlägen schwankt.'
+  - Eine HRV über deinem Durchschnitt signalisiert in der Regel eine gute Erholung.
+  - 'Vergleich dich mit dir selbst, nie mit anderen: Die Werte sind von Mensch zu Mensch enorm unterschiedlich.'
+  - Schlechter Schlaf, Alkohol, Krankheit und Stress senken die HRV.
 faq:
-  - question:
-      fr: Quelle est une bonne VFC ?
-      en: What is a good HRV?
-    answer:
-      fr: Il n'existe pas de valeur idéale universelle. Elle dépend de l'âge, de la génétique, de la forme et de l'appareil de mesure. Ce qui compte, c'est ta tendance par rapport à ta propre moyenne.
-      en: There is no universal ideal value. It depends on age, genetics, fitness and the measuring device. What matters is your trend relative to your own average.
-  - question:
-      fr: Quand mesurer la VFC ?
-      en: When should I measure HRV?
-    answer:
-      fr: Dans des conditions toujours identiques, idéalement pendant la nuit ou au réveil, avant de te lever. La plupart des montres le font automatiquement pendant le sommeil.
-      en: Always in the same conditions, ideally overnight or on waking, before getting up. Most watches do this automatically during sleep.
-  - question:
-      fr: Une VFC basse est-elle grave ?
-      en: Is low HRV serious?
-    answer:
-      fr: Une baisse ponctuelle est normale après un effort, une soirée arrosée ou une mauvaise nuit. Une baisse durable accompagnée de symptômes (fatigue, palpitations, essoufflement) mérite d'en parler à un médecin.
-      en: A one-off drop is normal after hard exercise, a night of drinking or poor sleep. A lasting drop with symptoms (fatigue, palpitations, breathlessness) is worth discussing with a doctor.
+- question:
+    fr: Quelle est une bonne VFC ?
+    en: What is a good HRV?
+    es: ¿Cuál es una buena VFC?
+    pt: O que é uma boa VFC?
+    ar: ما هو التقلب الجيد؟
+    zh: 多少 HRV 算好？
+    ja: よいHRVとはどのくらいですか？
+    de: Was ist eine gute HRV?
+  answer:
+    fr: Il n'existe pas de valeur idéale universelle. Elle dépend de l'âge, de la génétique, de la forme et de l'appareil de mesure. Ce qui compte, c'est ta tendance par rapport à ta propre moyenne.
+    en: There is no universal ideal value. It depends on age, genetics, fitness and the measuring device. What matters is your trend relative to your own average.
+    es: No existe un valor ideal universal. Depende de la edad, la genética, la forma física y el aparato de medición. Lo que importa es tu tendencia respecto a tu propia media.
+    pt: Não existe um valor ideal universal. Depende da idade, da genética, da forma física e do aparelho de medição. O que conta é a tua tendência em relação à tua própria média.
+    ar: لا توجد قيمة مثالية شاملة. فهو يعتمد على العمر والوراثة واللياقة وجهاز القياس. ما يهم هو اتجاهه مقارنة بمتوسطك الخاص.
+    zh: 没有放之四海而皆准的理想值。它取决于年龄、基因、体能和测量设备。重要的是相对于你自己平均值的变化趋势。
+    ja: 誰にでも当てはまる理想値はありません。年齢、遺伝、体力、測定機器によって変わります。大切なのは、自分の平均と比べた傾向です。
+    de: Es gibt keinen universellen Idealwert. Sie hängt von Alter, Genetik, Fitness und Messgerät ab. Was zählt, ist dein Trend im Vergleich zu deinem eigenen Durchschnitt.
+- question:
+    fr: Quand mesurer la VFC ?
+    en: When should I measure HRV?
+    es: ¿Cuándo medir la VFC?
+    pt: Quando medir a VFC?
+    ar: متى يُقاس تقلب معدل ضربات القلب؟
+    zh: 什么时候测量 HRV？
+    ja: HRVはいつ測ればいいですか？
+    de: Wann sollte ich die HRV messen?
+  answer:
+    fr: Dans des conditions toujours identiques, idéalement pendant la nuit ou au réveil, avant de te lever. La plupart des montres le font automatiquement pendant le sommeil.
+    en: Always in the same conditions, ideally overnight or on waking, before getting up. Most watches do this automatically during sleep.
+    es: Siempre en condiciones idénticas, idealmente durante la noche o al despertar, antes de levantarte. La mayoría de los relojes lo hacen automáticamente durante el sueño.
+    pt: Em condições sempre idênticas, idealmente durante a noite ou ao acordar, antes de te levantares. A maioria dos relógios fá-lo automaticamente durante o sono.
+    ar: في ظروف متطابقة دائماً، ويفضّل أثناء الليل أو عند الاستيقاظ، قبل النهوض. ومعظم الساعات تفعل ذلك تلقائياً أثناء النوم.
+    zh: 始终在相同条件下，最好是在夜间或早上醒来、起床之前。大多数手表会在睡眠中自动测量。
+    ja: いつも同じ条件で、理想的には夜間か、起き上がる前の目覚めたときに。ほとんどの時計は睡眠中に自動で測定します。
+    de: Immer unter denselben Bedingungen, idealerweise nachts oder nach dem Aufwachen, bevor du aufstehst. Die meisten Uhren machen das automatisch im Schlaf.
+- question:
+    fr: Une VFC basse est-elle grave ?
+    en: Is low HRV serious?
+    es: ¿Es grave una VFC baja?
+    pt: Uma VFC baixa é grave?
+    ar: هل التقلب المنخفض خطير؟
+    zh: HRV 低严重吗？
+    ja: HRVが低いのは深刻ですか？
+    de: Ist eine niedrige HRV schlimm?
+  answer:
+    fr: Une baisse ponctuelle est normale après un effort, une soirée arrosée ou une mauvaise nuit. Une baisse durable accompagnée de symptômes (fatigue, palpitations, essoufflement) mérite d'en parler à un médecin.
+    en: A one-off drop is normal after hard exercise, a night of drinking or poor sleep. A lasting drop with symptoms (fatigue, palpitations, breathlessness) is worth discussing with a doctor.
+    es: Una bajada puntual es normal después de un esfuerzo, una noche de copas o una mala noche. Una bajada duradera acompañada de síntomas (cansancio, palpitaciones, falta de aliento) merece que hables con un médico.
+    pt: Uma descida pontual é normal depois de um esforço, de uma noite com álcool ou de uma má noite de sono. Uma descida duradoura acompanhada de sintomas (cansaço, palpitações, falta de ar) merece ser falada com um médico.
+    ar: الانخفاض العابر طبيعي بعد مجهود، أو سهرة فيها كحول، أو ليلة سيئة. أما الانخفاض المستمر المصحوب بأعراض (تعب، خفقان، ضيق تنفس) فيستحق أن تتحدث عنه مع طبيب.
+    zh: 在运动、喝酒的夜晚或睡不好之后，偶尔下降是正常的。如果持续下降并伴有症状（疲劳、心悸、气短），值得和医生谈谈。
+    ja: 運動のあと、お酒を飲んだ夜、よく眠れなかった夜のあとに一時的に下がるのは正常です。症状（疲労、動悸、息切れ）をともなって長く下がり続ける場合は、医師に相談しましょう。
+    de: Ein vorübergehender Rückgang ist nach einer Anstrengung, einem feuchtfröhlichen Abend oder einer schlechten Nacht normal. Ein anhaltender Rückgang mit Symptomen (Müdigkeit, Herzklopfen, Atemnot) ist ein Grund, mit einem Arzt zu sprechen.
 body:
   fr: |
     Tu as sans doute déjà vu passer trois lettres sur ta montre ou ton application : **VFC**, ou *HRV* en anglais. Derrière ce sigle se cache l'un des indicateurs les plus intéressants... et les plus mal compris du suivi santé.
@@ -135,3 +245,249 @@ body:
     ## What HRV is not
 
     Watch HRV is a **wellbeing indicator**, not a diagnostic tool. On its own it does not detect heart disease. If you have symptoms, your doctor remains the right reference.
+  es: |
+    Seguro que ya has visto tres letras en tu reloj o tu aplicación: **VFC**, o *HRV* en inglés. Detrás de esta sigla se esconde uno de los indicadores más interesantes... y peor entendidos del seguimiento de la salud.
+
+    ## Un corazón que varía es buena señal
+
+    Si tu corazón late a 60 pulsaciones por minuto, no late exactamente cada segundo. El intervalo entre dos latidos varía unas decenas de milisegundos: es la **variabilidad de la frecuencia cardíaca**.
+
+    Esta variación está controlada por el **sistema nervioso autónomo**:
+
+    - la rama «acelerador» (simpática), activa en caso de estrés o esfuerzo;
+    - la rama «freno» (parasimpática), activa en reposo y durante la recuperación.
+
+    Cuando el freno está bien activo, el ritmo se adapta con precisión, latido a latido: la VFC es más alta. Cuando el cuerpo está bajo presión, el ritmo se vuelve más regular: la VFC baja.
+
+    ## Una medición regulada desde hace tiempo
+
+    Los cardiólogos estudian la VFC desde hace décadas. Ya en 1996, un grupo de trabajo de la Sociedad Europea de Cardiología publicó **normas de medición e interpretación** que todavía sirven de referencia. Los relojes actuales suelen usar un indicador llamado **RMSSD**, que refleja sobre todo la actividad del «freno» parasimpático.
+
+    ## Lo que hace bajar tu VFC
+
+    - una noche corta o agitada;
+    - el **alcohol**, incluso en cantidad moderada, a menudo visible ya la noche siguiente;
+    - una infección que empieza, a veces antes de los primeros síntomas;
+    - un entrenamiento muy intenso o una falta de recuperación;
+    - el estrés psicológico.
+
+    Por el contrario, un sueño regular, una actividad física de resistencia practicada con regularidad y una buena gestión del estrés tienden a aumentarla con el tiempo.
+
+    ## Cómo usarla con inteligencia
+
+    Una revisión de 2017 sobre las normas de VFC lo subraya: los valores varían **enormemente** según la edad, el método y la persona. De ahí tres reglas:
+
+    1. **Compárate solo contigo mismo/a**, con tu media de las últimas semanas.
+    2. **Mira la tendencia**, no el valor de un solo día.
+    3. **Crúzala con cómo te sientes**: cansancio, motivación, agujetas.
+
+    Si tu VFC está claramente por debajo de tu media varios días seguidos, quizá sea el momento de aligerar el entrenamiento, dormir más o bajar el ritmo con el alcohol.
+
+    ## Lo que la VFC no es
+
+    La VFC de un reloj es un **indicador de bienestar**, no una herramienta de diagnóstico. No detecta por sí sola una enfermedad cardíaca. En caso de síntomas, la referencia correcta sigue siendo tu médico.
+  pt: |
+    Já deves ter visto três letras no teu relógio ou na tua aplicação: **VFC**, ou *HRV* em inglês. Por trás desta sigla esconde-se um dos indicadores mais interessantes... e mais mal compreendidos do acompanhamento da saúde.
+
+    ## Um coração que varia é bom sinal
+
+    Se o teu coração bate a 60 pulsações por minuto, não bate exatamente a cada segundo. O intervalo entre dois batimentos varia algumas dezenas de milissegundos: é a **variabilidade da frequência cardíaca**.
+
+    Esta variação é comandada pelo **sistema nervoso autónomo**:
+
+    - o ramo «acelerador» (simpático), ativo em caso de stress ou esforço;
+    - o ramo «travão» (parassimpático), ativo em repouso e durante a recuperação.
+
+    Quando o travão está bem ativo, o ritmo adapta-se finamente, batimento a batimento: a VFC é mais elevada. Quando o corpo está sob pressão, o ritmo torna-se mais regular: a VFC baixa.
+
+    ## Uma medição enquadrada há muito tempo
+
+    Os cardiologistas estudam a VFC há décadas. Já em 1996, um grupo de trabalho da Sociedade Europeia de Cardiologia publicou **normas de medição e interpretação** que ainda servem de referência. Os relógios atuais usam na maioria das vezes um indicador chamado **RMSSD**, que reflete sobretudo a atividade do «travão» parassimpático.
+
+    ## O que faz baixar a tua VFC
+
+    - uma noite curta ou agitada;
+    - o **álcool**, mesmo em quantidade moderada, muitas vezes visível logo na noite seguinte;
+    - uma infeção a começar, por vezes antes dos primeiros sintomas;
+    - um treino muito intenso ou falta de recuperação;
+    - o stress psicológico.
+
+    Pelo contrário, um sono regular, uma atividade física de resistência praticada regularmente e uma boa gestão do stress tendem a aumentá-la com o tempo.
+
+    ## Como a usar de forma inteligente
+
+    Uma revisão de 2017 sobre as normas de VFC sublinha-o: os valores variam **enormemente** consoante a idade, o método e a pessoa. Daí três regras:
+
+    1. **Compara-te apenas contigo próprio**, com a tua média das últimas semanas.
+    2. **Olha para a tendência**, não para o valor de um só dia.
+    3. **Cruza com o que sentes**: cansaço, motivação, dores musculares.
+
+    Se a tua VFC estiver claramente abaixo da tua média vários dias seguidos, talvez seja o momento de aliviar o treino, dormir mais ou abrandar no álcool.
+
+    ## O que a VFC não é
+
+    A VFC de um relógio é um **indicador de bem-estar**, não uma ferramenta de diagnóstico. Não deteta por si só uma doença cardíaca. Em caso de sintomas, a referência certa continua a ser o teu médico.
+  ar: |
+    لا شك أنك رأيت هذا الاختصار على ساعتك أو تطبيقك: **تقلب معدل ضربات القلب**، أو *HRV* بالإنجليزية. خلف هذا الاسم يختبئ أحد أكثر مؤشرات متابعة الصحة إثارة للاهتمام... وأكثرها سوء فهم.
+
+    ## القلب المتقلب علامة جيدة
+
+    إذا كان قلبك ينبض 60 نبضة في الدقيقة، فهو لا ينبض بالضبط كل ثانية. يتغير الفاصل بين نبضتين ببضع عشرات من الأجزاء من الثانية: هذا هو **تقلب معدل ضربات القلب**.
+
+    يتحكم في هذا التغير **الجهاز العصبي الذاتي**:
+
+    - فرع «دواسة الوقود» (الودي)، النشط في حالات التوتر أو المجهود؛
+    - فرع «المكابح» (اللاودي)، النشط أثناء الراحة والتعافي.
+
+    حين تكون المكابح نشطة جيداً، يتكيف النظم بدقة، نبضة بنبضة: فيكون التقلب أعلى. وحين يكون الجسم تحت الضغط، يصبح النظم أكثر انتظاماً: فينخفض التقلب.
+
+    ## قياس مؤطَّر منذ زمن طويل
+
+    يدرس أطباء القلب تقلب معدل ضربات القلب منذ عقود. ففي عام 1996، نشرت مجموعة عمل تابعة للجمعية الأوروبية لأمراض القلب **معايير للقياس والتفسير** لا تزال مرجعاً حتى اليوم. وتستخدم الساعات الحالية في الغالب مؤشراً يُسمى **RMSSD**، يعكس أساساً نشاط «المكابح» اللاودية.
+
+    ## ما الذي يخفّض تقلب قلبك
+
+    - ليلة قصيرة أو مضطربة؛
+    - **الكحول**، حتى بكميات معتدلة، وغالباً ما يظهر أثره منذ الليلة التالية؛
+    - عدوى في بدايتها، أحياناً قبل ظهور الأعراض الأولى؛
+    - تدريب شديد جداً أو نقص في التعافي؛
+    - التوتر النفسي.
+
+    في المقابل، يميل النوم المنتظم، ونشاط التحمّل الممارَس بانتظام، والإدارة الجيدة للتوتر إلى رفعه مع الوقت.
+
+    ## كيف تستخدمه بذكاء
+
+    تؤكد مراجعة نُشرت عام 2017 حول معايير تقلب معدل ضربات القلب أن القيم تختلف **اختلافاً هائلاً** حسب العمر والطريقة والشخص. ومن هنا ثلاث قواعد:
+
+    1. **قارن نفسك بنفسك فقط**، بمتوسطك في الأسابيع الأخيرة.
+    2. **انظر إلى الاتجاه**، لا إلى قيمة يوم واحد.
+    3. **قاطِعه مع إحساسك**: التعب، والحماس، وآلام العضلات.
+
+    إذا كان تقلب قلبك أقل بوضوح من متوسطك عدة أيام متتالية، فربما حان الوقت لتخفيف التدريب، أو النوم أكثر، أو التقليل من الكحول.
+
+    ## ما ليس عليه تقلب معدل ضربات القلب
+
+    التقلب الذي تقيسه الساعة **مؤشر للعافية**، لا أداة تشخيص. ولا يكشف وحده عن مرض قلبي. وفي حال ظهور أعراض، يبقى طبيبك هو المرجع الصحيح.
+  zh: |
+    你可能已经在手表或应用上见过三个字母：**HRV**（heart rate variability）。在这个缩写背后，是健康追踪中最有意思……也最容易被误解的指标之一。
+
+    ## 心跳有变化，是好兆头
+
+    如果你的心率是每分钟 60 次，它并不是精确地每秒跳一次。两次心跳之间的间隔会有几十毫秒的变化：这就是**心率变异性**。
+
+    这种变化由**自主神经系统**控制：
+
+    - “油门”分支（交感神经），在压力或运动时活跃；
+    - “刹车”分支（副交感神经），在休息和恢复时活跃。
+
+    当刹车充分发挥作用时，心律会一拍一拍地精细调整：HRV 更高。当身体承受压力时，心律变得更规则：HRV 下降。
+
+    ## 一项早已有规范的测量
+
+    心脏病学家研究 HRV 已有数十年。早在 1996 年，欧洲心脏病学会的一个工作组就发布了**测量与解读标准**，至今仍被用作参考。如今的手表大多使用一种名为 **RMSSD** 的指标，它主要反映副交感“刹车”的活动。
+
+    ## 哪些因素会让 HRV 下降
+
+    - 睡得太少或睡不安稳；
+    - **酒精**，即使适量，往往当晚就能看出影响；
+    - 刚开始的感染，有时甚至在出现最初症状之前；
+    - 强度过高的训练或恢复不足；
+    - 心理压力。
+
+    相反，规律的睡眠、经常进行的耐力运动以及良好的压力管理，往往会让它随时间升高。
+
+    ## 如何聪明地利用它
+
+    2017 年一篇关于 HRV 标准的综述强调：数值因年龄、方法和个人不同而**差异巨大**。因此有三条规则：
+
+    1. **只和你自己比**，参照你最近几周的平均值。
+    2. **看趋势**，而不是某一天的数值。
+    3. **结合你的感受**：疲劳、动力、肌肉酸痛。
+
+    如果你的 HRV 连续几天明显低于平均值，也许是时候减轻训练、多睡一点或少喝点酒了。
+
+    ## HRV 不是什么
+
+    手表测得的 HRV 是一个**健康状态指标**，而不是诊断工具。它本身无法检测心脏疾病。如果出现症状，正确的求助对象仍然是你的医生。
+  ja: |
+    時計やアプリで、3文字のアルファベットを見かけたことがあるかもしれません。**HRV**（英語の *Heart Rate Variability*）、つまり心拍変動です。この略語の裏には、健康管理の中でもっとも興味深く…そしてもっとも誤解されている指標のひとつが隠れています。
+
+    ## 心拍が変動するのはよいサイン
+
+    心臓が1分間に60回打っていても、きっかり1秒ごとに打っているわけではありません。心拍と心拍の間隔は数十ミリ秒ほど変動しています。これが**心拍変動**です。
+
+    この変動をコントロールしているのは**自律神経系**です。
+
+    - 「アクセル」の役割をする交感神経は、ストレスや運動のときに働きます。
+    - 「ブレーキ」の役割をする副交感神経は、休息中や回復中に働きます。
+
+    ブレーキがよく効いているときは、リズムが1拍ごとに細かく調整され、HRVは高くなります。体がプレッシャーにさらされているときは、リズムがより一定になり、HRVは下がります。
+
+    ## 長年、基準が定められてきた測定
+
+    心臓専門医は何十年も前からHRVを研究してきました。1996年には早くも、欧州心臓病学会の作業部会が**測定と解釈の基準**を発表し、今も参照されています。現在の時計の多くは **RMSSD** と呼ばれる指標を使っており、主に副交感神経の「ブレーキ」の働きを反映しています。
+
+    ## HRVを下げるもの
+
+    - 短い夜や、眠りの浅い夜
+    - **アルコール**。適量でも、その日の夜からはっきり表れることがよくあります
+    - 始まりかけの感染症。最初の症状が出る前のこともあります
+    - 非常に強度の高いトレーニングや、回復不足
+    - 心理的なストレス
+
+    逆に、規則正しい睡眠、定期的な持久系の運動、上手なストレス管理は、時間とともにHRVを高める傾向があります。
+
+    ## 賢い使い方
+
+    HRVの基準値に関する2017年のレビューが強調しているように、値は年齢、測定方法、人によって**大きく**異なります。そこで、3つのルールです。
+
+    1. ここ数週間の自分の平均と比べ、**自分自身とだけ比較しましょう**。
+    2. 1日の値ではなく、**傾向を見ましょう**。
+    3. 疲労、やる気、筋肉痛など、**自分の感覚と照らし合わせましょう**。
+
+    HRVが数日続けて平均を大きく下回っているなら、トレーニングを軽くする、もっと眠る、お酒を控えるタイミングかもしれません。
+
+    ## HRVではないもの
+
+    時計で測るHRVは**ウェルネスの指標**であり、診断の道具ではありません。それだけで心臓病を見つけることはできません。症状があるときに頼るべきは、やはり医師です。
+  de: |
+    Du hast sicher schon diese drei Buchstaben auf deiner Uhr oder in deiner App gesehen: **HRV**, für *Heart Rate Variability*. Hinter dem Kürzel verbirgt sich einer der interessantesten... und am meisten missverstandenen Indikatoren des Gesundheitstrackings.
+
+    ## Ein Herz, das variiert, ist ein gutes Zeichen
+
+    Wenn dein Herz mit 60 Schlägen pro Minute schlägt, schlägt es nicht exakt jede Sekunde. Der Abstand zwischen zwei Schlägen schwankt um einige Dutzend Millisekunden: Das ist die **Herzfrequenzvariabilität**.
+
+    Diese Schwankung wird vom **autonomen Nervensystem** gesteuert:
+
+    - dem „Gaspedal“ (Sympathikus), aktiv bei Stress oder Anstrengung;
+    - der „Bremse“ (Parasympathikus), aktiv in Ruhe und während der Erholung.
+
+    Wenn die Bremse gut aktiv ist, passt sich der Rhythmus fein an, Schlag für Schlag: Die HRV ist höher. Steht der Körper unter Druck, wird der Rhythmus gleichmäßiger: Die HRV sinkt.
+
+    ## Eine seit Langem standardisierte Messung
+
+    Kardiologen erforschen die HRV seit Jahrzehnten. Schon 1996 veröffentlichte eine Arbeitsgruppe der Europäischen Gesellschaft für Kardiologie **Standards für Messung und Interpretation**, die noch heute als Referenz dienen. Heutige Uhren verwenden meist einen Indikator namens **RMSSD**, der vor allem die Aktivität der parasympathischen „Bremse“ widerspiegelt.
+
+    ## Was deine HRV senkt
+
+    - eine kurze oder unruhige Nacht;
+    - **Alkohol**, selbst in moderaten Mengen, oft schon in der folgenden Nacht sichtbar;
+    - eine beginnende Infektion, manchmal noch vor den ersten Symptomen;
+    - sehr intensives Training oder mangelnde Erholung;
+    - psychischer Stress.
+
+    Umgekehrt neigen regelmäßiger Schlaf, regelmäßig betriebene Ausdaueraktivität und ein guter Umgang mit Stress dazu, sie mit der Zeit zu erhöhen.
+
+    ## So nutzt du sie klug
+
+    Eine Übersichtsarbeit von 2017 zu HRV-Normwerten betont es: Die Werte variieren **enorm** je nach Alter, Methode und Person. Daraus folgen drei Regeln:
+
+    1. **Vergleich dich nur mit dir selbst**, mit deinem Durchschnitt der letzten Wochen.
+    2. **Schau auf den Trend**, nicht auf den Wert eines einzelnen Tages.
+    3. **Gleich es mit deinem Befinden ab**: Müdigkeit, Motivation, Muskelkater.
+
+    Wenn deine HRV mehrere Tage hintereinander deutlich unter deinem Durchschnitt liegt, ist vielleicht der Moment gekommen, das Training zu reduzieren, mehr zu schlafen oder beim Alkohol kürzerzutreten.
+
+    ## Was die HRV nicht ist
+
+    Die HRV einer Uhr ist ein **Wellness-Indikator**, kein Diagnoseinstrument. Sie erkennt allein keine Herzerkrankung. Bei Symptomen bleibt dein Arzt die richtige Anlaufstelle.

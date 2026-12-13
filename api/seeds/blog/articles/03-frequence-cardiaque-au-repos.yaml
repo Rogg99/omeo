@@ -1,57 +1,168 @@
 pillar: tracking
 author_name: Omeo
-sources: [zhang-2016, shcherbina-2017, who-pa-2020]
+sources:
+- zhang-2016
+- shcherbina-2017
+- who-pa-2020
 slug:
   fr: frequence-cardiaque-au-repos
   en: resting-heart-rate-explained
+  es: frecuencia-cardiaca-en-reposo
+  pt: frequencia-cardiaca-em-repouso
+  ar: resting-heart-rate-explained
+  zh: resting-heart-rate-explained
+  ja: resting-heart-rate-explained
+  de: ruhepuls
 title:
-  fr: "Fréquence cardiaque au repos : ce qu'elle dit de ta forme"
-  en: "Resting heart rate: what it says about your fitness"
+  fr: 'Fréquence cardiaque au repos : ce qu''elle dit de ta forme'
+  en: 'Resting heart rate: what it says about your fitness'
+  es: 'Frecuencia cardíaca en reposo: lo que dice de tu forma física'
+  pt: 'Frequência cardíaca em repouso: o que diz sobre a tua forma'
+  ar: 'معدل ضربات القلب أثناء الراحة: ماذا يقول عن لياقتك'
+  zh: 静息心率：它透露了你的身体状态
+  ja: 安静時心拍数：あなたの体力について教えてくれること
+  de: 'Ruhepuls: was er über deine Fitness verrät'
 excerpt:
   fr: C'est l'un des chiffres les plus simples à suivre, et l'un des plus parlants. Comment la mesurer, quelles valeurs sont normales, et pourquoi sa tendance compte plus que sa valeur.
   en: It is one of the simplest numbers to track, and one of the most telling. How to measure it, what values are normal, and why its trend matters more than its value.
+  es: Es una de las cifras más sencillas de seguir, y una de las más reveladoras. Cómo medirla, qué valores son normales, y por qué su tendencia importa más que su valor.
+  pt: É um dos números mais simples de acompanhar, e um dos mais reveladores. Como medi-la, que valores são normais, e porque é que a sua tendência conta mais do que o seu valor.
+  ar: إنه من أبسط الأرقام التي يمكن متابعتها، ومن أكثرها دلالة. كيف تقيسه، وما القيم الطبيعية، ولماذا يهم اتجاهه أكثر من قيمته.
+  zh: 这是最容易追踪的数字之一，也是最能说明问题的数字之一。如何测量、哪些数值算正常，以及为什么它的趋势比单次数值更重要。
+  ja: もっとも記録しやすく、もっとも多くを語ってくれる数字のひとつです。測り方、正常な値、そして値そのものより傾向が大切な理由を紹介します。
+  de: Er ist einer der am einfachsten zu verfolgenden Werte und einer der aussagekräftigsten. Wie du ihn misst, welche Werte normal sind und warum sein Trend mehr zählt als sein Wert.
 seo_title:
-  fr: "Fréquence cardiaque au repos : valeurs normales et interprétation"
-  en: "Resting heart rate: normal values and what they mean"
+  fr: 'Fréquence cardiaque au repos : valeurs normales et interprétation'
+  en: 'Resting heart rate: normal values and what they mean'
+  es: 'Frecuencia cardíaca en reposo: valores normales e interpretación'
+  pt: 'Frequência cardíaca em repouso: valores normais e interpretação'
+  ar: 'معدل ضربات القلب أثناء الراحة: القيم الطبيعية وتفسيرها'
+  zh: 静息心率：正常数值与解读
+  ja: 安静時心拍数：正常値とその読み解き方
+  de: 'Ruhepuls: Normalwerte und Interpretation'
 seo_description:
   fr: Fréquence cardiaque au repos normale, comment la mesurer correctement, ce qui la fait varier et ce que disent les études sur le lien avec la santé cardiovasculaire.
   en: Normal resting heart rate, how to measure it properly, what affects it and what research says about its link with cardiovascular health.
+  es: Frecuencia cardíaca en reposo normal, cómo medirla correctamente, qué la hace variar y qué dicen los estudios sobre su relación con la salud cardiovascular.
+  pt: Frequência cardíaca em repouso normal, como medi-la corretamente, o que a faz variar e o que dizem os estudos sobre a ligação com a saúde cardiovascular.
+  ar: المعدل الطبيعي لضربات القلب أثناء الراحة، وكيف تقيسه بشكل صحيح، وما الذي يجعله يتغير، وما تقوله الدراسات عن علاقته بصحة القلب والأوعية الدموية.
+  zh: 正常的静息心率是多少，如何正确测量，哪些因素会让它变化，以及研究如何看待它与心血管健康的关系。
+  ja: 安静時心拍数の正常値、正しい測り方、変動の原因、そして心血管の健康との関係について研究が示していることを解説します。
+  de: Normaler Ruhepuls, wie du ihn richtig misst, was ihn schwanken lässt und was Studien über den Zusammenhang mit der Herz-Kreislauf-Gesundheit sagen.
 keyword:
   fr: fréquence cardiaque au repos
   en: resting heart rate
+  es: frecuencia cardíaca en reposo
+  pt: frequência cardíaca em repouso
+  ar: معدل ضربات القلب أثناء الراحة
+  zh: 静息心率
+  ja: 安静時心拍数
+  de: Ruhepuls
 cover_alt:
   fr: Deux doigts posés sur le poignet pour prendre son pouls
   en: Two fingers on the wrist taking a pulse
+  es: Dos dedos apoyados en la muñeca para tomarse el pulso
+  pt: Dois dedos pousados no pulso para medir a pulsação
+  ar: إصبعان موضوعان على المعصم لقياس النبض
+  zh: 两根手指搭在手腕上测脉搏
+  ja: 手首に2本の指を当てて脈を測る様子
+  de: Zwei Finger am Handgelenk, um den Puls zu fühlen
 key_points:
   fr:
-    - Chez l'adulte, une fréquence au repos entre 60 et 100 battements par minute est considérée comme normale.
-    - Une fréquence au repos plus basse va souvent de pair avec une meilleure condition physique.
-    - Les études associent une fréquence au repos élevée à un risque cardiovasculaire plus important.
-    - Une hausse inhabituelle sur plusieurs jours peut signaler fatigue, maladie ou stress.
+  - Chez l'adulte, une fréquence au repos entre 60 et 100 battements par minute est considérée comme normale.
+  - Une fréquence au repos plus basse va souvent de pair avec une meilleure condition physique.
+  - Les études associent une fréquence au repos élevée à un risque cardiovasculaire plus important.
+  - Une hausse inhabituelle sur plusieurs jours peut signaler fatigue, maladie ou stress.
   en:
-    - In adults, a resting rate between 60 and 100 beats per minute is considered normal.
-    - A lower resting rate often goes with better fitness.
-    - Studies link a high resting rate with greater cardiovascular risk.
-    - An unusual rise over several days can signal fatigue, illness or stress.
+  - In adults, a resting rate between 60 and 100 beats per minute is considered normal.
+  - A lower resting rate often goes with better fitness.
+  - Studies link a high resting rate with greater cardiovascular risk.
+  - An unusual rise over several days can signal fatigue, illness or stress.
+  es:
+  - En el adulto, una frecuencia en reposo entre 60 y 100 latidos por minuto se considera normal.
+  - Una frecuencia en reposo más baja suele ir de la mano de una mejor condición física.
+  - Los estudios asocian una frecuencia en reposo elevada a un mayor riesgo cardiovascular.
+  - Una subida inusual durante varios días puede indicar cansancio, enfermedad o estrés.
+  pt:
+  - No adulto, uma frequência em repouso entre 60 e 100 batimentos por minuto é considerada normal.
+  - Uma frequência em repouso mais baixa anda muitas vezes a par de uma melhor condição física.
+  - Os estudos associam uma frequência em repouso elevada a um risco cardiovascular maior.
+  - Uma subida invulgar durante vários dias pode sinalizar cansaço, doença ou stress.
+  ar:
+  - لدى البالغين، يُعدّ معدل الراحة بين 60 و100 نبضة في الدقيقة طبيعياً.
+  - غالباً ما يترافق انخفاض معدل الراحة مع لياقة بدنية أفضل.
+  - تربط الدراسات ارتفاع معدل الراحة بخطر أكبر على القلب والأوعية الدموية.
+  - الارتفاع غير المعتاد لعدة أيام قد يشير إلى التعب أو المرض أو التوتر.
+  zh:
+  - 成年人静息心率在每分钟 60 至 100 次之间被视为正常。
+  - 较低的静息心率往往意味着更好的体能。
+  - 研究发现，静息心率偏高与更高的心血管风险相关。
+  - 连续几天异常升高，可能提示疲劳、生病或压力。
+  ja:
+  - 成人では、安静時心拍数が1分間に60〜100拍であれば正常とされています。
+  - 安静時心拍数が低いほど、体力が高いことが多いです。
+  - 研究では、安静時心拍数が高いことと心血管リスクの高さが関連づけられています。
+  - 数日にわたるいつもと違う上昇は、疲労、病気、ストレスのサインかもしれません。
+  de:
+  - Bei Erwachsenen gilt ein Ruhepuls zwischen 60 und 100 Schlägen pro Minute als normal.
+  - Ein niedrigerer Ruhepuls geht oft mit einer besseren körperlichen Fitness einher.
+  - Studien bringen einen hohen Ruhepuls mit einem höheren Herz-Kreislauf-Risiko in Verbindung.
+  - Ein ungewöhnlicher Anstieg über mehrere Tage kann auf Müdigkeit, Krankheit oder Stress hinweisen.
 faq:
-  - question:
-      fr: Une fréquence sous 60 est-elle inquiétante ?
-      en: Is a rate below 60 worrying?
-    answer:
-      fr: Chez une personne sportive et sans symptôme, c'est fréquent et souvent signe d'un cœur entraîné. Si elle s'accompagne de fatigue, de vertiges ou de malaises, consulte.
-      en: In an active person with no symptoms, it is common and often a sign of a trained heart. If it comes with fatigue, dizziness or fainting, see a doctor.
-  - question:
-      fr: Le café fait-il monter la fréquence cardiaque ?
-      en: Does coffee raise heart rate?
-    answer:
-      fr: Il peut l'augmenter légèrement chez certaines personnes. C'est une raison de plus pour mesurer toujours dans les mêmes conditions, avant le café.
-      en: It may raise it slightly in some people. One more reason to always measure in the same conditions, before coffee.
-  - question:
-      fr: En combien de temps baisse-t-elle avec le sport ?
-      en: How quickly does it drop with exercise?
-    answer:
-      fr: Avec une activité d'endurance régulière, une baisse de quelques battements est souvent visible en quelques semaines à quelques mois. L'ampleur varie beaucoup selon les personnes.
-      en: With regular endurance exercise, a drop of a few beats is often visible within weeks to months. The size varies a lot between people.
+- question:
+    fr: Une fréquence sous 60 est-elle inquiétante ?
+    en: Is a rate below 60 worrying?
+    es: ¿Es preocupante una frecuencia por debajo de 60?
+    pt: Uma frequência abaixo de 60 é preocupante?
+    ar: هل المعدل الأقل من 60 مقلق؟
+    zh: 心率低于 60 需要担心吗？
+    ja: 60を下回る心拍数は心配ですか？
+    de: Ist ein Puls unter 60 bedenklich?
+  answer:
+    fr: Chez une personne sportive et sans symptôme, c'est fréquent et souvent signe d'un cœur entraîné. Si elle s'accompagne de fatigue, de vertiges ou de malaises, consulte.
+    en: In an active person with no symptoms, it is common and often a sign of a trained heart. If it comes with fatigue, dizziness or fainting, see a doctor.
+    es: En una persona deportista y sin síntomas, es frecuente y a menudo señal de un corazón entrenado. Si va acompañada de cansancio, mareos o desmayos, consulta.
+    pt: Numa pessoa desportista e sem sintomas, é frequente e muitas vezes sinal de um coração treinado. Se for acompanhada de cansaço, tonturas ou mal-estar, consulta um médico.
+    ar: لدى الشخص الرياضي الذي لا يعاني من أعراض، هذا شائع وغالباً ما يدل على قلب مدرَّب. أما إذا رافقه تعب أو دوار أو إغماء، فاستشر الطبيب.
+    zh: 对于经常运动且没有症状的人来说，这很常见，往往是心脏经过锻炼的表现。如果伴有疲劳、头晕或不适，请就医。
+    ja: 運動習慣があり症状のない人では珍しくなく、鍛えられた心臓のサインであることが多いです。疲労、めまい、失神をともなう場合は受診してください。
+    de: Bei sportlichen Menschen ohne Beschwerden ist das häufig und oft ein Zeichen für ein trainiertes Herz. Wenn er mit Müdigkeit, Schwindel oder Schwächeanfällen einhergeht, geh zum Arzt.
+- question:
+    fr: Le café fait-il monter la fréquence cardiaque ?
+    en: Does coffee raise heart rate?
+    es: ¿El café sube la frecuencia cardíaca?
+    pt: O café faz subir a frequência cardíaca?
+    ar: هل ترفع القهوة معدل ضربات القلب؟
+    zh: 咖啡会让心率升高吗？
+    ja: コーヒーで心拍数は上がりますか？
+    de: Erhöht Kaffee den Puls?
+  answer:
+    fr: Il peut l'augmenter légèrement chez certaines personnes. C'est une raison de plus pour mesurer toujours dans les mêmes conditions, avant le café.
+    en: It may raise it slightly in some people. One more reason to always measure in the same conditions, before coffee.
+    es: Puede aumentarla ligeramente en algunas personas. Es una razón más para medirla siempre en las mismas condiciones, antes del café.
+    pt: Pode aumentá-la ligeiramente em algumas pessoas. É mais uma razão para medir sempre nas mesmas condições, antes do café.
+    ar: قد ترفعه قليلاً لدى بعض الأشخاص. وهذا سبب إضافي للقياس دائماً في الظروف نفسها، قبل القهوة.
+    zh: 对某些人来说，咖啡可能让心率略微升高。这也是为什么要始终在相同条件下、喝咖啡之前测量。
+    ja: 人によってはわずかに上がることがあります。だからこそ、いつも同じ条件、コーヒーの前に測ることが大切です。
+    de: Bei manchen Menschen kann er ihn leicht erhöhen. Ein Grund mehr, immer unter denselben Bedingungen zu messen, vor dem Kaffee.
+- question:
+    fr: En combien de temps baisse-t-elle avec le sport ?
+    en: How quickly does it drop with exercise?
+    es: ¿En cuánto tiempo baja con el deporte?
+    pt: Em quanto tempo baixa com o desporto?
+    ar: كم من الوقت يستغرق انخفاضه مع الرياضة؟
+    zh: 运动多久后心率会下降？
+    ja: 運動を始めると、どのくらいで下がりますか？
+    de: Wie schnell sinkt er durch Sport?
+  answer:
+    fr: Avec une activité d'endurance régulière, une baisse de quelques battements est souvent visible en quelques semaines à quelques mois. L'ampleur varie beaucoup selon les personnes.
+    en: With regular endurance exercise, a drop of a few beats is often visible within weeks to months. The size varies a lot between people.
+    es: Con una actividad de resistencia regular, una bajada de unos pocos latidos suele verse en unas semanas o unos meses. La magnitud varía mucho según la persona.
+    pt: Com uma atividade de resistência regular, uma descida de alguns batimentos é muitas vezes visível em algumas semanas a alguns meses. A amplitude varia muito de pessoa para pessoa.
+    ar: مع نشاط تحمّل منتظم، غالباً ما يظهر انخفاض ببضع نبضات خلال بضعة أسابيع إلى بضعة أشهر. ويختلف مقداره كثيراً من شخص لآخر.
+    zh: 坚持规律的耐力运动，通常几周到几个月内就能看到心率下降几次。下降幅度因人而异，差别很大。
+    ja: 定期的な持久系の運動を続けると、数週間から数か月で数拍の低下が見られることがよくあります。下がり幅は人によって大きく異なります。
+    de: Mit regelmäßigem Ausdauertraining ist ein Rückgang um einige Schläge oft innerhalb von einigen Wochen bis Monaten sichtbar. Das Ausmaß ist von Mensch zu Mensch sehr unterschiedlich.
 body:
   fr: |
     Parmi tous les chiffres qu'affiche une montre, la **fréquence cardiaque au repos** est l'un des plus fiables et des plus utiles. Elle se mesure facilement, même sans appareil, et raconte beaucoup de choses sur ta forme.
@@ -137,3 +248,255 @@ body:
     See a doctor if your resting rate is regularly above 100 beats per minute, or if you have palpitations, unusual breathlessness, dizziness or chest pain.
 
     To lower it lastingly, nothing beats the endurance activity WHO recommends: 150 minutes a week of moderate activity.
+  es: |
+    De todas las cifras que muestra un reloj, la **frecuencia cardíaca en reposo** es una de las más fiables y útiles. Se mide fácilmente, incluso sin aparato, y cuenta muchas cosas sobre tu forma física.
+
+    ## ¿Qué es?
+
+    Es el número de latidos de tu corazón por minuto cuando estás **completamente en reposo**: tumbado/a o sentado/a, tranquilo/a, desde hace varios minutos. En el adulto, un valor entre **60 y 100 latidos por minuto** se considera normal. Las personas muy entrenadas suelen bajar de 60.
+
+    ## Cómo medirla
+
+    **Sin aparato:**
+
+    1. Por la mañana, al despertar, antes de levantarte y antes del café.
+    2. Apoya el índice y el corazón en la cara interna de la muñeca, del lado del pulgar.
+    3. Cuenta los latidos durante 30 segundos y multiplica por dos.
+    4. Repite tres mañanas seguidas y haz la media.
+
+    **Con un reloj:** la mayoría calcula automáticamente tu frecuencia en reposo, a menudo durante la noche. Un estudio de la Universidad de Stanford publicado en 2017 mostró que la frecuencia cardíaca medida en la muñeca era en general precisa en reposo, mucho más que la estimación de calorías.
+
+    ## Lo que dicen los estudios
+
+    En 2016, un metaanálisis publicado en el *Canadian Medical Association Journal* reunió 46 estudios y más de un millón de participantes. Una frecuencia cardíaca en reposo más elevada se asociaba a un mayor riesgo de muerte por cualquier causa y de muerte cardiovascular, y el riesgo aumentaba progresivamente con la frecuencia.
+
+    Cuidado con la interpretación: se trata de una **asociación**, no de una relación de causa-efecto. Una frecuencia elevada puede reflejar una baja condición física, un estrés crónico o una enfermedad subyacente. Sigue siendo **un indicador entre otros**.
+
+    ## Lo que la hace variar
+
+    - **La condición física**: el entrenamiento de resistencia la hace bajar con el tiempo.
+    - **El sueño**: una mala noche suele aumentarla al día siguiente.
+    - **El alcohol**, la cafeína, la deshidratación.
+    - **La enfermedad**: una infección que empieza suele traducirse en una subida de unos pocos latidos.
+    - **El estrés**, el calor, algunos medicamentos.
+
+    ## Cómo usarla
+
+    En lugar de apuntar a una cifra, **sigue tu tendencia**:
+
+    - una **bajada progresiva** durante varias semanas es una excelente señal de que tus esfuerzos de resistencia dan fruto;
+    - una **subida de 5 a 10 latidos** por encima de tu media durante varios días te invita a bajar el ritmo, dormir mejor o vigilar la aparición de una enfermedad.
+
+    Consulta a un médico si tu frecuencia en reposo supera con regularidad los 100 latidos por minuto, o en caso de palpitaciones, falta de aliento inusual, mareos o dolor en el pecho.
+
+    Para bajarla de forma duradera, nada más eficaz que la actividad de resistencia recomendada por la OMS: 150 minutos por semana de actividad moderada.
+  pt: |
+    De todos os números que um relógio mostra, a **frequência cardíaca em repouso** é um dos mais fiáveis e mais úteis. Mede-se facilmente, mesmo sem aparelho, e diz muito sobre a tua forma.
+
+    ## O que é?
+
+    É o número de batimentos do teu coração por minuto quando estás **completamente em repouso**: deitado(a) ou sentado(a), calmo(a), há vários minutos. No adulto, um valor entre **60 e 100 batimentos por minuto** é considerado normal. As pessoas muito treinadas descem muitas vezes abaixo de 60.
+
+    ## Como medi-la
+
+    **Sem aparelho:**
+
+    1. De manhã, ao acordar, antes de te levantares e antes do café.
+    2. Pousa o indicador e o dedo médio na parte interior do pulso, do lado do polegar.
+    3. Conta os batimentos durante 30 segundos e multiplica por dois.
+    4. Repete três manhãs seguidas e faz a média.
+
+    **Com um relógio:** a maioria calcula automaticamente a tua frequência em repouso, muitas vezes durante a noite. Um estudo da Universidade de Stanford publicado em 2017 mostrou que a frequência cardíaca medida no pulso era em geral precisa em repouso, muito mais do que a estimativa das calorias.
+
+    ## O que dizem os estudos
+
+    Em 2016, uma meta-análise publicada no *Canadian Medical Association Journal* reuniu 46 estudos e mais de um milhão de participantes. Uma frequência cardíaca em repouso mais elevada estava associada a um risco maior de morte por todas as causas e de morte cardiovascular, com o risco a aumentar progressivamente com a frequência.
+
+    Atenção à interpretação: trata-se de uma **associação**, não de uma relação de causa e efeito. Uma frequência elevada pode refletir uma fraca condição física, um stress crónico ou uma doença subjacente. Continua a ser **um indicador entre outros**.
+
+    ## O que a faz variar
+
+    - **A condição física**: o treino de resistência fá-la baixar com o tempo.
+    - **O sono**: uma má noite aumenta-a muitas vezes no dia seguinte.
+    - **O álcool**, a cafeína, a desidratação.
+    - **A doença**: uma infeção a começar traduz-se muitas vezes numa subida de alguns batimentos.
+    - **O stress**, o calor, certos medicamentos.
+
+    ## Como a usar
+
+    Em vez de visar um número, **acompanha a tua tendência**:
+
+    - uma **descida progressiva** ao longo de várias semanas é um excelente sinal de que os teus esforços de resistência estão a dar frutos;
+    - uma **subida de 5 a 10 batimentos** acima da tua média durante vários dias convida a abrandar, dormir melhor ou estar atento ao aparecimento de uma doença.
+
+    Consulta um médico se a tua frequência em repouso ultrapassar regularmente 100 batimentos por minuto, ou em caso de palpitações, falta de ar invulgar, tonturas ou dor no peito.
+
+    Para a fazer baixar de forma duradoura, nada mais eficaz do que a atividade de resistência recomendada pela OMS: 150 minutos por semana de atividade moderada.
+  ar: |
+    من بين كل الأرقام التي تعرضها الساعة، يُعد **معدل ضربات القلب أثناء الراحة** من أكثرها موثوقية وفائدة. يُقاس بسهولة، حتى دون جهاز، ويخبرك بالكثير عن لياقتك.
+
+    ## ما هو؟
+
+    إنه عدد ضربات قلبك في الدقيقة حين تكون **في راحة تامة**: مستلقياً أو جالساً، هادئاً، منذ عدة دقائق. لدى البالغين، تُعدّ القيمة بين **60 و100 نبضة في الدقيقة** طبيعية. وكثيراً ما ينزل الأشخاص المدرَّبون جيداً إلى أقل من 60.
+
+    ## كيف تقيسه
+
+    **دون جهاز:**
+
+    1. في الصباح، عند الاستيقاظ، قبل النهوض وقبل القهوة.
+    2. ضع السبابة والوسطى على باطن المعصم، من جهة الإبهام.
+    3. عُدّ النبضات لمدة 30 ثانية واضرب الناتج في اثنين.
+    4. كرّر ذلك ثلاثة صباحات متتالية واحسب المتوسط.
+
+    **بالساعة:** تحسب معظم الساعات معدل الراحة تلقائياً، غالباً أثناء الليل. وقد أظهرت دراسة لجامعة ستانفورد نُشرت عام 2017 أن معدل ضربات القلب المقاس على المعصم كان دقيقاً عموماً أثناء الراحة، أكثر بكثير من تقدير السعرات الحرارية.
+
+    ## ما تقوله الدراسات
+
+    في عام 2016، جمع تحليل تلوي نُشر في *Canadian Medical Association Journal* بين 46 دراسة وأكثر من مليون مشارك. وارتبط ارتفاع معدل ضربات القلب أثناء الراحة بخطر أكبر للوفاة لجميع الأسباب وللوفاة القلبية الوعائية، مع تزايد الخطر تدريجياً بارتفاع المعدل.
+
+    انتبه إلى التفسير: يتعلق الأمر **بارتباط**، لا بعلاقة سببية. فالمعدل المرتفع قد يعكس لياقة بدنية ضعيفة، أو توتراً مزمناً، أو مرضاً كامناً. ويبقى **مؤشراً من بين مؤشرات أخرى**.
+
+    ## ما الذي يجعله يتغير
+
+    - **اللياقة البدنية**: تدريب التحمّل يخفّضه مع الوقت.
+    - **النوم**: الليلة السيئة كثيراً ما ترفعه في اليوم التالي.
+    - **الكحول**، والكافيين، والجفاف.
+    - **المرض**: العدوى في بدايتها كثيراً ما تظهر بارتفاع ببضع نبضات.
+    - **التوتر**، والحرارة، وبعض الأدوية.
+
+    ## كيف تستفيد منه
+
+    بدلاً من استهداف رقم معين، **تابع اتجاهه**:
+
+    - **الانخفاض التدريجي** على مدى عدة أسابيع علامة ممتازة على أن جهودك في التحمّل تؤتي ثمارها؛
+    - **الارتفاع بـ 5 إلى 10 نبضات** فوق متوسطك لعدة أيام يدعوك إلى التخفيف، والنوم بشكل أفضل، أو مراقبة ظهور مرض.
+
+    استشر طبيباً إذا تجاوز معدل الراحة لديك 100 نبضة في الدقيقة بانتظام، أو في حال الخفقان، أو ضيق التنفس غير المعتاد، أو الدوار، أو ألم الصدر.
+
+    لخفضه بشكل دائم، لا شيء أكثر فعالية من نشاط التحمّل الذي توصي به منظمة الصحة العالمية: 150 دقيقة أسبوعياً من النشاط المعتدل.
+  zh: |
+    在手表显示的所有数字中，**静息心率**是最可靠、最有用的之一。它很容易测量，即使没有设备也可以，而且能反映你身体状态的很多信息。
+
+    ## 它是什么？
+
+    它是你在**完全休息**时每分钟的心跳次数：躺着或坐着，保持平静几分钟以上。成年人每分钟 **60 至 100 次**被视为正常。训练有素的人常常低于 60。
+
+    ## 如何测量
+
+    **不用设备：**
+
+    1. 早上醒来后、起床前、喝咖啡前测量。
+    2. 将食指和中指放在手腕内侧靠拇指的一侧。
+    3. 数 30 秒内的心跳次数，再乘以二。
+    4. 连续测三个早上，取平均值。
+
+    **用手表：**大多数手表会自动计算你的静息心率，通常在夜间完成。斯坦福大学 2017 年发表的一项研究表明，手腕测得的心率在静息时总体上是准确的，比卡路里估算准确得多。
+
+    ## 研究怎么说
+
+    2016 年，一项发表在 *Canadian Medical Association Journal* 上的荟萃分析汇总了 46 项研究、超过一百万名参与者。较高的静息心率与更高的全因死亡和心血管死亡风险相关，且风险随心率升高而逐步增加。
+
+    解读时要注意：这是一种**相关性**，而不是因果关系。心率偏高可能反映体能较差、慢性压力或潜在疾病。它仍然只是**众多指标之一**。
+
+    ## 哪些因素会让它变化
+
+    - **体能**：耐力训练会让它随时间下降。
+    - **睡眠**：睡得不好，第二天它常常会升高。
+    - **酒精**、咖啡因、脱水。
+    - **疾病**：刚开始的感染常表现为心率升高几次。
+    - **压力**、炎热、某些药物。
+
+    ## 如何利用它
+
+    与其追求某个数字，不如**关注你的趋势**：
+
+    - 几周内**逐渐下降**，说明你的耐力训练正在见效，这是非常好的信号；
+    - 连续几天比平均值**高出 5 至 10 次**，提醒你该放慢节奏、睡好觉，或留意是否快要生病。
+
+    如果你的静息心率经常超过每分钟 100 次，或出现心悸、异常气短、头晕或胸痛，请就医。
+
+    想让它持久下降，最有效的莫过于世卫组织推荐的耐力活动：每周 150 分钟中等强度运动。
+  ja: |
+    時計に表示される数字の中でも、**安静時心拍数**はもっとも信頼でき、役に立つもののひとつです。機器がなくても簡単に測れて、あなたの体調について多くを教えてくれます。
+
+    ## 安静時心拍数とは？
+
+    **完全に安静にしている**とき、つまり横になったり座ったりして、数分以上落ち着いている状態での1分間の心拍数です。成人では**1分間に60〜100拍**が正常とされています。よく鍛えている人は、60を下回ることもよくあります。
+
+    ## 測り方
+
+    **機器を使わない場合：**
+
+    1. 朝、目覚めたら、起き上がる前、コーヒーを飲む前に測ります。
+    2. 人さし指と中指を、手首の内側の親指側に当てます。
+    3. 30秒間拍動を数え、2倍します。
+    4. 3日連続で朝に測り、平均をとります。
+
+    **時計を使う場合：** ほとんどの時計は、多くの場合夜間に、安静時心拍数を自動で計算します。2017年に発表されたスタンフォード大学の研究では、手首で測った心拍数は安静時にはおおむね正確で、消費カロリーの推定よりはるかに精度が高いことが示されました。
+
+    ## 研究が示していること
+
+    2016年、*Canadian Medical Association Journal* に掲載されたメタ分析は、46の研究、100万人以上の参加者をまとめました。安静時心拍数が高いほど、全死因死亡と心血管死亡のリスクが高く、そのリスクは心拍数とともに段階的に上昇していました。
+
+    解釈には注意が必要です。これは**関連**であり、因果関係ではありません。心拍数が高いことは、体力の低さ、慢性的なストレス、あるいは隠れた病気を反映している可能性があります。あくまで**指標のひとつ**です。
+
+    ## 変動の原因
+
+    - **体力**：持久系のトレーニングで、時間とともに下がります。
+    - **睡眠**：よく眠れなかった翌日は上がることが多いです。
+    - **アルコール**、カフェイン、脱水。
+    - **病気**：感染症の始まりには、数拍の上昇として表れることがよくあります。
+    - **ストレス**、暑さ、一部の薬。
+
+    ## 活用のしかた
+
+    特定の数字を目指すより、**傾向を追いましょう**。
+
+    - 数週間かけて**ゆるやかに下がっている**なら、持久系の努力が実を結んでいる素晴らしいサインです。
+    - 数日間、平均より**5〜10拍上がっている**なら、ペースを落とす、よく眠る、病気の兆候に気をつけるといった合図です。
+
+    安静時心拍数が常に1分間100拍を超える場合や、動悸、いつもと違う息切れ、めまい、胸の痛みがある場合は、医師に相談してください。
+
+    長期的に下げるには、WHOが推奨する持久系の運動がいちばん効果的です。週150分の中強度の運動を目指しましょう。
+  de: |
+    Von allen Zahlen, die eine Uhr anzeigt, ist der **Ruhepuls** einer der zuverlässigsten und nützlichsten. Er lässt sich leicht messen, sogar ohne Gerät, und verrät viel über deine Fitness.
+
+    ## Was ist das?
+
+    Es ist die Zahl deiner Herzschläge pro Minute, wenn du **vollkommen in Ruhe** bist: liegend oder sitzend, entspannt, seit mehreren Minuten. Bei Erwachsenen gilt ein Wert zwischen **60 und 100 Schlägen pro Minute** als normal. Sehr gut trainierte Menschen liegen oft unter 60.
+
+    ## So misst du ihn
+
+    **Ohne Gerät:**
+
+    1. Morgens nach dem Aufwachen, bevor du aufstehst und vor dem Kaffee.
+    2. Leg Zeige- und Mittelfinger auf die Innenseite des Handgelenks, auf der Daumenseite.
+    3. Zähle die Schläge 30 Sekunden lang und multipliziere mit zwei.
+    4. Wiederhole das an drei Morgen hintereinander und bilde den Durchschnitt.
+
+    **Mit einer Uhr:** Die meisten berechnen deinen Ruhepuls automatisch, oft während der Nacht. Eine 2017 veröffentlichte Studie der Stanford University zeigte, dass die am Handgelenk gemessene Herzfrequenz in Ruhe im Allgemeinen genau war, weit genauer als die Kalorienschätzung.
+
+    ## Was Studien sagen
+
+    2016 fasste eine im *Canadian Medical Association Journal* veröffentlichte Metaanalyse 46 Studien mit über einer Million Teilnehmenden zusammen. Ein höherer Ruhepuls war mit einem höheren Risiko für Tod jeglicher Ursache und für Herz-Kreislauf-Tod verbunden, wobei das Risiko mit der Herzfrequenz schrittweise anstieg.
+
+    Vorsicht bei der Interpretation: Es handelt sich um einen **Zusammenhang**, nicht um eine Ursache-Wirkungs-Beziehung. Ein hoher Puls kann eine geringe Fitness, chronischen Stress oder eine zugrunde liegende Erkrankung widerspiegeln. Er bleibt **ein Indikator unter mehreren**.
+
+    ## Was ihn schwanken lässt
+
+    - **Die körperliche Fitness**: Ausdauertraining senkt ihn mit der Zeit.
+    - **Der Schlaf**: Eine schlechte Nacht erhöht ihn am nächsten Tag oft.
+    - **Alkohol**, Koffein, Flüssigkeitsmangel.
+    - **Krankheit**: Eine beginnende Infektion zeigt sich oft durch einen Anstieg um einige Schläge.
+    - **Stress**, Hitze, bestimmte Medikamente.
+
+    ## So nutzt du ihn
+
+    Statt eine bestimmte Zahl anzupeilen, **verfolge deinen Trend**:
+
+    - ein **allmählicher Rückgang** über mehrere Wochen ist ein hervorragendes Zeichen dafür, dass sich dein Ausdauertraining auszahlt;
+    - ein **Anstieg um 5 bis 10 Schläge** über deinem Durchschnitt über mehrere Tage ist ein Anlass, kürzerzutreten, besser zu schlafen oder auf eine aufkommende Krankheit zu achten.
+
+    Geh zum Arzt, wenn dein Ruhepuls regelmäßig über 100 Schlägen pro Minute liegt, oder bei Herzklopfen, ungewöhnlicher Atemnot, Schwindel oder Brustschmerzen.
+
+    Um ihn dauerhaft zu senken, gibt es nichts Wirksameres als die von der WHO empfohlene Ausdaueraktivität: 150 Minuten moderate Aktivität pro Woche.

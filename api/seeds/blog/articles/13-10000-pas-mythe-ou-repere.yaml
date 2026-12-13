@@ -1,61 +1,180 @@
 pillar: sport
 author_name: Omeo
-sources: [paluch-2022, lee-2019, who-pa-2020]
+sources:
+- paluch-2022
+- lee-2019
+- who-pa-2020
 quotes:
-  - text: { fr: Chaque mouvement compte., en: Every move counts. }
-    author: Organisation mondiale de la Santé
-    source: who-pa-2020
+- text:
+    fr: Chaque mouvement compte.
+    en: Every move counts.
+    es: Cada movimiento cuenta.
+    pt: Cada movimento conta.
+    ar: كل حركة لها قيمة.
+    zh: 每一次活动都有意义。
+    ja: すべての動きに意味がある。
+    de: Jede Bewegung zählt.
+  author: Organisation mondiale de la Santé
+  source: who-pa-2020
 slug:
   fr: 10000-pas-par-jour-mythe-ou-repere
   en: 10000-steps-a-day-myth-or-target
+  es: 10000-pasos-al-dia-mito-o-referencia
+  pt: 10000-passos-por-dia-mito-ou-referencia
+  ar: 10000-steps-a-day-myth-or-target
+  zh: 10000-steps-a-day-myth-or-target
+  ja: 10000-steps-a-day-myth-or-target
+  de: 10000-schritte-am-tag-mythos-oder-richtwert
 title:
-  fr: "10 000 pas par jour : mythe ou repère utile ?"
-  en: "10,000 steps a day: myth or useful target?"
+  fr: '10 000 pas par jour : mythe ou repère utile ?'
+  en: '10,000 steps a day: myth or useful target?'
+  es: '10 000 pasos al día: ¿mito o referencia útil?'
+  pt: '10 000 passos por dia: mito ou referência útil?'
+  ar: '10 000 خطوة يومياً: خرافة أم مؤشر مفيد؟'
+  zh: 每天 10000 步：迷思还是有用的参考？
+  ja: 1日1万歩：神話？それとも役立つ目安？
+  de: '10.000 Schritte am Tag: Mythos oder sinnvoller Richtwert?'
 excerpt:
   fr: Le chiffre vient d'une campagne publicitaire japonaise des années 1960. Les études récentes disent pourtant quelque chose d'intéressant sur le nombre de pas qui compte vraiment.
   en: The number comes from a 1960s Japanese marketing campaign. Yet recent studies say something interesting about how many steps really matter.
+  es: La cifra viene de una campaña publicitaria japonesa de los años 60. Sin embargo, los estudios recientes dicen algo interesante sobre el número de pasos que importa de verdad.
+  pt: O número vem de uma campanha publicitária japonesa dos anos 1960. Os estudos recentes dizem, no entanto, algo interessante sobre o número de passos que conta realmente.
+  ar: يعود هذا الرقم إلى حملة إعلانية يابانية في ستينيات القرن الماضي. ومع ذلك، تقول الدراسات الحديثة شيئاً مثيراً للاهتمام عن عدد الخطوات الذي يهم حقاً.
+  zh: 这个数字来自 20 世纪 60 年代日本的一场广告宣传。不过，近期的研究对真正重要的步数给出了有意思的答案。
+  ja: この数字は、1960年代の日本の広告キャンペーンから生まれました。それでも最近の研究は、本当に意味のある歩数について興味深いことを教えてくれます。
+  de: Die Zahl stammt aus einer japanischen Werbekampagne der 1960er-Jahre. Neuere Studien sagen dennoch etwas Interessantes über die Schrittzahl, die wirklich zählt.
 seo_title:
-  fr: "10 000 pas par jour : combien de pas faut-il vraiment ?"
-  en: "10,000 steps a day: how many steps do you really need?"
+  fr: '10 000 pas par jour : combien de pas faut-il vraiment ?'
+  en: '10,000 steps a day: how many steps do you really need?'
+  es: '10 000 pasos al día: ¿cuántos pasos hacen falta realmente?'
+  pt: '10 000 passos por dia: quantos passos são realmente precisos?'
+  ar: '10 000 خطوة يومياً: كم خطوة تحتاج حقاً؟'
+  zh: 每天 10000 步：到底需要走多少步？
+  ja: 1日1万歩：本当に必要な歩数は？
+  de: '10.000 Schritte am Tag: Wie viele Schritte braucht man wirklich?'
 seo_description:
   fr: D'où vient l'objectif des 10 000 pas, et combien de pas par jour sont associés à une meilleure santé selon les grandes études. Repères par âge et astuces.
   en: Where the 10,000-step goal comes from, and how many daily steps are linked to better health in large studies. Targets by age and practical tips.
+  es: De dónde viene el objetivo de los 10 000 pasos, y cuántos pasos al día se asocian a una mejor salud según los grandes estudios. Referencias por edad y trucos.
+  pt: De onde vem o objetivo dos 10 000 passos, e quantos passos por dia estão associados a uma melhor saúde segundo os grandes estudos. Referências por idade e dicas.
+  ar: من أين يأتي هدف الـ 10 000 خطوة، وكم خطوة يومياً ترتبط بصحة أفضل وفق الدراسات الكبرى. مؤشرات حسب العمر ونصائح.
+  zh: 10000 步的目标从何而来？大型研究表明每天走多少步与更好的健康相关？按年龄划分的参考值和小技巧。
+  ja: 1万歩という目標はどこから来たのか、そして大規模研究で健康の改善と関連する1日の歩数は？年齢別の目安と実践のコツを紹介します。
+  de: Woher das Ziel von 10.000 Schritten kommt und wie viele Schritte pro Tag laut großen Studien mit besserer Gesundheit verbunden sind. Richtwerte nach Alter und Tipps.
 keyword:
   fr: 10000 pas par jour
   en: 10000 steps a day
+  es: 10000 pasos al día
+  pt: 10000 passos por dia
+  ar: 10000 خطوة يومياً
+  zh: 每天 10000 步
+  ja: 1日1万歩
+  de: 10000 Schritte am Tag
 cover_alt:
   fr: Baskets de marche sur un trottoir en ville
   en: Walking shoes on a city pavement
+  es: Zapatillas de caminar sobre una acera en la ciudad
+  pt: Sapatilhas de caminhada num passeio na cidade
+  ar: حذاء رياضي للمشي على رصيف في المدينة
+  zh: 城市人行道上的健步鞋
+  ja: 街の歩道に立つウォーキングシューズ
+  de: Walkingschuhe auf einem Gehweg in der Stadt
 key_points:
   fr:
-    - Le chiffre de 10 000 vient d'un podomètre japonais commercialisé en 1965, pas d'une étude.
-    - Le risque de mortalité baisse nettement dès que l'on marche plus, puis se stabilise.
-    - "Le plateau se situe vers 6 000 à 8 000 pas après 60 ans, et 8 000 à 10 000 avant."
-    - Le meilleur objectif est celui qui dépasse un peu ta moyenne actuelle.
+  - Le chiffre de 10 000 vient d'un podomètre japonais commercialisé en 1965, pas d'une étude.
+  - Le risque de mortalité baisse nettement dès que l'on marche plus, puis se stabilise.
+  - Le plateau se situe vers 6 000 à 8 000 pas après 60 ans, et 8 000 à 10 000 avant.
+  - Le meilleur objectif est celui qui dépasse un peu ta moyenne actuelle.
   en:
-    - The 10,000 figure comes from a Japanese pedometer launched in 1965, not from a study.
-    - Mortality risk drops clearly as you walk more, then levels off.
-    - "The plateau is around 6,000 to 8,000 steps after 60, and 8,000 to 10,000 before."
-    - The best target is one slightly above your current average.
+  - The 10,000 figure comes from a Japanese pedometer launched in 1965, not from a study.
+  - Mortality risk drops clearly as you walk more, then levels off.
+  - The plateau is around 6,000 to 8,000 steps after 60, and 8,000 to 10,000 before.
+  - The best target is one slightly above your current average.
+  es:
+  - La cifra de 10 000 viene de un podómetro japonés comercializado en 1965, no de un estudio.
+  - El riesgo de mortalidad baja claramente en cuanto se camina más, y luego se estabiliza.
+  - La meseta se sitúa hacia 6000 a 8000 pasos después de los 60 años, y 8000 a 10 000 antes.
+  - El mejor objetivo es el que supera un poco tu media actual.
+  pt:
+  - O número 10 000 vem de um pedómetro japonês comercializado em 1965, não de um estudo.
+  - O risco de mortalidade baixa claramente assim que se caminha mais, e depois estabiliza.
+  - O patamar situa-se por volta dos 6000 a 8000 passos depois dos 60 anos, e 8000 a 10 000 antes.
+  - O melhor objetivo é aquele que ultrapassa um pouco a tua média atual.
+  ar:
+  - يأتي رقم 10 000 من عدّاد خطوات ياباني طُرح في الأسواق عام 1965، لا من دراسة.
+  - ينخفض خطر الوفاة بوضوح بمجرد أن نمشي أكثر، ثم يستقر.
+  - تقع مرحلة الاستقرار عند نحو 6 000 إلى 8 000 خطوة بعد سن الستين، و8 000 إلى 10 000 قبلها.
+  - أفضل هدف هو الذي يتجاوز متوسطك الحالي قليلاً.
+  zh:
+  - 10000 这个数字来自 1965 年在日本上市的一款计步器，而不是来自研究。
+  - 只要多走一些，死亡风险就会明显下降，随后趋于平稳。
+  - 60 岁以上人群的平台期约在 6000 至 8000 步，60 岁以下约在 8000 至 10000 步。
+  - 最好的目标是比你目前的平均值稍高一点。
+  ja:
+  - 1万という数字は、研究ではなく、1965年に発売された日本の歩数計に由来します。
+  - 歩く量が増えると死亡リスクははっきり下がり、その後は横ばいになります。
+  - 横ばいになるのは、60歳以上では6,000〜8,000歩、60歳未満では8,000〜10,000歩あたりです。
+  - 最良の目標は、いまの平均を少しだけ上回る歩数です。
+  de:
+  - Die Zahl 10.000 stammt von einem japanischen Schrittzähler, der 1965 auf den Markt kam, nicht aus einer Studie.
+  - Das Sterberisiko sinkt deutlich, sobald man mehr geht, und stabilisiert sich dann.
+  - Das Plateau liegt bei etwa 6.000 bis 8.000 Schritten ab 60 Jahren und bei 8.000 bis 10.000 darunter.
+  - Das beste Ziel ist eines, das etwas über deinem aktuellen Durchschnitt liegt.
 faq:
-  - question:
-      fr: L'allure de marche compte-t-elle ?
-      en: Does walking pace matter?
-    answer:
-      fr: Le volume total de pas semble l'élément principal. Marcher d'un bon pas reste un bonus pour le cœur et l'endurance.
-      en: Total step volume appears to be the main factor. Walking briskly is still a bonus for the heart and endurance.
-  - question:
-      fr: Le vélo ou la natation comptent-ils ?
-      en: Do cycling or swimming count?
-    answer:
-      fr: Pas en pas, mais en minutes d'activité, oui. C'est pourquoi Omeo suit à la fois tes pas et tes séances.
-      en: Not as steps, but as active minutes, yes. That is why Omeo tracks both your steps and your workouts.
-  - question:
-      fr: Mon téléphone compte-t-il bien mes pas ?
-      en: Does my phone count steps accurately?
-    answer:
-      fr: Assez bien pour suivre une tendance, à condition de l'avoir sur toi. Une montre est plus complète, car elle reste au poignet.
-      en: Well enough to follow a trend, provided you carry it. A watch is more complete because it stays on your wrist.
+- question:
+    fr: L'allure de marche compte-t-elle ?
+    en: Does walking pace matter?
+    es: ¿Importa el ritmo al caminar?
+    pt: O ritmo da caminhada conta?
+    ar: هل تهم سرعة المشي؟
+    zh: 步行速度重要吗？
+    ja: 歩く速さは関係ありますか？
+    de: Zählt das Gehtempo?
+  answer:
+    fr: Le volume total de pas semble l'élément principal. Marcher d'un bon pas reste un bonus pour le cœur et l'endurance.
+    en: Total step volume appears to be the main factor. Walking briskly is still a bonus for the heart and endurance.
+    es: El volumen total de pasos parece ser el elemento principal. Caminar a buen paso sigue siendo un extra para el corazón y la resistencia.
+    pt: O volume total de passos parece ser o elemento principal. Caminhar a bom ritmo continua a ser um bónus para o coração e a resistência.
+    ar: يبدو أن الحجم الإجمالي للخطوات هو العنصر الأساسي. ويبقى المشي بخطى سريعة ميزة إضافية للقلب والتحمّل.
+    zh: 总步数似乎是最主要的因素。快步走对心脏和耐力仍是额外加分。
+    ja: 主な要素は歩数の総量のようです。それでも、きびきび歩くことは心臓と持久力にとってプラスになります。
+    de: Die Gesamtzahl der Schritte scheint das Wichtigste zu sein. Zügiges Gehen bleibt ein Bonus für Herz und Ausdauer.
+- question:
+    fr: Le vélo ou la natation comptent-ils ?
+    en: Do cycling or swimming count?
+    es: ¿Cuentan la bici o la natación?
+    pt: A bicicleta ou a natação contam?
+    ar: هل يُحتسب ركوب الدراجة أو السباحة؟
+    zh: 骑车或游泳算吗？
+    ja: サイクリングや水泳もカウントされますか？
+    de: Zählen Radfahren oder Schwimmen?
+  answer:
+    fr: Pas en pas, mais en minutes d'activité, oui. C'est pourquoi Omeo suit à la fois tes pas et tes séances.
+    en: Not as steps, but as active minutes, yes. That is why Omeo tracks both your steps and your workouts.
+    es: En pasos no, pero en minutos de actividad, sí. Por eso Omeo sigue a la vez tus pasos y tus sesiones.
+    pt: Não em passos, mas em minutos de atividade, sim. É por isso que o Omeo acompanha ao mesmo tempo os teus passos e as tuas sessões.
+    ar: ليس بالخطوات، لكن بدقائق النشاط، نعم. ولهذا يتابع Omeo خطواتك وحصصك معاً.
+    zh: 不算步数，但算活动分钟数。这就是为什么 Omeo 同时跟踪你的步数和训练。
+    ja: 歩数としてはカウントされませんが、活動時間としてはカウントされます。だから Omeo は歩数と運動セッションの両方を記録します。
+    de: Nicht als Schritte, aber als Aktivitätsminuten schon. Deshalb verfolgt Omeo sowohl deine Schritte als auch deine Einheiten.
+- question:
+    fr: Mon téléphone compte-t-il bien mes pas ?
+    en: Does my phone count steps accurately?
+    es: ¿Mi teléfono cuenta bien mis pasos?
+    pt: O meu telemóvel conta bem os meus passos?
+    ar: هل يحسب هاتفي خطواتي جيداً؟
+    zh: 我的手机计步准吗？
+    ja: スマートフォンはちゃんと歩数を数えていますか？
+    de: Zählt mein Handy meine Schritte richtig?
+  answer:
+    fr: Assez bien pour suivre une tendance, à condition de l'avoir sur toi. Une montre est plus complète, car elle reste au poignet.
+    en: Well enough to follow a trend, provided you carry it. A watch is more complete because it stays on your wrist.
+    es: Lo bastante bien para seguir una tendencia, siempre que lo lleves encima. Un reloj es más completo, porque se queda en la muñeca.
+    pt: Suficientemente bem para acompanhar uma tendência, desde que o tenhas contigo. Um relógio é mais completo, porque fica no pulso.
+    ar: جيداً بما يكفي لمتابعة اتجاه، بشرط أن يكون معك. والساعة أكثر شمولاً، لأنها تبقى على المعصم.
+    zh: 只要你随身携带，用来跟踪趋势已经足够准确。手表更全面，因为它一直戴在手腕上。
+    ja: 身につけていれば、傾向を追うには十分な精度です。時計は手首に着けたままなので、より漏れなく記録できます。
+    de: Gut genug, um einen Trend zu verfolgen, vorausgesetzt, du hast es bei dir. Eine Uhr ist vollständiger, weil sie am Handgelenk bleibt.
 body:
   fr: |
     « Fais tes 10 000 pas ! » L'objectif est affiché par défaut sur des millions de montres et de téléphones. Mais d'où vient-il, et est-ce le bon chiffre pour toi ?
@@ -137,3 +256,243 @@ body:
     ## In short
 
     As the WHO guidelines put it, every move counts. In Omeo, your steps are tracked day by day along with your weekly average: enough to set a target just a little higher, and watch it improve.
+  es: |
+    «¡Haz tus 10 000 pasos!» El objetivo aparece por defecto en millones de relojes y teléfonos. Pero ¿de dónde viene, y es la cifra adecuada para ti?
+
+    ## Una cifra nacida de un anuncio
+
+    En 1965, una empresa japonesa comercializa un podómetro llamado *manpo-kei*, literalmente «contador de 10 000 pasos». El número era redondo, fácil de recordar... y vendía. No se basaba en **ningún estudio científico**. Aun así, se impuso en el mundo entero.
+
+    ## Lo que dicen los grandes estudios
+
+    Desde entonces, los investigadores han medido los pasos de decenas de miles de personas y han seguido su salud durante años.
+
+    En 2022, un metaanálisis publicado en *The Lancet Public Health* reunió **15 cohortes y casi 50 000 adultos**. Cuanto más caminaban los participantes, menor era su riesgo de muerte por cualquier causa, con una **meseta**:
+
+    - hacia **6000 a 8000 pasos al día** en los mayores de 60 años;
+    - hacia **8000 a 10 000 pasos al día** en los menores de 60 años.
+
+    Otro estudio, realizado con mujeres de 72 años de media y publicado en 2019 en *JAMA Internal Medicine*, muestra un beneficio **a partir de 4400 pasos al día** respecto a las más sedentarias (unos 2700 pasos), con una estabilización en torno a los 7500 pasos.
+
+    Dicho de otro modo: **10 000 pasos no es un umbral mágico**, pero tampoco es absurdo. La mayor ganancia se produce cuando se pasa de «muy poco» a «un poco más».
+
+    ## El objetivo adecuado para ti
+
+    El mejor objetivo no es una cifra universal, es una **progresión**:
+
+    1. Mira tu media de las dos últimas semanas.
+    2. Añade de 1000 a 2000 pasos al día.
+    3. Mantén ese nuevo nivel de dos a tres semanas, y vuelve a empezar.
+
+    Si hoy haces 3000 pasos, apuntar a 5000 ya es un cambio real para tu salud.
+
+    ## Pasos de más, sin pensarlo
+
+    - Bajarte una parada antes o aparcar más lejos.
+    - Hablar por teléfono caminando.
+    - Un paseo de 10 minutos después de cada comida (unos 1000 pasos cada vez).
+    - Subir por la escalera uno o dos pisos.
+
+    ## En resumen
+
+    Como recuerdan las recomendaciones de la OMS, cada movimiento cuenta. En Omeo, tus pasos se siguen día a día junto con tu media de la semana: lo justo para fijarte un objetivo un poco por encima, y verlo progresar.
+  pt: |
+    «Faz os teus 10 000 passos!» O objetivo aparece por defeito em milhões de relógios e telemóveis. Mas de onde vem, e será o número certo para ti?
+
+    ## Um número nascido de uma publicidade
+
+    Em 1965, uma empresa japonesa comercializa um pedómetro chamado *manpo-kei*, literalmente «contador de 10 000 passos». O número era redondo, fácil de memorizar... e vendia. Não se baseava em **nenhum estudo científico**. No entanto, impôs-se no mundo inteiro.
+
+    ## O que dizem os grandes estudos
+
+    Desde então, os investigadores mediram os passos de dezenas de milhares de pessoas e acompanharam a sua saúde durante anos.
+
+    Em 2022, uma meta-análise publicada na *The Lancet Public Health* reuniu **15 coortes e quase 50 000 adultos**. Quanto mais os participantes caminhavam, menor era o seu risco de morte por todas as causas, com um **patamar**:
+
+    - por volta dos **6000 a 8000 passos por dia** nas pessoas com mais de 60 anos;
+    - por volta dos **8000 a 10 000 passos por dia** nas pessoas com menos de 60 anos.
+
+    Outro estudo, realizado em mulheres com 72 anos em média e publicado em 2019 na *JAMA Internal Medicine*, mostra um benefício **a partir de 4400 passos por dia** em relação às mais sedentárias (cerca de 2700 passos), com uma estabilização por volta dos 7500 passos.
+
+    Por outras palavras: **10 000 passos não é um limiar mágico**, mas também não é absurdo. O maior ganho acontece quando se passa de «muito pouco» a «um pouco mais».
+
+    ## O objetivo certo para ti
+
+    O melhor objetivo não é um número universal, é uma **progressão**:
+
+    1. Olha para a tua média das últimas duas semanas.
+    2. Acrescenta 1000 a 2000 passos por dia.
+    3. Mantém este novo nível durante duas a três semanas, depois recomeça.
+
+    Se hoje fazes 3000 passos, apontar para 5000 já é uma verdadeira mudança para a tua saúde.
+
+    ## Passos a mais, sem pensar nisso
+
+    - Sair uma paragem mais cedo ou estacionar mais longe.
+    - Telefonar a caminhar.
+    - Uma caminhada de 10 minutos depois de cada refeição (cerca de 1000 passos de cada vez).
+    - Subir as escadas para um ou dois andares.
+
+    ## Em resumo
+
+    Como lembram as recomendações da OMS, cada movimento conta. No Omeo, os teus passos são acompanhados dia após dia com a tua média da semana: o suficiente para fixares um objetivo só um pouco acima, e vê-lo progredir.
+  ar: |
+    «أكمل خطواتك الـ 10 000!» هذا الهدف معروض افتراضياً على ملايين الساعات والهواتف. لكن من أين يأتي، وهل هو الرقم المناسب لك؟
+
+    ## رقم وُلد من إعلان
+
+    في عام 1965، طرحت شركة يابانية في الأسواق عدّاد خطوات يُسمى *manpo-kei*، أي حرفياً «عدّاد الـ 10 000 خطوة». كان الرقم مستديراً، سهل التذكر... ومُغرياً للبيع. ولم يكن يستند إلى **أي دراسة علمية**. ومع ذلك، فرض نفسه في العالم كله.
+
+    ## ما تقوله الدراسات الكبرى
+
+    منذ ذلك الحين، قاس الباحثون خطوات عشرات الآلاف من الأشخاص وتابعوا صحتهم لسنوات.
+
+    في عام 2022، جمع تحليل تلوي نُشر في *The Lancet Public Health* بين **15 مجموعة أترابية ونحو 50 000 بالغ**. وكلما مشى المشاركون أكثر، انخفض خطر وفاتهم لجميع الأسباب، مع **مرحلة استقرار**:
+
+    - عند نحو **6 000 إلى 8 000 خطوة يومياً** لدى من تجاوزوا الستين؛
+    - عند نحو **8 000 إلى 10 000 خطوة يومياً** لدى من هم دون الستين.
+
+    وتُظهر دراسة أخرى، أُجريت على نساء متوسط أعمارهن 72 عاماً ونُشرت عام 2019 في *JAMA Internal Medicine*، فائدة **ابتداءً من 4 400 خطوة يومياً** مقارنة بالأقل حركة (نحو 2 700 خطوة)، مع استقرار عند نحو 7 500 خطوة.
+
+    بعبارة أخرى: **10 000 خطوة ليست عتبة سحرية**، لكنها ليست سخيفة أيضاً. فالمكسب الأكبر يتحقق عند الانتقال من «قليل جداً» إلى «أكثر قليلاً».
+
+    ## الهدف المناسب لك
+
+    أفضل هدف ليس رقماً شاملاً، بل **تقدّم**:
+
+    1. انظر إلى متوسطك في الأسبوعين الأخيرين.
+    2. أضف 1 000 إلى 2 000 خطوة يومياً.
+    3. حافظ على هذا المستوى الجديد أسبوعين إلى ثلاثة، ثم كرّر.
+
+    إذا كنت تمشي 3 000 خطوة اليوم، فاستهداف 5 000 تغيير حقيقي لصحتك بالفعل.
+
+    ## خطوات إضافية، دون تفكير
+
+    - النزول محطة قبل وجهتك أو ركن السيارة أبعد.
+    - إجراء المكالمات الهاتفية وأنت تمشي.
+    - مشي 10 دقائق بعد كل وجبة (نحو 1 000 خطوة في كل مرة).
+    - صعود الدرج لطابق أو طابقين.
+
+    ## باختصار
+
+    كما تذكّر توصيات منظمة الصحة العالمية، كل حركة لها قيمة. في Omeo، تُتابَع خطواتك يوماً بعد يوم مع متوسطك الأسبوعي: ما يكفي لتحدد هدفاً أعلى قليلاً، وترى تقدمك.
+  zh: |
+    “走够你的 10000 步！”这个目标是数百万块手表和手机上的默认设置。但它从何而来？它是适合你的数字吗？
+
+    ## 一个诞生于广告的数字
+
+    1965 年，一家日本公司推出了一款名为 *manpo-kei* 的计步器，字面意思是“万步计”。这个数字是整数，好记……而且好卖。它**没有任何科学研究**作为依据。然而，它却风靡了全世界。
+
+    ## 大型研究怎么说
+
+    此后，研究人员测量了数万人的步数，并对他们的健康进行了多年跟踪。
+
+    2022 年，一项发表在 *The Lancet Public Health* 上的荟萃分析汇总了 **15 个队列、近 5 万名成年人**。参与者走得越多，全因死亡风险就越低，但存在一个**平台期**：
+
+    - 60 岁以上人群约在**每天 6000 至 8000 步**；
+    - 60 岁以下人群约在**每天 8000 至 10000 步**。
+
+    另一项研究以平均年龄 72 岁的女性为对象，于 2019 年发表在 *JAMA Internal Medicine* 上。研究显示，与最不爱活动的人（约 2700 步）相比，**每天从 4400 步起**就有益处，在 7500 步左右趋于稳定。
+
+    换句话说：**10000 步并不是一个神奇的门槛**，但也并非毫无道理。最大的收益来自从“很少”到“多一点”的转变。
+
+    ## 适合你的目标
+
+    最好的目标不是一个通用数字，而是**循序渐进**：
+
+    1. 看看你最近两周的平均步数。
+    2. 每天增加 1000 到 2000 步。
+    3. 保持这个新水平两到三周，然后再重复。
+
+    如果你现在每天走 3000 步，把目标定在 5000 步，对健康来说已经是真正的改变。
+
+    ## 不知不觉多走几步
+
+    - 提前一站下车，或把车停远一点。
+    - 边走边打电话。
+    - 每餐后散步 10 分钟（每次约 1000 步）。
+    - 上一两层楼时走楼梯。
+
+    ## 总结
+
+    正如世卫组织的建议所强调的，每一次活动都有意义。在 Omeo 中，你的步数会每天连同一周平均值一起被跟踪：帮你设定一个略高一点的目标，并看着它不断进步。
+  ja: |
+    「1万歩歩こう！」。この目標は、何百万台もの時計やスマートフォンに初期設定として表示されています。でも、この数字はどこから来たのでしょう？そして、あなたにとって正しい数字なのでしょうか？
+
+    ## 広告から生まれた数字
+
+    1965年、ある日本の企業が *万歩計*、文字どおり「1万歩を数える計器」という名前の歩数計を発売しました。キリがよく、覚えやすく…そして売れる数字でした。**科学的な研究の裏づけは一切ありません**でした。それでも、この数字は世界中に広まりました。
+
+    ## 大規模研究が示していること
+
+    その後、研究者たちは何万人もの歩数を測り、何年にもわたって健康状態を追跡してきました。
+
+    2022年、*The Lancet Public Health* に掲載されたメタ分析は、**15のコホート、約5万人の成人**をまとめました。参加者は歩く量が多いほど全死因死亡のリスクが低くなりましたが、**横ばい**になるポイントがありました。
+
+    - 60歳以上では、**1日6,000〜8,000歩**あたり
+    - 60歳未満では、**1日8,000〜10,000歩**あたり
+
+    平均72歳の女性を対象に2019年に *JAMA Internal Medicine* に発表された別の研究では、もっとも活動量の少ない人（約2,700歩）と比べて、**1日4,400歩から**効果が見られ、約7,500歩で横ばいになりました。
+
+    つまり、**1万歩は魔法の基準ではありません**が、ばかげた数字でもありません。いちばん大きな効果が得られるのは、「ほとんど歩かない」から「もう少し歩く」に変わるときです。
+
+    ## あなたにとっての正しい目標
+
+    最良の目標は誰にでも当てはまる数字ではなく、**少しずつ増やしていくこと**です。
+
+    1. 直近2週間の平均を確認します。
+    2. 1日1,000〜2,000歩を上乗せします。
+    3. この新しいレベルを2〜3週間続けたら、また繰り返します。
+
+    いま3,000歩なら、5,000歩を目指すだけでも、健康にとって本物の変化です。
+
+    ## 意識せずに歩数を増やす
+
+    - ひと駅手前で降りる、少し遠くに駐車する。
+    - 歩きながら電話をする。
+    - 毎食後に10分歩く（1回あたり約1,000歩）。
+    - 1〜2階分なら階段を使う。
+
+    ## まとめ
+
+    WHOの推奨が思い出させてくれるように、すべての動きに意味があります。Omeo では、歩数が週の平均とともに毎日記録されます。それを少しだけ上回る目標を立てて、進歩を確かめましょう。
+  de: |
+    „Mach deine 10.000 Schritte!“ Das Ziel ist auf Millionen von Uhren und Handys voreingestellt. Aber woher kommt es, und ist es die richtige Zahl für dich?
+
+    ## Eine Zahl, aus der Werbung geboren
+
+    1965 bringt ein japanisches Unternehmen einen Schrittzähler namens *manpo-kei* auf den Markt, wörtlich „10.000-Schritte-Zähler“. Die Zahl war rund, leicht zu merken... und verkaufsfördernd. Sie stützte sich auf **keine wissenschaftliche Studie**. Trotzdem hat sie sich weltweit durchgesetzt.
+
+    ## Was große Studien sagen
+
+    Seitdem haben Forschende die Schritte von Zehntausenden Menschen gemessen und ihre Gesundheit über Jahre verfolgt.
+
+    2022 fasste eine in *The Lancet Public Health* veröffentlichte Metaanalyse **15 Kohorten mit fast 50.000 Erwachsenen** zusammen. Je mehr die Teilnehmenden gingen, desto geringer war ihr Risiko für Tod jeglicher Ursache, mit einem **Plateau**:
+
+    - bei etwa **6.000 bis 8.000 Schritten pro Tag** bei über 60-Jährigen;
+    - bei etwa **8.000 bis 10.000 Schritten pro Tag** bei unter 60-Jährigen.
+
+    Eine andere Studie mit Frauen von durchschnittlich 72 Jahren, 2019 in *JAMA Internal Medicine* veröffentlicht, zeigt einen Nutzen **schon ab 4.400 Schritten pro Tag** im Vergleich zu den Bewegungsärmsten (etwa 2.700 Schritte), mit einer Stabilisierung um 7.500 Schritte.
+
+    Mit anderen Worten: **10.000 Schritte sind keine magische Schwelle**, aber auch nicht absurd. Der größte Gewinn entsteht, wenn man von „sehr wenig“ zu „etwas mehr“ übergeht.
+
+    ## Das richtige Ziel für dich
+
+    Das beste Ziel ist keine universelle Zahl, sondern eine **Steigerung**:
+
+    1. Schau dir deinen Durchschnitt der letzten zwei Wochen an.
+    2. Füg 1.000 bis 2.000 Schritte pro Tag hinzu.
+    3. Halte dieses neue Niveau zwei bis drei Wochen, dann fang von vorn an.
+
+    Wenn du heute 3.000 Schritte machst, sind 5.000 als Ziel schon eine echte Veränderung für deine Gesundheit.
+
+    ## Mehr Schritte, ohne darüber nachzudenken
+
+    - Eine Haltestelle früher aussteigen oder weiter entfernt parken.
+    - Beim Telefonieren gehen.
+    - Ein 10-minütiger Spaziergang nach jeder Mahlzeit (jedes Mal etwa 1.000 Schritte).
+    - Für ein oder zwei Stockwerke die Treppe nehmen.
+
+    ## Zusammengefasst
+
+    Wie die Empfehlungen der WHO betonen: Jede Bewegung zählt. In Omeo werden deine Schritte Tag für Tag zusammen mit deinem Wochendurchschnitt verfolgt: So kannst du dir ein Ziel knapp darüber setzen und zusehen, wie du Fortschritte machst.

@@ -20,6 +20,7 @@ from rest_framework.test import APIClient
 from apps.blog.management.commands.seed_blog import last_publication_slot
 from apps.blog.models import Article, Pillar, Quote, Source
 from apps.blog.presenters import reading_minutes
+from apps.core.i18n import LOCALES
 from apps.core.models import ContentStatus
 
 SEED_FOLDER = Path(__file__).resolve().parents[3] / "seeds" / "blog"
@@ -76,6 +77,29 @@ class TestSeed:
         call_command("seed_blog", stdout=StringIO())
         article.refresh_from_db()
         assert article.title["fr"] == "Corrigé"
+
+    def test_articles_written_in_all_locales(self) -> None:
+        call_command("seed_blog", stdout=StringIO())
+        for article in Article.objects.prefetch_related("quotes"):
+            for field in ("slug", "title", "excerpt", "body", "seo_title", "seo_description", "keyword", "cover_alt"):
+                assert set(getattr(article, field)) == set(LOCALES), (article.slug["fr"], field)
+            assert set(article.key_points) == set(LOCALES)
+            assert all(set(item["question"]) == set(LOCALES) for item in article.faq)
+            assert all(set(quote.text) == set(LOCALES) for quote in article.quotes.all())
+
+    def test_reseed_fills_missing_locales_only(self) -> None:
+        call_command("seed_blog", stdout=StringIO())
+        article = Article.objects.get(slug__fr="zone-2-cardio-lent-endurance")
+        expected_ja = article.title["ja"]
+        article.title = {"fr": "Corrigé", "en": "Fixed", "de": "Korrigiert"}
+        article.key_points = {"fr": article.key_points["fr"]}
+        article.save()
+        call_command("seed_blog", stdout=StringIO())
+        article.refresh_from_db()
+        assert article.title["fr"] == "Corrigé"
+        assert article.title["de"] == "Korrigiert"
+        assert article.title["ja"] == expected_ja
+        assert set(article.key_points) == set(LOCALES)
 
     def test_quotes_are_sourced(self) -> None:
         call_command("seed_blog", stdout=StringIO())
@@ -193,6 +217,12 @@ class TestDetail:
         body = anon.get("/api/v1/blog/articles/f-en", HTTP_ACCEPT_LANGUAGE="de").json()
         assert body["locale"] == "en"
         assert body["title"] == "Title f"
+
+    def test_found_by_slug_of_any_locale(self, anon: APIClient, pillar: Pillar) -> None:
+        make_article(pillar, "g", slug={"fr": "g-fr", "en": "g-en", "es": "g-es"}, body={"fr": "Texte", "es": "Texto"})
+        body = anon.get("/api/v1/blog/articles/g-es", HTTP_ACCEPT_LANGUAGE="es").json()
+        assert body["locale"] == "es"
+        assert body["slug"] == "g-es"
 
     def test_unknown_slug(self, anon: APIClient) -> None:
         assert anon.get("/api/v1/blog/articles/nope").status_code == 404

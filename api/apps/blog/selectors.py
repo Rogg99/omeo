@@ -8,6 +8,7 @@ from django.db.models import Count, Exists, OuterRef, Prefetch, Q, QuerySet, Val
 from django.utils import timezone
 
 from apps.blog.models import Article, ArticleLike, Comment, CommentLike, CommentStatus, Pillar, Quote
+from apps.core.i18n import LOCALES
 from apps.core.models import ContentStatus
 
 HOME_LIMIT = 8
@@ -30,10 +31,13 @@ def home_articles() -> list[Article]:
 
 
 def article_by_slug(*, slug: str) -> Article | None:
-    """Article dont l'adresse, dans l'une ou l'autre langue, vaut `slug`."""
+    """Article dont l'adresse, dans l'une des langues du contrat, vaut `slug`."""
+    matches = Q()
+    for locale in LOCALES:
+        matches |= Q(**{f"slug__{locale}": slug})
     return (
         published_articles()
-        .filter(Q(slug__fr=slug) | Q(slug__en=slug))
+        .filter(matches)
         .prefetch_related(Prefetch("quotes", queryset=Quote.objects.select_related("source")), "sources")
         .first()
     )

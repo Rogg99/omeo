@@ -1,57 +1,167 @@
 pillar: wellbeing
 author_name: Omeo
-sources: [spiegel-2004, tasali-2022]
+sources:
+- spiegel-2004
+- tasali-2022
 slug:
   fr: sommeil-et-prise-de-poids
   en: sleep-and-weight-gain
+  es: sueno-y-aumento-de-peso
+  pt: sono-e-aumento-de-peso
+  ar: sleep-and-weight-gain
+  zh: sleep-and-weight-gain
+  ja: sleep-and-weight-gain
+  de: schlaf-und-gewichtszunahme
 title:
-  fr: "Sommeil et prise de poids : le lien prouvé par les études"
-  en: "Sleep and weight gain: the link proven by research"
+  fr: 'Sommeil et prise de poids : le lien prouvé par les études'
+  en: 'Sleep and weight gain: the link proven by research'
+  es: 'Sueño y aumento de peso: la relación demostrada por los estudios'
+  pt: 'Sono e aumento de peso: a ligação comprovada pelos estudos'
+  ar: 'النوم وزيادة الوزن: العلاقة التي أثبتتها الدراسات'
+  zh: 睡眠与体重增加：研究证实的关联
+  ja: 睡眠と体重増加：研究で証明されたつながり
+  de: 'Schlaf und Gewichtszunahme: der durch Studien belegte Zusammenhang'
 excerpt:
   fr: Mal dormir donne faim, et pas de n'importe quoi. Deux études expliquent comment le manque de sommeil dérègle l'appétit, et comment dormir un peu plus aide à moins manger.
   en: Poor sleep makes you hungry, and not for just anything. Two studies explain how lack of sleep disrupts appetite, and how sleeping a little more helps you eat less.
+  es: Dormir mal da hambre, y no de cualquier cosa. Dos estudios explican cómo la falta de sueño desajusta el apetito, y cómo dormir un poco más ayuda a comer menos.
+  pt: Dormir mal dá fome, e não de uma coisa qualquer. Dois estudos explicam como a falta de sono desregula o apetite, e como dormir um pouco mais ajuda a comer menos.
+  ar: قلة النوم تُشعرك بالجوع، وليس إلى أي طعام كان. دراستان تشرحان كيف تُخلّ قلة النوم بالشهية، وكيف يساعد النوم قليلاً أكثر على الأكل أقل.
+  zh: 睡不好会让人饿，而且不是想吃随便什么东西。两项研究解释了睡眠不足如何扰乱食欲，以及多睡一会儿如何帮你少吃一点。
+  ja: よく眠れないとお腹が空きます。それも、何でもいいわけではありません。睡眠不足がどのように食欲を乱し、少し長く眠ることがどのように食べる量を減らすのかを、2つの研究が説明しています。
+  de: Schlechter Schlaf macht hungrig, und zwar nicht auf irgendwas. Zwei Studien erklären, wie Schlafmangel den Appetit durcheinanderbringt und wie etwas mehr Schlaf hilft, weniger zu essen.
 seo_title:
-  fr: "Manque de sommeil et poids : pourquoi mal dormir fait grossir"
-  en: "Lack of sleep and weight: why poor sleep leads to weight gain"
+  fr: 'Manque de sommeil et poids : pourquoi mal dormir fait grossir'
+  en: 'Lack of sleep and weight: why poor sleep leads to weight gain'
+  es: 'Falta de sueño y peso: por qué dormir mal hace engordar'
+  pt: 'Falta de sono e peso: porque é que dormir mal faz engordar'
+  ar: 'قلة النوم والوزن: لماذا تسبب قلة النوم زيادة الوزن'
+  zh: 睡眠不足与体重：为什么睡不好会发胖
+  ja: 睡眠不足と体重：よく眠れないと太る理由
+  de: 'Schlafmangel und Gewicht: Warum schlechter Schlaf dick macht'
 seo_description:
   fr: Comment le manque de sommeil augmente la faim (leptine, ghréline) et pourquoi dormir davantage réduit les apports. Les études et des conseils concrets pour mieux dormir.
   en: How lack of sleep increases hunger (leptin, ghrelin) and why sleeping more reduces intake. The research and practical tips for better sleep.
+  es: Cómo la falta de sueño aumenta el hambre (leptina, grelina) y por qué dormir más reduce la ingesta. Los estudios y consejos concretos para dormir mejor.
+  pt: Como a falta de sono aumenta a fome (leptina, grelina) e porque é que dormir mais reduz o consumo. Os estudos e conselhos concretos para dormir melhor.
+  ar: كيف تزيد قلة النوم الشعور بالجوع (اللبتين، والغريلين) ولماذا يقلل النوم الأطول من كمية الطعام. الدراسات ونصائح عملية لنوم أفضل.
+  zh: 睡眠不足如何增加饥饿感（瘦素、饥饿素），为什么多睡能减少摄入。相关研究以及改善睡眠的实用建议。
+  ja: 睡眠不足がどのように空腹感を高めるのか（レプチン、グレリン）、そしてなぜよく眠ると摂取量が減るのか。研究結果と、よりよく眠るための具体的なヒントを紹介します。
+  de: Wie Schlafmangel den Hunger steigert (Leptin, Ghrelin) und warum mehr Schlaf die Nahrungsaufnahme senkt. Die Studien und konkrete Tipps für besseren Schlaf.
 keyword:
   fr: sommeil et poids
   en: sleep and weight
+  es: sueño y peso
+  pt: sono e peso
+  ar: النوم والوزن
+  zh: 睡眠与体重
+  ja: 睡眠と体重
+  de: Schlaf und Gewicht
 cover_alt:
   fr: Chambre calme et sombre avec un lit fait et une lampe de chevet éteinte
   en: Calm, dark bedroom with a made bed and a bedside lamp switched off
+  es: Dormitorio tranquilo y oscuro con una cama hecha y una lámpara de noche apagada
+  pt: Quarto calmo e escuro com uma cama feita e um candeeiro de mesa de cabeceira apagado
+  ar: غرفة نوم هادئة ومظلمة فيها سرير مرتب ومصباح جانبي مطفأ
+  zh: 安静昏暗的卧室，床铺整齐，床头灯关着
+  ja: 整えられたベッドと消えたベッドサイドランプのある、静かで暗い寝室
+  de: Ruhiges, dunkles Schlafzimmer mit gemachtem Bett und ausgeschalteter Nachttischlampe
 key_points:
   fr:
-    - Deux nuits courtes suffisent à dérégler les hormones de la faim et de la satiété.
-    - Le manque de sommeil augmente surtout l'envie d'aliments riches en calories.
-    - Dans un essai de 2022, dormir environ 1 h de plus a réduit les apports d'environ 270 kcal par jour.
-    - Des horaires réguliers comptent autant que la durée.
+  - Deux nuits courtes suffisent à dérégler les hormones de la faim et de la satiété.
+  - Le manque de sommeil augmente surtout l'envie d'aliments riches en calories.
+  - Dans un essai de 2022, dormir environ 1 h de plus a réduit les apports d'environ 270 kcal par jour.
+  - Des horaires réguliers comptent autant que la durée.
   en:
-    - Two short nights are enough to disrupt hunger and fullness hormones.
-    - Lack of sleep mostly increases cravings for calorie-dense foods.
-    - In a 2022 trial, sleeping about 1 hour more cut intake by about 270 kcal a day.
-    - Regular sleep times matter as much as duration.
+  - Two short nights are enough to disrupt hunger and fullness hormones.
+  - Lack of sleep mostly increases cravings for calorie-dense foods.
+  - In a 2022 trial, sleeping about 1 hour more cut intake by about 270 kcal a day.
+  - Regular sleep times matter as much as duration.
+  es:
+  - Dos noches cortas bastan para desajustar las hormonas del hambre y de la saciedad.
+  - La falta de sueño aumenta sobre todo las ganas de alimentos ricos en calorías.
+  - En un ensayo de 2022, dormir aproximadamente 1 h más redujo la ingesta en unas 270 kcal al día.
+  - Los horarios regulares cuentan tanto como la duración.
+  pt:
+  - Duas noites curtas bastam para desregular as hormonas da fome e da saciedade.
+  - A falta de sono aumenta sobretudo a vontade de alimentos ricos em calorias.
+  - Num ensaio de 2022, dormir cerca de 1 h a mais reduziu o consumo em cerca de 270 kcal por dia.
+  - Horários regulares contam tanto como a duração.
+  ar:
+  - تكفي ليلتان قصيرتان للإخلال بهرمونات الجوع والشبع.
+  - قلة النوم تزيد بشكل خاص الرغبة في الأطعمة الغنية بالسعرات.
+  - في تجربة عام 2022، أدى النوم ساعة إضافية تقريباً إلى خفض الاستهلاك بنحو 270 سعرة حرارية يومياً.
+  - انتظام المواعيد مهم بقدر المدة.
+  zh:
+  - 仅两晚睡眠不足，就足以扰乱饥饿和饱腹激素。
+  - 睡眠不足主要会增加对高热量食物的渴望。
+  - 在 2022 年的一项试验中，每晚多睡约 1 小时，每天摄入减少了约 270 千卡。
+  - 作息规律和睡眠时长同样重要。
+  ja:
+  - 短い睡眠が2晩続くだけで、空腹と満腹のホルモンが乱れます。
+  - 睡眠不足は、とくに高カロリーな食べ物への欲求を高めます。
+  - 2022年の試験では、約1時間長く眠ることで、摂取量が1日約270 kcal減りました。
+  - 規則正しい睡眠時間は、睡眠の長さと同じくらい大切です。
+  de:
+  - Zwei kurze Nächte reichen, um die Hunger- und Sättigungshormone durcheinanderzubringen.
+  - Schlafmangel steigert vor allem die Lust auf kalorienreiche Lebensmittel.
+  - In einer Studie von 2022 senkte etwa 1 Stunde mehr Schlaf die Zufuhr um rund 270 kcal pro Tag.
+  - Regelmäßige Schlafzeiten zählen ebenso viel wie die Dauer.
 faq:
-  - question:
-      fr: Combien d'heures faut-il dormir ?
-      en: How many hours should I sleep?
-    answer:
-      fr: La plupart des adultes ont besoin de 7 à 9 heures par nuit. Le bon repère est de te réveiller reposé(e), sans réveil, les jours de repos.
-      en: Most adults need 7 to 9 hours a night. A good sign is waking up rested, without an alarm, on days off.
-  - question:
-      fr: La sieste compense-t-elle une nuit courte ?
-      en: Can a nap make up for a short night?
-    answer:
-      fr: Une sieste de 10 à 20 minutes en début d'après-midi aide à récupérer de la vigilance. Plus longue ou tardive, elle peut gêner le sommeil de la nuit suivante.
-      en: A 10 to 20 minute nap in the early afternoon helps restore alertness. Longer or later, it can disturb the following night's sleep.
-  - question:
-      fr: Mal dormir peut-il cacher un problème de santé ?
-      en: Can poor sleep be a sign of a health problem?
-    answer:
-      fr: Oui. Ronflements forts, pauses respiratoires, somnolence importante dans la journée ou insomnie qui dure méritent une consultation, notamment pour dépister une apnée du sommeil.
-      en: Yes. Loud snoring, breathing pauses, strong daytime sleepiness or lasting insomnia warrant a consultation, notably to screen for sleep apnoea.
+- question:
+    fr: Combien d'heures faut-il dormir ?
+    en: How many hours should I sleep?
+    es: ¿Cuántas horas hay que dormir?
+    pt: Quantas horas é preciso dormir?
+    ar: كم ساعة يجب أن أنام؟
+    zh: 需要睡几个小时？
+    ja: 何時間眠ればいいですか？
+    de: Wie viele Stunden sollte man schlafen?
+  answer:
+    fr: La plupart des adultes ont besoin de 7 à 9 heures par nuit. Le bon repère est de te réveiller reposé(e), sans réveil, les jours de repos.
+    en: Most adults need 7 to 9 hours a night. A good sign is waking up rested, without an alarm, on days off.
+    es: La mayoría de los adultos necesita de 7 a 9 horas por noche. La buena referencia es despertarte descansado/a, sin despertador, los días de descanso.
+    pt: A maioria dos adultos precisa de 7 a 9 horas por noite. A boa referência é acordares descansado(a), sem despertador, nos dias de descanso.
+    ar: يحتاج معظم البالغين إلى 7 إلى 9 ساعات في الليلة. والمؤشر الجيد هو أن تستيقظ مرتاحاً، دون منبّه، في أيام الراحة.
+    zh: 大多数成年人每晚需要 7 至 9 小时。一个好的参考是：休息日不用闹钟也能精神饱满地醒来。
+    ja: ほとんどの成人は、1晩に7〜9時間の睡眠が必要です。休日に目覚ましなしで、すっきり目覚められるかどうかがよい目安です。
+    de: Die meisten Erwachsenen brauchen 7 bis 9 Stunden pro Nacht. Ein guter Anhaltspunkt ist, an freien Tagen ohne Wecker ausgeruht aufzuwachen.
+- question:
+    fr: La sieste compense-t-elle une nuit courte ?
+    en: Can a nap make up for a short night?
+    es: ¿La siesta compensa una noche corta?
+    pt: A sesta compensa uma noite curta?
+    ar: هل تعوّض القيلولة ليلة قصيرة؟
+    zh: 午睡能弥补一晚的睡眠不足吗？
+    ja: 昼寝で短い夜を補えますか？
+    de: Gleicht ein Mittagsschlaf eine kurze Nacht aus?
+  answer:
+    fr: Une sieste de 10 à 20 minutes en début d'après-midi aide à récupérer de la vigilance. Plus longue ou tardive, elle peut gêner le sommeil de la nuit suivante.
+    en: A 10 to 20 minute nap in the early afternoon helps restore alertness. Longer or later, it can disturb the following night's sleep.
+    es: Una siesta de 10 a 20 minutos a primera hora de la tarde ayuda a recuperar el estado de alerta. Más larga o más tardía, puede perjudicar el sueño de la noche siguiente.
+    pt: Uma sesta de 10 a 20 minutos no início da tarde ajuda a recuperar a vigilância. Mais longa ou tardia, pode perturbar o sono da noite seguinte.
+    ar: قيلولة من 10 إلى 20 دقيقة في بداية فترة ما بعد الظهر تساعد على استعادة اليقظة. أما إذا طالت أو تأخرت، فقد تعيق نوم الليلة التالية.
+    zh: 午后早些时候小睡 10 至 20 分钟有助于恢复警觉。睡得太久或太晚，可能会影响当晚的睡眠。
+    ja: 午後の早い時間に10〜20分昼寝をすると、注意力の回復に役立ちます。それより長かったり遅い時間だったりすると、その夜の睡眠を妨げることがあります。
+    de: Ein Nickerchen von 10 bis 20 Minuten am frühen Nachmittag hilft, die Wachheit wiederherzustellen. Länger oder später kann es den Schlaf in der folgenden Nacht stören.
+- question:
+    fr: Mal dormir peut-il cacher un problème de santé ?
+    en: Can poor sleep be a sign of a health problem?
+    es: ¿Dormir mal puede ocultar un problema de salud?
+    pt: Dormir mal pode esconder um problema de saúde?
+    ar: هل يمكن أن تُخفي قلة النوم مشكلة صحية؟
+    zh: 睡不好可能隐藏着健康问题吗？
+    ja: よく眠れないのは、健康問題が隠れているサインですか？
+    de: Kann schlechter Schlaf ein Gesundheitsproblem verbergen?
+  answer:
+    fr: Oui. Ronflements forts, pauses respiratoires, somnolence importante dans la journée ou insomnie qui dure méritent une consultation, notamment pour dépister une apnée du sommeil.
+    en: Yes. Loud snoring, breathing pauses, strong daytime sleepiness or lasting insomnia warrant a consultation, notably to screen for sleep apnoea.
+    es: Sí. Ronquidos fuertes, pausas respiratorias, somnolencia importante durante el día o un insomnio que dura merecen una consulta, sobre todo para descartar una apnea del sueño.
+    pt: Sim. Ressonar forte, pausas respiratórias, sonolência importante durante o dia ou insónia que se prolonga merecem uma consulta, nomeadamente para despistar uma apneia do sono.
+    ar: نعم. الشخير القوي، وتوقف التنفس، والنعاس الشديد خلال النهار، أو الأرق المستمر تستحق استشارة طبية، خاصة للكشف عن انقطاع النفس أثناء النوم.
+    zh: 可能。打鼾严重、呼吸暂停、白天明显嗜睡或长期失眠都值得就医，尤其是为了筛查睡眠呼吸暂停。
+    ja: その可能性があります。大きないびき、呼吸の停止、日中の強い眠気、長引く不眠がある場合は、とくに睡眠時無呼吸症候群を調べるために受診しましょう。
+    de: Ja. Lautes Schnarchen, Atemaussetzer, starke Tagesmüdigkeit oder anhaltende Schlaflosigkeit sollten ärztlich abgeklärt werden, insbesondere um eine Schlafapnoe zu erkennen.
 body:
   fr: |
     On parle beaucoup d'alimentation et de sport pour gérer son poids. Le sommeil, lui, est souvent oublié. Pourtant, les études montrent qu'il agit directement sur **l'appétit**.
@@ -127,3 +237,225 @@ body:
     ## In short
 
     If you want to eat better or lose weight, your sleep is part of the solution. Try noting your bedtimes for two weeks and comparing them with the meals you log in Omeo: the link between your nights and your cravings often becomes obvious.
+  es: |
+    Se habla mucho de alimentación y deporte para controlar el peso. El sueño, en cambio, a menudo se olvida. Sin embargo, los estudios muestran que actúa directamente sobre **el apetito**.
+
+    ## Dos noches cortas, y el apetito se dispara
+
+    En 2004, un equipo de la Universidad de Chicago publicó en los *Annals of Internal Medicine* un experimento que se ha convertido en un clásico. Hombres jóvenes y sanos durmieron **4 horas** durante dos noches, y luego **10 horas** durante dos noches.
+
+    Después de las noches cortas:
+
+    - la **leptina**, la hormona que señala la saciedad, había bajado alrededor de un 18 %;
+    - la **grelina**, la hormona que estimula el hambre, había aumentado alrededor de un 28 %;
+    - el hambre percibida había aumentado un 24 %, con una atracción marcada por los **alimentos dulces, salados y ricos en almidón**.
+
+    Dicho de otro modo, un cuerpo cansado reclama energía rápida.
+
+    ## Dormir más para comer menos
+
+    Quedaba por saber si lo contrario funcionaba. En 2022, un ensayo aleatorizado publicado en *JAMA Internal Medicine* siguió a 80 adultos con sobrepeso que solían dormir menos de 6 h 30. La mitad recibió consejos personalizados para **alargar sus noches**.
+
+    Resultado, en condiciones de vida real: este grupo ganó alrededor de **1 h 10 de sueño** por noche y redujo su ingesta en unas **270 kcal al día** respecto al grupo de control, sin ninguna consigna alimentaria. A la larga, la diferencia puede pesar mucho.
+
+    ## Por qué tiene lógica
+
+    Cuando te falta sueño, estás despierto/a más tiempo, así que tienes más ocasiones de comer. El cansancio también reduce el autocontrol y aumenta el atractivo de la comida reconfortante. Y un día agotador rara vez deja energía para hacer deporte o cocinar.
+
+    ## Seis hábitos que ayudan de verdad
+
+    1. **Horarios regulares**, también el fin de semana, con una hora de margen.
+    2. **Luz por la mañana**: salir unos minutos ayuda a ajustar el reloj interno.
+    3. **Nada de cafeína después de primera hora de la tarde.**
+    4. **Poco alcohol por la noche**: ayuda a conciliar el sueño, pero empeora su calidad.
+    5. **Un dormitorio fresco, oscuro y tranquilo.**
+    6. **Menos pantallas** en la hora previa a acostarte.
+
+    ## En resumen
+
+    Si buscas comer mejor o perder peso, tu sueño forma parte de la solución. Prueba a anotar tus horas de acostarte durante dos semanas y compáralas con tus comidas registradas en Omeo: la relación entre tus noches y tus antojos suele saltar a la vista.
+  pt: |
+    Fala-se muito de alimentação e desporto para gerir o peso. O sono, esse, é muitas vezes esquecido. No entanto, os estudos mostram que atua diretamente sobre **o apetite**.
+
+    ## Duas noites curtas, e o apetite dispara
+
+    Em 2004, uma equipa da Universidade de Chicago publicou nos *Annals of Internal Medicine* uma experiência que se tornou clássica. Jovens homens saudáveis dormiram **4 horas** durante duas noites, depois **10 horas** durante duas noites.
+
+    Depois das noites curtas:
+
+    - a **leptina**, a hormona que sinaliza a saciedade, tinha baixado cerca de 18 %;
+    - a **grelina**, a hormona que estimula a fome, tinha aumentado cerca de 28 %;
+    - a fome sentida tinha aumentado 24 %, com uma atração marcada por **alimentos doces, salgados e ricos em amido**.
+
+    Por outras palavras, um corpo cansado reclama energia rápida.
+
+    ## Dormir mais para comer menos
+
+    Faltava saber se o inverso funcionava. Em 2022, um ensaio aleatorizado publicado na *JAMA Internal Medicine* acompanhou 80 adultos com excesso de peso que dormiam habitualmente menos de 6 h 30. Metade recebeu conselhos personalizados para **prolongar as noites**.
+
+    Resultado, em condições de vida real: este grupo ganhou cerca de **1 h 10 de sono** por noite e reduziu o consumo em cerca de **270 kcal por dia** em relação ao grupo de controlo, sem qualquer instrução alimentar. A longo prazo, a diferença pode pesar muito.
+
+    ## Porque é que faz sentido
+
+    Quando te falta sono, estás acordado(a) mais tempo, logo tens mais ocasiões para comer. O cansaço reduz também o autocontrolo e aumenta a atração por comidas reconfortantes. E um dia exausto raramente deixa energia para fazer desporto ou cozinhar.
+
+    ## Seis hábitos que ajudam realmente
+
+    1. **Horários regulares**, incluindo ao fim de semana, com uma hora de margem.
+    2. **Luz de manhã**: sair alguns minutos ajuda a acertar o relógio interno.
+    3. **Nada de cafeína depois do início da tarde.**
+    4. **Pouco álcool à noite**: ajuda a adormecer, mas degrada a qualidade do sono.
+    5. **Um quarto fresco, escuro e silencioso.**
+    6. **Uma rotina de ecrãs reduzida** na hora antes de deitar.
+
+    ## Em resumo
+
+    Se procuras comer melhor ou perder peso, o teu sono faz parte da solução. Experimenta registar as tuas horas de deitar durante duas semanas e compará-las com as refeições registadas no Omeo: a ligação entre as tuas noites e as tuas fomes repentinas salta muitas vezes à vista.
+  ar: |
+    يكثر الحديث عن التغذية والرياضة لضبط الوزن. أما النوم، فكثيراً ما يُنسى. ومع ذلك، تُظهر الدراسات أنه يؤثر مباشرة في **الشهية**.
+
+    ## ليلتان قصيرتان، وتنفلت الشهية
+
+    في عام 2004، نشر فريق من جامعة شيكاغو في *Annals of Internal Medicine* تجربة أصبحت كلاسيكية. نام شبان أصحاء **4 ساعات** لليلتين، ثم **10 ساعات** لليلتين.
+
+    بعد الليالي القصيرة:
+
+    - انخفض **اللبتين**، وهو الهرمون الذي يُشير إلى الشبع، بنحو 18 %؛
+    - ارتفع **الغريلين**، وهو الهرمون الذي يحفّز الجوع، بنحو 28 %؛
+    - ازداد الجوع المحسوس بنسبة 24 %، مع انجذاب واضح إلى **الأطعمة الحلوة والمالحة والغنية بالنشويات**.
+
+    بعبارة أخرى، الجسم المتعب يطالب بطاقة سريعة.
+
+    ## النوم أكثر لتأكل أقل
+
+    بقي أن نعرف إن كان العكس صحيحاً. في عام 2022، تابعت تجربة عشوائية نُشرت في *JAMA Internal Medicine* ثمانين بالغاً يعانون من زيادة الوزن ويعتادون النوم أقل من 6 ساعات ونصف. وتلقى نصفهم نصائح مخصصة **لإطالة لياليهم**.
+
+    النتيجة، في ظروف الحياة الواقعية: كسبت هذه المجموعة نحو **ساعة و10 دقائق من النوم** في الليلة، وخفّضت استهلاكها بنحو **270 سعرة حرارية يومياً** مقارنة بالمجموعة الضابطة، دون أي تعليمات غذائية. وعلى المدى الطويل، قد يكون لهذا الفرق وزن كبير.
+
+    ## لماذا هذا منطقي
+
+    حين ينقصك النوم، تبقى مستيقظاً لفترة أطول، فتتاح لك فرص أكثر للأكل. والتعب يقلل أيضاً من ضبط النفس ويزيد من جاذبية الأطعمة المريحة. واليوم المُنهِك نادراً ما يترك طاقة لممارسة الرياضة أو الطبخ.
+
+    ## ست عادات تساعد حقاً
+
+    1. **مواعيد منتظمة**، بما في ذلك عطلة نهاية الأسبوع، بفارق ساعة على الأكثر.
+    2. **الضوء في الصباح**: الخروج بضع دقائق يساعد على ضبط الساعة الداخلية.
+    3. **لا كافيين بعد بداية فترة ما بعد الظهر.**
+    4. **قليل من الكحول في المساء**: يساعد على النوم، لكنه يُفسد جودته.
+    5. **غرفة باردة ومظلمة وهادئة.**
+    6. **تقليل وقت الشاشات** في الساعة التي تسبق النوم.
+
+    ## باختصار
+
+    إذا كنت تسعى إلى أكل أفضل أو إنقاص وزنك، فنومك جزء من الحل. جرّب تسجيل مواعيد نومك لمدة أسبوعين ومقارنتها بوجباتك المسجلة في Omeo: كثيراً ما تبدو العلاقة بين لياليك ونوبات جوعك واضحة للعيان.
+  zh: |
+    说到体重管理，人们谈论最多的是饮食和运动。睡眠却常常被遗忘。然而研究表明，它会直接影响**食欲**。
+
+    ## 两晚睡眠不足，食欲就失控
+
+    2004 年，芝加哥大学的一个团队在 *Annals of Internal Medicine* 上发表了一项如今已成经典的实验。健康的年轻男性先连续两晚只睡 **4 小时**，再连续两晚睡 **10 小时**。
+
+    睡眠不足的两晚之后：
+
+    - 传递饱腹信号的激素**瘦素**下降了约 18%；
+    - 刺激饥饿的激素**饥饿素**上升了约 28%；
+    - 饥饿感增加了 24%，并且明显偏爱**甜食、咸食和富含淀粉的食物**。
+
+    换句话说，疲惫的身体渴望快速的能量。
+
+    ## 多睡一点，少吃一点
+
+    接下来的问题是反过来是否成立。2022 年，一项发表在 *JAMA Internal Medicine* 上的随机试验跟踪了 80 名平时睡眠不足 6 小时 30 分的超重成年人。其中一半获得了个性化建议，以**延长夜间睡眠**。
+
+    结果，在真实生活条件下：这一组每晚多睡了约 **1 小时 10 分**，与对照组相比，每天摄入减少了约 **270 千卡**，而且没有任何饮食方面的要求。长期下来，这一差距可能相当可观。
+
+    ## 为什么这合乎逻辑
+
+    睡眠不足时，你醒着的时间更长，吃东西的机会也就更多。疲劳还会削弱自控力，让安慰性食物更有吸引力。而精疲力竭的一天，很少还留有精力去运动或做饭。
+
+    ## 六个真正有用的习惯
+
+    1. **作息规律**，包括周末，误差不超过一小时。
+    2. **早上晒晒太阳**：出门几分钟有助于校准生物钟。
+    3. **午后早些时候之后不摄入咖啡因。**
+    4. **晚上少喝酒**：它能帮你入睡，但会降低睡眠质量。
+    5. **卧室凉爽、昏暗、安静。**
+    6. 睡前一小时**减少看屏幕**。
+
+    ## 简而言之
+
+    如果你想吃得更好或减重，睡眠也是解决方案的一部分。试着记录两周的就寝时间，并与你在 Omeo 中记录的饮食对比：夜晚睡眠与嘴馋之间的联系往往一目了然。
+  ja: |
+    体重管理といえば、食事や運動の話がよく出ます。でも睡眠は忘れられがちです。ところが研究によると、睡眠は**食欲**に直接はたらきかけます。
+
+    ## 短い夜が2晩続くと、食欲が暴走する
+
+    2004年、シカゴ大学の研究チームが *Annals of Internal Medicine* に、いまでは古典となった実験を発表しました。健康な若い男性たちが、2晩は**4時間**、別の2晩は**10時間**眠りました。
+
+    短い睡眠のあと：
+
+    - 満腹を知らせるホルモン、**レプチン**は約18%減少しました。
+    - 空腹を促すホルモン、**グレリン**は約28%増加しました。
+    - 感じる空腹感は24%増え、**甘いもの、しょっぱいもの、でんぷん質の多い食べ物**への欲求がはっきり高まりました。
+
+    つまり、疲れた体はすばやく得られるエネルギーを求めるのです。
+
+    ## 長く眠って、食べる量を減らす
+
+    では、その逆も成り立つのでしょうか。2022年、*JAMA Internal Medicine* に掲載されたランダム化試験では、ふだんの睡眠が6時間30分未満の体重過多の成人80人を追跡しました。半数は、**睡眠時間を延ばす**ための個別のアドバイスを受けました。
+
+    結果、実生活の条件で、このグループは1晩あたり約**1時間10分睡眠が増え**、対照グループと比べて摂取量が1日約**270 kcal**減りました。食事の指示は一切ありませんでした。長い目で見れば、この差は大きなものになりえます。
+
+    ## なぜ理にかなっているのか
+
+    睡眠が足りないと、起きている時間が長くなり、食べる機会も増えます。疲労は自制心を弱め、癒やしを求める食べ物の魅力を高めます。そして疲れ切った1日には、運動や料理をする気力がなかなか残りません。
+
+    ## 本当に役立つ6つの習慣
+
+    1. 週末も含めて、前後1時間以内の**規則正しい睡眠時間**。
+    2. **朝の光**：数分外に出ると、体内時計を整える助けになります。
+    3. **午後の早い時間以降はカフェインをとらない。**
+    4. **夜のアルコールは控えめに**：寝つきはよくなりますが、睡眠の質を下げます。
+    5. **涼しく、暗く、静かな寝室。**
+    6. 寝る前の1時間は**画面を見る時間を減らす**。
+
+    ## まとめ
+
+    食生活を改善したい、体重を減らしたいなら、睡眠も解決策の一部です。2週間、寝た時刻をメモして、Omeo に記録した食事と比べてみましょう。夜の睡眠と食欲の暴走のつながりが、はっきり見えてくることがよくあります。
+  de: |
+    Beim Gewichtsmanagement ist viel von Ernährung und Sport die Rede. Der Schlaf wird dagegen oft vergessen. Dabei zeigen Studien, dass er direkt auf **den Appetit** wirkt.
+
+    ## Zwei kurze Nächte, und der Appetit gerät außer Kontrolle
+
+    2004 veröffentlichte ein Team der University of Chicago in den *Annals of Internal Medicine* ein inzwischen klassisches Experiment. Junge, gesunde Männer schliefen zwei Nächte lang **4 Stunden**, dann zwei Nächte lang **10 Stunden**.
+
+    Nach den kurzen Nächten:
+
+    - war **Leptin**, das Hormon, das Sättigung signalisiert, um etwa 18 % gesunken;
+    - war **Ghrelin**, das Hormon, das den Hunger anregt, um etwa 28 % gestiegen;
+    - war das Hungergefühl um 24 % gestiegen, mit einer deutlichen Vorliebe für **süße, salzige und stärkereiche Lebensmittel**.
+
+    Mit anderen Worten: Ein müder Körper verlangt nach schneller Energie.
+
+    ## Mehr schlafen, um weniger zu essen
+
+    Blieb die Frage, ob das Umgekehrte funktioniert. 2022 begleitete eine in *JAMA Internal Medicine* veröffentlichte randomisierte Studie 80 übergewichtige Erwachsene, die normalerweise weniger als 6,5 Stunden schliefen. Die Hälfte erhielt persönliche Ratschläge, um **ihre Nächte zu verlängern**.
+
+    Ergebnis, unter realen Lebensbedingungen: Diese Gruppe gewann etwa **1 Stunde 10 Minuten Schlaf** pro Nacht und senkte ihre Zufuhr um etwa **270 kcal pro Tag** im Vergleich zur Kontrollgruppe, ganz ohne Ernährungsvorgaben. Auf Dauer kann dieser Unterschied stark ins Gewicht fallen.
+
+    ## Warum das logisch ist
+
+    Wenn dir Schlaf fehlt, bist du länger wach und hast also mehr Gelegenheiten zu essen. Müdigkeit verringert außerdem die Selbstkontrolle und steigert den Reiz von Trostessen. Und ein erschöpfender Tag lässt selten Energie für Sport oder Kochen.
+
+    ## Sechs Gewohnheiten, die wirklich helfen
+
+    1. **Regelmäßige Schlafzeiten**, auch am Wochenende, auf eine Stunde genau.
+    2. **Licht am Morgen**: Ein paar Minuten draußen helfen, die innere Uhr einzustellen.
+    3. **Kein Koffein nach dem frühen Nachmittag.**
+    4. **Wenig Alkohol am Abend**: Er hilft beim Einschlafen, verschlechtert aber die Schlafqualität.
+    5. **Ein kühles, dunkles und ruhiges Schlafzimmer.**
+    6. **Weniger Bildschirmzeit** in der Stunde vor dem Zubettgehen.
+
+    ## Kurz gesagt
+
+    Wenn du dich besser ernähren oder abnehmen willst, ist dein Schlaf Teil der Lösung. Notiere zwei Wochen lang deine Schlafenszeiten und vergleiche sie mit deinen in Omeo erfassten Mahlzeiten: Der Zusammenhang zwischen deinen Nächten und deinem Heißhunger springt oft ins Auge.

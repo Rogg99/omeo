@@ -25,6 +25,7 @@ from django.db import transaction
 from django.utils import timezone
 
 from apps.blog.models import Article, Pillar, Quote, Source
+from apps.core.i18n import fill_missing_locales
 from apps.core.models import ContentStatus
 
 DEFAULT_FOLDER: Final = Path(settings.BASE_DIR) / "seeds" / "blog"
@@ -91,7 +92,7 @@ class Command(BaseCommand):
     def _pillars(self, rows: list[dict[str, Any]]) -> dict[str, Pillar]:
         out: dict[str, Pillar] = {}
         for order, row in enumerate(rows):
-            pillar, _ = Pillar.objects.get_or_create(
+            pillar, created = Pillar.objects.get_or_create(
                 slug=row["slug"],
                 defaults={
                     "name": row["name"],
@@ -100,6 +101,8 @@ class Command(BaseCommand):
                     "order": order,
                 },
             )
+            if not created:
+                fill_missing_locales(pillar, {"name": row["name"], "description": row["description"]})
             out[pillar.slug] = pillar
         return out
 

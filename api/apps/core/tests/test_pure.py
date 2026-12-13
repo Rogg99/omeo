@@ -57,6 +57,17 @@ class TestI18n:
     def test_to_api_locale(self, django: str | None, api: str) -> None:
         assert i18n.to_api_locale(django) == api
 
+    def test_with_missing_locales_adds_without_overwriting(self) -> None:
+        merged = i18n.with_missing_locales(
+            {"fr": "Graine", "en": "Seed", "de": "", "es": "Semilla editada"},
+            {"fr": "Autre", "es": "Semilla", "de": "Samen", "ja": "タネ", "klingon": "x"},
+        )
+        assert merged == {"fr": "Graine", "en": "Seed", "de": "Samen", "es": "Semilla editada", "ja": "タネ"}
+
+    def test_with_missing_locales_none_when_nothing_added(self) -> None:
+        assert i18n.with_missing_locales({"fr": "Graine", "ja": "タネ"}, {"fr": "Autre", "ja": "種"}) is None
+        assert i18n.with_missing_locales({"fr": "Graine"}, None) is None
+
     def test_validator_rejects_unknown_locale(self) -> None:
         from django.core.exceptions import ValidationError
 

@@ -1,37 +1,73 @@
 # Piliers du blog, dans l'ordre de la rotation hebdomadaire (docs/produit/blog.md)
 - slug: nutrition
-  name: { fr: Nutrition, en: Nutrition }
+  name: { fr: Nutrition, en: Nutrition, es: Nutrición, pt: Nutrição, ar: التغذية, zh: 营养, ja: 栄養, de: Ernährung }
   description:
     fr: Ce que tu manges, expliqué simplement et sans dogme, à partir des recommandations officielles et des études solides.
     en: What you eat, explained simply and without dogma, based on official guidelines and solid studies.
+    es: Lo que comes, explicado de forma sencilla y sin dogmas, a partir de las recomendaciones oficiales y de estudios sólidos.
+    pt: O que comes, explicado de forma simples e sem dogmas, com base nas recomendações oficiais e em estudos sólidos.
+    ar: ما تأكله، مشروحًا ببساطة ودون عقائدية، استنادًا إلى التوصيات الرسمية والدراسات الموثوقة.
+    zh: 基于官方建议和可靠研究，简单、不教条地讲清楚你吃的东西。
+    ja: 公式の推奨事項と信頼できる研究にもとづき、食事についてシンプルに、ドグマなしで解説します。
+    de: Was du isst, einfach und ohne Dogmen erklärt, auf Grundlage offizieller Empfehlungen und solider Studien.
   color: "#c25e1c"
 - slug: cardio
-  name: { fr: Cardio & cœur, en: Cardio & heart }
+  name: { fr: Cardio & cœur, en: Cardio & heart, es: Cardio y corazón, pt: Cardio e coração, ar: القلب واللياقة القلبية, zh: 有氧与心脏, ja: 有酸素運動と心臓, de: Cardio & Herz }
   description:
     fr: Endurance, tension, fréquence cardiaque, VFC... Comprendre ton cœur pour l'entraîner et le protéger.
     en: Endurance, blood pressure, heart rate, HRV... Understand your heart to train and protect it.
+    es: Resistencia, tensión arterial, frecuencia cardiaca, VFC... Entender tu corazón para entrenarlo y protegerlo.
+    pt: Resistência, tensão arterial, frequência cardíaca, VFC... Compreender o teu coração para o treinar e proteger.
+    ar: التحمّل، ضغط الدم، معدل ضربات القلب، تقلّب نبض القلب... افهم قلبك لتدرّبه وتحميه.
+    zh: 耐力、血压、心率、心率变异性……了解你的心脏，才能锻炼并保护它。
+    ja: 持久力、血圧、心拍数、HRV……心臓を理解して、鍛え、守りましょう。
+    de: Ausdauer, Blutdruck, Herzfrequenz, HRV... Verstehe dein Herz, um es zu trainieren und zu schützen.
   color: "#b23a3a"
 - slug: sport
-  name: { fr: Sport & mouvement, en: Sport & movement }
+  name: { fr: Sport & mouvement, en: Sport & movement, es: Deporte y movimiento, pt: Desporto e movimento, ar: الرياضة والحركة, zh: 运动与活动, ja: スポーツと体の動き, de: Sport & Bewegung }
   description:
     fr: Bouger plus, mieux et sans te blesser, à tout âge et à tout niveau.
     en: Move more, move better and stay injury-free, at any age and any level.
+    es: Moverte más, mejor y sin lesionarte, a cualquier edad y en cualquier nivel.
+    pt: Mexer-te mais, melhor e sem te lesionares, em qualquer idade e a qualquer nível.
+    ar: تحرّك أكثر وبشكل أفضل ودون إصابات، في أي عمر وأي مستوى.
+    zh: 无论年龄与水平，都能动得更多、更好，且不受伤。
+    ja: 年齢やレベルを問わず、もっと、上手に、けがなく体を動かしましょう。
+    de: Mehr und besser bewegen, ohne dich zu verletzen, in jedem Alter und auf jedem Niveau.
   color: "#33422f"
 - slug: tracking
-  name: { fr: Suivi santé, en: Health tracking }
+  name: { fr: Suivi santé, en: Health tracking, es: Seguimiento de salud, pt: Acompanhamento da saúde, ar: متابعة الصحة, zh: 健康追踪, ja: 健康管理, de: Gesundheits-Tracking }
   description:
     fr: Poids, tour de taille, données de montre... Les bons indicateurs, et comment les lire sans s'inquiéter pour rien.
     en: Weight, waist, smartwatch data... The right metrics, and how to read them without needless worry.
+    es: Peso, perímetro de cintura, datos del reloj... Los indicadores correctos y cómo leerlos sin preocuparte en vano.
+    pt: Peso, perímetro da cintura, dados do relógio... Os indicadores certos e como os ler sem preocupações desnecessárias.
+    ar: الوزن، محيط الخصر، بيانات الساعة الذكية... المؤشرات الصحيحة وكيف تقرؤها دون قلق لا داعي له.
+    zh: 体重、腰围、手表数据……选对指标，学会解读，不必无谓担心。
+    ja: 体重、ウエスト周り、スマートウォッチのデータ……正しい指標と、むやみに心配しない読み方。
+    de: Gewicht, Taillenumfang, Smartwatch-Daten... Die richtigen Kennzahlen und wie du sie liest, ohne dich unnötig zu sorgen.
   color: "#25627f"
 - slug: wellbeing
-  name: { fr: Bien-être & sommeil, en: Wellbeing & sleep }
+  name: { fr: Bien-être & sommeil, en: Wellbeing & sleep, es: Bienestar y sueño, pt: Bem-estar e sono, ar: الرفاهية والنوم, zh: 身心健康与睡眠, ja: ウェルビーイングと睡眠, de: Wohlbefinden & Schlaf }
   description:
     fr: Sommeil, stress, récupération. Le socle invisible de ta santé et de tes objectifs.
     en: Sleep, stress, recovery. The invisible foundation of your health and your goals.
+    es: Sueño, estrés, recuperación. La base invisible de tu salud y de tus objetivos.
+    pt: Sono, stress, recuperação. A base invisível da tua saúde e dos teus objetivos.
+    ar: النوم، التوتر، التعافي. الأساس الخفي لصحتك وأهدافك.
+    zh: 睡眠、压力、恢复——你的健康与目标背后看不见的基石。
+    ja: 睡眠、ストレス、回復。健康と目標を支える、目に見えない土台です。
+    de: Schlaf, Stress, Erholung. Das unsichtbare Fundament deiner Gesundheit und deiner Ziele.
   color: "#6b4f8c"
 - slug: research
-  name: { fr: Veille & recherche, en: Research watch }
+  name: { fr: Veille & recherche, en: Research watch, es: Actualidad científica, pt: Atualidade científica, ar: متابعة الأبحاث, zh: 研究动态, ja: 研究ウォッチ, de: Forschung im Blick }
   description:
     fr: Les nouvelles études et les tendances santé passées au crible, pour séparer le solide de l'effet de mode.
     en: New studies and health trends put to the test, to separate solid evidence from hype.
+    es: Los nuevos estudios y las tendencias de salud, analizados a fondo para separar lo sólido de la moda.
+    pt: Os novos estudos e as tendências de saúde analisados a fundo, para separar o sólido da moda.
+    ar: دراسات جديدة واتجاهات صحية تحت المجهر، للتمييز بين الأدلة المتينة والضجة العابرة.
+    zh: 仔细审视新研究与健康潮流，区分可靠证据与一时炒作。
+    ja: 新しい研究や健康トレンドを徹底検証し、確かな根拠と一時的なブームを見分けます。
+    de: Neue Studien und Gesundheitstrends auf dem Prüfstand, um Belastbares vom Hype zu trennen.
   color: "#8a6a17"

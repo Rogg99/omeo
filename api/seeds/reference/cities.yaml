@@ -1,32 +1,32 @@
 # Villes suggérées à l'onboarding (modèle City, is_suggested: true). Fuseaux IANA.
-# Les traductions des noms se complètent dans l'admin (repli : nom français).
-- { country: SN, timezone: Africa/Dakar,        name: { fr: Dakar } }
-- { country: SN, timezone: Africa/Dakar,        name: { fr: Thiès } }
-- { country: SN, timezone: Africa/Dakar,        name: { fr: Saint-Louis } }
-- { country: CI, timezone: Africa/Abidjan,      name: { fr: Abidjan } }
-- { country: CI, timezone: Africa/Abidjan,      name: { fr: Bouaké } }
-- { country: CI, timezone: Africa/Abidjan,      name: { fr: Yamoussoukro } }
-- { country: CM, timezone: Africa/Douala,       name: { fr: Yaoundé } }
-- { country: CM, timezone: Africa/Douala,       name: { fr: Douala } }
-- { country: CM, timezone: Africa/Douala,       name: { fr: Bafoussam } }
-- { country: TG, timezone: Africa/Lome,         name: { fr: Lomé } }
-- { country: TG, timezone: Africa/Lome,         name: { fr: Kara } }
-- { country: BJ, timezone: Africa/Porto-Novo,   name: { fr: Cotonou } }
-- { country: BJ, timezone: Africa/Porto-Novo,   name: { fr: Porto-Novo } }
-- { country: ML, timezone: Africa/Bamako,       name: { fr: Bamako } }
-- { country: BF, timezone: Africa/Ouagadougou,  name: { fr: Ouagadougou } }
-- { country: BF, timezone: Africa/Ouagadougou,  name: { fr: Bobo-Dioulasso } }
-- { country: NE, timezone: Africa/Niamey,       name: { fr: Niamey } }
-- { country: GN, timezone: Africa/Conakry,      name: { fr: Conakry } }
-- { country: GA, timezone: Africa/Libreville,   name: { fr: Libreville } }
-- { country: CG, timezone: Africa/Brazzaville,  name: { fr: Brazzaville } }
-- { country: CD, timezone: Africa/Kinshasa,     name: { fr: Kinshasa } }
-- { country: CD, timezone: Africa/Lubumbashi,   name: { fr: Lubumbashi } }
-- { country: RW, timezone: Africa/Kigali,       name: { fr: Kigali } }
-- { country: MG, timezone: Indian/Antananarivo, name: { fr: Antananarivo } }
-- { country: MA, timezone: Africa/Casablanca,   name: { fr: Casablanca } }
-- { country: TN, timezone: Africa/Tunis,        name: { fr: Tunis } }
-- { country: DZ, timezone: Africa/Algiers,      name: { fr: Alger } }
-- { country: FR, timezone: Europe/Paris,        name: { fr: Paris } }
-- { country: BE, timezone: Europe/Brussels,     name: { fr: Bruxelles } }
-- { country: CA, timezone: America/Toronto,     name: { fr: Montréal } }
+# Une langue absente reprend le nom anglais, sinon le nom français : seules les graphies qui diffèrent sont écrites.
+- { country: SN, timezone: Africa/Dakar,        name: { fr: Dakar, ar: داكار, zh: 达喀尔, ja: ダカール } }
+- { country: SN, timezone: Africa/Dakar,        name: { fr: Thiès, ar: تييس, zh: 捷斯, ja: ティエス } }
+- { country: SN, timezone: Africa/Dakar,        name: { fr: Saint-Louis, ar: سان لوي, zh: 圣路易, ja: サン＝ルイ } }
+- { country: CI, timezone: Africa/Abidjan,      name: { fr: Abidjan, ar: أبيدجان, zh: 阿比让, ja: アビジャン } }
+- { country: CI, timezone: Africa/Abidjan,      name: { fr: Bouaké, ar: بواكيه, zh: 布瓦凯, ja: ブアケ } }
+- { country: CI, timezone: Africa/Abidjan,      name: { fr: Yamoussoukro, ar: ياموسوكرو, zh: 亚穆苏克罗, ja: ヤムスクロ } }
+- { country: CM, timezone: Africa/Douala,       name: { fr: Yaoundé, ar: ياوندي, zh: 雅温得, ja: ヤウンデ } }
+- { country: CM, timezone: Africa/Douala,       name: { fr: Douala, ar: دوالا, zh: 杜阿拉, ja: ドゥアラ } }
+- { country: CM, timezone: Africa/Douala,       name: { fr: Bafoussam, ar: بافوسام, zh: 巴富萨姆, ja: バフサム } }
+- { country: TG, timezone: Africa/Lome,         name: { fr: Lomé, ar: لومي, zh: 洛美, ja: ロメ } }
+- { country: TG, timezone: Africa/Lome,         name: { fr: Kara, ar: كارا, zh: 卡拉, ja: カラ } }
+- { country: BJ, timezone: Africa/Porto-Novo,   name: { fr: Cotonou, ar: كوتونو, zh: 科托努, ja: コトヌー } }
+- { country: BJ, timezone: Africa/Porto-Novo,   name: { fr: Porto-Novo, ar: بورتو نوفو, zh: 波多诺伏, ja: ポルトノボ } }
+- { country: ML, timezone: Africa/Bamako,       name: { fr: Bamako, ar: باماكو, zh: 巴马科, ja: バマコ } }
+- { country: BF, timezone: Africa/Ouagadougou,  name: { fr: Ouagadougou, ar: واغادوغو, zh: 瓦加杜古, ja: ワガドゥグー } }
+- { country: BF, timezone: Africa/Ouagadougou,  name: { fr: Bobo-Dioulasso, ar: بوبو ديولاسو, zh: 博博迪乌拉索, ja: ボボ・ディウラッソ } }
+- { country: NE, timezone: Africa/Niamey,       name: { fr: Niamey, ar: نيامي, zh: 尼亚美, ja: ニアメ } }
+- { country: GN, timezone: Africa/Conakry,      name: { fr: Conakry, ar: كوناكري, zh: 科纳克里, ja: コナクリ } }
+- { country: GA, timezone: Africa/Libreville,   name: { fr: Libreville, ar: ليبرفيل, zh: 利伯维尔, ja: リーブルビル } }
+- { country: CG, timezone: Africa/Brazzaville,  name: { fr: Brazzaville, ar: برازافيل, zh: 布拉柴维尔, ja: ブラザビル } }
+- { country: CD, timezone: Africa/Kinshasa,     name: { fr: Kinshasa, ar: كينشاسا, zh: 金沙萨, ja: キンシャサ } }
+- { country: CD, timezone: Africa/Lubumbashi,   name: { fr: Lubumbashi, ar: لوبومباشي, zh: 卢本巴希, ja: ルブンバシ } }
+- { country: RW, timezone: Africa/Kigali,       name: { fr: Kigali, ar: كيغالي, zh: 基加利, ja: キガリ } }
+- { country: MG, timezone: Indian/Antananarivo, name: { fr: Antananarivo, ar: أنتاناناريفو, zh: 塔那那利佛, ja: アンタナナリボ } }
+- { country: MA, timezone: Africa/Casablanca,   name: { fr: Casablanca, ar: الدار البيضاء, zh: 卡萨布兰卡, ja: カサブランカ } }
+- { country: TN, timezone: Africa/Tunis,        name: { fr: Tunis, es: Túnez, pt: Tunes, ar: تونس, zh: 突尼斯, ja: チュニス } }
+- { country: DZ, timezone: Africa/Algiers,      name: { fr: Alger, en: Algiers, es: Argel, pt: Argel, ar: الجزائر, zh: 阿尔及尔, ja: アルジェ, de: Algier } }
+- { country: FR, timezone: Europe/Paris,        name: { fr: Paris, ar: باريس, zh: 巴黎, ja: パリ } }
+- { country: BE, timezone: Europe/Brussels,     name: { fr: Bruxelles, en: Brussels, es: Bruselas, pt: Bruxelas, ar: بروكسل, zh: 布鲁塞尔, ja: ブリュッセル, de: Brüssel } }
+- { country: CA, timezone: America/Toronto,     name: { fr: Montréal, en: Montreal, ar: مونتريال, zh: 蒙特利尔, ja: モントリオール } }

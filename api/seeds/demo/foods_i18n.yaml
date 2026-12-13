@@ -1,0 +1,41 @@
+# Noms des aliments de démo dans les autres langues du contrat (fr et en sont dans foods.yaml, même clé).
+riz_blanc:       { es: Arroz blanco cocido, pt: Arroz branco cozido, ar: أرز أبيض مطبوخ, zh: 熟白米饭, ja: 炊いた白米, de: Gekochter weißer Reis }
+attieke:         { es: Attiéké (cuscús de yuca), pt: Attiéké (cuscuz de mandioca), ar: أتييكي (كسكس الكسافا), zh: 木薯粒（Attiéké）, ja: アチェケ（キャッサバのクスクス）, de: Attiéké (Maniok-Couscous) }
+manioc:          { es: Yuca hervida, pt: Mandioca cozida, ar: كسافا مسلوقة, zh: 煮木薯, ja: ゆでキャッサバ, de: Gekochter Maniok }
+plantain_mur:    { es: Plátano macho maduro, pt: Banana-pão madura, ar: موز الجنة الناضج, zh: 熟大蕉, ja: 熟したプランテン, de: Reife Kochbanane }
+plantain_frit:   { es: Alloco (plátano macho frito), pt: Alloco (banana-pão frita), ar: ألوكو (موز الجنة المقلي), zh: 炸大蕉（Alloco）, ja: アロコ（揚げプランテン）, de: Alloco (frittierte Kochbanane) }
+igname:          { es: Ñame hervido, pt: Inhame cozido, ar: يام مسلوق, zh: 煮山药, ja: ゆでヤムイモ, de: Gekochte Yamswurzel }
+foutou_banane:   { es: Foutou de plátano, pt: Foutou de banana-pão, ar: فوتو الموز, zh: 大蕉富富, ja: プランテンのフトゥ, de: Kochbananen-Foutou }
+fonio:           { es: Fonio cocido, pt: Fonio cozido, ar: فونيو مطبوخ, zh: 熟福尼奥米, ja: 炊いたフォニオ, de: Gekochter Fonio }
+mil:             { es: Mijo (gachas), pt: Milho-miúdo (papas), ar: عصيدة الدخن, zh: 小米粥, ja: ミレットのお粥, de: Hirsebrei }
+pain:            { es: Pan blanco, pt: Pão branco, ar: خبز أبيض, zh: 白面包, ja: 白パン, de: Weißbrot }
+poisson_braise:  { es: Pescado a la brasa, pt: Peixe grelhado, ar: سمك مشوي, zh: 烤鱼, ja: 焼き魚, de: Gegrillter Fisch }
+thiof:           { es: Thiof (mero), pt: Thiof (garoupa), ar: ثيوف (سمك الهامور), zh: 石斑鱼（Thiof）, ja: ハタ（ティオフ）, de: Thiof (Zackenbarsch) }
+poulet:          { es: Pollo asado, pt: Frango assado, ar: دجاج مشوي, zh: 烤鸡, ja: ローストチキン, de: Brathähnchen }
+boeuf:           { es: Ternera guisada, pt: Carne de vaca estufada, ar: لحم بقر مطهو, zh: 炖牛肉, ja: 牛肉の煮込み, de: Geschmortes Rindfleisch }
+crevettes:       { es: Gambas, pt: Camarão, ar: روبيان, zh: 虾, ja: エビ, de: Garnelen }
+oeuf:            { es: Huevo duro, pt: Ovo cozido, ar: بيض مسلوق, zh: 水煮蛋, ja: ゆで卵, de: Hartgekochtes Ei }
+feuilles_ndole:  { es: Hojas de ndolé, pt: Folhas de ndolé, ar: أوراق الندولي, zh: 苦叶（Ndolé）, ja: ンドレの葉, de: Ndolé-Blätter }
+eru:             { es: Hojas de eru, pt: Folhas de eru, ar: أوراق الإيرو, zh: 埃鲁叶, ja: エルの葉, de: Eru-Blätter }
+gombo:           { es: Quimbombó, pt: Quiabo, ar: بامية, zh: 秋葵, ja: オクラ, de: Okra }
+oignon:          { es: Cebolla, pt: Cebola, ar: بصل, zh: 洋葱, ja: 玉ねぎ, de: Zwiebel }
+tomate:          { es: Tomate, pt: Tomate, ar: طماطم, zh: 番茄, ja: トマト, de: Tomate }
+chou:            { es: Col, pt: Couve, ar: ملفوف, zh: 卷心菜, ja: キャベツ, de: Kohl }
+carotte:         { es: Zanahoria, pt: Cenoura, ar: جزر, zh: 胡萝卜, ja: にんじん, de: Karotte }
+aubergine:       { es: Berenjena africana, pt: Beringela africana, ar: باذنجان أفريقي, zh: 非洲茄子, ja: アフリカナス, de: Afrikanische Aubergine }
+arachide_pate:   { es: Pasta de cacahuete, pt: Pasta de amendoim, ar: معجون الفول السوداني, zh: 花生酱, ja: ピーナッツペースト, de: Erdnusspaste }
+arachide:        { es: Cacahuetes tostados, pt: Amendoins torrados, ar: فول سوداني محمّص, zh: 烤花生, ja: ローストピーナッツ, de: Geröstete Erdnüsse }
+niebe:           { es: Caupí cocido, pt: Feijão-frade cozido, ar: لوبياء مطبوخة, zh: 熟豇豆, ja: ゆでササゲ, de: Gekochte Augenbohnen }
+graine_palme:    { es: Salsa de nuez de palma, pt: Molho de noz de palma, ar: صلصة جوز النخيل, zh: 棕榈果酱汁, ja: パームナッツソース, de: Palmnusssoße }
+huile_palme:     { es: Aceite de palma, pt: Óleo de palma, ar: زيت النخيل, zh: 棕榈油, ja: パーム油, de: Palmöl }
+huile_arachide:  { es: Aceite de cacahuete, pt: Óleo de amendoim, ar: زيت الفول السوداني, zh: 花生油, ja: ピーナッツ油, de: Erdnussöl }
+bouillon_cube:   { es: Cubito de caldo, pt: Cubo de caldo, ar: مكعب مرق, zh: 浓汤块, ja: 固形ブイヨン, de: Brühwürfel }
+moutarde_citron: { es: Salsa yassa (cebolla y limón), pt: Molho yassa (cebola e limão), ar: صلصة ياسا (بصل وليمون), zh: 柠檬洋葱酱（Yassa）, ja: ヤッサソース（玉ねぎとレモン）, de: Yassa-Soße (Zwiebel und Zitrone) }
+bissap:          { es: Zumo de bissap (hibisco), pt: Sumo de bissap (hibisco), ar: عصير الكركديه, zh: 洛神花饮料, ja: ビサップ（ハイビスカスジュース）, de: Bissap-Saft (Hibiskus) }
+gingembre_jus:   { es: Zumo de jengibre, pt: Sumo de gengibre, ar: عصير الزنجبيل, zh: 姜汁饮料, ja: ジンジャードリンク, de: Ingwersaft }
+mangue:          { es: Mango, pt: Manga, ar: مانجو, zh: 芒果, ja: マンゴー, de: Mango }
+papaye:          { es: Papaya, pt: Papaia, ar: بابايا, zh: 木瓜, ja: パパイヤ, de: Papaya }
+banane:          { es: Plátano, pt: Banana, ar: موز, zh: 香蕉, ja: バナナ, de: Banane }
+avocat:          { es: Aguacate, pt: Abacate, ar: أفوكادو, zh: 牛油果, ja: アボカド, de: Avocado }
+lait_caille:     { es: Leche cuajada, pt: Leite coalhado, ar: حليب رائب, zh: 酸凝乳, ja: 凝乳（発酵乳）, de: Dickmilch }
+the_sucre:       { es: Té de menta azucarado, pt: Chá de hortelã açucarado, ar: شاي بالنعناع محلّى, zh: 甜薄荷茶, ja: 甘いミントティー, de: Gesüßter Minztee }

@@ -16,7 +16,7 @@ from typing import Any
 from django.db import models
 from rest_framework import serializers
 
-from apps.accounts.models import City, LegalDocument
+from apps.accounts.models import LEGAL_TITLES, City, LegalDocument
 from apps.activity.models import Exercise, Workout, WorkoutStep
 from apps.content.models import FaqItem, Plant, PreventionTip, Recipe, RecipeIngredient, RecipeStep
 from apps.content.services import refresh_recipe_nutrients
@@ -438,14 +438,6 @@ def _tip_write(tip: PreventionTip, data: dict[str, Any]) -> None:
 def _faq_prepare(item: FaqItem, data: dict[str, Any]) -> None:
     if "category" in data:
         item.category = {**(item.category or {}), "fr": data["category"]}
-
-
-LEGAL_TITLES: dict[str, dict[str, str]] = {
-    "terms": {"fr": "Conditions générales d'utilisation", "en": "Terms of use"},
-    "privacy": {"fr": "Politique de confidentialité", "en": "Privacy policy"},
-    "cookies": {"fr": "Politique relative aux cookies", "en": "Cookie policy"},
-    "legal_notice": {"fr": "Mentions légales", "en": "Legal notice"},
-}
 
 
 def _legal_prepare(document: LegalDocument, data: dict[str, Any]) -> None:

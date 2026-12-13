@@ -20,11 +20,12 @@ from django.core.management.base import BaseCommand, CommandError, CommandParser
 from django.db import transaction
 from django.utils import timezone
 
-from apps.accounts.models import City, LegalDocument, LegalKind
+from apps.accounts.models import LEGAL_TITLES, City, LegalDocument, LegalKind
 from apps.accounts.selectors import invalidate_legal_documents
 from apps.billing.models import Plan, QuotaRule
 from apps.billing.services import invalidate_quota_rules
 from apps.core import settings_store
+from apps.core.i18n import fill_missing_locales
 from apps.core.models import Setting
 from apps.gamification.models import Badge, Level, PointRule
 from apps.gamification.services import invalidate_levels
@@ -33,12 +34,6 @@ SEED_DIR: Final = Path(settings.BASE_DIR) / "seeds" / "reference"
 _HTML_COMMENT: Final = re.compile(r"<!--.*?-->", re.DOTALL)
 # Mention à compléter : [texte] qui n'est pas un lien Markdown [texte](url).
 _PLACEHOLDER: Final = re.compile(r"\[[^\]\n]+\](?!\()")
-_LEGAL_TITLES: Final[dict[str, dict[str, str]]] = {
-    LegalKind.TERMS: {"fr": "Conditions générales d'utilisation", "en": "Terms of use"},
-    LegalKind.PRIVACY: {"fr": "Politique de confidentialité", "en": "Privacy policy"},
-    LegalKind.COOKIES: {"fr": "Politique relative aux cookies", "en": "Cookie policy"},
-    LegalKind.LEGAL_NOTICE: {"fr": "Mentions légales", "en": "Legal notice"},
-}
 
 
 def _load(name: str) -> Any:
@@ -100,7 +95,7 @@ class Command(BaseCommand):
 
     def seed_plans(self) -> None:
         for row in _load("plans.yaml"):
-            _, created = Plan.objects.get_or_create(
+            plan, created = Plan.objects.get_or_create(
                 code=row["code"],
                 defaults={
                     "name": row["name"],
@@ -113,6 +108,8 @@ class Command(BaseCommand):
             )
             if created:
                 self._mark(f"plan {row['code']}")
+            elif fill_missing_locales(plan, {"name": row["name"]}):
+                self._mark(f"plan {row['code']} : langues complétées")
 
     def seed_quotas(self) -> None:
         for row in _load("quotas.yaml"):
@@ -135,15 +132,17 @@ class Command(BaseCommand):
 
     def seed_levels(self) -> None:
         for row in _load("levels.yaml"):
-            _, created = Level.objects.get_or_create(
+            level, created = Level.objects.get_or_create(
                 rank=row["rank"], defaults={"name": row["name"], "min_points": row["min_points"]}
             )
             if created:
                 self._mark(f"level {row['rank']}")
+            elif fill_missing_locales(level, {"name": row["name"]}):
+                self._mark(f"level {row['rank']} : langues complétées")
 
     def seed_badges(self) -> None:
         for row in _load("badges.yaml"):
-            _, created = Badge.objects.get_or_create(
+            badge, created = Badge.objects.get_or_create(
                 code=row["code"],
                 defaults={
                     "family": row["family"],
@@ -155,17 +154,25 @@ class Command(BaseCommand):
             )
             if created:
                 self._mark(f"badge {row['code']}")
+            elif fill_missing_locales(badge, {"name": row["name"], "description": row.get("description")}):
+                self._mark(f"badge {row['code']} : langues complétées")
 
     def seed_cities(self) -> None:
-        existing = {(c.country, c.name.get("fr")) for c in City.objects.only("country", "name")}
+        existing = {(c.country, c.name.get("fr")): c for c in City.objects.all()}
         for row in _load("cities.yaml"):
-            if (row["country"], row["name"]["fr"]) in existing:
+            city = existing.get((row["country"], row["name"]["fr"]))
+            if city is not None:
+                if fill_missing_locales(city, {"name": row["name"]}):
+                    self._mark(f"city {row['country']} {row['name']['fr']} : langues complétées")
                 continue
             City.objects.create(name=row["name"], country=row["country"], timezone=row["timezone"], is_suggested=True)
             self._mark(f"city {row['country']} {row['name']['fr']}")
 
     def seed_legal(self) -> None:
         for kind in LegalKind.values:
+            for document in LegalDocument.objects.filter(kind=kind):
+                if fill_missing_locales(document, {"title": LEGAL_TITLES[kind]}):
+                    self._mark(f"legal {kind} v{document.version} : langues du titre complétées")
             if LegalDocument.objects.filter(kind=kind, version=1).exists():
                 continue
             bodies: dict[str, str] = {}
@@ -180,7 +187,7 @@ class Command(BaseCommand):
             LegalDocument.objects.create(
                 kind=kind,
                 version=1,
-                title=_LEGAL_TITLES[kind],
+                title=LEGAL_TITLES[kind],
                 body=bodies,
                 published_at=timezone.now(),
                 requires_reaccept=False,

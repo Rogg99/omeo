@@ -8,6 +8,7 @@ from decimal import Decimal
 from typing import Any
 
 import pytest
+from django.conf import settings as django_settings
 from django.core.cache import cache
 from django.core.management import call_command
 from django.core.management.base import CommandError
@@ -16,11 +17,14 @@ from django.utils import timezone
 from rest_framework.test import APIClient
 
 from apps.accounts.models import LegalDocument, User
+from apps.content.models import Recipe, RecipeStep
 from apps.core import approvals, crypto, settings_store, storage
 from apps.core.approvals import ApprovalService, register_executor
 from apps.core.errors import ApprovalPending, ForbiddenRole, SelfApprovalForbidden
+from apps.core.i18n import LOCALES
 from apps.core.management.commands.seed_reference import clean_legal_markdown, placeholders_in
 from apps.core.models import ApprovalRequest, AuditLog, Setting
+from apps.gamification.models import Badge, Level
 from conftest import login_client
 
 pytestmark = pytest.mark.django_db
@@ -174,6 +178,21 @@ class TestSeedReference:
         assert (Setting.objects.count(), LegalDocument.objects.count()) == counts
         assert Setting.objects.get(key="nutrition.salt_max_g").value == 4
 
+    def test_contents_in_all_locales(self) -> None:
+        call_command("seed_reference", verbosity=0)
+        for name in (Level.objects.get(rank=1).name, Badge.objects.get(code="streak_7").name):
+            assert set(name) == set(LOCALES)
+        assert set(LegalDocument.objects.get(kind="terms", version=1).title) == set(LOCALES)
+
+    def test_fills_missing_locales_without_overwriting(self) -> None:
+        call_command("seed_reference", verbosity=0)
+        Level.objects.filter(rank=1).update(name={"fr": "Pépin", "en": "Seed"})
+        call_command("seed_reference", verbosity=0)
+        name = Level.objects.get(rank=1).name
+        assert name["fr"] == "Pépin"
+        assert name["ja"] == "タネ"
+        assert set(name) == set(LOCALES)
+
     def test_dry_run_writes_nothing(self) -> None:
         call_command("seed_reference", "--dry-run", verbosity=0)
         assert not Setting.objects.exists()
@@ -188,6 +207,24 @@ class TestSeedReference:
             "<!-- [commentaire] -->Éditeur : [Raison sociale]. Voir [CGU](https://my-omeo.app)."
         )
         assert placeholders_in(text) == ["[Raison sociale]"]
+
+
+class TestImportContentLocales:
+    def test_reimport_fills_missing_locales_only(self) -> None:
+        folder = str(django_settings.BASE_DIR / "seeds" / "demo" / "content")
+        call_command("import_content", folder, verbosity=0)
+        recipe = Recipe.objects.get(name__fr="Salade de niébé")
+        assert set(recipe.name) == set(LOCALES)
+        Recipe.objects.filter(pk=recipe.pk).update(name={"fr": "Salade de niébé", "es": "Ensalada editada"})
+        step = recipe.steps.get(order=1)
+        RecipeStep.objects.filter(pk=step.pk).update(text={"fr": step.text["fr"]})
+        call_command("import_content", folder, verbosity=0)
+        recipe.refresh_from_db()
+        step.refresh_from_db()
+        assert recipe.name["es"] == "Ensalada editada"
+        assert recipe.name["zh"] == "豇豆沙拉"
+        assert step.text["de"] == "Das Gemüse würfeln."
+        assert Recipe.objects.filter(name__fr="Salade de niébé").count() == 1
 
 
 class TestSeedDemo:

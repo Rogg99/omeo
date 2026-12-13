@@ -1,35 +1,76 @@
 # Programmes et challenges de démo. `daily_tasks` s'applique à chaque jour du programme.
 # rule : { metric, operator, threshold } ; absent = tâche cochée par l'utilisateur.
 programs:
-  - name: { fr: Perdre du poids en douceur, en: Gentle weight loss }
-    description: { fr: "4 semaines pour installer de bonnes habitudes, sans régime strict.", en: "4 weeks to build good habits, no strict diet." }
+  - name: { fr: Perdre du poids en douceur, en: Gentle weight loss, es: Perder peso con suavidad, pt: Perder peso com suavidade, ar: إنقاص الوزن بلطف, zh: 温和减重, ja: 無理なく減量, de: Sanft abnehmen }
+    description:
+      fr: "4 semaines pour installer de bonnes habitudes, sans régime strict."
+      en: "4 weeks to build good habits, no strict diet."
+      es: "4 semanas para crear buenos hábitos, sin dietas estrictas."
+      pt: "4 semanas para criar bons hábitos, sem dieta rigorosa."
+      ar: "4 أسابيع لبناء عادات جيدة، دون حمية صارمة."
+      zh: "用 4 周养成好习惯，无需严格节食。"
+      ja: "厳しい食事制限なしで、4週間で良い習慣を身につけます。"
+      de: "4 Wochen, um gute Gewohnheiten aufzubauen, ohne strenge Diät."
     goal: lose_weight
     weeks: 4
     points: 300
     daily_tasks:
-      - { label: { fr: Boire 2 L d'eau, en: Drink 2 L of water }, rule: { metric: water_ml, operator: gte, threshold: 2000 } }
-      - { label: { fr: Faire 8 000 pas, en: Walk 8000 steps }, rule: { metric: steps, operator: gte, threshold: 8000 } }
-      - { label: { fr: Un légume à chaque repas, en: A vegetable at every meal } }
-  - name: { fr: Prévenir le diabète, en: Diabetes prevention }
-    description: { fr: Moins de sucres rapides et plus de fibres pendant 3 semaines., en: Fewer fast sugars and more fibre for 3 weeks. }
+      - label: { fr: Boire 2 L d'eau, en: Drink 2 L of water, es: Beber 2 L de agua, pt: Beber 2 L de água, ar: اشرب لترين من الماء, zh: 喝 2 升水, ja: 水を2L飲む, de: 2 L Wasser trinken }
+        rule: { metric: water_ml, operator: gte, threshold: 2000 }
+      - label: { fr: Faire 8 000 pas, en: Walk 8000 steps, es: Dar 8000 pasos, pt: Dar 8000 passos, ar: امشِ 8000 خطوة, zh: 走 8000 步, ja: 8000歩歩く, de: 8000 Schritte gehen }
+        rule: { metric: steps, operator: gte, threshold: 8000 }
+      - label: { fr: Un légume à chaque repas, en: A vegetable at every meal, es: Una verdura en cada comida, pt: Um legume em cada refeição, ar: خضار في كل وجبة, zh: 每餐吃一份蔬菜, ja: 毎食野菜を一品, de: Gemüse zu jeder Mahlzeit }
+  - name: { fr: Prévenir le diabète, en: Diabetes prevention, es: Prevenir la diabetes, pt: Prevenir a diabetes, ar: الوقاية من السكري, zh: 预防糖尿病, ja: 糖尿病予防, de: Diabetes vorbeugen }
+    description:
+      fr: Moins de sucres rapides et plus de fibres pendant 3 semaines.
+      en: Fewer fast sugars and more fibre for 3 weeks.
+      es: Menos azúcares rápidos y más fibra durante 3 semanas.
+      pt: Menos açúcares rápidos e mais fibra durante 3 semanas.
+      ar: سكريات سريعة أقل وألياف أكثر لمدة 3 أسابيع.
+      zh: 连续 3 周少吃快速吸收的糖，多吃膳食纤维。
+      ja: 3週間、糖質を控えて食物繊維を増やします。
+      de: 3 Wochen lang weniger schnellen Zucker und mehr Ballaststoffe.
     goal: prevent_diabetes
     weeks: 3
     points: 300
     daily_tasks:
-      - { label: { fr: Respecter ton objectif calorique, en: Stay within your calorie target }, rule: { metric: kcal_within_target, operator: gte, threshold: 1 } }
-      - { label: { fr: Pas de boisson sucrée, en: No sugary drink } }
-  - name: { fr: Prendre de la masse, en: Build muscle }
-    description: { fr: Séances guidées et protéines à chaque repas., en: Guided workouts and protein at every meal. }
+      - label: { fr: Respecter ton objectif calorique, en: Stay within your calorie target, es: Respetar tu objetivo calórico, pt: Respeitar o teu objetivo calórico, ar: التزم بهدفك من السعرات الحرارية, zh: 不超出热量目标, ja: カロリー目標を守る, de: Dein Kalorienziel einhalten }
+        rule: { metric: kcal_within_target, operator: gte, threshold: 1 }
+      - label: { fr: Pas de boisson sucrée, en: No sugary drink, es: Ninguna bebida azucarada, pt: Nenhuma bebida açucarada, ar: لا مشروبات محلّاة, zh: 不喝含糖饮料, ja: 甘い飲み物を飲まない, de: Kein zuckerhaltiges Getränk }
+  - name: { fr: Prendre de la masse, en: Build muscle, es: Ganar masa muscular, pt: Ganhar massa muscular, ar: بناء العضلات, zh: 增肌, ja: 筋肉をつける, de: Muskeln aufbauen }
+    description:
+      fr: Séances guidées et protéines à chaque repas.
+      en: Guided workouts and protein at every meal.
+      es: Sesiones guiadas y proteínas en cada comida.
+      pt: Sessões guiadas e proteína em cada refeição.
+      ar: حصص تدريب موجّهة وبروتين في كل وجبة.
+      zh: 跟练课程，每餐摄入蛋白质。
+      ja: ガイド付きワークアウトと毎食のたんぱく質。
+      de: Geführte Trainings und Eiweiß zu jeder Mahlzeit.
     goal: gain_muscle
     weeks: 4
     points: 300
     daily_tasks:
-      - { label: { fr: Manger 120 g de protéines, en: Eat 120 g of protein }, rule: { metric: protein_g, operator: gte, threshold: 120 } }
-      - { label: { fr: Terminer une séance guidée, en: Complete a guided workout }, rule: { metric: workout_completed, operator: gte, threshold: 1 } }
+      - label: { fr: Manger 120 g de protéines, en: Eat 120 g of protein, es: Comer 120 g de proteínas, pt: Comer 120 g de proteína, ar: تناول 120 غ من البروتين, zh: 摄入 120 克蛋白质, ja: たんぱく質を120g摂る, de: 120 g Eiweiß essen }
+        rule: { metric: protein_g, operator: gte, threshold: 120 }
+      - label: { fr: Terminer une séance guidée, en: Complete a guided workout, es: Completar una sesión guiada, pt: Concluir uma sessão guiada, ar: أكمل حصة تدريب موجّهة, zh: 完成一次跟练, ja: ガイド付きワークアウトを1回完了する, de: Ein geführtes Training abschließen }
+        rule: { metric: workout_completed, operator: gte, threshold: 1 }
 challenges:
-  - { name: { fr: Hydratation, en: Hydration }, duration_days: 7, rule: { metric: water_ml, operator: gte, threshold: 2000 } }
-  - { name: { fr: 8 000 pas, en: 8000 steps }, duration_days: 14, rule: { metric: steps, operator: gte, threshold: 8000 } }
-  - { name: { fr: Bouger 20 minutes, en: Move 20 minutes }, duration_days: 14, rule: { metric: active_minutes, operator: gte, threshold: 20 } }
-  - { name: { fr: Assiette protéinée, en: Protein plate }, duration_days: 7, rule: { metric: protein_g, operator: gte, threshold: 80 } }
-  - { name: { fr: Trois repas par jour, en: Three meals a day }, duration_days: 10, rule: { metric: meals_count, operator: gte, threshold: 3 } }
-  - { name: { fr: Zéro soda, en: Zero soda }, duration_days: 7, rule: { metric: manual, operator: gte, threshold: 1 } }
+  - name: { fr: Hydratation, en: Hydration, es: Hidratación, pt: Hidratação, ar: الترطيب, zh: 补水, ja: 水分補給, de: Trinken }
+    duration_days: 7
+    rule: { metric: water_ml, operator: gte, threshold: 2000 }
+  - name: { fr: 8 000 pas, en: 8000 steps, es: 8000 pasos, pt: 8000 passos, ar: 8000 خطوة, zh: 8000 步, ja: 8000歩, de: 8000 Schritte }
+    duration_days: 14
+    rule: { metric: steps, operator: gte, threshold: 8000 }
+  - name: { fr: Bouger 20 minutes, en: Move 20 minutes, es: Moverse 20 minutos, pt: Mexer-se 20 minutos, ar: تحرّك 20 دقيقة, zh: 活动 20 分钟, ja: 20分間体を動かす, de: 20 Minuten Bewegung }
+    duration_days: 14
+    rule: { metric: active_minutes, operator: gte, threshold: 20 }
+  - name: { fr: Assiette protéinée, en: Protein plate, es: Plato proteico, pt: Prato proteico, ar: طبق غني بالبروتين, zh: 高蛋白餐盘, ja: たんぱく質たっぷりの一皿, de: Eiweißteller }
+    duration_days: 7
+    rule: { metric: protein_g, operator: gte, threshold: 80 }
+  - name: { fr: Trois repas par jour, en: Three meals a day, es: Tres comidas al día, pt: Três refeições por dia, ar: ثلاث وجبات في اليوم, zh: 一日三餐, ja: 1日3食, de: Drei Mahlzeiten am Tag }
+    duration_days: 10
+    rule: { metric: meals_count, operator: gte, threshold: 3 }
+  - name: { fr: Zéro soda, en: Zero soda, es: Cero refrescos, pt: Zero refrigerantes, ar: صفر مشروبات غازية, zh: 零汽水, ja: 炭酸飲料ゼロ, de: Null Limo }
+    duration_days: 7
+    rule: { metric: manual, operator: gte, threshold: 1 }

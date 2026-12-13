@@ -49,6 +49,39 @@ def resolve(text: Mapping[str, str] | None, locale: str | None = None) -> str:
     return next((value for value in text.values() if value), "")
 
 
+def with_missing_locales(current: Mapping[str, str] | None, seed: Mapping[str, str] | None) -> dict[str, str] | None:
+    """`current` complété des langues du `seed` qui y manquent (ou y sont vides) ; `None` si rien n'est ajouté.
+
+    Une valeur déjà présente n'est jamais remplacée : l'admin fait foi.
+    """
+    merged = dict(current or {})
+    added = False
+    for locale, value in (seed or {}).items():
+        if locale in LOCALES and value and not merged.get(locale):
+            merged[locale] = value
+            added = True
+    return merged if added else None
+
+
+def fill_missing_locales(instance: models.Model, seed: Mapping[str, Mapping[str, str] | None]) -> bool:
+    """Complète les champs `I18nText` de `instance` avec les langues manquantes du seed, puis enregistre.
+
+    `seed` : nom du champ → texte du seed. Renvoie `True` si au moins une langue a été ajoutée.
+    """
+    changed: list[str] = []
+    for field, text in seed.items():
+        merged = with_missing_locales(getattr(instance, field), text)
+        if merged is not None:
+            setattr(instance, field, merged)
+            changed.append(field)
+    if not changed:
+        return False
+    if any(f.name == "updated_at" for f in instance._meta.get_fields()):
+        changed.append("updated_at")
+    instance.save(update_fields=changed)
+    return True
+
+
 def validate_i18n_text(value: Any) -> None:
     if not isinstance(value, dict):
         raise ValidationError("I18nText must be an object")

@@ -1,51 +1,51 @@
 # Plats de démo : composition type pour une portion standard (grammes par aliment de foods.yaml).
 ndole:
-  name: { fr: Ndolé, en: Ndole }
+  name: { fr: Ndolé, en: Ndole, es: Ndolé, pt: Ndolé, ar: ندولي, zh: 苦叶炖（Ndolé）, ja: ンドレ, de: Ndolé }
   country: CM
   aliases: [ndole, ndolè]
   components: { feuilles_ndole: 150, arachide_pate: 40, crevettes: 40, boeuf: 60, huile_arachide: 15, plantain_mur: 150 }
 attieke_poisson:
-  name: { fr: Attiéké poisson braisé, en: Attieke with grilled fish }
+  name: { fr: Attiéké poisson braisé, en: Attieke with grilled fish, es: Attiéké con pescado a la brasa, pt: Attiéké com peixe grelhado, ar: أتييكي مع سمك مشوي, zh: 木薯粒配烤鱼, ja: アチェケと焼き魚, de: Attiéké mit gegrilltem Fisch }
   country: CI
   aliases: [garba, attieke poisson]
   components: { attieke: 250, poisson_braise: 150, tomate: 40, oignon: 30, huile_arachide: 10 }
 thieboudienne:
-  name: { fr: Thiéboudienne, en: Thieboudienne }
+  name: { fr: Thiéboudienne, en: Thieboudienne, es: Thieboudienne, pt: Thieboudienne, ar: تشيبوجين, zh: 塞内加尔鱼饭（Thiéboudienne）, ja: チェブジェン, de: Thiéboudienne }
   country: SN
   aliases: [tiep, ceebu jen, thieb]
   components: { riz_blanc: 250, thiof: 150, chou: 60, carotte: 50, aubergine: 40, tomate: 40, huile_arachide: 20, bouillon_cube: 4 }
 mafe:
-  name: { fr: Mafé, en: Peanut stew (mafe) }
+  name: { fr: Mafé, en: Peanut stew (mafe), es: Mafé (guiso de cacahuete), pt: Mafé (guisado de amendoim), ar: مافيه (يخنة الفول السوداني), zh: 花生炖肉（Mafé）, ja: マフェ（ピーナッツシチュー）, de: Mafé (Erdnusseintopf) }
   country: ML
   aliases: [maafe, tigadèguèna, sauce arachide]
   components: { riz_blanc: 200, boeuf: 100, arachide_pate: 45, tomate: 40, carotte: 40, huile_arachide: 10, bouillon_cube: 4 }
 yassa_poulet:
-  name: { fr: Poulet yassa, en: Chicken yassa }
+  name: { fr: Poulet yassa, en: Chicken yassa, es: Pollo yassa, pt: Frango yassa, ar: دجاج ياسا, zh: 柠檬洋葱鸡（Yassa）, ja: チキンヤッサ, de: Hähnchen Yassa }
   country: SN
   aliases: [yassa]
   components: { riz_blanc: 220, poulet: 150, moutarde_citron: 150, huile_arachide: 10 }
 alloco_poisson:
-  name: { fr: Alloco poisson, en: Fried plantain with fish }
+  name: { fr: Alloco poisson, en: Fried plantain with fish, es: Alloco con pescado, pt: Alloco com peixe, ar: ألوكو مع السمك, zh: 炸大蕉配鱼（Alloco）, ja: アロコと魚, de: Alloco mit Fisch }
   country: CI
   aliases: [aloco poisson]
   components: { plantain_frit: 200, poisson_braise: 120, tomate: 30, oignon: 20 }
 foutou_sauce_graine:
-  name: { fr: Foutou sauce graine, en: Fufu with palm nut sauce }
+  name: { fr: Foutou sauce graine, en: Fufu with palm nut sauce, es: Foutou con salsa de nuez de palma, pt: Foutou com molho de noz de palma, ar: فوتو بصلصة جوز النخيل, zh: 富富配棕榈果酱, ja: フトゥとパームナッツソース, de: Foutou mit Palmnusssoße }
   country: CI
   aliases: [foufou sauce graine]
   components: { foutou_banane: 300, graine_palme: 180, poisson_braise: 80 }
 eru:
-  name: { fr: Eru, en: Eru }
+  name: { fr: Eru, en: Eru, es: Eru, pt: Eru, ar: إيرو, zh: 埃鲁叶炖（Eru）, ja: エル, de: Eru }
   country: CM
   aliases: [okok]
   components: { eru: 150, huile_palme: 25, crevettes: 30, boeuf: 60, manioc: 200 }
 kedjenou:
-  name: { fr: Kedjenou de poulet, en: Chicken kedjenou }
+  name: { fr: Kedjenou de poulet, en: Chicken kedjenou, es: Kedjenou de pollo, pt: Kedjenou de frango, ar: كيجينو الدجاج, zh: 焖鸡（Kedjenou）, ja: チキンのケジェヌ, de: Hähnchen-Kedjenou }
   country: CI
   aliases: [kédjénou]
   components: { poulet: 180, tomate: 80, oignon: 50, aubergine: 50, attieke: 200 }
 riz_niebe:
-  name: { fr: Riz au niébé, en: Rice and cowpeas }
+  name: { fr: Riz au niébé, en: Rice and cowpeas, es: Arroz con caupí, pt: Arroz com feijão-frade, ar: أرز باللوبياء, zh: 豇豆饭, ja: ササゲご飯, de: Reis mit Augenbohnen }
   country: SN
   aliases: [thiébou niébé, waakye]
   components: { riz_blanc: 180, niebe: 120, huile_arachide: 8 }

@@ -71,6 +71,12 @@ pip install -r requirements-dev.txt
 ruff check . && ruff format --check . && mypy .
 pytest --cov                     # couverture ≥ 90 % sur services et calculs
 pytest -m contract               # schemathesis sur le schéma généré
+```
+
+Chaque lancement a sa propre base (`test_omeo_<pid>`) et un cache en mémoire : plusieurs sessions peuvent tester
+en même temps sans se bloquer. `OMEO_TEST_DB_SUFFIX=dev pytest --reuse-db` garde une base entre deux lancements.
+
+```bash
 python manage.py spectacular --file /tmp/schema.yaml --validate
 ```
 

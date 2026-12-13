@@ -2,12 +2,14 @@
 
 from __future__ import annotations
 
+import os
 from collections.abc import Callable, Iterator
 from datetime import date
 from typing import Any
 
 import pyotp
 import pytest
+from django.conf import settings as django_settings
 from django.core.cache import cache
 from django.core.management import call_command
 from django.db import transaction
@@ -45,6 +47,28 @@ def profile_payload(**overrides: Any) -> dict[str, Any]:
     }
     data.update(overrides)
     return data
+
+
+def pytest_configure(config: pytest.Config) -> None:
+    """Isole chaque lancement : plusieurs sessions peuvent tester en même temps sur la même machine.
+
+    - cache en mémoire du processus : `cache.clear()` ne vide plus le Redis partagé (dev, autres lancements) ;
+    - pas d'appel au site pour invalider son cache (le conteneur web n'est pas démarré pendant les tests).
+    """
+    django_settings.CACHES = {"default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"}}
+    django_settings.REVALIDATE_SECRET = ""
+    django_settings.WEB_INTERNAL_URL = ""
+
+
+@pytest.fixture(scope="session")
+def django_db_modify_db_settings(django_db_modify_db_settings_parallel_suffix: None) -> None:
+    """Base de test propre au lancement (`test_omeo_<pid>`) : deux lancements simultanés ne se bloquent plus.
+
+    `OMEO_TEST_DB_SUFFIX` fixe le suffixe, pour réutiliser une base avec `--reuse-db`.
+    """
+    suffix = os.environ.get("OMEO_TEST_DB_SUFFIX") or str(os.getpid())
+    db = django_settings.DATABASES["default"]
+    db.setdefault("TEST", {})["NAME"] = f"test_{db['NAME']}_{suffix}"
 
 
 @pytest.fixture(autouse=True)

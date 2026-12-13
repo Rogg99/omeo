@@ -23,7 +23,7 @@ from django.db import transaction
 from django.utils import timezone
 from pydantic import ValidationError
 
-from apps.core import settings_store
+from apps.core import secret_settings, settings_store
 from apps.foodscan import consensus, prompting, selectors
 from apps.foodscan.client import (
     Completion,
@@ -78,8 +78,9 @@ def scan_model() -> str:
 
 
 def default_client() -> VisionClient:
+    """Client OpenRouter avec la clé saisie dans l'admin (Réglages > IA)."""
     return OpenRouterClient(
-        api_key=settings.OPENROUTER_API_KEY,
+        api_key=secret_settings.read("ai.openrouter_api_key") or str(_setting("OPENROUTER_API_KEY", "")),
         base_url=_setting("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1"),
         timeout_s=float(_setting("FOODSCAN_TIMEOUT_S", 30)),
     )

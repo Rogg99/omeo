@@ -25,7 +25,8 @@
     "plus": {
       "name": "Omeo Plus",
       "discover": "Découvrir Omeo Plus"
-    }
+    },
+    "action_view": "Voir"
   },
   "errors": {
     "validation_error": "Certaines informations sont invalides.",
@@ -516,7 +517,47 @@
       "disclaimer": "Cet article informe et ne remplace pas un avis médical. Parles-en à un professionnel de santé avant de changer ton traitement ou ton alimentation en cas de maladie.",
       "cta_title": "Passe de la lecture à l'action",
       "cta_lead": "Photographie ton assiette, suis tes repas et ton activité, et vois tes progrès semaine après semaine.",
-      "related": "À lire aussi"
+      "related": "À lire aussi",
+      "social": {
+        "title": "Commentaires",
+        "count": "{count, plural, =0 {Aucun commentaire} one {# commentaire} other {# commentaires}}",
+        "likes": "{count, plural, =0 {Aucun j'aime} other {# j'aime}}",
+        "like_article": "J'aime cet article",
+        "like": "J'aime",
+        "placeholder": "Partage ton expérience ou pose une question",
+        "reply_placeholder": "Ta réponse à {name}",
+        "send": "Publier",
+        "sending": "Publication…",
+        "reply": "Répondre",
+        "cancel": "Annuler",
+        "edit": "Modifier",
+        "save": "Enregistrer",
+        "delete": "Supprimer",
+        "delete_confirm": "Supprimer ce commentaire ?",
+        "report": "Signaler",
+        "report_title": "Pourquoi signales-tu ce commentaire ?",
+        "reason_spam": "Spam ou publicité",
+        "reason_abuse": "Propos insultants",
+        "reason_misinformation": "Fausse information santé",
+        "reason_other": "Autre",
+        "reported": "Merci, on va regarder ce commentaire.",
+        "deleted": "Commentaire supprimé",
+        "edited": "modifié",
+        "pending": "En attente de relecture : visible de toi seulement.",
+        "show_replies": "{count, plural, one {Voir la réponse} other {Voir les # réponses}}",
+        "more": "Plus de commentaires",
+        "empty": "Sois la première personne à commenter.",
+        "login_prompt": "Connecte-toi pour aimer et commenter.",
+        "login": "Se connecter",
+        "verify_email": "Confirme ton adresse email dans l'app pour commenter.",
+        "error": "Ça n'a pas marché. Réessaie dans un instant.",
+        "rate_limited": "Doucement ! Attends un peu avant de publier à nouveau.",
+        "edit_closed": "Le délai de modification (15 minutes) est passé.",
+        "loading": "Chargement des commentaires…",
+        "chars_left": "{count, plural, one {# caractère restant} other {# caractères restants}}",
+        "rules": "Reste bienveillant. Pas de lien ni de conseil médical : les commentaires suspects sont relus avant publication.",
+        "replying_to": "en réponse à {name}"
+      }
     }
   }
 }

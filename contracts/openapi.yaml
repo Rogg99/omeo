@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Omeo API
-  version: 1.3.1
+  version: 1.3.2
   summary: API unique d'Omeo (mobile, admin, site web).
   license:
     name: Propriétaire, tous droits réservés
@@ -2047,7 +2047,7 @@ paths:
       operationId: getBlogArticle
       summary: Article (adresse dans l'une des langues rédigées)
       description: Texte dans la langue demandée si elle est rédigée, sinon en anglais puis en français (`locale` indique la langue servie).
-      security: []
+      security: [{}, { bearer: [] }]
       parameters:
         - { name: slug, in: path, required: true, schema: { type: string, maxLength: 200 } }
       responses:
@@ -2057,6 +2057,166 @@ paths:
             application/json:
               schema: { $ref: "#/components/schemas/BlogArticle" }
         "404": { $ref: "#/components/responses/NotFound" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+  /blog/articles/{slug}/like:
+    parameters:
+      - { name: slug, in: path, required: true, schema: { type: string, maxLength: 200 } }
+    put:
+      tags: [blog]
+      operationId: likeBlogArticle
+      summary: Aimer un article (idempotent)
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/BlogLikeState" } } } }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    delete:
+      tags: [blog]
+      operationId: unlikeBlogArticle
+      summary: Retirer son like (idempotent)
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/BlogLikeState" } } } }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /blog/articles/{slug}/comments:
+    parameters:
+      - { name: slug, in: path, required: true, schema: { type: string, maxLength: 200 } }
+    get:
+      tags: [blog]
+      operationId: listBlogComments
+      summary: Commentaires racines (du plus récent au plus ancien), avec leurs 2 premières réponses
+      description: Public. Connecté, `liked` et `is_mine` sont renseignés et le lecteur voit aussi ses commentaires en attente.
+      security: [{}, { bearer: [] }]
+      parameters:
+        - { $ref: "#/components/parameters/Cursor" }
+        - { $ref: "#/components/parameters/Limit" }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results, next_cursor, comments_count]
+                properties:
+                  results: { type: array, items: { $ref: "#/components/schemas/BlogComment" } }
+                  next_cursor: { type: [string, "null"] }
+                  comments_count: { type: integer, minimum: 0 }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+    post:
+      tags: [blog]
+      operationId: createBlogComment
+      summary: Commenter, ou répondre (`parent_id`)
+      description: |
+        Email vérifié requis. 5 par minute et 50 par jour. Répondre à une réponse rattache au commentaire racine et
+        mentionne son auteur (`reply_to_name`). Un texte suspect (lien, mot interdit, spam) est créé `pending` :
+        visible de son auteur seulement. L'auteur du commentaire visé reçoit une notification `blog_reply`.
+      x-email-verified: true
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [body]
+              properties:
+                body: { type: string, minLength: 1, maxLength: 1000, description: Texte brut }
+                parent_id: { type: [string, "null"], format: uuid }
+      responses:
+        "201": { description: Créé, content: { application/json: { schema: { $ref: "#/components/schemas/BlogComment" } } } }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+        "422": { $ref: "#/components/responses/ValidationError" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+  /blog/comments/{id}:
+    parameters:
+      - { $ref: "#/components/parameters/Id" }
+    patch:
+      tags: [blog]
+      operationId: updateBlogComment
+      summary: Modifier son commentaire (15 minutes après sa création)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [body]
+              properties:
+                body: { type: string, minLength: 1, maxLength: 1000 }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/BlogComment" } } } }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+        "422": { $ref: "#/components/responses/ValidationError" }
+    delete:
+      tags: [blog]
+      operationId: deleteBlogComment
+      summary: Supprimer son commentaire (une racine qui a des réponses devient « Commentaire supprimé »)
+      responses:
+        "204": { description: Supprimé }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /blog/comments/{id}/replies:
+    parameters:
+      - { $ref: "#/components/parameters/Id" }
+    get:
+      tags: [blog]
+      operationId: listBlogCommentReplies
+      summary: Toutes les réponses d'un commentaire racine (ordre chronologique, 200 au plus)
+      security: [{}, { bearer: [] }]
+      responses:
+        "200":
+          description: OK
+          content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/BlogComment" } } } }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+  /blog/comments/{id}/like:
+    parameters:
+      - { $ref: "#/components/parameters/Id" }
+    put:
+      tags: [blog]
+      operationId: likeBlogComment
+      summary: Aimer un commentaire (idempotent)
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/BlogLikeState" } } } }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    delete:
+      tags: [blog]
+      operationId: unlikeBlogComment
+      summary: Retirer son like d'un commentaire (idempotent)
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/BlogLikeState" } } } }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /blog/comments/{id}/report:
+    parameters:
+      - { $ref: "#/components/parameters/Id" }
+    post:
+      tags: [blog]
+      operationId: reportBlogComment
+      summary: Signaler un commentaire (masqué au 3e signalement, en attente de modération)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [reason]
+              properties:
+                reason: { type: string, enum: [spam, abuse, misinformation, other] }
+      responses:
+        "204": { description: Signalé (un second signalement de la même personne est ignoré) }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+        "422": { $ref: "#/components/responses/ValidationError" }
         "429": { $ref: "#/components/responses/RateLimited" }
   /blog/sitemap:
     get:
@@ -3805,7 +3965,7 @@ components:
       additionalProperties: { type: string }
     BlogArticleSummary:
       type: object
-      required: [id, slug, locale, pillar, title, excerpt, cover, cover_alt, reading_minutes, published_at, updated_at]
+      required: [id, slug, locale, pillar, title, excerpt, cover, cover_alt, reading_minutes, published_at, updated_at, likes_count, comments_count]
       properties:
         id: { type: string, format: uuid }
         slug: { type: string, description: Adresse dans la langue servie }
@@ -3818,11 +3978,13 @@ components:
         reading_minutes: { type: integer, minimum: 1 }
         published_at: { type: string, format: date-time }
         updated_at: { type: string, format: date-time }
+        likes_count: { type: integer, minimum: 0 }
+        comments_count: { type: integer, minimum: 0, description: Commentaires et réponses visibles }
     BlogArticle:
       allOf:
         - $ref: "#/components/schemas/BlogArticleSummary"
         - type: object
-          required: [locales, slugs, body, key_points, faq, quotes, sources, seo, author_name, reviewed_by_name, related]
+          required: [locales, slugs, body, key_points, faq, quotes, sources, seo, author_name, reviewed_by_name, related, liked]
           properties:
             locales: { type: array, items: { type: string }, description: Langues rédigées (les autres sont servies par repli) }
             slugs: { $ref: "#/components/schemas/BlogSlugs" }
@@ -3866,6 +4028,38 @@ components:
             author_name: { type: string }
             reviewed_by_name: { type: [string, "null"] }
             related: { type: array, maxItems: 3, items: { $ref: "#/components/schemas/BlogArticleSummary" } }
+            liked: { type: boolean, description: Le lecteur connecté aime l'article (false si anonyme) }
+    BlogLikeState:
+      type: object
+      required: [liked, likes_count]
+      properties:
+        liked: { type: boolean }
+        likes_count: { type: integer, minimum: 0 }
+    BlogCommentAuthor:
+      type: object
+      required: [name, initials]
+      description: Prénom et initiale du nom, jamais l'identifiant du compte
+      properties:
+        name: { type: string, examples: ["Awa D."] }
+        initials: { type: string, examples: ["AD"] }
+    BlogComment:
+      type: object
+      required: [id, parent_id, author, body, status, is_mine, liked, likes_count, replies_count, reply_to_name, edited, can_edit, created_at]
+      properties:
+        id: { type: string, format: uuid }
+        parent_id: { type: [string, "null"], format: uuid }
+        author: { oneOf: [{ $ref: "#/components/schemas/BlogCommentAuthor" }, { type: "null" }], description: null si supprimé }
+        body: { type: string, description: "Texte brut ; vide si supprimé" }
+        status: { type: string, enum: [visible, pending, deleted], description: "`pending` : visible de son auteur seulement" }
+        is_mine: { type: boolean }
+        liked: { type: boolean }
+        likes_count: { type: integer, minimum: 0 }
+        replies_count: { type: integer, minimum: 0 }
+        reply_to_name: { type: [string, "null"], description: Personne mentionnée (réponse à une réponse) }
+        edited: { type: boolean }
+        can_edit: { type: boolean, description: Auteur et moins de 15 minutes }
+        created_at: { type: string, format: date-time }
+        replies: { type: array, maxItems: 2, items: { $ref: "#/components/schemas/BlogComment" }, description: "Racines de la liste seulement : les 2 premières réponses" }
     Image:
       type: object
       required: [url]
@@ -5074,6 +5268,7 @@ components:
             programs_challenges: { type: boolean }
             rewards: { type: boolean }
             prevention: { type: boolean }
+            blog_replies: { type: boolean, description: Réponses à mes commentaires du blog }
             campaigns: { type: boolean, description: Lié au consentement marketing }
             subscription: { type: boolean, readOnly: true, description: "Toujours true : les notifications d'abonnement ne se désactivent pas" }
         meal_reminder_times:
@@ -5630,6 +5825,9 @@ components:
             text_model: { type: string }
             translation_model: { type: string }
             foodscan_model: { type: string, description: "Modèle du scan des repas ; vide : vision_model" }
+            openrouter_api_key: { type: [string, "null"], writeOnly: true, minLength: 10, maxLength: 300, description: "Clé OpenRouter, stockée chiffrée et jamais renvoyée. Absente ou vide : inchangée ; null : effacée" }
+            openrouter_api_key_set: { type: boolean, readOnly: true, description: "Une clé OpenRouter est enregistrée" }
+            openrouter_api_key_hint: { type: [string, "null"], readOnly: true, description: "4 derniers caractères de la clé, précédés de …" }
             prompt_version: { type: string }
             system_prompt: { type: string }
             low_confidence_threshold: { type: number }

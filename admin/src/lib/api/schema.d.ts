@@ -4648,6 +4648,12 @@ export interface components {
                 translation_model?: string;
                 /** @description Modèle du scan des repas ; vide : vision_model */
                 foodscan_model?: string;
+                /** @description Clé OpenRouter, stockée chiffrée et jamais renvoyée. Absente ou vide : inchangée ; null : effacée */
+                openrouter_api_key?: string | null;
+                /** @description Une clé OpenRouter est enregistrée */
+                readonly openrouter_api_key_set?: boolean;
+                /** @description 4 derniers caractères de la clé, précédés de … */
+                readonly openrouter_api_key_hint?: string | null;
                 prompt_version?: string;
                 system_prompt?: string;
                 low_confidence_threshold?: number;

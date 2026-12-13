@@ -28,6 +28,20 @@ function outOfBounds(nutrition: Settings["nutrition"]): Record<string, { code: s
   return errors;
 }
 
+/** Comme l'API : la clé n'est jamais conservée en clair ni renvoyée, seuls `_set` et `_hint` changent. */
+function mockSecret(current: Settings["ai"], next: Settings["ai"] | undefined): Settings["ai"] {
+  if (!next) return current;
+  const { openrouter_api_key: key, ...rest } = next;
+  const merged = { ...current, ...rest };
+  if (key === null) return { ...merged, openrouter_api_key_set: false, openrouter_api_key_hint: null };
+  if (key) return { ...merged, openrouter_api_key_set: true, openrouter_api_key_hint: `…${key.slice(-4)}` };
+  return {
+    ...merged,
+    openrouter_api_key_set: current?.openrouter_api_key_set,
+    openrouter_api_key_hint: current?.openrouter_api_key_hint,
+  };
+}
+
 export const settingsMock: SettingsRepository = {
   get: (ctx) => run(ctx, { permission: "settings.view" }, () => store().settings),
 
@@ -47,7 +61,7 @@ export const settingsMock: SettingsRepository = {
         changes.nutrition !== undefined && JSON.stringify(changes.nutrition) !== JSON.stringify(current.nutrition);
       const apply = () => {
         const before = structuredClone(current);
-        store().settings = { ...current, ...changes };
+        store().settings = { ...current, ...changes, ai: mockSecret(current.ai, changes.ai) };
         audit(staff, "settings.edit", { type: "settings", id: "app" }, before, { ...changes, reason });
       };
       if (nutritionChanged && fourEyesEnabled("settings")) {

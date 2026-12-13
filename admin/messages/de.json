@@ -25,7 +25,8 @@
     "plus": {
       "name": "Omeo Plus",
       "discover": "Omeo Plus entdecken"
-    }
+    },
+    "action_view": "Ansehen"
   },
   "errors": {
     "validation_error": "Einige Angaben sind ungültig.",
@@ -708,9 +709,6 @@
       "active": "Actif",
       "inactive": "Inactif",
       "featured": "Mise en avant",
-      "public": "Publique (site et app)",
-      "web_product_id": "Produit Chariow (paiement sur le site)",
-      "web_product_hint": "Vide : pas de bouton S'abonner sur le site, l'offre s'achète dans l'app.",
       "edit": "Modifier",
       "submit": "Soumettre",
       "reset": "Annuler les changements",
@@ -753,7 +751,10 @@
       "promo_plans_hint": "Aucune case cochée : valable pour toutes les offres.",
       "valid_from": "Valable à partir du",
       "valid_until": "Jusqu'au (facultatif)",
-      "max_redemptions": "Utilisations maximum (facultatif)"
+      "max_redemptions": "Utilisations maximum (facultatif)",
+      "public": "Publique (site et app)",
+      "web_product_id": "Produit Chariow (paiement sur le site)",
+      "web_product_hint": "Vide : pas de bouton S'abonner sur le site, l'offre s'achète dans l'app."
     },
     "support": {
       "title": "Support",
@@ -945,6 +946,18 @@
       "hint_nutrition": "Toute modification de ces constantes est validée par une autre personne avant d'être appliquée.",
       "hint_four_eyes": "Ne désactiver que si l'équipe compte moins de deux personnes sur un domaine (super-admin uniquement, alerte au tableau de bord).",
       "list_hint": "Valeurs séparées par des virgules.",
+      "secret_set": "Clé enregistrée ({hint}). Elle n'est jamais réaffichée.",
+      "secret_unset": "Aucune clé : l'analyse IA est indisponible.",
+      "secret_will_clear": "La clé sera effacée à l'enregistrement.",
+      "secret_enter": "Coller la clé (sk-or-…)",
+      "secret_replace": "Coller une nouvelle clé pour la remplacer",
+      "secret_clear": "Effacer",
+      "secret_keep": "Garder",
+      "model_default": "Par défaut (modèle de repli)",
+      "model_recommended": "conseillé",
+      "model_custom": "Autre modèle…",
+      "model_custom_id": "Identifiant OpenRouter du modèle",
+      "model_price_hint": "Prix en $ par million de tokens (entrée / sortie), relevés le {date}.",
       "changed": "Modifié : {sections}",
       "no_change": "Aucune modification en cours.",
       "reset": "Annuler les changements",
@@ -978,6 +991,8 @@
         "ai__vision_model": "Modèle photo",
         "ai__text_model": "Modèle texte",
         "ai__translation_model": "Modèle de traduction",
+        "ai__foodscan_model": "Modèle du scan des repas",
+        "ai__openrouter_api_key": "Clé d'API OpenRouter",
         "ai__prompt_version": "Version du prompt",
         "ai__system_prompt": "Prompt système",
         "ai__low_confidence_threshold": "Seuil de confiance faible",
@@ -999,14 +1014,8 @@
         "billing__refund_approval_threshold_usd": "Remboursement à faire valider au-delà de (USD)",
         "four_eyes__content": "Contenus",
         "four_eyes__finance": "Finance",
-        "four_eyes__settings": "Réglages",
-        "ai__foodscan_model": "Modèle du scan des repas"
-      },
-      "model_default": "Par défaut (modèle de repli)",
-      "model_recommended": "conseillé",
-      "model_custom": "Autre modèle…",
-      "model_custom_id": "Identifiant OpenRouter du modèle",
-      "model_price_hint": "Prix en $ par million de tokens (entrée / sortie), relevés le {date}."
+        "four_eyes__settings": "Réglages"
+      }
     },
     "translations": {
       "title": "Traductions",

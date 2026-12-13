@@ -158,3 +158,42 @@ def test_feedback_queue_permissions(make_staff: StaffFactory, reference: Any) ->
     assert finance.get("/api/v1/admin/feedback").status_code == 403
     _, moderator = staff_client(make_staff, "moderation")
     assert moderator.get("/api/v1/admin/feedback").json()["count"] == 0
+
+
+class TestSecretSettings:
+    KEY = "sk-or-v1-abcdef0123456789"
+
+    def patch(self, client: APIClient, ai: dict[str, Any]) -> Any:
+        return client.patch("/api/v1/admin/settings", {"reason": "Clé OpenRouter", "ai": ai}, format="json")
+
+    def test_key_is_stored_encrypted_and_never_returned(self, make_staff: StaffFactory) -> None:
+        from apps.core import secret_settings
+        from apps.core.models import Setting
+
+        _, client = staff_client(make_staff, "superadmin")
+        response = self.patch(client, {"openrouter_api_key": f"  {self.KEY} "})
+        assert response.status_code == 200
+        ai = response.json()["ai"]
+        assert ai["openrouter_api_key_set"] is True
+        assert ai["openrouter_api_key_hint"] == "…6789"
+        assert "openrouter_api_key" not in ai
+        assert self.KEY not in Setting.objects.get(key="ai.openrouter_api_key").value
+        assert secret_settings.read("ai.openrouter_api_key") == self.KEY
+        log = AuditLog.objects.get(action="settings.secret_update")
+        assert self.KEY not in str(log.before) + str(log.after)
+        assert log.after == {"ai.openrouter_api_key": "***"}
+
+    def test_empty_keeps_null_deletes_and_view_fields_are_ignored(self, make_staff: StaffFactory) -> None:
+        _, client = staff_client(make_staff, "superadmin")
+        self.patch(client, {"openrouter_api_key": self.KEY})
+        kept = self.patch(client, {"openrouter_api_key": "", "openrouter_api_key_set": False, "text_model": "x/y"})
+        assert kept.json()["ai"]["openrouter_api_key_set"] is True
+        assert kept.json()["ai"]["text_model"] == "x/y"
+        deleted = self.patch(client, {"openrouter_api_key": None})
+        assert deleted.json()["ai"]["openrouter_api_key_set"] is False
+        assert deleted.json()["ai"]["openrouter_api_key_hint"] is None
+
+    def test_invalid_key_is_refused(self, make_staff: StaffFactory) -> None:
+        _, client = staff_client(make_staff, "superadmin")
+        assert self.patch(client, {"openrouter_api_key": "short"}).status_code == 400
+        assert self.patch(client, {"openrouter_api_key": "has spaces inside it"}).status_code == 400

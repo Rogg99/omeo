@@ -43,11 +43,16 @@ function hasNaN(v: Json | undefined): boolean {
   return false;
 }
 
-function setIn(obj: Obj, path: string[], value: Json): Obj {
+/** `undefined` retire la clé (secret laissé inchangé). */
+function setIn(obj: Obj, path: string[], value: Json | undefined): Obj {
   const [head, ...rest] = path;
   if (head === undefined) return obj;
   const child = obj[head];
-  return { ...obj, [head]: rest.length ? setIn(isObj(child) ? child : {}, rest, value) : value };
+  if (!rest.length && value === undefined) {
+    const { [head]: _removed, ...others } = obj;
+    return others;
+  }
+  return { ...obj, [head]: rest.length ? setIn(isObj(child) ? child : {}, rest, value) : (value as Json) };
 }
 
 /** Un champ, selon le type de la valeur actuelle (nombre, texte, booléen, liste de textes). */
@@ -211,6 +216,55 @@ function ModelPicker({
   );
 }
 
+/** Secrets (clés d'API) : jamais relus. Champ vide = inchangé, null = effacé à l'enregistrement. */
+const SECRETS = ["openrouter_api_key"] as const;
+
+function SecretField({
+  id,
+  label,
+  isSet,
+  hint,
+  draft,
+  onChange,
+  disabled,
+}: {
+  id: string;
+  label: string;
+  isSet: boolean;
+  hint: string | null;
+  draft: Json | undefined;
+  onChange: (v: Json | undefined) => void;
+  disabled: boolean;
+}) {
+  const t = useTranslations("admin.settings");
+  const cleared = draft === null;
+  const status = cleared ? t("secret_will_clear") : isSet ? t("secret_set", { hint: hint ?? "" }) : t("secret_unset");
+  return (
+    <div className="f">
+      <label htmlFor={id}>{label}</label>
+      <div className="row">
+        <input
+          id={id}
+          className="grow"
+          type="password"
+          autoComplete="off"
+          spellCheck={false}
+          placeholder={isSet ? t("secret_replace") : t("secret_enter")}
+          disabled={disabled}
+          value={typeof draft === "string" ? draft : ""}
+          onChange={(e) => onChange(e.target.value.trim() || undefined)}
+        />
+        {isSet && !disabled ? (
+          <button type="button" className="btn ghost" onClick={() => onChange(cleared ? undefined : null)}>
+            {cleared ? t("secret_keep") : t("secret_clear")}
+          </button>
+        ) : null}
+      </div>
+      <span className="hint">{status}</span>
+    </div>
+  );
+}
+
 function Fields({
   path,
   value,
@@ -219,7 +273,7 @@ function Fields({
 }: {
   path: string[];
   value: Obj;
-  onChange: (path: string[], v: Json) => void;
+  onChange: (path: string[], v: Json | undefined) => void;
   disabled: boolean;
 }) {
   const t = useTranslations("admin.settings");
@@ -227,6 +281,24 @@ function Fields({
     <>
       {Object.entries(value).map(([k, v]) => {
         const p = [...path, k];
+        const secret = SECRETS.find((name) => k === name || k === `${name}_hint`);
+        if (secret) return null;
+        const secretOf = SECRETS.find((name) => k === `${name}_set`);
+        if (secretOf) {
+          const sp = [...path, secretOf];
+          return (
+            <SecretField
+              key={k}
+              id={`s-${sp.join("-")}`}
+              label={t.has(`f.${sp.join("__")}`) ? t(`f.${sp.join("__")}`) : secretOf}
+              isSet={v === true}
+              hint={typeof value[`${secretOf}_hint`] === "string" ? String(value[`${secretOf}_hint`]) : null}
+              draft={value[secretOf]}
+              onChange={(nv) => onChange(sp, nv)}
+              disabled={disabled}
+            />
+          );
+        }
         if (isObj(v)) {
           const msg = `f.${p.join("__")}`;
           return (

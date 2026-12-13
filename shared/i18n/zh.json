@@ -25,7 +25,8 @@
     "plus": {
       "name": "Omeo Plus",
       "discover": "了解 Omeo Plus"
-    }
+    },
+    "action_view": "查看"
   },
   "errors": {
     "validation_error": "部分信息无效。",
@@ -243,7 +244,8 @@
       "play_label": "在 Google Play 下载 Omeo",
       "apple_label": "在 App Store 下载 Omeo",
       "qr_label": "二维码：用手机扫描下载 Omeo",
-      "qr_hint": "扫码下载"
+      "qr_hint": "扫码下载",
+      "soon": "即将登陆"
     },
     "home": {
       "hero_lead": "拍下你的餐盘：Omeo 识别菜品、估算份量，并告诉你今天的进度。恩多莱、塞内加尔鱼饭、木薯粒饭……我们都认识。",
@@ -598,7 +600,47 @@
       "disclaimer": "本文仅供参考，不能替代医疗建议。如有疾病，请在调整治疗或饮食前咨询医疗专业人员。",
       "cta_title": "从阅读到行动",
       "cta_lead": "拍下你的餐盘，记录饮食和运动，每周查看你的进步。",
-      "related": "延伸阅读"
+      "related": "延伸阅读",
+      "social": {
+        "title": "评论",
+        "count": "{count, plural, =0 {暂无评论} other {# 条评论}}",
+        "likes": "{count, plural, =0 {暂无点赞} other {# 个赞}}",
+        "like_article": "点赞这篇文章",
+        "like": "赞",
+        "placeholder": "分享你的经验或提出问题",
+        "reply_placeholder": "回复 {name}",
+        "send": "发布",
+        "sending": "发布中…",
+        "reply": "回复",
+        "cancel": "取消",
+        "edit": "编辑",
+        "save": "保存",
+        "delete": "删除",
+        "delete_confirm": "删除这条评论？",
+        "report": "举报",
+        "report_title": "你为什么举报这条评论？",
+        "reason_spam": "垃圾信息或广告",
+        "reason_abuse": "辱骂言论",
+        "reason_misinformation": "错误的健康信息",
+        "reason_other": "其他",
+        "reported": "谢谢，我们会查看这条评论。",
+        "deleted": "评论已删除",
+        "edited": "已编辑",
+        "pending": "等待审核：仅你可见。",
+        "show_replies": "{count, plural, other {查看 # 条回复}}",
+        "more": "更多评论",
+        "empty": "来发表第一条评论吧。",
+        "login_prompt": "登录后即可点赞和评论。",
+        "login": "登录",
+        "verify_email": "请在应用中验证邮箱后再评论。",
+        "error": "操作失败，请稍后再试。",
+        "rate_limited": "慢一点！请稍等片刻再发布。",
+        "edit_closed": "15 分钟的编辑时间已过。",
+        "loading": "正在加载评论…",
+        "chars_left": "{count, plural, other {还可输入 # 个字符}}",
+        "rules": "请友善发言。不要发布链接或医疗建议：可疑评论会在发布前审核。",
+        "replying_to": "回复 {name}"
+      }
     }
   },
   "admin": {

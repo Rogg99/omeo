@@ -12,7 +12,7 @@ from rest_framework.permissions import IsAuthenticated
 from rest_framework.request import Request
 from rest_framework.response import Response
 
-from apps.core import access, audit, settings_store
+from apps.core import access, audit, secret_settings, settings_store
 from apps.core.approvals import ApprovalService, is_enabled
 from apps.core.errors import ForbiddenRole, NotFound, ValidationFailed
 from apps.core.models import ApprovalKind, ApprovalRequest, AuditLog
@@ -150,9 +150,32 @@ def settings_out() -> dict[str, Any]:
     out: dict[str, Any] = {section: {} for section in SETTING_SECTIONS}
     for key, value in values.items():
         section, _, name = key.partition(".")
-        if section in out and name:
+        if section in out and name and not secret_settings.is_secret(key):
             out[section][name] = value
+    for key in secret_settings.SECRET_KEYS:
+        out[key.partition(".")[0]].update(secret_settings.public_view(key))
     return out
+
+
+# Champs en lecture seule renvoyés à la place des secrets : ignorés en écriture.
+_SECRET_VIEW_KEYS: Final = frozenset(f"{k}{suffix}" for k in secret_settings.SECRET_KEYS for suffix in ("_set", "_hint"))
+
+
+def _split_secrets(changes: dict[str, Any]) -> dict[str, str | None]:
+    """Retire des changements les secrets (null efface, "" ne change rien) et leurs champs en lecture seule."""
+    secrets: dict[str, str | None] = {}
+    for key in list(changes):
+        if key in _SECRET_VIEW_KEYS:
+            del changes[key]
+        elif secret_settings.is_secret(key):
+            raw = changes.pop(key)
+            if raw == "":
+                continue
+            try:
+                secrets[key] = secret_settings.validate(raw)
+            except ValueError as exc:
+                raise ValidationFailed(errors={key: [{"code": "invalid", "message": str(exc)}]}) from exc
+    return secrets
 
 
 class SettingsView(AdminAPIView):
@@ -177,9 +200,24 @@ class SettingsView(AdminAPIView):
             raise ForbiddenRole(meta={"section": "four_eyes"})
         current = settings_store.all_values()
         changes = {f"{section}.{name}": value for section, values in data.items() for name, value in values.items()}
+        secrets = _split_secrets(changes)
+        secrets_before = {k: secret_settings.MASK if secret_settings.read(k) else None for k in secrets}
         nutrition = {k: v for k, v in changes.items() if k.startswith("nutrition.")}
         direct = {k: v for k, v in changes.items() if k not in nutrition}
         with transaction.atomic():
+            for key, secret in secrets.items():
+                secret_settings.write(key, secret, updated_by_id=request.user.pk)
+            if secrets:
+                audit.record(
+                    actor=request.user,
+                    action="settings.secret_update",
+                    target_type="setting",
+                    target_id=",".join(sorted(secrets)),
+                    before=secrets_before,
+                    after={k: secret_settings.MASK if v else None for k, v in secrets.items()},
+                    reason=reason,
+                    request=request,
+                )
             for key, value in direct.items():
                 settings_store.set_value(key, value, updated_by_id=request.user.pk)
             if direct:

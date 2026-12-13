@@ -25,7 +25,8 @@
     "plus": {
       "name": "Omeo Plus",
       "discover": "Conheça o Omeo Plus"
-    }
+    },
+    "action_view": "Ver"
   },
   "errors": {
     "validation_error": "Algumas informações são inválidas.",
@@ -516,7 +517,47 @@
       "disclaimer": "Este artigo é informativo e não substitui orientação médica. Se você tem alguma doença, fale com um profissional de saúde antes de mudar seu tratamento ou sua alimentação.",
       "cta_title": "Da leitura à ação",
       "cta_lead": "Fotografe seu prato, acompanhe suas refeições e sua atividade e veja seu progresso semana após semana.",
-      "related": "Leia também"
+      "related": "Leia também",
+      "social": {
+        "title": "Comentários",
+        "count": "{count, plural, =0 {Nenhum comentário} one {# comentário} other {# comentários}}",
+        "likes": "{count, plural, =0 {Nenhuma curtida} one {# curtida} other {# curtidas}}",
+        "like_article": "Curtir este artigo",
+        "like": "Curtir",
+        "placeholder": "Compartilhe sua experiência ou faça uma pergunta",
+        "reply_placeholder": "Sua resposta para {name}",
+        "send": "Publicar",
+        "sending": "Publicando…",
+        "reply": "Responder",
+        "cancel": "Cancelar",
+        "edit": "Editar",
+        "save": "Salvar",
+        "delete": "Excluir",
+        "delete_confirm": "Excluir este comentário?",
+        "report": "Denunciar",
+        "report_title": "Por que você está denunciando este comentário?",
+        "reason_spam": "Spam ou publicidade",
+        "reason_abuse": "Linguagem ofensiva",
+        "reason_misinformation": "Informação de saúde falsa",
+        "reason_other": "Outro",
+        "reported": "Obrigado, vamos analisar este comentário.",
+        "deleted": "Comentário excluído",
+        "edited": "editado",
+        "pending": "Aguardando revisão: só você pode ver.",
+        "show_replies": "{count, plural, one {Ver a resposta} other {Ver as # respostas}}",
+        "more": "Mais comentários",
+        "empty": "Seja a primeira pessoa a comentar.",
+        "login_prompt": "Entre para curtir e comentar.",
+        "login": "Entrar",
+        "verify_email": "Confirme seu email no app para comentar.",
+        "error": "Não funcionou. Tente de novo em instantes.",
+        "rate_limited": "Calma! Espere um pouco antes de publicar de novo.",
+        "edit_closed": "O prazo de edição de 15 minutos terminou.",
+        "loading": "Carregando comentários…",
+        "chars_left": "{count, plural, one {# caractere restante} other {# caracteres restantes}}",
+        "rules": "Seja gentil. Sem links nem conselhos médicos: comentários suspeitos são revisados antes de aparecer.",
+        "replying_to": "em resposta a {name}"
+      }
     }
   }
 }

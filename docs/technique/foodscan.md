@@ -111,6 +111,7 @@ Il faut un jeu fixe par région (une cinquantaine de photos), qui ne sert **jama
 | Variable | Défaut | Rôle |
 |---|---|---|
 | `ai.foodscan_model` (réglage admin) | `ai.vision_model`, puis `FOODSCAN_VISION_MODEL` | modèle de vision, choisi dans Réglages > IA parmi les suggestions de `admin/src/lib/ai-models.ts` |
+| `ai.openrouter_api_key` (réglage admin, chiffré) | aucune | clé OpenRouter, jamais renvoyée par l'API ; sans clé, l'analyse échoue en `provider_error` |
 | `OPENROUTER_BASE_URL` | `https://openrouter.ai/api/v1` | |
 | `FOODSCAN_TIMEOUT_S` | 30 | délai maximal par appel (2 nouvelles tentatives, puis coupe-circuit après 5 échecs pendant 60 s) |
 | `FOODSCAN_LOW_CONFIDENCE` | 0,6 | en dessous, `low_confidence = true` : l'app invite à vérifier |

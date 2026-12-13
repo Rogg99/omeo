@@ -151,3 +151,62 @@ class TestModeration:
         assert response.status_code == 204
         assert not Comment.objects.filter(pk=flagged.pk).exists()
         assert Article.objects.get(pk=flagged.article_id).comments_count == 0
+
+
+class TestTopics:
+    URL = "/api/v1/admin/blog/topics"
+
+    def test_create_list_and_lifecycle(self, make_staff: StaffFactory, pillar: Pillar) -> None:
+        from apps.blog.models import Topic, TopicStatus
+
+        _, client = staff(make_staff, "content")
+        created = client.post(
+            self.URL, {"title": "Le sel caché", "keyword": "sel caché", "pillar_id": str(pillar.pk)}, format="json"
+        )
+        assert created.status_code == 201, created.content
+        topic_id = created.json()["id"]
+        listed = client.get(self.URL).json()
+        assert [r["id"] for r in listed["results"]] == [topic_id]
+        assert listed["counts"] == {"ideas": 1, "refresh": 0, "rejected": 0}
+        assert listed["pillars"][0]["slug"] == pillar.slug
+
+        rejected = client.post(
+            f"{self.URL}/{topic_id}/action", {"action": "reject", "reason": "hors sujet"}, format="json"
+        )
+        assert rejected.json()["status"] == "rejected"
+        assert rejected.json()["note"] == "hors sujet"
+        assert client.get(self.URL, {"view": "rejected"}).json()["count"] == 1
+        # « Mise à jour faite » n'a de sens que pour une suggestion Search Console.
+        assert client.post(f"{self.URL}/{topic_id}/action", {"action": "done"}, format="json").status_code == 400
+        restored = client.post(f"{self.URL}/{topic_id}/action", {"action": "restore"}, format="json").json()
+        assert (restored["status"], restored["note"]) == ("idea", "")
+        assert client.post(f"{self.URL}/{topic_id}/action", {"action": "delete"}, format="json").status_code == 204
+        assert not Topic.objects.exists()
+        assert AuditLog.objects.filter(action__startswith="blog.topic_").count() == 4
+
+        article = Article.objects.create(
+            pillar=pillar,
+            slug={"fr": "a"},
+            title={"fr": "Article"},
+            excerpt={"fr": "x"},
+            body={"fr": "x"},
+            author_name="Omeo",
+        )
+        refresh = Topic.objects.create(title="Mettre à jour : Article", pillar=pillar, refresh_of=article)
+        row = client.get(self.URL, {"view": "refresh"}).json()["results"][0]
+        assert row["refresh_of"]["title"] == "Article"
+        done = client.post(f"{self.URL}/{refresh.pk}/action", {"action": "done"}, format="json").json()
+        assert done["status"] == TopicStatus.PUBLISHED
+
+    def test_permissions(self, make_staff: StaffFactory, pillar: Pillar) -> None:
+        _, support = staff(make_staff, "support")
+        assert (
+            support.post(self.URL, {"title": "Une idée", "pillar_id": str(pillar.pk)}, format="json").status_code == 403
+        )
+
+    def test_unknown_pillar_is_rejected(self, make_staff: StaffFactory) -> None:
+        _, client = staff(make_staff, "content")
+        response = client.post(
+            self.URL, {"title": "Une idée", "pillar_id": "0193b000-0000-7000-8000-000000000999"}, format="json"
+        )
+        assert response.status_code == 400

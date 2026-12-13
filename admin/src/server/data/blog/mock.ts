@@ -1,8 +1,10 @@
 import "server-only";
 
+import { randomUUID } from "node:crypto";
+
 import { audit, matches, paginate, problem, run } from "@/server/mock/runtime";
 
-import type { BlogCommentRow, BlogModerationRepository } from ".";
+import type { BlogCommentRow, BlogModerationRepository, BlogTopic, BlogTopicPillar } from ".";
 
 const now = Date.now();
 const ago = (hours: number) => new Date(now - hours * 3_600_000).toISOString();
@@ -51,6 +53,52 @@ const comments: BlogCommentRow[] = [
   },
 ];
 
+const pillars: BlogTopicPillar[] = [
+  { id: "0193b100-0000-7000-8000-000000000001", slug: "nutrition", name: "Nutrition" },
+  { id: "0193b100-0000-7000-8000-000000000002", slug: "cardio", name: "Cardio" },
+  { id: "0193b100-0000-7000-8000-000000000003", slug: "sport", name: "Sport" },
+];
+const [nutrition, cardio, sport] = pillars as [BlogTopicPillar, BlogTopicPillar, BlogTopicPillar];
+const topic = (over: Partial<BlogTopic> & Pick<BlogTopic, "id" | "title" | "pillar">): BlogTopic => ({
+  keyword: "",
+  status: "idea",
+  note: "",
+  attempts: 0,
+  sources_count: 0,
+  refresh_of: null,
+  article: null,
+  created_at: ago(24),
+  ...over,
+});
+
+/** Sujets de démonstration : une idée de l'équipe, une idée Search Console, une mise à jour, un brouillon, un rejet. */
+const topics: BlogTopic[] = [
+  topic({ id: "0193d000-0000-7000-8000-0000000000b1", title: "Le sel caché dans les cubes de bouillon", pillar: nutrition, created_at: ago(72) }),
+  topic({ id: "0193d000-0000-7000-8000-0000000000b2", title: "Tension artérielle et café", keyword: "tension artérielle et café", pillar: cardio, created_at: ago(30) }),
+  topic({
+    id: "0193d000-0000-7000-8000-0000000000b3",
+    title: `Mettre à jour : ${article.title}`,
+    pillar: sport,
+    note: "clics 64 → 21 sur 28 jours",
+    refresh_of: article,
+    created_at: ago(5),
+  }),
+  topic({
+    id: "0193d000-0000-7000-8000-0000000000b4",
+    title: "Marcher après le repas",
+    keyword: "marche après repas",
+    pillar: sport,
+    status: "review",
+    attempts: 1,
+    sources_count: 4,
+    article: { id: "0193b000-0000-7000-8000-000000000009", title: "Marcher 10 minutes après le repas", slug: "marcher-apres-le-repas" },
+  }),
+  topic({ id: "0193d000-0000-7000-8000-0000000000b5", title: "Détox au citron", pillar: nutrition, status: "rejected", note: "banned:détox", attempts: 3 }),
+];
+
+const inView = (t: BlogTopic, view: string) =>
+  view === "ideas" ? t.status === "idea" && !t.refresh_of : view === "refresh" ? t.status === "idea" && !!t.refresh_of : t.status === view;
+
 const inQueue = (c: BlogCommentRow, queue: string) =>
   queue === "reported" ? c.status === "visible" && c.reports_count > 0 : c.status === queue;
 
@@ -90,5 +138,60 @@ export const blogMock: BlogModerationRepository = {
         Object.assign(c, { status: "hidden", moderation_reason: input.reason || "moderation" });
       }
       return { ...c };
+    }),
+
+  topics: (query, ctx) =>
+    run(ctx, { permission: "content.view" }, () => {
+      const view = query.view ?? "ideas";
+      const rows = topics
+        .filter((t) => inView(t, view) && matches(query.q, t.title, t.keyword))
+        .sort((a, b) => (view === "ideas" ? a.created_at.localeCompare(b.created_at) : b.created_at.localeCompare(a.created_at)));
+      return {
+        ...paginate(rows, query),
+        counts: {
+          ideas: topics.filter((t) => inView(t, "ideas")).length,
+          refresh: topics.filter((t) => inView(t, "refresh")).length,
+          rejected: topics.filter((t) => t.status === "rejected").length,
+        },
+        pillars,
+      };
+    }),
+
+  createTopic: (input, ctx) =>
+    run(ctx, { permission: "content.edit" }, ({ staff }) => {
+      const pillar = pillars.find((p) => p.id === input.pillar_id);
+      if (!pillar) return problem(400, "validation_error", { errors: { pillar_id: [{ code: "not_found", message: "Rubrique introuvable" }] } });
+      const created = topic({
+        id: randomUUID(),
+        title: input.title,
+        keyword: input.keyword ?? "",
+        pillar,
+        created_at: new Date().toISOString(),
+      });
+      topics.push(created);
+      audit(staff, "blog.topic_create", { type: "blog_topic", id: created.id }, null, { title: created.title });
+      return created;
+    }),
+
+  topicAction: (id, input, ctx) =>
+    run(ctx, { permission: "content.edit" }, ({ staff }) => {
+      const index = topics.findIndex((t) => t.id === id);
+      const t = topics[index];
+      if (!t) return problem(404, "not_found");
+      const allowed = {
+        reject: t.status === "idea",
+        restore: t.status === "rejected",
+        done: t.status === "idea" && !!t.refresh_of,
+        delete: (t.status === "idea" || t.status === "rejected") && !t.article,
+      }[input.action];
+      if (!allowed) return problem(400, "validation_error", { errors: { action: [{ code: "invalid_state", message: "Action impossible" }] } });
+      audit(staff, `blog.topic_${input.action}`, { type: "blog_topic", id }, { status: t.status }, { reason: input.reason ?? "" });
+      if (input.action === "delete") {
+        topics.splice(index, 1);
+        return null;
+      }
+      const status = ({ reject: "rejected", restore: "idea", done: "published" } as const)[input.action];
+      Object.assign(t, { status, note: input.reason || (input.action === "restore" ? "" : t.note), ...(input.action === "restore" ? { attempts: 0 } : {}) });
+      return { ...t };
     }),
 };

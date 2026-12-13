@@ -2403,6 +2403,43 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/admin/blog/topics": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Idées de sujets du bot, suggestions de mise à jour (Search Console) et sujets en cours */
+        get: operations["adminListBlogTopics"];
+        put?: never;
+        /** Ajouter une idée de sujet (journalisé) */
+        post: operations["adminCreateBlogTopic"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/blog/topics/{id}/action": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Écarter une idée, la remettre en idée, marquer une mise à jour comme faite, ou la supprimer (journalisé) */
+        post: operations["adminBlogTopicAction"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/admin/feedback": {
         parameters: {
             query?: never;
@@ -4714,6 +4751,37 @@ export interface components {
             url: string;
             doi?: string;
             year?: number | null;
+        };
+        AdminBlogTopicPillar: {
+            /** Format: uuid */
+            id: string;
+            slug: string;
+            name: string;
+        };
+        AdminBlogTopicArticle: {
+            /** Format: uuid */
+            id: string;
+            title: string;
+            slug: string;
+        };
+        AdminBlogTopic: {
+            /** Format: uuid */
+            id: string;
+            title: string;
+            keyword: string;
+            pillar: components["schemas"]["AdminBlogTopicPillar"];
+            /** @enum {string} */
+            status: "idea" | "drafting" | "review" | "published" | "rejected";
+            /** @description Motif d'échec ou de rejet, ou baisse de clics pour une mise à jour */
+            note: string;
+            attempts: number;
+            sources_count: number;
+            /** @description Article publié à mettre à jour */
+            refresh_of: components["schemas"]["AdminBlogTopicArticle"] | null;
+            /** @description Brouillon ou article rédigé par le bot */
+            article: components["schemas"]["AdminBlogTopicArticle"] | null;
+            /** Format: date-time */
+            created_at: string;
         };
         AdminBlogCommentRow: {
             /** Format: uuid */
@@ -9436,6 +9504,114 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AdminBlogCommentRow"];
+                };
+            };
+            /** @description Supprimé */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: components["responses"]["ValidationError"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    adminListBlogTopics: {
+        parameters: {
+            query?: {
+                view?: "ideas" | "refresh" | "drafting" | "review" | "published" | "rejected";
+                q?: string;
+                page?: components["parameters"]["Page"];
+                page_size?: components["parameters"]["PageSize"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK (idées : les plus anciennes en premier, c'est l'ordre de reprise du bot) */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PageMeta"] & {
+                        results: components["schemas"]["AdminBlogTopic"][];
+                        counts: {
+                            ideas: number;
+                            refresh: number;
+                            rejected: number;
+                        };
+                        pillars: components["schemas"]["AdminBlogTopicPillar"][];
+                    };
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+        };
+    };
+    adminCreateBlogTopic: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    title: string;
+                    keyword?: string;
+                    /** Format: uuid */
+                    pillar_id: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Créée */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminBlogTopic"];
+                };
+            };
+            400: components["responses"]["ValidationError"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+        };
+    };
+    adminBlogTopicAction: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @enum {string} */
+                    action: "reject" | "restore" | "done" | "delete";
+                    reason?: string;
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminBlogTopic"];
                 };
             };
             /** @description Supprimé */

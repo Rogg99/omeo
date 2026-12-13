@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Omeo API
-  version: 1.6.0
+  version: 1.7.0
   summary: API unique d'Omeo (mobile, admin, site web).
   license:
     name: Propriétaire, tous droits réservés
@@ -3099,6 +3099,79 @@ paths:
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
         "404": { $ref: "#/components/responses/NotFound" }
+  /admin/blog/topics:
+    get:
+      tags: [admin-content]
+      operationId: adminListBlogTopics
+      summary: Idées de sujets du bot, suggestions de mise à jour (Search Console) et sujets en cours
+      x-permission: content.view
+      parameters:
+        - { name: view, in: query, schema: { type: string, enum: [ideas, refresh, drafting, review, published, rejected], default: ideas } }
+        - { name: q, in: query, schema: { type: string, maxLength: 100 } }
+        - { $ref: "#/components/parameters/Page" }
+        - { $ref: "#/components/parameters/PageSize" }
+      responses:
+        "200":
+          description: "OK (idées : les plus anciennes en premier, c'est l'ordre de reprise du bot)"
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/PageMeta"
+                  - type: object
+                    required: [results, counts, pillars]
+                    properties:
+                      results: { type: array, items: { $ref: "#/components/schemas/AdminBlogTopic" } }
+                      counts: { type: object, required: [ideas, refresh, rejected], properties: { ideas: { type: integer }, refresh: { type: integer }, rejected: { type: integer } } }
+                      pillars: { type: array, items: { $ref: "#/components/schemas/AdminBlogTopicPillar" } }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+    post:
+      tags: [admin-content]
+      operationId: adminCreateBlogTopic
+      summary: Ajouter une idée de sujet (journalisé)
+      x-permission: content.edit
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [title, pillar_id]
+              properties:
+                title: { type: string, minLength: 5, maxLength: 200 }
+                keyword: { type: string, maxLength: 120 }
+                pillar_id: { type: string, format: uuid }
+      responses:
+        "201": { description: Créée, content: { application/json: { schema: { $ref: "#/components/schemas/AdminBlogTopic" } } } }
+        "400": { $ref: "#/components/responses/ValidationError" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+  /admin/blog/topics/{id}/action:
+    parameters:
+      - { $ref: "#/components/parameters/Id" }
+    post:
+      tags: [admin-content]
+      operationId: adminBlogTopicAction
+      summary: "Écarter une idée, la remettre en idée, marquer une mise à jour comme faite, ou la supprimer (journalisé)"
+      x-permission: content.edit
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [action]
+              properties:
+                action: { type: string, enum: [reject, restore, done, delete] }
+                reason: { type: string, maxLength: 300 }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/AdminBlogTopic" } } } }
+        "204": { description: Supprimé }
+        "400": { $ref: "#/components/responses/ValidationError" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
   /admin/feedback:
     get:
       tags: [admin-feedback]
@@ -5757,6 +5830,35 @@ components:
         url: { type: string, format: uri }
         doi: { type: string }
         year: { type: [integer, "null"] }
+    AdminBlogTopicPillar:
+      type: object
+      required: [id, slug, name]
+      properties:
+        id: { type: string, format: uuid }
+        slug: { type: string }
+        name: { type: string }
+    AdminBlogTopicArticle:
+      type: object
+      required: [id, title, slug]
+      properties:
+        id: { type: string, format: uuid }
+        title: { type: string }
+        slug: { type: string }
+    AdminBlogTopic:
+      type: object
+      required: [id, title, keyword, pillar, status, note, attempts, sources_count, refresh_of, article, created_at]
+      properties:
+        id: { type: string, format: uuid }
+        title: { type: string }
+        keyword: { type: string }
+        pillar: { $ref: "#/components/schemas/AdminBlogTopicPillar" }
+        status: { type: string, enum: [idea, drafting, review, published, rejected] }
+        note: { type: string, description: "Motif d'échec ou de rejet, ou baisse de clics pour une mise à jour" }
+        attempts: { type: integer, minimum: 0 }
+        sources_count: { type: integer, minimum: 0 }
+        refresh_of: { oneOf: [{ $ref: "#/components/schemas/AdminBlogTopicArticle" }, { type: "null" }], description: Article publié à mettre à jour }
+        article: { oneOf: [{ $ref: "#/components/schemas/AdminBlogTopicArticle" }, { type: "null" }], description: Brouillon ou article rédigé par le bot }
+        created_at: { type: string, format: date-time }
     AdminBlogCommentRow:
       type: object
       required: [id, article, parent_id, author, body, status, moderation_reason, reports_count, report_reasons, likes_count, created_at]

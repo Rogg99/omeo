@@ -51,6 +51,7 @@ export const NAVIGATION: readonly NavGroup[] = [
     items: [
       { href: "/feedback", icon: "thumbUp", label: "feedback", permissions: ["feedback.view"] },
       { href: "/moderation", icon: "shield", label: "moderation", permissions: ["feedback.view"] },
+      { href: "/blog-topics", icon: "lightbulb", label: "blog_topics", permissions: ["content.view"] },
     ],
   },
   {

@@ -1,4 +1,4 @@
-"""Back-office du blog : file de modération des commentaires (en attente, masqués, signalés)."""
+"""Back-office du blog : file de modération des commentaires, idées de sujets du bot."""
 
 from __future__ import annotations
 
@@ -12,9 +12,9 @@ from rest_framework.request import Request
 from rest_framework.response import Response
 
 from apps.blog import services
-from apps.blog.models import Comment, CommentReport, CommentStatus
+from apps.blog.models import Article, Comment, CommentReport, CommentStatus, Pillar, Topic, TopicStatus
 from apps.core import audit
-from apps.core.errors import NotFound
+from apps.core.errors import NotFound, ValidationFailed
 from apps.core.i18n import resolve
 from apps.core.pagination import page_body, page_paginate
 from apps.core.views import AdminAPIView, validated
@@ -127,3 +127,150 @@ class ModerateCommentView(AdminAPIView):
             return Response(status=204)
         comment = Comment.objects.select_related("article", "user", "user__profile").get(pk=id)
         return Response(moderation_row(comment, _reasons([comment.pk]).get(comment.pk, {})))
+
+
+# ───────────────────────── Idées de sujets du bot ─────────────────────────
+
+TOPIC_VIEWS: Final = ("ideas", "refresh", "drafting", "review", "published", "rejected")
+
+
+def _topics(view: str) -> QuerySet[Topic]:
+    topics = Topic.objects.select_related("pillar", "refresh_of", "article").annotate(sources_count=Count("sources"))
+    if view == "ideas":
+        return topics.filter(status=TopicStatus.IDEA, refresh_of__isnull=True).order_by("created_at")
+    if view == "refresh":
+        return topics.filter(status=TopicStatus.IDEA, refresh_of__isnull=False).order_by("-created_at")
+    return topics.filter(status=view).order_by("-updated_at")
+
+
+def _article_ref(article: Article | None) -> dict[str, Any] | None:
+    if article is None:
+        return None
+    return {
+        "id": article.pk,
+        "title": resolve(article.title),
+        "slug": article.slug.get("fr") or article.slug.get("en") or "",
+    }
+
+
+def topic_row(topic: Topic) -> dict[str, Any]:
+    return {
+        "id": topic.pk,
+        "title": topic.title,
+        "keyword": topic.keyword,
+        "pillar": {"id": topic.pillar_id, "slug": topic.pillar.slug, "name": resolve(topic.pillar.name)},
+        "status": topic.status,
+        "note": topic.rejection_reason,
+        "attempts": topic.attempts,
+        "sources_count": getattr(topic, "sources_count", None) or topic.sources.count(),
+        "refresh_of": _article_ref(topic.refresh_of),
+        "article": _article_ref(topic.article),
+        "created_at": topic.created_at,
+    }
+
+
+def _topic(pk: Any) -> Topic:
+    topic = Topic.objects.select_related("pillar", "refresh_of", "article").filter(pk=pk).first()
+    if topic is None:
+        raise NotFound()
+    return topic
+
+
+class TopicInSerializer(serializers.Serializer[Any]):
+    title = serializers.CharField(min_length=5, max_length=200)
+    keyword = serializers.CharField(max_length=120, required=False, allow_blank=True, default="")
+    pillar_id = serializers.UUIDField()
+
+
+class TopicListView(AdminAPIView):
+    permission_map: ClassVar[dict[str, str] | None] = {"GET": "content.view", "POST": "content.edit"}
+
+    @extend_schema(operation_id="adminListBlogTopics")
+    def get(self, request: Request) -> Response:
+        view = request.query_params.get("view", "ideas")
+        if view not in TOPIC_VIEWS:
+            view = "ideas"
+        queryset = _topics(view)
+        if q := request.query_params.get("q", "").strip()[:100]:
+            queryset = queryset.filter(Q(title__icontains=q) | Q(keyword__icontains=q))
+        rows, meta = page_paginate(request, queryset)
+        idea = Topic.objects.filter(status=TopicStatus.IDEA)
+        counts = {
+            "ideas": idea.filter(refresh_of__isnull=True).count(),
+            "refresh": idea.filter(refresh_of__isnull=False).count(),
+            "rejected": Topic.objects.filter(status=TopicStatus.REJECTED).count(),
+        }
+        pillars = [
+            {"id": p.pk, "slug": p.slug, "name": resolve(p.name)} for p in Pillar.objects.order_by("order", "slug")
+        ]
+        return Response({**page_body([topic_row(t) for t in rows], meta), "counts": counts, "pillars": pillars})
+
+    @extend_schema(operation_id="adminCreateBlogTopic", request=TopicInSerializer)
+    def post(self, request: Request) -> Response:
+        data = validated(TopicInSerializer, request.data)
+        pillar = Pillar.objects.filter(pk=data["pillar_id"]).first()
+        if pillar is None:
+            raise ValidationFailed(errors={"pillar_id": [{"code": "not_found", "message": "Rubrique introuvable"}]})
+        topic = Topic.objects.create(title=data["title"], keyword=data.get("keyword", ""), pillar=pillar)
+        audit.record(
+            actor=request.user,
+            action="blog.topic_create",
+            target_type="blog_topic",
+            target_id=topic.pk,
+            after={"title": topic.title},
+            request=request,
+        )
+        return Response(topic_row(_topic(topic.pk)), status=201)
+
+
+class TopicActionSerializer(serializers.Serializer[Any]):
+    action = serializers.ChoiceField(choices=["reject", "restore", "done", "delete"])
+    reason = serializers.CharField(max_length=300, required=False, allow_blank=True, default="")
+
+
+class TopicActionView(AdminAPIView):
+    required_permission: ClassVar[str | None] = "content.edit"
+
+    @extend_schema(operation_id="adminBlogTopicAction", request=TopicActionSerializer)
+    def post(self, request: Request, id: Any) -> Response:  # noqa: A002 - nom imposé par le contrat
+        """reject : écarter une idée ; restore : la remettre en idée ; done : mise à jour faite ; delete : supprimer."""
+        data = validated(TopicActionSerializer, request.data)
+        action = data["action"]
+        with transaction.atomic():
+            topic = Topic.objects.select_for_update().filter(pk=id).first()
+            if topic is None:
+                raise NotFound()
+            allowed = {
+                "reject": topic.status == TopicStatus.IDEA,
+                "restore": topic.status == TopicStatus.REJECTED,
+                "done": topic.status == TopicStatus.IDEA and topic.refresh_of_id is not None,
+                "delete": topic.status in (TopicStatus.IDEA, TopicStatus.REJECTED) and topic.article_id is None,
+            }[action]
+            if not allowed:
+                raise ValidationFailed(errors={"action": [{"code": "invalid_state", "message": "Action impossible"}]})
+            before = {"status": topic.status}
+            if action == "delete":
+                topic.delete()
+            else:
+                topic.status = {
+                    "reject": TopicStatus.REJECTED,
+                    "restore": TopicStatus.IDEA,
+                    "done": TopicStatus.PUBLISHED,
+                }[action]
+                if action == "restore":
+                    topic.attempts = 0
+                topic.rejection_reason = data["reason"] or ("" if action == "restore" else topic.rejection_reason)
+                topic.save(update_fields=["status", "attempts", "rejection_reason", "updated_at"])
+            audit.record(
+                actor=request.user,
+                action=f"blog.topic_{action}",
+                target_type="blog_topic",
+                target_id=id,
+                before=before,
+                after={"status": "deleted" if action == "delete" else topic.status},
+                reason=data["reason"],
+                request=request,
+            )
+        if action == "delete":
+            return Response(status=204)
+        return Response(topic_row(_topic(id)))

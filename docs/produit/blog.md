@@ -1,6 +1,6 @@
 # Blog Omeo et bot « Omeo Fit »
 
-> Statut : proposition (2026-12-13). Un article par semaine, généré en brouillon par un bot interne, relu par un humain, publié avec un SEO entièrement automatisé.
+> Statut : étape 1 livrée (2026-12-13) : API, site et seeder. Étapes suivantes : interactions, mobile, admin, bot. Un article par semaine, généré en brouillon par un bot interne, relu par un humain, publié avec un SEO entièrement automatisé.
 
 ## 1. Objectifs
 
@@ -150,9 +150,12 @@ Garde-fous :
 Le blog ne doit pas ouvrir vide. Une commande `python manage.py seed_blog` crée les 6 piliers et 15 articles prêts à publier.
 
 - 2 à 3 articles par pilier, en FR et en EN, avec couverture, texte alternatif, FAQ, sources, citations et métadonnées SEO complètes.
-- Contenu rédigé une fois, relu, puis versionné en fixtures (`apps/blog/fixtures/seed/*.json` et images dans `seed/images/`). La commande ne dépend donc pas de l'API Claude au moment de son exécution.
+- Contenu rédigé une fois, relu, puis versionné en YAML dans `api/seeds/blog/` (`pillars.yaml`, `sources.yaml`, `articles/*.yaml`). La commande ne dépend pas de l'API Claude. Elle tourne à chaque démarrage du conteneur API.
+- Exception assumée à la règle des quatre yeux (D27) : les articles de départ sont relus dans le dépôt, puis publiés directement.
+- Pas encore d'images de couverture : le site affiche un aplat à la couleur du pilier (images à l'étape 6).
 - Commande idempotente : elle repère les articles par slug et ne crée jamais de doublon. L'option `--reset` est refusée en production.
-- Dates de publication échelonnées sur les 15 dernières semaines, pour que le blog paraisse vivant et que la rotation reparte du bon pilier.
+- Dates de publication échelonnées d'une semaine, en remontant depuis le dernier mardi 7 h passé.
+- Slugs des piliers : `nutrition`, `cardio`, `sport`, `tracking`, `wellbeing`, `research`.
 
 | # | Pilier | Sujet |
 |---|---|---|
@@ -166,7 +169,7 @@ Le blog ne doit pas ouvrir vide. Une commande `python manage.py seed_blog` crée
 | 8 | Sport | Renforcement musculaire après 40 ans |
 | 9 | Sport | Programme débutant : 4 semaines pour s'y mettre |
 | 10 | Suivi santé | Le poids ne dit pas tout : tour de taille et composition |
-| 11 | Suivi santé | Bien lire les données de sa montre connectée |
+| 11 | Suivi santé | Fréquence cardiaque au repos : ce qu'elle dit de ta forme |
 | 12 | Bien-être | Sommeil et prise de poids : le lien prouvé |
 | 13 | Bien-être | Stress et cortisol : comprendre pour agir |
 | 14 | Veille | Les wearables santé en 2026 : ce qui est utile, ce qui est gadget |

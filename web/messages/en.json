@@ -98,7 +98,10 @@
       "og_tagline": "Snap. Understand. Eat better.",
       "app_description": "Nutrition and fitness tracking with meal photo analysis, built for African dishes.",
       "org_description": "Omeo publishes a nutrition and fitness tracking app.",
-      "keywords": "nutrition app, calorie counter, African food, meal photo analysis, food tracking, diet, weight loss, fitness, health, Omeo"
+      "keywords": "nutrition app, calorie counter, African food, meal photo analysis, food tracking, diet, weight loss, fitness, health, Omeo",
+      "blog_title": "Health blog: nutrition, cardio, fitness and wellbeing",
+      "blog_description": "Clear, evidence-based articles on nutrition, heart health, exercise, health tracking, sleep and new research. A new article every week.",
+      "blog_pillar_title": "{pillar}: blog articles"
     },
     "a11y": {
       "skip_to_content": "Skip to content",
@@ -118,6 +121,7 @@
     "nav": {
       "features": "Features",
       "pricing": "Pricing",
+      "blog": "Blog",
       "faq": "FAQ",
       "contact": "Contact",
       "subscription": "My subscription",
@@ -489,6 +493,30 @@
     "error": {
       "title": "Something went wrong",
       "body": "The page couldn't be displayed. Please try again shortly."
+    },
+    "blog": {
+      "eyebrow": "The Omeo blog",
+      "title": "Understand your health, one article at a time",
+      "lead": "Nutrition, cardio, exercise, sleep and new research: clear, sourced articles that help day to day. A new one every Tuesday.",
+      "pillars": "Topics",
+      "all": "All articles",
+      "empty": "No articles yet. Check back soon!",
+      "older": "Older articles",
+      "unavailable": "The blog is temporarily unavailable. Please try again in a few minutes.",
+      "reading_time": "{minutes} min read",
+      "breadcrumb": "Breadcrumb",
+      "by": "By {author}",
+      "updated": "updated {date}",
+      "reviewed_by": "Reviewed by {name}",
+      "fallback_language": "This article is not yet translated into your language, so it is shown in its original language.",
+      "contents": "Contents",
+      "key_points": "Key points",
+      "faq": "Frequently asked questions",
+      "sources": "Sources",
+      "disclaimer": "This article is for information and does not replace medical advice. If you have a health condition, talk to a health professional before changing your treatment or diet.",
+      "cta_title": "Go from reading to doing",
+      "cta_lead": "Snap your plate, track your meals and activity, and see your progress week after week.",
+      "related": "Read next"
     }
   }
 }

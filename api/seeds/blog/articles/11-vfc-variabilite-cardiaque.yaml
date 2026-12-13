@@ -1,0 +1,137 @@
+pillar: cardio
+author_name: Omeo
+sources: [taskforce-hrv-1996, shaffer-2017]
+slug:
+  fr: vfc-variabilite-frequence-cardiaque
+  en: heart-rate-variability-hrv-explained
+title:
+  fr: "VFC : l'indicateur de forme que ta montre mesure déjà"
+  en: "HRV: the fitness metric your watch already measures"
+excerpt:
+  fr: La variabilité de la fréquence cardiaque reflète la façon dont ton corps récupère et encaisse le stress. Comment la lire, et surtout comment ne pas la surinterpréter.
+  en: Heart rate variability reflects how your body recovers and copes with stress. How to read it and, above all, how not to over-interpret it.
+seo_title:
+  fr: "VFC (variabilité cardiaque) : définition et interprétation"
+  en: "Heart rate variability (HRV): what it means and how to read it"
+seo_description:
+  fr: La VFC mesure les variations entre deux battements du cœur. Ce qu'elle indique sur la récupération et le stress, ce qui la fait varier, et comment suivre la tienne.
+  en: HRV measures the variation between heartbeats. What it says about recovery and stress, what affects it, and how to track yours.
+keyword:
+  fr: variabilité de la fréquence cardiaque
+  en: heart rate variability
+cover_alt:
+  fr: Montre connectée affichant une courbe de fréquence cardiaque
+  en: Smartwatch showing a heart rate curve
+key_points:
+  fr:
+    - Un cœur en bonne santé ne bat pas comme un métronome : l'intervalle entre deux battements varie.
+    - Une VFC plus élevée que ta moyenne signale en général une bonne récupération.
+    - Compare-toi à toi-même, jamais aux autres : les valeurs varient énormément d'une personne à l'autre.
+    - Mauvais sommeil, alcool, maladie et stress font baisser la VFC.
+  en:
+    - A healthy heart does not beat like a metronome; the interval between beats varies.
+    - HRV above your own average usually signals good recovery.
+    - Compare yourself to yourself, never to others; values vary hugely between people.
+    - Poor sleep, alcohol, illness and stress lower HRV.
+faq:
+  - question:
+      fr: Quelle est une bonne VFC ?
+      en: What is a good HRV?
+    answer:
+      fr: Il n'existe pas de valeur idéale universelle. Elle dépend de l'âge, de la génétique, de la forme et de l'appareil de mesure. Ce qui compte, c'est ta tendance par rapport à ta propre moyenne.
+      en: There is no universal ideal value. It depends on age, genetics, fitness and the measuring device. What matters is your trend relative to your own average.
+  - question:
+      fr: Quand mesurer la VFC ?
+      en: When should I measure HRV?
+    answer:
+      fr: Dans des conditions toujours identiques, idéalement pendant la nuit ou au réveil, avant de te lever. La plupart des montres le font automatiquement pendant le sommeil.
+      en: Always in the same conditions, ideally overnight or on waking, before getting up. Most watches do this automatically during sleep.
+  - question:
+      fr: Une VFC basse est-elle grave ?
+      en: Is low HRV serious?
+    answer:
+      fr: Une baisse ponctuelle est normale après un effort, une soirée arrosée ou une mauvaise nuit. Une baisse durable accompagnée de symptômes (fatigue, palpitations, essoufflement) mérite d'en parler à un médecin.
+      en: A one-off drop is normal after hard exercise, a night of drinking or poor sleep. A lasting drop with symptoms (fatigue, palpitations, breathlessness) is worth discussing with a doctor.
+body:
+  fr: |
+    Tu as sans doute déjà vu passer trois lettres sur ta montre ou ton application : **VFC**, ou *HRV* en anglais. Derrière ce sigle se cache l'un des indicateurs les plus intéressants... et les plus mal compris du suivi santé.
+
+    ## Un cœur qui varie, c'est bon signe
+
+    Si ton cœur bat à 60 pulsations par minute, il ne bat pas exactement toutes les secondes. L'intervalle entre deux battements varie de quelques dizaines de millisecondes : c'est la **variabilité de la fréquence cardiaque**.
+
+    Cette variation est pilotée par le **système nerveux autonome** :
+
+    - la branche « accélérateur » (sympathique), active en cas de stress ou d'effort ;
+    - la branche « frein » (parasympathique), active au repos et pendant la récupération.
+
+    Quand le frein est bien actif, le rythme s'adapte finement, battement par battement : la VFC est plus élevée. Quand le corps est sous pression, le rythme devient plus régulier : la VFC baisse.
+
+    ## Une mesure encadrée depuis longtemps
+
+    Les cardiologues étudient la VFC depuis des décennies. Dès 1996, un groupe de travail de la Société européenne de cardiologie a publié des **normes de mesure et d'interprétation** qui servent encore de référence. Les montres actuelles utilisent le plus souvent un indicateur appelé **RMSSD**, qui reflète surtout l'activité du « frein » parasympathique.
+
+    ## Ce qui fait baisser ta VFC
+
+    - une nuit courte ou agitée ;
+    - l'**alcool**, même en quantité modérée, souvent visible dès la nuit suivante ;
+    - une infection qui commence, parfois avant les premiers symptômes ;
+    - un entraînement très intense ou un manque de récupération ;
+    - le stress psychologique.
+
+    À l'inverse, un sommeil régulier, une activité physique d'endurance pratiquée régulièrement et une bonne gestion du stress tendent à l'augmenter avec le temps.
+
+    ## Comment l'utiliser intelligemment
+
+    Une revue de 2017 sur les normes de VFC le souligne : les valeurs varient **énormément** selon l'âge, la méthode et la personne. D'où trois règles :
+
+    1. **Compare-toi uniquement à toi-même**, sur ta moyenne des dernières semaines.
+    2. **Regarde la tendance**, pas la valeur d'un seul jour.
+    3. **Croise avec ton ressenti** : fatigue, motivation, courbatures.
+
+    Si ta VFC est nettement sous ta moyenne plusieurs jours de suite, c'est peut-être le moment d'alléger l'entraînement, de dormir davantage ou de lever le pied sur l'alcool.
+
+    ## Ce que la VFC n'est pas
+
+    La VFC d'une montre est un **indicateur de bien-être**, pas un outil de diagnostic. Elle ne détecte pas à elle seule une maladie cardiaque. En cas de symptômes, la bonne référence reste ton médecin.
+  en: |
+    You have probably seen three letters on your watch or app: **HRV**. Behind the acronym is one of the most interesting, and most misunderstood, metrics in health tracking.
+
+    ## A heart that varies is a good sign
+
+    If your heart beats 60 times a minute, it does not beat exactly once every second. The interval between beats varies by a few dozen milliseconds: this is **heart rate variability**.
+
+    This variation is driven by the **autonomic nervous system**:
+
+    - the "accelerator" branch (sympathetic), active during stress or exercise;
+    - the "brake" branch (parasympathetic), active at rest and during recovery.
+
+    When the brake is active, the rhythm adapts finely, beat by beat: HRV is higher. When the body is under pressure, the rhythm becomes more regular: HRV drops.
+
+    ## A long-established measure
+
+    Cardiologists have studied HRV for decades. As early as 1996, a task force of the European Society of Cardiology published **standards of measurement and interpretation** that are still a reference. Today's watches most often use a metric called **RMSSD**, which mainly reflects the parasympathetic "brake".
+
+    ## What lowers your HRV
+
+    - a short or restless night;
+    - **alcohol**, even in moderate amounts, often visible the following night;
+    - an infection coming on, sometimes before the first symptoms;
+    - very intense training or insufficient recovery;
+    - psychological stress.
+
+    Conversely, regular sleep, regular endurance exercise and good stress management tend to raise it over time.
+
+    ## How to use it wisely
+
+    A 2017 review of HRV norms stresses that values vary **enormously** with age, method and individual. Hence three rules:
+
+    1. **Only compare yourself to yourself**, against your average over recent weeks.
+    2. **Look at the trend**, not a single day's value.
+    3. **Cross-check with how you feel**: fatigue, motivation, soreness.
+
+    If your HRV is clearly below your average for several days in a row, it may be time to ease off training, sleep more or cut back on alcohol.
+
+    ## What HRV is not
+
+    Watch HRV is a **wellbeing indicator**, not a diagnostic tool. On its own it does not detect heart disease. If you have symptoms, your doctor remains the right reference.

@@ -35,6 +35,40 @@ async function cachedLegal(locale: Locale, kind: LegalKind) {
   );
 }
 
+async function cachedBlogPillars(locale: Locale) {
+  "use cache";
+  cacheLife("content");
+  cacheTag(CACHE_TAGS.blog);
+  return orThrow(callWithBody(() => api.GET("/blog/pillars", { headers: headers({ locale }), ...requestInit() })));
+}
+
+async function cachedBlogArticles(locale: Locale, pillar?: string, cursor?: string, limit?: number) {
+  "use cache";
+  cacheLife("content");
+  cacheTag(CACHE_TAGS.blog);
+  return orThrow(
+    callWithBody(() =>
+      api.GET("/blog/articles", { params: { query: { pillar, cursor, limit } }, headers: headers({ locale }), ...requestInit() }),
+    ),
+  );
+}
+
+async function cachedBlogArticle(locale: Locale, slug: string) {
+  "use cache";
+  cacheLife("content");
+  cacheTag(CACHE_TAGS.blog);
+  return orThrow(
+    callWithBody(() => api.GET("/blog/articles/{slug}", { params: { path: { slug } }, headers: headers({ locale }), ...requestInit() })),
+  );
+}
+
+async function cachedBlogSitemap() {
+  "use cache";
+  cacheLife("content");
+  cacheTag(CACHE_TAGS.blog);
+  return orThrow(callWithBody(() => api.GET("/blog/sitemap", { headers: headers({ locale: "en" }), ...requestInit() })));
+}
+
 /** Liens et visibilité des stores, extraits de la configuration publique (réglages de l'admin). */
 async function cachedStores() {
   "use cache";
@@ -52,6 +86,13 @@ const source: DataSource = {
     faq: (locale) => settle(cachedFaq(locale)),
     legal: (locale, kind) => settle(cachedLegal(locale, kind)),
     stores: () => settle(cachedStores()),
+  },
+
+  blog: {
+    pillars: (locale) => settle(cachedBlogPillars(locale)),
+    articles: (locale, { pillar, cursor, limit }) => settle(cachedBlogArticles(locale, pillar, cursor, limit)),
+    article: (locale, slug) => settle(cachedBlogArticle(locale, slug)),
+    sitemap: () => settle(cachedBlogSitemap()),
   },
 
   referral: {

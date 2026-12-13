@@ -47,6 +47,7 @@ LOCAL_APPS = [
     "apps.programs",  # programmes et challenges
     "apps.gamification",  # points, niveaux, badges, séries
     "apps.content",  # recettes, plantes, prévention, FAQ, légal
+    "apps.blog",  # blog : piliers, articles, sources (lecture publique)
     "apps.billing",  # offres, quotas, abonnements, paiements
     "apps.notifications",  # push, centre de notifications, campagnes
     "apps.support",  # tickets de support

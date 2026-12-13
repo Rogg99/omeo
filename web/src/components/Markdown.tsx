@@ -1,5 +1,6 @@
 import type { ComponentProps } from "react";
 import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 
 
 /**
@@ -20,7 +21,8 @@ function MarkdownLink({ href = "", children, locale }: ComponentProps<"a"> & { l
   return <>{children}</>;
 }
 
-type MarkdownProps = { children: string; locale: string; headingIds?: boolean };
+/** `gfm` : tableaux et listes de tâches (articles du blog). */
+type MarkdownProps = { children: string; locale: string; headingIds?: boolean; gfm?: boolean };
 
 export function slugify(text: string): string {
   return text
@@ -37,14 +39,20 @@ function textOf(node: unknown): string {
   return "";
 }
 
-export function Markdown({ children, locale, headingIds = false }: MarkdownProps) {
+export function Markdown({ children, locale, headingIds = false, gfm = false }: MarkdownProps) {
   return (
     <ReactMarkdown
       skipHtml
+      remarkPlugins={gfm ? [remarkGfm] : []}
       components={{
         a: (props) => <MarkdownLink {...props} locale={locale} />,
         h2: ({ children: c }) => <h2 id={headingIds ? slugify(textOf(c)) : undefined}>{c}</h2>,
         img: () => null,
+        table: ({ children: c }) => (
+          <div className="table-scroll">
+            <table>{c}</table>
+          </div>
+        ),
       }}
     >
       {children}

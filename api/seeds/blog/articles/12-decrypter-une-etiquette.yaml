@@ -1,0 +1,139 @@
+pillar: nutrition
+author_name: Omeo
+sources: [eu-inco-2011, who-sugars-2015, who-salt]
+slug:
+  fr: decrypter-etiquette-alimentaire
+  en: how-to-read-a-food-label
+title:
+  fr: Décrypter une étiquette alimentaire en 30 secondes
+  en: How to read a food label in 30 seconds
+excerpt:
+  fr: Liste d'ingrédients, tableau nutritionnel, allégations... Une méthode en quatre regards pour savoir ce que tu achètes, sans calculatrice.
+  en: Ingredient list, nutrition table, claims... A four-glance method to know what you are buying, no calculator needed.
+seo_title:
+  fr: "Lire une étiquette alimentaire : la méthode en 4 étapes"
+  en: "How to read a food label: a 4-step method"
+seo_description:
+  fr: Comment lire une étiquette alimentaire rapidement - ingrédients, sucres, sel, portions et allégations - avec les repères de l'OMS pour comparer deux produits.
+  en: How to read a food label quickly - ingredients, sugars, salt, portions and claims - with WHO benchmarks to compare two products.
+keyword:
+  fr: lire une étiquette alimentaire
+  en: how to read food labels
+cover_alt:
+  fr: Main tenant un paquet de céréales pour lire l'étiquette au supermarché
+  en: Hand holding a cereal box to read the label in a supermarket
+key_points:
+  fr:
+    - Les ingrédients sont listés du plus présent au moins présent.
+    - Compare toujours les valeurs pour 100 g, pas par portion.
+    - "Repères de l'OMS : moins de 5 g de sel par jour, et des sucres libres sous 10 % de tes calories."
+    - Une allégation (« riche en fibres », « allégé ») ne dit pas si le produit est équilibré.
+  en:
+    - Ingredients are listed from most to least present.
+    - Always compare values per 100 g, not per serving.
+    - "WHO benchmarks: under 5 g of salt a day, and free sugars below 10% of your calories."
+    - A claim ("high fibre", "light") does not tell you whether the product is balanced.
+faq:
+  - question:
+      fr: Comment repérer les sucres cachés ?
+      en: How do I spot hidden sugars?
+    answer:
+      fr: "Cherche les mots en -ose (glucose, fructose, dextrose), les sirops (de glucose, de maïs) et le miel. S'il y en a plusieurs, le sucre total peut être élevé même si aucun n'est en tête."
+      en: "Look for words ending in -ose (glucose, fructose, dextrose), syrups (glucose, corn) and honey. If there are several, total sugar can be high even if none is listed first."
+  - question:
+      fr: Sel ou sodium, quelle différence ?
+      en: Salt or sodium, what's the difference?
+    answer:
+      fr: Le sel contient environ 40 % de sodium. En Europe, l'étiquette indique le sel ; si tu ne vois que le sodium, multiplie-le par 2,5 pour obtenir le sel.
+      en: Salt is about 40% sodium. In Europe, labels show salt; if you only see sodium, multiply it by 2.5 to get salt.
+  - question:
+      fr: Un produit « sans sucres ajoutés » est-il sans sucre ?
+      en: Is a "no added sugar" product sugar-free?
+    answer:
+      fr: Non. Il peut contenir des sucres naturellement présents, par exemple ceux des fruits ou du lait. Regarde la ligne « dont sucres ».
+      en: No. It can contain naturally occurring sugars, for example from fruit or milk. Check the "of which sugars" line.
+body:
+  fr: |
+    Devant un rayon, on choisit souvent en quelques secondes, sur la foi d'un emballage. Pourtant, tout ce qu'il faut savoir est écrit au dos. Voici une méthode simple, en **quatre regards**.
+
+    ## 1. La liste des ingrédients
+
+    En Europe, le règlement sur l'information des consommateurs (INCO, 2011) impose de lister les ingrédients **par ordre décroissant de poids**. Le premier ingrédient est donc le plus présent.
+
+    - Si le sucre, l'huile ou la farine raffinée arrivent en tête, le produit en est surtout composé.
+    - Une liste courte, avec des mots que tu reconnais, est généralement bon signe.
+    - Les **allergènes** majeurs sont mis en évidence (gras, majuscules ou couleur).
+
+    ## 2. Le tableau nutritionnel, pour 100 g
+
+    Le tableau est obligatoire et donne les valeurs **pour 100 g ou 100 ml**. C'est la seule base qui permet de **comparer deux produits** entre eux, car les portions indiquées par les fabricants varient beaucoup.
+
+    Regarde en priorité :
+
+    - **l'énergie** (kcal) ;
+    - **les sucres** (ligne « dont sucres ») ;
+    - **le sel** ;
+    - **les fibres et les protéines**, qui rassasient.
+
+    ## 3. Les repères pour juger
+
+    L'Organisation mondiale de la Santé recommande :
+
+    - de limiter les **sucres libres à moins de 10 % des apports énergétiques**, idéalement moins de 5 % ; pour un adulte à 2 000 kcal, 10 % représentent environ 50 g par jour ;
+    - de consommer **moins de 5 g de sel par jour**, soit à peine une cuillère à café.
+
+    Avec ces repères, un plat préparé qui contient 2 g de sel pour 100 g en apporte 7 g dans une barquette de 350 g : **plus que la limite de toute la journée**.
+
+    ## 4. La portion réelle
+
+    Dernier regard : combien vas-tu vraiment en manger ? Un paquet de biscuits « 4 biscuits = 1 portion » se termine souvent plus vite. Multiplie les valeurs pour 100 g par ta portion réelle pour savoir ce que tu consommes.
+
+    ## Méfie-toi des allégations
+
+    « Riche en fibres », « source de vitamines », « allégé »... Ces mentions sont encadrées, mais elles ne parlent que d'**un seul nutriment**. Un biscuit « riche en fibres » peut rester très sucré. Les logos nutritionnels globaux, lorsqu'ils existent, donnent une vue d'ensemble plus fiable pour comparer des produits de la même catégorie.
+
+    ## En pratique
+
+    Ingrédients, tableau pour 100 g, repères sucre et sel, portion réelle : avec un peu d'habitude, ces quatre regards prennent moins de 30 secondes. Et pour les plats faits maison, sans étiquette, Omeo estime les apports à partir d'une simple photo.
+  en: |
+    In the aisle, we often choose in a few seconds based on the packaging. Yet everything you need to know is written on the back. Here is a simple method, in **four glances**.
+
+    ## 1. The ingredient list
+
+    In Europe, the food information regulation (FIC, 2011) requires ingredients to be listed **in descending order of weight**. The first ingredient is the most present.
+
+    - If sugar, oil or refined flour come first, the product is mostly made of them.
+    - A short list with words you recognise is usually a good sign.
+    - Major **allergens** are highlighted (bold, capitals or colour).
+
+    ## 2. The nutrition table, per 100 g
+
+    The table is mandatory and gives values **per 100 g or 100 ml**. It is the only basis for **comparing two products**, because the portions suggested by manufacturers vary widely.
+
+    Look first at:
+
+    - **energy** (kcal);
+    - **sugars** (the "of which sugars" line);
+    - **salt**;
+    - **fibre and protein**, which keep you full.
+
+    ## 3. Benchmarks to judge
+
+    The World Health Organization recommends:
+
+    - keeping **free sugars below 10% of energy intake**, ideally below 5%; for an adult eating 2,000 kcal, 10% is about 50 g a day;
+    - eating **less than 5 g of salt a day**, barely a teaspoon.
+
+    With these benchmarks, a ready meal with 2 g of salt per 100 g provides 7 g in a 350 g tray: **more than the whole day's limit**.
+
+    ## 4. The real portion
+
+    Last glance: how much will you actually eat? A pack of biscuits labelled "4 biscuits = 1 serving" often goes faster. Multiply the per-100 g values by your real portion to know what you consume.
+
+    ## Beware of claims
+
+    "High fibre", "source of vitamins", "light"... These claims are regulated, but they only speak about **a single nutrient**. A "high fibre" biscuit can still be very sweet. Overall nutrition logos, where they exist, give a more reliable picture for comparing products in the same category.
+
+    ## In practice
+
+    Ingredients, per-100 g table, sugar and salt benchmarks, real portion: with a little practice, these four glances take less than 30 seconds. And for home-cooked dishes without a label, Omeo estimates the intake from a simple photo.

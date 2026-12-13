@@ -1,0 +1,131 @@
+pillar: research
+author_name: Omeo
+sources: [perez-2019, shcherbina-2017]
+slug:
+  fr: montres-connectees-sante-utile-ou-gadget
+  en: health-wearables-useful-or-gimmick
+title:
+  fr: "Montres et bagues connectées : ce qui est utile, ce qui est gadget"
+  en: "Smartwatches and rings: what's useful, what's a gimmick"
+excerpt:
+  fr: Pas, fréquence cardiaque, ECG, oxygène, sommeil, calories... Les objets connectés mesurent tout. Ce que la recherche dit de la fiabilité de chaque mesure, et comment t'en servir.
+  en: Steps, heart rate, ECG, oxygen, sleep, calories... Wearables measure everything. What research says about the reliability of each metric, and how to use them.
+seo_title:
+  fr: "Montre connectée santé : quelles mesures sont fiables ?"
+  en: "Health smartwatches: which measurements can you trust?"
+seo_description:
+  fr: Fiabilité des montres connectées passée au crible des études - fréquence cardiaque, calories, ECG, fibrillation atriale, sommeil, SpO2 - et conseils pour bien les utiliser.
+  en: Smartwatch reliability under the lens of research - heart rate, calories, ECG, atrial fibrillation, sleep, SpO2 - and tips to use them well.
+keyword:
+  fr: montre connectée santé
+  en: health smartwatch
+cover_alt:
+  fr: Poignet portant une montre connectée affichant des données de santé
+  en: Wrist wearing a smartwatch showing health data
+key_points:
+  fr:
+    - La fréquence cardiaque au repos et le nombre de pas sont en général fiables.
+    - Les calories dépensées sont l'une des mesures les moins précises.
+    - Les alertes de rythme irrégulier peuvent orienter vers un médecin, sans poser de diagnostic.
+    - Les tendances sur plusieurs semaines valent plus que les chiffres d'un jour.
+  en:
+    - Resting heart rate and step counts are generally reliable.
+    - Calories burned is one of the least accurate measurements.
+    - Irregular rhythm alerts can point you to a doctor, without making a diagnosis.
+    - Trends over several weeks are worth more than a single day's numbers.
+faq:
+  - question:
+      fr: Faut-il une montre pour utiliser Omeo ?
+      en: Do I need a watch to use Omeo?
+    answer:
+      fr: Non. Ton téléphone compte déjà tes pas, et tu peux enregistrer tes séances à la main. Une montre ajoute surtout du confort et de la continuité.
+      en: No. Your phone already counts your steps, and you can log workouts manually. A watch mainly adds convenience and continuity.
+  - question:
+      fr: Mon application m'indique un âge cardiaque ou un score de forme, est-ce fiable ?
+      en: My app shows a heart age or fitness score, is it reliable?
+    answer:
+      fr: Ce sont des estimations calculées par chaque fabricant, rarement validées de façon indépendante. Utilise-les pour suivre une tendance personnelle, pas comme une mesure médicale.
+      en: These are estimates calculated by each manufacturer and rarely validated independently. Use them to follow a personal trend, not as a medical measurement.
+  - question:
+      fr: Que faire si ma montre détecte un rythme irrégulier ?
+      en: What should I do if my watch detects an irregular rhythm?
+    answer:
+      fr: "Ne panique pas, mais ne l'ignore pas : prends rendez-vous avec ton médecin, qui pourra confirmer ou non avec un électrocardiogramme médical. En cas de douleur thoracique ou de malaise, appelle les secours."
+      en: "Don't panic, but don't ignore it: see your doctor, who can confirm or rule it out with a medical ECG. If you have chest pain or feel faint, call emergency services."
+body:
+  fr: |
+    Une montre ou une bague connectée affiche aujourd'hui des dizaines de chiffres sur ta santé. Certains sont précieux, d'autres beaucoup moins fiables qu'ils n'en ont l'air. Faisons le tri, mesure par mesure.
+
+    ## Ce qui est plutôt fiable
+
+    **Les pas.** Pour suivre une tendance d'activité, le podomètre d'une montre ou d'un téléphone fait bien le travail. Les écarts existent, mais ils restent constants d'un jour à l'autre pour un même appareil.
+
+    **La fréquence cardiaque, surtout au repos.** Une étude de l'université Stanford publiée en 2017 dans le *Journal of Personalized Medicine* a testé sept appareils au poignet. Pour la fréquence cardiaque, la plupart affichaient une erreur médiane inférieure à 5 % dans des conditions de laboratoire. La précision baisse pendant les efforts intenses ou les mouvements de bras irréguliers.
+
+    ## Ce qui est peu fiable
+
+    **Les calories dépensées.** Dans la même étude, **aucun appareil** n'estimait la dépense énergétique de façon acceptable : les erreurs médianes allaient d'environ 27 % à 93 % selon les modèles. Moralité : ne mange pas « en fonction » des calories affichées par ta montre.
+
+    **Les phases de sommeil.** La durée totale de sommeil est assez bien estimée. Le découpage en sommeil léger, profond et paradoxal est en revanche bien moins précis qu'un examen en laboratoire.
+
+    ## Le cas des alertes cardiaques
+
+    C'est là que les montres ont montré leur intérêt le plus concret. L'*Apple Heart Study*, publiée en 2019 dans le *New England Journal of Medicine*, a inclus **plus de 400 000 participants**. Seuls 0,5 % environ ont reçu une notification de pouls irrégulier. Parmi ceux qui ont ensuite porté un patch ECG de contrôle, une fibrillation atriale a été confirmée chez environ un tiers.
+
+    Retenons deux choses :
+
+    - ces alertes peuvent **repérer des troubles du rythme** passés inaperçus ;
+    - une alerte n'est **pas un diagnostic** : seule une consultation permet de conclure.
+
+    Les fonctions d'électrocardiogramme intégrées à certaines montres ont obtenu des autorisations des autorités de santé pour détecter la fibrillation atriale. Elles restent un outil d'alerte, pas un remplacement de l'ECG réalisé par un médecin.
+
+    ## L'oxygène dans le sang (SpO2)
+
+    Les mesures d'oxygène au poignet sont des fonctions de **bien-être**. Elles ne remplacent pas un oxymètre médical, et un chiffre isolé, bas ou normal, ne doit jamais rassurer ou inquiéter à lui seul.
+
+    ## Bien utiliser ton objet connecté
+
+    1. **Regarde les tendances** sur plusieurs semaines plutôt que les chiffres du jour.
+    2. **Garde le même appareil**, porté de la même manière, pour comparer ce qui est comparable.
+    3. **Méfie-toi des scores maison** (âge cardiaque, niveau d'énergie) : ils sont rarement validés de façon indépendante.
+    4. **Consulte en cas de symptôme**, même si ta montre affiche des valeurs normales.
+
+    Bien utilisés, ces appareils sont de formidables outils de motivation. Omeo se connecte à Health Connect et Apple Santé pour récupérer tes pas et ton activité, sans que tu aies à les saisir.
+  en: |
+    A smartwatch or smart ring now displays dozens of figures about your health. Some are valuable, others far less reliable than they look. Let's sort them out, metric by metric.
+
+    ## What is fairly reliable
+
+    **Steps.** To follow an activity trend, the pedometer in a watch or phone does the job well. Errors exist, but they stay consistent from day to day on the same device.
+
+    **Heart rate, especially at rest.** A Stanford University study published in 2017 in the *Journal of Personalized Medicine* tested seven wrist-worn devices. For heart rate, most showed a median error below 5% in laboratory conditions. Accuracy drops during intense exercise or irregular arm movements.
+
+    ## What is not very reliable
+
+    **Calories burned.** In the same study, **no device** estimated energy expenditure acceptably: median errors ranged from about 27% to 93% depending on the model. The lesson: don't eat "according to" the calories your watch shows.
+
+    **Sleep stages.** Total sleep time is estimated reasonably well. The split into light, deep and REM sleep, however, is far less accurate than a laboratory test.
+
+    ## Heart alerts
+
+    This is where watches have shown their most concrete value. The *Apple Heart Study*, published in 2019 in the *New England Journal of Medicine*, enrolled **more than 400,000 participants**. Only about 0.5% received an irregular pulse notification. Among those who then wore a confirmation ECG patch, atrial fibrillation was confirmed in about a third.
+
+    Two takeaways:
+
+    - these alerts can **spot rhythm disorders** that went unnoticed;
+    - an alert is **not a diagnosis**: only a consultation can tell.
+
+    The ECG features built into some watches have been cleared by health authorities to detect atrial fibrillation. They remain an alert tool, not a replacement for an ECG performed by a doctor.
+
+    ## Blood oxygen (SpO2)
+
+    Wrist oxygen readings are **wellness** features. They don't replace a medical oximeter, and a single number, low or normal, should never reassure or worry you on its own.
+
+    ## Using your wearable well
+
+    1. **Look at trends** over several weeks rather than today's numbers.
+    2. **Keep the same device**, worn the same way, to compare like with like.
+    3. **Be wary of in-house scores** (heart age, energy level): they are rarely validated independently.
+    4. **See a doctor if you have symptoms**, even if your watch shows normal values.
+
+    Used well, these devices are great motivation tools. Omeo connects to Health Connect and Apple Health to fetch your steps and activity, without you having to enter them.

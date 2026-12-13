@@ -15,6 +15,7 @@ export async function Header() {
   const items = [
     { href: "/features", label: t("nav.features") },
     { href: "/pricing", label: t("nav.pricing") },
+    { href: "/blog", label: t("nav.blog") },
     { href: "/faq", label: t("nav.faq") },
     { href: "/contact", label: t("nav.contact") },
   ];

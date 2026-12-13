@@ -1,0 +1,181 @@
+# Références citées par les articles de départ (clé → source). Uniquement des sources publiées et vérifiables.
+who-pa-2020:
+  title: World Health Organization 2020 guidelines on physical activity and sedentary behaviour
+  publisher: British Journal of Sports Medicine
+  doi: 10.1136/bjsports-2020-102955
+  url: https://doi.org/10.1136/bjsports-2020-102955
+  year: 2020
+morton-2018:
+  title: A systematic review, meta-analysis and meta-regression of the effect of protein supplementation on resistance training-induced gains in muscle mass and strength in healthy adults
+  publisher: British Journal of Sports Medicine
+  doi: 10.1136/bjsports-2017-097608
+  url: https://doi.org/10.1136/bjsports-2017-097608
+  year: 2018
+efsa-protein-2012:
+  title: Scientific Opinion on Dietary Reference Values for protein
+  publisher: EFSA Journal
+  doi: 10.2903/j.efsa.2012.2557
+  url: https://doi.org/10.2903/j.efsa.2012.2557
+  year: 2012
+bauer-2013:
+  title: "Evidence-based recommendations for optimal dietary protein intake in older people: a position paper from the PROT-AGE Study Group"
+  publisher: Journal of the American Medical Directors Association
+  doi: 10.1016/j.jamda.2013.05.021
+  url: https://doi.org/10.1016/j.jamda.2013.05.021
+  year: 2013
+who-sugars-2015:
+  title: "Guideline: Sugars intake for adults and children"
+  publisher: World Health Organization
+  url: https://www.who.int/publications/i/item/9789241549028
+  year: 2015
+who-salt:
+  title: Sodium reduction (fact sheet)
+  publisher: World Health Organization
+  url: https://www.who.int/news-room/fact-sheets/detail/salt-reduction
+eu-inco-2011:
+  title: Regulation (EU) No 1169/2011 on the provision of food information to consumers
+  publisher: Official Journal of the European Union
+  url: https://eur-lex.europa.eu/eli/reg/2011/1169/oj
+  year: 2011
+lowe-2020:
+  title: "Effects of Time-Restricted Eating on Weight Loss and Other Metabolic Parameters in Women and Men With Overweight and Obesity: The TREAT Randomized Clinical Trial"
+  publisher: JAMA Internal Medicine
+  doi: 10.1001/jamainternmed.2020.4153
+  url: https://doi.org/10.1001/jamainternmed.2020.4153
+  year: 2020
+liu-2022:
+  title: Calorie Restriction with or without Time-Restricted Eating in Weight Loss
+  publisher: New England Journal of Medicine
+  doi: 10.1056/NEJMoa2114833
+  url: https://doi.org/10.1056/NEJMoa2114833
+  year: 2022
+seiler-2010:
+  title: What is best practice for training intensity and duration distribution in endurance athletes?
+  publisher: International Journal of Sports Physiology and Performance
+  doi: 10.1123/ijspp.5.3.276
+  url: https://doi.org/10.1123/ijspp.5.3.276
+  year: 2010
+taskforce-hrv-1996:
+  title: "Heart rate variability: standards of measurement, physiological interpretation and clinical use"
+  publisher: Circulation
+  doi: 10.1161/01.CIR.93.5.1043
+  url: https://doi.org/10.1161/01.CIR.93.5.1043
+  year: 1996
+shaffer-2017:
+  title: An Overview of Heart Rate Variability Metrics and Norms
+  publisher: Frontiers in Public Health
+  doi: 10.3389/fpubh.2017.00258
+  url: https://doi.org/10.3389/fpubh.2017.00258
+  year: 2017
+who-hypertension:
+  title: Hypertension (fact sheet)
+  publisher: World Health Organization
+  url: https://www.who.int/news-room/fact-sheets/detail/hypertension
+appel-1997:
+  title: A clinical trial of the effects of dietary patterns on blood pressure
+  publisher: New England Journal of Medicine
+  doi: 10.1056/NEJM199704173361601
+  url: https://doi.org/10.1056/NEJM199704173361601
+  year: 1997
+sacks-2001:
+  title: Effects on blood pressure of reduced dietary sodium and the Dietary Approaches to Stop Hypertension (DASH) diet
+  publisher: New England Journal of Medicine
+  doi: 10.1056/NEJM200101043440101
+  url: https://doi.org/10.1056/NEJM200101043440101
+  year: 2001
+paluch-2022:
+  title: "Daily steps and all-cause mortality: a meta-analysis of 15 international cohorts"
+  publisher: The Lancet Public Health
+  doi: 10.1016/S2468-2667(21)00302-9
+  url: https://doi.org/10.1016/S2468-2667(21)00302-9
+  year: 2022
+lee-2019:
+  title: Association of Step Volume and Intensity With All-Cause Mortality in Older Women
+  publisher: JAMA Internal Medicine
+  doi: 10.1001/jamainternmed.2019.0899
+  url: https://doi.org/10.1001/jamainternmed.2019.0899
+  year: 2019
+momma-2022:
+  title: "Muscle-strengthening activities are associated with lower risk and mortality in major non-communicable diseases: a systematic review and meta-analysis of cohort studies"
+  publisher: British Journal of Sports Medicine
+  doi: 10.1136/bjsports-2021-105061
+  url: https://doi.org/10.1136/bjsports-2021-105061
+  year: 2022
+cruz-jentoft-2019:
+  title: "Sarcopenia: revised European consensus on definition and diagnosis"
+  publisher: Age and Ageing
+  doi: 10.1093/ageing/afy169
+  url: https://doi.org/10.1093/ageing/afy169
+  year: 2019
+ross-2020:
+  title: "Waist circumference as a vital sign in clinical practice: a Consensus Statement from the IAS and ICCR Working Group on Visceral Obesity"
+  publisher: Nature Reviews Endocrinology
+  doi: 10.1038/s41574-019-0310-1
+  url: https://doi.org/10.1038/s41574-019-0310-1
+  year: 2020
+ashwell-2012:
+  title: "Waist-to-height ratio is a better screening tool than waist circumference and BMI for adult cardiometabolic risk factors: systematic review and meta-analysis"
+  publisher: Obesity Reviews
+  doi: 10.1111/j.1467-789X.2011.00952.x
+  url: https://doi.org/10.1111/j.1467-789X.2011.00952.x
+  year: 2012
+shcherbina-2017:
+  title: Accuracy in Wrist-Worn, Sensor-Based Measurements of Heart Rate and Energy Expenditure in a Diverse Cohort
+  publisher: Journal of Personalized Medicine
+  doi: 10.3390/jpm7020003
+  url: https://doi.org/10.3390/jpm7020003
+  year: 2017
+perez-2019:
+  title: Large-Scale Assessment of a Smartwatch to Identify Atrial Fibrillation
+  publisher: New England Journal of Medicine
+  doi: 10.1056/NEJMoa1901183
+  url: https://doi.org/10.1056/NEJMoa1901183
+  year: 2019
+spiegel-2004:
+  title: "Brief communication: Sleep curtailment in healthy young men is associated with decreased leptin levels, elevated ghrelin levels, and increased hunger and appetite"
+  publisher: Annals of Internal Medicine
+  doi: 10.7326/0003-4819-141-11-200412070-00008
+  url: https://doi.org/10.7326/0003-4819-141-11-200412070-00008
+  year: 2004
+tasali-2022:
+  title: "Effect of Sleep Extension on Objectively Assessed Energy Intake Among Adults With Overweight in Real-life Settings: A Randomized Clinical Trial"
+  publisher: JAMA Internal Medicine
+  doi: 10.1001/jamainternmed.2021.8098
+  url: https://doi.org/10.1001/jamainternmed.2021.8098
+  year: 2022
+mcewen-1998:
+  title: Protective and damaging effects of stress mediators
+  publisher: New England Journal of Medicine
+  doi: 10.1056/NEJM199801153380307
+  url: https://doi.org/10.1056/NEJM199801153380307
+  year: 1998
+zaccaro-2018:
+  title: "How Breath-Control Can Change Your Life: A Systematic Review on Psycho-Physiological Correlates of Slow Breathing"
+  publisher: Frontiers in Human Neuroscience
+  doi: 10.3389/fnhum.2018.00353
+  url: https://doi.org/10.3389/fnhum.2018.00353
+  year: 2018
+hall-2018:
+  title: Glucotypes reveal new patterns of glucose dysregulation
+  publisher: PLOS Biology
+  doi: 10.1371/journal.pbio.2005143
+  url: https://doi.org/10.1371/journal.pbio.2005143
+  year: 2018
+zeevi-2015:
+  title: Personalized Nutrition by Prediction of Glycemic Responses
+  publisher: Cell
+  doi: 10.1016/j.cell.2015.11.001
+  url: https://doi.org/10.1016/j.cell.2015.11.001
+  year: 2015
+shah-2019:
+  title: "Continuous Glucose Monitoring Profiles in Healthy Nondiabetic Participants: A Multicenter Prospective Study"
+  publisher: The Journal of Clinical Endocrinology & Metabolism
+  doi: 10.1210/jc.2018-02763
+  url: https://doi.org/10.1210/jc.2018-02763
+  year: 2019
+zhang-2016:
+  title: "Resting heart rate and all-cause and cardiovascular mortality in the general population: a meta-analysis"
+  publisher: Canadian Medical Association Journal
+  doi: 10.1503/cmaj.150535
+  url: https://doi.org/10.1503/cmaj.150535
+  year: 2016

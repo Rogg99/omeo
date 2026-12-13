@@ -1,0 +1,137 @@
+pillar: nutrition
+author_name: Omeo
+sources: [efsa-protein-2012, morton-2018, bauer-2013, who-pa-2020]
+slug:
+  fr: proteines-combien-selon-ton-objectif
+  en: how-much-protein-do-you-need
+title:
+  fr: "Protéines : combien en manger selon ton objectif ?"
+  en: "Protein: how much do you need for your goal?"
+excerpt:
+  fr: Entre les recommandations officielles et les conseils de salle de sport, les chiffres varient du simple au triple. Voici ce que disent vraiment les études, objectif par objectif.
+  en: Official guidelines and gym advice can differ threefold. Here is what the research actually says, goal by goal.
+seo_title:
+  fr: "Protéines : combien par jour selon ton objectif"
+  en: "How much protein per day? Needs by goal"
+seo_description:
+  fr: Besoins en protéines par jour selon ton objectif (santé, muscle, perte de poids, après 65 ans), en grammes par kilo, avec les études et des exemples concrets.
+  en: Daily protein needs by goal (health, muscle, weight loss, over 65), in grams per kilo, with the research and practical examples.
+keyword:
+  fr: protéines par jour
+  en: protein per day
+cover_alt:
+  fr: Assiette avec du poisson grillé, des haricots et des légumes
+  en: Plate with grilled fish, beans and vegetables
+key_points:
+  fr:
+    - "Adulte en bonne santé : environ 0,83 g de protéines par kilo de poids et par jour suffit."
+    - "Pour prendre du muscle avec de la musculation, l'effet plafonne autour de 1,6 g/kg/jour."
+    - "Après 65 ans, viser plutôt 1 à 1,2 g/kg/jour aide à préserver les muscles."
+    - Répartir les protéines sur les repas compte autant que le total.
+  en:
+    - "Healthy adults: about 0.83 g of protein per kilo of body weight per day is enough."
+    - "To build muscle with resistance training, the benefit plateaus around 1.6 g/kg/day."
+    - "Over 65, aiming for 1 to 1.2 g/kg/day helps preserve muscle."
+    - Spreading protein across meals matters as much as the total.
+faq:
+  - question:
+      fr: Manger trop de protéines est-il dangereux ?
+      en: Is eating too much protein dangerous?
+    answer:
+      fr: Chez une personne en bonne santé, des apports jusqu'à environ deux fois la référence ne posent pas de problème connu. En cas de maladie rénale, en revanche, l'apport doit être fixé avec un médecin.
+      en: For healthy people, intakes up to about twice the reference level have no known adverse effect. With kidney disease, however, intake should be set with a doctor.
+  - question:
+      fr: Faut-il prendre de la whey ou des poudres protéinées ?
+      en: Do I need whey or protein powder?
+    answer:
+      fr: Non, ce n'est qu'un aliment pratique. Si tes repas atteignent ton objectif, une poudre n'apporte rien de plus.
+      en: No, it is just a convenient food. If your meals already reach your target, powder adds nothing.
+  - question:
+      fr: Les protéines végétales suffisent-elles ?
+      en: Are plant proteins enough?
+    answer:
+      fr: Oui, à condition de varier les sources (légumineuses, céréales, oléagineux, soja) sur la journée et d'en manger un peu plus, car elles sont un peu moins bien digérées.
+      en: Yes, as long as you vary sources (legumes, grains, nuts, soy) over the day and eat slightly more, as they are a little less digestible.
+body:
+  fr: |
+    Les protéines sont devenues la star des étiquettes : yaourts, barres, céréales, tout est « riche en protéines ». Pourtant, la plupart des adultes en mangent déjà assez. La vraie question n'est pas « faut-il plus de protéines ? » mais « combien, pour **ton** objectif ? ».
+
+    ## La référence pour un adulte en bonne santé
+
+    L'Autorité européenne de sécurité des aliments (EFSA) fixe la référence de population à **0,83 g de protéines par kilo de poids corporel et par jour**. Ce chiffre couvre les besoins de près de 98 % des adultes en bonne santé.
+
+    Concrètement, pour une personne de 70 kg : 0,83 × 70 ≈ **58 g par jour**. C'est atteint avec, par exemple, un œuf au petit-déjeuner, une portion de poisson au déjeuner, un plat de haricots le soir et un yaourt.
+
+    ## Pour prendre du muscle
+
+    Une grande méta-analyse publiée en 2018 dans le *British Journal of Sports Medicine* a regroupé 49 essais et plus de 1 800 participants qui pratiquaient la musculation. Résultat : augmenter les protéines améliore un peu le gain de masse musculaire, mais **l'effet plafonne autour de 1,6 g/kg/jour**. Au-delà, le bénéfice moyen devient négligeable.
+
+    Deux points clés :
+
+    - **Sans entraînement, pas de muscle** : les protéines sont les briques, la musculation est le chantier.
+    - L'effet des protéines est modeste comparé à celui de l'entraînement lui-même et de sa régularité.
+
+    ## Pour perdre du poids
+
+    Quand tu manges moins, garder un apport en protéines correct aide à **préserver la masse musculaire** et rassasie davantage. Viser le haut de la fourchette (environ 1,2 à 1,6 g/kg/jour), associé à une activité physique, est une stratégie raisonnable. Ce n'est pas une formule magique : c'est le déficit calorique qui fait perdre du poids.
+
+    ## Après 65 ans
+
+    Avec l'âge, le muscle répond moins bien aux protéines. Le groupe d'experts PROT-AGE recommande aux personnes âgées en bonne santé **1,0 à 1,2 g/kg/jour**, et davantage en cas de maladie aiguë ou chronique. Associer ces apports à du renforcement musculaire est la meilleure protection contre la fonte musculaire.
+
+    ## Répartir sur la journée
+
+    Beaucoup de gens mangent peu de protéines le matin et beaucoup le soir. Mieux vaut **en mettre à chaque repas** : le muscle utilise mieux plusieurs apports moyens qu'un seul gros apport.
+
+    | Aliment | Protéines (environ) |
+    |---|---|
+    | 1 œuf | 6 g |
+    | 100 g de poisson ou de poulet cuit | 20 à 25 g |
+    | 100 g de haricots ou lentilles cuits | 8 à 9 g |
+    | 1 yaourt nature | 4 à 5 g |
+    | 30 g d'arachides | 7 g |
+
+    ## Ce qu'il faut retenir
+
+    Calcule ta cible avec ton poids et ton objectif, répartis-la sur tes repas, et privilégie des aliments variés plutôt que des produits transformés « enrichis ». Dans Omeo, tes repas enregistrés indiquent les protéines de ta journée : c'est le moyen le plus simple de savoir où tu en es.
+  en: |
+    Protein has become the star of food labels: yogurts, bars, cereals, everything is "high protein". Yet most adults already eat enough. The real question is not "do I need more protein?" but "how much, for **my** goal?".
+
+    ## The reference for a healthy adult
+
+    The European Food Safety Authority (EFSA) sets the population reference intake at **0.83 g of protein per kilo of body weight per day**. This covers the needs of almost 98% of healthy adults.
+
+    For a 70 kg person: 0.83 × 70 ≈ **58 g per day**. You reach it with, for example, an egg at breakfast, a portion of fish at lunch, a bean dish in the evening and a yogurt.
+
+    ## To build muscle
+
+    A large meta-analysis published in 2018 in the *British Journal of Sports Medicine* pooled 49 trials and more than 1,800 participants doing resistance training. The result: more protein slightly improves muscle gain, but **the effect plateaus around 1.6 g/kg/day**. Beyond that, the average benefit becomes negligible.
+
+    Two key points:
+
+    - **No training, no muscle**: protein provides the bricks, training does the building.
+    - The effect of protein is modest compared with that of training itself and its consistency.
+
+    ## To lose weight
+
+    When you eat less, keeping protein intake adequate helps **preserve muscle mass** and keeps you fuller. Aiming for the upper range (about 1.2 to 1.6 g/kg/day), combined with physical activity, is a reasonable strategy. It is not a magic formula: the calorie deficit is what drives weight loss.
+
+    ## Over 65
+
+    With age, muscle responds less well to protein. The PROT-AGE expert group recommends **1.0 to 1.2 g/kg/day** for healthy older adults, and more during acute or chronic illness. Pairing this intake with strength training is the best protection against muscle loss.
+
+    ## Spread it across the day
+
+    Many people eat little protein in the morning and a lot in the evening. It is better to **include some at every meal**: muscle uses several moderate doses better than one large one.
+
+    | Food | Protein (approx.) |
+    |---|---|
+    | 1 egg | 6 g |
+    | 100 g cooked fish or chicken | 20 to 25 g |
+    | 100 g cooked beans or lentils | 8 to 9 g |
+    | 1 plain yogurt | 4 to 5 g |
+    | 30 g peanuts | 7 g |
+
+    ## The takeaway
+
+    Work out your target from your weight and goal, spread it across your meals, and favour varied foods over "fortified" processed products. In Omeo, your logged meals show your protein for the day: the simplest way to know where you stand.

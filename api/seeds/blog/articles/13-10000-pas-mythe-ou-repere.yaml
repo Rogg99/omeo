@@ -1,0 +1,139 @@
+pillar: sport
+author_name: Omeo
+sources: [paluch-2022, lee-2019, who-pa-2020]
+quotes:
+  - text: { fr: Chaque mouvement compte., en: Every move counts. }
+    author: Organisation mondiale de la Santé
+    source: who-pa-2020
+slug:
+  fr: 10000-pas-par-jour-mythe-ou-repere
+  en: 10000-steps-a-day-myth-or-target
+title:
+  fr: "10 000 pas par jour : mythe ou repère utile ?"
+  en: "10,000 steps a day: myth or useful target?"
+excerpt:
+  fr: Le chiffre vient d'une campagne publicitaire japonaise des années 1960. Les études récentes disent pourtant quelque chose d'intéressant sur le nombre de pas qui compte vraiment.
+  en: The number comes from a 1960s Japanese marketing campaign. Yet recent studies say something interesting about how many steps really matter.
+seo_title:
+  fr: "10 000 pas par jour : combien de pas faut-il vraiment ?"
+  en: "10,000 steps a day: how many steps do you really need?"
+seo_description:
+  fr: D'où vient l'objectif des 10 000 pas, et combien de pas par jour sont associés à une meilleure santé selon les grandes études. Repères par âge et astuces.
+  en: Where the 10,000-step goal comes from, and how many daily steps are linked to better health in large studies. Targets by age and practical tips.
+keyword:
+  fr: 10000 pas par jour
+  en: 10000 steps a day
+cover_alt:
+  fr: Baskets de marche sur un trottoir en ville
+  en: Walking shoes on a city pavement
+key_points:
+  fr:
+    - Le chiffre de 10 000 vient d'un podomètre japonais commercialisé en 1965, pas d'une étude.
+    - Le risque de mortalité baisse nettement dès que l'on marche plus, puis se stabilise.
+    - "Le plateau se situe vers 6 000 à 8 000 pas après 60 ans, et 8 000 à 10 000 avant."
+    - Le meilleur objectif est celui qui dépasse un peu ta moyenne actuelle.
+  en:
+    - The 10,000 figure comes from a Japanese pedometer launched in 1965, not from a study.
+    - Mortality risk drops clearly as you walk more, then levels off.
+    - "The plateau is around 6,000 to 8,000 steps after 60, and 8,000 to 10,000 before."
+    - The best target is one slightly above your current average.
+faq:
+  - question:
+      fr: L'allure de marche compte-t-elle ?
+      en: Does walking pace matter?
+    answer:
+      fr: Le volume total de pas semble l'élément principal. Marcher d'un bon pas reste un bonus pour le cœur et l'endurance.
+      en: Total step volume appears to be the main factor. Walking briskly is still a bonus for the heart and endurance.
+  - question:
+      fr: Le vélo ou la natation comptent-ils ?
+      en: Do cycling or swimming count?
+    answer:
+      fr: Pas en pas, mais en minutes d'activité, oui. C'est pourquoi Omeo suit à la fois tes pas et tes séances.
+      en: Not as steps, but as active minutes, yes. That is why Omeo tracks both your steps and your workouts.
+  - question:
+      fr: Mon téléphone compte-t-il bien mes pas ?
+      en: Does my phone count steps accurately?
+    answer:
+      fr: Assez bien pour suivre une tendance, à condition de l'avoir sur toi. Une montre est plus complète, car elle reste au poignet.
+      en: Well enough to follow a trend, provided you carry it. A watch is more complete because it stays on your wrist.
+body:
+  fr: |
+    « Fais tes 10 000 pas ! » L'objectif est affiché par défaut sur des millions de montres et de téléphones. Mais d'où vient-il, et est-ce le bon chiffre pour toi ?
+
+    ## Un chiffre né d'une publicité
+
+    En 1965, une entreprise japonaise commercialise un podomètre appelé *manpo-kei*, littéralement « compteur de 10 000 pas ». Le nombre était rond, facile à retenir... et vendeur. Il ne s'appuyait sur **aucune étude scientifique**. Il s'est pourtant imposé dans le monde entier.
+
+    ## Ce que disent les grandes études
+
+    Depuis, les chercheurs ont mesuré les pas de dizaines de milliers de personnes et suivi leur santé pendant des années.
+
+    En 2022, une méta-analyse publiée dans *The Lancet Public Health* a regroupé **15 cohortes et près de 50 000 adultes**. Plus les participants marchaient, plus leur risque de décès toutes causes confondues était faible, avec un **plateau** :
+
+    - vers **6 000 à 8 000 pas par jour** chez les plus de 60 ans ;
+    - vers **8 000 à 10 000 pas par jour** chez les moins de 60 ans.
+
+    Une autre étude, menée sur des femmes de 72 ans en moyenne et publiée en 2019 dans *JAMA Internal Medicine*, montre un bénéfice **dès 4 400 pas par jour** par rapport aux plus sédentaires (environ 2 700 pas), avec une stabilisation autour de 7 500 pas.
+
+    Autrement dit : **10 000 pas n'est pas un seuil magique**, mais ce n'est pas absurde non plus. Le plus gros gain se fait quand on passe de « très peu » à « un peu plus ».
+
+    ## Le bon objectif pour toi
+
+    Le meilleur objectif n'est pas un chiffre universel, c'est une **progression** :
+
+    1. Regarde ta moyenne sur les deux dernières semaines.
+    2. Ajoute 1 000 à 2 000 pas par jour.
+    3. Tiens ce nouveau niveau deux à trois semaines, puis recommence.
+
+    Si tu fais 3 000 pas aujourd'hui, viser 5 000 est déjà un vrai changement pour ta santé.
+
+    ## Des pas en plus, sans y penser
+
+    - Descendre un arrêt plus tôt ou se garer plus loin.
+    - Téléphoner en marchant.
+    - Une marche de 10 minutes après chaque repas (environ 1 000 pas à chaque fois).
+    - Prendre l'escalier pour un ou deux étages.
+
+    ## En résumé
+
+    Comme le rappellent les recommandations de l'OMS, chaque mouvement compte. Dans Omeo, tes pas sont suivis jour après jour avec ta moyenne de la semaine : de quoi te fixer un objectif juste un peu au-dessus, et le voir progresser.
+  en: |
+    "Get your 10,000 steps!" The goal is the default on millions of watches and phones. But where does it come from, and is it the right number for you?
+
+    ## A number born from marketing
+
+    In 1965, a Japanese company launched a pedometer called *manpo-kei*, literally "10,000-step meter". The number was round, easy to remember... and good for sales. It was based on **no scientific study**. Yet it spread worldwide.
+
+    ## What large studies say
+
+    Since then, researchers have measured the steps of tens of thousands of people and followed their health for years.
+
+    In 2022, a meta-analysis published in *The Lancet Public Health* pooled **15 cohorts and nearly 50,000 adults**. The more participants walked, the lower their risk of death from any cause, with a **plateau**:
+
+    - around **6,000 to 8,000 steps a day** for people over 60;
+    - around **8,000 to 10,000 steps a day** for people under 60.
+
+    Another study, in women aged 72 on average and published in 2019 in *JAMA Internal Medicine*, found a benefit **from 4,400 steps a day** compared with the least active (about 2,700 steps), levelling off around 7,500 steps.
+
+    In other words: **10,000 steps is not a magic threshold**, but it is not absurd either. The biggest gain comes from going from "very little" to "a bit more".
+
+    ## The right target for you
+
+    The best target is not a universal number, it is **progress**:
+
+    1. Look at your average over the last two weeks.
+    2. Add 1,000 to 2,000 steps a day.
+    3. Hold that new level for two to three weeks, then repeat.
+
+    If you walk 3,000 steps today, aiming for 5,000 is already a real change for your health.
+
+    ## Extra steps without thinking
+
+    - Get off one stop early or park further away.
+    - Walk while on the phone.
+    - A 10-minute walk after each meal (about 1,000 steps each time).
+    - Take the stairs for one or two floors.
+
+    ## In short
+
+    As the WHO guidelines put it, every move counts. In Omeo, your steps are tracked day by day along with your weekly average: enough to set a target just a little higher, and watch it improve.

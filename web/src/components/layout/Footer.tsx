@@ -52,6 +52,9 @@ export async function Footer() {
               <li>
                 <a href={href("/faq")}>{t("nav.faq")}</a>
               </li>
+              <li>
+                <a href={href("/blog")}>{t("nav.blog")}</a>
+              </li>
             </ul>
           </nav>
           <nav aria-labelledby="foot-help">

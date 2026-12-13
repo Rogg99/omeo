@@ -98,7 +98,10 @@
       "og_tagline": "Fotografe. Entenda. Coma melhor.",
       "app_description": "Acompanhamento nutricional e esportivo com análise de fotos das refeições, pensado para os pratos da África.",
       "org_description": "A Omeo publica um aplicativo de acompanhamento nutricional e esportivo.",
-      "keywords": "app de nutrição, contador de calorias, comida africana, análise de fotos de refeições, acompanhamento nutricional, dieta, perda de peso, esporte, saúde, Omeo"
+      "keywords": "app de nutrição, contador de calorias, comida africana, análise de fotos de refeições, acompanhamento nutricional, dieta, perda de peso, esporte, saúde, Omeo",
+      "blog_title": "Blog de saúde: nutrição, cardio, esporte e bem-estar",
+      "blog_description": "Artigos claros e com fontes sobre nutrição, coração, esporte, acompanhamento da saúde, sono e novos estudos. Um artigo novo toda semana.",
+      "blog_pillar_title": "{pillar}: artigos do blog"
     },
     "a11y": {
       "skip_to_content": "Ir para o conteúdo",
@@ -118,6 +121,7 @@
     "nav": {
       "features": "Recursos",
       "pricing": "Preços",
+      "blog": "Blog",
       "faq": "FAQ",
       "contact": "Contato",
       "subscription": "Minha assinatura",
@@ -489,6 +493,30 @@
     "error": {
       "title": "Ocorreu um problema",
       "body": "Não foi possível exibir a página. Tente de novo em instantes."
+    },
+    "blog": {
+      "eyebrow": "O blog da Omeo",
+      "title": "Entenda sua saúde, um artigo de cada vez",
+      "lead": "Nutrição, cardio, esporte, sono e novos estudos: artigos claros, com fontes e úteis no dia a dia. Um novo toda terça-feira.",
+      "pillars": "Seções",
+      "all": "Todos os artigos",
+      "empty": "Ainda não há artigos. Volte em breve!",
+      "older": "Artigos anteriores",
+      "unavailable": "O blog está temporariamente indisponível. Tente novamente em alguns minutos.",
+      "reading_time": "{minutes} min de leitura",
+      "breadcrumb": "Trilha de navegação",
+      "by": "Por {author}",
+      "updated": "atualizado em {date}",
+      "reviewed_by": "Revisado por {name}",
+      "fallback_language": "Este artigo ainda não foi traduzido para o seu idioma: ele é exibido no idioma original.",
+      "contents": "Sumário",
+      "key_points": "Para lembrar",
+      "faq": "Perguntas frequentes",
+      "sources": "Fontes",
+      "disclaimer": "Este artigo é informativo e não substitui orientação médica. Se você tem alguma doença, fale com um profissional de saúde antes de mudar seu tratamento ou sua alimentação.",
+      "cta_title": "Da leitura à ação",
+      "cta_lead": "Fotografe seu prato, acompanhe suas refeições e sua atividade e veja seu progresso semana após semana.",
+      "related": "Leia também"
     }
   }
 }

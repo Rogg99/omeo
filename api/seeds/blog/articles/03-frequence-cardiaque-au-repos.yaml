@@ -1,0 +1,139 @@
+pillar: tracking
+author_name: Omeo
+sources: [zhang-2016, shcherbina-2017, who-pa-2020]
+slug:
+  fr: frequence-cardiaque-au-repos
+  en: resting-heart-rate-explained
+title:
+  fr: "Fréquence cardiaque au repos : ce qu'elle dit de ta forme"
+  en: "Resting heart rate: what it says about your fitness"
+excerpt:
+  fr: C'est l'un des chiffres les plus simples à suivre, et l'un des plus parlants. Comment la mesurer, quelles valeurs sont normales, et pourquoi sa tendance compte plus que sa valeur.
+  en: It is one of the simplest numbers to track, and one of the most telling. How to measure it, what values are normal, and why its trend matters more than its value.
+seo_title:
+  fr: "Fréquence cardiaque au repos : valeurs normales et interprétation"
+  en: "Resting heart rate: normal values and what they mean"
+seo_description:
+  fr: Fréquence cardiaque au repos normale, comment la mesurer correctement, ce qui la fait varier et ce que disent les études sur le lien avec la santé cardiovasculaire.
+  en: Normal resting heart rate, how to measure it properly, what affects it and what research says about its link with cardiovascular health.
+keyword:
+  fr: fréquence cardiaque au repos
+  en: resting heart rate
+cover_alt:
+  fr: Deux doigts posés sur le poignet pour prendre son pouls
+  en: Two fingers on the wrist taking a pulse
+key_points:
+  fr:
+    - Chez l'adulte, une fréquence au repos entre 60 et 100 battements par minute est considérée comme normale.
+    - Une fréquence au repos plus basse va souvent de pair avec une meilleure condition physique.
+    - Les études associent une fréquence au repos élevée à un risque cardiovasculaire plus important.
+    - Une hausse inhabituelle sur plusieurs jours peut signaler fatigue, maladie ou stress.
+  en:
+    - In adults, a resting rate between 60 and 100 beats per minute is considered normal.
+    - A lower resting rate often goes with better fitness.
+    - Studies link a high resting rate with greater cardiovascular risk.
+    - An unusual rise over several days can signal fatigue, illness or stress.
+faq:
+  - question:
+      fr: Une fréquence sous 60 est-elle inquiétante ?
+      en: Is a rate below 60 worrying?
+    answer:
+      fr: Chez une personne sportive et sans symptôme, c'est fréquent et souvent signe d'un cœur entraîné. Si elle s'accompagne de fatigue, de vertiges ou de malaises, consulte.
+      en: In an active person with no symptoms, it is common and often a sign of a trained heart. If it comes with fatigue, dizziness or fainting, see a doctor.
+  - question:
+      fr: Le café fait-il monter la fréquence cardiaque ?
+      en: Does coffee raise heart rate?
+    answer:
+      fr: Il peut l'augmenter légèrement chez certaines personnes. C'est une raison de plus pour mesurer toujours dans les mêmes conditions, avant le café.
+      en: It may raise it slightly in some people. One more reason to always measure in the same conditions, before coffee.
+  - question:
+      fr: En combien de temps baisse-t-elle avec le sport ?
+      en: How quickly does it drop with exercise?
+    answer:
+      fr: Avec une activité d'endurance régulière, une baisse de quelques battements est souvent visible en quelques semaines à quelques mois. L'ampleur varie beaucoup selon les personnes.
+      en: With regular endurance exercise, a drop of a few beats is often visible within weeks to months. The size varies a lot between people.
+body:
+  fr: |
+    Parmi tous les chiffres qu'affiche une montre, la **fréquence cardiaque au repos** est l'un des plus fiables et des plus utiles. Elle se mesure facilement, même sans appareil, et raconte beaucoup de choses sur ta forme.
+
+    ## Qu'est-ce que c'est ?
+
+    C'est le nombre de battements de ton cœur par minute quand tu es **complètement au repos** : allongé(e) ou assis(e), calme, depuis plusieurs minutes. Chez l'adulte, une valeur entre **60 et 100 battements par minute** est considérée comme normale. Les personnes très entraînées descendent souvent en dessous de 60.
+
+    ## Comment la mesurer
+
+    **Sans appareil :**
+
+    1. Le matin, au réveil, avant de te lever et avant le café.
+    2. Pose l'index et le majeur sur l'intérieur du poignet, côté pouce.
+    3. Compte les battements pendant 30 secondes et multiplie par deux.
+    4. Répète trois matins de suite et fais la moyenne.
+
+    **Avec une montre :** la plupart calculent automatiquement ta fréquence au repos, souvent pendant la nuit. Une étude de l'université Stanford publiée en 2017 a montré que la fréquence cardiaque mesurée au poignet était en général précise au repos, bien plus que l'estimation des calories.
+
+    ## Ce que disent les études
+
+    En 2016, une méta-analyse publiée dans le *Canadian Medical Association Journal* a regroupé 46 études et plus d'un million de participants. Une fréquence cardiaque au repos plus élevée était associée à un risque plus important de décès toutes causes confondues et de décès cardiovasculaire, le risque augmentant progressivement avec la fréquence.
+
+    Attention à l'interprétation : il s'agit d'une **association**, pas d'une relation de cause à effet. Une fréquence élevée peut refléter une faible condition physique, un stress chronique ou une maladie sous-jacente. Elle reste un **indicateur parmi d'autres**.
+
+    ## Ce qui la fait varier
+
+    - **La condition physique** : l'entraînement d'endurance la fait baisser avec le temps.
+    - **Le sommeil** : une mauvaise nuit l'augmente souvent le lendemain.
+    - **L'alcool**, la caféine, la déshydratation.
+    - **La maladie** : une infection qui commence se traduit souvent par une hausse de quelques battements.
+    - **Le stress**, la chaleur, certains médicaments.
+
+    ## Comment t'en servir
+
+    Plutôt que de viser un chiffre, **suis ta tendance** :
+
+    - une **baisse progressive** sur plusieurs semaines est un excellent signe que tes efforts d'endurance paient ;
+    - une **hausse de 5 à 10 battements** au-dessus de ta moyenne pendant plusieurs jours invite à lever le pied, mieux dormir ou surveiller l'apparition d'une maladie.
+
+    Consulte un médecin si ta fréquence au repos dépasse régulièrement 100 battements par minute, ou en cas de palpitations, d'essoufflement inhabituel, de vertiges ou de douleur thoracique.
+
+    Pour la faire baisser durablement, rien de plus efficace que l'activité d'endurance recommandée par l'OMS : 150 minutes par semaine d'activité modérée.
+  en: |
+    Of all the numbers a watch shows, **resting heart rate** is one of the most reliable and useful. It is easy to measure, even without a device, and says a lot about your fitness.
+
+    ## What is it?
+
+    It is the number of times your heart beats per minute when you are **completely at rest**: lying or sitting, calm, for several minutes. In adults, a value between **60 and 100 beats per minute** is considered normal. Highly trained people often go below 60.
+
+    ## How to measure it
+
+    **Without a device:**
+
+    1. In the morning, on waking, before getting up and before coffee.
+    2. Place your index and middle fingers on the inside of your wrist, thumb side.
+    3. Count the beats for 30 seconds and multiply by two.
+    4. Repeat three mornings in a row and take the average.
+
+    **With a watch:** most calculate your resting rate automatically, often overnight. A Stanford University study published in 2017 found that wrist-measured heart rate was generally accurate at rest, far more so than calorie estimates.
+
+    ## What research says
+
+    In 2016, a meta-analysis published in the *Canadian Medical Association Journal* pooled 46 studies and more than a million participants. A higher resting heart rate was associated with a greater risk of death from any cause and from cardiovascular disease, with risk rising gradually as heart rate increased.
+
+    Be careful with interpretation: this is an **association**, not cause and effect. A high rate can reflect low fitness, chronic stress or an underlying illness. It remains **one indicator among others**.
+
+    ## What affects it
+
+    - **Fitness**: endurance training lowers it over time.
+    - **Sleep**: a bad night often raises it the next day.
+    - **Alcohol**, caffeine, dehydration.
+    - **Illness**: an infection coming on often shows as a rise of a few beats.
+    - **Stress**, heat, some medications.
+
+    ## How to use it
+
+    Rather than chasing a number, **follow your trend**:
+
+    - a **gradual drop** over several weeks is an excellent sign your endurance efforts are paying off;
+    - a **rise of 5 to 10 beats** above your average for several days suggests easing off, sleeping more or watching for illness.
+
+    See a doctor if your resting rate is regularly above 100 beats per minute, or if you have palpitations, unusual breathlessness, dizziness or chest pain.
+
+    To lower it lastingly, nothing beats the endurance activity WHO recommends: 150 minutes a week of moderate activity.

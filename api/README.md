@@ -10,7 +10,7 @@ cp api/.env.example api/.env   # puis renseigner FIELD_ENCRYPTION_KEYS (commande
 docker compose up
 ```
 
-Au démarrage, le conteneur `api` lance `migrate`, `seed_reference`, puis `seed_demo` si `SEED_DEMO=true`
+Au démarrage, le conteneur `api` lance `migrate`, `seed_reference`, `seed_blog` (articles de départ du blog, idempotent), puis `seed_demo` si `SEED_DEMO=true`
 (jamais en production). L'API répond sur http://api.localhost/api/v1, la documentation sur `/api/v1/docs/`
 (hors production).
 

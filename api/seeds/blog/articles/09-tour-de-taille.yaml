@@ -1,0 +1,117 @@
+pillar: tracking
+author_name: Omeo
+sources: [ross-2020, ashwell-2012]
+slug:
+  fr: tour-de-taille-plus-parlant-que-le-poids
+  en: waist-circumference-better-than-weight
+title:
+  fr: "Le poids ne dit pas tout : pourquoi mesurer ton tour de taille"
+  en: "Weight isn't everything: why you should measure your waist"
+excerpt:
+  fr: Deux personnes de même poids peuvent avoir des risques très différents. Le tour de taille renseigne sur la graisse abdominale, la plus liée aux maladies cardiovasculaires et au diabète.
+  en: Two people of the same weight can have very different risks. Waist size reveals belly fat, the kind most linked to heart disease and diabetes.
+seo_title:
+  fr: "Tour de taille : comment le mesurer et quels seuils retenir"
+  en: "Waist circumference: how to measure it and what the thresholds are"
+seo_description:
+  fr: Pourquoi le tour de taille complète le poids et l'IMC, comment le mesurer correctement, les seuils de risque et le rapport taille sur hauteur à garder sous 0,5.
+  en: Why waist size complements weight and BMI, how to measure it properly, risk thresholds and the waist-to-height ratio to keep below 0.5.
+keyword:
+  fr: tour de taille
+  en: waist circumference
+cover_alt:
+  fr: Mètre ruban de couturière enroulé sur une table
+  en: Tailor's tape measure coiled on a table
+key_points:
+  fr:
+    - Le tour de taille reflète la graisse abdominale, plus liée aux risques cardiométaboliques que le poids seul.
+    - "Repère simple : ton tour de taille devrait rester inférieur à la moitié de ta taille."
+    - Mesure-le à mi-distance entre la dernière côte et le haut de la hanche, après une expiration normale.
+    - Il peut baisser même quand le poids bouge peu, surtout si tu fais du sport.
+  en:
+    - Waist size reflects abdominal fat, more closely linked to cardiometabolic risk than weight alone.
+    - "Simple rule: keep your waist below half your height."
+    - Measure midway between the lowest rib and the top of the hip, after a normal breath out.
+    - It can drop even when weight barely moves, especially if you exercise.
+faq:
+  - question:
+      fr: À quelle fréquence le mesurer ?
+      en: How often should I measure it?
+    answer:
+      fr: Une fois toutes les deux à quatre semaines suffit, le matin, à jeun, toujours dans les mêmes conditions.
+      en: Once every two to four weeks is enough, in the morning, before eating, always in the same conditions.
+  - question:
+      fr: Les seuils sont-ils les mêmes pour tout le monde ?
+      en: Are the thresholds the same for everyone?
+    answer:
+      fr: Non, ils varient selon le sexe et l'origine. Le rapport taille sur hauteur a l'avantage d'être plus universel, ce qui en fait un bon repère de départ.
+      en: No, they vary with sex and ethnic background. The waist-to-height ratio has the advantage of being more universal, which makes it a good starting point.
+  - question:
+      fr: Et l'IMC ?
+      en: What about BMI?
+    answer:
+      fr: L'IMC reste utile à l'échelle d'une population, mais il ne distingue pas le muscle de la graisse ni l'endroit où elle se trouve. Le tour de taille le complète.
+      en: BMI is still useful at population level, but it does not distinguish muscle from fat or where fat is stored. Waist size complements it.
+body:
+  fr: |
+    La balance donne un chiffre, mais pas toute l'histoire. Elle ne fait pas la différence entre le muscle, l'eau et la graisse, ni entre la graisse sous la peau et celle qui entoure les organes. Or c'est surtout cette dernière qui pèse sur la santé.
+
+    ## Toutes les graisses ne se valent pas
+
+    La graisse **viscérale**, logée dans l'abdomen autour des organes, est fortement associée au diabète de type 2, à l'hypertension et aux maladies cardiovasculaires. Le tour de taille en est un reflet simple et gratuit.
+
+    En 2020, un groupe international d'experts a publié dans *Nature Reviews Endocrinology* une déclaration de consensus au titre explicite : le tour de taille devrait être considéré comme un **signe vital**, mesuré en routine, au même titre que la tension. Selon eux, à IMC égal, un tour de taille plus élevé signale un risque plus élevé.
+
+    ## Le repère le plus simple : la moitié de ta taille
+
+    Une méta-analyse publiée en 2012 dans *Obesity Reviews* a comparé plusieurs indicateurs. Le **rapport tour de taille sur taille** prédisait les facteurs de risque cardiométabolique un peu mieux que le tour de taille seul ou l'IMC.
+
+    La règle qui en découle est facile à retenir : **garde ton tour de taille sous la moitié de ta taille**. Pour 1,70 m, cela fait moins de 85 cm.
+
+    Des seuils en centimètres existent aussi, mais ils dépendent du sexe et de l'origine ethnique, et ont été établis surtout dans des populations européennes et asiatiques. Le rapport taille sur hauteur, plus universel, est un bon point de départ.
+
+    ## Bien mesurer, en quatre étapes
+
+    1. Debout, pieds joints, ventre détendu, le matin à jeun.
+    2. Repère la dernière côte et le haut de l'os de la hanche.
+    3. Place le mètre ruban **à mi-distance**, bien horizontal tout autour du corps.
+    4. Lis la mesure **à la fin d'une expiration normale**, sans rentrer le ventre.
+
+    Note toujours la mesure dans les mêmes conditions : c'est l'évolution qui compte.
+
+    ## Un indicateur qui récompense tes efforts
+
+    Quand tu bouges plus et que tu reprends du muscle, ton poids peut stagner alors que ton tour de taille diminue. C'est démotivant si tu ne regardes que la balance, et encourageant si tu suis les deux.
+
+    Dans Omeo, ton poids est suivi dans le temps : ajoute à ta routine une mesure du tour de taille toutes les quelques semaines pour avoir une image plus juste de tes progrès. Et si ton tour de taille dépasse nettement les repères, parles-en à ton médecin, qui pourra vérifier ta tension, ta glycémie et ton cholestérol.
+  en: |
+    Scales give a number, not the whole story. They don't distinguish muscle from water and fat, nor fat under the skin from fat around the organs. Yet it is mostly the latter that affects health.
+
+    ## Not all fat is equal
+
+    **Visceral** fat, stored in the abdomen around the organs, is strongly associated with type 2 diabetes, high blood pressure and cardiovascular disease. Waist size is a simple, free reflection of it.
+
+    In 2020, an international expert group published a consensus statement in *Nature Reviews Endocrinology* with an explicit message: waist circumference should be treated as a **vital sign**, measured routinely, like blood pressure. According to them, at the same BMI, a larger waist signals higher risk.
+
+    ## The simplest benchmark: half your height
+
+    A meta-analysis published in 2012 in *Obesity Reviews* compared several measures. The **waist-to-height ratio** predicted cardiometabolic risk factors slightly better than waist size alone or BMI.
+
+    The resulting rule is easy to remember: **keep your waist below half your height**. For 1.70 m, that means under 85 cm.
+
+    Thresholds in centimetres also exist, but they depend on sex and ethnic background and were established mostly in European and Asian populations. The waist-to-height ratio, more universal, is a good starting point.
+
+    ## Measure it right, in four steps
+
+    1. Standing, feet together, belly relaxed, in the morning before eating.
+    2. Find your lowest rib and the top of your hip bone.
+    3. Place the tape **midway between them**, level all the way around.
+    4. Read it **at the end of a normal breath out**, without sucking in.
+
+    Always measure in the same conditions: the trend is what matters.
+
+    ## A metric that rewards your efforts
+
+    When you move more and regain muscle, your weight may stall while your waist shrinks. Discouraging if you only watch the scales, encouraging if you track both.
+
+    In Omeo, your weight is tracked over time: add a waist measurement every few weeks to your routine for a truer picture of your progress. And if your waist is well above the benchmarks, talk to your doctor, who can check your blood pressure, blood sugar and cholesterol.

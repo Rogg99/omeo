@@ -37,6 +37,12 @@ export type PromoCheck = Json<operations["checkPromoCode"]["responses"][200]>;
 export type PlanCode = CheckoutInput["plan_code"];
 export type SocialProvider = Schemas["SocialAuthRequest"]["provider"];
 export type TicketCreated = Json<operations["createTicket"]["responses"][201]>;
+export type BlogPillar = Schemas["BlogPillar"];
+export type BlogArticleSummary = Schemas["BlogArticleSummary"];
+export type BlogArticle = Schemas["BlogArticle"];
+/** Page d'articles (le contrat combine CursorPage et la liste typée). */
+export type BlogArticlesPage = Omit<Json<operations["listBlogArticles"]["responses"][200]>, "results"> & { results: BlogArticleSummary[] };
+export type BlogSitemapEntry = Json<operations["getBlogSitemap"]["responses"][200]>[number];
 /** Liens et visibilité des stores (réglages publics de l'admin). */
 export type StoreSettings = Pick<Schemas["AppConfig"], "store_urls" | "store_visible">;
 
@@ -62,6 +68,15 @@ export interface ContentRepository {
   legal(locale: Locale, kind: LegalKind): Promise<Result<LegalDocument>>;
   /** Liens et visibilité des stores, depuis les réglages de l'admin. Mis en cache, tag `config`. */
   stores(): Promise<Result<StoreSettings>>;
+}
+
+/** Blog public : lectures seules, mises en cache (tag `blog`) et invalidées à chaque publication. */
+export interface BlogRepository {
+  pillars(locale: Locale): Promise<Result<BlogPillar[]>>;
+  articles(locale: Locale, query: { pillar?: string; cursor?: string; limit?: number }): Promise<Result<BlogArticlesPage>>;
+  /** Article par adresse dans l'une de ses langues rédigées : 404 `not_found` sinon. */
+  article(locale: Locale, slug: string): Promise<Result<BlogArticle>>;
+  sitemap(): Promise<Result<BlogSitemapEntry[]>>;
 }
 
 export interface ReferralRepository {
@@ -129,6 +144,7 @@ export type DemoCheckout = {
 
 export interface DataSource {
   content: ContentRepository;
+  blog: BlogRepository;
   referral: ReferralRepository;
   support: SupportRepository;
   accountDeletion: AccountDeletionRepository;

@@ -1,0 +1,37 @@
+# Piliers du blog, dans l'ordre de la rotation hebdomadaire (docs/produit/blog.md)
+- slug: nutrition
+  name: { fr: Nutrition, en: Nutrition }
+  description:
+    fr: Ce que tu manges, expliqué simplement et sans dogme, à partir des recommandations officielles et des études solides.
+    en: What you eat, explained simply and without dogma, based on official guidelines and solid studies.
+  color: "#c25e1c"
+- slug: cardio
+  name: { fr: Cardio & cœur, en: Cardio & heart }
+  description:
+    fr: Endurance, tension, fréquence cardiaque, VFC... Comprendre ton cœur pour l'entraîner et le protéger.
+    en: Endurance, blood pressure, heart rate, HRV... Understand your heart to train and protect it.
+  color: "#b23a3a"
+- slug: sport
+  name: { fr: Sport & mouvement, en: Sport & movement }
+  description:
+    fr: Bouger plus, mieux et sans te blesser, à tout âge et à tout niveau.
+    en: Move more, move better and stay injury-free, at any age and any level.
+  color: "#33422f"
+- slug: tracking
+  name: { fr: Suivi santé, en: Health tracking }
+  description:
+    fr: Poids, tour de taille, données de montre... Les bons indicateurs, et comment les lire sans s'inquiéter pour rien.
+    en: Weight, waist, smartwatch data... The right metrics, and how to read them without needless worry.
+  color: "#25627f"
+- slug: wellbeing
+  name: { fr: Bien-être & sommeil, en: Wellbeing & sleep }
+  description:
+    fr: Sommeil, stress, récupération. Le socle invisible de ta santé et de tes objectifs.
+    en: Sleep, stress, recovery. The invisible foundation of your health and your goals.
+  color: "#6b4f8c"
+- slug: research
+  name: { fr: Veille & recherche, en: Research watch }
+  description:
+    fr: Les nouvelles études et les tendances santé passées au crible, pour séparer le solide de l'effet de mode.
+    en: New studies and health trends put to the test, to separate solid evidence from hype.
+  color: "#8a6a17"

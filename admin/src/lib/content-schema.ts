@@ -177,6 +177,39 @@ export const CONTENT_FIELDS: Record<ContentType, readonly FieldSpec[]> = {
     { name: "body", kind: "i18n", long: true, required: true },
     { name: "requires_reaccept", kind: "boolean" },
   ],
+  "blog-articles": [
+    { name: "pillar_id", kind: "ref", type: "blog-pillars", required: true },
+    { name: "title", kind: "i18n", required: true },
+    { name: "slug", kind: "i18n", required: true },
+    { name: "excerpt", kind: "i18n", long: true, required: true },
+    { name: "body", kind: "i18n", long: true, required: true },
+    { name: "key_points", kind: "json" },
+    { name: "faq", kind: "json" },
+    { name: "quotes", kind: "json" },
+    { name: "source_ids", kind: "ref", type: "blog-sources", multiple: true },
+    { name: "author_name", kind: "text", required: true },
+    { name: "reviewed_by_name", kind: "text" },
+    { name: "cover_upload_id", kind: "media", media: "image" },
+    { name: "cover_alt", kind: "i18n" },
+    { name: "seo_title", kind: "i18n" },
+    { name: "seo_description", kind: "i18n", long: true },
+    { name: "keyword", kind: "i18n" },
+    { name: "published_at", kind: "text", pattern: "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}" },
+  ],
+  "blog-pillars": [
+    { name: "slug", kind: "text", pattern: "^[a-z0-9]+(?:-[a-z0-9]+)*$", required: true },
+    { name: "name", kind: "i18n", required: true },
+    { name: "description", kind: "i18n", long: true, required: true },
+    { name: "color", kind: "text", pattern: "^#[0-9A-Fa-f]{6}$", required: true },
+    { name: "order", kind: "number", min: 0 },
+  ],
+  "blog-sources": [
+    { name: "title", kind: "text", required: true },
+    { name: "publisher", kind: "text", required: true },
+    { name: "url", kind: "text", pattern: "^https?://", required: true },
+    { name: "doi", kind: "text" },
+    { name: "year", kind: "number", min: 1800, max: 2100 },
+  ],
   cities: [
     { name: "name", kind: "i18n", required: true },
     { name: "country", kind: "text", pattern: "^[A-Z]{2}$", required: true },
@@ -195,6 +228,7 @@ export function emptyData(type: ContentType): Record<string, unknown> {
     else if (f.kind === "ref" && f.multiple) data[f.name] = [];
     else if (f.kind === "boolean") data[f.name] = false;
     else if (f.kind === "rule") data[f.name] = { metric: "steps", operator: "gte", threshold: 8000, period: "day" };
+    else if (f.kind === "json" && (f.name === "faq" || f.name === "quotes")) data[f.name] = [];
     else if (f.kind === "trigger" || f.kind === "json" || f.kind === "subtitles") data[f.name] = {};
   }
   return data;

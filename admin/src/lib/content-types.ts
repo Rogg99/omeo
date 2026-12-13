@@ -1,6 +1,6 @@
 import type { components } from "@/lib/api/schema";
 
-/** Les 15 types de contenus administrables (contrat : ContentTypeName). */
+/** Types de contenus administrables (contrat : ContentTypeName). */
 export type ContentType = components["schemas"]["ContentTypeName"];
 export type ContentStatus = components["schemas"]["ContentStatus"];
 
@@ -20,6 +20,9 @@ export const CONTENT_TYPES = [
   "faq",
   "legal",
   "cities",
+  "blog-articles",
+  "blog-pillars",
+  "blog-sources",
 ] as const satisfies readonly ContentType[];
 
 export const CONTENT_STATUSES = [

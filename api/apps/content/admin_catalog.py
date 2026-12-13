@@ -8,16 +8,19 @@ Les types sans workflow éditorial (niveaux, barème, villes) sont considérés 
 
 from __future__ import annotations
 
+import re
 from collections.abc import Callable
 from dataclasses import dataclass
 from decimal import Decimal
 from typing import Any
 
 from django.db import models
+from django.utils import timezone
 from rest_framework import serializers
 
 from apps.accounts.models import LEGAL_TITLES, City, LegalDocument
 from apps.activity.models import Exercise, Workout, WorkoutStep
+from apps.blog.models import Article, Pillar, Quote, Source
 from apps.content.models import FaqItem, Plant, PreventionTip, Recipe, RecipeIngredient, RecipeStep
 from apps.content.services import refresh_recipe_nutrients
 from apps.core.errors import ValidationFailed
@@ -51,6 +54,10 @@ class ContentType:
     # champ du payload (`image_upload_id`) → champ du modèle recevant la clé du média (`image_key`)
     media: tuple[tuple[str, str], ...] = ()
     after_save: Callable[[Any], None] = lambda obj: None
+    # Contrôles propres à la publication (lève ValidationFailed), avant la demande à quatre yeux et à l'application
+    check_publish: Callable[[Any], None] = lambda obj: None
+    # Champs posés au passage à `published` (date de parution…) : renvoie les champs à enregistrer en plus
+    on_publish: Callable[[Any], list[str]] = lambda obj: []
 
     def status_of(self, obj: Any) -> str:
         if isinstance(obj, LegalDocument):
@@ -452,6 +459,124 @@ def _legal_prepare(document: LegalDocument, data: dict[str, Any]) -> None:
         document.title = LEGAL_TITLES[document.kind]
 
 
+# ───────────────────────── Blog ─────────────────────────
+
+SLUG_RE = r"^[a-z0-9]+(?:-[a-z0-9]+)*$"
+
+
+def _slugs(value: dict[str, str]) -> dict[str, str]:
+    for locale, slug in value.items():
+        if slug and not re.match(SLUG_RE, slug):
+            raise serializers.ValidationError(f"{locale}: lowercase letters, digits and hyphens only")
+    return value
+
+
+class BlogQuoteData(serializers.Serializer[Any]):
+    text = i18n()
+    author = serializers.CharField(max_length=160)
+    source_id = serializers.UUIDField()
+
+
+class BlogFaqData(serializers.Serializer[Any]):
+    question = i18n()
+    answer = i18n()
+
+
+class BlogArticleData(serializers.Serializer[Any]):
+    pillar_id = serializers.UUIDField()
+    slug = serializers.JSONField(validators=[validate_i18n_text, _slugs])  # type: ignore[arg-type]
+    title = i18n()
+    excerpt = i18n()
+    body = i18n()
+    key_points = serializers.DictField(
+        child=serializers.ListField(child=serializers.CharField(max_length=300), max_length=8),
+        required=False,
+        default=dict,
+    )
+    faq = BlogFaqData(many=True, required=False, default=list)
+    seo_title = i18n(required=False)
+    seo_description = i18n(required=False)
+    keyword = i18n(required=False)
+    cover_alt = i18n(required=False)
+    cover_upload_id = serializers.UUIDField(required=False, allow_null=True)
+    author_name = serializers.CharField(max_length=120)
+    reviewed_by_name = serializers.CharField(max_length=120, required=False, allow_blank=True, default="")
+    source_ids = serializers.ListField(child=serializers.UUIDField(), required=False, default=list)
+    quotes = BlogQuoteData(many=True, required=False, default=list)
+    published_at = serializers.DateTimeField(required=False, allow_null=True)
+
+    def validate_pillar_id(self, value: Any) -> Any:
+        if not Pillar.objects.filter(pk=value).exists():
+            raise serializers.ValidationError("unknown pillar")
+        return value
+
+    def validate(self, attrs: dict[str, Any]) -> dict[str, Any]:
+        known = set(Source.objects.filter(pk__in=attrs.get("source_ids", [])).values_list("pk", flat=True))
+        quoted = {q["source_id"] for q in attrs.get("quotes", [])}
+        if missing := (set(attrs.get("source_ids", [])) | quoted) - known:
+            raise serializers.ValidationError({"source_ids": [f"unknown source {sorted(map(str, missing))[0]}"]})
+        if not quoted <= set(attrs.get("source_ids", [])):
+            raise serializers.ValidationError({"quotes": ["a quoted source must be listed in source_ids"]})
+        return attrs
+
+
+class BlogPillarData(serializers.Serializer[Any]):
+    slug = serializers.RegexField(SLUG_RE, max_length=40)
+    name = i18n()
+    description = i18n()
+    color = serializers.RegexField(r"^#[0-9A-Fa-f]{6}$")
+    order = serializers.IntegerField(min_value=0, required=False, default=0)
+
+
+class BlogSourceData(serializers.Serializer[Any]):
+    title = serializers.CharField(max_length=300)
+    publisher = serializers.CharField(max_length=160)
+    url = serializers.URLField(max_length=500)
+    doi = serializers.CharField(max_length=120, required=False, allow_blank=True, default="")
+    year = serializers.IntegerField(min_value=1800, max_value=2100, required=False, allow_null=True)
+
+
+def _article_prepare(article: Article, data: dict[str, Any]) -> None:
+    """Une adresse ne désigne qu'un article : refus lisible plutôt qu'une erreur d'intégrité."""
+    for locale in ("fr", "en"):
+        slug = (data.get("slug") or {}).get(locale)
+        if slug and Article.objects.filter(**{f"slug__{locale}": slug}).exclude(pk=article.pk).exists():
+            raise ValidationFailed(errors={"slug": [{"code": "taken", "message": f"{locale} slug already used"}]})
+
+
+def _article_write(article: Article, data: dict[str, Any]) -> None:
+    if "source_ids" in data:
+        article.sources.set(data["source_ids"])
+    if "quotes" in data:
+        article.quotes.all().delete()
+        Quote.objects.bulk_create(
+            Quote(article=article, text=q["text"], author=q["author"], source_id=q["source_id"], order=i)
+            for i, q in enumerate(data["quotes"])
+        )
+
+
+def _article_check_publish(article: Article) -> None:
+    """Publiable : une source au moins, et une adresse pour chaque langue rédigée."""
+    errors: dict[str, list[dict[str, str]]] = {}
+    if not article.sources.exists():
+        errors["source_ids"] = [{"code": "required", "message": "at least one source"}]
+    written = [locale for locale, text in article.body.items() if text]
+    if not written:
+        errors["body"] = [{"code": "required", "message": "empty article"}]
+    if missing := [locale for locale in written if not article.slug.get(locale)]:
+        errors["slug"] = [{"code": "required", "message": f"slug missing for {', '.join(missing)}"}]
+    if errors:
+        raise ValidationFailed(errors=errors)
+
+
+def _article_on_publish(article: Article) -> list[str]:
+    """Sans date programmée, l'article paraît tout de suite."""
+    if article.published_at is None:
+        article.published_at = timezone.now()
+        return ["published_at"]
+    return []
+
+
 def _rule_out(rule: Rule | None) -> dict[str, Any] | None:
     if rule is None:
         return None
@@ -675,6 +800,57 @@ REGISTRY: dict[str, ContentType] = {
         ("kind", "body", "requires_reaccept"),
         has_status=False,
         prepare=_legal_prepare,
+    ),
+    "blog-articles": ContentType(
+        "blog-articles",
+        Article,
+        "title",
+        ("title", "excerpt", "body"),
+        BlogArticleData,
+        (
+            "pillar_id",
+            "slug",
+            "title",
+            "excerpt",
+            "body",
+            "key_points",
+            "faq",
+            "seo_title",
+            "seo_description",
+            "keyword",
+            "cover_alt",
+            "author_name",
+            "reviewed_by_name",
+            "published_at",
+        ),
+        prepare=_article_prepare,
+        write_nested=_article_write,
+        read_nested=lambda a: {
+            "source_ids": [s.pk for s in a.sources.all()],
+            "quotes": [{"text": q.text, "author": q.author, "source_id": q.source_id} for q in a.quotes.all()],
+        },
+        computed=lambda a: {"likes_count": a.likes_count, "comments_count": a.comments_count},
+        media=(("cover_upload_id", "cover_key"),),
+        check_publish=_article_check_publish,
+        on_publish=_article_on_publish,
+    ),
+    "blog-pillars": ContentType(
+        "blog-pillars",
+        Pillar,
+        "name",
+        ("name", "description"),
+        BlogPillarData,
+        ("slug", "name", "description", "color", "order"),
+        has_status=False,
+    ),
+    "blog-sources": ContentType(
+        "blog-sources",
+        Source,
+        "title",
+        (),
+        BlogSourceData,
+        ("title", "publisher", "url", "doi", "year"),
+        has_status=False,
     ),
     "cities": ContentType(
         "cities", City, "name", ("name",), CityData, ("name", "country", "timezone", "is_suggested"), has_status=False

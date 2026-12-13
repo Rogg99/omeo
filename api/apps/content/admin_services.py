@@ -113,8 +113,9 @@ def _set_status(kind: admin_catalog.ContentType, obj: Any, status: str) -> None:
         obj.save(update_fields=["published_at", "updated_at"])
         transaction.on_commit(invalidate_legal_documents)
         return
+    extra = kind.on_publish(obj) if status == "published" else []
     obj.status = status
-    obj.save(update_fields=["status", "updated_at"])
+    obj.save(update_fields=["status", "updated_at", *extra])
 
 
 @transaction.atomic
@@ -131,6 +132,7 @@ def transition(
     if to not in ALLOWED_TRANSITIONS.get(current, set()) and not (kind.name == "legal" and to == "published"):
         raise Conflict(detail=f"{current} → {to} not allowed")
     if to == "published":
+        kind.check_publish(obj)
         is_author = last_author(kind.name, obj.pk) == actor
         if is_author and has_permission(actor, "content.publish_own"):
             if len(comment.strip()) < 3:
@@ -163,5 +165,6 @@ def transition(
 def apply_content_publish(approval: ApprovalRequest, decider: Any) -> dict[str, Any]:
     kind = admin_catalog.get(approval.payload["type"])
     obj = get_object(kind, approval.payload["id"], for_update=True)
+    kind.check_publish(obj)
     _set_status(kind, obj, "published")
     return {"status": "published"}

@@ -11,6 +11,7 @@ import { campaignsMock } from "./campaigns/mock";
 import { contentMock } from "./content/mock";
 import type { DataSource } from "./contract";
 import { dashboardMock } from "./dashboard/mock";
+import { blogMock } from "./blog/mock";
 import { feedbackMock } from "./feedback/mock";
 import { meMock } from "./me/mock";
 import { settingsMock } from "./settings/mock";
@@ -33,6 +34,7 @@ const source: DataSource & { readonly marker: string } = {
   users: usersMock,
   content: contentMock,
   feedback: feedbackMock,
+  blog: blogMock,
   billing: billingMock,
   support: supportMock,
   campaigns: campaignsMock,

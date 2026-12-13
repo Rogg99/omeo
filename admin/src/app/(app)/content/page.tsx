@@ -27,6 +27,9 @@ const ICONS: Record<ContentType, IconName> = {
   faq: "help",
   legal: "file",
   cities: "globe",
+  "blog-articles": "note",
+  "blog-pillars": "layers",
+  "blog-sources": "link",
 };
 
 /** Les 15 types de contenus ; chacun suit brouillon → relecture → publié → archivé. */

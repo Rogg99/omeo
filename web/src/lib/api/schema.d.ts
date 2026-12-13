@@ -2367,6 +2367,42 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/admin/blog/comments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** File de modération des commentaires du blog */
+        get: operations["adminListBlogComments"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/blog/comments/{id}/moderate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Approuver (solde les signalements), masquer ou supprimer un commentaire (journalisé) */
+        post: operations["adminModerateBlogComment"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/admin/feedback": {
         parameters: {
             query?: never;
@@ -4394,7 +4430,7 @@ export interface components {
             reason: string;
         };
         /** @enum {string} */
-        ContentTypeName: "foods" | "dishes" | "recipes" | "plants" | "exercises" | "workouts" | "programs" | "challenges" | "badges" | "levels" | "point-rules" | "prevention-tips" | "faq" | "legal" | "cities";
+        ContentTypeName: "foods" | "dishes" | "recipes" | "plants" | "exercises" | "workouts" | "programs" | "challenges" | "badges" | "levels" | "point-rules" | "prevention-tips" | "faq" | "legal" | "cities" | "blog-articles" | "blog-pillars" | "blog-sources";
         AdminContentRow: {
             /** Format: uuid */
             id: string;
@@ -4411,7 +4447,7 @@ export interface components {
             /** @description Verrou optimiste (requis en PATCH) */
             version?: number;
             /** @description Corps typé selon `type` dans l'URL */
-            data: components["schemas"]["AdminFood"] | components["schemas"]["AdminDish"] | components["schemas"]["AdminRecipe"] | components["schemas"]["AdminPlant"] | components["schemas"]["AdminExercise"] | components["schemas"]["AdminWorkout"] | components["schemas"]["AdminProgram"] | components["schemas"]["AdminChallenge"] | components["schemas"]["AdminBadge"] | components["schemas"]["AdminLevel"] | components["schemas"]["AdminPointRule"] | components["schemas"]["AdminPreventionTip"] | components["schemas"]["AdminFaq"] | components["schemas"]["AdminLegal"] | components["schemas"]["AdminCity"];
+            data: components["schemas"]["AdminFood"] | components["schemas"]["AdminDish"] | components["schemas"]["AdminRecipe"] | components["schemas"]["AdminPlant"] | components["schemas"]["AdminExercise"] | components["schemas"]["AdminWorkout"] | components["schemas"]["AdminProgram"] | components["schemas"]["AdminChallenge"] | components["schemas"]["AdminBadge"] | components["schemas"]["AdminLevel"] | components["schemas"]["AdminPointRule"] | components["schemas"]["AdminPreventionTip"] | components["schemas"]["AdminFaq"] | components["schemas"]["AdminLegal"] | components["schemas"]["AdminCity"] | components["schemas"]["AdminBlogArticle"] | components["schemas"]["AdminBlogPillar"] | components["schemas"]["AdminBlogSource"];
         };
         AdminContentItem: components["schemas"]["AdminContentRow"] & {
             version: number;
@@ -4624,6 +4660,83 @@ export interface components {
             country: string;
             timezone: string;
             is_suggested?: boolean;
+        };
+        /** @description Publication refusée (400) sans source, ou sans adresse pour une langue rédigée. Sans `published_at`, parution immédiate ; une date future programme la parution. */
+        AdminBlogArticle: {
+            /** Format: uuid */
+            pillar_id: string;
+            slug: components["schemas"]["I18nText"];
+            title: components["schemas"]["I18nText"];
+            excerpt: components["schemas"]["I18nText"];
+            body: components["schemas"]["I18nText"];
+            key_points?: {
+                [key: string]: string[];
+            };
+            faq?: {
+                question: components["schemas"]["I18nText"];
+                answer: components["schemas"]["I18nText"];
+            }[];
+            seo_title?: components["schemas"]["I18nText"];
+            seo_description?: components["schemas"]["I18nText"];
+            keyword?: components["schemas"]["I18nText"];
+            cover_alt?: components["schemas"]["I18nText"];
+            /** Format: uuid */
+            cover_upload_id?: string | null;
+            author_name: string;
+            reviewed_by_name?: string;
+            source_ids?: string[];
+            quotes?: {
+                text: components["schemas"]["I18nText"];
+                author: string;
+                /** Format: uuid */
+                source_id: string;
+            }[];
+            /** Format: date-time */
+            published_at?: string | null;
+        };
+        AdminBlogPillar: {
+            slug: string;
+            name: components["schemas"]["I18nText"];
+            description: components["schemas"]["I18nText"];
+            color: string;
+            order?: number;
+        };
+        AdminBlogSource: {
+            title: string;
+            publisher: string;
+            /** Format: uri */
+            url: string;
+            doi?: string;
+            year?: number | null;
+        };
+        AdminBlogCommentRow: {
+            /** Format: uuid */
+            id: string;
+            article: {
+                /** Format: uuid */
+                id: string;
+                title: string;
+                slug: string;
+            };
+            /** Format: uuid */
+            parent_id: string | null;
+            author: {
+                /** Format: uuid */
+                id: string;
+                name: string;
+                email: string;
+            } | null;
+            body: string;
+            /** @enum {string} */
+            status: "visible" | "pending" | "hidden";
+            moderation_reason: string;
+            reports_count: number;
+            report_reasons: {
+                [key: string]: number;
+            };
+            likes_count: number;
+            /** Format: date-time */
+            created_at: string;
         };
         AdminFeedbackRow: {
             /** Format: uuid */
@@ -9249,6 +9362,81 @@ export interface operations {
             401: components["responses"]["Unauthorized"];
             403: components["responses"]["Forbidden"];
             422: components["responses"]["ValidationError"];
+        };
+    };
+    adminListBlogComments: {
+        parameters: {
+            query?: {
+                queue?: "pending" | "reported" | "hidden" | "visible";
+                q?: string;
+                page?: components["parameters"]["Page"];
+                page_size?: components["parameters"]["PageSize"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK (signalés : les plus signalés en premier ; autres files : les plus récents en premier) */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PageMeta"] & {
+                        results: components["schemas"]["AdminBlogCommentRow"][];
+                        counts: {
+                            pending: number;
+                            reported: number;
+                            hidden: number;
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+        };
+    };
+    adminModerateBlogComment: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @enum {string} */
+                    action: "approve" | "hide" | "delete";
+                    reason?: string;
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminBlogCommentRow"];
+                };
+            };
+            /** @description Supprimé */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: components["responses"]["ValidationError"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     adminListFeedback: {

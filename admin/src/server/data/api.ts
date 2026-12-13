@@ -8,6 +8,7 @@ import { campaignsApi } from "./campaigns/api";
 import { contentApi } from "./content/api";
 import type { DataSource } from "./contract";
 import { dashboardApi } from "./dashboard/api";
+import { blogApi } from "./blog/api";
 import { feedbackApi } from "./feedback/api";
 import { meApi } from "./me/api";
 import { settingsApi } from "./settings/api";
@@ -25,6 +26,7 @@ const source: DataSource = {
   users: usersApi,
   content: contentApi,
   feedback: feedbackApi,
+  blog: blogApi,
   billing: billingApi,
   support: supportApi,
   campaigns: campaignsApi,

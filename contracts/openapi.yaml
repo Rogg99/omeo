@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Omeo API
-  version: 1.4.0
+  version: 1.5.0
   summary: API unique d'Omeo (mobile, admin, site web).
   license:
     name: Propriétaire, tous droits réservés
@@ -3048,6 +3048,57 @@ paths:
         "422": { $ref: "#/components/responses/ValidationError" }
 
   # ── Avis sur les analyses
+  /admin/blog/comments:
+    get:
+      tags: [admin-feedback]
+      operationId: adminListBlogComments
+      summary: File de modération des commentaires du blog
+      x-permission: feedback.view
+      parameters:
+        - { name: queue, in: query, schema: { type: string, enum: [pending, reported, hidden, visible], default: pending } }
+        - { name: q, in: query, schema: { type: string, maxLength: 100 } }
+        - { $ref: "#/components/parameters/Page" }
+        - { $ref: "#/components/parameters/PageSize" }
+      responses:
+        "200":
+          description: "OK (signalés : les plus signalés en premier ; autres files : les plus récents en premier)"
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/PageMeta"
+                  - type: object
+                    required: [results, counts]
+                    properties:
+                      results: { type: array, items: { $ref: "#/components/schemas/AdminBlogCommentRow" } }
+                      counts: { type: object, required: [pending, reported, hidden], properties: { pending: { type: integer }, reported: { type: integer }, hidden: { type: integer } } }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+  /admin/blog/comments/{id}/moderate:
+    parameters:
+      - { $ref: "#/components/parameters/Id" }
+    post:
+      tags: [admin-feedback]
+      operationId: adminModerateBlogComment
+      summary: Approuver (solde les signalements), masquer ou supprimer un commentaire (journalisé)
+      x-permission: feedback.resolve
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [action]
+              properties:
+                action: { type: string, enum: [approve, hide, delete] }
+                reason: { type: string, maxLength: 200 }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/AdminBlogCommentRow" } } } }
+        "204": { description: Supprimé }
+        "400": { $ref: "#/components/responses/ValidationError" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
   /admin/feedback:
     get:
       tags: [admin-feedback]
@@ -5421,7 +5472,7 @@ components:
         reason: { type: string, minLength: 3, maxLength: 500 }
     ContentTypeName:
       type: string
-      enum: [foods, dishes, recipes, plants, exercises, workouts, programs, challenges, badges, levels, point-rules, prevention-tips, faq, legal, cities]
+      enum: [foods, dishes, recipes, plants, exercises, workouts, programs, challenges, badges, levels, point-rules, prevention-tips, faq, legal, cities, blog-articles, blog-pillars, blog-sources]
     AdminContentRow:
       type: object
       required: [id, type, title, status, updated_at, missing_locales]
@@ -5457,6 +5508,9 @@ components:
             - $ref: "#/components/schemas/AdminFaq"
             - $ref: "#/components/schemas/AdminLegal"
             - $ref: "#/components/schemas/AdminCity"
+            - $ref: "#/components/schemas/AdminBlogArticle"
+            - $ref: "#/components/schemas/AdminBlogPillar"
+            - $ref: "#/components/schemas/AdminBlogSource"
     AdminContentItem:
       allOf:
         - $ref: "#/components/schemas/AdminContentRow"
@@ -5654,6 +5708,61 @@ components:
         country: { type: string }
         timezone: { type: string }
         is_suggested: { type: boolean }
+    AdminBlogArticle:
+      type: object
+      required: [pillar_id, slug, title, excerpt, body, author_name]
+      description: Publication refusée (400) sans source, ou sans adresse pour une langue rédigée. Sans `published_at`, parution immédiate ; une date future programme la parution.
+      properties:
+        pillar_id: { type: string, format: uuid }
+        slug: { $ref: "#/components/schemas/I18nText" }
+        title: { $ref: "#/components/schemas/I18nText" }
+        excerpt: { $ref: "#/components/schemas/I18nText" }
+        body: { $ref: "#/components/schemas/I18nText" }
+        key_points: { type: object, additionalProperties: { type: array, maxItems: 8, items: { type: string, maxLength: 300 } } }
+        faq: { type: array, items: { type: object, required: [question, answer], properties: { question: { $ref: "#/components/schemas/I18nText" }, answer: { $ref: "#/components/schemas/I18nText" } } } }
+        seo_title: { $ref: "#/components/schemas/I18nText" }
+        seo_description: { $ref: "#/components/schemas/I18nText" }
+        keyword: { $ref: "#/components/schemas/I18nText" }
+        cover_alt: { $ref: "#/components/schemas/I18nText" }
+        cover_upload_id: { type: [string, "null"], format: uuid }
+        author_name: { type: string, maxLength: 120 }
+        reviewed_by_name: { type: string, maxLength: 120 }
+        source_ids: { type: array, items: { type: string, format: uuid } }
+        quotes: { type: array, items: { type: object, required: [text, author, source_id], properties: { text: { $ref: "#/components/schemas/I18nText" }, author: { type: string }, source_id: { type: string, format: uuid } } } }
+        published_at: { type: [string, "null"], format: date-time }
+    AdminBlogPillar:
+      type: object
+      required: [slug, name, description, color]
+      properties:
+        slug: { type: string, pattern: "^[a-z0-9]+(?:-[a-z0-9]+)*$" }
+        name: { $ref: "#/components/schemas/I18nText" }
+        description: { $ref: "#/components/schemas/I18nText" }
+        color: { type: string, pattern: "^#[0-9A-Fa-f]{6}$" }
+        order: { type: integer, minimum: 0 }
+    AdminBlogSource:
+      type: object
+      required: [title, publisher, url]
+      properties:
+        title: { type: string, maxLength: 300 }
+        publisher: { type: string, maxLength: 160 }
+        url: { type: string, format: uri }
+        doi: { type: string }
+        year: { type: [integer, "null"] }
+    AdminBlogCommentRow:
+      type: object
+      required: [id, article, parent_id, author, body, status, moderation_reason, reports_count, report_reasons, likes_count, created_at]
+      properties:
+        id: { type: string, format: uuid }
+        article: { type: object, required: [id, title, slug], properties: { id: { type: string, format: uuid }, title: { type: string }, slug: { type: string } } }
+        parent_id: { type: [string, "null"], format: uuid }
+        author: { oneOf: [{ type: object, required: [id, name, email], properties: { id: { type: string, format: uuid }, name: { type: string }, email: { type: string } } }, { type: "null" }] }
+        body: { type: string }
+        status: { type: string, enum: [visible, pending, hidden] }
+        moderation_reason: { type: string }
+        reports_count: { type: integer, minimum: 0 }
+        report_reasons: { type: object, additionalProperties: { type: integer } }
+        likes_count: { type: integer, minimum: 0 }
+        created_at: { type: string, format: date-time }
     AdminFeedbackRow:
       type: object
       required: [id, rating, status, created_at]

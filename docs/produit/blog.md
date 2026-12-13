@@ -145,7 +145,102 @@ Garde-fous :
 | `Quote` | texte, auteur, source |
 | `GenerationLog` | article, prompt (version), modèle, coût, motif de rejet |
 
-## 7. Sécurité et conformité
+## 7. Seeder initial : 15 articles
+
+Le blog ne doit pas ouvrir vide. Une commande `python manage.py seed_blog` crée les 6 piliers et 15 articles prêts à publier.
+
+- 2 à 3 articles par pilier, en FR et en EN, avec couverture, texte alternatif, FAQ, sources, citations et métadonnées SEO complètes.
+- Contenu rédigé une fois, relu, puis versionné en fixtures (`apps/blog/fixtures/seed/*.json` et images dans `seed/images/`). La commande ne dépend donc pas de l'API Claude au moment de son exécution.
+- Commande idempotente : elle repère les articles par slug et ne crée jamais de doublon. L'option `--reset` est refusée en production.
+- Dates de publication échelonnées sur les 15 dernières semaines, pour que le blog paraisse vivant et que la rotation reparte du bon pilier.
+
+| # | Pilier | Sujet |
+|---|---|---|
+| 1 | Nutrition | Protéines : combien selon ton objectif |
+| 2 | Nutrition | Décrypter une étiquette en 30 secondes |
+| 3 | Nutrition | Jeûne intermittent : ce que dit vraiment la science |
+| 4 | Cardio | Zone 2 : le cardio lent qui change tout |
+| 5 | Cardio | VFC : l'indicateur de forme méconnu |
+| 6 | Cardio | Tension artérielle : 5 habitudes qui la font baisser |
+| 7 | Sport | 10 000 pas : mythe ou repère utile ? |
+| 8 | Sport | Renforcement musculaire après 40 ans |
+| 9 | Sport | Programme débutant : 4 semaines pour s'y mettre |
+| 10 | Suivi santé | Le poids ne dit pas tout : tour de taille et composition |
+| 11 | Suivi santé | Bien lire les données de sa montre connectée |
+| 12 | Bien-être | Sommeil et prise de poids : le lien prouvé |
+| 13 | Bien-être | Stress et cortisol : comprendre pour agir |
+| 14 | Veille | Les wearables santé en 2026 : ce qui est utile, ce qui est gadget |
+| 15 | Veille | Glycémie en continu chez les non-diabétiques : intérêt ou effet de mode ? |
+
+## 8. Le blog dans l'application mobile
+
+### 8.1 Carrousel sur l'accueil
+
+En bas de l'écran d'accueil, une section « À lire » :
+
+- carrousel horizontal des 8 derniers articles (`PageView` avec `viewportFraction` ≈ 0,85 pour laisser voir la carte suivante, indicateur de pages) ;
+- chaque carte affiche la couverture, le pilier (pastille de couleur), le titre sur 2 lignes, le temps de lecture et le nombre de likes ;
+- un lien « Tout voir » ouvre l'onglet ou l'écran Blog ;
+- squelette de chargement, données en cache pour l'affichage hors ligne, section masquée s'il n'y a aucun article ;
+- articles servis dans la langue de l'app.
+
+### 8.2 Écrans
+
+- **Liste du blog** : filtres par pilier (puces), pagination infinie, tirer pour rafraîchir.
+- **Article** : rendu natif du contenu (titres, citations, encadré « À retenir », FAQ dépliable, sources cliquables), bouton like, partage (lien web de l'article), puis section commentaires.
+- **Lien profond** : `my-omeo.app/blog/...` ouvre l'article dans l'app si elle est installée.
+
+## 9. Commentaires, likes et réponses
+
+Disponibles dans l'app et sur le site. Lire est ouvert à tous ; liker et commenter demandent un compte.
+
+### 9.1 Likes
+
+- Un like par utilisateur et par article (contrainte d'unicité en base) ; un second appui retire le like.
+- Mise à jour optimiste dans l'interface, compteur dénormalisé sur `Article.likes_count` et mis à jour par transaction.
+- Likes aussi possibles sur les commentaires.
+
+### 9.2 Commentaires et réponses
+
+- Un seul niveau de réponse (comme sur Instagram ou YouTube) : une réponse à une réponse se rattache au commentaire racine et mentionne `@prénom`. Plus lisible sur mobile.
+- Tri : commentaires les plus likés puis les plus récents ; réponses dans l'ordre chronologique, repliées au-delà de 2 (« Voir les 5 réponses »).
+- L'auteur peut modifier son commentaire pendant 15 minutes (mention « modifié ») et le supprimer à tout moment. Un commentaire supprimé qui a des réponses devient « Commentaire supprimé ».
+- Texte brut uniquement, 1 000 caractères maximum, liens non cliquables pour décourager le spam.
+- Notification push à l'auteur d'un commentaire quand quelqu'un lui répond (désactivable dans les réglages).
+
+### 9.3 Modération
+
+- Limites de débit : 5 commentaires par minute et 50 par jour par utilisateur.
+- Filtre automatique (liste de mots et détection de spam) : un commentaire suspect passe au statut `en_attente` et n'est visible que de son auteur.
+- Bouton « Signaler » ; au-delà de 3 signalements, le commentaire est masqué en attendant une modération.
+- File de modération dans l'admin : approuver, masquer, supprimer, bannir des commentaires.
+- Les commentaires ne sont pas indexés en SEO (chargés côté client sur le site), pour éviter que du spam nuise au référencement. Le nombre de commentaires peut alimenter `interactionStatistic` dans le JSON-LD.
+
+### 9.4 Données
+
+| Modèle | Champs principaux |
+|---|---|
+| `ArticleLike` | user, article, created_at (unique user + article) |
+| `Comment` | article, user, parent (nul pour un commentaire racine), reply_to_user, body, status (`visible`, `en_attente`, `masque`, `supprime`), likes_count, edited_at, created_at |
+| `CommentLike` | user, comment, created_at (unique) |
+| `CommentReport` | user, comment, motif, created_at (unique) |
+
+Endpoints (contrats OpenAPI dans `contracts/`) :
+
+```
+GET    /blog/articles?pillar=&cursor=           liste paginée
+GET    /blog/articles/home                      8 derniers articles, pour le carrousel
+GET    /blog/articles/{slug}
+POST   /blog/articles/{slug}/like               ajoute ou retire le like
+GET    /blog/articles/{slug}/comments?cursor=
+POST   /blog/articles/{slug}/comments           body, parent_id facultatif
+PATCH  /blog/comments/{id}                      modification par l'auteur (15 min)
+DELETE /blog/comments/{id}
+POST   /blog/comments/{id}/like
+POST   /blog/comments/{id}/report
+```
+
+## 10. Sécurité et conformité
 
 - La clé de l'API Claude et les clés des services d'images sont stockées dans `.env`, jamais dans le dépôt.
 - Le HTML est nettoyé (sanitize) au rendu du MDX.
@@ -153,15 +248,19 @@ Garde-fous :
 - Les droits des images sont respectés : licence enregistrée et crédit affiché.
 - Avertissement médical sur chaque article. Aucune donnée d'utilisateur n'est envoyée au modèle.
 
-## 8. Plan de réalisation
+- Commentaires : suppression de compte = suppression ou anonymisation des commentaires (RGPD).
 
-1. **Socle** : modèles, API, pages `/blog` Next avec le SEO complet ; premiers articles écrits à la main.
-2. **Admin** : écran de relecture et de publication.
-3. **Bot** : `veille_scan`, `topic_pick`, `draft_generate`.
-4. **Images** : couverture, image Open Graph, IndexNow.
-5. **Boucle de suivi** : Search Console et mises à jour des articles.
+## 11. Plan de réalisation
 
-## 9. Décisions à prendre
+1. **Socle** : modèles, API, pages `/blog` Next avec le SEO complet, seeder des 15 articles.
+2. **Interactions** : likes, commentaires, réponses, signalements, limites de débit.
+3. **Mobile** : carrousel sur l'accueil, liste, écran article, commentaires, liens profonds.
+4. **Admin** : relecture et publication, file de modération.
+5. **Bot** : `veille_scan`, `topic_pick`, `draft_generate`.
+6. **Images** : couverture, image Open Graph, IndexNow.
+7. **Boucle de suivi** : Search Console et mises à jour des articles.
+
+## 12. Décisions à prendre
 
 - **Relecteur** : idéalement un profil santé pour la mention « relu par ». Gros atout pour le SEO santé.
 - **Images** : génération par IA ou banque d'images ?

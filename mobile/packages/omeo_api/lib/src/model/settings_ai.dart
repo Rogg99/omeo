@@ -24,6 +24,14 @@ class SettingsAi {
 
     this.translationModel,
 
+    this.foodscanModel,
+
+    this.openrouterApiKey,
+
+    this.openrouterApiKeySet,
+
+    this.openrouterApiKeyHint,
+
     this.promptVersion,
 
     this.systemPrompt,
@@ -41,6 +49,30 @@ class SettingsAi {
 
   @JsonKey(name: r'translation_model', required: false, includeIfNull: false)
   final String? translationModel;
+
+  /// Modèle du scan des repas ; vide : vision_model
+  @JsonKey(name: r'foodscan_model', required: false, includeIfNull: false)
+  final String? foodscanModel;
+
+  /// Clé OpenRouter, stockée chiffrée et jamais renvoyée. Absente ou vide : inchangée ; null : effacée
+  @JsonKey(name: r'openrouter_api_key', required: false, includeIfNull: false)
+  final String? openrouterApiKey;
+
+  /// Une clé OpenRouter est enregistrée
+  @JsonKey(
+    name: r'openrouter_api_key_set',
+    required: false,
+    includeIfNull: false,
+  )
+  final bool? openrouterApiKeySet;
+
+  /// 4 derniers caractères de la clé, précédés de …
+  @JsonKey(
+    name: r'openrouter_api_key_hint',
+    required: false,
+    includeIfNull: false,
+  )
+  final String? openrouterApiKeyHint;
 
   @JsonKey(name: r'prompt_version', required: false, includeIfNull: false)
   final String? promptVersion;
@@ -65,6 +97,10 @@ class SettingsAi {
           other.visionModel == visionModel &&
           other.textModel == textModel &&
           other.translationModel == translationModel &&
+          other.foodscanModel == foodscanModel &&
+          other.openrouterApiKey == openrouterApiKey &&
+          other.openrouterApiKeySet == openrouterApiKeySet &&
+          other.openrouterApiKeyHint == openrouterApiKeyHint &&
           other.promptVersion == promptVersion &&
           other.systemPrompt == systemPrompt &&
           other.lowConfidenceThreshold == lowConfidenceThreshold &&
@@ -75,6 +111,10 @@ class SettingsAi {
       visionModel.hashCode +
       textModel.hashCode +
       translationModel.hashCode +
+      foodscanModel.hashCode +
+      (openrouterApiKey == null ? 0 : openrouterApiKey.hashCode) +
+      openrouterApiKeySet.hashCode +
+      (openrouterApiKeyHint == null ? 0 : openrouterApiKeyHint.hashCode) +
       promptVersion.hashCode +
       systemPrompt.hashCode +
       lowConfidenceThreshold.hashCode +

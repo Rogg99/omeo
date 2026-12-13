@@ -30,6 +30,8 @@ class NotificationPreferencesCategories {
 
     this.prevention,
 
+    this.blogReplies,
+
     this.campaigns,
 
     this.subscription,
@@ -53,6 +55,10 @@ class NotificationPreferencesCategories {
   @JsonKey(name: r'prevention', required: false, includeIfNull: false)
   final bool? prevention;
 
+  /// Réponses à mes commentaires du blog
+  @JsonKey(name: r'blog_replies', required: false, includeIfNull: false)
+  final bool? blogReplies;
+
   /// Lié au consentement marketing
   @JsonKey(name: r'campaigns', required: false, includeIfNull: false)
   final bool? campaigns;
@@ -71,6 +77,7 @@ class NotificationPreferencesCategories {
           other.programsChallenges == programsChallenges &&
           other.rewards == rewards &&
           other.prevention == prevention &&
+          other.blogReplies == blogReplies &&
           other.campaigns == campaigns &&
           other.subscription == subscription;
 
@@ -82,6 +89,7 @@ class NotificationPreferencesCategories {
       programsChallenges.hashCode +
       rewards.hashCode +
       prevention.hashCode +
+      blogReplies.hashCode +
       campaigns.hashCode +
       subscription.hashCode;
 

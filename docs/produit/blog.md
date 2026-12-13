@@ -181,17 +181,17 @@ Le blog ne doit pas ouvrir vide. Une commande `python manage.py seed_blog` crée
 
 En bas de l'écran d'accueil, une section « À lire » :
 
-- carrousel horizontal des 8 derniers articles (`PageView` avec `viewportFraction` ≈ 0,85 pour laisser voir la carte suivante, indicateur de pages) ;
-- chaque carte affiche la couverture, le pilier (pastille de couleur), le titre sur 2 lignes, le temps de lecture et le nombre de likes ;
+- liste horizontale des 8 derniers articles (cartes de 248 px : la suivante reste visible) ;
+- chaque carte affiche la couverture (ou l'aplat du pilier), le pilier, le titre sur 3 lignes et le temps de lecture ;
 - un lien « Tout voir » ouvre l'onglet ou l'écran Blog ;
-- squelette de chargement, données en cache pour l'affichage hors ligne, section masquée s'il n'y a aucun article ;
+- squelette de chargement ; section masquée s'il n'y a aucun article ou si le blog ne répond pas (l'accueil n'en dépend pas) ; tirer pour rafraîchir recharge aussi le carrousel ;
 - articles servis dans la langue de l'app.
 
 ### 8.2 Écrans
 
 - **Liste du blog** : filtres par pilier (puces), pagination infinie, tirer pour rafraîchir.
 - **Article** : rendu natif du contenu (titres, citations, encadré « À retenir », FAQ dépliable, sources cliquables), bouton like, partage (lien web de l'article), puis section commentaires.
-- **Lien profond** : `my-omeo.app/blog/...` ouvre l'article dans l'app si elle est installée.
+- **Liens** : `omeo://blog/{slug}?comment={id}` (notification de réponse) ouvre l'article et fait défiler jusqu'aux commentaires. Sur Android, `https://my-omeo.app/{langue}/blog/...` ouvre l'app si elle est installée (App Links) : le site publie `/.well-known/assetlinks.json` à partir de `ANDROID_CERT_SHA256` (empreintes du certificat Play App Signing). Reste à faire pour iOS : Associated Domains (entitlement et `apple-app-site-association`), qui demandent l'identifiant d'équipe Apple.
 
 ## 9. Commentaires, likes et réponses
 

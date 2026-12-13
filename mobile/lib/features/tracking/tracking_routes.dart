@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:omeo/app/navigation/app_shell.dart';
 import 'package:omeo/app/navigation/feature_routes.dart';
 import 'package:omeo/features/activity/activity_paths.dart';
+import 'package:omeo/features/blog/blog_paths.dart';
 import 'package:omeo/features/content/content_paths.dart';
 import 'package:omeo/features/gamification/gamification_paths.dart';
 import 'package:omeo/features/meals/meals_paths.dart';
@@ -66,6 +67,9 @@ FeatureRoutes trackingRoutes(Ref ref) => FeatureRoutes(
               ),
               openRewards: () =>
                   unawaited(context.push(GamificationPaths.rewards)),
+              openArticle: (a) =>
+                  unawaited(context.push(BlogPaths.articleOf(a.slug))),
+              openBlog: () => unawaited(context.push(BlogPaths.list)),
             ),
           ),
         ),

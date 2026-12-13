@@ -19,6 +19,7 @@ Name | Type | Description | Notes
 **legalVersions** | **Map&lt;String, int&gt;** |  | 
 **supportEmail** | **String** |  | [optional] 
 **storeUrls** | [**AppConfigStoreUrls**](AppConfigStoreUrls.md) |  | [optional] 
+**storeVisible** | [**AppConfigStoreVisible**](AppConfigStoreVisible.md) |  | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **priceCents** | **int** |  | [optional] 
 **interval** | **String** |  | [optional] 
 **isFeatured** | **bool** |  | [optional] 
+**isPublic** | **bool** | Affichée dans le catalogue public (site, app). | [optional] 
 **storeProductIds** | [**PlanCatalogPlansInnerStoreProductIds**](PlanCatalogPlansInnerStoreProductIds.md) |  | [optional] 
 **webPriceId** | **String** |  | [optional] 
 **active** | **bool** |  | [optional] 

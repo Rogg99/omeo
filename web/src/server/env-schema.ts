@@ -44,6 +44,18 @@ const schema = z
     APPLE_KEY_ID: optional,
     APPLE_PRIVATE_KEY: optional,
     ANDROID_PACKAGE: z.string().default("com.steps.app.omeo"),
+    // Empreintes SHA-256 du certificat de signature (Play App Signing, puis clé d'envoi), séparées par des virgules :
+    // publiées dans /.well-known/assetlinks.json pour que les liens du blog s'ouvrent dans l'app.
+    ANDROID_CERT_SHA256: z
+      .string()
+      .default("")
+      .transform((v) =>
+        v
+          .split(",")
+          .map((f) => f.trim().toUpperCase())
+          .filter(Boolean),
+      )
+      .pipe(z.array(z.string().regex(/^([0-9A-F]{2}:){31}[0-9A-F]{2}$/))),
     ANALYTICS_PROVIDER: z.enum(["none", "plausible", "umami"]).default("none"),
     ANALYTICS_SCRIPT_URL: optional.pipe(z.url().optional()),
     ANALYTICS_EVENT_URL: optional.pipe(z.url().optional()),

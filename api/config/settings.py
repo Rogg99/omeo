@@ -316,6 +316,10 @@ CELERY_BEAT_SCHEDULE = {
     "export-expiry": {"task": "apps.support.tasks.expire_exports", "schedule": crontab(minute=50)},
     "approval-expiry": {"task": "apps.core.tasks.expire_approvals", "schedule": crontab(hour=0, minute=15)},
     "idempotency-purge": {"task": "apps.core.tasks.purge_idempotency_records", "schedule": crontab(hour=3, minute=30)},
+    "blog-veille": {"task": "apps.blog.tasks.veille_scan", "schedule": crontab(day_of_week=1, hour=6, minute=0)},
+    "blog-topic": {"task": "apps.blog.tasks.topic_pick", "schedule": crontab(day_of_week=1, hour=8, minute=0)},
+    "blog-draft": {"task": "apps.blog.tasks.draft_generate", "schedule": crontab(day_of_week=1, hour=9, minute=0)},
+    "blog-publish": {"task": "apps.blog.tasks.publish", "schedule": crontab(day_of_week=2, hour=7, minute=0)},
 }
 
 # ───────────────────────── IA ─────────────────────────

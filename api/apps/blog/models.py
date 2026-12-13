@@ -36,6 +36,11 @@ class Source(BaseModel):
     url = models.URLField(max_length=500, unique=True)
     doi = models.CharField(max_length=120, blank=True)
     year = models.PositiveSmallIntegerField(null=True, blank=True)
+    # Veille du bot : résumé, pertinence (0 à 1), rubrique pressentie, date de découverte
+    summary = models.TextField(blank=True)
+    score = models.FloatField(default=0)
+    pillar = models.ForeignKey("Pillar", on_delete=models.SET_NULL, null=True, blank=True, related_name="+")
+    found_at = models.DateTimeField(null=True, blank=True, db_index=True)
 
     def __str__(self) -> str:
         return self.title
@@ -167,3 +172,47 @@ class CommentReport(BaseModel):
         constraints: ClassVar[list[models.BaseConstraint]] = [
             models.UniqueConstraint(fields=["user", "comment"], name="blog_comment_report_uniq"),
         ]
+
+
+class TopicStatus(models.TextChoices):
+    IDEA = "idea"  # réserve d'idées (bot ou équipe)
+    DRAFTING = "drafting"  # choisi pour la semaine, rédaction à venir
+    REVIEW = "review"  # brouillon écrit, à relire dans l'admin
+    PUBLISHED = "published"
+    REJECTED = "rejected"
+
+
+class Topic(BaseModel):
+    """Sujet d'article : choisi par le bot (rotation des rubriques, veille) ou ajouté par l'équipe."""
+
+    title = models.CharField(max_length=200)
+    keyword = models.CharField(max_length=120, blank=True)
+    pillar = models.ForeignKey(Pillar, on_delete=models.PROTECT, related_name="topics")
+    status = models.CharField(max_length=10, choices=TopicStatus.choices, default=TopicStatus.IDEA)
+    sources = models.ManyToManyField(Source, blank=True, related_name="topics")
+    article = models.OneToOneField(Article, on_delete=models.SET_NULL, null=True, blank=True, related_name="topic")
+    attempts = models.PositiveSmallIntegerField(default=0)
+    rejection_reason = models.CharField(max_length=300, blank=True)
+
+    class Meta:
+        indexes: ClassVar[list[models.Index]] = [
+            models.Index(fields=["status", "created_at"], name="blog_topic_status")
+        ]
+
+    def __str__(self) -> str:
+        return self.title
+
+
+class GenerationLog(BaseModel):
+    """Trace de chaque génération : modèle, version du prompt, coût, motif d'échec (pour améliorer les prompts)."""
+
+    topic = models.ForeignKey(Topic, on_delete=models.CASCADE, related_name="generations")
+    article = models.ForeignKey(Article, on_delete=models.SET_NULL, null=True, blank=True, related_name="generations")
+    step = models.CharField(max_length=20)  # draft, translate
+    model = models.CharField(max_length=120, blank=True)
+    prompt_version = models.CharField(max_length=20)
+    ok = models.BooleanField(default=False)
+    error = models.CharField(max_length=500, blank=True)
+    tokens_in = models.PositiveIntegerField(default=0)
+    tokens_out = models.PositiveIntegerField(default=0)
+    cost_usd_micros = models.PositiveBigIntegerField(null=True, blank=True)

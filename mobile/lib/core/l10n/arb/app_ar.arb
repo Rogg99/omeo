@@ -7,6 +7,7 @@
   "commonActionDelete": "حذف",
   "commonActionRetry": "إعادة المحاولة",
   "commonActionClose": "إغلاق",
+  "commonActionView": "عرض",
   "commonActionConfirm": "تأكيد",
   "commonStateLoading": "جارٍ التحميل…",
   "commonStateOffline": "لا يوجد اتصال. ستُرسَل بياناتك عند عودة الشبكة.",

@@ -14,6 +14,8 @@
   "@commonActionRetry": {},
   "commonActionClose": "Fermer",
   "@commonActionClose": {},
+  "commonActionView": "Voir",
+  "@commonActionView": {},
   "commonActionConfirm": "Confirmer",
   "@commonActionConfirm": {},
   "commonStateLoading": "Chargement…",

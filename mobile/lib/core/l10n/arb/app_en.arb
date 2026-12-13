@@ -7,6 +7,7 @@
   "commonActionDelete": "Delete",
   "commonActionRetry": "Retry",
   "commonActionClose": "Close",
+  "commonActionView": "View",
   "commonActionConfirm": "Confirm",
   "commonStateLoading": "Loading…",
   "commonStateOffline": "No connection. Your data will be sent when you're back online.",

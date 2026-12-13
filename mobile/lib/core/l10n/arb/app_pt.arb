@@ -7,6 +7,7 @@
   "commonActionDelete": "Excluir",
   "commonActionRetry": "Tentar de novo",
   "commonActionClose": "Fechar",
+  "commonActionView": "Ver",
   "commonActionConfirm": "Confirmar",
   "commonStateLoading": "Carregando…",
   "commonStateOffline": "Sem conexão. Seus dados serão enviados quando a rede voltar.",

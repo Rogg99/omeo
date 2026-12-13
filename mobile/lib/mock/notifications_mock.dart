@@ -81,6 +81,17 @@ final class NotificationsMockRepository implements NotificationsRepository {
     _backend.state[_prefsKey] = stored;
     return stored;
   });
+
+  // Démo : pas de Firebase, les jetons ne vont nulle part.
+  @override
+  Future<void> registerDevice({
+    required String token,
+    required RegisterPushDeviceRequestPlatformEnum platform,
+    String? appVersion,
+  }) async {}
+
+  @override
+  Future<void> unregisterDevice(String token) async {}
 }
 
 /// Dépôt simulé du module notifications.

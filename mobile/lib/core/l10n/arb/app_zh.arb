@@ -7,6 +7,7 @@
   "commonActionDelete": "删除",
   "commonActionRetry": "重试",
   "commonActionClose": "关闭",
+  "commonActionView": "查看",
   "commonActionConfirm": "确认",
   "commonStateLoading": "加载中…",
   "commonStateOffline": "无网络连接。恢复联网后会自动发送你的数据。",

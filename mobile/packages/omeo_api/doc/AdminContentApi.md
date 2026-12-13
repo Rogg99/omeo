@@ -9,10 +9,13 @@ All URIs are relative to *http://api.localhost/api/v1*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**adminBlogTopicAction**](AdminContentApi.md#adminblogtopicaction) | **POST** /admin/blog/topics/{id}/action | Écarter une idée, la remettre en idée, marquer une mise à jour comme faite, ou la supprimer (journalisé)
+[**adminCreateBlogTopic**](AdminContentApi.md#admincreateblogtopic) | **POST** /admin/blog/topics | Ajouter une idée de sujet (journalisé)
 [**adminCreateContent**](AdminContentApi.md#admincreatecontent) | **POST** /admin/content/{type} | Crée un contenu en brouillon
 [**adminCreateMediaUpload**](AdminContentApi.md#admincreatemediaupload) | **POST** /admin/media | URL présignée pour image, vidéo (transcodée en HLS par une tâche) ou sous-titres VTT
 [**adminDeleteContent**](AdminContentApi.md#admindeletecontent) | **DELETE** /admin/content/{type}/{id} | Supprime un brouillon jamais publié (sinon archiver)
 [**adminGetContent**](AdminContentApi.md#admingetcontent) | **GET** /admin/content/{type}/{id} | Détail d&#39;un contenu
+[**adminListBlogTopics**](AdminContentApi.md#adminlistblogtopics) | **GET** /admin/blog/topics | Idées de sujets du bot, suggestions de mise à jour (Search Console) et sujets en cours
 [**adminListContent**](AdminContentApi.md#adminlistcontent) | **GET** /admin/content/{type} | Liste des contenus d&#39;un type
 [**adminListRevisions**](AdminContentApi.md#adminlistrevisions) | **GET** /admin/content/{type}/{id}/revisions | Historique des versions d&#39;un contenu
 [**adminMachineTranslate**](AdminContentApi.md#adminmachinetranslate) | **POST** /admin/content/{type}/{id}/translate | Propose une traduction IA des champs manquants (à relire, non publiée)
@@ -20,6 +23,90 @@ Method | HTTP request | Description
 [**adminTranslationCoverage**](AdminContentApi.md#admintranslationcoverage) | **GET** /admin/translations | Couverture des traductions par type de contenu et langue
 [**adminUpdateContent**](AdminContentApi.md#adminupdatecontent) | **PATCH** /admin/content/{type}/{id} | Modifie (verrou optimiste via &#x60;version&#x60;)
 
+
+# **adminBlogTopicAction**
+> AdminBlogTopic adminBlogTopicAction(id, adminBlogTopicActionRequest)
+
+Écarter une idée, la remettre en idée, marquer une mise à jour comme faite, ou la supprimer (journalisé)
+
+### Example
+```dart
+import 'package:omeo_api/api.dart';
+
+final api = OmeoApi().getAdminContentApi();
+final String id = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | 
+final AdminBlogTopicActionRequest adminBlogTopicActionRequest = ; // AdminBlogTopicActionRequest | 
+
+try {
+    final response = api.adminBlogTopicAction(id, adminBlogTopicActionRequest);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling AdminContentApi->adminBlogTopicAction: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+ **adminBlogTopicActionRequest** | [**AdminBlogTopicActionRequest**](AdminBlogTopicActionRequest.md)|  | 
+
+### Return type
+
+[**AdminBlogTopic**](AdminBlogTopic.md)
+
+### Authorization
+
+[bearer](../README.md#bearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json, application/problem+json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **adminCreateBlogTopic**
+> AdminBlogTopic adminCreateBlogTopic(adminCreateBlogTopicRequest)
+
+Ajouter une idée de sujet (journalisé)
+
+### Example
+```dart
+import 'package:omeo_api/api.dart';
+
+final api = OmeoApi().getAdminContentApi();
+final AdminCreateBlogTopicRequest adminCreateBlogTopicRequest = ; // AdminCreateBlogTopicRequest | 
+
+try {
+    final response = api.adminCreateBlogTopic(adminCreateBlogTopicRequest);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling AdminContentApi->adminCreateBlogTopic: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **adminCreateBlogTopicRequest** | [**AdminCreateBlogTopicRequest**](AdminCreateBlogTopicRequest.md)|  | 
+
+### Return type
+
+[**AdminBlogTopic**](AdminBlogTopic.md)
+
+### Authorization
+
+[bearer](../README.md#bearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json, application/problem+json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **adminCreateContent**
 > AdminContentItem adminCreateContent(type, adminContentPayload)
@@ -178,6 +265,53 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**AdminContentItem**](AdminContentItem.md)
+
+### Authorization
+
+[bearer](../README.md#bearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json, application/problem+json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **adminListBlogTopics**
+> AdminListBlogTopics200Response adminListBlogTopics(view, q, page, pageSize)
+
+Idées de sujets du bot, suggestions de mise à jour (Search Console) et sujets en cours
+
+### Example
+```dart
+import 'package:omeo_api/api.dart';
+
+final api = OmeoApi().getAdminContentApi();
+final String view = view_example; // String | 
+final String q = q_example; // String | 
+final int page = 56; // int | 
+final int pageSize = 56; // int | 
+
+try {
+    final response = api.adminListBlogTopics(view, q, page, pageSize);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling AdminContentApi->adminListBlogTopics: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **view** | **String**|  | [optional] [default to 'ideas']
+ **q** | **String**|  | [optional] 
+ **page** | **int**|  | [optional] [default to 1]
+ **pageSize** | **int**|  | [optional] [default to 25]
+
+### Return type
+
+[**AdminListBlogTopics200Response**](AdminListBlogTopics200Response.md)
 
 ### Authorization
 

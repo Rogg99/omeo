@@ -25,6 +25,10 @@ doc/AdminBlogCommentRowArticle.md
 doc/AdminBlogCommentRowAuthor.md
 doc/AdminBlogPillar.md
 doc/AdminBlogSource.md
+doc/AdminBlogTopic.md
+doc/AdminBlogTopicActionRequest.md
+doc/AdminBlogTopicArticle.md
+doc/AdminBlogTopicPillar.md
 doc/AdminCampaignsApi.md
 doc/AdminChallenge.md
 doc/AdminCity.md
@@ -33,6 +37,7 @@ doc/AdminContentItem.md
 doc/AdminContentPayload.md
 doc/AdminContentPayloadData.md
 doc/AdminContentRow.md
+doc/AdminCreateBlogTopicRequest.md
 doc/AdminCreateMediaUploadRequest.md
 doc/AdminDashboard.md
 doc/AdminDashboardActiveUsers.md
@@ -59,6 +64,8 @@ doc/AdminListApprovals200Response.md
 doc/AdminListAudit200Response.md
 doc/AdminListBlogComments200Response.md
 doc/AdminListBlogComments200ResponseAllOfCounts.md
+doc/AdminListBlogTopics200Response.md
+doc/AdminListBlogTopics200ResponseAllOfCounts.md
 doc/AdminListCampaigns200Response.md
 doc/AdminListContent200Response.md
 doc/AdminListFeedback200Response.md
@@ -430,12 +437,17 @@ lib/src/model/admin_blog_comment_row_article.dart
 lib/src/model/admin_blog_comment_row_author.dart
 lib/src/model/admin_blog_pillar.dart
 lib/src/model/admin_blog_source.dart
+lib/src/model/admin_blog_topic.dart
+lib/src/model/admin_blog_topic_action_request.dart
+lib/src/model/admin_blog_topic_article.dart
+lib/src/model/admin_blog_topic_pillar.dart
 lib/src/model/admin_challenge.dart
 lib/src/model/admin_city.dart
 lib/src/model/admin_content_item.dart
 lib/src/model/admin_content_payload.dart
 lib/src/model/admin_content_payload_data.dart
 lib/src/model/admin_content_row.dart
+lib/src/model/admin_create_blog_topic_request.dart
 lib/src/model/admin_create_media_upload_request.dart
 lib/src/model/admin_dashboard.dart
 lib/src/model/admin_dashboard_active_users.dart
@@ -460,6 +472,8 @@ lib/src/model/admin_list_approvals200_response.dart
 lib/src/model/admin_list_audit200_response.dart
 lib/src/model/admin_list_blog_comments200_response.dart
 lib/src/model/admin_list_blog_comments200_response_all_of_counts.dart
+lib/src/model/admin_list_blog_topics200_response.dart
+lib/src/model/admin_list_blog_topics200_response_all_of_counts.dart
 lib/src/model/admin_list_campaigns200_response.dart
 lib/src/model/admin_list_content200_response.dart
 lib/src/model/admin_list_feedback200_response.dart
@@ -780,6 +794,10 @@ test/admin_blog_comment_row_author_test.dart
 test/admin_blog_comment_row_test.dart
 test/admin_blog_pillar_test.dart
 test/admin_blog_source_test.dart
+test/admin_blog_topic_action_request_test.dart
+test/admin_blog_topic_article_test.dart
+test/admin_blog_topic_pillar_test.dart
+test/admin_blog_topic_test.dart
 test/admin_campaigns_api_test.dart
 test/admin_challenge_test.dart
 test/admin_city_test.dart
@@ -788,6 +806,7 @@ test/admin_content_item_test.dart
 test/admin_content_payload_data_test.dart
 test/admin_content_payload_test.dart
 test/admin_content_row_test.dart
+test/admin_create_blog_topic_request_test.dart
 test/admin_create_media_upload_request_test.dart
 test/admin_dashboard_active_users_test.dart
 test/admin_dashboard_api_test.dart
@@ -814,6 +833,8 @@ test/admin_list_approvals200_response_test.dart
 test/admin_list_audit200_response_test.dart
 test/admin_list_blog_comments200_response_all_of_counts_test.dart
 test/admin_list_blog_comments200_response_test.dart
+test/admin_list_blog_topics200_response_all_of_counts_test.dart
+test/admin_list_blog_topics200_response_test.dart
 test/admin_list_campaigns200_response_test.dart
 test/admin_list_content200_response_test.dart
 test/admin_list_feedback200_response_test.dart

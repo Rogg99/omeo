@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import ClassVar
 
+from django.conf import settings
 from django.db import models
 from django.db.models.fields.json import KT
 
@@ -65,6 +66,9 @@ class Article(BaseModel):
     sources = models.ManyToManyField(Source, blank=True, related_name="articles")
     status = models.CharField(max_length=10, choices=ContentStatus.choices, default=ContentStatus.DRAFT)
     published_at = models.DateTimeField(null=True, blank=True)
+    # Compteurs dénormalisés, tenus à jour dans la transaction de chaque écriture (services.py)
+    likes_count = models.PositiveIntegerField(default=0)
+    comments_count = models.PositiveIntegerField(default=0)  # commentaires et réponses visibles
 
     class Meta:
         indexes: ClassVar[list[models.Index]] = [
@@ -91,3 +95,75 @@ class Quote(BaseModel):
 
     class Meta:
         ordering: ClassVar[list[str]] = ["order"]
+
+
+class ArticleLike(BaseModel):
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="+")
+    article = models.ForeignKey(Article, on_delete=models.CASCADE, related_name="likes")
+
+    class Meta:
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(fields=["user", "article"], name="blog_article_like_uniq"),
+        ]
+
+
+class CommentStatus(models.TextChoices):
+    VISIBLE = "visible"
+    PENDING = "pending"  # filtre automatique : visible de son auteur seulement, en attente de modération
+    HIDDEN = "hidden"  # masqué (signalements ou modération)
+    DELETED = "deleted"  # supprimé par son auteur ou avec son compte, gardé pour ne pas casser le fil
+
+
+class Comment(BaseModel):
+    """
+    Commentaire ou réponse (un seul niveau : `parent` est toujours un commentaire racine). `reply_to` est la
+    personne mentionnée quand on répond à une réponse. `user` devient nul quand le compte est supprimé.
+    """
+
+    article = models.ForeignKey(Article, on_delete=models.CASCADE, related_name="comments")
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, on_delete=models.SET_NULL, related_name="+")
+    parent = models.ForeignKey("self", null=True, blank=True, on_delete=models.CASCADE, related_name="replies")
+    reply_to = models.ForeignKey(
+        settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name="+"
+    )
+    body = models.TextField(max_length=1000)
+    status = models.CharField(max_length=8, choices=CommentStatus.choices, default=CommentStatus.VISIBLE)
+    moderation_reason = models.CharField(max_length=40, blank=True)
+    likes_count = models.PositiveIntegerField(default=0)
+    replies_count = models.PositiveIntegerField(default=0)  # réponses visibles
+    reports_count = models.PositiveIntegerField(default=0)
+    edited_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        indexes: ClassVar[list[models.Index]] = [
+            models.Index(fields=["article", "parent", "-created_at"], name="blog_comment_thread"),
+            models.Index(fields=["status", "-created_at"], name="blog_comment_moderation"),
+        ]
+
+
+class CommentLike(BaseModel):
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="+")
+    comment = models.ForeignKey(Comment, on_delete=models.CASCADE, related_name="likes")
+
+    class Meta:
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(fields=["user", "comment"], name="blog_comment_like_uniq"),
+        ]
+
+
+class ReportReason(models.TextChoices):
+    SPAM = "spam"
+    ABUSE = "abuse"  # insulte, harcèlement
+    MISINFORMATION = "misinformation"  # conseil de santé dangereux
+    OTHER = "other"
+
+
+class CommentReport(BaseModel):
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="+")
+    comment = models.ForeignKey(Comment, on_delete=models.CASCADE, related_name="reports")
+    reason = models.CharField(max_length=16, choices=ReportReason.choices)
+
+    class Meta:
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(fields=["user", "comment"], name="blog_comment_report_uniq"),
+        ]

@@ -35,6 +35,7 @@ DEFAULT_CATEGORIES: dict[str, bool] = {
     "programs_challenges": True,
     "rewards": True,
     "prevention": True,
+    "blog_replies": True,
     "campaigns": False,
 }
 DEFAULT_MEAL_TIMES: dict[str, str] = {"breakfast": "08:00", "lunch": "12:30", "dinner": "19:30"}
@@ -73,6 +74,7 @@ class Category(models.TextChoices):
     SUBSCRIPTION = "subscription"
     CAMPAIGN = "campaign"
     SUPPORT = "support"
+    BLOG_REPLY = "blog_reply"
 
 
 class Notification(BaseModel):

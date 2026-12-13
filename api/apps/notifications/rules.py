@@ -18,6 +18,7 @@ PREFERENCE_KEY: Final[dict[str, str | None]] = {
     "campaign": "campaigns",
     "subscription": None,
     "support": None,
+    "blog_reply": "blog_replies",
 }
 CAP_EXEMPT: Final = frozenset({"subscription", "support"})
 REMINDER_WINDOW: Final = timedelta(minutes=15)

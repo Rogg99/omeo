@@ -97,3 +97,28 @@ class UserThrottle(SimpleRateThrottle):
         if not request.user or not request.user.is_authenticated:
             return None
         return self.cache_format % {"scope": self.scope, "ident": request.user.pk}
+
+
+class _PerUserThrottle(SimpleRateThrottle):
+    """Par utilisateur connecté, sur une action précise (anonymes ignorés : l'authentification les refuse)."""
+
+    def get_cache_key(self, request: Request, view: APIView) -> str | None:
+        if not request.user or not request.user.is_authenticated:
+            return None
+        return self.cache_format % {"scope": self.scope, "ident": request.user.pk}
+
+
+class BlogCommentThrottle(_PerUserThrottle):
+    """Commentaires du blog : 5 par minute."""
+
+    scope = "blog_comment"
+
+
+class BlogCommentDailyThrottle(_PerUserThrottle):
+    """Commentaires du blog : 50 par jour."""
+
+    scope = "blog_comment_day"
+
+
+class BlogReportThrottle(_PerUserThrottle):
+    scope = "blog_report"

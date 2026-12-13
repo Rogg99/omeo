@@ -1,6 +1,7 @@
 import type { Locale } from "@/i18n/routing";
 
 import type { BlogArticle, BlogArticleSummary, BlogPillar, BlogSitemapEntry } from "../../types";
+import { articleCommentsCount, articleLikesCount, seedSocial } from "./blog-social";
 
 /**
  * Blog simulé (DATA_SOURCE=mock) : trois articles courts en français et en anglais, mêmes formes et même
@@ -126,6 +127,8 @@ function summary(a: ArticleFixture, locale: Locale): BlogArticleSummary {
     reading_minutes: 4,
     published_at: date(a.daysAgo),
     updated_at: date(a.daysAgo),
+    likes_count: articleLikesCount(a.id),
+    comments_count: articleCommentsCount(a.id),
   };
 }
 
@@ -160,10 +163,18 @@ export function mockArticle(locale: Locale, slug: string): BlogArticle | undefin
     seo: { title: a.title[l], description: a.excerpt[l], keyword: a.keyword[l] },
     author_name: "Omeo",
     reviewed_by_name: null,
+    liked: false,
     related: ARTICLES.filter((x) => x.id !== a.id && x.pillar === a.pillar).map((x) => summary(x, locale)),
   };
+}
+
+/** Identifiant d'un article par son adresse (fr ou en). */
+export function mockArticleId(slug: string): string | undefined {
+  return ARTICLES.find((x) => x.slug.fr === slug || x.slug.en === slug)?.id;
 }
 
 export function mockSitemap(): BlogSitemapEntry[] {
   return ARTICLES.map((a) => ({ pillar: a.pillar, slugs: { ...a.slug }, updated_at: date(a.daysAgo) }));
 }
+
+seedSocial(ARTICLES[0]!.id);

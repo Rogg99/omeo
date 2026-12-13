@@ -42,6 +42,10 @@ export type BlogArticleSummary = Schemas["BlogArticleSummary"];
 export type BlogArticle = Schemas["BlogArticle"];
 /** Page d'articles (le contrat combine CursorPage et la liste typée). */
 export type BlogArticlesPage = Omit<Json<operations["listBlogArticles"]["responses"][200]>, "results"> & { results: BlogArticleSummary[] };
+export type BlogComment = Schemas["BlogComment"];
+export type BlogLikeState = Schemas["BlogLikeState"];
+export type BlogCommentsPage = Omit<Json<operations["listBlogComments"]["responses"][200]>, "results"> & { results: BlogComment[] };
+export type BlogReportReason = NonNullable<operations["reportBlogComment"]["requestBody"]>["content"]["application/json"]["reason"];
 export type BlogSitemapEntry = Json<operations["getBlogSitemap"]["responses"][200]>[number];
 /** Liens et visibilité des stores (réglages publics de l'admin). */
 export type StoreSettings = Pick<Schemas["AppConfig"], "store_urls" | "store_visible">;
@@ -100,6 +104,22 @@ export interface AuthRepository {
   logout(ctx: AuthedContext): Promise<Result<null>>;
 }
 
+/**
+ * Likes et commentaires du blog : jamais mis en cache. Les lectures acceptent un lecteur anonyme
+ * (contexte sans jeton) ou connecté (`liked`, `is_mine`, ses commentaires en attente).
+ */
+export interface BlogSocialRepository {
+  viewer(slug: string, ctx: AuthedContext): Promise<Result<BlogLikeState>>;
+  comments(slug: string, cursor: string | undefined, ctx: RequestContext | AuthedContext): Promise<Result<BlogCommentsPage>>;
+  replies(id: string, ctx: RequestContext | AuthedContext): Promise<Result<BlogComment[]>>;
+  likeArticle(slug: string, liked: boolean, ctx: AuthedContext): Promise<Result<BlogLikeState>>;
+  likeComment(id: string, liked: boolean, ctx: AuthedContext): Promise<Result<BlogLikeState>>;
+  createComment(slug: string, input: { body: string; parent_id?: string | null }, ctx: AuthedContext): Promise<Result<BlogComment>>;
+  editComment(id: string, body: string, ctx: AuthedContext): Promise<Result<BlogComment>>;
+  deleteComment(id: string, ctx: AuthedContext): Promise<Result<null>>;
+  reportComment(id: string, reason: BlogReportReason, ctx: AuthedContext): Promise<Result<null>>;
+}
+
 export interface BillingRepository {
   subscription(ctx: AuthedContext): Promise<Result<SubscriptionState>>;
   payments(cursor: string | undefined, ctx: AuthedContext): Promise<Result<PaymentsPage>>;
@@ -145,6 +165,7 @@ export type DemoCheckout = {
 export interface DataSource {
   content: ContentRepository;
   blog: BlogRepository;
+  blogSocial: BlogSocialRepository;
   referral: ReferralRepository;
   support: SupportRepository;
   accountDeletion: AccountDeletionRepository;

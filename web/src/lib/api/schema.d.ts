@@ -1594,6 +1594,132 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/blog/articles/{slug}/like": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        /** Aimer un article (idempotent) */
+        put: operations["likeBlogArticle"];
+        post?: never;
+        /** Retirer son like (idempotent) */
+        delete: operations["unlikeBlogArticle"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/blog/articles/{slug}/comments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        /**
+         * Commentaires racines (du plus récent au plus ancien), avec leurs 2 premières réponses
+         * @description Public. Connecté, `liked` et `is_mine` sont renseignés et le lecteur voit aussi ses commentaires en attente.
+         */
+        get: operations["listBlogComments"];
+        put?: never;
+        /**
+         * Commenter, ou répondre (`parent_id`)
+         * @description Email vérifié requis. 5 par minute et 50 par jour. Répondre à une réponse rattache au commentaire racine et
+         *     mentionne son auteur (`reply_to_name`). Un texte suspect (lien, mot interdit, spam) est créé `pending` :
+         *     visible de son auteur seulement. L'auteur du commentaire visé reçoit une notification `blog_reply`.
+         */
+        post: operations["createBlogComment"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/blog/comments/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Supprimer son commentaire (une racine qui a des réponses devient « Commentaire supprimé ») */
+        delete: operations["deleteBlogComment"];
+        options?: never;
+        head?: never;
+        /** Modifier son commentaire (15 minutes après sa création) */
+        patch: operations["updateBlogComment"];
+        trace?: never;
+    };
+    "/blog/comments/{id}/replies": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        /** Toutes les réponses d'un commentaire racine (ordre chronologique, 200 au plus) */
+        get: operations["listBlogCommentReplies"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/blog/comments/{id}/like": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        get?: never;
+        /** Aimer un commentaire (idempotent) */
+        put: operations["likeBlogComment"];
+        post?: never;
+        /** Retirer son like d'un commentaire (idempotent) */
+        delete: operations["unlikeBlogComment"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/blog/comments/{id}/report": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Signaler un commentaire (masqué au 3e signalement, en attente de modération) */
+        post: operations["reportBlogComment"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/blog/sitemap": {
         parameters: {
             query?: never;
@@ -2796,6 +2922,9 @@ export interface components {
             published_at: string;
             /** Format: date-time */
             updated_at: string;
+            likes_count: number;
+            /** @description Commentaires et réponses visibles */
+            comments_count: number;
         };
         BlogArticle: components["schemas"]["BlogArticleSummary"] & {
             /** @description Langues rédigées (les autres sont servies par repli) */
@@ -2830,6 +2959,47 @@ export interface components {
             author_name: string;
             reviewed_by_name: string | null;
             related: components["schemas"]["BlogArticleSummary"][];
+            /** @description Le lecteur connecté aime l'article (false si anonyme) */
+            liked: boolean;
+        };
+        BlogLikeState: {
+            liked: boolean;
+            likes_count: number;
+        };
+        /** @description Prénom et initiale du nom, jamais l'identifiant du compte */
+        BlogCommentAuthor: {
+            /** @example Awa D. */
+            name: string;
+            /** @example AD */
+            initials: string;
+        };
+        BlogComment: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            parent_id: string | null;
+            /** @description null si supprimé */
+            author: components["schemas"]["BlogCommentAuthor"] | null;
+            /** @description Texte brut ; vide si supprimé */
+            body: string;
+            /**
+             * @description `pending` : visible de son auteur seulement
+             * @enum {string}
+             */
+            status: "visible" | "pending" | "deleted";
+            is_mine: boolean;
+            liked: boolean;
+            likes_count: number;
+            replies_count: number;
+            /** @description Personne mentionnée (réponse à une réponse) */
+            reply_to_name: string | null;
+            edited: boolean;
+            /** @description Auteur et moins de 15 minutes */
+            can_edit: boolean;
+            /** Format: date-time */
+            created_at: string;
+            /** @description Racines de la liste seulement : les 2 premières réponses */
+            replies?: components["schemas"]["BlogComment"][];
         };
         Image: {
             /** Format: uri */
@@ -4041,6 +4211,8 @@ export interface components {
                 programs_challenges?: boolean;
                 rewards?: boolean;
                 prevention?: boolean;
+                /** @description Réponses à mes commentaires du blog */
+                blog_replies?: boolean;
                 /** @description Lié au consentement marketing */
                 campaigns?: boolean;
                 /** @description Toujours true : les notifications d'abonnement ne se désactivent pas */
@@ -4646,6 +4818,14 @@ export interface components {
                 vision_model?: string;
                 text_model?: string;
                 translation_model?: string;
+                /** @description Modèle du scan des repas ; vide : vision_model */
+                foodscan_model?: string;
+                /** @description Clé OpenRouter, stockée chiffrée et jamais renvoyée. Absente ou vide : inchangée ; null : effacée */
+                openrouter_api_key?: string | null;
+                /** @description Une clé OpenRouter est enregistrée */
+                readonly openrouter_api_key_set?: boolean;
+                /** @description 4 derniers caractères de la clé, précédés de … */
+                readonly openrouter_api_key_hint?: string | null;
                 prompt_version?: string;
                 system_prompt?: string;
                 low_confidence_threshold?: number;
@@ -7644,6 +7824,282 @@ export interface operations {
                 };
             };
             404: components["responses"]["NotFound"];
+            429: components["responses"]["RateLimited"];
+        };
+    };
+    likeBlogArticle: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BlogLikeState"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    unlikeBlogArticle: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BlogLikeState"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    listBlogComments: {
+        parameters: {
+            query?: {
+                cursor?: components["parameters"]["Cursor"];
+                limit?: components["parameters"]["Limit"];
+            };
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        results: components["schemas"]["BlogComment"][];
+                        next_cursor: string | null;
+                        comments_count: number;
+                    };
+                };
+            };
+            404: components["responses"]["NotFound"];
+            429: components["responses"]["RateLimited"];
+        };
+    };
+    createBlogComment: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @description Texte brut */
+                    body: string;
+                    /** Format: uuid */
+                    parent_id?: string | null;
+                };
+            };
+        };
+        responses: {
+            /** @description Créé */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BlogComment"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            422: components["responses"]["ValidationError"];
+            429: components["responses"]["RateLimited"];
+        };
+    };
+    deleteBlogComment: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Supprimé */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    updateBlogComment: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    body: string;
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BlogComment"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            422: components["responses"]["ValidationError"];
+        };
+    };
+    listBlogCommentReplies: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BlogComment"][];
+                };
+            };
+            404: components["responses"]["NotFound"];
+            429: components["responses"]["RateLimited"];
+        };
+    };
+    likeBlogComment: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BlogLikeState"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    unlikeBlogComment: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BlogLikeState"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    reportBlogComment: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @enum {string} */
+                    reason: "spam" | "abuse" | "misinformation" | "other";
+                };
+            };
+        };
+        responses: {
+            /** @description Signalé (un second signalement de la même personne est ignoré) */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            422: components["responses"]["ValidationError"];
             429: components["responses"]["RateLimited"];
         };
     };

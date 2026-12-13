@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import type { CSSProperties } from "react";
-import { getFormatter, getTranslations } from "next-intl/server";
+import { NextIntlClientProvider } from "next-intl";
+import { getFormatter, getMessages, getTranslations } from "next-intl/server";
 
 import { ArticleCard } from "@/components/blog/ArticleCard";
+import { ArticleSocial } from "@/components/blog/ArticleSocial";
 import { BlogCover } from "@/components/blog/BlogCover";
 import { Icon } from "@/components/icons/Icon";
 import { JsonLd } from "@/components/JsonLd";
@@ -64,7 +66,7 @@ export default async function ArticlePage({ params }: Props) {
     permanentRedirect(`/${locale}${articlePath(article.pillar.slug, article.slug)}`);
   }
 
-  const [t, format] = await Promise.all([getTranslations("web"), getFormatter()]);
+  const [t, format, messages] = await Promise.all([getTranslations("web"), getFormatter(), getMessages()]);
   const headings = headingsOf(article.body);
   const contentLang = article.locale !== locale ? article.locale : undefined;
   const path = articlePath(article.pillar.slug, article.slug);
@@ -72,6 +74,11 @@ export default async function ArticlePage({ params }: Props) {
   const faqLd = articleFaqJsonLd(article);
   const published = format.dateTime(new Date(article.published_at), { dateStyle: "long" });
   const updated = article.updated_at.slice(0, 10) !== article.published_at.slice(0, 10);
+  // Seuls les textes des commentaires partent au navigateur avec l'îlot.
+  const socialMessages = {
+    web: { blog: { social: ((messages.web as Record<string, unknown>).blog as Record<string, unknown>).social } },
+  } as typeof messages;
+  const loginHref = `/${locale}/subscription/login?next=${encodeURIComponent(`/${locale}${path}#comments`)}`;
 
   return (
     <>
@@ -215,6 +222,12 @@ export default async function ArticlePage({ params }: Props) {
             <a className="btn mt24" href={`/${locale}/#download`}>
               {t("nav.download")}
             </a>
+          </div>
+
+          <div lang={contentLang ? locale : undefined}>
+            <NextIntlClientProvider messages={socialMessages}>
+              <ArticleSocial slug={article.slug} loginHref={loginHref} likesCount={article.likes_count} />
+            </NextIntlClientProvider>
           </div>
         </article>
       </div>

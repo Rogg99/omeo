@@ -206,7 +206,7 @@ Disponibles dans l'app et sur le site. Lire est ouvert à tous ; liker et commen
 ### 9.2 Commentaires et réponses
 
 - Un seul niveau de réponse (comme sur Instagram ou YouTube) : une réponse à une réponse se rattache au commentaire racine et mentionne `@prénom`. Plus lisible sur mobile.
-- Tri : commentaires les plus likés puis les plus récents ; réponses dans l'ordre chronologique, repliées au-delà de 2 (« Voir les 5 réponses »).
+- Tri : commentaires du plus récent au plus ancien (pagination par curseur stable, un nouveau commentaire apparaît en tête) ; réponses dans l'ordre chronologique, repliées au-delà de 2 (« Voir les 5 réponses »).
 - L'auteur peut modifier son commentaire pendant 15 minutes (mention « modifié ») et le supprimer à tout moment. Un commentaire supprimé qui a des réponses devient « Commentaire supprimé ».
 - Texte brut uniquement, 1 000 caractères maximum, liens non cliquables pour décourager le spam.
 - Notification push à l'auteur d'un commentaire quand quelqu'un lui répond (désactivable dans les réglages).
@@ -234,12 +234,14 @@ Endpoints (contrats OpenAPI dans `contracts/`) :
 GET    /blog/articles?pillar=&cursor=           liste paginée
 GET    /blog/articles/home                      8 derniers articles, pour le carrousel
 GET    /blog/articles/{slug}
-POST   /blog/articles/{slug}/like               ajoute ou retire le like
+PUT    /blog/articles/{slug}/like               ajoute le like (idempotent)
+DELETE /blog/articles/{slug}/like               retire le like (idempotent)
 GET    /blog/articles/{slug}/comments?cursor=
 POST   /blog/articles/{slug}/comments           body, parent_id facultatif
+GET    /blog/comments/{id}/replies              toutes les réponses d'une racine
 PATCH  /blog/comments/{id}                      modification par l'auteur (15 min)
 DELETE /blog/comments/{id}
-POST   /blog/comments/{id}/like
+PUT    /blog/comments/{id}/like                 et DELETE pour retirer
 POST   /blog/comments/{id}/report
 ```
 

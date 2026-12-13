@@ -7,7 +7,7 @@ from typing import Any
 from rest_framework import serializers
 
 from apps.core.presenters import image_from_key
-from apps.notifications.models import Notification, NotificationPreference
+from apps.notifications.models import DEFAULT_CATEGORIES, Notification, NotificationPreference
 
 HHMM = r"^([01]\d|2[0-3]):[0-5]\d$"
 
@@ -25,6 +25,7 @@ class CategoriesSerializer(serializers.Serializer[Any]):
     programs_challenges = serializers.BooleanField(required=False)
     rewards = serializers.BooleanField(required=False)
     prevention = serializers.BooleanField(required=False)
+    blog_replies = serializers.BooleanField(required=False)
     campaigns = serializers.BooleanField(required=False)
     subscription = serializers.BooleanField(required=False)
 
@@ -54,7 +55,7 @@ class ListSerializer(serializers.Serializer[Any]):
 
 def preferences_out(preference: NotificationPreference) -> dict[str, Any]:
     return {
-        "categories": {**preference.categories, "subscription": True},
+        "categories": {**DEFAULT_CATEGORIES, **preference.categories, "subscription": True},
         "meal_reminder_times": preference.meal_reminder_times,
         "weigh_in_weekday": preference.weigh_in_weekday,
         "quiet_start": preference.quiet_start,

@@ -5,10 +5,18 @@ import { cacheLife, cacheTag } from "next/cache";
 import type { Locale } from "@/i18n/routing";
 
 import { CACHE_TAGS } from "../cache-tags";
-import type { DataSource, LegalKind } from "../types";
+import type { AuthedContext, DataSource, LegalKind, RequestContext, Result } from "../types";
 import { api, authHeaders, call, callWithBody, headers, orThrow, requestInit, settle } from "./client";
 
 /** Implémentation de la couche de données sur l'API réelle (DATA_SOURCE=api). */
+
+/** En-têtes d'un lecteur anonyme ou connecté. */
+const viewerHeaders = (ctx: RequestContext | AuthedContext) => ("accessToken" in ctx ? authHeaders(ctx) : headers(ctx));
+
+async function done(request: Promise<Result<unknown>>): Promise<Result<null>> {
+  const r = await request;
+  return r.ok ? { ok: true as const, data: null } : r;
+}
 
 async function cachedPlans(locale: Locale) {
   "use cache";
@@ -93,6 +101,45 @@ const source: DataSource = {
     articles: (locale, { pillar, cursor, limit }) => settle(cachedBlogArticles(locale, pillar, cursor, limit)),
     article: (locale, slug) => settle(cachedBlogArticle(locale, slug)),
     sitemap: () => settle(cachedBlogSitemap()),
+  },
+
+  blogSocial: {
+    viewer: async (slug, ctx) => {
+      const r = await callWithBody(() => api.GET("/blog/articles/{slug}", { params: { path: { slug } }, headers: authHeaders(ctx), ...requestInit() }));
+      return r.ok ? { ok: true, data: { liked: r.data.liked, likes_count: r.data.likes_count } } : r;
+    },
+    comments: (slug, cursor, ctx) =>
+      callWithBody(() =>
+        api.GET("/blog/articles/{slug}/comments", {
+          params: { path: { slug }, query: cursor ? { cursor } : {} },
+          headers: viewerHeaders(ctx),
+          ...requestInit(),
+        }),
+      ),
+    replies: (id, ctx) =>
+      callWithBody(() => api.GET("/blog/comments/{id}/replies", { params: { path: { id } }, headers: viewerHeaders(ctx), ...requestInit() })),
+    likeArticle: (slug, liked, ctx) => {
+      const init = { params: { path: { slug } }, headers: authHeaders(ctx), ...requestInit() };
+      return callWithBody(() => (liked ? api.PUT("/blog/articles/{slug}/like", init) : api.DELETE("/blog/articles/{slug}/like", init)));
+    },
+    likeComment: (id, liked, ctx) => {
+      const init = { params: { path: { id } }, headers: authHeaders(ctx), ...requestInit() };
+      return callWithBody(() => (liked ? api.PUT("/blog/comments/{id}/like", init) : api.DELETE("/blog/comments/{id}/like", init)));
+    },
+    createComment: (slug, input, ctx) =>
+      callWithBody(() =>
+        api.POST("/blog/articles/{slug}/comments", { params: { path: { slug } }, body: input, headers: authHeaders(ctx), ...requestInit() }),
+      ),
+    editComment: (id, body, ctx) =>
+      callWithBody(() => api.PATCH("/blog/comments/{id}", { params: { path: { id } }, body: { body }, headers: authHeaders(ctx), ...requestInit() })),
+    deleteComment: (id, ctx) =>
+      done(call(() => api.DELETE("/blog/comments/{id}", { params: { path: { id } }, headers: authHeaders(ctx), ...requestInit() }))),
+    reportComment: (id, reason, ctx) =>
+      done(
+        call(() =>
+          api.POST("/blog/comments/{id}/report", { params: { path: { id } }, body: { reason }, headers: authHeaders(ctx), ...requestInit() }),
+        ),
+      ),
   },
 
   referral: {

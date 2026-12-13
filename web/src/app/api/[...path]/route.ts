@@ -65,6 +65,84 @@ const ROUTES: Record<string, Handler> = {
   }),
 };
 
+type ParamHandler = (request: NextRequest, ctx: RequestContext, param: string) => Promise<Response>;
+
+const SLUG = "([a-z0-9][a-z0-9-]{0,199})";
+const UUID = "([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})";
+
+const commentInput = z.object({ body: z.string().trim().min(1).max(1000), parent_id: z.string().uuid().nullish() });
+const editInput = z.object({ body: z.string().trim().min(1).max(1000) });
+const reportInput = z.object({ reason: z.enum(["spam", "abuse", "misinformation", "other"]) });
+
+function authedParam(run: (request: NextRequest, ctx: AuthedContext, param: string) => Promise<Response>): ParamHandler {
+  return async (request, ctx, param) => {
+    const session = await ensureSession(ctx);
+    return session ? run(request, session, param) : problem(401, "not_authenticated");
+  };
+}
+
+/** Lecture publique enrichie quand le visiteur est connecté (`liked`, `is_mine`). */
+function optionalParam(run: (request: NextRequest, ctx: RequestContext | AuthedContext, param: string) => Promise<Response>): ParamHandler {
+  return async (request, ctx, param) => run(request, (await ensureSession(ctx)) ?? ctx, param);
+}
+
+const done = (result: Result<null>) => (result.ok ? new Response(null, { status: 204, headers: { "cache-control": "no-store" } }) : reply(result));
+
+/** Liste blanche des chemins à paramètre (adresse d'article ou identifiant de commentaire). */
+const PARAM_ROUTES: [method: string, pattern: RegExp, handler: ParamHandler][] = [
+  ["GET", new RegExp(`^blog/articles/${SLUG}/viewer$`), authedParam(async (_r, ctx, slug) => reply(await source.blogSocial.viewer(slug, ctx)))],
+  ["PUT", new RegExp(`^blog/articles/${SLUG}/like$`), authedParam(async (_r, ctx, slug) => reply(await source.blogSocial.likeArticle(slug, true, ctx)))],
+  ["DELETE", new RegExp(`^blog/articles/${SLUG}/like$`), authedParam(async (_r, ctx, slug) => reply(await source.blogSocial.likeArticle(slug, false, ctx)))],
+  [
+    "GET",
+    new RegExp(`^blog/articles/${SLUG}/comments$`),
+    optionalParam(async (request, ctx, slug) =>
+      reply(await source.blogSocial.comments(slug, request.nextUrl.searchParams.get("cursor") ?? undefined, ctx)),
+    ),
+  ],
+  [
+    "POST",
+    new RegExp(`^blog/articles/${SLUG}/comments$`),
+    authedParam(async (request, ctx, slug) => {
+      const input = await body(request, commentInput);
+      return input ? reply(await source.blogSocial.createComment(slug, input, ctx)) : problem(400, "validation_error");
+    }),
+  ],
+  ["GET", new RegExp(`^blog/comments/${UUID}/replies$`), optionalParam(async (_r, ctx, id) => reply(await source.blogSocial.replies(id, ctx)))],
+  [
+    "PATCH",
+    new RegExp(`^blog/comments/${UUID}$`),
+    authedParam(async (request, ctx, id) => {
+      const input = await body(request, editInput);
+      return input ? reply(await source.blogSocial.editComment(id, input.body, ctx)) : problem(400, "validation_error");
+    }),
+  ],
+  ["DELETE", new RegExp(`^blog/comments/${UUID}$`), authedParam(async (_r, ctx, id) => done(await source.blogSocial.deleteComment(id, ctx)))],
+  ["PUT", new RegExp(`^blog/comments/${UUID}/like$`), authedParam(async (_r, ctx, id) => reply(await source.blogSocial.likeComment(id, true, ctx)))],
+  ["DELETE", new RegExp(`^blog/comments/${UUID}/like$`), authedParam(async (_r, ctx, id) => reply(await source.blogSocial.likeComment(id, false, ctx)))],
+  [
+    "POST",
+    new RegExp(`^blog/comments/${UUID}/report$`),
+    authedParam(async (request, ctx, id) => {
+      const input = await body(request, reportInput);
+      return input ? done(await source.blogSocial.reportComment(id, input.reason, ctx)) : problem(400, "validation_error");
+    }),
+  ],
+];
+
+function resolve(method: string, path: string): Handler | undefined {
+  const exact = ROUTES[`${method} ${path}`];
+  if (exact) return exact;
+  for (const [m, pattern, handler] of PARAM_ROUTES) {
+    const match = m === method ? pattern.exec(path) : null;
+    if (match?.[1]) {
+      const param = match[1];
+      return (request, ctx) => handler(request, ctx, param);
+    }
+  }
+  return undefined;
+}
+
 function localeOf(request: NextRequest) {
   const header = request.headers.get("accept-language")?.split(",")[0]?.split("-")[0];
   const cookie = request.cookies.get("NEXT_LOCALE")?.value;
@@ -73,7 +151,7 @@ function localeOf(request: NextRequest) {
 
 async function handle(request: NextRequest, { params }: { params: Promise<{ path: string[] }> }) {
   const { path } = await params;
-  const route = ROUTES[`${request.method} ${path.join("/")}`];
+  const route = resolve(request.method, path.join("/"));
   if (!route) return problem(404, "not_found");
 
   const ctx: RequestContext = { locale: localeOf(request), clientIp: clientIpFrom(request.headers) };
@@ -86,4 +164,4 @@ async function handle(request: NextRequest, { params }: { params: Promise<{ path
   return route(request, ctx);
 }
 
-export { handle as GET, handle as POST };
+export { handle as DELETE, handle as GET, handle as PATCH, handle as POST, handle as PUT };

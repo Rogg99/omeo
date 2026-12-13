@@ -7,7 +7,8 @@ import { env, phoneRequired, siteOrigin } from "@/server/env";
 
 import type { AuthedContext, DataSource, Problem, Result } from "../types";
 import { ACCOUNTS, DEMO_PASSWORD, findAccount, me, planName, planPrice, PROMO_CODES, type AccountFixture } from "./fixtures/accounts";
-import { mockArticle, mockArticles, mockPillars, mockSitemap } from "./fixtures/blog";
+import { mockArticle, mockArticleId, mockArticles, mockPillars, mockSitemap } from "./fixtures/blog";
+import * as social from "./fixtures/blog-social";
 import { contentFor } from "./fixtures/content";
 import { usd } from "./money";
 import { fieldError, problem } from "./problems";
@@ -54,6 +55,24 @@ function authenticate(ctx: AuthedContext): Authed | Problem {
   if (!s) return problem(401, claims ? "not_authenticated" : "token_expired");
   const account = state.sessionAccount(s);
   return scenarioProblem(account) ?? { session: s, account };
+}
+
+/** Lecteur facultatif : un jeton invalide se lit comme un visiteur anonyme. */
+function viewerOf(ctx: object): social.Viewer {
+  if (!("accessToken" in ctx)) return undefined;
+  const a = authenticate(ctx as AuthedContext);
+  return isProblem(a) ? undefined : a.account;
+}
+
+const SOCIAL_FAILURES = {
+  not_found: 404,
+  not_comment_author: 403,
+  edit_window_closed: 409,
+  cannot_report_own_comment: 409,
+} as const;
+
+function socialFailure<T>(code: keyof typeof SOCIAL_FAILURES): Promise<Result<T>> {
+  return fail(problem(SOCIAL_FAILURES[code], code));
 }
 
 function isProblem(v: Authed | Problem): v is Problem {
@@ -120,6 +139,64 @@ const source: DataSource = {
       return article ? respond(article) : fail(problem(404, "not_found"));
     },
     sitemap: () => respond(mockSitemap()),
+  },
+
+  blogSocial: {
+    viewer: (slug, ctx) => {
+      const a = authenticate(ctx);
+      const id = mockArticleId(slug);
+      if (isProblem(a)) return fail(a);
+      if (!id) return fail(problem(404, "not_found"));
+      return respond({ liked: social.articleLiked(id, a.account), likes_count: social.articleLikesCount(id) });
+    },
+    comments: (slug, _cursor, ctx) => {
+      const id = mockArticleId(slug);
+      if (!id) return fail(problem(404, "not_found"));
+      return respond({ results: social.listRoots(id, viewerOf(ctx)), next_cursor: null, comments_count: social.articleCommentsCount(id) });
+    },
+    replies: (id, ctx) => {
+      const replies = social.listReplies(id, viewerOf(ctx));
+      return replies ? respond(replies) : fail(problem(404, "not_found"));
+    },
+    likeArticle: (slug, liked, ctx) => {
+      const a = authenticate(ctx);
+      const id = mockArticleId(slug);
+      if (isProblem(a)) return fail(a);
+      return id ? respond(social.setArticleLike(id, a.account.id, liked)) : fail(problem(404, "not_found"));
+    },
+    likeComment: (id, liked, ctx) => {
+      const a = authenticate(ctx);
+      if (isProblem(a)) return fail(a);
+      const state = social.likeComment(id, a.account, liked);
+      return state ? respond(state) : fail(problem(404, "not_found"));
+    },
+    createComment: (slug, input, ctx) => {
+      const a = authenticate(ctx);
+      const id = mockArticleId(slug);
+      if (isProblem(a)) return fail(a);
+      if (!a.account.emailVerified) return fail(problem(403, "email_not_verified"));
+      if (!id) return fail(problem(404, "not_found"));
+      const created = social.addComment(id, a.account, input.body, input.parent_id ?? null);
+      return typeof created === "string" ? socialFailure(created) : respond(created);
+    },
+    editComment: (id, body, ctx) => {
+      const a = authenticate(ctx);
+      if (isProblem(a)) return fail(a);
+      const edited = social.editComment(id, a.account, body);
+      return typeof edited === "string" ? socialFailure(edited) : respond(edited);
+    },
+    deleteComment: (id, ctx) => {
+      const a = authenticate(ctx);
+      if (isProblem(a)) return fail(a);
+      const failure = social.removeComment(id, a.account);
+      return failure ? socialFailure(failure) : respond(null);
+    },
+    reportComment: (id, _reason, ctx) => {
+      const a = authenticate(ctx);
+      if (isProblem(a)) return fail(a);
+      const failure = social.reportComment(id, a.account);
+      return failure ? socialFailure(failure) : respond(null);
+    },
   },
 
   referral: {

@@ -217,7 +217,7 @@ function ModelPicker({
 }
 
 /** Secrets (clés d'API) : jamais relus. Champ vide = inchangé, null = effacé à l'enregistrement. */
-const SECRETS = ["openrouter_api_key"] as const;
+const SECRETS = ["openrouter_api_key", "unsplash_access_key"] as const;
 
 function SecretField({
   id,

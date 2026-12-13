@@ -83,6 +83,8 @@ export const SETTINGS: Settings = {
     foodscan_model: "google/gemini-3.5-flash-lite",
     openrouter_api_key_set: true,
     openrouter_api_key_hint: "…3f9a",
+    unsplash_access_key_set: false,
+    unsplash_access_key_hint: null,
     prompt_version: "scan-v14",
     system_prompt:
       "Tu analyses une photo de repas d'Afrique de l'Ouest et centrale. Identifie le plat, ses composants et leurs grammages.",

@@ -4945,6 +4945,12 @@ export interface components {
                 readonly openrouter_api_key_set?: boolean;
                 /** @description 4 derniers caractères de la clé, précédés de … */
                 readonly openrouter_api_key_hint?: string | null;
+                /** @description Clé d'accès Unsplash (couvertures des brouillons du blog), stockée chiffrée et jamais renvoyée. Absente ou vide : inchangée ; null : effacée */
+                unsplash_access_key?: string | null;
+                /** @description Une clé Unsplash est enregistrée */
+                readonly unsplash_access_key_set?: boolean;
+                /** @description 4 derniers caractères de la clé, précédés de … */
+                readonly unsplash_access_key_hint?: string | null;
                 prompt_version?: string;
                 system_prompt?: string;
                 low_confidence_threshold?: number;

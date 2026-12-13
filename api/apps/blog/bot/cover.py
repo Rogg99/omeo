@@ -1,5 +1,5 @@
 """
-Couverture des brouillons du bot : photo Unsplash (clé saisie dans l'admin, `blog.unsplash_access_key`), copiée dans
+Couverture des brouillons du bot : photo Unsplash (clé saisie dans l'admin, `ai.unsplash_access_key`), copiée dans
 le bucket public, crédit du photographe conservé et affiché. Sans clé, ou en cas d'échec, l'article garde l'aplat de
 sa rubrique : l'équipe peut choisir une image à la relecture.
 """
@@ -41,7 +41,7 @@ def _download(http: httpx.Client, url: str) -> tuple[bytes, str]:
 
 def attach(article: Article, query: str, *, http: httpx.Client | None = None) -> bool:
     """Cherche une photo paysage pour `query` (en anglais) et l'attache ; ne lève pas."""
-    key = secret_settings.read("blog.unsplash_access_key")
+    key = secret_settings.read("ai.unsplash_access_key")
     if not key or article.cover_key or not query.strip():
         return False
     client = http or httpx.Client(timeout=20.0)

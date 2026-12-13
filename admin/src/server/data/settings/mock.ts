@@ -28,18 +28,20 @@ function outOfBounds(nutrition: Settings["nutrition"]): Record<string, { code: s
   return errors;
 }
 
-/** Comme l'API : la clé n'est jamais conservée en clair ni renvoyée, seuls `_set` et `_hint` changent. */
+/** Comme l'API : une clé n'est jamais conservée en clair ni renvoyée, seuls `_set` et `_hint` changent. */
+const SECRET_NAMES = ["openrouter_api_key", "unsplash_access_key"] as const;
+
 function mockSecret(current: Settings["ai"], next: Settings["ai"] | undefined): Settings["ai"] {
   if (!next) return current;
-  const { openrouter_api_key: key, ...rest } = next;
-  const merged = { ...current, ...rest };
-  if (key === null) return { ...merged, openrouter_api_key_set: false, openrouter_api_key_hint: null };
-  if (key) return { ...merged, openrouter_api_key_set: true, openrouter_api_key_hint: `…${key.slice(-4)}` };
-  return {
-    ...merged,
-    openrouter_api_key_set: current?.openrouter_api_key_set,
-    openrouter_api_key_hint: current?.openrouter_api_key_hint,
-  };
+  const merged: Record<string, unknown> = { ...current, ...next };
+  for (const name of SECRET_NAMES) {
+    const key = next[name];
+    delete merged[name];
+    if (key === null) Object.assign(merged, { [`${name}_set`]: false, [`${name}_hint`]: null });
+    else if (key) Object.assign(merged, { [`${name}_set`]: true, [`${name}_hint`]: `…${key.slice(-4)}` });
+    else Object.assign(merged, { [`${name}_set`]: current?.[`${name}_set`], [`${name}_hint`]: current?.[`${name}_hint`] });
+  }
+  return merged as Settings["ai"];
 }
 
 export const settingsMock: SettingsRepository = {

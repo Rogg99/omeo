@@ -5946,6 +5946,9 @@ components:
             openrouter_api_key: { type: [string, "null"], writeOnly: true, minLength: 10, maxLength: 300, description: "Clé OpenRouter, stockée chiffrée et jamais renvoyée. Absente ou vide : inchangée ; null : effacée" }
             openrouter_api_key_set: { type: boolean, readOnly: true, description: "Une clé OpenRouter est enregistrée" }
             openrouter_api_key_hint: { type: [string, "null"], readOnly: true, description: "4 derniers caractères de la clé, précédés de …" }
+            unsplash_access_key: { type: [string, "null"], writeOnly: true, minLength: 10, maxLength: 300, description: "Clé d'accès Unsplash (couvertures des brouillons du blog), stockée chiffrée et jamais renvoyée. Absente ou vide : inchangée ; null : effacée" }
+            unsplash_access_key_set: { type: boolean, readOnly: true, description: "Une clé Unsplash est enregistrée" }
+            unsplash_access_key_hint: { type: [string, "null"], readOnly: true, description: "4 derniers caractères de la clé, précédés de …" }
             prompt_version: { type: string }
             system_prompt: { type: string }
             low_confidence_threshold: { type: number }

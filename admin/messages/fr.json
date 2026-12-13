@@ -1040,7 +1040,8 @@
         "billing__refund_approval_threshold_usd": "Remboursement à faire valider au-delà de (USD)",
         "four_eyes__content": "Contenus",
         "four_eyes__finance": "Finance",
-        "four_eyes__settings": "Réglages"
+        "four_eyes__settings": "Réglages",
+        "ai__unsplash_access_key": "Clé d'accès Unsplash (couvertures du blog)"
       }
     },
     "translations": {

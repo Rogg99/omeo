@@ -1,136 +1,200 @@
 <!--
-  Conditions générales d'utilisation, version 1 (source en français).
-  BROUILLON À FAIRE VALIDER PAR UN·E JURISTE avant la mise en production.
-  Les mentions entre [crochets] sont à compléter (identité de l'éditeur). Le seed refuse de publier
-  en production tant qu'il en reste.
+  Conditions générales d'utilisation et de vente, version 1. Texte de référence en français (la version
+  française fait foi, article 21). Communes à l'application mobile et au site my-omeo.app.
+  À FAIRE VALIDER PAR UN·E AVOCAT·E avant la mise en production, notamment : droit applicable et juridiction
+  (article 20), âge minimum (article 4), médiateur de la consommation pour les utilisateurs de l'UE (article 20),
+  statut réglementaire au regard des dispositifs médicaux (article 7).
+  Les mentions entre [crochets] sont à compléter : le seed refuse de publier en production tant qu'il en reste.
 -->
 
-# Conditions générales d'utilisation d'Omeo
+# Conditions générales d'utilisation et de vente
 
 **Version 1. En vigueur le [DATE DE MISE EN LIGNE].**
 
-> **En bref**
-> - Omeo t'aide à comprendre ce que tu manges et à bouger davantage. **Ce n'est pas un service médical.**
-> - Ton compte est personnel. Tu peux le supprimer à tout moment.
-> - Omeo Plus est un abonnement en dollars américains, renouvelé automatiquement jusqu'à ce que tu le résilies.
-> - Tes données de santé ne sont jamais vendues. Leur traitement est décrit dans la [politique de confidentialité](privacy).
+> **L'essentiel**
+> - Omeo est un service de bien-être nutritionnel et d'activité physique. **Ce n'est ni un service médical ni un dispositif médical** : il ne pose aucun diagnostic et ne remplace pas un professionnel de santé.
+> - Les analyses de repas sont des **estimations** produites par intelligence artificielle, que vous pouvez corriger.
+> - Omeo Plus est un abonnement facturé en dollars américains et **renouvelé automatiquement** jusqu'à résiliation.
+> - Vos données de santé ne sont jamais vendues ni utilisées à des fins publicitaires (voir la [politique de confidentialité](privacy)).
+> - Vous pouvez supprimer votre compte à tout moment.
 
-## 1. Qui sommes-nous
+## 1. Éditeur du Service
 
-L'application mobile Omeo et le site my-omeo.app (ensemble, « le Service ») sont édités par [RAISON SOCIALE], [FORME JURIDIQUE] au capital de [MONTANT], immatriculée sous le numéro [RCCM / RCS], dont le siège est situé [ADRESSE] (« Omeo », « nous »).
-Contact : [EMAIL DE CONTACT].
+L'application mobile Omeo et le site my-omeo.app (ensemble, le « **Service** ») sont édités par [RAISON SOCIALE], [FORME JURIDIQUE] au capital de [MONTANT], immatriculée au [RCCM / RCS] sous le numéro [NUMÉRO], dont le siège social est situé [ADRESSE] (« **Omeo** », « **nous** »).
+Contact : [EMAIL DE CONTACT]. Les autres mentions obligatoires figurent dans les [mentions légales](legal_notice).
 
-## 2. Objet et acceptation
+## 2. Définitions
 
-Ces conditions encadrent l'utilisation du Service. En créant un compte, tu les acceptes ainsi que la politique de confidentialité. La version acceptée et sa date sont enregistrées.
+- **Utilisateur** ou **vous** : toute personne physique qui crée un compte et utilise le Service à titre personnel.
+- **Compte** : l'espace personnel créé lors de l'inscription, accessible par vos identifiants.
+- **Données de santé** : les informations relatives à votre santé physique au sens de l'article 4.15 du règlement (UE) 2016/679 (« **RGPD** ») et des lois nationales équivalentes (taille, poids, objectifs de santé, alimentation, activité physique).
+- **Repères** : les objectifs et indicateurs calculés par le Service (calories, macronutriments, hydratation, fibres, sel, activité).
+- **Contenus** : les recettes, fiches plantes, exercices, séances, programmes, articles et conseils publiés par Omeo.
+- **Offres** : l'Essai, l'offre Free et l'abonnement Omeo Plus décrits à l'article 9.
+- **Store** : Google Play (Google LLC) ou l'App Store (Apple Inc.).
 
-Si nous modifions ces conditions de façon importante, nous te prévenons dans l'app au moins 15 jours avant leur entrée en vigueur, et nous te demandons de les accepter à nouveau. Si tu les refuses, tu peux supprimer ton compte ; un abonnement en cours reste actif jusqu'à la fin de sa période.
+## 3. Objet, acceptation et modification
 
-## 3. Conditions pour utiliser Omeo
+3.1. Les présentes conditions générales d'utilisation et de vente (les « **Conditions** ») régissent l'accès au Service et son utilisation, ainsi que la souscription des Offres payantes. Elles forment un contrat entre vous et Omeo, complété par la [politique de confidentialité](privacy) et la [politique relative aux cookies](cookies).
 
-- Tu dois avoir au moins [ÂGE MINIMUM] ans. Si tu as moins de 18 ans, tu dois avoir l'accord d'un parent ou de la personne qui exerce l'autorité parentale.
-- Les informations que tu fournis (âge, sexe, taille, poids, objectifs) doivent être exactes : elles servent à calculer tes repères. Des informations fausses donnent des repères faux.
-- Omeo n'est **pas adapté** pour suivre un trouble du comportement alimentaire, une grossesse, l'allaitement, une maladie chronique (dont le diabète) ou un traitement médical. Dans ces situations, demande l'avis d'un·e professionnel·le de santé avant de suivre les repères d'Omeo.
+3.2. Vous acceptez les Conditions en cochant la case prévue lors de la création du compte. La version acceptée, sa date et son heure sont enregistrées et conservées à titre de preuve. Les Conditions sont accessibles à tout moment dans l'application (**Profil › Confidentialité, CGU et consentements**) et sur my-omeo.app/legal, dans un format permettant leur conservation et leur impression.
 
-## 4. Ton compte
+3.3. Nous pouvons modifier les Conditions pour tenir compte de l'évolution du Service, de la réglementation ou de la jurisprudence. Toute modification substantielle vous est notifiée dans l'application et, le cas échéant, par email, **au moins 30 jours** avant son entrée en vigueur ; votre acceptation expresse est alors demandée. Si vous la refusez, vous pouvez résilier votre Compte sans frais avant cette date ; un abonnement en cours reste actif jusqu'au terme de la période payée. Les modifications rendues nécessaires par une obligation légale peuvent prendre effet sans délai.
 
-- Tu crées ton compte avec une adresse email et un mot de passe, ou avec Google ou Apple. Un seul compte par personne.
-- Tu es responsable de la confidentialité de ton mot de passe et de l'utilisation de ton compte. Préviens-nous sans tarder si tu penses qu'il a été utilisé sans ton accord.
-- Tu peux voir les appareils connectés et te déconnecter de tous depuis l'app.
+## 4. Conditions d'accès
 
-## 5. Ce que fait le Service
+4.1. Le Service est réservé aux personnes âgées d'au moins **[ÂGE MINIMUM] ans**. Si vous êtes mineur selon la loi de votre pays de résidence, vous déclarez disposer de l'autorisation du ou des titulaires de l'autorité parentale, qui acceptent les Conditions pour votre compte.
 
-- **Analyse des repas.** À partir d'une photo, d'un texte ou d'une saisie vocale, une intelligence artificielle identifie le plat et estime les ingrédients et les quantités. Les valeurs nutritionnelles proviennent de notre base d'aliments. Ce sont des **estimations** : tu peux et tu dois les corriger si elles sont fausses.
-- **Objectifs et repères.** Les calories, macronutriments, l'eau, les fibres et le sel sont calculés à partir de formules reconnues et de ton profil. Ils sont indicatifs et peuvent ne pas te convenir.
-- **Activité.** Si tu l'autorises, Omeo lit tes pas, ta distance, tes calories dépensées, tes séances et ton poids dans Health Connect ou Apple Health. Omeo n'y écrit jamais rien.
-- **Contenus.** Les recettes, fiches plantes, exercices, séances, programmes et conseils sont rédigés par notre équipe à titre informatif.
-- **Gamification.** Les points, niveaux, badges et séries récompensent ta régularité. Ils n'ont aucune valeur monétaire, ne sont ni échangeables ni remboursables.
+4.2. Vous vous engagez à fournir des informations exactes et à jour (date de naissance, sexe, taille, poids, objectifs). Les Repères sont calculés à partir de ces informations ; des informations inexactes produisent des Repères inexacts.
 
-## 6. Avertissement santé
+4.3. **Contre-indications.** Le Service n'est pas conçu pour les personnes qui souffrent ou ont souffert d'un trouble du comportement alimentaire, les femmes enceintes ou allaitantes, ni les personnes atteintes d'une maladie chronique (notamment diabète, maladie rénale, maladie cardiovasculaire) ou suivant un traitement ou un régime prescrit. Dans ces situations, n'utilisez le Service qu'après avis d'un professionnel de santé, et ne modifiez jamais un traitement sur la base des informations du Service.
 
-**Omeo ne fournit ni diagnostic, ni traitement, ni avis médical.** Le Service ne remplace pas une consultation avec un médecin, un·e diététicien·ne ou un·e nutritionniste.
+## 5. Compte et sécurité
 
-- Les fiches plantes présentent des usages traditionnels et des apports nutritionnels. Elles ne sont pas des recommandations thérapeutiques. Certaines plantes interagissent avec des médicaments ou sont déconseillées pendant la grossesse : les précautions sont indiquées sur chaque fiche.
-- Les exercices et séances demandent un effort physique. Arrête immédiatement en cas de douleur, de malaise ou d'essoufflement inhabituel. Si tu as un problème de santé, demande un avis médical avant de commencer.
-- En cas d'urgence, appelle les services d'urgence de ton pays.
+5.1. Le Compte est créé avec une adresse email et un mot de passe, ou par l'intermédiaire de Google ou d'Apple. Il est personnel et incessible ; une personne ne peut détenir qu'un seul Compte.
 
-## 7. Offres et abonnement Omeo Plus
+5.2. Vous êtes responsable de la confidentialité de vos identifiants et de toute utilisation de votre Compte. Signalez-nous sans délai toute utilisation non autorisée à [EMAIL DE CONTACT]. Vous pouvez consulter les appareils connectés à votre Compte et les déconnecter depuis l'application.
 
-### 7.1 Offres
-- **Essai** : à l'inscription, tu bénéficies gratuitement des fonctionnalités d'Omeo Plus pendant 3 jours, ou 7 jours avec un code d'invitation valide. Aucun moyen de paiement n'est demandé et l'essai ne se transforme pas en abonnement payant.
-- **Free** : après l'essai, Omeo reste gratuit avec des fonctionnalités et des quotas limités (par exemple 3 analyses photo par jour).
-- **Omeo Plus** : abonnement mensuel ou annuel qui débloque toutes les fonctionnalités, dans la limite des quotas indiqués dans l'app.
+## 6. Description du Service
 
-Le détail des fonctionnalités et des quotas de chaque offre est affiché dans l'app et sur my-omeo.app/tarifs. Une analyse qui échoue de notre fait ne compte pas dans ton quota.
+6.1. **Analyse des repas.** À partir d'une photographie, d'un texte ou d'une dictée vocale, un système d'intelligence artificielle identifie le plat et estime les ingrédients et leurs quantités. Les valeurs nutritionnelles sont calculées à partir de notre base d'aliments, construite notamment sur la table de composition des aliments d'Afrique de l'Ouest de la FAO/INFOODS (WAFCT 2019). Ces résultats sont des **estimations** dont la précision dépend de la photographie, de la portion et de la recette ; il vous appartient de les vérifier et de les corriger.
 
-### 7.2 Prix et paiement
-- Les prix sont fixés en **dollars américains (USD)**, toutes taxes applicables comprises selon le canal d'achat. Google Play et l'App Store peuvent afficher un montant converti dans ta monnaie ; le montant débité est celui indiqué par le store au moment de l'achat.
-- **Dans l'app**, le paiement est géré par Google Play ou l'App Store, selon leurs propres conditions.
-- **Sur le site**, le paiement par carte bancaire, Apple Pay ou Google Pay est traité par notre prestataire de paiement. Omeo ne voit ni ne conserve tes données de carte.
+6.2. **Repères.** La dépense énergétique de repos est estimée par l'équation de Mifflin-St Jeor, puis ajustée selon votre niveau d'activité et votre objectif. Les repères de sel (moins de 5 g par jour) et de sucres suivent les recommandations de l'Organisation mondiale de la santé (OMS). Ces Repères sont généraux et indicatifs : ils ne tiennent pas compte de votre état de santé particulier.
 
-### 7.3 Renouvellement et résiliation
-- L'abonnement se **renouvelle automatiquement** à la fin de chaque période, au prix en vigueur, jusqu'à ce que tu le résilies.
-- Tu peux le résilier à tout moment, au plus tard 24 heures avant la date de renouvellement :
-  - abonnement Google Play ou App Store : dans les réglages d'abonnement du store ;
-  - abonnement pris sur le site : depuis la page Abonnement d'my-omeo.app.
-- La résiliation prend effet à la fin de la période déjà payée. Tu gardes l'accès à Omeo Plus jusqu'à cette date.
-- Si nous augmentons un prix, nous te prévenons au moins 30 jours avant ton prochain renouvellement. Tu peux résilier avant.
-- **Supprimer ton compte ne résilie pas un abonnement pris dans un store** : il faut le résilier dans le store.
+6.3. **Activité physique.** Avec votre autorisation, le Service lit dans Health Connect (Android) ou Apple Santé (iOS) vos pas, distance, calories dépensées, séances et poids. Le Service **n'écrit jamais** dans ces applications. Vous pouvez retirer cette autorisation à tout moment dans les réglages de votre appareil.
 
-### 7.4 Remboursement et droit de rétractation
-- Achats faits dans un store : les demandes de remboursement suivent les règles de Google ou d'Apple.
-- Achats faits sur le site : si la loi qui t'est applicable te donne un droit de rétractation, tu acceptes, en démarrant l'abonnement, que le Service commence immédiatement, ce qui peut entraîner la perte de ce droit dans les conditions prévues par cette loi. Tu peux néanmoins nous contacter dans les 14 jours qui suivent un premier paiement : si tu n'as presque pas utilisé Omeo Plus, nous te rembourserons.
+6.4. **Contenus.** Les Contenus sont rédigés ou sélectionnés par notre équipe à partir de sources identifiées, à titre d'information générale. Les articles du blog citent leurs sources.
 
-### 7.5 Échec de paiement
-Si un renouvellement échoue, ton abonnement passe en période de grâce pendant laquelle le paiement est retenté. Sans régularisation, il prend fin et ton compte repasse en Free, sans perte de tes données.
+6.5. **Gamification.** Les points, niveaux, badges, séries et récompenses n'ont aucune valeur monétaire ; ils ne sont ni cessibles, ni échangeables, ni remboursables.
 
-## 8. Parrainage
+## 7. Avertissement relatif à la santé
 
-- Chaque compte dispose d'un code d'invitation personnel.
-- La personne invitée obtient 7 jours d'essai au lieu de 3.
-- Tu gagnes 7 jours d'Omeo Plus par personne invitée qui confirme son email et enregistre au moins un repas, dans la limite de 35 jours au total.
-- Les parrainages frauduleux (faux comptes, comptes créés sur le même appareil, revente de codes) sont annulés, et les jours obtenus retirés.
+7.1. **Le Service ne fournit ni diagnostic, ni traitement, ni prescription, ni avis médical.** Il ne remplace pas la consultation d'un médecin, d'un diététicien ou de tout autre professionnel de santé. Le Service n'est pas un dispositif médical au sens du règlement (UE) 2017/745 ni des réglementations nationales équivalentes : il n'est pas destiné au diagnostic, à la prévention, au suivi ou au traitement d'une maladie.
 
-## 9. Règles d'utilisation
+7.2. Les fiches plantes décrivent des usages traditionnels et des apports nutritionnels ; elles ne constituent pas des recommandations thérapeutiques. Certaines plantes interagissent avec des médicaments ou sont déconseillées pendant la grossesse ; les précautions connues sont indiquées sur chaque fiche, sans prétendre à l'exhaustivité.
 
-Tu t'engages à ne pas :
-- utiliser le Service à des fins illégales ou pour nuire à autrui ;
-- téléverser des photos qui ne représentent pas des repas, ou des contenus illicites, violents, à caractère sexuel ou portant atteinte aux droits d'autrui ;
-- tenter d'accéder aux données d'autres personnes, de contourner les quotas ou les limites techniques, ou de perturber le Service ;
-- extraire massivement des contenus ou des données (robots, scraping), ou copier le Service ;
-- revendre ou céder ton compte ou ton abonnement.
+7.3. Les exercices, séances et programmes impliquent un effort physique. Consultez un médecin avant de commencer si vous avez un problème de santé, et cessez immédiatement en cas de douleur thoracique, de malaise, de vertige ou d'essoufflement inhabituel.
 
-En cas de manquement, nous pouvons suspendre ou fermer ton compte, après t'avoir prévenu·e sauf urgence ou obligation légale. Tu peux contester cette décision en écrivant au support.
+7.4. **En cas d'urgence, contactez immédiatement les services d'urgence de votre pays.** Le Service n'est pas surveillé en temps réel et n'est pas un moyen d'alerte.
 
-## 10. Tes contenus
+## 8. Intelligence artificielle
 
-- Tu restes propriétaire des photos et textes que tu envoies.
-- Tu nous autorises à les utiliser **uniquement** pour faire fonctionner le Service : analyser tes repas, afficher ton historique, traiter tes demandes de support.
-- **Avis sur les analyses** : quand tu donnes un avis (👍 ou 👎) ou corriges une analyse, tu nous autorises à utiliser cet avis, la photo et la correction concernées pour améliorer notre base d'aliments et la qualité des analyses. Ces éléments sont dissociés de ton identité au plus tard lors de la suppression de ton compte.
-- Tu peux supprimer à tout moment la photo d'un repas.
+8.1. Certaines fonctions reposent sur des modèles d'intelligence artificielle fournis par des tiers. Leurs résultats peuvent être incomplets ou erronés. Ils sont présentés comme tels dans le Service et restent modifiables par vous.
 
-## 11. Propriété d'Omeo
+8.2. Aucune décision produisant des effets juridiques à votre égard ou vous affectant de manière significative n'est prise sur le seul fondement d'un traitement automatisé, au sens de l'article 22 du RGPD.
 
-L'application, le site, la marque, le logo, les contenus éditoriaux (recettes, fiches, vidéos, programmes) et la base d'aliments sont protégés. Ils sont mis à ta disposition pour un usage personnel et non commercial. Toute reproduction ou réutilisation non autorisée est interdite.
+8.3. Les modalités de transmission des données aux fournisseurs de modèles sont décrites dans la [politique de confidentialité](privacy).
 
-## 12. Disponibilité et évolution du Service
+## 9. Offres et abonnement Omeo Plus
 
-Nous faisons notre possible pour que le Service soit disponible et fiable, mais il peut être interrompu pour maintenance, mise à jour ou en cas d'incident. Une version récente de l'app peut être exigée pour continuer à l'utiliser. Nous pouvons faire évoluer les fonctionnalités ; si une évolution retire une fonctionnalité essentielle d'Omeo Plus, tu peux résilier et être remboursé·e au prorata de la période restante pour un abonnement pris sur le site.
+### 9.1 Les Offres
+- **Essai** : à l'inscription, vous accédez gratuitement aux fonctions d'Omeo Plus pendant 3 jours, ou 7 jours avec un code d'invitation valide. Aucun moyen de paiement n'est demandé ; l'Essai ne se convertit jamais automatiquement en abonnement payant.
+- **Free** : à l'issue de l'Essai, le Service reste accessible gratuitement avec des fonctions et des quotas limités.
+- **Omeo Plus** : abonnement mensuel ou annuel donnant accès à l'ensemble des fonctions, dans la limite des quotas d'usage raisonnable indiqués.
 
-## 13. Responsabilité
+Le détail des fonctions et quotas de chaque Offre est présenté dans l'application et sur my-omeo.app/pricing avant toute souscription. Une analyse qui échoue de notre fait n'est pas décomptée.
 
-- Omeo est responsable des dommages directs causés par un manquement à ces conditions, dans les limites prévues par la loi applicable.
-- Omeo n'est pas responsable des décisions de santé prises sur la seule base des repères du Service, des erreurs dues à des informations inexactes que tu as fournies, ni des interruptions causées par les stores, ton opérateur ou ton appareil.
-- Rien dans ces conditions ne limite ta responsabilité ou la nôtre lorsque la loi l'interdit, ni les droits que te reconnaît la loi de protection des consommateurs de ton pays.
+### 9.2 Prix et paiement
+- Les prix sont exprimés en **dollars américains (USD)**, toutes taxes applicables comprises selon le canal d'achat. Les Stores peuvent afficher un montant converti dans votre devise ; le montant débité est celui confirmé par le Store au moment de l'achat.
+- **Achat dans l'application** : le paiement est traité par le Store, selon ses propres conditions.
+- **Achat sur le site** : le paiement (carte bancaire, Apple Pay, Google Pay ou autres moyens proposés) est traité par notre prestataire de paiement [PRESTATAIRE DE PAIEMENT]. Omeo n'a jamais accès à vos données de carte.
+- Un récapitulatif de la commande vous est présenté avant validation, et une confirmation vous est adressée par email.
 
-## 14. Suppression du compte
+### 9.3 Durée, renouvellement et résiliation
+- L'abonnement est conclu pour la période choisie (un mois ou un an) et se **renouvelle tacitement** pour une période identique, au prix alors en vigueur, sauf résiliation.
+- Vous pouvez résilier à tout moment, au plus tard 24 heures avant la date de renouvellement :
+  - abonnement souscrit dans un Store : depuis les réglages d'abonnement du Store ;
+  - abonnement souscrit sur le site : depuis la page Abonnement de my-omeo.app.
+- La résiliation prend effet au terme de la période en cours ; l'accès à Omeo Plus est maintenu jusqu'à cette date.
+- Toute modification de prix vous est notifiée au moins 30 jours avant le renouvellement concerné ; vous pouvez résilier avant son application.
+- **La suppression du Compte ne résilie pas un abonnement souscrit dans un Store** : la résiliation doit être faite dans le Store.
 
-Tu peux supprimer ton compte depuis **Profil › Paramètres › Supprimer mon compte**, ou depuis my-omeo.app/suppression-compte. Tes données sont effacées dans un délai de 30 jours, à l'exception de celles que la loi nous oblige à conserver (voir la politique de confidentialité).
+### 9.4 Droit de rétractation et remboursement
+- **Achats dans un Store** : les remboursements relèvent des politiques de Google ou d'Apple.
+- **Achats sur le site** : lorsque la loi qui vous est applicable vous accorde un droit de rétractation (par exemple 14 jours pour les consommateurs de l'Union européenne, article 9 de la directive 2011/83/UE), vous demandez expressément, en validant votre commande, que le Service commence immédiatement et reconnaissez que vous perdez ce droit dès cette exécution, conformément à l'article 16, point m), de cette directive et aux dispositions nationales équivalentes. À titre commercial, Omeo rembourse toutefois intégralement un premier abonnement souscrit sur le site si vous en faites la demande dans les 14 jours suivant le paiement.
 
-## 15. Droit applicable et litiges
+### 9.5 Défaut de paiement
+En cas d'échec d'un renouvellement, l'abonnement entre dans une période de grâce pendant laquelle le paiement est de nouveau tenté. À défaut de régularisation, l'abonnement prend fin et le Compte repasse en offre Free, sans perte de données.
 
-Ces conditions sont soumises au droit [PAYS DU SIÈGE]. En cas de difficulté, contacte d'abord le support : la plupart des problèmes se règlent ainsi. À défaut d'accord amiable, le litige sera porté devant les juridictions compétentes, sans préjudice des règles protectrices du pays de résidence du consommateur.
+## 10. Parrainage
 
-## 16. Contact
+- Chaque Compte dispose d'un code d'invitation personnel. La personne invitée bénéficie d'un Essai de 7 jours au lieu de 3.
+- Le parrain obtient 7 jours d'Omeo Plus par personne invitée qui confirme son adresse email et enregistre au moins un repas, dans la limite de 35 jours au total.
+- Tout parrainage frauduleux (comptes fictifs, comptes multiples sur un même appareil, revente de codes) entraîne l'annulation des avantages obtenus.
 
-Support : depuis l'app (**Profil › Aide et contact**), sur my-omeo.app/contact, ou à [EMAIL DE CONTACT].
+## 11. Règles d'utilisation
+
+Vous vous engagez à ne pas :
+- utiliser le Service à des fins illicites, frauduleuses ou portant atteinte aux droits de tiers ;
+- téléverser des contenus illicites, violents, à caractère sexuel, haineux ou portant atteinte à la vie privée ou au droit à l'image d'autrui, ou des photographies sans rapport avec un repas ;
+- publier dans les commentaires du blog des contenus injurieux, diffamatoires, publicitaires ou des allégations de santé trompeuses ;
+- tenter d'accéder aux données d'autres personnes, de contourner les quotas ou mesures de sécurité, ou de perturber le fonctionnement du Service ;
+- procéder à une extraction automatisée ou massive des Contenus ou des données, ou à l'ingénierie inverse du Service, sauf dans les limites autorisées par la loi ;
+- céder, louer ou revendre votre Compte ou votre abonnement.
+
+## 12. Modération, suspension et résiliation par Omeo
+
+12.1. Nous pouvons retirer un contenu manifestement contraire aux présentes Conditions, notamment un commentaire, après signalement ou contrôle.
+
+12.2. En cas de manquement grave ou répété, nous pouvons suspendre ou résilier votre Compte, après vous en avoir informé et invité à présenter vos observations, sauf urgence, risque pour la sécurité d'autrui ou obligation légale. La décision est motivée. Vous pouvez la contester en écrivant au support ; votre réclamation sera examinée par une personne.
+
+12.3. En cas de résiliation imputable à Omeo sans faute de votre part, la part non consommée d'un abonnement souscrit sur le site vous est remboursée au prorata.
+
+## 13. Vos contenus
+
+13.1. Vous restez titulaire des droits sur les photographies, textes et commentaires que vous transmettez.
+
+13.2. Vous accordez à Omeo une licence non exclusive, gratuite et mondiale, limitée à la durée nécessaire, pour héberger, reproduire et traiter ces contenus **aux seules fins de fournir le Service** (analyse de vos repas, historique, support) et, pour les commentaires publiés sur le blog, de les afficher publiquement.
+
+13.3. Lorsque vous donnez un avis sur une analyse ou la corrigez, vous autorisez Omeo à utiliser cet avis, la photographie et la correction associées pour améliorer sa base d'aliments et la qualité des analyses. Ces éléments sont dissociés de votre identité au plus tard lors de la suppression du Compte. Vous pouvez vous y opposer selon les modalités de la [politique de confidentialité](privacy).
+
+13.4. Vous pouvez supprimer à tout moment la photographie d'un repas.
+
+## 14. Propriété intellectuelle d'Omeo
+
+Le Service, la marque et le logo Omeo, les Contenus, la base d'aliments, les logiciels et leur architecture sont protégés par le droit de la propriété intellectuelle. Omeo vous concède un droit d'utilisation personnel, non exclusif, non cessible et non commercial, pour la durée de votre Compte. Toute autre utilisation, reproduction, extraction ou réutilisation, totale ou partielle, sans autorisation écrite préalable est interdite.
+
+## 15. Disponibilité et évolution du Service
+
+15.1. Omeo met en œuvre les moyens raisonnables pour assurer l'accessibilité et le bon fonctionnement du Service, sans garantir une disponibilité ininterrompue. Le Service peut être suspendu pour maintenance, mise à jour ou incident ; nous nous efforçons d'en limiter la durée et de prévenir les interruptions programmées.
+
+15.2. Une version récente de l'application peut être nécessaire. Nous pouvons faire évoluer le Service ; si une évolution supprime une fonction essentielle d'Omeo Plus, vous pouvez résilier votre abonnement et obtenir le remboursement au prorata de la période restante pour un abonnement souscrit sur le site, sans préjudice des garanties légales de conformité qui vous sont applicables.
+
+## 16. Responsabilité
+
+16.1. Omeo est responsable de la bonne exécution de ses obligations, dans les conditions prévues par la loi applicable. Les estimations, Repères et Contenus étant fournis à titre informatif (articles 6 à 8), Omeo n'est pas responsable des décisions de santé prises sur leur seul fondement, des conséquences d'informations inexactes que vous avez fournies, ni des dysfonctionnements imputables aux Stores, à votre opérateur, à votre appareil ou à un cas de force majeure.
+
+16.2. Aucune stipulation des Conditions n'a pour effet d'exclure ou de limiter la responsabilité d'Omeo en cas de faute lourde ou intentionnelle, de dommage corporel, ou lorsque la loi l'interdit, ni de vous priver des droits que vous tirez des dispositions impératives de protection des consommateurs de votre pays de résidence.
+
+## 17. Force majeure
+
+Aucune des parties n'est responsable d'un manquement causé par un événement de force majeure, c'est-à-dire un événement échappant à son contrôle, qui ne pouvait être raisonnablement prévu et dont les effets ne peuvent être évités par des mesures appropriées.
+
+## 18. Durée et suppression du Compte
+
+Les Conditions s'appliquent pendant toute la durée d'utilisation du Service. Vous pouvez supprimer votre Compte à tout moment depuis **Profil › Supprimer mon compte**, ou sur my-omeo.app/delete-account. Vos données sont effacées dans un délai de 30 jours, à l'exception de celles dont la conservation est imposée par la loi (voir la [politique de confidentialité](privacy)).
+
+## 19. Dispositions générales
+
+- **Intégralité** : les Conditions et les documents auxquels elles renvoient constituent l'intégralité de l'accord entre vous et Omeo concernant le Service.
+- **Divisibilité** : si une stipulation est jugée nulle ou inapplicable, les autres stipulations restent en vigueur.
+- **Non-renonciation** : le fait de ne pas se prévaloir d'un manquement ne vaut pas renonciation à s'en prévaloir ultérieurement.
+- **Cession** : Omeo peut céder le contrat à une entité qui reprend le Service, à condition que vos droits ne soient pas diminués ; vous en serez informé.
+- **Preuve** : les enregistrements informatiques conservés dans nos systèmes dans des conditions raisonnables de sécurité font foi des échanges et des acceptations, sauf preuve contraire.
+
+## 20. Droit applicable, réclamations et litiges
+
+20.1. Les Conditions sont régies par le droit [PAYS DU SIÈGE]. Si vous agissez en qualité de consommateur, ce choix ne vous prive pas de la protection des dispositions impératives de la loi de votre pays de résidence habituelle (notamment l'article 6 du règlement (CE) n° 593/2008 « Rome I » pour les résidents de l'Union européenne).
+
+20.2. Toute réclamation peut être adressée au support (article 22). Nous accusons réception sous 7 jours et répondons sur le fond dans un délai de 30 jours.
+
+20.3. À défaut de solution amiable, si vous résidez dans l'Union européenne, vous pouvez recourir gratuitement au médiateur de la consommation suivant : [MÉDIATEUR DE LA CONSOMMATION, COORDONNÉES]. Vous pouvez également saisir les juridictions compétentes, qui sont, pour un consommateur, celles de son lieu de résidence lorsque la loi le prévoit ; à défaut, les juridictions de [VILLE DU SIÈGE].
+
+## 21. Langue
+
+Les Conditions sont proposées en français, anglais, espagnol, portugais, arabe, chinois, japonais et allemand. **La version française fait foi** ; les traductions sont fournies pour votre commodité. En cas de divergence, la version française prévaut, sauf disposition impérative contraire de la loi applicable.
+
+## 22. Contact
+
+Support : depuis l'application (**Profil › Aide et contact**), sur my-omeo.app/contact, ou à [EMAIL DE CONTACT].
+Adresse postale : [RAISON SOCIALE], [ADRESSE].

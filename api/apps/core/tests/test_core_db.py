@@ -183,6 +183,10 @@ class TestSeedReference:
         for name in (Level.objects.get(rank=1).name, Badge.objects.get(code="streak_7").name):
             assert set(name) == set(LOCALES)
         assert set(LegalDocument.objects.get(kind="terms", version=1).title) == set(LOCALES)
+        for document in LegalDocument.objects.filter(version=1):
+            assert set(document.body) == set(LOCALES), document.kind
+            # Les mentions à compléter sont les mêmes dans toutes les langues
+            assert len({tuple(sorted(set(placeholders_in(text)))) for text in document.body.values()}) == 1, document.kind
 
     def test_fills_missing_locales_without_overwriting(self) -> None:
         call_command("seed_reference", verbosity=0)

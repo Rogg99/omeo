@@ -1,6 +1,6 @@
 # Blog Omeo et bot « Omeo Fit »
 
-> Statut : étapes 1 à 5 livrées (2026-12-13) : API, site, seeder, interactions, mobile, admin, bot. Étapes suivantes : couvertures et IndexNow, Search Console. Un article par semaine, généré en brouillon par un bot interne, relu par un humain, publié avec un SEO entièrement automatisé.
+> Statut : les 7 étapes sont livrées (2026-12-13) : API, site, seeder, interactions, mobile, admin, bot, couvertures et IndexNow, Search Console. Reste à faire : voir « Ce qui reste » en fin de document. Un article par semaine, généré en brouillon par un bot interne, relu par un humain, publié avec un SEO entièrement automatisé.
 
 ## 1. Objectifs
 
@@ -67,7 +67,17 @@ Mar 07:00  publish         → publie si l'article est validé, sinon reporte à
 > - Réglages admin : `blog.bot_enabled`, `blog.veille_feeds` (liste `{url, publisher}`, https uniquement), `blog.pubmed_terms` (requête par rubrique), `ai.blog_model` (sinon `ai.text_model`). Clé : celle d'OpenRouter (Réglages > IA), donc un modèle Claude via OpenRouter.
 > - Le brouillon est écrit en français puis traduit en anglais ; le JSON est refusé s'il cite une source absente, contient une formule interdite, un lien ou du HTML, n'a pas 4 à 6 questions de FAQ ou sort de 700 à 2 200 mots. Trois essais, sinon le sujet repasse en idée (rejeté au troisième échec). Chaque appel est journalisé (`GenerationLog` : modèle, jetons, coût).
 > - L'article créé est « à relire », signé « Omeo Fit », daté du mardi suivant 07:00. Le mardi, `publish` ne fait que rafraîchir le site pour les articles déjà validés dans l'admin ; un brouillon non validé glisse d'une semaine.
-> - Pas encore branchés : Google Trends et sociétés savantes (pas d'API ouverte fiable), image de couverture (étape 6).
+> - Pas encore branchés : Google Trends et sociétés savantes (pas d'API ouverte fiable).
+>
+> Étape 6 (images, indexation) :
+> - Couverture : photo Unsplash cherchée avec le mot-clé anglais du brouillon, copiée dans le bucket public (`blog/covers/`), crédit du photographe (`cover_credit`) affiché sous la couverture sur le site et dans l'app. Clé saisie dans Réglages > IA (`ai.unsplash_access_key`, chiffrée). Sans clé : aplat de la rubrique ; l'équipe peut choisir une autre image à la relecture. Image Open Graph : déjà générée par le site.
+> - IndexNow : à la validation d'un article dans l'admin, un ping est programmé à l'heure de parution, avec l'adresse de chaque langue. Variables `INDEXNOW_KEY` (API et site, identiques ; le site sert la clé dans `/.well-known/indexnow.txt`) et `WEB_PUBLIC_URL` (API).
+>
+> Étape 7 (boucle de suivi, dimanche 05:00, `search_sync`) :
+> - Variables `SEARCH_CONSOLE_PROPERTY` (par défaut `sc-domain:my-omeo.app`) et `SEARCH_CONSOLE_SERVICE_ACCOUNT_JSON` (compte de service ajouté en lecture à la propriété). Sans elles, la tâche ne fait rien.
+> - Statistiques de chaque article sur 28 jours (`ArticleSearchStat`, toutes langues confondues).
+> - Article publié depuis plus de 90 jours dont les clics baissent d'au moins 30 % (et au moins 20 clics avant) : suggestion de mise à jour (`Topic.refresh_of`), que le bot ne traite jamais.
+> - Requêtes vues au moins 100 fois, classées au-delà de la 8e place, rattachables à une rubrique et pas encore couvertes : jusqu'à 5 idées de sujets par semaine, reprises par `topic_pick`.
 
 ### 4.1 Veille (`veille_scan`)
 
@@ -277,3 +287,10 @@ POST   /blog/comments/{id}/report
 - **Images** : génération par IA ou banque d'images ?
 - **Validation humaine obligatoire** : recommandée, car Google pénalise les contenus santé générés sans relecture.
 - **Budget** : coût mensuel de l'API Claude et des images (estimation à faire à l'étape 3).
+
+## Ce qui reste
+
+- iOS : Associated Domains (`applinks:my-omeo.app`) et fichier `apple-app-site-association` pour ouvrir les articles dans l'app.
+- Configurer en production : `ANDROID_CERT_SHA256` (site), `INDEXNOW_KEY` (API et site), `SEARCH_CONSOLE_SERVICE_ACCOUNT_JSON` (API), clé Unsplash (admin), `ai.blog_model`.
+- Admin : écran des idées de sujets et des suggestions de mise à jour (`Topic`), statistiques Search Console sur la fiche article.
+- Veille : Google Trends et sociétés savantes.

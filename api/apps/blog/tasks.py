@@ -15,7 +15,7 @@ from django.db import transaction
 from django.utils import timezone
 
 from apps.blog import indexnow
-from apps.blog.bot import cover, topics, veille, writer
+from apps.blog.bot import cover, search, topics, veille, writer
 from apps.blog.models import Article, Topic, TopicStatus
 from apps.core import settings_store
 from apps.core.models import ContentStatus
@@ -75,6 +75,18 @@ def publish() -> int:
     if count:
         transaction.on_commit(lambda: revalidate_web.delay(["blog"]))
     return count
+
+
+@shared_task(ignore_result=True)
+def search_sync() -> dict[str, int]:
+    """Search Console (dimanche) : statistiques, suggestions de mise à jour, idées de sujets."""
+    try:
+        result = search.sync()
+    except (httpx.HTTPError, ValueError) as exc:
+        log.warning("blog search console: %s", exc.__class__.__name__)
+        return {}
+    log.info("blog search console: %s", result)
+    return result
 
 
 @shared_task(ignore_result=True, autoretry_for=(httpx.HTTPError,), retry_backoff=True, retry_kwargs={"max_retries": 3})

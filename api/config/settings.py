@@ -320,11 +320,15 @@ CELERY_BEAT_SCHEDULE = {
     "blog-topic": {"task": "apps.blog.tasks.topic_pick", "schedule": crontab(day_of_week=1, hour=8, minute=0)},
     "blog-draft": {"task": "apps.blog.tasks.draft_generate", "schedule": crontab(day_of_week=1, hour=9, minute=0)},
     "blog-publish": {"task": "apps.blog.tasks.publish", "schedule": crontab(day_of_week=2, hour=7, minute=0)},
+    "blog-search": {"task": "apps.blog.tasks.search_sync", "schedule": crontab(day_of_week=0, hour=5, minute=0)},
 }
 
 # Blog : adresse publique du site (liens envoyés à IndexNow) et clé IndexNow, la même que celle du site
 WEB_PUBLIC_URL = env("WEB_PUBLIC_URL", default="https://my-omeo.app")
 INDEXNOW_KEY = env("INDEXNOW_KEY", default="")
+# Search Console : propriété suivie et compte de service (JSON, lecture seule, ajouté comme utilisateur de la propriété)
+SEARCH_CONSOLE_PROPERTY = env("SEARCH_CONSOLE_PROPERTY", default="sc-domain:my-omeo.app")
+SEARCH_CONSOLE_SERVICE_ACCOUNT_JSON = env("SEARCH_CONSOLE_SERVICE_ACCOUNT_JSON", default="")
 
 # ───────────────────────── IA ─────────────────────────
 # Fournisseurs IA (OpenRouter, RodiumAI…) : configurés UNIQUEMENT depuis l'admin (apps/core/integrations.py),

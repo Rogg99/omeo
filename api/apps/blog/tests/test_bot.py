@@ -291,3 +291,60 @@ def test_admin_publish_schedules_indexnow(topic, monkeypatch, django_capture_on_
         _article_on_publish(article)
     assert calls[0]["args"] == [str(article.pk)]
     assert calls[0]["eta"] == article.published_at
+
+
+def test_search_sync_stats_refresh_and_ideas(topic, settings):
+    from apps.blog.bot import search
+    from apps.blog.models import ArticleSearchStat
+
+    sid = str(topic.sources.get().pk)
+    article = writer.write(topic, client=FakeClient(_draft(sid), _draft(sid, words=300, slug="walk"))).article
+    Article.objects.filter(pk=article.pk).update(
+        status=ContentStatus.PUBLISHED, published_at=timezone.now() - timedelta(days=200)
+    )
+    today = datetime(2026, 12, 13, tzinfo=UTC).date()
+    current_end = "2026-12-10"
+
+    def fetch(body):
+        if body["dimensions"] == ["query"]:
+            return [
+                {"keys": ["tension artérielle et sel"], "impressions": 500, "position": 14},
+                {"keys": ["marche et tension"], "impressions": 900, "position": 20},  # mot-clé déjà couvert
+                {"keys": ["tension et café"], "impressions": 40, "position": 30},  # trop peu vue
+                {"keys": ["recette de crêpes"], "impressions": 800, "position": 15},  # hors rubriques
+            ]
+        recent = body["endDate"] == current_end
+        return [
+            {
+                "keys": ["https://my-omeo.app/fr/blog/cardio/marcher-chaque-jour"],
+                "clicks": 5 if recent else 40,
+                "impressions": 300,
+                "position": 9,
+            },
+            {
+                "keys": ["https://my-omeo.app/en/blog/cardio/walk"],
+                "clicks": 3 if recent else 10,
+                "impressions": 100,
+                "position": 13,
+            },
+            {"keys": ["https://my-omeo.app/fr/blog"], "clicks": 99, "impressions": 999, "position": 2},
+        ]
+
+    assert search.sync(fetch=fetch, today=today) == {"stats": 1, "refreshes": 1, "ideas": 1}
+    stat = ArticleSearchStat.objects.get(article=article)
+    assert (stat.clicks, stat.impressions, stat.position) == (8, 400, 10.0)
+    refresh = Topic.objects.get(refresh_of=article)
+    assert refresh.status == TopicStatus.IDEA
+    assert "50 → 8" in refresh.rejection_reason
+    idea = Topic.objects.get(keyword="tension artérielle et sel")
+    assert idea.pillar.slug == "cardio"
+    # Une seconde passe ne duplique rien, et le bot ne choisit jamais une mise à jour.
+    assert search.sync(fetch=fetch, today=today) == {"stats": 1, "refreshes": 0, "ideas": 0}
+    assert topics.pick() == idea
+
+
+def test_search_sync_without_credentials_is_a_no_op(settings):
+    from apps.blog.bot import search
+
+    settings.SEARCH_CONSOLE_SERVICE_ACCOUNT_JSON = ""
+    assert search.sync() == {"stats": 0, "refreshes": 0, "ideas": 0}

@@ -192,6 +192,8 @@ class Topic(BaseModel):
     status = models.CharField(max_length=10, choices=TopicStatus.choices, default=TopicStatus.IDEA)
     sources = models.ManyToManyField(Source, blank=True, related_name="topics")
     article = models.OneToOneField(Article, on_delete=models.SET_NULL, null=True, blank=True, related_name="topic")
+    # Suggestion de mise à jour d'un article publié (Search Console) : traitée par l'équipe, jamais par le bot.
+    refresh_of = models.ForeignKey(Article, on_delete=models.CASCADE, null=True, blank=True, related_name="refreshes")
     attempts = models.PositiveSmallIntegerField(default=0)
     rejection_reason = models.CharField(max_length=300, blank=True)
 
@@ -217,3 +219,18 @@ class GenerationLog(BaseModel):
     tokens_in = models.PositiveIntegerField(default=0)
     tokens_out = models.PositiveIntegerField(default=0)
     cost_usd_micros = models.PositiveBigIntegerField(null=True, blank=True)
+
+
+class ArticleSearchStat(BaseModel):
+    """Performance Google d'un article sur 28 jours glissants (Search Console), une ligne par fin de période."""
+
+    article = models.ForeignKey(Article, on_delete=models.CASCADE, related_name="search_stats")
+    period_end = models.DateField()
+    clicks = models.PositiveIntegerField(default=0)
+    impressions = models.PositiveIntegerField(default=0)
+    position = models.FloatField(default=0)
+
+    class Meta:
+        constraints: ClassVar = [
+            models.UniqueConstraint(fields=["article", "period_end"], name="blog_search_stat_unique"),
+        ]

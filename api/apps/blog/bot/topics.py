@@ -21,7 +21,7 @@ def pillar_of_week(today=None) -> Pillar | None:
     return pillars[week % len(pillars)]
 
 
-def _used_keywords() -> set[str]:
+def used_keywords() -> set[str]:
     used: set[str] = set()
     for keywords in Article.objects.values_list("keyword", flat=True):
         used.update(str(v).strip().lower() for v in (keywords or {}).values() if v)
@@ -36,16 +36,25 @@ def _used_keywords() -> set[str]:
 @transaction.atomic
 def pick(today=None) -> Topic | None:
     """Renvoie le sujet à rédiger, ou None s'il n'y a rien d'exploitable. Un sujet déjà en cours est repris."""
-    current = Topic.objects.select_for_update().filter(status=TopicStatus.DRAFTING).first()
+    current = Topic.objects.select_for_update().filter(status=TopicStatus.DRAFTING, refresh_of__isnull=True).first()
     if current is not None:
         return current
     pillar = pillar_of_week(today)
     if pillar is None:
         return None
     idea = (
-        Topic.objects.select_for_update().filter(status=TopicStatus.IDEA, pillar=pillar).order_by("created_at").first()
+        Topic.objects.select_for_update()
+        .filter(status=TopicStatus.IDEA, pillar=pillar, refresh_of__isnull=True)
+        .order_by("created_at")
+        .first()
     )
-    idea = idea or Topic.objects.select_for_update().filter(status=TopicStatus.IDEA).order_by("created_at").first()
+    idea = (
+        idea
+        or Topic.objects.select_for_update()
+        .filter(status=TopicStatus.IDEA, refresh_of__isnull=True)
+        .order_by("created_at")
+        .first()
+    )
     since = timezone.now() - timedelta(days=RECENT_DAYS)
     if idea is not None:
         if not idea.sources.exists():
@@ -54,7 +63,7 @@ def pick(today=None) -> Topic | None:
         idea.status = TopicStatus.DRAFTING
         idea.save(update_fields=["status", "updated_at"])
         return idea
-    used = _used_keywords()
+    used = used_keywords()
     candidates = [
         s
         for s in Source.objects.filter(pillar=pillar, found_at__gte=since, topics__isnull=True).order_by(

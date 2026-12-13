@@ -105,6 +105,7 @@ import 'package:omeo_api/src/model/auth_result.dart';
 import 'package:omeo_api/src/model/badge_ref.dart';
 import 'package:omeo_api/src/model/balance.dart';
 import 'package:omeo_api/src/model/blog_article.dart';
+import 'package:omeo_api/src/model/blog_article_all_of_cover_credit.dart';
 import 'package:omeo_api/src/model/blog_article_all_of_faq.dart';
 import 'package:omeo_api/src/model/blog_article_all_of_quotes.dart';
 import 'package:omeo_api/src/model/blog_article_all_of_seo.dart';
@@ -695,6 +696,9 @@ ReturnType deserialize<ReturnType, BaseType>(
       return Balance.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'BlogArticle':
       return BlogArticle.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'BlogArticleAllOfCoverCredit':
+      return BlogArticleAllOfCoverCredit.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
     case 'BlogArticleAllOfFaq':
       return BlogArticleAllOfFaq.fromJson(value as Map<String, dynamic>)
           as ReturnType;

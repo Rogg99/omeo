@@ -23,6 +23,7 @@ Name | Type | Description | Notes
 **commentsCount** | **int** | Commentaires et réponses visibles | 
 **locales** | **List&lt;String&gt;** | Langues rédigées (les autres sont servies par repli) | 
 **slugs** | **Map&lt;String, String&gt;** | Adresse de l'article par langue rédigée (clés = codes de langue) | 
+**coverCredit** | [**BlogArticleAllOfCoverCredit**](BlogArticleAllOfCoverCredit.md) |  | [optional] 
 **body** | **String** | Markdown, titres à partir de ## | 
 **keyPoints** | **List&lt;String&gt;** |  | 
 **faq** | [**List&lt;BlogArticleAllOfFaq&gt;**](BlogArticleAllOfFaq.md) |  | 

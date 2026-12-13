@@ -1228,5 +1228,6 @@
   "appBlogRules": "Seja gentil. Sem links nem conselhos médicos: comentários suspeitos são revisados antes de aparecer.",
   "appBlogActionError": "Não funcionou. Tente de novo em instantes.",
   "appBlogCommentsEmpty": "Seja a primeira pessoa a comentar.",
-  "appBlogCommentsTitle": "Comentários"
+  "appBlogCommentsTitle": "Comentários",
+  "appBlogPhotoCredit": "Foto: {name} no Unsplash"
 }

@@ -2966,6 +2966,12 @@ export interface components {
             /** @description Langues rédigées (les autres sont servies par repli) */
             locales: string[];
             slugs: components["schemas"]["BlogSlugs"];
+            /** @description Auteur de la photo de couverture, à afficher avec un lien (photos Unsplash) ; null sinon */
+            cover_credit?: {
+                name: string;
+                /** Format: uri */
+                url: string;
+            } | null;
             /** @description Markdown, titres à partir de ## */
             body: string;
             key_points: string[];

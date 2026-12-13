@@ -56,6 +56,8 @@ const schema = z
           .filter(Boolean),
       )
       .pipe(z.array(z.string().regex(/^([0-9A-F]{2}:){31}[0-9A-F]{2}$/))),
+    // Clé IndexNow (la même que INDEXNOW_KEY de l'API), servie dans /.well-known/indexnow.txt
+    INDEXNOW_KEY: optional.pipe(z.string().regex(/^[a-zA-Z0-9-]{8,128}$/).optional()),
     ANALYTICS_PROVIDER: z.enum(["none", "plausible", "umami"]).default("none"),
     ANALYTICS_SCRIPT_URL: optional.pipe(z.url().optional()),
     ANALYTICS_EVENT_URL: optional.pipe(z.url().optional()),

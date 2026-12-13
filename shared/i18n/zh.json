@@ -185,7 +185,8 @@
       "rules": "请友善发言。不要发布链接或医疗建议：可疑评论会在发布前审核。",
       "action_error": "操作失败，请稍后再试。",
       "comments_empty": "来发表第一条评论吧。",
-      "comments_title": "评论"
+      "comments_title": "评论",
+      "photo_credit": "图片：{name}，来自 Unsplash"
     }
   },
   "web": {
@@ -691,7 +692,8 @@
         "chars_left": "{count, plural, other {还可输入 # 个字符}}",
         "rules": "请友善发言。不要发布链接或医疗建议：可疑评论会在发布前审核。",
         "replying_to": "回复 {name}"
-      }
+      },
+      "photo_credit": "图片：{name}，来自 Unsplash"
     }
   },
   "admin": {

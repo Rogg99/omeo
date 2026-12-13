@@ -4405,5 +4405,13 @@
   "appBlogCommentsEmpty": "Sois la première personne à commenter.",
   "@appBlogCommentsEmpty": {},
   "appBlogCommentsTitle": "Commentaires",
-  "@appBlogCommentsTitle": {}
+  "@appBlogCommentsTitle": {},
+  "appBlogPhotoCredit": "Photo : {name} sur Unsplash",
+  "@appBlogPhotoCredit": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

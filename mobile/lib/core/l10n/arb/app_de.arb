@@ -1228,5 +1228,6 @@
   "appBlogRules": "Bleib freundlich. Keine Links und keine medizinischen Ratschläge: Verdächtige Kommentare werden vor der Veröffentlichung geprüft.",
   "appBlogActionError": "Das hat nicht geklappt. Versuch es gleich noch einmal.",
   "appBlogCommentsEmpty": "Schreib den ersten Kommentar.",
-  "appBlogCommentsTitle": "Kommentare"
+  "appBlogCommentsTitle": "Kommentare",
+  "appBlogPhotoCredit": "Foto: {name} auf Unsplash"
 }

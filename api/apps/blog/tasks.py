@@ -9,11 +9,13 @@ from __future__ import annotations
 import logging
 from datetime import timedelta
 
+import httpx
 from celery import shared_task
 from django.db import transaction
 from django.utils import timezone
 
-from apps.blog.bot import topics, veille, writer
+from apps.blog import indexnow
+from apps.blog.bot import cover, topics, veille, writer
 from apps.blog.models import Article, Topic, TopicStatus
 from apps.core import settings_store
 from apps.core.models import ContentStatus
@@ -51,7 +53,10 @@ def draft_generate() -> str | None:
     if topic is None:
         return None
     result = writer.write(topic)
-    return str(result.article.pk) if result.article else None
+    if result.article is None:
+        return None
+    cover.attach(result.article, (result.article.keyword or {}).get("en") or topic.title)
+    return str(result.article.pk)
 
 
 @shared_task(ignore_result=True)
@@ -70,3 +75,21 @@ def publish() -> int:
     if count:
         transaction.on_commit(lambda: revalidate_web.delay(["blog"]))
     return count
+
+
+@shared_task(ignore_result=True, autoretry_for=(httpx.HTTPError,), retry_backoff=True, retry_kwargs={"max_retries": 3})
+def indexnow_ping(article_id: str) -> bool:
+    """Programmé à la publication (heure de parution) ; ne fait rien si l'article n'est pas, ou plus, en ligne."""
+    article = Article.objects.select_related("pillar").filter(pk=article_id).first()
+    if article is None or article.status != ContentStatus.PUBLISHED or not article.published_at:
+        return False
+    if article.published_at > timezone.now():
+        return False
+    return indexnow.ping(indexnow.article_urls(article))
+
+
+def schedule_indexnow(article: Article) -> None:
+    """À appeler après la validation : ping à l'heure de parution (tout de suite si elle est passée)."""
+    eta = max(article.published_at or timezone.now(), timezone.now())
+    article_id = str(article.pk)
+    transaction.on_commit(lambda: indexnow_ping.apply_async(args=[article_id], eta=eta))

@@ -125,6 +125,7 @@ doc/Balance.md
 doc/BillingApi.md
 doc/BlogApi.md
 doc/BlogArticle.md
+doc/BlogArticleAllOfCoverCredit.md
 doc/BlogArticleAllOfFaq.md
 doc/BlogArticleAllOfQuotes.md
 doc/BlogArticleAllOfSeo.md
@@ -517,6 +518,7 @@ lib/src/model/auth_result.dart
 lib/src/model/badge_ref.dart
 lib/src/model/balance.dart
 lib/src/model/blog_article.dart
+lib/src/model/blog_article_all_of_cover_credit.dart
 lib/src/model/blog_article_all_of_faq.dart
 lib/src/model/blog_article_all_of_quotes.dart
 lib/src/model/blog_article_all_of_seo.dart
@@ -877,6 +879,7 @@ test/badge_ref_test.dart
 test/balance_test.dart
 test/billing_api_test.dart
 test/blog_api_test.dart
+test/blog_article_all_of_cover_credit_test.dart
 test/blog_article_all_of_faq_test.dart
 test/blog_article_all_of_quotes_test.dart
 test/blog_article_all_of_seo_test.dart

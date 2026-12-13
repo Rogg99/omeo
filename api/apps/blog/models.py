@@ -66,6 +66,7 @@ class Article(BaseModel):
     keyword = I18nTextField(blank=True)
     cover_key = models.CharField(max_length=255, blank=True)
     cover_alt = I18nTextField(blank=True)
+    cover_credit = models.JSONField(default=dict, blank=True)  # {name, url} : photographe (Unsplash)
     author_name = models.CharField(max_length=120)
     reviewed_by_name = models.CharField(max_length=120, blank=True)
     sources = models.ManyToManyField(Source, blank=True, related_name="articles")

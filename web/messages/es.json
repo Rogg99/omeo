@@ -557,7 +557,8 @@
         "chars_left": "{count, plural, one {Queda # carácter} other {Quedan # caracteres}}",
         "rules": "Sé amable. Sin enlaces ni consejos médicos: los comentarios sospechosos se revisan antes de publicarse.",
         "replying_to": "en respuesta a {name}"
-      }
+      },
+      "photo_credit": "Foto: {name} en Unsplash"
     }
   }
 }

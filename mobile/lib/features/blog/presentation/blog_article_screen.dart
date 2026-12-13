@@ -182,6 +182,7 @@ class _BlogArticleScreenState extends ConsumerState<BlogArticleScreen> {
       padding: const EdgeInsets.only(bottom: 48),
       children: [
         BlogCoverImage(cover: a.cover, pillar: a.pillar, height: 220),
+        if (a.coverCredit case final credit?) _PhotoCredit(credit: credit),
         Padding(
           padding: const EdgeInsets.fromLTRB(20, 20, 20, 0),
           child: Column(
@@ -420,6 +421,32 @@ class _QuoteBlock extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// Crédit du photographe (Unsplash), exigé par la licence :
+/// nom et lien vers son profil.
+class _PhotoCredit extends StatelessWidget {
+  const _PhotoCredit({required this.credit});
+
+  final BlogArticleAllOfCoverCredit credit;
+
+  @override
+  Widget build(BuildContext context) {
+    final uri = safeLink(credit.url);
+    return Padding(
+      padding: const EdgeInsetsDirectional.fromSTEB(20, 6, 20, 0),
+      child: InkWell(
+        onTap: uri == null ? null : () => unawaited(openExternal(uri)),
+        child: Text(
+          AppLocalizations.of(context).appBlogPhotoCredit(credit.name),
+          style: Theme.of(context).textTheme.bodySmall?.copyWith(
+            color: context.omeo.text2,
+            decoration: uri == null ? null : TextDecoration.underline,
+          ),
+        ),
       ),
     );
   }

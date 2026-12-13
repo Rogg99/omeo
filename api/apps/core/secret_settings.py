@@ -12,7 +12,7 @@ from typing import Any, Final
 from apps.core import crypto, settings_store
 from apps.core.models import Setting
 
-SECRET_KEYS: Final = frozenset({"ai.openrouter_api_key"})
+SECRET_KEYS: Final = frozenset({"ai.openrouter_api_key", "blog.unsplash_access_key"})
 MIN_LENGTH: Final = 10
 MAX_LENGTH: Final = 300
 MASK: Final = "***"

@@ -322,6 +322,10 @@ CELERY_BEAT_SCHEDULE = {
     "blog-publish": {"task": "apps.blog.tasks.publish", "schedule": crontab(day_of_week=2, hour=7, minute=0)},
 }
 
+# Blog : adresse publique du site (liens envoyés à IndexNow) et clé IndexNow, la même que celle du site
+WEB_PUBLIC_URL = env("WEB_PUBLIC_URL", default="https://my-omeo.app")
+INDEXNOW_KEY = env("INDEXNOW_KEY", default="")
+
 # ───────────────────────── IA ─────────────────────────
 # Fournisseurs IA (OpenRouter, RodiumAI…) : configurés UNIQUEMENT depuis l'admin (apps/core/integrations.py),
 # essayés par priorité. Les modèles par défaut sont les réglages ai.vision_model / ai.text_model.

@@ -75,6 +75,7 @@ def article_detail_out(article: Article, *, related: list[Article], liked: bool 
         **article_summary_out(article),
         "locales": written,
         "slugs": {loc: article.slug[loc] for loc in written if article.slug.get(loc)},
+        "cover_credit": article.cover_credit if article.cover_key and article.cover_credit.get("name") else None,
         "body": resolve(article.body, locale),
         "key_points": [str(point) for point in key_points],
         "faq": [

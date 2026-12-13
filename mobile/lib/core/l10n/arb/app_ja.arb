@@ -1228,5 +1228,6 @@
   "appBlogRules": "思いやりを大切に。リンクや医療アドバイスは控えてください。疑わしいコメントは公開前に確認されます。",
   "appBlogActionError": "うまくいきませんでした。少し時間をおいて再度お試しください。",
   "appBlogCommentsEmpty": "最初のコメントを書きましょう。",
-  "appBlogCommentsTitle": "コメント"
+  "appBlogCommentsTitle": "コメント",
+  "appBlogPhotoCredit": "写真：{name}（Unsplash）"
 }

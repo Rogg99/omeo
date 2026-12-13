@@ -557,7 +557,8 @@
         "chars_left": "{count, plural, other {残り # 文字}}",
         "rules": "思いやりを大切に。リンクや医療アドバイスは控えてください。疑わしいコメントは公開前に確認されます。",
         "replying_to": "{name} さんへの返信"
-      }
+      },
+      "photo_credit": "写真：{name}（Unsplash）"
     }
   }
 }

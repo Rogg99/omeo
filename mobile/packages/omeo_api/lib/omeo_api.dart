@@ -143,6 +143,7 @@ export 'package:omeo_api/src/model/auth_result.dart';
 export 'package:omeo_api/src/model/badge_ref.dart';
 export 'package:omeo_api/src/model/balance.dart';
 export 'package:omeo_api/src/model/blog_article.dart';
+export 'package:omeo_api/src/model/blog_article_all_of_cover_credit.dart';
 export 'package:omeo_api/src/model/blog_article_all_of_faq.dart';
 export 'package:omeo_api/src/model/blog_article_all_of_quotes.dart';
 export 'package:omeo_api/src/model/blog_article_all_of_seo.dart';

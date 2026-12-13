@@ -112,6 +112,13 @@ export default async function ArticlePage({ params }: Props) {
         {contentLang ? <p className="note info mt24">{t("blog.fallback_language")}</p> : null}
         <div className="mt32">
           <BlogCover article={article} sizes="(max-width: 1200px) 100vw, 1200px" priority large />
+          {article.cover_credit ? (
+            <p className="small muted mt8">
+              <a href={article.cover_credit.url} rel="noopener noreferrer nofollow" target="_blank">
+                {t("blog.photo_credit", { name: article.cover_credit.name })}
+              </a>
+            </p>
+          ) : null}
         </div>
       </div>
 

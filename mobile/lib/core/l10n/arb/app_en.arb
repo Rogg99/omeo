@@ -1228,5 +1228,6 @@
   "appBlogRules": "Be kind. No links or medical advice: suspicious comments are reviewed before they appear.",
   "appBlogActionError": "That didn't work. Try again in a moment.",
   "appBlogCommentsEmpty": "Be the first to comment.",
-  "appBlogCommentsTitle": "Comments"
+  "appBlogCommentsTitle": "Comments",
+  "appBlogPhotoCredit": "Photo: {name} on Unsplash"
 }

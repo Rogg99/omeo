@@ -1228,5 +1228,6 @@
   "appBlogRules": "كن لطيفًا. لا روابط ولا نصائح طبية: تُراجَع التعليقات المشبوهة قبل نشرها.",
   "appBlogActionError": "لم ينجح ذلك. حاول مجددًا بعد قليل.",
   "appBlogCommentsEmpty": "كن أول من يعلّق.",
-  "appBlogCommentsTitle": "التعليقات"
+  "appBlogCommentsTitle": "التعليقات",
+  "appBlogPhotoCredit": "الصورة: {name} على Unsplash"
 }

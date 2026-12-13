@@ -1325,7 +1325,8 @@
       "rules": "Be kind. No links or medical advice: suspicious comments are reviewed before they appear.",
       "action_error": "That didn't work. Try again in a moment.",
       "comments_empty": "Be the first to comment.",
-      "comments_title": "Comments"
+      "comments_title": "Comments",
+      "photo_credit": "Photo: {name} on Unsplash"
     }
   },
   "web": {
@@ -1831,7 +1832,8 @@
         "chars_left": "{count, plural, one {# character left} other {# characters left}}",
         "rules": "Be kind. No links or medical advice: suspicious comments are reviewed before they appear.",
         "replying_to": "replying to {name}"
-      }
+      },
+      "photo_credit": "Photo: {name} on Unsplash"
     }
   },
   "admin": {

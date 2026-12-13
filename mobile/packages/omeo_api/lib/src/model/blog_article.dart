@@ -7,6 +7,7 @@ import 'package:omeo_api/src/model/blog_article_all_of_quotes.dart';
 import 'package:omeo_api/src/model/blog_article_all_of_faq.dart';
 import 'package:omeo_api/src/model/image.dart';
 import 'package:omeo_api/src/model/blog_pillar_ref.dart';
+import 'package:omeo_api/src/model/blog_article_all_of_cover_credit.dart';
 import 'package:omeo_api/src/model/blog_article_all_of_sources.dart';
 import 'package:omeo_api/src/model/blog_article_summary.dart';
 import 'package:omeo_api/src/model/blog_article_all_of_seo.dart';
@@ -54,6 +55,8 @@ class BlogArticle {
     required this.locales,
 
     required this.slugs,
+
+    this.coverCredit,
 
     required this.body,
 
@@ -129,6 +132,9 @@ class BlogArticle {
   @JsonKey(name: r'slugs', required: true, includeIfNull: false)
   final Map<String, String> slugs;
 
+  @JsonKey(name: r'cover_credit', required: false, includeIfNull: false)
+  final BlogArticleAllOfCoverCredit? coverCredit;
+
   /// Markdown, titres à partir de ##
   @JsonKey(name: r'body', required: true, includeIfNull: false)
   final String body;
@@ -180,6 +186,7 @@ class BlogArticle {
           other.commentsCount == commentsCount &&
           other.locales == locales &&
           other.slugs == slugs &&
+          other.coverCredit == coverCredit &&
           other.body == body &&
           other.keyPoints == keyPoints &&
           other.faq == faq &&
@@ -208,6 +215,7 @@ class BlogArticle {
       commentsCount.hashCode +
       locales.hashCode +
       slugs.hashCode +
+      (coverCredit == null ? 0 : coverCredit.hashCode) +
       body.hashCode +
       keyPoints.hashCode +
       faq.hashCode +

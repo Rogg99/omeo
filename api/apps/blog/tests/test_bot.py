@@ -9,9 +9,10 @@ import httpx
 import pytest
 from django.utils import timezone
 
-from apps.blog import tasks
-from apps.blog.bot import topics, veille, writer
+from apps.blog import indexnow, tasks
+from apps.blog.bot import cover, topics, veille, writer
 from apps.blog.models import Article, GenerationLog, Pillar, Source, Topic, TopicStatus
+from apps.content.admin_catalog import _article_on_publish
 from apps.core.models import ContentStatus
 from apps.foodscan.client import Completion, ProviderError
 
@@ -212,3 +213,81 @@ def test_publish_only_validated_and_postpones_pending(topic, monkeypatch):
     assert sent == [["blog"]]
     topic.refresh_from_db()
     assert topic.status == TopicStatus.PUBLISHED
+
+
+def _unsplash() -> httpx.MockTransport:
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path == "/search/photos":
+            assert request.headers["Authorization"] == "Client-ID k"
+            return httpx.Response(
+                200,
+                json={
+                    "results": [
+                        {
+                            "urls": {"raw": "https://images.unsplash.com/photo-1?ixid=x"},
+                            "links": {"download_location": "https://api.unsplash.com/photos/1/download"},
+                            "user": {"name": "Ama K.", "username": "amak"},
+                            "alt_description": "people walking",
+                        }
+                    ]
+                },
+            )
+        if request.url.host == "images.unsplash.com":
+            return httpx.Response(200, content=b"\xff\xd8jpeg", headers={"content-type": "image/jpeg"})
+        return httpx.Response(200, json={})
+
+    return httpx.MockTransport(handler)
+
+
+def test_cover_attaches_unsplash_photo_with_credit(topic, monkeypatch):
+    stored = {}
+    monkeypatch.setattr("apps.blog.bot.cover.secret_settings.read", lambda key: "k")
+    monkeypatch.setattr("apps.blog.bot.cover.storage.put_bytes", lambda **kw: stored.update(kw))
+    sid = str(topic.sources.get().pk)
+    article = writer.write(topic, client=FakeClient(_draft(sid), _draft(sid, words=300, slug="walk"))).article
+    assert cover.attach(article, "walking", http=httpx.Client(transport=_unsplash()))
+    article.refresh_from_db()
+    assert article.cover_key.startswith("blog/covers/")
+    assert stored["bucket"] == "public"
+    assert article.cover_credit == {
+        "name": "Ama K.",
+        "url": "https://unsplash.com/@amak?utm_source=omeo&utm_medium=referral",
+    }
+    assert article.cover_alt["fr"] == "Une femme marche"  # le texte du brouillon est gardé
+
+
+def test_cover_without_key_keeps_pillar_color(topic):
+    sid = str(topic.sources.get().pk)
+    article = writer.write(topic, client=FakeClient(_draft(sid), _draft(sid, words=300, slug="walk"))).article
+    assert not cover.attach(article, "walking", http=httpx.Client(transport=_unsplash()))
+    assert article.cover_key == ""
+
+
+def test_indexnow_pings_each_language_once_online(topic, settings):
+    settings.INDEXNOW_KEY = "abcdef123456"
+    settings.WEB_PUBLIC_URL = "https://my-omeo.app"
+    sent = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        sent.append(json.loads(request.content))
+        return httpx.Response(202)
+
+    sid = str(topic.sources.get().pk)
+    article = writer.write(topic, client=FakeClient(_draft(sid), _draft(sid, words=300, slug="walk"))).article
+    urls = indexnow.article_urls(article)
+    assert urls == ["https://my-omeo.app/en/blog/cardio/walk", "https://my-omeo.app/fr/blog/cardio/marcher-chaque-jour"]
+    assert indexnow.ping(urls, transport=httpx.MockTransport(handler))
+    assert sent[0]["host"] == "my-omeo.app"
+    assert sent[0]["keyLocation"] == "https://my-omeo.app/.well-known/indexnow.txt"
+    assert not tasks.indexnow_ping(str(article.pk))  # encore en relecture : pas de ping
+
+
+def test_admin_publish_schedules_indexnow(topic, monkeypatch, django_capture_on_commit_callbacks):
+    calls = []
+    monkeypatch.setattr("apps.blog.tasks.indexnow_ping.apply_async", lambda **kw: calls.append(kw))
+    sid = str(topic.sources.get().pk)
+    article = writer.write(topic, client=FakeClient(_draft(sid), _draft(sid, words=300, slug="walk"))).article
+    with django_capture_on_commit_callbacks(execute=True):
+        _article_on_publish(article)
+    assert calls[0]["args"] == [str(article.pk)]
+    assert calls[0]["eta"] == article.published_at

@@ -21,6 +21,7 @@ from rest_framework import serializers
 from apps.accounts.models import LEGAL_TITLES, City, LegalDocument
 from apps.activity.models import Exercise, Workout, WorkoutStep
 from apps.blog.models import Article, Pillar, Quote, Source
+from apps.blog.tasks import schedule_indexnow
 from apps.content.models import FaqItem, Plant, PreventionTip, Recipe, RecipeIngredient, RecipeStep
 from apps.content.services import refresh_recipe_nutrients
 from apps.core.errors import ValidationFailed
@@ -570,11 +571,13 @@ def _article_check_publish(article: Article) -> None:
 
 
 def _article_on_publish(article: Article) -> list[str]:
-    """Sans date programmée, l'article paraît tout de suite."""
+    """Sans date programmée, l'article paraît tout de suite ; IndexNow est prévenu à l'heure de parution."""
+    changed: list[str] = []
     if article.published_at is None:
         article.published_at = timezone.now()
-        return ["published_at"]
-    return []
+        changed = ["published_at"]
+    schedule_indexnow(article)
+    return changed
 
 
 def _rule_out(rule: Rule | None) -> dict[str, Any] | None:

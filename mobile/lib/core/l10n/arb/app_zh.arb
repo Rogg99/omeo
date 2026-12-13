@@ -1228,5 +1228,6 @@
   "appBlogRules": "请友善发言。不要发布链接或医疗建议：可疑评论会在发布前审核。",
   "appBlogActionError": "操作失败，请稍后再试。",
   "appBlogCommentsEmpty": "来发表第一条评论吧。",
-  "appBlogCommentsTitle": "评论"
+  "appBlogCommentsTitle": "评论",
+  "appBlogPhotoCredit": "图片：{name}，来自 Unsplash"
 }

@@ -1324,7 +1324,11 @@
       "credits_title": "Crédits photos",
       "og_tagline": "Scanne. Comprends. Mange mieux.",
       "app_description": "Suivi nutritionnel et sportif avec analyse photo des repas, pensé pour les plats d'Afrique.",
-      "org_description": "Omeo édite une application de suivi nutritionnel et sportif."
+      "org_description": "Omeo édite une application de suivi nutritionnel et sportif.",
+      "keywords": "application nutrition, calories, compteur de calories, plats africains, analyse photo repas, suivi nutritionnel, régime, perte de poids, sport, santé, Omeo",
+      "blog_title": "Blog santé : nutrition, cardio, sport et bien-être",
+      "blog_description": "Des articles clairs et sourcés sur la nutrition, le cœur, le sport, le suivi santé, le sommeil et les nouvelles études. Un nouvel article chaque semaine.",
+      "blog_pillar_title": "{pillar} : articles du blog"
     },
     "a11y": {
       "skip_to_content": "Aller au contenu",
@@ -1344,6 +1348,7 @@
     "nav": {
       "features": "Fonctionnalités",
       "pricing": "Tarifs",
+      "blog": "Blog",
       "faq": "FAQ",
       "contact": "Contact",
       "subscription": "Mon abonnement",
@@ -1714,6 +1719,30 @@
     "error": {
       "title": "Un problème est survenu",
       "body": "La page n'a pas pu s'afficher. Réessaie dans quelques instants."
+    },
+    "blog": {
+      "eyebrow": "Le blog Omeo",
+      "title": "Comprendre ta santé, un article à la fois",
+      "lead": "Nutrition, cardio, sport, sommeil et nouvelles études : des articles clairs, sourcés et utiles au quotidien. Un nouveau chaque mardi.",
+      "pillars": "Rubriques",
+      "all": "Tous les articles",
+      "empty": "Aucun article pour le moment. Reviens bientôt !",
+      "older": "Articles plus anciens",
+      "unavailable": "Le blog est momentanément indisponible. Réessaie dans quelques minutes.",
+      "reading_time": "{minutes} min de lecture",
+      "breadcrumb": "Fil d'Ariane",
+      "by": "Par {author}",
+      "updated": "mis à jour le {date}",
+      "reviewed_by": "Relu par {name}",
+      "fallback_language": "Cet article n'est pas encore traduit dans ta langue : il s'affiche dans sa langue d'origine.",
+      "contents": "Sommaire",
+      "key_points": "À retenir",
+      "faq": "Questions fréquentes",
+      "sources": "Sources",
+      "disclaimer": "Cet article informe et ne remplace pas un avis médical. Parles-en à un professionnel de santé avant de changer ton traitement ou ton alimentation en cas de maladie.",
+      "cta_title": "Passe de la lecture à l'action",
+      "cta_lead": "Photographie ton assiette, suis tes repas et ton activité, et vois tes progrès semaine après semaine.",
+      "related": "À lire aussi"
     }
   },
   "admin": {

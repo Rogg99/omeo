@@ -1024,7 +1024,6 @@
         "ai__text_model": "Modèle texte",
         "ai__translation_model": "Modèle de traduction",
         "ai__foodscan_model": "Modèle du scan des repas",
-        "ai__openrouter_api_key": "Clé d'API OpenRouter",
         "ai__prompt_version": "Version du prompt",
         "ai__system_prompt": "Prompt système",
         "ai__low_confidence_threshold": "Seuil de confiance faible",

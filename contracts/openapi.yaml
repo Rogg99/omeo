@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Omeo API
-  version: 1.8.0
+  version: 1.8.1
   summary: API unique d'Omeo (mobile, admin, site web).
   license:
     name: Propriétaire, tous droits réservés
@@ -6302,9 +6302,6 @@ components:
             text_model: { type: string }
             translation_model: { type: string }
             foodscan_model: { type: string, description: "Modèle du scan des repas ; vide : vision_model" }
-            openrouter_api_key: { type: [string, "null"], writeOnly: true, minLength: 10, maxLength: 300, description: "Clé OpenRouter, stockée chiffrée et jamais renvoyée. Absente ou vide : inchangée ; null : effacée" }
-            openrouter_api_key_set: { type: boolean, readOnly: true, description: "Une clé OpenRouter est enregistrée" }
-            openrouter_api_key_hint: { type: [string, "null"], readOnly: true, description: "4 derniers caractères de la clé, précédés de …" }
             unsplash_access_key: { type: [string, "null"], writeOnly: true, minLength: 10, maxLength: 300, description: "Clé d'accès Unsplash (couvertures des brouillons du blog), stockée chiffrée et jamais renvoyée. Absente ou vide : inchangée ; null : effacée" }
             unsplash_access_key_set: { type: boolean, readOnly: true, description: "Une clé Unsplash est enregistrée" }
             unsplash_access_key_hint: { type: [string, "null"], readOnly: true, description: "4 derniers caractères de la clé, précédés de …" }

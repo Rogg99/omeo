@@ -37,6 +37,25 @@ def load_contract() -> dict[str, Any] | None:
     return contract
 
 
+def _parameter_id(parameter: dict[str, Any]) -> tuple[str, ...]:
+    if "$ref" in parameter:
+        return (parameter["$ref"],)
+    return (parameter.get("name", ""), parameter.get("in", ""))
+
+
+def _with_path_parameters(operation: dict[str, Any], shared: list[dict[str, Any]]) -> dict[str, Any]:
+    """Recopie dans l'opération les paramètres déclarés au niveau du chemin.
+
+    drf-spectacular traite chaque clé d'un chemin comme une opération : une clé `parameters` le fait planter.
+    Un paramètre déclaré par l'opération elle-même prime (règle OpenAPI).
+    """
+    if not shared:
+        return operation
+    own = operation.get("parameters", [])
+    known = {_parameter_id(p) for p in own}
+    return {**operation, "parameters": [*(p for p in shared if _parameter_id(p) not in known), *own]}
+
+
 def align_with_contract(result: dict[str, Any], generator: Any, request: Any, public: bool) -> dict[str, Any]:
     contract = load_contract()
     if contract is None:
@@ -49,10 +68,12 @@ def align_with_contract(result: dict[str, Any], generator: Any, request: Any, pu
         if contract_item is None:
             paths[path] = item
             continue
-        aligned = {method: contract_item[method] for method in METHODS if method in item and method in contract_item}
-        if "parameters" in contract_item:
-            aligned["parameters"] = contract_item["parameters"]
-        paths[path] = aligned
+        shared = contract_item.get("parameters", [])
+        paths[path] = {
+            method: _with_path_parameters(contract_item[method], shared)
+            for method in METHODS
+            if method in item and method in contract_item
+        }
     return {
         "openapi": contract["openapi"],
         "info": contract["info"],

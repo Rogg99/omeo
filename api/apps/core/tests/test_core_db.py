@@ -186,7 +186,9 @@ class TestSeedReference:
         for document in LegalDocument.objects.filter(version=1):
             assert set(document.body) == set(LOCALES), document.kind
             # Les mentions à compléter sont les mêmes dans toutes les langues
-            assert len({tuple(sorted(set(placeholders_in(text)))) for text in document.body.values()}) == 1, document.kind
+            assert len({tuple(sorted(set(placeholders_in(text)))) for text in document.body.values()}) == 1, (
+                document.kind
+            )
 
     def test_fills_missing_locales_without_overwriting(self) -> None:
         call_command("seed_reference", verbosity=0)

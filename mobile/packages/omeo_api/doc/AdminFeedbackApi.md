@@ -11,7 +11,9 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**adminFeedbackStats**](AdminFeedbackApi.md#adminfeedbackstats) | **GET** /admin/feedback/stats | Fiabilité perçue par plat et par pays, plats les plus contestés
 [**adminGetFeedback**](AdminFeedbackApi.md#admingetfeedback) | **GET** /admin/feedback/{id} | Photo, réponse IA d&#39;origine, version corrigée, commentaire
+[**adminListBlogComments**](AdminFeedbackApi.md#adminlistblogcomments) | **GET** /admin/blog/comments | File de modération des commentaires du blog
 [**adminListFeedback**](AdminFeedbackApi.md#adminlistfeedback) | **GET** /admin/feedback | Avis sur les analyses
+[**adminModerateBlogComment**](AdminFeedbackApi.md#adminmoderateblogcomment) | **POST** /admin/blog/comments/{id}/moderate | Approuver (solde les signalements), masquer ou supprimer un commentaire (journalisé)
 [**adminResolveFeedback**](AdminFeedbackApi.md#adminresolvefeedback) | **POST** /admin/feedback/{id}/resolve | Traite un avis sur une analyse
 
 
@@ -99,6 +101,53 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **adminListBlogComments**
+> AdminListBlogComments200Response adminListBlogComments(queue, q, page, pageSize)
+
+File de modération des commentaires du blog
+
+### Example
+```dart
+import 'package:omeo_api/api.dart';
+
+final api = OmeoApi().getAdminFeedbackApi();
+final String queue = queue_example; // String | 
+final String q = q_example; // String | 
+final int page = 56; // int | 
+final int pageSize = 56; // int | 
+
+try {
+    final response = api.adminListBlogComments(queue, q, page, pageSize);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling AdminFeedbackApi->adminListBlogComments: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **queue** | **String**|  | [optional] [default to 'pending']
+ **q** | **String**|  | [optional] 
+ **page** | **int**|  | [optional] [default to 1]
+ **pageSize** | **int**|  | [optional] [default to 25]
+
+### Return type
+
+[**AdminListBlogComments200Response**](AdminListBlogComments200Response.md)
+
+### Authorization
+
+[bearer](../README.md#bearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json, application/problem+json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **adminListFeedback**
 > AdminListFeedback200Response adminListFeedback(rating, reason, status, dishId, maxConfidence, locale, from, to, page, pageSize)
 
@@ -154,6 +203,49 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: Not defined
+ - **Accept**: application/json, application/problem+json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **adminModerateBlogComment**
+> AdminBlogCommentRow adminModerateBlogComment(id, adminModerateBlogCommentRequest)
+
+Approuver (solde les signalements), masquer ou supprimer un commentaire (journalisé)
+
+### Example
+```dart
+import 'package:omeo_api/api.dart';
+
+final api = OmeoApi().getAdminFeedbackApi();
+final String id = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | 
+final AdminModerateBlogCommentRequest adminModerateBlogCommentRequest = ; // AdminModerateBlogCommentRequest | 
+
+try {
+    final response = api.adminModerateBlogComment(id, adminModerateBlogCommentRequest);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling AdminFeedbackApi->adminModerateBlogComment: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+ **adminModerateBlogCommentRequest** | [**AdminModerateBlogCommentRequest**](AdminModerateBlogCommentRequest.md)|  | 
+
+### Return type
+
+[**AdminBlogCommentRow**](AdminBlogCommentRow.md)
+
+### Authorization
+
+[bearer](../README.md#bearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

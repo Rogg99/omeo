@@ -1,0 +1,413 @@
+pillar: tracking
+author_name: Omeo
+sources:
+- ross-2020
+- ashwell-2012
+slug:
+  fr: tour-de-taille-plus-parlant-que-le-poids
+  en: waist-circumference-better-than-weight
+  es: perimetro-de-cintura-mas-revelador-que-el-peso
+  pt: perimetro-da-cintura-mais-revelador-que-o-peso
+  ar: waist-circumference-better-than-weight
+  zh: waist-circumference-better-than-weight
+  ja: waist-circumference-better-than-weight
+  de: taillenumfang-aussagekraeftiger-als-gewicht
+title:
+  fr: 'Le poids ne dit pas tout : pourquoi mesurer ton tour de taille'
+  en: 'Weight isn''t everything: why you should measure your waist'
+  es: 'El peso no lo dice todo: por qué medir tu perímetro de cintura'
+  pt: 'O peso não diz tudo: porque deves medir o perímetro da cintura'
+  ar: 'الوزن لا يقول كل شيء: لماذا تقيس محيط خصرك'
+  zh: 体重说明不了一切：为什么要测量你的腰围
+  ja: 体重がすべてではない：ウエストを測るべき理由
+  de: 'Das Gewicht sagt nicht alles: Warum du deinen Taillenumfang messen solltest'
+excerpt:
+  fr: Deux personnes de même poids peuvent avoir des risques très différents. Le tour de taille renseigne sur la graisse abdominale, la plus liée aux maladies cardiovasculaires et au diabète.
+  en: Two people of the same weight can have very different risks. Waist size reveals belly fat, the kind most linked to heart disease and diabetes.
+  es: Dos personas con el mismo peso pueden tener riesgos muy distintos. El perímetro de cintura informa sobre la grasa abdominal, la más relacionada con las enfermedades cardiovasculares y la diabetes.
+  pt: Duas pessoas com o mesmo peso podem ter riscos muito diferentes. O perímetro da cintura informa sobre a gordura abdominal, a mais ligada às doenças cardiovasculares e à diabetes.
+  ar: قد يكون لشخصين بالوزن نفسه مستويات خطر مختلفة جداً. يكشف محيط الخصر عن دهون البطن، وهي الأكثر ارتباطاً بأمراض القلب والأوعية الدموية والسكري.
+  zh: 两个体重相同的人，风险可能大不相同。腰围能反映腹部脂肪的情况，而腹部脂肪与心血管疾病和糖尿病的关系最为密切。
+  ja: 同じ体重の2人でも、リスクは大きく異なることがあります。ウエスト周囲径は、心血管疾患や糖尿病ともっとも関係の深いお腹の脂肪について教えてくれます。
+  de: Zwei Menschen mit gleichem Gewicht können sehr unterschiedliche Risiken haben. Der Taillenumfang gibt Auskunft über das Bauchfett, das am stärksten mit Herz-Kreislauf-Erkrankungen und Diabetes zusammenhängt.
+seo_title:
+  fr: 'Tour de taille : comment le mesurer et quels seuils retenir'
+  en: 'Waist circumference: how to measure it and what the thresholds are'
+  es: 'Perímetro de cintura: cómo medirlo y qué umbrales tener en cuenta'
+  pt: 'Perímetro da cintura: como medi-lo e que limiares reter'
+  ar: 'محيط الخصر: كيف تقيسه وما العتبات التي يجب تذكرها'
+  zh: 腰围：如何测量，参考标准是多少
+  ja: ウエスト周囲径：測り方と覚えておきたい基準値
+  de: 'Taillenumfang: wie man ihn misst und welche Grenzwerte gelten'
+seo_description:
+  fr: Pourquoi le tour de taille complète le poids et l'IMC, comment le mesurer correctement, les seuils de risque et le rapport taille sur hauteur à garder sous 0,5.
+  en: Why waist size complements weight and BMI, how to measure it properly, risk thresholds and the waist-to-height ratio to keep below 0.5.
+  es: Por qué el perímetro de cintura complementa el peso y el IMC, cómo medirlo correctamente, los umbrales de riesgo y la relación cintura-altura que conviene mantener por debajo de 0,5.
+  pt: Porque é que o perímetro da cintura complementa o peso e o IMC, como medi-lo corretamente, os limiares de risco e a relação cintura/altura a manter abaixo de 0,5.
+  ar: لماذا يكمّل محيط الخصر الوزن ومؤشر كتلة الجسم، وكيف تقيسه بشكل صحيح، وعتبات الخطر، ونسبة الخصر إلى الطول التي يجب إبقاؤها تحت 0.5.
+  zh: 为什么腰围能补充体重和 BMI，如何正确测量，风险阈值，以及应保持在 0.5 以下的腰围身高比。
+  ja: ウエスト周囲径が体重やBMIを補う理由、正しい測り方、リスクの基準値、そして0.5未満に保ちたいウエスト身長比を解説します。
+  de: Warum der Taillenumfang Gewicht und BMI ergänzt, wie man ihn richtig misst, die Risikogrenzwerte und das Verhältnis von Taille zu Körpergröße, das unter 0,5 bleiben sollte.
+keyword:
+  fr: tour de taille
+  en: waist circumference
+  es: perímetro de cintura
+  pt: perímetro da cintura
+  ar: محيط الخصر
+  zh: 腰围
+  ja: ウエスト周囲径
+  de: Taillenumfang
+cover_alt:
+  fr: Mètre ruban de couturière enroulé sur une table
+  en: Tailor's tape measure coiled on a table
+  es: Cinta métrica de costura enrollada sobre una mesa
+  pt: Fita métrica de costureira enrolada numa mesa
+  ar: شريط قياس للخياطة ملفوف على طاولة
+  zh: 卷在桌上的裁缝软尺
+  ja: テーブルの上に巻かれた裁縫用のメジャー
+  de: Aufgerolltes Schneidermaßband auf einem Tisch
+key_points:
+  fr:
+  - Le tour de taille reflète la graisse abdominale, plus liée aux risques cardiométaboliques que le poids seul.
+  - 'Repère simple : ton tour de taille devrait rester inférieur à la moitié de ta taille.'
+  - Mesure-le à mi-distance entre la dernière côte et le haut de la hanche, après une expiration normale.
+  - Il peut baisser même quand le poids bouge peu, surtout si tu fais du sport.
+  en:
+  - Waist size reflects abdominal fat, more closely linked to cardiometabolic risk than weight alone.
+  - 'Simple rule: keep your waist below half your height.'
+  - Measure midway between the lowest rib and the top of the hip, after a normal breath out.
+  - It can drop even when weight barely moves, especially if you exercise.
+  es:
+  - El perímetro de cintura refleja la grasa abdominal, más relacionada con los riesgos cardiometabólicos que el peso por sí solo.
+  - 'Referencia sencilla: tu perímetro de cintura debería mantenerse por debajo de la mitad de tu estatura.'
+  - Mídelo a medio camino entre la última costilla y la parte superior de la cadera, tras una espiración normal.
+  - Puede bajar aunque el peso cambie poco, sobre todo si haces deporte.
+  pt:
+  - O perímetro da cintura reflete a gordura abdominal, mais ligada aos riscos cardiometabólicos do que o peso por si só.
+  - 'Referência simples: o teu perímetro da cintura deve manter-se inferior a metade da tua altura.'
+  - Mede-o a meia distância entre a última costela e o topo da anca, depois de uma expiração normal.
+  - Pode baixar mesmo quando o peso muda pouco, sobretudo se fazes desporto.
+  ar:
+  - يعكس محيط الخصر دهون البطن، الأكثر ارتباطاً بمخاطر القلب والتمثيل الغذائي من الوزن وحده.
+  - 'مؤشر بسيط: يجب أن يبقى محيط خصرك أقل من نصف طولك.'
+  - قِسه في منتصف المسافة بين آخر ضلع وأعلى الورك، بعد زفير عادي.
+  - قد ينخفض حتى حين لا يتغير الوزن كثيراً، خاصة إذا كنت تمارس الرياضة.
+  zh:
+  - 腰围反映腹部脂肪，与心脏代谢风险的关系比单看体重更密切。
+  - 简单参考：你的腰围应小于身高的一半。
+  - 在最下面一根肋骨和髋骨顶部之间的中点测量，正常呼气后读数。
+  - 即使体重变化不大，腰围也可能下降，尤其是在你运动的时候。
+  ja:
+  - ウエスト周囲径はお腹の脂肪を反映し、体重だけよりも心血管・代謝のリスクと強く関係しています。
+  - シンプルな目安：ウエストは身長の半分未満に保ちましょう。
+  - いちばん下の肋骨と腰骨の上端の中間で、普通に息を吐いたあとに測ります。
+  - とくに運動をしていると、体重があまり変わらなくてもウエストは細くなることがあります。
+  de:
+  - Der Taillenumfang spiegelt das Bauchfett wider, das stärker mit kardiometabolischen Risiken verbunden ist als das Gewicht allein.
+  - 'Einfache Faustregel: Dein Taillenumfang sollte unter der Hälfte deiner Körpergröße bleiben.'
+  - Miss ihn auf halber Höhe zwischen der untersten Rippe und dem oberen Rand des Hüftknochens, nach normalem Ausatmen.
+  - Er kann sinken, selbst wenn sich das Gewicht kaum verändert, vor allem wenn du Sport treibst.
+faq:
+- question:
+    fr: À quelle fréquence le mesurer ?
+    en: How often should I measure it?
+    es: ¿Con qué frecuencia medirlo?
+    pt: Com que frequência o devo medir?
+    ar: كم مرة يجب قياسه؟
+    zh: 多久测一次？
+    ja: どのくらいの頻度で測ればいいですか？
+    de: Wie oft sollte ich ihn messen?
+  answer:
+    fr: Une fois toutes les deux à quatre semaines suffit, le matin, à jeun, toujours dans les mêmes conditions.
+    en: Once every two to four weeks is enough, in the morning, before eating, always in the same conditions.
+    es: Una vez cada dos a cuatro semanas basta, por la mañana, en ayunas, siempre en las mismas condiciones.
+    pt: Uma vez a cada duas a quatro semanas é suficiente, de manhã, em jejum, sempre nas mesmas condições.
+    ar: تكفي مرة كل أسبوعين إلى أربعة أسابيع، في الصباح، على معدة فارغة، ودائماً في الظروف نفسها.
+    zh: 每两到四周测一次就够了，早上空腹，始终在相同条件下测量。
+    ja: 2〜4週間に1回で十分です。朝、空腹時に、いつも同じ条件で測りましょう。
+    de: Alle zwei bis vier Wochen reicht, morgens, nüchtern, immer unter denselben Bedingungen.
+- question:
+    fr: Les seuils sont-ils les mêmes pour tout le monde ?
+    en: Are the thresholds the same for everyone?
+    es: ¿Los umbrales son los mismos para todo el mundo?
+    pt: Os limiares são os mesmos para toda a gente?
+    ar: هل العتبات نفسها للجميع؟
+    zh: 阈值对所有人都一样吗？
+    ja: 基準値は誰でも同じですか？
+    de: Gelten die Grenzwerte für alle gleich?
+  answer:
+    fr: Non, ils varient selon le sexe et l'origine. Le rapport taille sur hauteur a l'avantage d'être plus universel, ce qui en fait un bon repère de départ.
+    en: No, they vary with sex and ethnic background. The waist-to-height ratio has the advantage of being more universal, which makes it a good starting point.
+    es: No, varían según el sexo y el origen. La relación cintura-altura tiene la ventaja de ser más universal, lo que la convierte en una buena referencia de partida.
+    pt: Não, variam consoante o sexo e a origem. A relação cintura/altura tem a vantagem de ser mais universal, o que faz dela uma boa referência de partida.
+    ar: لا، تختلف حسب الجنس والأصل. وتتميز نسبة الخصر إلى الطول بأنها أكثر شمولاً، ما يجعلها مؤشراً جيداً للبداية.
+    zh: 不一样，它因性别和族裔而异。腰围身高比的优点是更具普适性，因此是一个很好的起点。
+    ja: いいえ、性別や民族的背景によって異なります。ウエスト身長比はより普遍的なので、最初の目安として適しています。
+    de: Nein, sie variieren je nach Geschlecht und Herkunft. Das Verhältnis von Taille zu Körpergröße hat den Vorteil, universeller zu sein, was es zu einem guten Ausgangspunkt macht.
+- question:
+    fr: Et l'IMC ?
+    en: What about BMI?
+    es: ¿Y el IMC?
+    pt: E o IMC?
+    ar: وماذا عن مؤشر كتلة الجسم؟
+    zh: 那 BMI 呢？
+    ja: BMIはどうなのですか？
+    de: Und der BMI?
+  answer:
+    fr: L'IMC reste utile à l'échelle d'une population, mais il ne distingue pas le muscle de la graisse ni l'endroit où elle se trouve. Le tour de taille le complète.
+    en: BMI is still useful at population level, but it does not distinguish muscle from fat or where fat is stored. Waist size complements it.
+    es: El IMC sigue siendo útil a escala de una población, pero no distingue el músculo de la grasa ni dónde se encuentra esta. El perímetro de cintura lo complementa.
+    pt: O IMC continua a ser útil à escala de uma população, mas não distingue o músculo da gordura nem o sítio onde ela se encontra. O perímetro da cintura complementa-o.
+    ar: يبقى مؤشر كتلة الجسم مفيداً على مستوى السكان، لكنه لا يميز بين العضلات والدهون ولا مكان وجودها. ومحيط الخصر يكمّله.
+    zh: BMI 在人群层面仍然有用，但它无法区分肌肉和脂肪，也看不出脂肪分布在哪里。腰围可以弥补这一点。
+    ja: BMIは集団レベルでは今も役立ちますが、筋肉と脂肪の区別も、脂肪がどこにあるかの区別もできません。ウエスト周囲径がそれを補います。
+    de: Der BMI bleibt auf Bevölkerungsebene nützlich, unterscheidet aber weder Muskeln von Fett noch, wo sich das Fett befindet. Der Taillenumfang ergänzt ihn.
+body:
+  fr: |
+    La balance donne un chiffre, mais pas toute l'histoire. Elle ne fait pas la différence entre le muscle, l'eau et la graisse, ni entre la graisse sous la peau et celle qui entoure les organes. Or c'est surtout cette dernière qui pèse sur la santé.
+
+    ## Toutes les graisses ne se valent pas
+
+    La graisse **viscérale**, logée dans l'abdomen autour des organes, est fortement associée au diabète de type 2, à l'hypertension et aux maladies cardiovasculaires. Le tour de taille en est un reflet simple et gratuit.
+
+    En 2020, un groupe international d'experts a publié dans *Nature Reviews Endocrinology* une déclaration de consensus au titre explicite : le tour de taille devrait être considéré comme un **signe vital**, mesuré en routine, au même titre que la tension. Selon eux, à IMC égal, un tour de taille plus élevé signale un risque plus élevé.
+
+    ## Le repère le plus simple : la moitié de ta taille
+
+    Une méta-analyse publiée en 2012 dans *Obesity Reviews* a comparé plusieurs indicateurs. Le **rapport tour de taille sur taille** prédisait les facteurs de risque cardiométabolique un peu mieux que le tour de taille seul ou l'IMC.
+
+    La règle qui en découle est facile à retenir : **garde ton tour de taille sous la moitié de ta taille**. Pour 1,70 m, cela fait moins de 85 cm.
+
+    Des seuils en centimètres existent aussi, mais ils dépendent du sexe et de l'origine ethnique, et ont été établis surtout dans des populations européennes et asiatiques. Le rapport taille sur hauteur, plus universel, est un bon point de départ.
+
+    ## Bien mesurer, en quatre étapes
+
+    1. Debout, pieds joints, ventre détendu, le matin à jeun.
+    2. Repère la dernière côte et le haut de l'os de la hanche.
+    3. Place le mètre ruban **à mi-distance**, bien horizontal tout autour du corps.
+    4. Lis la mesure **à la fin d'une expiration normale**, sans rentrer le ventre.
+
+    Note toujours la mesure dans les mêmes conditions : c'est l'évolution qui compte.
+
+    ## Un indicateur qui récompense tes efforts
+
+    Quand tu bouges plus et que tu reprends du muscle, ton poids peut stagner alors que ton tour de taille diminue. C'est démotivant si tu ne regardes que la balance, et encourageant si tu suis les deux.
+
+    Dans Omeo, ton poids est suivi dans le temps : ajoute à ta routine une mesure du tour de taille toutes les quelques semaines pour avoir une image plus juste de tes progrès. Et si ton tour de taille dépasse nettement les repères, parles-en à ton médecin, qui pourra vérifier ta tension, ta glycémie et ton cholestérol.
+  en: |
+    Scales give a number, not the whole story. They don't distinguish muscle from water and fat, nor fat under the skin from fat around the organs. Yet it is mostly the latter that affects health.
+
+    ## Not all fat is equal
+
+    **Visceral** fat, stored in the abdomen around the organs, is strongly associated with type 2 diabetes, high blood pressure and cardiovascular disease. Waist size is a simple, free reflection of it.
+
+    In 2020, an international expert group published a consensus statement in *Nature Reviews Endocrinology* with an explicit message: waist circumference should be treated as a **vital sign**, measured routinely, like blood pressure. According to them, at the same BMI, a larger waist signals higher risk.
+
+    ## The simplest benchmark: half your height
+
+    A meta-analysis published in 2012 in *Obesity Reviews* compared several measures. The **waist-to-height ratio** predicted cardiometabolic risk factors slightly better than waist size alone or BMI.
+
+    The resulting rule is easy to remember: **keep your waist below half your height**. For 1.70 m, that means under 85 cm.
+
+    Thresholds in centimetres also exist, but they depend on sex and ethnic background and were established mostly in European and Asian populations. The waist-to-height ratio, more universal, is a good starting point.
+
+    ## Measure it right, in four steps
+
+    1. Standing, feet together, belly relaxed, in the morning before eating.
+    2. Find your lowest rib and the top of your hip bone.
+    3. Place the tape **midway between them**, level all the way around.
+    4. Read it **at the end of a normal breath out**, without sucking in.
+
+    Always measure in the same conditions: the trend is what matters.
+
+    ## A metric that rewards your efforts
+
+    When you move more and regain muscle, your weight may stall while your waist shrinks. Discouraging if you only watch the scales, encouraging if you track both.
+
+    In Omeo, your weight is tracked over time: add a waist measurement every few weeks to your routine for a truer picture of your progress. And if your waist is well above the benchmarks, talk to your doctor, who can check your blood pressure, blood sugar and cholesterol.
+  es: |
+    La báscula da una cifra, pero no toda la historia. No distingue entre músculo, agua y grasa, ni entre la grasa bajo la piel y la que rodea los órganos. Y es sobre todo esta última la que pesa sobre la salud.
+
+    ## No todas las grasas son iguales
+
+    La grasa **visceral**, alojada en el abdomen alrededor de los órganos, está fuertemente asociada a la diabetes tipo 2, a la hipertensión y a las enfermedades cardiovasculares. El perímetro de cintura es un reflejo sencillo y gratuito de ella.
+
+    En 2020, un grupo internacional de expertos publicó en *Nature Reviews Endocrinology* una declaración de consenso con un título explícito: el perímetro de cintura debería considerarse un **signo vital**, medido de forma rutinaria, igual que la tensión. Según ellos, con el mismo IMC, un perímetro de cintura mayor indica un riesgo mayor.
+
+    ## La referencia más sencilla: la mitad de tu estatura
+
+    Un metaanálisis publicado en 2012 en *Obesity Reviews* comparó varios indicadores. La **relación cintura-altura** predecía los factores de riesgo cardiometabólico algo mejor que el perímetro de cintura solo o el IMC.
+
+    La regla que se deriva es fácil de recordar: **mantén tu perímetro de cintura por debajo de la mitad de tu estatura**. Para 1,70 m, eso significa menos de 85 cm.
+
+    También existen umbrales en centímetros, pero dependen del sexo y del origen étnico, y se establecieron sobre todo en poblaciones europeas y asiáticas. La relación cintura-altura, más universal, es un buen punto de partida.
+
+    ## Medir bien, en cuatro pasos
+
+    1. De pie, con los pies juntos, el abdomen relajado, por la mañana en ayunas.
+    2. Localiza la última costilla y la parte superior del hueso de la cadera.
+    3. Coloca la cinta métrica **a medio camino**, bien horizontal alrededor del cuerpo.
+    4. Lee la medida **al final de una espiración normal**, sin meter la barriga.
+
+    Anota siempre la medida en las mismas condiciones: lo que cuenta es la evolución.
+
+    ## Un indicador que recompensa tus esfuerzos
+
+    Cuando te mueves más y ganas músculo, tu peso puede estancarse mientras tu perímetro de cintura disminuye. Es desmotivador si solo miras la báscula, y alentador si sigues ambos.
+
+    En Omeo, tu peso se sigue a lo largo del tiempo: añade a tu rutina una medida del perímetro de cintura cada pocas semanas para tener una imagen más justa de tu progreso. Y si tu perímetro de cintura supera claramente las referencias, habla con tu médico, que podrá revisar tu tensión, tu glucemia y tu colesterol.
+  pt: |
+    A balança dá um número, mas não a história toda. Não faz a diferença entre músculo, água e gordura, nem entre a gordura debaixo da pele e a que envolve os órgãos. Ora, é sobretudo esta última que pesa na saúde.
+
+    ## Nem todas as gorduras são iguais
+
+    A gordura **visceral**, alojada no abdómen à volta dos órgãos, está fortemente associada à diabetes tipo 2, à hipertensão e às doenças cardiovasculares. O perímetro da cintura é um reflexo simples e gratuito dela.
+
+    Em 2020, um grupo internacional de especialistas publicou na *Nature Reviews Endocrinology* uma declaração de consenso com um título explícito: o perímetro da cintura deveria ser considerado um **sinal vital**, medido por rotina, tal como a tensão. Segundo eles, com o mesmo IMC, um perímetro da cintura mais elevado sinaliza um risco mais elevado.
+
+    ## A referência mais simples: metade da tua altura
+
+    Uma meta-análise publicada em 2012 na *Obesity Reviews* comparou vários indicadores. A **relação perímetro da cintura/altura** previa os fatores de risco cardiometabólico um pouco melhor do que o perímetro da cintura por si só ou o IMC.
+
+    A regra que daí resulta é fácil de reter: **mantém o teu perímetro da cintura abaixo de metade da tua altura**. Para 1,70 m, isso dá menos de 85 cm.
+
+    Também existem limiares em centímetros, mas dependem do sexo e da origem étnica, e foram estabelecidos sobretudo em populações europeias e asiáticas. A relação cintura/altura, mais universal, é um bom ponto de partida.
+
+    ## Medir bem, em quatro passos
+
+    1. De pé, pés juntos, barriga relaxada, de manhã em jejum.
+    2. Localiza a última costela e o topo do osso da anca.
+    3. Coloca a fita métrica **a meia distância**, bem horizontal à volta do corpo.
+    4. Lê a medida **no fim de uma expiração normal**, sem encolher a barriga.
+
+    Regista sempre a medida nas mesmas condições: é a evolução que conta.
+
+    ## Um indicador que recompensa os teus esforços
+
+    Quando te mexes mais e ganhas músculo, o teu peso pode estagnar enquanto o teu perímetro da cintura diminui. É desmotivante se só olhares para a balança, e encorajador se acompanhares os dois.
+
+    No Omeo, o teu peso é acompanhado ao longo do tempo: acrescenta à tua rotina uma medição do perímetro da cintura a cada poucas semanas para teres uma imagem mais justa dos teus progressos. E se o teu perímetro da cintura ultrapassar claramente as referências, fala com o teu médico, que poderá verificar a tua tensão, a tua glicemia e o teu colesterol.
+  ar: |
+    الميزان يعطيك رقماً، لكنه لا يروي القصة كاملة. لا يفرّق بين العضلات والماء والدهون، ولا بين الدهون تحت الجلد وتلك التي تحيط بالأعضاء. وهذه الأخيرة تحديداً هي التي تُثقل على الصحة.
+
+    ## ليست كل الدهون سواء
+
+    ترتبط الدهون **الحشوية**، المتمركزة في البطن حول الأعضاء، ارتباطاً قوياً بالسكري من النوع الثاني وارتفاع ضغط الدم وأمراض القلب والأوعية الدموية. ومحيط الخصر انعكاس بسيط ومجاني لها.
+
+    في عام 2020، نشرت مجموعة دولية من الخبراء في *Nature Reviews Endocrinology* بيان إجماع بعنوان صريح: يجب اعتبار محيط الخصر **علامة حيوية**، تُقاس بشكل روتيني، تماماً مثل ضغط الدم. ووفقهم، مع تساوي مؤشر كتلة الجسم، يدل محيط الخصر الأكبر على خطر أعلى.
+
+    ## المؤشر الأبسط: نصف طولك
+
+    قارن تحليل تلوي نُشر عام 2012 في *Obesity Reviews* بين عدة مؤشرات. وتنبأت **نسبة محيط الخصر إلى الطول** بعوامل خطر القلب والتمثيل الغذائي أفضل قليلاً من محيط الخصر وحده أو مؤشر كتلة الجسم.
+
+    والقاعدة المستخلصة سهلة التذكر: **أبقِ محيط خصرك تحت نصف طولك**. فلطول 1.70 م، يعني ذلك أقل من 85 سم.
+
+    توجد أيضاً عتبات بالسنتيمترات، لكنها تعتمد على الجنس والأصل العرقي، وقد وُضعت أساساً لدى سكان أوروبيين وآسيويين. ونسبة الخصر إلى الطول، الأكثر شمولاً، نقطة انطلاق جيدة.
+
+    ## القياس الصحيح في أربع خطوات
+
+    1. واقفاً، القدمان متلاصقتان، البطن مسترخٍ، في الصباح على معدة فارغة.
+    2. حدّد آخر ضلع وأعلى عظمة الورك.
+    3. ضع شريط القياس **في منتصف المسافة**، أفقياً تماماً حول الجسم.
+    4. اقرأ القياس **في نهاية زفير عادي**، دون شدّ البطن.
+
+    سجّل القياس دائماً في الظروف نفسها: التطور هو ما يهم.
+
+    ## مؤشر يكافئ جهودك
+
+    حين تتحرك أكثر وتستعيد عضلاتك، قد يثبت وزنك بينما ينخفض محيط خصرك. هذا محبط إذا كنت لا تنظر إلا إلى الميزان، ومشجع إذا كنت تتابع الاثنين.
+
+    في Omeo، يُتابَع وزنك مع الوقت: أضف إلى روتينك قياساً لمحيط الخصر كل بضعة أسابيع لتحصل على صورة أدق عن تقدمك. وإذا تجاوز محيط خصرك المؤشرات بوضوح، فتحدث إلى طبيبك، الذي يمكنه فحص ضغطك وسكر دمك والكوليسترول لديك.
+  zh: |
+    体重秤给出一个数字，但不是全部真相。它分不清肌肉、水分和脂肪，也分不清皮下脂肪和包裹内脏的脂肪。而真正影响健康的，主要是后者。
+
+    ## 脂肪并不都一样
+
+    **内脏**脂肪位于腹腔内、包裹着器官，与 2 型糖尿病、高血压和心血管疾病密切相关。腰围是反映它的一个简单又免费的指标。
+
+    2020 年，一个国际专家组在 *Nature Reviews Endocrinology* 上发表了一份标题直截了当的共识声明：腰围应被视为一项**生命体征**，像血压一样被常规测量。他们认为，在 BMI 相同的情况下，腰围越大，风险越高。
+
+    ## 最简单的参考：身高的一半
+
+    2012 年发表在 *Obesity Reviews* 上的一项荟萃分析比较了多项指标。**腰围身高比**对心脏代谢风险因素的预测，略优于单独的腰围或 BMI。
+
+    由此得出的规则很好记：**让你的腰围保持在身高的一半以下**。身高 1.70 米的人，腰围应小于 85 厘米。
+
+    也有以厘米为单位的阈值，但它们取决于性别和族裔，且主要是在欧洲和亚洲人群中建立的。腰围身高比更具普适性，是一个很好的起点。
+
+    ## 正确测量，分四步
+
+    1. 站立，双脚并拢，腹部放松，早上空腹。
+    2. 找到最下面一根肋骨和髋骨顶部。
+    3. 把软尺放在**两者的中点**，绕身体一周保持水平。
+    4. **在正常呼气结束时**读数，不要收腹。
+
+    始终在相同条件下记录：重要的是变化趋势。
+
+    ## 一个会回报你努力的指标
+
+    当你多运动、增加肌肉时，体重可能停滞不前，腰围却在缩小。如果只看体重秤，这会让人泄气；如果两者都跟踪，就会让人备受鼓舞。
+
+    在 Omeo 中，你的体重会被长期跟踪：在日常习惯中加入每隔几周测一次腰围，就能更准确地了解自己的进步。如果你的腰围明显超出参考值，请告诉你的医生，医生可以检查你的血压、血糖和胆固醇。
+  ja: |
+    体重計は数字を教えてくれますが、すべてを語ってはくれません。筋肉、水分、脂肪の区別も、皮下脂肪と臓器のまわりの脂肪の区別もできません。ところが、健康にとくに影響するのは後者なのです。
+
+    ## 脂肪はどれも同じではない
+
+    お腹の中、臓器のまわりにたまる**内臓**脂肪は、2型糖尿病、高血圧、心血管疾患と強く関連しています。ウエスト周囲径は、それをシンプルに、お金をかけずに映し出してくれます。
+
+    2020年、国際的な専門家グループが *Nature Reviews Endocrinology* に、そのものずばりのタイトルのコンセンサス声明を発表しました。ウエスト周囲径は、血圧と同じように日常的に測定される**バイタルサイン**とみなされるべきだというものです。彼らによると、BMIが同じでも、ウエストが大きいほどリスクは高くなります。
+
+    ## もっともシンプルな目安：身長の半分
+
+    2012年に *Obesity Reviews* に掲載されたメタ分析では、いくつかの指標が比較されました。**ウエスト身長比**は、ウエスト周囲径単独やBMIより、わずかに正確に心血管・代謝の危険因子を予測していました。
+
+    そこから導かれるルールは覚えやすいものです。**ウエストを身長の半分未満に保つ**こと。身長1.70 mなら、85 cm未満です。
+
+    センチメートル単位の基準値もありますが、性別や民族的背景によって異なり、主にヨーロッパとアジアの集団で設定されたものです。より普遍的なウエスト身長比は、よい出発点です。
+
+    ## 正しく測るための4ステップ
+
+    1. 朝の空腹時に、足をそろえて立ち、お腹の力を抜きます。
+    2. いちばん下の肋骨と、腰骨の上端を確認します。
+    3. メジャーを**その中間**に当て、体のまわりにぐるりと水平に巻きます。
+    4. お腹をへこませずに、**普通に息を吐ききったところで**目盛りを読みます。
+
+    いつも同じ条件で記録しましょう。大切なのは変化です。
+
+    ## 努力に報いてくれる指標
+
+    体をよく動かして筋肉がついてくると、体重は横ばいでもウエストは細くなることがあります。体重計だけを見ているとがっかりしますが、両方を追っていれば励みになります。
+
+    Omeo では体重の推移を記録できます。数週間に1回のウエスト測定を習慣に加えれば、進歩をより正確に把握できます。そしてウエストが目安を大きく超えている場合は、医師に相談しましょう。血圧、血糖値、コレステロールを確認してもらえます。
+  de: |
+    Die Waage liefert eine Zahl, aber nicht die ganze Geschichte. Sie unterscheidet weder zwischen Muskeln, Wasser und Fett noch zwischen dem Fett unter der Haut und dem, das die Organe umgibt. Gerade Letzteres belastet aber vor allem die Gesundheit.
+
+    ## Fett ist nicht gleich Fett
+
+    Das **viszerale** Fett, das im Bauchraum um die Organe liegt, ist stark mit Typ-2-Diabetes, Bluthochdruck und Herz-Kreislauf-Erkrankungen verbunden. Der Taillenumfang ist ein einfaches und kostenloses Abbild davon.
+
+    2020 veröffentlichte eine internationale Expertengruppe in *Nature Reviews Endocrinology* eine Konsenserklärung mit eindeutigem Titel: Der Taillenumfang sollte als **Vitalzeichen** betrachtet und routinemäßig gemessen werden, genau wie der Blutdruck. Ihnen zufolge signalisiert bei gleichem BMI ein größerer Taillenumfang ein höheres Risiko.
+
+    ## Die einfachste Faustregel: die Hälfte deiner Körpergröße
+
+    Eine 2012 in *Obesity Reviews* veröffentlichte Metaanalyse verglich mehrere Indikatoren. Das **Verhältnis von Taillenumfang zu Körpergröße** sagte kardiometabolische Risikofaktoren etwas besser voraus als der Taillenumfang allein oder der BMI.
+
+    Die daraus abgeleitete Regel ist leicht zu merken: **Halte deinen Taillenumfang unter der Hälfte deiner Körpergröße**. Bei 1,70 m sind das weniger als 85 cm.
+
+    Es gibt auch Grenzwerte in Zentimetern, doch sie hängen von Geschlecht und ethnischer Herkunft ab und wurden vor allem in europäischen und asiatischen Bevölkerungen ermittelt. Das universellere Verhältnis von Taille zu Körpergröße ist ein guter Ausgangspunkt.
+
+    ## Richtig messen, in vier Schritten
+
+    1. Im Stehen, Füße zusammen, Bauch entspannt, morgens nüchtern.
+    2. Ertaste die unterste Rippe und den oberen Rand des Hüftknochens.
+    3. Leg das Maßband **auf halber Höhe** an, rundherum schön waagerecht.
+    4. Lies den Wert **am Ende eines normalen Ausatmens** ab, ohne den Bauch einzuziehen.
+
+    Notiere den Wert immer unter denselben Bedingungen: Es kommt auf die Entwicklung an.
+
+    ## Ein Indikator, der deine Mühe belohnt
+
+    Wenn du dich mehr bewegst und Muskeln aufbaust, kann dein Gewicht stagnieren, während dein Taillenumfang sinkt. Das ist demotivierend, wenn du nur auf die Waage schaust, und ermutigend, wenn du beides verfolgst.
+
+    In Omeo wird dein Gewicht über die Zeit verfolgt: Ergänze deine Routine alle paar Wochen um eine Messung des Taillenumfangs, um ein genaueres Bild deiner Fortschritte zu bekommen. Und wenn dein Taillenumfang die Richtwerte deutlich überschreitet, sprich mit deinem Arzt, der deinen Blutdruck, deinen Blutzucker und dein Cholesterin überprüfen kann.

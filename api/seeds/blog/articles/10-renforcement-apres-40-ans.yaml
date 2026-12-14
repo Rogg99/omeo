@@ -1,0 +1,454 @@
+pillar: sport
+author_name: Omeo
+sources:
+- who-pa-2020
+- momma-2022
+- cruz-jentoft-2019
+slug:
+  fr: renforcement-musculaire-apres-40-ans
+  en: strength-training-after-40
+  es: fortalecimiento-muscular-despues-de-los-40
+  pt: fortalecimento-muscular-depois-dos-40
+  ar: strength-training-after-40
+  zh: strength-training-after-40
+  ja: strength-training-after-40
+  de: krafttraining-ab-40
+title:
+  fr: 'Renforcement musculaire après 40 ans : pourquoi et comment s''y mettre'
+  en: 'Strength training after 40: why and how to start'
+  es: 'Fortalecimiento muscular después de los 40: por qué y cómo empezar'
+  pt: 'Fortalecimento muscular depois dos 40: porquê e como começar'
+  ar: 'تقوية العضلات بعد سن الأربعين: لماذا وكيف تبدأ'
+  zh: 40 岁后的力量训练：为什么要练，如何开始
+  ja: 40歳からの筋力トレーニング：その理由と始め方
+  de: 'Krafttraining ab 40: warum und wie du damit anfängst'
+excerpt:
+  fr: À partir de la quarantaine, le muscle se perd si on ne le sollicite pas. Bonne nouvelle, il répond à l'entraînement à tout âge, et 30 à 60 minutes par semaine suffisent pour en tirer de vrais bénéfices.
+  en: From your forties, muscle fades if you don't use it. The good news is that it responds to training at any age, and 30 to 60 minutes a week is enough for real benefits.
+  es: 'A partir de los cuarenta, el músculo se pierde si no se usa. La buena noticia: responde al entrenamiento a cualquier edad, y de 30 a 60 minutos por semana bastan para obtener beneficios reales.'
+  pt: 'A partir dos quarenta, o músculo perde-se se não for solicitado. Boa notícia: responde ao treino em qualquer idade, e 30 a 60 minutos por semana bastam para tirar benefícios reais.'
+  ar: ابتداءً من الأربعين، تضيع العضلات إن لم نستخدمها. الخبر السار أنها تستجيب للتدريب في أي عمر، وأن 30 إلى 60 دقيقة أسبوعياً تكفي لجني فوائد حقيقية.
+  zh: 从四十岁左右开始，肌肉如果得不到锻炼就会流失。好消息是，肌肉在任何年龄都会对训练作出反应，每周 30 到 60 分钟就足以带来真正的益处。
+  ja: 40代になると、使わない筋肉は失われていきます。うれしいことに、筋肉は何歳でもトレーニングに応えてくれ、週30〜60分で本当の効果が得られます。
+  de: 'Ab vierzig geht Muskulatur verloren, wenn man sie nicht fordert. Die gute Nachricht: Sie reagiert in jedem Alter auf Training, und 30 bis 60 Minuten pro Woche reichen für echte Vorteile.'
+seo_title:
+  fr: 'Musculation après 40 ans : bienfaits et programme simple'
+  en: 'Strength training after 40: benefits and a simple plan'
+  es: 'Musculación después de los 40: beneficios y programa sencillo'
+  pt: 'Musculação depois dos 40: benefícios e programa simples'
+  ar: 'تمارين القوة بعد الأربعين: الفوائد وبرنامج بسيط'
+  zh: 40 岁后的力量训练：好处与简单计划
+  ja: 40歳からの筋トレ：効果とシンプルなプログラム
+  de: 'Krafttraining ab 40: Vorteile und einfaches Programm'
+seo_description:
+  fr: Pourquoi le renforcement musculaire devient essentiel après 40 ans, ce que disent les études sur la santé et la longévité, et un programme de départ en 4 exercices.
+  en: Why strength training becomes essential after 40, what research says about health and longevity, and a 4-exercise starter routine.
+  es: Por qué el fortalecimiento muscular se vuelve esencial después de los 40, qué dicen los estudios sobre la salud y la longevidad, y un programa de inicio en 4 ejercicios.
+  pt: Porque é que o fortalecimento muscular se torna essencial depois dos 40, o que dizem os estudos sobre saúde e longevidade, e um programa inicial em 4 exercícios.
+  ar: لماذا تصبح تقوية العضلات أساسية بعد الأربعين، وما تقوله الدراسات عن الصحة وطول العمر، وبرنامج للبدء من 4 تمارين.
+  zh: 为什么 40 岁后力量训练变得至关重要，研究如何看待它对健康和长寿的影响，以及一份包含 4 个动作的入门计划。
+  ja: 40歳を過ぎると筋力トレーニングが欠かせなくなる理由、健康と長寿について研究が示していること、そして4つのエクササイズで始めるプログラムを紹介します。
+  de: Warum Krafttraining ab 40 unverzichtbar wird, was Studien über Gesundheit und Langlebigkeit sagen, und ein Einstiegsprogramm mit 4 Übungen.
+keyword:
+  fr: renforcement musculaire après 40 ans
+  en: strength training after 40
+  es: fortalecimiento muscular después de los 40
+  pt: fortalecimento muscular depois dos 40
+  ar: تقوية العضلات بعد الأربعين
+  zh: 40 岁后力量训练
+  ja: 40歳からの筋力トレーニング
+  de: Krafttraining ab 40
+cover_alt:
+  fr: Femme d'une cinquantaine d'années faisant un exercice avec un élastique
+  en: Woman in her fifties exercising with a resistance band
+  es: Mujer de unos cincuenta años haciendo un ejercicio con una banda elástica
+  pt: Mulher de cerca de cinquenta anos a fazer um exercício com um elástico
+  ar: امرأة في الخمسينيات من عمرها تؤدي تمريناً بشريط مطاطي
+  zh: 一位五十岁左右的女性用弹力带做练习
+  ja: ゴムバンドを使ってエクササイズをする50代の女性
+  de: Frau um die fünfzig macht eine Übung mit einem Widerstandsband
+key_points:
+  fr:
+  - L'OMS recommande du renforcement musculaire au moins 2 jours par semaine, à tout âge adulte.
+  - 30 à 60 minutes par semaine sont associées à un risque de décès et de maladies chroniques plus faible.
+  - La perte de muscle et de force avec l'âge (sarcopénie) se prévient et se ralentit par l'entraînement.
+  - Le poids du corps et un élastique suffisent pour commencer.
+  en:
+  - WHO recommends muscle-strengthening at least 2 days a week, at every adult age.
+  - 30 to 60 minutes a week is associated with lower risk of death and chronic disease.
+  - Age-related loss of muscle and strength (sarcopenia) can be prevented and slowed with training.
+  - Body weight and a resistance band are enough to start.
+  es:
+  - La OMS recomienda fortalecimiento muscular al menos 2 días por semana, a cualquier edad adulta.
+  - De 30 a 60 minutos por semana se asocian a un menor riesgo de muerte y de enfermedades crónicas.
+  - La pérdida de músculo y de fuerza con la edad (sarcopenia) se previene y se ralentiza con el entrenamiento.
+  - El peso corporal y una banda elástica bastan para empezar.
+  pt:
+  - A OMS recomenda fortalecimento muscular pelo menos 2 dias por semana, em qualquer idade adulta.
+  - 30 a 60 minutos por semana estão associados a um menor risco de morte e de doenças crónicas.
+  - A perda de músculo e de força com a idade (sarcopenia) previne-se e abranda-se com o treino.
+  - O peso do corpo e um elástico bastam para começar.
+  ar:
+  - توصي منظمة الصحة العالمية بتقوية العضلات يومين على الأقل في الأسبوع، في أي عمر من مراحل البلوغ.
+  - ترتبط 30 إلى 60 دقيقة أسبوعياً بخطر أقل للوفاة والأمراض المزمنة.
+  - يمكن الوقاية من فقدان العضلات والقوة مع التقدم في السن (الساركوبينيا) وإبطاؤه بالتدريب.
+  - وزن الجسم وشريط مطاطي يكفيان للبدء.
+  zh:
+  - 世卫组织建议所有年龄段的成年人每周至少 2 天进行肌肉力量训练。
+  - 每周 30 至 60 分钟，与更低的死亡和慢性病风险相关。
+  - 随年龄增长出现的肌肉和力量流失（肌少症），可以通过训练预防和减缓。
+  - 自身体重加一根弹力带，就足以开始。
+  ja:
+  - WHOは、成人であれば何歳でも、週2日以上の筋力トレーニングを推奨しています。
+  - 週30〜60分の筋力トレーニングは、死亡や慢性疾患のリスクの低さと関連しています。
+  - 加齢による筋肉量と筋力の低下（サルコペニア）は、トレーニングで予防し、遅らせることができます。
+  - 始めるには、自分の体重とゴムバンドがあれば十分です。
+  de:
+  - Die WHO empfiehlt in jedem Erwachsenenalter Muskelkräftigung an mindestens 2 Tagen pro Woche.
+  - 30 bis 60 Minuten pro Woche sind mit einem geringeren Risiko für Tod und chronische Krankheiten verbunden.
+  - Dem altersbedingten Verlust von Muskelmasse und Kraft (Sarkopenie) lässt sich durch Training vorbeugen und er lässt sich verlangsamen.
+  - Das eigene Körpergewicht und ein Widerstandsband reichen für den Anfang.
+faq:
+- question:
+    fr: Est-ce risqué de commencer tard ?
+    en: Is it risky to start late?
+    es: ¿Es arriesgado empezar tarde?
+    pt: É arriscado começar tarde?
+    ar: هل البدء متأخراً محفوف بالمخاطر؟
+    zh: 开始得晚有风险吗？
+    ja: 遅くから始めるのは危険ですか？
+    de: Ist es riskant, spät anzufangen?
+  answer:
+    fr: Pour la plupart des gens, non, à condition de commencer léger et de progresser doucement. En cas de maladie cardiaque, de douleurs articulaires ou de traitement particulier, demande d'abord l'avis de ton médecin.
+    en: For most people, no, as long as you start light and progress gradually. With heart disease, joint pain or specific treatment, ask your doctor first.
+    es: Para la mayoría de la gente, no, siempre que empieces ligero y progreses poco a poco. En caso de enfermedad cardíaca, dolores articulares o un tratamiento particular, pide primero la opinión de tu médico.
+    pt: Para a maioria das pessoas, não, desde que se comece com pouca carga e se progrida devagar. Em caso de doença cardíaca, dores articulares ou tratamento específico, pede primeiro a opinião do teu médico.
+    ar: بالنسبة لمعظم الناس، لا، بشرط البدء بخفة والتقدم ببطء. وفي حال مرض قلبي، أو آلام في المفاصل، أو علاج خاص، اطلب أولاً رأي طبيبك.
+    zh: 对大多数人来说没有，前提是从轻量开始、慢慢进步。如果你有心脏病、关节疼痛或在接受特殊治疗，请先咨询医生。
+    ja: ほとんどの人にとって、軽い負荷から始めてゆっくり進めれば危険ではありません。心臓病、関節の痛み、特別な治療がある場合は、まず医師に相談してください。
+    de: Für die meisten Menschen nicht, sofern man leicht beginnt und sich langsam steigert. Bei Herzerkrankungen, Gelenkschmerzen oder besonderer Behandlung hol dir zuerst den Rat deines Arztes.
+- question:
+    fr: Vais-je devenir très musclé(e) ?
+    en: Will I get bulky?
+    es: ¿Voy a ponerme muy musculoso/a?
+    pt: Vou ficar muito musculado(a)?
+    ar: هل سأصبح مفتول العضلات جداً؟
+    zh: 我会练得肌肉很发达吗？
+    ja: 筋肉がつきすぎてしまいますか？
+    de: Werde ich sehr muskulös?
+  answer:
+    fr: Très peu probable. Prendre beaucoup de volume demande un entraînement et une alimentation très spécifiques. Tu gagneras surtout en force, en tonus et en autonomie.
+    en: Very unlikely. Building a lot of size takes very specific training and eating. You will mainly gain strength, tone and independence.
+    es: Muy poco probable. Ganar mucho volumen requiere un entrenamiento y una alimentación muy específicos. Ganarás sobre todo fuerza, tono y autonomía.
+    pt: Muito pouco provável. Ganhar muito volume exige um treino e uma alimentação muito específicos. Vais ganhar sobretudo força, tónus e autonomia.
+    ar: هذا مستبعد جداً. فاكتساب حجم كبير يتطلب تدريباً وتغذية محددين جداً. ستكسب أساساً القوة والتماسك والاستقلالية.
+    zh: 可能性很小。大幅增肌需要非常专门的训练和饮食。你主要会收获力量、紧致和自理能力。
+    ja: その可能性はとても低いです。大きく筋肉をつけるには、非常に特別なトレーニングと食事が必要です。主に得られるのは、筋力、ハリ、そして自立した生活力です。
+    de: Sehr unwahrscheinlich. Viel Masse aufzubauen erfordert ein sehr spezielles Training und eine sehr spezielle Ernährung. Du gewinnst vor allem an Kraft, Spannkraft und Selbstständigkeit.
+- question:
+    fr: Le cardio ne suffit-il pas ?
+    en: Isn't cardio enough?
+    es: ¿No basta con el cardio?
+    pt: O cardio não chega?
+    ar: ألا تكفي تمارين القلب؟
+    zh: 只做有氧还不够吗？
+    ja: 有酸素運動だけでは足りないのですか？
+    de: Reicht Cardio nicht aus?
+  answer:
+    fr: Le cardio et le renforcement sont complémentaires. L'un entraîne le cœur et l'endurance, l'autre les muscles, les os et l'équilibre. Les recommandations demandent les deux.
+    en: Cardio and strength training complement each other. One trains the heart and endurance, the other muscles, bones and balance. Guidelines call for both.
+    es: El cardio y el fortalecimiento son complementarios. Uno entrena el corazón y la resistencia, el otro los músculos, los huesos y el equilibrio. Las recomendaciones piden ambos.
+    pt: O cardio e o fortalecimento são complementares. Um treina o coração e a resistência, o outro os músculos, os ossos e o equilíbrio. As recomendações pedem os dois.
+    ar: تمارين القلب وتمارين التقوية متكاملة. الأولى تدرّب القلب والتحمّل، والثانية العضلات والعظام والتوازن. والتوصيات تطلب الاثنين.
+    zh: 有氧和力量训练是互补的。一个锻炼心脏和耐力，另一个锻炼肌肉、骨骼和平衡。建议两者都要做。
+    ja: 有酸素運動と筋力トレーニングは補い合う関係です。一方は心臓と持久力を、もう一方は筋肉、骨、バランスを鍛えます。推奨では両方が求められています。
+    de: Cardio und Krafttraining ergänzen sich. Das eine trainiert Herz und Ausdauer, das andere Muskeln, Knochen und Gleichgewicht. Die Empfehlungen verlangen beides.
+body:
+  fr: |
+    On associe souvent la musculation aux jeunes sportifs. C'est pourtant **après 40 ans** qu'elle devient la plus précieuse.
+
+    ## Le muscle, un capital qui s'érode
+
+    Avec l'âge, et surtout avec la sédentarité, on perd progressivement de la masse et de la force musculaires. Quand cette perte devient importante, les médecins parlent de **sarcopénie**. Le consensus européen révisé en 2019 la définit d'abord par une **force musculaire faible**, et souligne qu'elle augmente le risque de chutes, de fractures et de perte d'autonomie.
+
+    La bonne nouvelle : le muscle **répond à l'entraînement à tout âge**, y compris après 70 ans.
+
+    ## Ce que disent les études
+
+    Les lignes directrices de l'Organisation mondiale de la Santé (2020) recommandent à tous les adultes des activités de **renforcement musculaire au moins deux jours par semaine**, en plus de l'activité d'endurance. Après 65 ans, elles ajoutent des exercices d'équilibre.
+
+    En 2022, une méta-analyse publiée dans le *British Journal of Sports Medicine* a regroupé 16 études de cohorte. Pratiquer **30 à 60 minutes de renforcement par semaine** était associé à un risque **10 à 20 % plus faible** de décès toutes causes confondues, de maladies cardiovasculaires et de cancer. Combiné à l'endurance, le bénéfice était encore plus marqué.
+
+    ## Un programme de départ, sans salle
+
+    Deux séances par semaine, à deux jours d'intervalle. Pour chaque exercice : **2 à 3 séries de 8 à 12 répétitions**, avec une à deux minutes de repos.
+
+    1. **Squat sur chaise** : assieds-toi et relève-toi sans t'aider des mains.
+    2. **Pompes inclinées** : mains sur une table ou un mur, corps gainé.
+    3. **Rowing à l'élastique** : tire l'élastique vers toi en serrant les omoplates.
+    4. **Pont fessier** : allongé sur le dos, soulève le bassin et redescends lentement.
+
+    Termine par 30 secondes en équilibre sur chaque pied, en te tenant à un appui si besoin.
+
+    ## Les règles pour progresser sans se blesser
+
+    - **La technique avant la charge** : un mouvement propre et contrôlé.
+    - **Progression lente** : quand 12 répétitions deviennent faciles, ajoute une série, un élastique plus dur ou un peu de poids.
+    - **Les dernières répétitions doivent être difficiles**, mais jamais douloureuses pour les articulations.
+    - **Mange assez de protéines**, réparties sur tes repas, pour aider le muscle à se reconstruire.
+
+    ## Et ensuite
+
+    Au bout de quelques semaines, monter un escalier, porter des courses ou se relever du sol devient plus facile : c'est le premier signe que ça marche. Enregistre tes séances dans Omeo pour suivre ta régularité semaine après semaine.
+  en: |
+    Strength training is often associated with young athletes. Yet it is **after 40** that it becomes most valuable.
+
+    ## Muscle, an asset that erodes
+
+    With age, and above all with inactivity, we gradually lose muscle mass and strength. When the loss becomes significant, doctors call it **sarcopenia**. The European consensus revised in 2019 defines it primarily by **low muscle strength**, and stresses that it raises the risk of falls, fractures and loss of independence.
+
+    The good news: muscle **responds to training at any age**, including after 70.
+
+    ## What the research says
+
+    The World Health Organization 2020 guidelines recommend that all adults do **muscle-strengthening activities at least two days a week**, on top of endurance activity. After 65, they add balance exercises.
+
+    In 2022, a meta-analysis published in the *British Journal of Sports Medicine* pooled 16 cohort studies. Doing **30 to 60 minutes of strength training a week** was associated with a **10 to 20% lower** risk of death from any cause, cardiovascular disease and cancer. Combined with endurance exercise, the benefit was even greater.
+
+    ## A starter routine, no gym needed
+
+    Two sessions a week, two days apart. For each exercise: **2 to 3 sets of 8 to 12 reps**, with one to two minutes' rest.
+
+    1. **Chair squat**: sit down and stand up without using your hands.
+    2. **Incline push-ups**: hands on a table or wall, body braced.
+    3. **Band row**: pull the band towards you, squeezing your shoulder blades.
+    4. **Glute bridge**: lying on your back, lift your hips and lower slowly.
+
+    Finish with 30 seconds balancing on each foot, holding a support if needed.
+
+    ## Rules to progress without injury
+
+    - **Technique before load**: a clean, controlled movement.
+    - **Slow progression**: when 12 reps become easy, add a set, a stronger band or a little weight.
+    - **The last reps should be hard**, but never painful for the joints.
+    - **Eat enough protein**, spread across your meals, to help muscle rebuild.
+
+    ## What next
+
+    After a few weeks, climbing stairs, carrying shopping or getting up from the floor feels easier: the first sign it is working. Log your sessions in Omeo to track your consistency week after week.
+  es: |
+    A menudo se asocia la musculación a los deportistas jóvenes. Sin embargo, es **después de los 40** cuando se vuelve más valiosa.
+
+    ## El músculo, un capital que se erosiona
+
+    Con la edad, y sobre todo con el sedentarismo, se pierde progresivamente masa y fuerza muscular. Cuando esta pérdida se vuelve importante, los médicos hablan de **sarcopenia**. El consenso europeo revisado en 2019 la define ante todo por una **fuerza muscular baja**, y subraya que aumenta el riesgo de caídas, fracturas y pérdida de autonomía.
+
+    La buena noticia: el músculo **responde al entrenamiento a cualquier edad**, incluso después de los 70.
+
+    ## Lo que dicen los estudios
+
+    Las directrices de la Organización Mundial de la Salud (2020) recomiendan a todos los adultos actividades de **fortalecimiento muscular al menos dos días por semana**, además de la actividad de resistencia. Después de los 65, añaden ejercicios de equilibrio.
+
+    En 2022, un metaanálisis publicado en el *British Journal of Sports Medicine* reunió 16 estudios de cohortes. Practicar **de 30 a 60 minutos de fortalecimiento por semana** se asociaba a un riesgo **entre un 10 y un 20 % menor** de muerte por cualquier causa, de enfermedades cardiovasculares y de cáncer. Combinado con la resistencia, el beneficio era aún más marcado.
+
+    ## Un programa de inicio, sin gimnasio
+
+    Dos sesiones por semana, con dos días de separación. Para cada ejercicio: **de 2 a 3 series de 8 a 12 repeticiones**, con uno o dos minutos de descanso.
+
+    1. **Sentadilla en silla**: siéntate y levántate sin ayudarte de las manos.
+    2. **Flexiones inclinadas**: manos sobre una mesa o una pared, cuerpo en tensión.
+    3. **Remo con banda elástica**: tira de la banda hacia ti juntando los omóplatos.
+    4. **Puente de glúteos**: tumbado/a boca arriba, eleva la pelvis y baja lentamente.
+
+    Termina con 30 segundos de equilibrio sobre cada pie, sujetándote a un apoyo si lo necesitas.
+
+    ## Las reglas para progresar sin lesionarte
+
+    - **La técnica antes que la carga**: un movimiento limpio y controlado.
+    - **Progresión lenta**: cuando 12 repeticiones se vuelvan fáciles, añade una serie, una banda más dura o un poco de peso.
+    - **Las últimas repeticiones deben ser difíciles**, pero nunca dolorosas para las articulaciones.
+    - **Come suficientes proteínas**, repartidas en tus comidas, para ayudar al músculo a reconstruirse.
+
+    ## Y después
+
+    Al cabo de unas semanas, subir una escalera, cargar la compra o levantarte del suelo se vuelve más fácil: es la primera señal de que funciona. Registra tus sesiones en Omeo para seguir tu regularidad semana tras semana.
+  pt: |
+    Associa-se muitas vezes a musculação aos jovens desportistas. No entanto, é **depois dos 40** que ela se torna mais preciosa.
+
+    ## O músculo, um capital que se desgasta
+
+    Com a idade, e sobretudo com o sedentarismo, perde-se progressivamente massa e força musculares. Quando esta perda se torna importante, os médicos falam de **sarcopenia**. O consenso europeu revisto em 2019 define-a antes de mais por uma **força muscular fraca**, e sublinha que aumenta o risco de quedas, fraturas e perda de autonomia.
+
+    A boa notícia: o músculo **responde ao treino em qualquer idade**, incluindo depois dos 70.
+
+    ## O que dizem os estudos
+
+    As diretrizes da Organização Mundial da Saúde (2020) recomendam a todos os adultos atividades de **fortalecimento muscular pelo menos dois dias por semana**, além da atividade de resistência. Depois dos 65, acrescentam exercícios de equilíbrio.
+
+    Em 2022, uma meta-análise publicada no *British Journal of Sports Medicine* reuniu 16 estudos de coorte. Praticar **30 a 60 minutos de fortalecimento por semana** estava associado a um risco **10 a 20 % menor** de morte por todas as causas, de doenças cardiovasculares e de cancro. Combinado com a resistência, o benefício era ainda mais marcado.
+
+    ## Um programa inicial, sem ginásio
+
+    Duas sessões por semana, com dois dias de intervalo. Para cada exercício: **2 a 3 séries de 8 a 12 repetições**, com um a dois minutos de descanso.
+
+    1. **Agachamento na cadeira**: senta-te e levanta-te sem ajudar com as mãos.
+    2. **Flexões inclinadas**: mãos numa mesa ou numa parede, corpo contraído.
+    3. **Remada com elástico**: puxa o elástico para ti apertando as omoplatas.
+    4. **Ponte de glúteos**: deitado de costas, levanta a bacia e desce lentamente.
+
+    Termina com 30 segundos em equilíbrio sobre cada pé, segurando-te a um apoio se necessário.
+
+    ## As regras para progredir sem te lesionares
+
+    - **A técnica antes da carga**: um movimento limpo e controlado.
+    - **Progressão lenta**: quando 12 repetições se tornarem fáceis, acrescenta uma série, um elástico mais duro ou um pouco de peso.
+    - **As últimas repetições devem ser difíceis**, mas nunca dolorosas para as articulações.
+    - **Come proteínas suficientes**, distribuídas pelas refeições, para ajudar o músculo a reconstruir-se.
+
+    ## E depois
+
+    Ao fim de algumas semanas, subir uma escada, carregar as compras ou levantar-se do chão torna-se mais fácil: é o primeiro sinal de que está a funcionar. Regista as tuas sessões no Omeo para acompanhares a tua regularidade semana após semana.
+  ar: |
+    كثيراً ما نربط تمارين القوة بالرياضيين الشباب. ومع ذلك، فإنها تصبح الأثمن **بعد سن الأربعين**.
+
+    ## العضلات، رأس مال يتآكل
+
+    مع التقدم في السن، وخاصة مع قلة الحركة، نفقد تدريجياً من كتلة العضلات وقوتها. وحين يصبح هذا الفقدان كبيراً، يتحدث الأطباء عن **الساركوبينيا**. ويعرّفها الإجماع الأوروبي المُراجَع عام 2019 أولاً **بضعف القوة العضلية**، ويؤكد أنها تزيد خطر السقوط والكسور وفقدان الاستقلالية.
+
+    الخبر السار: العضلات **تستجيب للتدريب في أي عمر**، بما في ذلك بعد السبعين.
+
+    ## ما تقوله الدراسات
+
+    توصي الإرشادات التوجيهية لمنظمة الصحة العالمية (2020) جميع البالغين بأنشطة **تقوية العضلات يومين على الأقل في الأسبوع**، إضافة إلى نشاط التحمّل. وبعد سن 65، تضيف تمارين التوازن.
+
+    في عام 2022، جمع تحليل تلوي نُشر في *British Journal of Sports Medicine* بين 16 دراسة أترابية. وارتبطت ممارسة **30 إلى 60 دقيقة من التقوية أسبوعياً** بخطر **أقل بنسبة 10 إلى 20 %** للوفاة لجميع الأسباب، وأمراض القلب والأوعية الدموية، والسرطان. ومع الجمع بينها وبين التحمّل، كانت الفائدة أوضح.
+
+    ## برنامج للبدء، دون نادٍ رياضي
+
+    حصتان في الأسبوع، بفاصل يومين. لكل تمرين: **2 إلى 3 مجموعات من 8 إلى 12 تكراراً**، مع دقيقة إلى دقيقتين من الراحة.
+
+    1. **القرفصاء على كرسي**: اجلس وانهض دون الاستعانة بيديك.
+    2. **الضغط المائل**: اليدان على طاولة أو حائط، والجسم مشدود.
+    3. **السحب بالشريط المطاطي**: اسحب الشريط نحوك مع ضم لوحي الكتف.
+    4. **جسر الألوية**: مستلقياً على ظهرك، ارفع الحوض ثم انزل ببطء.
+
+    اختم بـ 30 ثانية من التوازن على كل قدم، مع الاستناد إلى دعامة عند الحاجة.
+
+    ## قواعد التقدم دون إصابة
+
+    - **التقنية قبل الحمل**: حركة نظيفة ومُتحكَّم بها.
+    - **تقدم بطيء**: حين تصبح 12 تكراراً سهلة، أضف مجموعة، أو شريطاً أقوى، أو قليلاً من الوزن.
+    - **يجب أن تكون التكرارات الأخيرة صعبة**، لكن ليست مؤلمة للمفاصل أبداً.
+    - **تناول ما يكفي من البروتين**، موزعاً على وجباتك، لمساعدة العضلات على إعادة البناء.
+
+    ## وبعد ذلك
+
+    بعد بضعة أسابيع، يصبح صعود الدرج، أو حمل المشتريات، أو النهوض من الأرض أسهل: هذه أول علامة على أن الأمر ينجح. سجّل حصصك في Omeo لتتابع انتظامك أسبوعاً بعد أسبوع.
+  zh: |
+    人们常把力量训练和年轻运动员联系在一起。然而，正是**在 40 岁之后**，它才变得最为宝贵。
+
+    ## 肌肉，一笔会被侵蚀的资本
+
+    随着年龄增长，尤其是久坐不动，肌肉量和力量会逐渐流失。当这种流失变得严重时，医生称之为**肌少症**。2019 年修订的欧洲共识首先以**肌肉力量低下**来定义它，并强调它会增加跌倒、骨折和失去自理能力的风险。
+
+    好消息是：肌肉**在任何年龄都会对训练作出反应**，包括 70 岁以后。
+
+    ## 研究怎么说
+
+    世界卫生组织的指南（2020 年）建议所有成年人在耐力活动之外，**每周至少两天进行肌肉力量训练**。65 岁以后，还应增加平衡练习。
+
+    2022 年，一项发表在 *British Journal of Sports Medicine* 上的荟萃分析汇总了 16 项队列研究。**每周进行 30 至 60 分钟力量训练**，与全因死亡、心血管疾病和癌症风险**降低 10% 至 20%** 相关。与耐力运动相结合，益处更加明显。
+
+    ## 一份不用去健身房的入门计划
+
+    每周两次，间隔两天。每个动作：**2 至 3 组，每组 8 至 12 次**，组间休息一到两分钟。
+
+    1. **椅子深蹲**：坐下再站起，不用手撑。
+    2. **上斜俯卧撑**：双手撑在桌子或墙上，身体收紧。
+    3. **弹力带划船**：把弹力带拉向自己，同时夹紧肩胛骨。
+    4. **臀桥**：仰卧，抬起骨盆，再慢慢放下。
+
+    最后每只脚单脚站立 30 秒，必要时扶着支撑物。
+
+    ## 进步又不受伤的规则
+
+    - **技术先于负重**：动作标准、可控。
+    - **慢慢进步**：当 12 次变得轻松时，增加一组、换更硬的弹力带或加一点重量。
+    - **最后几次应该有难度**，但关节绝不应疼痛。
+    - **摄入足够的蛋白质**，分配到各餐中，帮助肌肉修复。
+
+    ## 接下来
+
+    几周后，爬楼梯、拎购物袋或从地上站起来都会变得更轻松：这是训练见效的第一个信号。在 Omeo 中记录你的训练，一周周跟踪自己的规律性。
+  ja: |
+    筋トレというと、若いスポーツ選手を思い浮かべがちです。でも、もっとも価値が高まるのは**40歳を過ぎてから**です。
+
+    ## 筋肉は目減りしていく財産
+
+    年齢とともに、とくに座りがちな生活を続けていると、筋肉量と筋力は少しずつ失われていきます。この低下が大きくなると、医師は**サルコペニア**と呼びます。2019年に改訂されたヨーロッパのコンセンサスは、サルコペニアをまず**筋力の低さ**で定義し、転倒、骨折、自立の喪失のリスクを高めると強調しています。
+
+    うれしいことに、筋肉は70歳を過ぎても、**何歳でもトレーニングに応えてくれます**。
+
+    ## 研究が示していること
+
+    世界保健機関（WHO）のガイドライン（2020年）は、すべての成人に、持久系の運動に加えて**週2日以上の筋力トレーニング**を推奨しています。65歳以上には、バランス運動も加えるよう求めています。
+
+    2022年、*British Journal of Sports Medicine* に掲載されたメタ分析は、16のコホート研究をまとめました。**週30〜60分の筋力トレーニング**は、全死因死亡、心血管疾患、がんのリスクが**10〜20%低い**ことと関連していました。持久系の運動と組み合わせると、その効果はさらに大きくなりました。
+
+    ## ジム不要のスタートプログラム
+
+    週2回、2日空けて行います。各エクササイズは**8〜12回を2〜3セット**、セット間に1〜2分休みます。
+
+    1. **椅子スクワット**：手を使わずに座って立ち上がります。
+    2. **斜め腕立て伏せ**：テーブルか壁に手をつき、体幹を締めて行います。
+    3. **ゴムバンドローイング**：肩甲骨を寄せながら、バンドを手前に引きます。
+    4. **ヒップリフト**：仰向けに寝て、骨盤を持ち上げ、ゆっくり下ろします。
+
+    最後に、必要なら何かにつかまりながら、片足ずつ30秒間バランスをとります。
+
+    ## ケガをせずに上達するためのルール
+
+    - **負荷より正しいフォーム**：きれいで、コントロールされた動きを。
+    - **ゆっくり進める**：12回が楽になったら、セットを増やす、強いバンドにする、少し重りを加える。
+    - **最後の数回はきつく**、でも関節が痛むことは絶対にないように。
+    - 筋肉の回復を助けるために、**たんぱく質を十分に**、食事ごとに分けてとりましょう。
+
+    ## その先へ
+
+    数週間たつと、階段をのぼる、買い物袋を運ぶ、床から立ち上がることが楽になってきます。効果が出ている最初のサインです。Omeo にセッションを記録して、週ごとに継続できているか確かめましょう。
+  de: |
+    Krafttraining wird oft mit jungen Sportlern verbunden. Dabei wird es gerade **ab 40** am wertvollsten.
+
+    ## Muskeln, ein Kapital, das schwindet
+
+    Mit dem Alter, und vor allem durch Bewegungsmangel, verliert man nach und nach Muskelmasse und -kraft. Wird dieser Verlust erheblich, sprechen Ärzte von **Sarkopenie**. Der 2019 überarbeitete europäische Konsens definiert sie in erster Linie durch eine **geringe Muskelkraft** und betont, dass sie das Risiko für Stürze, Knochenbrüche und den Verlust der Selbstständigkeit erhöht.
+
+    Die gute Nachricht: Muskeln **reagieren in jedem Alter auf Training**, auch nach 70.
+
+    ## Was Studien sagen
+
+    Die Leitlinien der Weltgesundheitsorganisation (2020) empfehlen allen Erwachsenen **muskelkräftigende Aktivitäten an mindestens zwei Tagen pro Woche**, zusätzlich zur Ausdaueraktivität. Ab 65 kommen Gleichgewichtsübungen hinzu.
+
+    2022 fasste eine im *British Journal of Sports Medicine* veröffentlichte Metaanalyse 16 Kohortenstudien zusammen. **30 bis 60 Minuten Krafttraining pro Woche** waren mit einem **um 10 bis 20 % geringeren** Risiko für Tod jeglicher Ursache, Herz-Kreislauf-Erkrankungen und Krebs verbunden. In Kombination mit Ausdauertraining war der Nutzen noch ausgeprägter.
+
+    ## Ein Einstiegsprogramm, ohne Fitnessstudio
+
+    Zwei Einheiten pro Woche, mit zwei Tagen Abstand. Für jede Übung: **2 bis 3 Sätze mit 8 bis 12 Wiederholungen**, mit ein bis zwei Minuten Pause.
+
+    1. **Kniebeuge am Stuhl**: Setz dich hin und steh wieder auf, ohne die Hände zu Hilfe zu nehmen.
+    2. **Erhöhte Liegestütze**: Hände auf einem Tisch oder an einer Wand, Körper angespannt.
+    3. **Rudern mit dem Widerstandsband**: Zieh das Band zu dir und drück dabei die Schulterblätter zusammen.
+    4. **Glute Bridge**: Auf dem Rücken liegend das Becken anheben und langsam wieder absenken.
+
+    Zum Abschluss 30 Sekunden auf jedem Fuß balancieren, bei Bedarf mit Halt.
+
+    ## Die Regeln, um Fortschritte zu machen, ohne sich zu verletzen
+
+    - **Technik vor Gewicht**: eine saubere, kontrollierte Bewegung.
+    - **Langsame Steigerung**: Wenn 12 Wiederholungen leicht werden, füg einen Satz, ein stärkeres Band oder etwas Gewicht hinzu.
+    - **Die letzten Wiederholungen sollen schwer sein**, aber nie schmerzhaft für die Gelenke.
+    - **Iss genug Eiweiß**, verteilt auf deine Mahlzeiten, damit sich der Muskel wieder aufbauen kann.
+
+    ## Und dann
+
+    Nach einigen Wochen fällt es leichter, eine Treppe hochzusteigen, Einkäufe zu tragen oder vom Boden aufzustehen: das erste Zeichen, dass es funktioniert. Erfasse deine Einheiten in Omeo, um deine Regelmäßigkeit Woche für Woche zu verfolgen.

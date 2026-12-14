@@ -40,6 +40,8 @@ final HomeNavigation _navigation = (
   openProgram: () => _taps.add('program'),
   openChallenge: (c) => _taps.add('challenge'),
   openRewards: () => _taps.add('rewards'),
+  openArticle: null,
+  openBlog: null,
 );
 
 Widget _app(

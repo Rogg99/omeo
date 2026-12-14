@@ -13,6 +13,7 @@ import 'package:omeo/features/auth/application/session.dart';
 import 'package:omeo/features/auth/auth_paths.dart';
 import 'package:omeo/features/auth/presentation/consent_screens.dart';
 import 'package:omeo/features/meals/meals_paths.dart';
+import 'package:omeo/features/notifications/presentation/push_listener.dart';
 import 'package:omeo/features/profile/application/app_settings.dart';
 import 'package:omeo/features/subscription/presentation/quota_exhausted_sheet.dart';
 import 'package:omeo/features/subscription/subscription_paths.dart';
@@ -51,7 +52,10 @@ class OmeoApp extends ConsumerWidget {
                 child: child!,
               )
             : child!;
-        return GlobalErrorListener(router: router, child: themed);
+        return GlobalErrorListener(
+          router: router,
+          child: PushListener(router: router, child: themed),
+        );
       },
     );
   }

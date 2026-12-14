@@ -47,10 +47,11 @@ LOCAL_APPS = [
     "apps.programs",  # programmes et challenges
     "apps.gamification",  # points, niveaux, badges, séries
     "apps.content",  # recettes, plantes, prévention, FAQ, légal
+    "apps.blog",  # blog : piliers, articles, sources (lecture publique)
     "apps.billing",  # offres, quotas, abonnements, paiements
     "apps.notifications",  # push, centre de notifications, campagnes
     "apps.support",  # tickets de support
-    "apps.beta",  # testeurs bêta inscrits depuis le site
+    "apps.beta",  # programme bêta : inscriptions des testeurs, validation, envoi de la version
 ]
 INSTALLED_APPS = DJANGO_APPS + THIRD_PARTY_APPS + LOCAL_APPS
 
@@ -214,6 +215,9 @@ REST_FRAMEWORK = {
         "public_read": "60/min",
         "user": "120/min",
         "staff": "600/min",
+        "blog_comment": "5/min",
+        "blog_comment_day": "50/day",
+        "blog_report": "20/hour",
     },
     "NUM_PROXIES": TRUSTED_PROXY_COUNT,
     "EXCEPTION_HANDLER": "apps.core.errors.problem_exception_handler",
@@ -313,7 +317,19 @@ CELERY_BEAT_SCHEDULE = {
     "export-expiry": {"task": "apps.support.tasks.expire_exports", "schedule": crontab(minute=50)},
     "approval-expiry": {"task": "apps.core.tasks.expire_approvals", "schedule": crontab(hour=0, minute=15)},
     "idempotency-purge": {"task": "apps.core.tasks.purge_idempotency_records", "schedule": crontab(hour=3, minute=30)},
+    "blog-veille": {"task": "apps.blog.tasks.veille_scan", "schedule": crontab(day_of_week=1, hour=6, minute=0)},
+    "blog-topic": {"task": "apps.blog.tasks.topic_pick", "schedule": crontab(day_of_week=1, hour=8, minute=0)},
+    "blog-draft": {"task": "apps.blog.tasks.draft_generate", "schedule": crontab(day_of_week=1, hour=9, minute=0)},
+    "blog-publish": {"task": "apps.blog.tasks.publish", "schedule": crontab(day_of_week=2, hour=7, minute=0)},
+    "blog-search": {"task": "apps.blog.tasks.search_sync", "schedule": crontab(day_of_week=0, hour=5, minute=0)},
 }
+
+# Blog : adresse publique du site (liens envoyés à IndexNow) et clé IndexNow, la même que celle du site
+WEB_PUBLIC_URL = env("WEB_PUBLIC_URL", default="https://my-omeo.app")
+INDEXNOW_KEY = env("INDEXNOW_KEY", default="")
+# Search Console : propriété suivie et compte de service (JSON, lecture seule, ajouté comme utilisateur de la propriété)
+SEARCH_CONSOLE_PROPERTY = env("SEARCH_CONSOLE_PROPERTY", default="sc-domain:my-omeo.app")
+SEARCH_CONSOLE_SERVICE_ACCOUNT_JSON = env("SEARCH_CONSOLE_SERVICE_ACCOUNT_JSON", default="")
 
 # ───────────────────────── IA ─────────────────────────
 # Fournisseurs IA (OpenRouter, RodiumAI…) : configurés UNIQUEMENT depuis l'admin (apps/core/integrations.py),

@@ -2,18 +2,66 @@
 - code: salt_high_3d
   topic: salt
   tier: free
-  title: { fr: Un peu trop de sel ces derniers jours, en: A bit too much salt lately }
-  body: { fr: "Tu as dépassé 5 g de sel trois jours de suite. Les bouillons cubes en contiennent beaucoup : essaie d'en mettre moitié moins.", en: "You went over 5 g of salt three days in a row. Stock cubes contain a lot: try using half." }
+  title:
+    fr: Un peu trop de sel ces derniers jours
+    en: A bit too much salt lately
+    es: Un poco de sal de más estos días
+    pt: Um pouco de sal a mais nos últimos dias
+    ar: ملح أكثر من اللازم قليلًا في الأيام الأخيرة
+    zh: 最近几天盐吃得有点多
+    ja: ここ数日、塩分が少し多めです
+    de: In den letzten Tagen etwas zu viel Salz
+  body:
+    fr: "Tu as dépassé 5 g de sel trois jours de suite. Les bouillons cubes en contiennent beaucoup : essaie d'en mettre moitié moins."
+    en: "You went over 5 g of salt three days in a row. Stock cubes contain a lot: try using half."
+    es: "Has superado los 5 g de sal tres días seguidos. Los cubitos de caldo contienen mucha: prueba a usar la mitad."
+    pt: "Ultrapassaste 5 g de sal três dias seguidos. Os cubos de caldo contêm muito: experimenta usar metade."
+    ar: "تجاوزتَ 5 غرامات من الملح ثلاثة أيام متتالية. مكعبات المرق تحتوي على الكثير منه: جرّب استخدام نصف الكمية."
+    zh: "你连续三天摄入的盐超过了 5 克。浓汤块含盐很多：试着减半使用。"
+    ja: "3日続けて塩分が5gを超えました。固形ブイヨンには塩分が多く含まれています。半分に減らしてみましょう。"
+    de: "Du hast drei Tage in Folge mehr als 5 g Salz gegessen. Brühwürfel enthalten viel davon: Versuch es mit der Hälfte."
   trigger: { metric: salt_g, op: gte, value: 5, consecutive_days: 3 }
 - code: water_low_3d
   topic: water
   tier: free
-  title: { fr: Pense à boire, en: Remember to drink }
-  body: { fr: "Tu as bu moins d'1,5 L trois jours de suite. Garde une bouteille près de toi.", en: "You drank less than 1.5 L three days in a row. Keep a bottle nearby." }
+  title:
+    fr: Pense à boire
+    en: Remember to drink
+    es: Acuérdate de beber
+    pt: Lembra-te de beber
+    ar: تذكّر أن تشرب
+    zh: 记得喝水
+    ja: 水分補給を忘れずに
+    de: Denk ans Trinken
+  body:
+    fr: "Tu as bu moins d'1,5 L trois jours de suite. Garde une bouteille près de toi."
+    en: "You drank less than 1.5 L three days in a row. Keep a bottle nearby."
+    es: "Has bebido menos de 1,5 L tres días seguidos. Ten una botella cerca."
+    pt: "Bebeste menos de 1,5 L três dias seguidos. Mantém uma garrafa perto de ti."
+    ar: "شربتَ أقل من 1.5 لتر ثلاثة أيام متتالية. احتفظ بقارورة ماء بالقرب منك."
+    zh: "你连续三天饮水不足 1.5 升。在身边放一瓶水吧。"
+    ja: "3日続けて飲んだ量が1.5L未満でした。手の届くところにボトルを置いておきましょう。"
+    de: "Du hast drei Tage in Folge weniger als 1,5 L getrunken. Halte eine Flasche in deiner Nähe."
   trigger: { metric: water_ml, op: lte, value: 1500, consecutive_days: 3 }
 - code: fiber_low_5d
   topic: fiber
   tier: plus
-  title: { fr: Plus de fibres pour ta glycémie, en: More fibre for your blood sugar }
-  body: { fr: "Moins de 15 g de fibres cinq jours de suite. Le niébé, le gombo et les légumes-feuilles t'aideront.", en: "Under 15 g of fibre five days in a row. Cowpeas, okra and leafy greens will help." }
+  title:
+    fr: Plus de fibres pour ta glycémie
+    en: More fibre for your blood sugar
+    es: Más fibra para tu glucemia
+    pt: Mais fibra para a tua glicemia
+    ar: المزيد من الألياف من أجل سكر الدم
+    zh: 多吃纤维，稳定血糖
+    ja: 血糖値のために食物繊維をもっと
+    de: Mehr Ballaststoffe für deinen Blutzucker
+  body:
+    fr: "Moins de 15 g de fibres cinq jours de suite. Le niébé, le gombo et les légumes-feuilles t'aideront."
+    en: "Under 15 g of fibre five days in a row. Cowpeas, okra and leafy greens will help."
+    es: "Menos de 15 g de fibra cinco días seguidos. El caupí, el quimbombó y las verduras de hoja te ayudarán."
+    pt: "Menos de 15 g de fibra cinco dias seguidos. O feijão-frade, o quiabo e os legumes de folha vão ajudar-te."
+    ar: "أقل من 15 غرامًا من الألياف خمسة أيام متتالية. اللوبياء والبامية والخضار الورقية ستساعدك."
+    zh: "连续五天膳食纤维不足 15 克。豇豆、秋葵和绿叶蔬菜会有帮助。"
+    ja: "5日続けて食物繊維が15g未満でした。ササゲ、オクラ、葉物野菜がおすすめです。"
+    de: "Fünf Tage in Folge weniger als 15 g Ballaststoffe. Augenbohnen, Okra und Blattgemüse helfen dir."
   trigger: { metric: fiber_g, op: lte, value: 15, consecutive_days: 5 }

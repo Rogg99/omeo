@@ -5,30 +5,24 @@ import { cacheLife, cacheTag } from "next/cache";
 import type { Locale } from "@/i18n/routing";
 
 import { CACHE_TAGS } from "../cache-tags";
-import type { DataSource, LegalKind } from "../types";
+import type { AuthedContext, DataSource, LegalKind, RequestContext, Result } from "../types";
 import { api, authHeaders, call, callWithBody, headers, orThrow, requestInit, settle } from "./client";
 
 /** Implémentation de la couche de données sur l'API réelle (DATA_SOURCE=api). */
+
+/** En-têtes d'un lecteur anonyme ou connecté. */
+const viewerHeaders = (ctx: RequestContext | AuthedContext) => ("accessToken" in ctx ? authHeaders(ctx) : headers(ctx));
+
+async function done(request: Promise<Result<unknown>>): Promise<Result<null>> {
+  const r = await request;
+  return r.ok ? { ok: true as const, data: null } : r;
+}
 
 async function cachedPlans(locale: Locale) {
   "use cache";
   cacheLife("content");
   cacheTag(CACHE_TAGS.plans);
   return orThrow(callWithBody(() => api.GET("/billing/plans", { headers: headers({ locale }), ...requestInit() })));
-}
-
-async function cachedConfig(locale: Locale) {
-  "use cache";
-  cacheLife("content");
-  cacheTag(CACHE_TAGS.config);
-  return orThrow(
-    callWithBody(() =>
-      api.GET("/app/config", {
-        headers: headers({ locale }),
-        ...requestInit(),
-      }),
-    ),
-  );
 }
 
 async function cachedFaq(locale: Locale) {
@@ -49,6 +43,57 @@ async function cachedLegal(locale: Locale, kind: LegalKind) {
   );
 }
 
+async function cachedBlogPillars(locale: Locale) {
+  "use cache";
+  cacheLife("content");
+  cacheTag(CACHE_TAGS.blog);
+  return orThrow(callWithBody(() => api.GET("/blog/pillars", { headers: headers({ locale }), ...requestInit() })));
+}
+
+async function cachedBlogArticles(locale: Locale, pillar?: string, cursor?: string, limit?: number) {
+  "use cache";
+  cacheLife("content");
+  cacheTag(CACHE_TAGS.blog);
+  return orThrow(
+    callWithBody(() =>
+      api.GET("/blog/articles", { params: { query: { pillar, cursor, limit } }, headers: headers({ locale }), ...requestInit() }),
+    ),
+  );
+}
+
+async function cachedBlogArticle(locale: Locale, slug: string) {
+  "use cache";
+  cacheLife("content");
+  cacheTag(CACHE_TAGS.blog);
+  return orThrow(
+    callWithBody(() => api.GET("/blog/articles/{slug}", { params: { path: { slug } }, headers: headers({ locale }), ...requestInit() })),
+  );
+}
+
+async function cachedBlogSitemap() {
+  "use cache";
+  cacheLife("content");
+  cacheTag(CACHE_TAGS.blog);
+  return orThrow(callWithBody(() => api.GET("/blog/sitemap", { headers: headers({ locale: "en" }), ...requestInit() })));
+}
+
+/** Liens et visibilité des stores, extraits de la configuration publique (réglages de l'admin). */
+async function cachedStores() {
+  "use cache";
+  cacheLife("content");
+  cacheTag(CACHE_TAGS.config);
+  const config = await orThrow(callWithBody(() => api.GET("/app/config", { headers: headers({ locale: "en" }), ...requestInit() })));
+  return { store_urls: config.store_urls, store_visible: config.store_visible };
+}
+
+async function cachedBetaOpen() {
+  "use cache";
+  cacheLife("content");
+  cacheTag(CACHE_TAGS.config);
+  const config = await orThrow(callWithBody(() => api.GET("/app/config", { headers: headers({ locale: "en" }), ...requestInit() })));
+  return Boolean(config.beta_signup_open);
+}
+
 const source: DataSource = {
   captchaRequired: true,
 
@@ -56,10 +101,57 @@ const source: DataSource = {
     plans: (locale) => settle(cachedPlans(locale)),
     faq: (locale) => settle(cachedFaq(locale)),
     legal: (locale, kind) => settle(cachedLegal(locale, kind)),
-    config: (locale) => settle(cachedConfig(locale)),
+    stores: () => settle(cachedStores()),
+  },
+
+  blog: {
+    pillars: (locale) => settle(cachedBlogPillars(locale)),
+    articles: (locale, { pillar, cursor, limit }) => settle(cachedBlogArticles(locale, pillar, cursor, limit)),
+    article: (locale, slug) => settle(cachedBlogArticle(locale, slug)),
+    sitemap: () => settle(cachedBlogSitemap()),
+  },
+
+  blogSocial: {
+    viewer: async (slug, ctx) => {
+      const r = await callWithBody(() => api.GET("/blog/articles/{slug}", { params: { path: { slug } }, headers: authHeaders(ctx), ...requestInit() }));
+      return r.ok ? { ok: true, data: { liked: r.data.liked, likes_count: r.data.likes_count } } : r;
+    },
+    comments: (slug, cursor, ctx) =>
+      callWithBody(() =>
+        api.GET("/blog/articles/{slug}/comments", {
+          params: { path: { slug }, query: cursor ? { cursor } : {} },
+          headers: viewerHeaders(ctx),
+          ...requestInit(),
+        }),
+      ),
+    replies: (id, ctx) =>
+      callWithBody(() => api.GET("/blog/comments/{id}/replies", { params: { path: { id } }, headers: viewerHeaders(ctx), ...requestInit() })),
+    likeArticle: (slug, liked, ctx) => {
+      const init = { params: { path: { slug } }, headers: authHeaders(ctx), ...requestInit() };
+      return callWithBody(() => (liked ? api.PUT("/blog/articles/{slug}/like", init) : api.DELETE("/blog/articles/{slug}/like", init)));
+    },
+    likeComment: (id, liked, ctx) => {
+      const init = { params: { path: { id } }, headers: authHeaders(ctx), ...requestInit() };
+      return callWithBody(() => (liked ? api.PUT("/blog/comments/{id}/like", init) : api.DELETE("/blog/comments/{id}/like", init)));
+    },
+    createComment: (slug, input, ctx) =>
+      callWithBody(() =>
+        api.POST("/blog/articles/{slug}/comments", { params: { path: { slug } }, body: input, headers: authHeaders(ctx), ...requestInit() }),
+      ),
+    editComment: (id, body, ctx) =>
+      callWithBody(() => api.PATCH("/blog/comments/{id}", { params: { path: { id } }, body: { body }, headers: authHeaders(ctx), ...requestInit() })),
+    deleteComment: (id, ctx) =>
+      done(call(() => api.DELETE("/blog/comments/{id}", { params: { path: { id } }, headers: authHeaders(ctx), ...requestInit() }))),
+    reportComment: (id, reason, ctx) =>
+      done(
+        call(() =>
+          api.POST("/blog/comments/{id}/report", { params: { path: { id } }, body: { reason }, headers: authHeaders(ctx), ...requestInit() }),
+        ),
+      ),
   },
 
   beta: {
+    open: () => settle(cachedBetaOpen()),
     signup: async (input, ctx) => {
       const r = await call(() =>
         api.POST("/beta/testers", {

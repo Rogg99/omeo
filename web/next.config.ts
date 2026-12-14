@@ -50,6 +50,7 @@ export default function config(phase: string): NextConfig {
       "*": ["./node_modules/.pnpm/@img+sharp-*/node_modules/@img/**/*"],
       "/[locale]/opengraph-image": ["./node_modules/@fontsource/space-grotesk/files/space-grotesk-latin-600-normal.woff"],
       "/[locale]/i/[code]/opengraph-image": ["./node_modules/@fontsource/space-grotesk/files/space-grotesk-latin-600-normal.woff"],
+      "/[locale]/blog/[pillar]/[slug]/opengraph-image": ["./node_modules/@fontsource/space-grotesk/files/space-grotesk-latin-600-normal.woff"],
     },
     poweredByHeader: false,
     // Accès en dev via le proxy nginx

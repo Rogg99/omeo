@@ -71,10 +71,11 @@ class TestSignup:
         settings_store.invalidate()
         assert anon.post("/api/v1/beta/testers", SIGNUP, format="json").status_code == 409
 
-    def test_app_config_exposes_signup_and_hides_empty_store_links(self, reference: None, anon: APIClient) -> None:
+    def test_app_config_exposes_signup_and_store_links(self, reference: None, anon: APIClient) -> None:
         body = anon.get("/api/v1/app/config").json()
         assert body["beta_signup_open"] is True
-        assert body["store_urls"] == {}
+        # Lien vide = « Bientôt disponible » sur le site
+        assert body["store_urls"] == {"google_play": "", "app_store": ""}
 
 
 class TestValidation:

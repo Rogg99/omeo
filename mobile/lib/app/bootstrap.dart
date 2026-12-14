@@ -9,6 +9,8 @@ import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:omeo/core/api/api_providers.dart';
 import 'package:omeo/core/config/app_config.dart';
 import 'package:omeo/core/l10n/number_symbols.dart';
+import 'package:omeo/features/notifications/application/push_background.dart';
+import 'package:omeo/features/notifications/application/push_notifications.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
 /// Configuration fournie à toute l'app. Surchargée au démarrage.
@@ -34,6 +36,8 @@ Future<void> bootstrap({
     );
   }
   final device = await _readDevice();
+  // Push : API réelle uniquement (la démo n'a pas de Firebase).
+  final push = dataSource == DataSource.api && await initPushNotifications();
 
   // Les erreurs non gérées ne sortent jamais avec des données utilisateur :
   // seul le type et la pile sont journalisés, et uniquement hors production.
@@ -55,6 +59,7 @@ Future<void> bootstrap({
         appConfigProvider.overrideWithValue(config),
         deviceTimezoneProvider.overrideWithValue(device.timezone),
         clientIdProvider.overrideWithValue(device.clientId),
+        pushAvailableProvider.overrideWithValue(push),
         ...overrides,
       ],
       child: builder(),

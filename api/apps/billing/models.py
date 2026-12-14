@@ -31,6 +31,7 @@ class Plan(BaseModel):
     currency = models.CharField(max_length=3, default="USD")
     interval = models.CharField(max_length=5, choices=Interval.choices, default=Interval.NONE)
     is_featured = models.BooleanField(default=False)
+    is_public = models.BooleanField(default=False)  # affichée dans le catalogue public (site, app)
     store_product_ids = models.JSONField(default=dict)
     # Produit du forfait chez chaque agrégateur web : {"chariow": "prd_… ou lien de paiement", "stripe": "price_…"}
     web_product_ids = models.JSONField(default=dict, blank=True)

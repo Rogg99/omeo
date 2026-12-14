@@ -29,6 +29,7 @@ class PlanUpdateSerializer(serializers.Serializer[Any]):
     price_cents = serializers.IntegerField(min_value=0, required=False)
     interval = serializers.ChoiceField(choices=["month", "year", "none"], required=False)
     is_featured = serializers.BooleanField(required=False)
+    is_public = serializers.BooleanField(required=False)
     store_product_ids = serializers.DictField(child=serializers.CharField(max_length=120), required=False)
     # Produit chez chaque agrégateur web (Chariow : identifiant prd_… ou lien de paiement du produit)
     web_product_ids = serializers.DictField(

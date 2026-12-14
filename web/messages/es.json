@@ -25,7 +25,8 @@
     "plus": {
       "name": "Omeo Plus",
       "discover": "Descubre Omeo Plus"
-    }
+    },
+    "action_view": "Ver"
   },
   "errors": {
     "validation_error": "Algunos datos no son válidos.",
@@ -98,7 +99,10 @@
       "og_tagline": "Fotografía. Entiende. Come mejor.",
       "app_description": "Seguimiento nutricional y deportivo con análisis de fotos de las comidas, pensado para los platos de África.",
       "org_description": "Omeo publica una aplicación de seguimiento nutricional y deportivo.",
-      "keywords": "app de nutrición, contador de calorías, comida africana, análisis de fotos de comidas, seguimiento nutricional, dieta, pérdida de peso, deporte, salud, Omeo"
+      "keywords": "app de nutrición, contador de calorías, comida africana, análisis de fotos de comidas, seguimiento nutricional, dieta, pérdida de peso, deporte, salud, Omeo",
+      "blog_title": "Blog de salud: nutrición, cardio, deporte y bienestar",
+      "blog_description": "Artículos claros y con fuentes sobre nutrición, corazón, deporte, seguimiento de la salud, sueño y nuevos estudios. Un artículo nuevo cada semana.",
+      "blog_pillar_title": "{pillar}: artículos del blog"
     },
     "a11y": {
       "skip_to_content": "Ir al contenido",
@@ -118,6 +122,7 @@
     "nav": {
       "features": "Funciones",
       "pricing": "Precios",
+      "blog": "Blog",
       "faq": "FAQ",
       "contact": "Contacto",
       "subscription": "Mi suscripción",
@@ -158,6 +163,7 @@
       "apple_label": "Descargar Omeo en el App Store",
       "qr_label": "Código QR: escanéalo con tu teléfono para descargar Omeo",
       "qr_hint": "Escanea para descargar",
+      "soon": "Próximamente en",
       "coming_soon": "Próximamente"
     },
     "home": {
@@ -491,6 +497,71 @@
     "error": {
       "title": "Ha ocurrido un problema",
       "body": "No se ha podido mostrar la página. Vuelve a intentarlo en unos instantes."
+    },
+    "blog": {
+      "eyebrow": "El blog de Omeo",
+      "title": "Entiende tu salud, artículo a artículo",
+      "lead": "Nutrición, cardio, deporte, sueño y nuevos estudios: artículos claros, con fuentes y útiles en el día a día. Uno nuevo cada martes.",
+      "pillars": "Secciones",
+      "all": "Todos los artículos",
+      "empty": "Todavía no hay artículos. ¡Vuelve pronto!",
+      "older": "Artículos anteriores",
+      "unavailable": "El blog no está disponible en este momento. Inténtalo de nuevo en unos minutos.",
+      "reading_time": "{minutes} min de lectura",
+      "breadcrumb": "Ruta de navegación",
+      "by": "Por {author}",
+      "updated": "actualizado el {date}",
+      "reviewed_by": "Revisado por {name}",
+      "fallback_language": "Este artículo aún no está traducido a tu idioma: se muestra en su idioma original.",
+      "contents": "Índice",
+      "key_points": "Lo esencial",
+      "faq": "Preguntas frecuentes",
+      "sources": "Fuentes",
+      "disclaimer": "Este artículo es informativo y no sustituye el consejo médico. Si tienes una enfermedad, consulta a un profesional de la salud antes de cambiar tu tratamiento o tu alimentación.",
+      "cta_title": "Pasa de la lectura a la acción",
+      "cta_lead": "Fotografía tu plato, sigue tus comidas y tu actividad, y mira tu progreso semana a semana.",
+      "related": "También te puede interesar",
+      "social": {
+        "title": "Comentarios",
+        "count": "{count, plural, =0 {Sin comentarios} one {# comentario} other {# comentarios}}",
+        "likes": "{count, plural, =0 {Sin me gusta} other {# me gusta}}",
+        "like_article": "Me gusta este artículo",
+        "like": "Me gusta",
+        "placeholder": "Comparte tu experiencia o haz una pregunta",
+        "reply_placeholder": "Tu respuesta a {name}",
+        "send": "Publicar",
+        "sending": "Publicando…",
+        "reply": "Responder",
+        "cancel": "Cancelar",
+        "edit": "Editar",
+        "save": "Guardar",
+        "delete": "Eliminar",
+        "delete_confirm": "¿Eliminar este comentario?",
+        "report": "Denunciar",
+        "report_title": "¿Por qué denuncias este comentario?",
+        "reason_spam": "Spam o publicidad",
+        "reason_abuse": "Lenguaje ofensivo",
+        "reason_misinformation": "Información de salud falsa",
+        "reason_other": "Otro",
+        "reported": "Gracias, revisaremos este comentario.",
+        "deleted": "Comentario eliminado",
+        "edited": "editado",
+        "pending": "Pendiente de revisión: solo tú puedes verlo.",
+        "show_replies": "{count, plural, one {Ver la respuesta} other {Ver las # respuestas}}",
+        "more": "Más comentarios",
+        "empty": "Sé la primera persona en comentar.",
+        "login_prompt": "Inicia sesión para dar me gusta y comentar.",
+        "login": "Iniciar sesión",
+        "verify_email": "Confirma tu correo en la app para comentar.",
+        "error": "No ha funcionado. Inténtalo de nuevo en un momento.",
+        "rate_limited": "¡Despacio! Espera un poco antes de volver a publicar.",
+        "edit_closed": "El plazo de edición de 15 minutos ha terminado.",
+        "loading": "Cargando comentarios…",
+        "chars_left": "{count, plural, one {Queda # carácter} other {Quedan # caracteres}}",
+        "rules": "Sé amable. Sin enlaces ni consejos médicos: los comentarios sospechosos se revisan antes de publicarse.",
+        "replying_to": "en respuesta a {name}"
+      },
+      "photo_credit": "Foto: {name} en Unsplash"
     },
     "beta": {
       "meta_title": "Sé tester de Omeo",

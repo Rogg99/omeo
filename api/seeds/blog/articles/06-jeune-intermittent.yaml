@@ -1,0 +1,493 @@
+pillar: nutrition
+author_name: Omeo
+sources:
+- lowe-2020
+- liu-2022
+slug:
+  fr: jeune-intermittent-ce-que-dit-la-science
+  en: intermittent-fasting-what-the-science-says
+  es: ayuno-intermitente-lo-que-dice-la-ciencia
+  pt: jejum-intermitente-o-que-diz-a-ciencia
+  ar: intermittent-fasting-what-the-science-says
+  zh: intermittent-fasting-what-the-science-says
+  ja: intermittent-fasting-what-the-science-says
+  de: intervallfasten-was-die-wissenschaft-sagt
+title:
+  fr: 'Jeûne intermittent : ce que dit vraiment la science'
+  en: 'Intermittent fasting: what the science really says'
+  es: 'Ayuno intermitente: lo que dice realmente la ciencia'
+  pt: 'Jejum intermitente: o que diz realmente a ciência'
+  ar: 'الصيام المتقطع: ما يقوله العلم حقاً'
+  zh: 间歇性断食：科学到底怎么说
+  ja: 断続的断食：科学が本当に示していること
+  de: 'Intervallfasten: was die Wissenschaft wirklich sagt'
+excerpt:
+  fr: Le 16:8 promet de faire maigrir sans compter. Deux essais cliniques rigoureux ont testé l'idée. Leurs résultats sont plus nuancés que les promesses, mais pas inintéressants.
+  en: 16:8 promises weight loss without counting. Two rigorous clinical trials put it to the test. Their results are more nuanced than the promises, but not uninteresting.
+  es: El 16:8 promete adelgazar sin contar. Dos ensayos clínicos rigurosos pusieron a prueba la idea. Sus resultados son más matizados que las promesas, pero no carecen de interés.
+  pt: O 16:8 promete fazer emagrecer sem contar. Dois ensaios clínicos rigorosos testaram a ideia. Os resultados são mais matizados do que as promessas, mas não desinteressantes.
+  ar: يَعِد نظام 16:8 بإنقاص الوزن دون حساب السعرات. اختبرت تجربتان سريريتان صارمتان هذه الفكرة. نتائجهما أكثر دقة من الوعود، لكنها لا تخلو من الأهمية.
+  zh: 16:8 号称不用计算热量就能减肥。两项严谨的临床试验检验了这一想法。结果比宣传更复杂，但也不无意思。
+  ja: 16:8は、カロリー計算なしで痩せられるとうたっています。2つの厳密な臨床試験がこの考えを検証しました。結果はうたい文句よりも微妙ですが、興味深いものです。
+  de: 16:8 verspricht Abnehmen ohne Kalorienzählen. Zwei sorgfältige klinische Studien haben die Idee getestet. Ihre Ergebnisse sind differenzierter als die Versprechen, aber nicht uninteressant.
+seo_title:
+  fr: 'Jeûne intermittent 16:8 : efficace pour maigrir ? Les études'
+  en: 'Intermittent fasting 16:8: does it work for weight loss? The evidence'
+  es: 'Ayuno intermitente 16:8: ¿eficaz para adelgazar? Los estudios'
+  pt: 'Jejum intermitente 16:8: eficaz para emagrecer? Os estudos'
+  ar: 'الصيام المتقطع 16:8: هل هو فعال لإنقاص الوزن؟ الدراسات'
+  zh: 16:8 间歇性断食：减肥有效吗？研究怎么说
+  ja: 16:8の断続的断食は痩せる？研究結果
+  de: 'Intervallfasten 16:8: wirksam zum Abnehmen? Die Studien'
+seo_description:
+  fr: Le jeûne intermittent fait-il maigrir plus qu'un régime classique ? Ce que montrent les essais cliniques sur le 16:8 et l'alimentation à horaires restreints, et pour qui il peut convenir.
+  en: Does intermittent fasting beat a standard diet for weight loss? What clinical trials show about 16:8 and time-restricted eating, and who it may suit.
+  es: ¿El ayuno intermitente hace adelgazar más que una dieta clásica? Lo que muestran los ensayos clínicos sobre el 16:8 y la alimentación con horario restringido, y para quién puede ser adecuado.
+  pt: O jejum intermitente faz emagrecer mais do que uma dieta clássica? O que mostram os ensaios clínicos sobre o 16:8 e a alimentação com horário restrito, e a quem pode convir.
+  ar: هل يُنقص الصيام المتقطع الوزن أكثر من الحمية التقليدية؟ ما تُظهره التجارب السريرية حول نظام 16:8 والأكل في أوقات محددة، ولمن قد يناسب.
+  zh: 间歇性断食比传统节食更能减肥吗？关于 16:8 和限时进食的临床试验结果，以及它适合哪些人。
+  ja: 断続的断食は通常の食事制限より痩せるのでしょうか？16:8と時間制限食に関する臨床試験の結果と、どんな人に向いているかを紹介します。
+  de: Nimmt man mit Intervallfasten mehr ab als mit einer klassischen Diät? Was klinische Studien zu 16:8 und zeitlich begrenztem Essen zeigen, und für wen es passen kann.
+keyword:
+  fr: jeûne intermittent
+  en: intermittent fasting
+  es: ayuno intermitente
+  pt: jejum intermitente
+  ar: الصيام المتقطع
+  zh: 间歇性断食
+  ja: 断続的断食
+  de: Intervallfasten
+cover_alt:
+  fr: Horloge posée à côté d'une assiette vide et d'un verre d'eau
+  en: Clock next to an empty plate and a glass of water
+  es: Reloj junto a un plato vacío y un vaso de agua
+  pt: Relógio pousado ao lado de um prato vazio e de um copo de água
+  ar: ساعة موضوعة بجانب طبق فارغ وكوب ماء
+  zh: 时钟旁边放着一个空盘子和一杯水
+  ja: 空のお皿と水の入ったグラスの横に置かれた時計
+  de: Uhr neben einem leeren Teller und einem Glas Wasser
+key_points:
+  fr:
+  - Le jeûne intermittent fait perdre du poids surtout parce qu'il fait manger moins.
+  - À calories égales, l'ajout d'une fenêtre horaire n'a pas fait mieux dans un essai d'un an.
+  - Il peut aider les personnes à qui il simplifie la journée, sans être supérieur aux autres approches.
+  - Il est déconseillé en cas de diabète traité, de grossesse ou d'antécédents de troubles alimentaires sans avis médical.
+  en:
+  - Intermittent fasting mainly causes weight loss because it makes you eat less.
+  - At equal calories, adding an eating window did no better in a one-year trial.
+  - It can help people for whom it simplifies the day, without beating other approaches.
+  - It is not advised with treated diabetes, pregnancy or a history of eating disorders without medical advice.
+  es:
+  - El ayuno intermitente hace perder peso sobre todo porque hace comer menos.
+  - Con las mismas calorías, añadir una ventana horaria no dio mejores resultados en un ensayo de un año.
+  - Puede ayudar a las personas a las que les simplifica el día, sin ser superior a otros enfoques.
+  - No se recomienda en caso de diabetes tratada, embarazo o antecedentes de trastornos alimentarios sin consejo médico.
+  pt:
+  - O jejum intermitente faz perder peso sobretudo porque faz comer menos.
+  - Com as mesmas calorias, acrescentar uma janela horária não fez melhor num ensaio de um ano.
+  - Pode ajudar as pessoas a quem simplifica o dia, sem ser superior às outras abordagens.
+  - É desaconselhado em caso de diabetes tratada, gravidez ou antecedentes de perturbações alimentares sem opinião médica.
+  ar:
+  - يُنقص الصيام المتقطع الوزن أساساً لأنه يجعلك تأكل أقل.
+  - مع تساوي السعرات، لم تُحقق إضافة نافذة زمنية نتيجة أفضل في تجربة استمرت عاماً.
+  - قد يساعد من يُبسّط عليهم يومهم، دون أن يتفوق على المقاربات الأخرى.
+  - لا يُنصح به دون رأي طبي في حال سكري يُعالَج، أو حمل، أو تاريخ من اضطرابات الأكل.
+  zh:
+  - 间歇性断食能减重，主要是因为它让人吃得更少。
+  - 在热量相同的情况下，一项为期一年的试验中，增加进食时间窗并没有带来更好的效果。
+  - 对于觉得它能简化一天安排的人，它可能有帮助，但并不优于其他方法。
+  - 如果你在接受糖尿病治疗、怀孕或有饮食失调史，未经医生同意不建议尝试。
+  ja:
+  - 断続的断食で体重が減るのは、主に食べる量が減るからです。
+  - 1年間の試験では、カロリーが同じなら、食事時間の制限を加えても結果は変わりませんでした。
+  - 1日がシンプルになる人には役立ちますが、ほかの方法より優れているわけではありません。
+  - 治療中の糖尿病、妊娠中、摂食障害の既往がある場合は、医師の意見なしに行うことはすすめられません。
+  de:
+  - Intervallfasten führt vor allem deshalb zu Gewichtsverlust, weil man weniger isst.
+  - Bei gleicher Kalorienzahl brachte ein zusätzliches Zeitfenster in einer einjährigen Studie kein besseres Ergebnis.
+  - Es kann Menschen helfen, denen es den Tag vereinfacht, ohne anderen Ansätzen überlegen zu sein.
+  - Bei behandeltem Diabetes, in der Schwangerschaft oder bei früheren Essstörungen wird ohne ärztlichen Rat davon abgeraten.
+faq:
+- question:
+    fr: Peut-on boire pendant le jeûne ?
+    en: Can I drink while fasting?
+    es: ¿Se puede beber durante el ayuno?
+    pt: Posso beber durante o jejum?
+    ar: هل يمكن الشرب أثناء الصيام؟
+    zh: 断食期间可以喝东西吗？
+    ja: 断食中に飲み物を飲んでもいいですか？
+    de: Darf man während des Fastens trinken?
+  answer:
+    fr: Oui, de l'eau, du thé ou du café sans sucre. Une boisson sucrée ou lactée rompt le jeûne.
+    en: Yes, water, tea or coffee without sugar. A sweet or milky drink breaks the fast.
+    es: Sí, agua, té o café sin azúcar. Una bebida azucarada o con leche rompe el ayuno.
+    pt: Sim, água, chá ou café sem açúcar. Uma bebida açucarada ou com leite quebra o jejum.
+    ar: نعم، الماء أو الشاي أو القهوة دون سكر. أما المشروب المحلى أو الذي يحتوي على الحليب فيُفطر.
+    zh: 可以，喝水、无糖茶或无糖咖啡都行。含糖或含奶的饮料会打破断食。
+    ja: はい。水、お茶、砂糖なしのコーヒーなら大丈夫です。甘い飲み物やミルク入りの飲み物は断食を中断させます。
+    de: Ja, Wasser, Tee oder Kaffee ohne Zucker. Ein gesüßtes oder milchhaltiges Getränk bricht das Fasten.
+- question:
+    fr: Le jeûne fait-il perdre du muscle ?
+    en: Does fasting cause muscle loss?
+    es: ¿El ayuno hace perder músculo?
+    pt: O jejum faz perder músculo?
+    ar: هل يُفقد الصيام العضلات؟
+    zh: 断食会导致肌肉流失吗？
+    ja: 断食で筋肉は減りますか？
+    de: Verliert man beim Fasten Muskeln?
+  answer:
+    fr: Comme toute perte de poids, il peut en faire perdre un peu. Des apports suffisants en protéines et du renforcement musculaire limitent ce risque.
+    en: Like any weight loss, it can cause some. Enough protein and strength training limit the risk.
+    es: Como cualquier pérdida de peso, puede hacer perder un poco. Un aporte suficiente de proteínas y el fortalecimiento muscular limitan este riesgo.
+    pt: Como qualquer perda de peso, pode fazer perder um pouco. Um consumo suficiente de proteínas e fortalecimento muscular limitam esse risco.
+    ar: مثل أي فقدان للوزن، قد يُفقدك بعضها. والحصول على كمية كافية من البروتين وتمارين التقوية العضلية يحدّان من هذا الخطر.
+    zh: 和任何减重方式一样，它可能导致少量肌肉流失。摄入足够的蛋白质并进行力量训练可以降低这一风险。
+    ja: どんな減量でもそうですが、少し減ることがあります。十分なたんぱく質と筋力トレーニングで、このリスクを抑えられます。
+    de: Wie bei jedem Gewichtsverlust kann man etwas davon verlieren. Ausreichend Eiweiß und Krafttraining begrenzen dieses Risiko.
+- question:
+    fr: Le jeûne intermittent convient-il pendant le Ramadan ?
+    en: Is intermittent fasting compatible with Ramadan?
+    es: ¿El ayuno intermitente es adecuado durante el Ramadán?
+    pt: O jejum intermitente é adequado durante o Ramadão?
+    ar: هل يناسب الصيام المتقطع شهر رمضان؟
+    zh: 斋月期间适合间歇性断食吗？
+    ja: ラマダン中に断続的断食はできますか？
+    de: Passt Intervallfasten während des Ramadan?
+  answer:
+    fr: 'Le jeûne du Ramadan a ses propres règles, notamment sans eau pendant la journée. Les conseils sont différents : hydratation la nuit, repas équilibrés au suhoor et à l''iftar, avis médical en cas de maladie chronique.'
+    en: Ramadan fasting has its own rules, notably no water during the day. The advice differs - hydrate at night, balanced meals at suhoor and iftar, medical advice with a chronic illness.
+    es: 'El ayuno del Ramadán tiene sus propias reglas, en particular sin agua durante el día. Los consejos son diferentes: hidratación por la noche, comidas equilibradas en el suhoor y el iftar, consejo médico en caso de enfermedad crónica.'
+    pt: 'O jejum do Ramadão tem as suas próprias regras, nomeadamente sem água durante o dia. Os conselhos são diferentes: hidratação à noite, refeições equilibradas no suhoor e no iftar, opinião médica em caso de doença crónica.'
+    ar: 'لصيام رمضان قواعده الخاصة، لا سيما الامتناع عن الماء أثناء النهار. والنصائح مختلفة: الترطيب ليلاً، ووجبات متوازنة في السحور والإفطار، ورأي طبي في حال وجود مرض مزمن.'
+    zh: 斋月斋戒有自己的规则，尤其是白天不能喝水。建议也不同：夜间补水，封斋饭（suhoor）和开斋饭（iftar）要均衡，有慢性病的人应听取医生意见。
+    ja: ラマダンの断食には独自のルールがあり、とくに日中は水も飲みません。アドバイスも異なります。夜間の水分補給、スフールとイフタールでのバランスのとれた食事、持病がある場合は医師への相談が大切です。
+    de: 'Das Fasten im Ramadan hat eigene Regeln, insbesondere ohne Wasser tagsüber. Die Ratschläge sind andere: nachts trinken, ausgewogene Mahlzeiten zum Suhur und zum Iftar, ärztlicher Rat bei chronischen Erkrankungen.'
+body:
+  fr: |
+    Le jeûne intermittent est l'une des méthodes les plus populaires de ces dernières années. La version la plus connue, le **16:8**, consiste à manger dans une fenêtre de 8 heures et à jeûner les 16 autres. Mais que disent les essais cliniques ?
+
+    ## Les différentes formes
+
+    - **Alimentation à horaires restreints** (16:8, 14:10) : on mange chaque jour dans une plage horaire limitée.
+    - **5:2** : deux jours par semaine à apport très réduit, cinq jours normaux.
+    - **Jeûne un jour sur deux** : alternance de jours normaux et de jours très réduits.
+
+    La forme la plus étudiée et la plus pratiquée est l'alimentation à horaires restreints.
+
+    ## Premier essai : le 16:8 sans autre consigne
+
+    En 2020, l'essai **TREAT**, publié dans *JAMA Internal Medicine*, a réparti au hasard 116 adultes en surpoids entre deux groupes pendant 12 semaines :
+
+    - un groupe mangeait uniquement entre midi et 20 heures ;
+    - l'autre prenait trois repas structurés, sans restriction horaire.
+
+    Résultat : la perte de poids a été **faible et non significativement différente** entre les deux groupes (moins d'un kilo en moyenne). Les chercheurs ont aussi observé qu'une partie du poids perdu dans le groupe 16:8 venait de la **masse maigre**, dont le muscle.
+
+    ## Deuxième essai : à calories égales
+
+    En 2022, une équipe chinoise a publié dans le *New England Journal of Medicine* un essai plus long. 139 adultes en situation d'obésité ont suivi pendant **un an** le même régime réduit en calories. La moitié devait en plus manger entre 8 heures et 16 heures.
+
+    Résultat : environ **8 kg** perdus dans le groupe à horaires restreints, contre **6,3 kg** dans l'autre, une différence **non significative**. Les autres marqueurs (tour de taille, graisse corporelle, glycémie, tension) évoluaient de façon similaire.
+
+    ## Ce qu'il faut en retenir
+
+    Le jeûne intermittent n'a rien de magique : il fait perdre du poids **dans la mesure où il fait manger moins**. Ce n'est pas un défaut ! Pour certaines personnes, une règle simple (« je ne mange pas après 20 h ») est plus facile à suivre que de compter. Pour d'autres, sauter le petit-déjeuner mène à des fringales et à des excès le soir.
+
+    **La meilleure méthode est celle que tu peux tenir sur la durée.**
+
+    ## Si tu veux essayer
+
+    1. Commence doucement, par exemple avec une fenêtre de 12 heures, puis 10.
+    2. Garde des repas **complets et riches en protéines** dans ta fenêtre.
+    3. Bois de l'eau régulièrement.
+    4. Continue à bouger, et intègre du renforcement musculaire pour préserver tes muscles.
+    5. Arrête si tu te sens mal, irritable ou si tu perds le contrôle de ton alimentation.
+
+    Demande l'avis d'un médecin avant de commencer si tu as un diabète traité, si tu es enceinte ou si tu as des antécédents de troubles du comportement alimentaire. Quelle que soit ta méthode, enregistrer tes repas dans Omeo te montre ce qui change vraiment dans ton assiette.
+  en: |
+    Intermittent fasting is one of the most popular methods of recent years. The best-known version, **16:8**, means eating within an 8-hour window and fasting for the other 16. But what do clinical trials say?
+
+    ## The different forms
+
+    - **Time-restricted eating** (16:8, 14:10): you eat every day within a limited time window.
+    - **5:2**: two days a week of very low intake, five normal days.
+    - **Alternate-day fasting**: alternating normal days and very low-intake days.
+
+    The most studied and most practised form is time-restricted eating.
+
+    ## First trial: 16:8 with no other instructions
+
+    In 2020, the **TREAT** trial, published in *JAMA Internal Medicine*, randomly assigned 116 overweight adults to two groups for 12 weeks:
+
+    - one group ate only between noon and 8 pm;
+    - the other ate three structured meals, with no time restriction.
+
+    The result: weight loss was **small and not significantly different** between the groups (under a kilo on average). The researchers also noted that part of the weight lost in the 16:8 group came from **lean mass**, including muscle.
+
+    ## Second trial: at equal calories
+
+    In 2022, a Chinese team published a longer trial in the *New England Journal of Medicine*. 139 adults with obesity followed the same calorie-reduced diet for **a year**. Half also had to eat between 8 am and 4 pm.
+
+    The result: about **8 kg** lost in the time-restricted group versus **6.3 kg** in the other, a **non-significant** difference. Other markers (waist, body fat, blood sugar, blood pressure) changed similarly.
+
+    ## The takeaway
+
+    Intermittent fasting is not magic: it causes weight loss **to the extent that it makes you eat less**. That is not a flaw! For some people, a simple rule ("I don't eat after 8 pm") is easier to follow than counting. For others, skipping breakfast leads to cravings and evening overeating.
+
+    **The best method is the one you can sustain.**
+
+    ## If you want to try
+
+    1. Start gently, for example with a 12-hour window, then 10.
+    2. Keep **complete, protein-rich meals** within your window.
+    3. Drink water regularly.
+    4. Keep moving, and include strength training to preserve your muscles.
+    5. Stop if you feel unwell, irritable or lose control of your eating.
+
+    Ask a doctor before starting if you have treated diabetes, are pregnant or have a history of eating disorders. Whatever your method, logging your meals in Omeo shows you what really changes on your plate.
+  es: |
+    El ayuno intermitente es uno de los métodos más populares de los últimos años. La versión más conocida, el **16:8**, consiste en comer dentro de una ventana de 8 horas y ayunar las 16 restantes. Pero ¿qué dicen los ensayos clínicos?
+
+    ## Las distintas formas
+
+    - **Alimentación con horario restringido** (16:8, 14:10): se come cada día dentro de una franja horaria limitada.
+    - **5:2**: dos días por semana con un aporte muy reducido, cinco días normales.
+    - **Ayuno en días alternos**: alternancia de días normales y días muy reducidos.
+
+    La forma más estudiada y más practicada es la alimentación con horario restringido.
+
+    ## Primer ensayo: el 16:8 sin otra consigna
+
+    En 2020, el ensayo **TREAT**, publicado en *JAMA Internal Medicine*, repartió al azar a 116 adultos con sobrepeso en dos grupos durante 12 semanas:
+
+    - un grupo comía únicamente entre el mediodía y las 20 horas;
+    - el otro hacía tres comidas estructuradas, sin restricción horaria.
+
+    Resultado: la pérdida de peso fue **pequeña y sin diferencia significativa** entre los dos grupos (menos de un kilo de media). Los investigadores también observaron que una parte del peso perdido en el grupo 16:8 procedía de la **masa magra**, incluido el músculo.
+
+    ## Segundo ensayo: con las mismas calorías
+
+    En 2022, un equipo chino publicó en el *New England Journal of Medicine* un ensayo más largo. 139 adultos con obesidad siguieron durante **un año** la misma dieta reducida en calorías. La mitad tenía además que comer entre las 8 y las 16 horas.
+
+    Resultado: unos **8 kg** perdidos en el grupo con horario restringido, frente a **6,3 kg** en el otro, una diferencia **no significativa**. Los demás marcadores (perímetro de cintura, grasa corporal, glucemia, tensión) evolucionaron de forma similar.
+
+    ## Lo que hay que retener
+
+    El ayuno intermitente no tiene nada de mágico: hace perder peso **en la medida en que hace comer menos**. ¡Y eso no es un defecto! Para algunas personas, una regla sencilla («no como después de las 20 h») es más fácil de seguir que contar. Para otras, saltarse el desayuno lleva a antojos y excesos por la noche.
+
+    **El mejor método es el que puedes mantener en el tiempo.**
+
+    ## Si quieres probarlo
+
+    1. Empieza poco a poco, por ejemplo con una ventana de 12 horas, y luego de 10.
+    2. Mantén comidas **completas y ricas en proteínas** dentro de tu ventana.
+    3. Bebe agua con regularidad.
+    4. Sigue moviéndote, e incluye fortalecimiento muscular para preservar tus músculos.
+    5. Para si te sientes mal, irritable o si pierdes el control de tu alimentación.
+
+    Pide la opinión de un médico antes de empezar si tienes una diabetes tratada, si estás embarazada o si tienes antecedentes de trastornos de la conducta alimentaria. Sea cual sea tu método, registrar tus comidas en Omeo te muestra lo que cambia realmente en tu plato.
+  pt: |
+    O jejum intermitente é um dos métodos mais populares dos últimos anos. A versão mais conhecida, o **16:8**, consiste em comer numa janela de 8 horas e jejuar nas outras 16. Mas o que dizem os ensaios clínicos?
+
+    ## As diferentes formas
+
+    - **Alimentação com horário restrito** (16:8, 14:10): come-se todos os dias num intervalo horário limitado.
+    - **5:2**: dois dias por semana com consumo muito reduzido, cinco dias normais.
+    - **Jejum em dias alternados**: alternância de dias normais e de dias muito reduzidos.
+
+    A forma mais estudada e mais praticada é a alimentação com horário restrito.
+
+    ## Primeiro ensaio: o 16:8 sem outra instrução
+
+    Em 2020, o ensaio **TREAT**, publicado na *JAMA Internal Medicine*, distribuiu aleatoriamente 116 adultos com excesso de peso por dois grupos durante 12 semanas:
+
+    - um grupo comia apenas entre o meio-dia e as 20 horas;
+    - o outro fazia três refeições estruturadas, sem restrição horária.
+
+    Resultado: a perda de peso foi **fraca e não significativamente diferente** entre os dois grupos (menos de um quilo em média). Os investigadores observaram também que parte do peso perdido no grupo 16:8 vinha da **massa magra**, incluindo músculo.
+
+    ## Segundo ensaio: com as mesmas calorias
+
+    Em 2022, uma equipa chinesa publicou no *New England Journal of Medicine* um ensaio mais longo. 139 adultos com obesidade seguiram durante **um ano** a mesma dieta com redução de calorias. Metade tinha, além disso, de comer entre as 8 e as 16 horas.
+
+    Resultado: cerca de **8 kg** perdidos no grupo com horário restrito, contra **6,3 kg** no outro, uma diferença **não significativa**. Os outros marcadores (perímetro da cintura, gordura corporal, glicemia, tensão) evoluíram de forma semelhante.
+
+    ## O que reter
+
+    O jejum intermitente não tem nada de mágico: faz perder peso **na medida em que faz comer menos**. Isso não é um defeito! Para algumas pessoas, uma regra simples («não como depois das 20 h») é mais fácil de seguir do que contar. Para outras, saltar o pequeno-almoço leva a fomes repentinas e a excessos à noite.
+
+    **O melhor método é aquele que consegues manter a longo prazo.**
+
+    ## Se quiseres experimentar
+
+    1. Começa devagar, por exemplo com uma janela de 12 horas, depois 10.
+    2. Mantém refeições **completas e ricas em proteínas** na tua janela.
+    3. Bebe água regularmente.
+    4. Continua a mexer-te e inclui fortalecimento muscular para preservar os teus músculos.
+    5. Para se te sentires mal, irritável ou se perderes o controlo da tua alimentação.
+
+    Pede a opinião de um médico antes de começar se tens diabetes tratada, se estás grávida ou se tens antecedentes de perturbações do comportamento alimentar. Seja qual for o teu método, registar as tuas refeições no Omeo mostra-te o que muda realmente no teu prato.
+  ar: |
+    الصيام المتقطع من أكثر الأساليب شعبية في السنوات الأخيرة. والنسخة الأشهر، **16:8**، تقوم على الأكل خلال نافذة من 8 ساعات والصيام الساعات الـ 16 الأخرى. لكن ماذا تقول التجارب السريرية؟
+
+    ## الأشكال المختلفة
+
+    - **الأكل في أوقات محددة** (16:8، 14:10): تأكل كل يوم ضمن فترة زمنية محدودة.
+    - **5:2**: يومان في الأسبوع بكمية طعام منخفضة جداً، وخمسة أيام عادية.
+    - **الصيام يوماً بعد يوم**: تناوب بين أيام عادية وأيام منخفضة جداً.
+
+    الشكل الأكثر دراسة وممارسة هو الأكل في أوقات محددة.
+
+    ## التجربة الأولى: 16:8 دون تعليمات أخرى
+
+    في عام 2020، وزّعت تجربة **TREAT**، المنشورة في *JAMA Internal Medicine*، عشوائياً 116 بالغاً يعانون من زيادة الوزن على مجموعتين لمدة 12 أسبوعاً:
+
+    - مجموعة تأكل فقط بين الظهر والساعة 8 مساءً؛
+    - والأخرى تتناول ثلاث وجبات منظمة، دون قيود زمنية.
+
+    النتيجة: كان فقدان الوزن **ضئيلاً ولم يختلف اختلافاً ذا دلالة** بين المجموعتين (أقل من كيلوغرام في المتوسط). ولاحظ الباحثون أيضاً أن جزءاً من الوزن المفقود في مجموعة 16:8 جاء من **الكتلة الخالية من الدهون**، ومنها العضلات.
+
+    ## التجربة الثانية: مع تساوي السعرات
+
+    في عام 2022، نشر فريق صيني في *New England Journal of Medicine* تجربة أطول. اتبع 139 بالغاً يعانون من السمنة **لمدة عام** النظام الغذائي نفسه المنخفض السعرات. وكان على نصفهم إضافةً إلى ذلك الأكل بين الساعة 8 صباحاً و4 عصراً.
+
+    النتيجة: فُقد نحو **8 كغ** في مجموعة الأوقات المحددة، مقابل **6.3 كغ** في الأخرى، وهو فرق **غير ذي دلالة**. وتطورت المؤشرات الأخرى (محيط الخصر، دهون الجسم، سكر الدم، الضغط) بشكل مماثل.
+
+    ## ما يجب استخلاصه
+
+    ليس في الصيام المتقطع شيء سحري: إنه يُنقص الوزن **بقدر ما يجعلك تأكل أقل**. وهذا ليس عيباً! فبالنسبة لبعض الأشخاص، قاعدة بسيطة («لا آكل بعد الساعة 8 مساءً») أسهل اتباعاً من الحساب. وبالنسبة لآخرين، يؤدي تخطي الفطور إلى نوبات جوع وإفراط في المساء.
+
+    **أفضل طريقة هي تلك التي تستطيع الالتزام بها على المدى الطويل.**
+
+    ## إذا أردت التجربة
+
+    1. ابدأ بلطف، مثلاً بنافذة من 12 ساعة، ثم 10.
+    2. حافظ على وجبات **كاملة وغنية بالبروتين** ضمن نافذتك.
+    3. اشرب الماء بانتظام.
+    4. استمر في الحركة، وأدرج تمارين التقوية العضلية للحفاظ على عضلاتك.
+    5. توقف إذا شعرت بتوعك أو بالعصبية أو إذا فقدت السيطرة على أكلك.
+
+    اطلب رأي طبيب قبل البدء إذا كنت تعالج من السكري، أو في حال الحمل، أو إذا كان لديك تاريخ من اضطرابات السلوك الغذائي. وأياً كانت طريقتك، فإن تسجيل وجباتك في Omeo يُريك ما يتغير فعلاً في طبقك.
+  zh: |
+    间歇性断食是近年来最流行的方法之一。最有名的版本是 **16:8**，即在 8 小时的时间窗内进食，其余 16 小时断食。但临床试验怎么说？
+
+    ## 不同的形式
+
+    - **限时进食**（16:8、14:10）：每天只在限定的时间段内进食。
+    - **5:2**：每周两天摄入极少，五天正常饮食。
+    - **隔日断食**：正常饮食日和极低摄入日交替进行。
+
+    研究最多、实践最广的形式是限时进食。
+
+    ## 第一项试验：只做 16:8，没有其他要求
+
+    2020 年，发表在 *JAMA Internal Medicine* 上的 **TREAT** 试验将 116 名超重成年人随机分为两组，为期 12 周：
+
+    - 一组只在中午 12 点到晚上 8 点之间进食；
+    - 另一组每天三顿规律餐，不限时间。
+
+    结果：两组的减重幅度都**很小，且没有显著差异**（平均不到一公斤）。研究人员还发现，16:8 组减掉的体重中有一部分来自**瘦体重**，包括肌肉。
+
+    ## 第二项试验：热量相同
+
+    2022 年，一个中国团队在 *New England Journal of Medicine* 上发表了一项时间更长的试验。139 名肥胖成年人在**一年**内遵循相同的低热量饮食，其中一半还需在早上 8 点到下午 4 点之间进食。
+
+    结果：限时进食组减重约 **8 公斤**，另一组为 **6.3 公斤**，差异**不显著**。其他指标（腰围、体脂、血糖、血压）的变化也相似。
+
+    ## 要点是什么
+
+    间歇性断食并不神奇：它能减重，**是因为它让你吃得更少**。这不是缺点！对有些人来说，一条简单的规则（“晚上 8 点后不吃东西”）比计算热量更容易坚持。而对另一些人来说，不吃早餐会导致饥饿难耐，晚上暴饮暴食。
+
+    **最好的方法，是你能长期坚持的方法。**
+
+    ## 如果你想尝试
+
+    1. 循序渐进，例如先从 12 小时的时间窗开始，再到 10 小时。
+    2. 在时间窗内保持**营养全面、富含蛋白质**的餐食。
+    3. 规律喝水。
+    4. 继续运动，并加入力量训练来保护肌肉。
+    5. 如果感到不适、烦躁，或对饮食失去控制，就停下来。
+
+    如果你在接受糖尿病治疗、正在怀孕或有饮食行为障碍史，开始前请咨询医生。无论采用哪种方法，在 Omeo 中记录饮食，都能让你看到餐盘里真正发生了什么变化。
+  ja: |
+    断続的断食は、ここ数年でもっとも人気のある方法のひとつです。いちばん有名な **16:8** は、8時間の枠の中で食事をとり、残りの16時間は断食するというものです。では、臨床試験は何を示しているのでしょうか？
+
+    ## さまざまな方法
+
+    - **時間制限食**（16:8、14:10）：毎日、限られた時間帯にだけ食事をとります。
+    - **5:2**：週2日は摂取量を大きく減らし、残り5日は普段どおりに食べます。
+    - **隔日断食**：普段どおりの日と、摂取量を大きく減らす日を交互に繰り返します。
+
+    もっとも研究され、実践されているのは時間制限食です。
+
+    ## 1つ目の試験：ほかの指示なしの16:8
+
+    2020年、*JAMA Internal Medicine* に掲載された **TREAT** 試験では、体重過多の成人116人を12週間、無作為に2つのグループに分けました。
+
+    - 一方のグループは、正午から20時の間だけ食事をとりました。
+    - もう一方は、時間の制限なしに、決まった3食をとりました。
+
+    結果：体重の減少は**わずかで、2つのグループの間に有意な差はありませんでした**（平均1kg未満）。研究者たちはまた、16:8のグループで減った体重の一部が、筋肉を含む**除脂肪量**だったことも確認しました。
+
+    ## 2つ目の試験：カロリーが同じ場合
+
+    2022年、中国の研究チームが *New England Journal of Medicine* に、より長期の試験を発表しました。肥満の成人139人が**1年間**、同じカロリー制限食を続けました。そのうち半数は、さらに8時から16時の間に食事をとるようにしました。
+
+    結果：時間制限のグループでは約**8kg**、もう一方では**6.3kg**の減量で、その差は**有意ではありませんでした**。ほかの指標（ウエスト周囲径、体脂肪、血糖値、血圧）も同じように変化しました。
+
+    ## 覚えておきたいこと
+
+    断続的断食に魔法はありません。体重が減るのは、**それによって食べる量が減る限りにおいて**です。でも、それは欠点ではありません！ 人によっては、「20時以降は食べない」というシンプルなルールのほうが、カロリーを数えるより続けやすいのです。一方で、朝食を抜くと空腹に襲われ、夜に食べすぎてしまう人もいます。
+
+    **最良の方法は、長く続けられる方法です。**
+
+    ## 試してみたいなら
+
+    1. ゆっくり始めましょう。たとえば12時間の枠から始めて、次に10時間に。
+    2. 食事の枠の中では、**栄養が整い、たんぱく質が豊富な**食事をとりましょう。
+    3. こまめに水を飲みましょう。
+    4. 体を動かし続け、筋肉を守るために筋力トレーニングも取り入れましょう。
+    5. 気分が悪い、イライラする、食事のコントロールがきかなくなったと感じたら、やめましょう。
+
+    治療中の糖尿病がある、妊娠中である、摂食障害の既往がある場合は、始める前に医師に相談してください。どんな方法でも、Omeo に食事を記録すれば、お皿の中で本当に何が変わっているのかがわかります。
+  de: |
+    Intervallfasten ist eine der beliebtesten Methoden der letzten Jahre. Die bekannteste Variante, **16:8**, besteht darin, innerhalb eines 8-Stunden-Fensters zu essen und die übrigen 16 Stunden zu fasten. Aber was sagen die klinischen Studien?
+
+    ## Die verschiedenen Formen
+
+    - **Zeitlich begrenztes Essen** (16:8, 14:10): Man isst jeden Tag innerhalb eines begrenzten Zeitfensters.
+    - **5:2**: zwei Tage pro Woche mit sehr reduzierter Zufuhr, fünf normale Tage.
+    - **Alternierendes Fasten**: Wechsel zwischen normalen und stark reduzierten Tagen.
+
+    Die am besten untersuchte und am häufigsten praktizierte Form ist das zeitlich begrenzte Essen.
+
+    ## Erste Studie: 16:8 ohne weitere Vorgaben
+
+    2020 teilte die in *JAMA Internal Medicine* veröffentlichte **TREAT**-Studie 116 übergewichtige Erwachsene für 12 Wochen zufällig in zwei Gruppen ein:
+
+    - eine Gruppe aß nur zwischen 12 und 20 Uhr;
+    - die andere nahm drei strukturierte Mahlzeiten ohne zeitliche Einschränkung ein.
+
+    Ergebnis: Der Gewichtsverlust war **gering und nicht signifikant unterschiedlich** zwischen den beiden Gruppen (im Schnitt weniger als ein Kilo). Die Forschenden beobachteten außerdem, dass ein Teil des in der 16:8-Gruppe verlorenen Gewichts aus der **fettfreien Masse** stammte, darunter Muskeln.
+
+    ## Zweite Studie: bei gleicher Kalorienzahl
+
+    2022 veröffentlichte ein chinesisches Team im *New England Journal of Medicine* eine längere Studie. 139 Erwachsene mit Adipositas folgten **ein Jahr lang** derselben kalorienreduzierten Ernährung. Die Hälfte sollte zusätzlich zwischen 8 und 16 Uhr essen.
+
+    Ergebnis: etwa **8 kg** Gewichtsverlust in der Gruppe mit begrenztem Zeitfenster gegenüber **6,3 kg** in der anderen, ein **nicht signifikanter** Unterschied. Die übrigen Marker (Taillenumfang, Körperfett, Blutzucker, Blutdruck) entwickelten sich ähnlich.
+
+    ## Was man daraus mitnehmen sollte
+
+    Intervallfasten ist keine Zauberei: Es führt zu Gewichtsverlust, **soweit man dadurch weniger isst**. Das ist kein Makel! Manchen Menschen fällt eine einfache Regel („Ich esse nach 20 Uhr nichts mehr“) leichter als Zählen. Bei anderen führt das Auslassen des Frühstücks zu Heißhunger und abendlichem Überessen.
+
+    **Die beste Methode ist die, die du dauerhaft durchhalten kannst.**
+
+    ## Wenn du es ausprobieren willst
+
+    1. Fang sanft an, zum Beispiel mit einem 12-Stunden-Fenster, dann 10.
+    2. Iss innerhalb deines Fensters **vollwertige, eiweißreiche Mahlzeiten**.
+    3. Trink regelmäßig Wasser.
+    4. Bleib in Bewegung und mach Krafttraining, um deine Muskeln zu erhalten.
+    5. Hör auf, wenn du dich schlecht oder gereizt fühlst oder die Kontrolle über dein Essen verlierst.
+
+    Hol dir vor dem Start ärztlichen Rat, wenn du einen behandelten Diabetes hast, schwanger bist oder früher Essstörungen hattest. Egal welche Methode du wählst: Wenn du deine Mahlzeiten in Omeo erfasst, siehst du, was sich auf deinem Teller wirklich verändert.

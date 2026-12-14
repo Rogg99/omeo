@@ -195,6 +195,51 @@ class LegalKind(models.TextChoices):
     LEGAL_NOTICE = "legal_notice"
 
 
+# Titres des textes légaux dans les 8 langues du contrat (seed de référence et nouvelles versions dans l'admin).
+LEGAL_TITLES: dict[str, dict[str, str]] = {
+    LegalKind.TERMS: {
+        "fr": "Conditions générales d'utilisation",
+        "en": "Terms of use",
+        "es": "Condiciones de uso",
+        "pt": "Termos de utilização",
+        "ar": "شروط الاستخدام",
+        "zh": "使用条款",
+        "ja": "利用規約",
+        "de": "Nutzungsbedingungen",
+    },
+    LegalKind.PRIVACY: {
+        "fr": "Politique de confidentialité",
+        "en": "Privacy policy",
+        "es": "Política de privacidad",
+        "pt": "Política de privacidade",
+        "ar": "سياسة الخصوصية",
+        "zh": "隐私政策",
+        "ja": "プライバシーポリシー",
+        "de": "Datenschutzerklärung",
+    },
+    LegalKind.COOKIES: {
+        "fr": "Politique relative aux cookies",
+        "en": "Cookie policy",
+        "es": "Política de cookies",
+        "pt": "Política de cookies",
+        "ar": "سياسة ملفات تعريف الارتباط",
+        "zh": "Cookie 政策",
+        "ja": "Cookie ポリシー",
+        "de": "Cookie-Richtlinie",
+    },
+    LegalKind.LEGAL_NOTICE: {
+        "fr": "Mentions légales",
+        "en": "Legal notice",
+        "es": "Aviso legal",
+        "pt": "Aviso legal",
+        "ar": "الإشعار القانوني",
+        "zh": "法律声明",
+        "ja": "法的通知",
+        "de": "Impressum",
+    },
+}
+
+
 class LegalDocument(BaseModel):
     kind = models.CharField(max_length=16, choices=LegalKind.choices)
     version = models.PositiveIntegerField()

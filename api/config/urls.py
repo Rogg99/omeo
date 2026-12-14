@@ -16,6 +16,7 @@ api_v1 = [
     path("", include("apps.activity.api.urls")),
     path("", include("apps.gamification.api.urls")),
     path("", include("apps.content.api.urls")),
+    path("", include("apps.blog.api.urls")),
     path("", include("apps.programs.api.urls")),
     path("", include("apps.billing.api.urls")),
     path("", include("apps.notifications.api.urls")),
@@ -30,6 +31,7 @@ api_v1 = [
     path("", include("apps.notifications.admin_api.urls")),
     path("", include("apps.meals.admin_api.urls")),
     path("", include("apps.content.admin_api.urls")),
+    path("", include("apps.blog.admin_api.urls")),
 ]
 
 urlpatterns = [path("api/v1/", include(api_v1))]  # type: ignore[arg-type]

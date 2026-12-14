@@ -61,17 +61,15 @@ export async function PlanCards({ plans, comparison }: { plans: CatalogPlan[]; c
                 </li>
               ) : null}
             </ul>
-            {isFree ? (
-              <Link className="btn ghost" href="/#download">
-                {t("download_cta")}
-              </Link>
-            ) : plan.web_checkout_available ? (
+            {/* Souscription sur le site seulement si l'agrégateur est configuré dans l'admin et le produit de l'offre renseigné ; sinon, dans l'app. */}
+            {plan.web_checkout_available && !isFree ? (
               <Link className={`btn ${plan.featured ? "light" : "green"}`} href={{ pathname: "/subscription", query: { plan: plan.code } }}>
                 {t("subscribe_cta")}
               </Link>
             ) : (
-              // Paiement web pas encore configuré dans l'admin : aucun bouton de paiement
-              <p className="small muted">{t("checkout_coming_soon")}</p>
+              <Link className="btn ghost" href="/#download">
+                {t("download_cta")}
+              </Link>
             )}
           </article>
         );

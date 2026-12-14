@@ -1,4 +1,4 @@
-"""Back-office éditorial : contenus des 15 types, workflow, versions, traduction proposée, couverture, médias."""
+"""Back-office éditorial : contenus de chaque type, workflow, versions, traduction proposée, couverture, médias."""
 
 from __future__ import annotations
 

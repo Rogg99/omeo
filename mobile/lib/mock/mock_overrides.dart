@@ -3,6 +3,7 @@ import 'package:omeo/core/api/api_providers.dart';
 import 'package:omeo/core/api/token_store.dart';
 import 'package:omeo/mock/activity_mock.dart';
 import 'package:omeo/mock/auth_mock.dart';
+import 'package:omeo/mock/blog_mock.dart';
 import 'package:omeo/mock/content_mock.dart';
 import 'package:omeo/mock/gamification_mock.dart';
 import 'package:omeo/mock/meals_mock.dart';
@@ -33,4 +34,5 @@ List<Override> mockOverrides() => [
   ...programsMockOverrides(),
   ...gamificationMockOverrides(),
   ...contentMockOverrides(),
+  ...blogMockOverrides(),
 ];

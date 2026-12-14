@@ -3,69 +3,69 @@
   family: streak
   bonus_points: 20
   condition: { metric: streak_days, gte: 7 }
-  name: { fr: "Une semaine d'affilée", en: One-week streak }
+  name: { fr: "Une semaine d'affilée", en: One-week streak, es: Una semana seguida, pt: Uma semana seguida, ar: أسبوع متواصل, zh: 连续一周, ja: 1週間連続, de: Eine Woche am Stück }
 - code: streak_30
   family: streak
   bonus_points: 100
   condition: { metric: streak_days, gte: 30 }
-  name: { fr: "Un mois d'affilée", en: One-month streak }
+  name: { fr: "Un mois d'affilée", en: One-month streak, es: Un mes seguido, pt: Um mês seguido, ar: شهر متواصل, zh: 连续一个月, ja: 1か月連続, de: Ein Monat am Stück }
 - code: streak_100
   family: streak
   bonus_points: 300
   condition: { metric: streak_days, gte: 100 }
-  name: { fr: Cent jours, en: Hundred days }
+  name: { fr: Cent jours, en: Hundred days, es: Cien días, pt: Cem dias, ar: مئة يوم, zh: 百日坚持, ja: 100日, de: Hundert Tage }
 - code: first_meal
   family: nutrition
   bonus_points: 10
   condition: { metric: meals_total, gte: 1 }
-  name: { fr: Premier repas, en: First meal }
+  name: { fr: Premier repas, en: First meal, es: Primera comida, pt: Primeira refeição, ar: الوجبة الأولى, zh: 第一餐, ja: 初めての食事, de: Erste Mahlzeit }
 - code: meals_100
   family: nutrition
   bonus_points: 100
   condition: { metric: meals_total, gte: 100 }
-  name: { fr: Cent repas, en: Hundred meals }
+  name: { fr: Cent repas, en: Hundred meals, es: Cien comidas, pt: Cem refeições, ar: مئة وجبة, zh: 百餐达成, ja: 100食, de: Hundert Mahlzeiten }
 - code: on_target_7
   family: nutrition
   bonus_points: 50
   condition: { metric: kcal_goal_days, gte: 7 }
-  name: { fr: "Sept jours dans l'objectif", en: Seven days on target }
+  name: { fr: "Sept jours dans l'objectif", en: Seven days on target, es: Siete días en el objetivo, pt: Sete dias no objetivo, ar: سبعة أيام ضمن الهدف, zh: 七天达标, ja: 7日間目標達成, de: Sieben Tage im Ziel }
 - code: water_7
   family: hydration
   bonus_points: 30
   condition: { metric: water_goal_days, gte: 7 }
-  name: { fr: Bien hydraté·e, en: Well hydrated }
+  name: { fr: Bien hydraté·e, en: Well hydrated, es: Bien hidratado/a, pt: Bem hidratado/a, ar: ترطيب جيد, zh: 补水达人, ja: しっかり水分補給, de: Gut hydriert }
 - code: steps_10k
   family: activity
   bonus_points: 20
   condition: { metric: steps_day_max, gte: 10000 }
-  name: { fr: 10 000 pas, en: "10,000 steps" }
+  name: { fr: 10 000 pas, en: "10,000 steps", es: 10 000 pasos, pt: 10 000 passos, ar: "10,000 خطوة", zh: 万步达成, ja: 1万歩, de: 10.000 Schritte }
 - code: workouts_10
   family: activity
   bonus_points: 50
   condition: { metric: workouts_total, gte: 10 }
-  name: { fr: Dix séances, en: Ten workouts }
+  name: { fr: Dix séances, en: Ten workouts, es: Diez sesiones, pt: Dez sessões, ar: عشر حصص تدريب, zh: 十次训练, ja: ワークアウト10回, de: Zehn Trainings }
 - code: challenge_1
   family: challenge
   bonus_points: 30
   condition: { metric: challenges_succeeded, gte: 1 }
-  name: { fr: Premier challenge réussi, en: First challenge won }
+  name: { fr: Premier challenge réussi, en: First challenge won, es: Primer reto superado, pt: Primeiro desafio superado, ar: أول تحدٍّ ناجح, zh: 首个挑战成功, ja: 初チャレンジ達成, de: Erste Challenge geschafft }
 - code: program_1
   family: program
   bonus_points: 100
   condition: { metric: programs_completed, gte: 1 }
-  name: { fr: Programme terminé, en: Program completed }
+  name: { fr: Programme terminé, en: Program completed, es: Programa completado, pt: Programa concluído, ar: اكتمل البرنامج, zh: 完成计划, ja: プログラム完了, de: Programm abgeschlossen }
 - code: explorer
   family: discovery
   bonus_points: 20
   condition: { metric: contents_viewed, gte: 10 }
-  name: { fr: Curieux·se, en: Explorer }
+  name: { fr: Curieux·se, en: Explorer, es: Explorador/a, pt: Explorador/a, ar: المستكشف, zh: 探索者, ja: 探検家, de: Entdecker:in }
 - code: referral_1
   family: referral
   bonus_points: 20
   condition: { metric: referrals_validated, gte: 1 }
-  name: { fr: Premier filleul, en: First referral }
+  name: { fr: Premier filleul, en: First referral, es: Primer invitado, pt: Primeiro convidado, ar: أول إحالة, zh: 首位好友加入, ja: 初めての紹介, de: Erste Empfehlung }
 - code: referral_5
   family: referral
   bonus_points: 100
   condition: { metric: referrals_validated, gte: 5 }
-  name: { fr: Ambassadeur·rice, en: Ambassador }
+  name: { fr: Ambassadeur·rice, en: Ambassador, es: Embajador/a, pt: Embaixador/a, ar: سفير, zh: 推广大使, ja: アンバサダー, de: Botschafter:in }

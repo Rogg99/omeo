@@ -16,8 +16,6 @@ import { logout } from "../actions";
 import { Steps } from "../Steps";
 import { PlanForm, type PhoneField, type PlanOption } from "./PlanForm";
 
-const PAID: readonly string[] = ["plus_annual", "plus_monthly"];
-
 /** Pays proposés pour le paiement mobile money (Chariow), la Côte d'Ivoire par défaut. */
 const MOBILE_MONEY_COUNTRIES = ["BF", "BJ", "CD", "CG", "CI", "CM", "GA", "GH", "GN", "KE", "ML", "NE", "NG", "RW", "SN", "TG", "TZ", "UG", "ZM"] as const;
 const DEFAULT_COUNTRY = "CI";
@@ -47,7 +45,7 @@ export default async function PlanPage({ params, searchParams }: PageProps<"/[lo
   ensureStep(locale, state, "plan");
 
   // Seuls les forfaits payables sur le site (agrégateur configuré dans l'admin et produit renseigné)
-  const plans = catalog.ok ? catalog.data.plans.filter((p) => PAID.includes(p.code) && p.web_checkout_available) : [];
+  const plans = catalog.ok ? catalog.data.plans.filter((p) => p.web_checkout_available && p.interval !== "none") : [];
   const phoneRequired = catalog.ok && catalog.data.web_checkout.phone_required;
   const options: PlanOption[] = plans.map((p) => ({
     code: p.code as PlanOption["code"],

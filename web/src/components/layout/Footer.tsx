@@ -53,6 +53,9 @@ export async function Footer() {
                 <a href={href("/faq")}>{t("nav.faq")}</a>
               </li>
               <li>
+                <a href={href("/blog")}>{t("nav.blog")}</a>
+              </li>
+              <li>
                 <a href={href("/beta")}>{t("nav.beta")}</a>
               </li>
             </ul>

@@ -24,6 +24,8 @@ from django.db.models.signals import post_delete, post_save
 # Modèle → tags du cache du site à invalider
 TAGS_BY_MODEL: dict[str, tuple[str, ...]] = {
     "content.FaqItem": ("faq",),
+    "blog.Article": ("blog",),
+    "blog.Pillar": ("blog",),
     "accounts.LegalDocument": ("legal",),
     "billing.Plan": ("plans",),
     "billing.QuotaRule": ("plans",),

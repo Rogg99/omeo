@@ -17,6 +17,7 @@ import 'package:omeo_api/src/model/refresh_token_request.dart';
 import 'package:omeo_api/src/model/register_request.dart';
 import 'package:omeo_api/src/model/reset_password_request.dart';
 import 'package:omeo_api/src/model/social_auth_request.dart';
+import 'package:omeo_api/src/model/staff_auth_result.dart';
 import 'package:omeo_api/src/model/step_up_mfa200_response.dart';
 import 'package:omeo_api/src/model/step_up_mfa_request.dart';
 import 'package:omeo_api/src/model/tokens.dart';
@@ -754,9 +755,9 @@ class AuthApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [AuthResult] as data
+  /// Returns a [Future] containing a [Response] with a [StaffAuthResult] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<AuthResult>> verifyMfa({
+  Future<Response<StaffAuthResult>> verifyMfa({
     required VerifyMfaRequest verifyMfaRequest,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -796,15 +797,15 @@ class AuthApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    AuthResult? _responseData;
+    StaffAuthResult? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<AuthResult, AuthResult>(
+          : deserialize<StaffAuthResult, StaffAuthResult>(
               rawData,
-              'AuthResult',
+              'StaffAuthResult',
               growable: true,
             );
     } catch (error, stackTrace) {
@@ -817,7 +818,7 @@ class AuthApi {
       );
     }
 
-    return Response<AuthResult>(
+    return Response<StaffAuthResult>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

@@ -35,6 +35,8 @@ const schema = z
           .filter(Boolean),
       )
       .pipe(z.array(z.url())),
+    // Agrégateur du paiement web, identique à celui de l'API : chariow exige le numéro du payeur.
+    PAYMENTS_PROVIDER: z.enum(["stripe", "chariow"]).default("stripe"),
     GOOGLE_CLIENT_ID: optional,
     GOOGLE_CLIENT_SECRET: optional,
     APPLE_SERVICE_ID: optional,
@@ -42,6 +44,20 @@ const schema = z
     APPLE_KEY_ID: optional,
     APPLE_PRIVATE_KEY: optional,
     ANDROID_PACKAGE: z.string().default("com.steps.app.omeo"),
+    // Empreintes SHA-256 du certificat de signature (Play App Signing, puis clé d'envoi), séparées par des virgules :
+    // publiées dans /.well-known/assetlinks.json pour que les liens du blog s'ouvrent dans l'app.
+    ANDROID_CERT_SHA256: z
+      .string()
+      .default("")
+      .transform((v) =>
+        v
+          .split(",")
+          .map((f) => f.trim().toUpperCase())
+          .filter(Boolean),
+      )
+      .pipe(z.array(z.string().regex(/^([0-9A-F]{2}:){31}[0-9A-F]{2}$/))),
+    // Clé IndexNow (la même que INDEXNOW_KEY de l'API), servie dans /.well-known/indexnow.txt
+    INDEXNOW_KEY: optional.pipe(z.string().regex(/^[a-zA-Z0-9-]{8,128}$/).optional()),
     ANALYTICS_PROVIDER: z.enum(["none", "plausible", "umami"]).default("none"),
     ANALYTICS_SCRIPT_URL: optional.pipe(z.url().optional()),
     ANALYTICS_EVENT_URL: optional.pipe(z.url().optional()),
@@ -77,6 +93,9 @@ export const env: Env = load();
 
 export const siteOrigin = new URL(env.SITE_URL).origin;
 export const isSecureSite = siteOrigin.startsWith("https://");
+
+/** Chariow (mobile money) : le formulaire de paiement demande le numéro de téléphone. */
+export const phoneRequired = env.PAYMENTS_PROVIDER === "chariow";
 
 export const googleSignInEnabled = Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
 export const appleSignInEnabled = Boolean(

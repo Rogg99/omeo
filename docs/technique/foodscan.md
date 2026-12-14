@@ -114,6 +114,8 @@ avec son propre coupe-circuit ; le modèle propre au fournisseur l'emporte, sino
 
 | Variable | Défaut | Rôle |
 |---|---|---|
+| `ai.foodscan_model` (réglage admin) | `ai.vision_model` | modèle de vision par défaut ; le modèle propre d'un fournisseur (Réglages > Fournisseurs) prime |
+| Fournisseurs IA (Réglages > Fournisseurs, clés chiffrées) | aucun | OpenRouter, RodiumAI… essayés par priorité ; sans fournisseur actif, l'analyse échoue en `provider_error` |
 | `FOODSCAN_TIMEOUT_S` | 30 | délai maximal par appel (2 nouvelles tentatives, puis coupe-circuit après 5 échecs pendant 60 s) |
 | `FOODSCAN_LOW_CONFIDENCE` | 0,6 | en dessous, `low_confidence = true` : l'app invite à vérifier |
 | `FOODSCAN_MAX_DISH_HINTS` | 40 | nombre maximal de fiches dans le prompt |

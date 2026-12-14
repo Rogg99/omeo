@@ -1,15 +1,79 @@
 # Plantes de démo (textes à faire relire par l'équipe avant toute publication réelle).
-- common_name: { fr: Moringa, en: Moringa }
+- common_name:
+    fr: Moringa
+    en: Moringa
+    es: Moringa
+    pt: Moringa
+    ar: المورينغا
+    zh: 辣木
+    ja: モリンガ
+    de: Moringa
   scientific_name: Moringa oleifera
   tags: [traditional_use, nutritional_support]
-  traditional_use: { fr: Feuilles consommées en sauce ou en poudre., en: Leaves eaten in sauces or as powder. }
-  nutritional_benefits: { fr: "Source de fer, de calcium et de vitamine A.", en: "Source of iron, calcium and vitamin A." }
-  precautions: { fr: "À éviter en grande quantité pendant la grossesse.", en: Avoid large amounts during pregnancy. }
+  traditional_use:
+    fr: Feuilles consommées en sauce ou en poudre.
+    en: Leaves eaten in sauces or as powder.
+    es: Hojas consumidas en salsa o en polvo.
+    pt: Folhas consumidas em molho ou em pó.
+    ar: تُؤكل الأوراق في الصلصات أو على شكل مسحوق.
+    zh: 叶子可做成酱汁食用，或磨成粉食用。
+    ja: 葉をソースに入れたり、粉末にしたりして食べます。
+    de: Die Blätter werden in Soßen oder als Pulver gegessen.
+  nutritional_benefits:
+    fr: "Source de fer, de calcium et de vitamine A."
+    en: "Source of iron, calcium and vitamin A."
+    es: "Fuente de hierro, calcio y vitamina A."
+    pt: "Fonte de ferro, cálcio e vitamina A."
+    ar: "مصدر للحديد والكالسيوم وفيتامين A."
+    zh: "富含铁、钙和维生素 A。"
+    ja: "鉄、カルシウム、ビタミンAの供給源です。"
+    de: "Quelle für Eisen, Kalzium und Vitamin A."
+  precautions:
+    fr: "À éviter en grande quantité pendant la grossesse."
+    en: Avoid large amounts during pregnancy.
+    es: Evitar en grandes cantidades durante el embarazo.
+    pt: Evitar em grandes quantidades durante a gravidez.
+    ar: يُتجنّب تناوله بكميات كبيرة أثناء الحمل.
+    zh: 孕期应避免大量食用。
+    ja: 妊娠中は大量摂取を避けてください。
+    de: In der Schwangerschaft keine großen Mengen verzehren.
   contraindications: [pregnancy]
-- common_name: { fr: Bissap (hibiscus), en: Hibiscus }
+- common_name:
+    fr: Bissap (hibiscus)
+    en: Hibiscus
+    es: Hibisco (bissap)
+    pt: Hibisco (bissap)
+    ar: الكركديه
+    zh: 洛神花（玫瑰茄）
+    ja: ハイビスカス（ローゼル）
+    de: Hibiskus (Bissap)
   scientific_name: Hibiscus sabdariffa
   tags: [traditional_use, caution]
-  traditional_use: { fr: Fleurs infusées en boisson rafraîchissante., en: Flowers brewed into a refreshing drink. }
-  nutritional_benefits: { fr: Riche en antioxydants ; à boire peu sucré., en: Rich in antioxidants; drink with little sugar. }
-  precautions: { fr: Peut faire baisser la tension ; prudence avec un traitement de l'hypertension., en: May lower blood pressure; caution with hypertension treatment. }
+  traditional_use:
+    fr: Fleurs infusées en boisson rafraîchissante.
+    en: Flowers brewed into a refreshing drink.
+    es: Flores infusionadas en una bebida refrescante.
+    pt: Flores em infusão numa bebida refrescante.
+    ar: تُنقع الأزهار لتحضير مشروب منعش.
+    zh: 花朵冲泡成清爽饮品。
+    ja: 花を煮出して爽やかな飲み物にします。
+    de: Die Blüten werden zu einem erfrischenden Getränk aufgegossen.
+  nutritional_benefits:
+    fr: Riche en antioxydants ; à boire peu sucré.
+    en: Rich in antioxidants; drink with little sugar.
+    es: Rico en antioxidantes; tómalo con poco azúcar.
+    pt: Rico em antioxidantes; bebe com pouco açúcar.
+    ar: غني بمضادات الأكسدة؛ يُشرب بقليل من السكر.
+    zh: 富含抗氧化物；饮用时少放糖。
+    ja: 抗酸化物質が豊富です。砂糖は控えめにして飲みましょう。
+    de: Reich an Antioxidantien; mit wenig Zucker trinken.
+  precautions:
+    fr: Peut faire baisser la tension ; prudence avec un traitement de l'hypertension.
+    en: May lower blood pressure; caution with hypertension treatment.
+    es: Puede bajar la tensión arterial; precaución si sigues un tratamiento para la hipertensión.
+    pt: Pode baixar a tensão arterial; cuidado se fizeres tratamento para a hipertensão.
+    ar: قد يخفض ضغط الدم؛ يُرجى الحذر عند تناول علاج لارتفاع الضغط.
+    zh: 可能降低血压；正在接受高血压治疗者需谨慎。
+    ja: 血圧を下げることがあります。高血圧の治療中の方は注意してください。
+    de: Kann den Blutdruck senken; Vorsicht bei Behandlung von Bluthochdruck.
   contraindications: [hypertension, pregnancy]

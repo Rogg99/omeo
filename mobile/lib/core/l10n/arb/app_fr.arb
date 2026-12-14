@@ -62,6 +62,8 @@
   "@commonPlusName": {},
   "commonPlusDiscover": "Découvrir Omeo Plus",
   "@commonPlusDiscover": {},
+  "commonActionView": "Voir",
+  "@commonActionView": {},
   "errorsValidationError": "Certaines informations sont invalides.",
   "@errorsValidationError": {},
   "errorsInvalidCredentials": "Email ou mot de passe incorrect.",
@@ -4256,5 +4258,160 @@
   "appContentTipsEmpty": "Aucun conseil pour le moment. Continue comme ça !",
   "@appContentTipsEmpty": {},
   "appContentPlusTag": "Plus",
-  "@appContentPlusTag": {}
+  "@appContentPlusTag": {},
+  "appBlogSectionTitle": "À lire",
+  "@appBlogSectionTitle": {},
+  "appBlogSeeAll": "Tout voir",
+  "@appBlogSeeAll": {},
+  "appBlogTitle": "Blog",
+  "@appBlogTitle": {},
+  "appBlogAll": "Tous",
+  "@appBlogAll": {},
+  "appBlogReadingTime": "{minutes} min de lecture",
+  "@appBlogReadingTime": {
+    "placeholders": {
+      "minutes": {
+        "type": "num",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "appBlogLoadError": "Les articles n'ont pas pu être chargés",
+  "@appBlogLoadError": {},
+  "appBlogArticleError": "Cet article n'a pas pu être chargé",
+  "@appBlogArticleError": {},
+  "appBlogEmpty": "Aucun article pour le moment. Reviens bientôt !",
+  "@appBlogEmpty": {},
+  "appBlogKeyPoints": "À retenir",
+  "@appBlogKeyPoints": {},
+  "appBlogFaq": "Questions fréquentes",
+  "@appBlogFaq": {},
+  "appBlogSources": "Sources",
+  "@appBlogSources": {},
+  "appBlogDisclaimer": "Ces articles informent, ils ne remplacent pas l'avis d'un professionnel de santé.",
+  "@appBlogDisclaimer": {},
+  "appBlogRelated": "À lire ensuite",
+  "@appBlogRelated": {},
+  "appBlogShare": "Partager",
+  "@appBlogShare": {},
+  "appBlogBy": "Par {author}",
+  "@appBlogBy": {
+    "placeholders": {
+      "author": {
+        "type": "String"
+      }
+    }
+  },
+  "appBlogReviewedBy": "Relu par {name}",
+  "@appBlogReviewedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "appBlogFallbackLanguage": "Cet article n'est pas encore traduit dans ta langue : il s'affiche dans sa langue d'origine.",
+  "@appBlogFallbackLanguage": {},
+  "appBlogCommentsCount": "{count, plural, =0 {Aucun commentaire} one {{count} commentaire} other {{count} commentaires}}",
+  "@appBlogCommentsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "appBlogLikes": "{count, plural, =0 {Aucun j'aime} other {{count} j'aime}}",
+  "@appBlogLikes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "appBlogLikeArticle": "J'aime cet article",
+  "@appBlogLikeArticle": {},
+  "appBlogLike": "J'aime",
+  "@appBlogLike": {},
+  "appBlogPlaceholder": "Partage ton expérience ou pose une question",
+  "@appBlogPlaceholder": {},
+  "appBlogReplyPlaceholder": "Ta réponse à {name}",
+  "@appBlogReplyPlaceholder": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "appBlogSend": "Publier",
+  "@appBlogSend": {},
+  "appBlogReply": "Répondre",
+  "@appBlogReply": {},
+  "appBlogEdit": "Modifier",
+  "@appBlogEdit": {},
+  "appBlogSave": "Enregistrer",
+  "@appBlogSave": {},
+  "appBlogDelete": "Supprimer",
+  "@appBlogDelete": {},
+  "appBlogDeleteConfirm": "Supprimer ce commentaire ?",
+  "@appBlogDeleteConfirm": {},
+  "appBlogReport": "Signaler",
+  "@appBlogReport": {},
+  "appBlogReportTitle": "Pourquoi signales-tu ce commentaire ?",
+  "@appBlogReportTitle": {},
+  "appBlogReasonSpam": "Spam ou publicité",
+  "@appBlogReasonSpam": {},
+  "appBlogReasonAbuse": "Propos insultants",
+  "@appBlogReasonAbuse": {},
+  "appBlogReasonMisinformation": "Fausse information santé",
+  "@appBlogReasonMisinformation": {},
+  "appBlogReasonOther": "Autre",
+  "@appBlogReasonOther": {},
+  "appBlogReported": "Merci, on va regarder ce commentaire.",
+  "@appBlogReported": {},
+  "appBlogDeleted": "Commentaire supprimé",
+  "@appBlogDeleted": {},
+  "appBlogEdited": "modifié",
+  "@appBlogEdited": {},
+  "appBlogPending": "En attente de relecture : visible de toi seulement.",
+  "@appBlogPending": {},
+  "appBlogShowReplies": "{count, plural, one {Voir la réponse} other {Voir les {count} réponses}}",
+  "@appBlogShowReplies": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "appBlogMore": "Plus de commentaires",
+  "@appBlogMore": {},
+  "appBlogVerifyEmail": "Confirme ton adresse email dans l'app pour commenter.",
+  "@appBlogVerifyEmail": {},
+  "appBlogRateLimited": "Doucement ! Attends un peu avant de publier à nouveau.",
+  "@appBlogRateLimited": {},
+  "appBlogEditClosed": "Le délai de modification (15 minutes) est passé.",
+  "@appBlogEditClosed": {},
+  "appBlogReplyingTo": "en réponse à {name}",
+  "@appBlogReplyingTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "appBlogRules": "Reste bienveillant. Pas de lien ni de conseil médical : les commentaires suspects sont relus avant publication.",
+  "@appBlogRules": {},
+  "appBlogActionError": "Ça n'a pas marché. Réessaie dans un instant.",
+  "@appBlogActionError": {},
+  "appBlogCommentsEmpty": "Sois la première personne à commenter.",
+  "@appBlogCommentsEmpty": {},
+  "appBlogCommentsTitle": "Commentaires",
+  "@appBlogCommentsTitle": {},
+  "appBlogPhotoCredit": "Photo : {name} sur Unsplash",
+  "@appBlogPhotoCredit": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -3,6 +3,7 @@ export const CACHE_TAGS = {
   plans: "plans",
   faq: "faq",
   legal: "legal",
+  blog: "blog",
   config: "config",
 } as const;
 

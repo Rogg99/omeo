@@ -10,7 +10,7 @@ cp api/.env.example api/.env   # puis renseigner FIELD_ENCRYPTION_KEYS (commande
 docker compose up
 ```
 
-Au démarrage, le conteneur `api` lance `migrate`, `seed_reference`, puis `seed_demo` si `SEED_DEMO=true`
+Au démarrage, le conteneur `api` lance `migrate`, `seed_reference`, `seed_blog` (articles de départ du blog, idempotent), puis `seed_demo` si `SEED_DEMO=true`
 (jamais en production). L'API répond sur http://api.localhost/api/v1, la documentation sur `/api/v1/docs/`
 (hors production).
 
@@ -71,6 +71,12 @@ pip install -r requirements-dev.txt
 ruff check . && ruff format --check . && mypy .
 pytest --cov                     # couverture ≥ 90 % sur services et calculs
 pytest -m contract               # schemathesis sur le schéma généré
+```
+
+Chaque lancement a sa propre base (`test_omeo_<pid>`) et un cache en mémoire : plusieurs sessions peuvent tester
+en même temps sans se bloquer. `OMEO_TEST_DB_SUFFIX=dev pytest --reuse-db` garde une base entre deux lancements.
+
+```bash
 python manage.py spectacular --file /tmp/schema.yaml --validate
 ```
 

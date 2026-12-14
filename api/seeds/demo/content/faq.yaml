@@ -1,13 +1,85 @@
 # FAQ de démo.
-- category: { fr: Analyse des repas, en: Meal analysis }
-  question: { fr: "Comment fonctionne l'analyse photo ?", en: "How does photo analysis work?" }
-  answer: { fr: "L'IA reconnaît le plat et ses ingrédients ; les valeurs nutritionnelles viennent toujours de notre base d'aliments.", en: "The AI recognises the dish and its ingredients; nutrition values always come from our food database." }
+- category:
+    fr: Analyse des repas
+    en: Meal analysis
+    es: Análisis de comidas
+    pt: Análise das refeições
+    ar: تحليل الوجبات
+    zh: 餐食分析
+    ja: 食事の分析
+    de: Mahlzeitenanalyse
+  question:
+    fr: "Comment fonctionne l'analyse photo ?"
+    en: "How does photo analysis work?"
+    es: "¿Cómo funciona el análisis por foto?"
+    pt: "Como funciona a análise por foto?"
+    ar: "كيف يعمل تحليل الصور؟"
+    zh: "拍照分析是如何工作的？"
+    ja: "写真分析はどのように機能しますか？"
+    de: "Wie funktioniert die Fotoanalyse?"
+  answer:
+    fr: "L'IA reconnaît le plat et ses ingrédients ; les valeurs nutritionnelles viennent toujours de notre base d'aliments."
+    en: "The AI recognises the dish and its ingredients; nutrition values always come from our food database."
+    es: "La IA reconoce el plato y sus ingredientes; los valores nutricionales siempre provienen de nuestra base de alimentos."
+    pt: "A IA reconhece o prato e os seus ingredientes; os valores nutricionais vêm sempre da nossa base de alimentos."
+    ar: "يتعرّف الذكاء الاصطناعي على الطبق ومكوّناته؛ أما القيم الغذائية فتأتي دائمًا من قاعدة بيانات الأطعمة لدينا."
+    zh: "AI 会识别菜品及其食材；营养数值始终来自我们的食物数据库。"
+    ja: "AIが料理とその食材を認識します。栄養価は常に当社の食品データベースから算出されます。"
+    de: "Die KI erkennt das Gericht und seine Zutaten; die Nährwerte stammen immer aus unserer Lebensmitteldatenbank."
   audience: both
-- category: { fr: Analyse des repas, en: Meal analysis }
-  question: { fr: "Pourquoi une analyse floue ne compte pas ?", en: "Why doesn't a blurry analysis count?" }
-  answer: { fr: "Une photo floue ou sans aliment ne consomme pas ton quota.", en: "A blurry photo or one without food does not use your quota." }
+- category:
+    fr: Analyse des repas
+    en: Meal analysis
+    es: Análisis de comidas
+    pt: Análise das refeições
+    ar: تحليل الوجبات
+    zh: 餐食分析
+    ja: 食事の分析
+    de: Mahlzeitenanalyse
+  question:
+    fr: "Pourquoi une analyse floue ne compte pas ?"
+    en: "Why doesn't a blurry analysis count?"
+    es: "¿Por qué no cuenta un análisis borroso?"
+    pt: "Porque é que uma análise desfocada não conta?"
+    ar: "لماذا لا يُحتسب التحليل غير الواضح؟"
+    zh: "为什么模糊的分析不计入次数？"
+    ja: "ぼやけた写真の分析がカウントされないのはなぜですか？"
+    de: "Warum zählt eine unscharfe Analyse nicht?"
+  answer:
+    fr: "Une photo floue ou sans aliment ne consomme pas ton quota."
+    en: "A blurry photo or one without food does not use your quota."
+    es: "Una foto borrosa o sin alimentos no consume tu cupo."
+    pt: "Uma foto desfocada ou sem alimentos não consome a tua quota."
+    ar: "الصورة غير الواضحة أو التي لا تحتوي على طعام لا تُستهلك من حصتك."
+    zh: "模糊或不含食物的照片不会消耗你的额度。"
+    ja: "ぼやけた写真や食べ物が写っていない写真は、利用回数にカウントされません。"
+    de: "Ein unscharfes Foto oder eines ohne Essen verbraucht dein Kontingent nicht."
   audience: app
-- category: { fr: Abonnement, en: Subscription }
-  question: { fr: "Comment résilier Omeo Plus ?", en: "How do I cancel Omeo Plus?" }
-  answer: { fr: "Depuis Google Play ou l'App Store si tu t'es abonné·e dans l'app, ou depuis la page Abonnement du site.", en: "From Google Play or the App Store if you subscribed in the app, or from the Subscription page on the website." }
+- category:
+    fr: Abonnement
+    en: Subscription
+    es: Suscripción
+    pt: Subscrição
+    ar: الاشتراك
+    zh: 订阅
+    ja: サブスクリプション
+    de: Abonnement
+  question:
+    fr: "Comment résilier Omeo Plus ?"
+    en: "How do I cancel Omeo Plus?"
+    es: "¿Cómo cancelo Omeo Plus?"
+    pt: "Como cancelo o Omeo Plus?"
+    ar: "كيف ألغي اشتراك Omeo Plus؟"
+    zh: "如何取消 Omeo Plus？"
+    ja: "Omeo Plus を解約するには？"
+    de: "Wie kündige ich Omeo Plus?"
+  answer:
+    fr: "Depuis Google Play ou l'App Store si tu t'es abonné·e dans l'app, ou depuis la page Abonnement du site."
+    en: "From Google Play or the App Store if you subscribed in the app, or from the Subscription page on the website."
+    es: "Desde Google Play o la App Store si te suscribiste en la app, o desde la página Suscripción del sitio web."
+    pt: "No Google Play ou na App Store, se subscreveste na app, ou na página Subscrição do site."
+    ar: "من Google Play أو App Store إذا اشتركتَ عبر التطبيق، أو من صفحة الاشتراك على الموقع."
+    zh: "如果你是在应用内订阅的，请在 Google Play 或 App Store 中取消；否则请在网站的“订阅”页面取消。"
+    ja: "アプリ内で登録した場合は Google Play または App Store から、それ以外はウェブサイトの「サブスクリプション」ページから解約できます。"
+    de: "Über Google Play oder den App Store, wenn du in der App abonniert hast, sonst auf der Seite „Abonnement“ der Website."
   audience: both

@@ -94,6 +94,8 @@ class OpenAICompatibleClient:
         breaker: CircuitBreaker | None = None,
         transport: httpx.BaseTransport | None = None,
         sleep: Any = time.sleep,
+        max_tokens: int = 1500,
+        temperature: float = 0.1,
     ) -> None:
         self.api_key = api_key
         self.base_url = base_url.rstrip("/")
@@ -104,6 +106,8 @@ class OpenAICompatibleClient:
         self.breaker = breaker or _breaker
         self._transport = transport
         self._sleep = sleep
+        self.max_tokens = max_tokens
+        self.temperature = temperature
 
     def complete(self, *, messages: list[dict[str, Any]], model: str) -> Completion:
         if not self.api_key or not model:
@@ -114,8 +118,8 @@ class OpenAICompatibleClient:
         body = {
             "model": model,
             "messages": messages,
-            "temperature": 0.1,
-            "max_tokens": 1500,
+            "temperature": self.temperature,
+            "max_tokens": self.max_tokens,
             "response_format": {"type": "json_object"},
         }
         if self.request_usage_cost:  # options propres à OpenRouter

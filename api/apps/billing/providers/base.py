@@ -50,7 +50,7 @@ class ProviderEvent:
 
 
 class PaymentProvider(Protocol):
-    """Agrégateur du paiement web : Stripe ou Chariow (réglage PAYMENTS_PROVIDER)."""
+    """Agrégateur du paiement web : Stripe ou Chariow (choisi dans l'admin, apps.core.integrations)."""
 
     def create_checkout(
         self,

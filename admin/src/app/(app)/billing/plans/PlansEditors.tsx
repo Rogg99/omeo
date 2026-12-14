@@ -64,6 +64,7 @@ export function PlansTable({ plans, canEdit }: { plans: Plan[]; canEdit: boolean
                   <span className="r">
                     {p.active === false ? <Tag>{t("inactive")}</Tag> : <Tag tone="green">{t("active")}</Tag>}
                     {p.is_featured ? <Tag tone="blue">{t("featured")}</Tag> : null}
+                    {p.is_public ? <Tag tone="blue">{t("public")}</Tag> : null}
                   </span>
                 </td>
                 {canEdit ? (
@@ -88,6 +89,7 @@ function PlanEdit({ plan }: { plan: Plan }) {
   const [featured, setFeatured] = useState(Boolean(plan.is_featured));
   const [chariow, setChariow] = useState(plan.web_product_ids?.chariow ?? "");
   const [stripe, setStripe] = useState(plan.web_product_ids?.stripe ?? "");
+  const [isPublic, setIsPublic] = useState(Boolean(plan.is_public));
   const cents = Math.round(Number(price.replace(",", ".")) * 100);
   const valid = Number.isFinite(cents) && cents >= 0;
 
@@ -110,6 +112,7 @@ function PlanEdit({ plan }: { plan: Plan }) {
             price_cents: cents,
             active,
             is_featured: featured,
+            is_public: isPublic,
             web_product_ids: { chariow: chariow.trim(), stripe: stripe.trim() },
           },
           { success: t("saved") },
@@ -158,6 +161,10 @@ function PlanEdit({ plan }: { plan: Plan }) {
       <label className="row">
         <input type="checkbox" checked={featured} onChange={(e) => setFeatured(e.target.checked)} />
         {t("featured")}
+      </label>
+      <label className="row">
+        <input type="checkbox" checked={isPublic} onChange={(e) => setIsPublic(e.target.checked)} />
+        {t("public")}
       </label>
     </ConfirmDialog>
   );

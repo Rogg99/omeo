@@ -1,6 +1,22 @@
 # Recettes de démo. `food` = clé source_ref des aliments de démo (seeds/demo/foods.yaml), grammes pour toute la recette.
-- name: { fr: Attiéké poisson braisé, en: Attieke with grilled fish }
-  description: { fr: "Le classique ivoirien : attiéké, poisson braisé et crudités.", en: "The Ivorian classic: attieke, grilled fish and raw vegetables." }
+- name:
+    fr: Attiéké poisson braisé
+    en: Attieke with grilled fish
+    es: Attiéké con pescado a la brasa
+    pt: Attiéké com peixe grelhado
+    ar: أتييكي مع سمك مشوي
+    zh: 木薯粒配烤鱼（Attiéké）
+    ja: アチェケと焼き魚
+    de: Attiéké mit gegrilltem Fisch
+  description:
+    fr: "Le classique ivoirien : attiéké, poisson braisé et crudités."
+    en: "The Ivorian classic: attieke, grilled fish and raw vegetables."
+    es: "El clásico marfileño: attiéké, pescado a la brasa y verduras crudas."
+    pt: "O clássico da Costa do Marfim: attiéké, peixe grelhado e legumes crus."
+    ar: "الطبق الإيفواري الكلاسيكي: أتييكي وسمك مشوي وخضار نيئة."
+    zh: "科特迪瓦经典菜：木薯粒、烤鱼和生蔬菜。"
+    ja: "コートジボワールの定番：アチェケ、焼き魚、生野菜。"
+    de: "Der ivorische Klassiker: Attiéké, gegrillter Fisch und Rohkost."
   country: CI
   prep_minutes: 15
   cook_minutes: 20
@@ -10,16 +26,61 @@
   goals: [eat_balanced, lose_weight]
   is_free: true
   ingredients:
-    - { food: attieke, grams: 500, display: { fr: 500 g d'attiéké, en: 500 g attieke } }
-    - { food: poisson_braise, grams: 300, display: { fr: 2 poissons (300 g), en: 2 fish (300 g) } }
-    - { food: tomate, grams: 120, display: { fr: 2 tomates, en: 2 tomatoes } }
-    - { food: oignon, grams: 60, display: { fr: 1 oignon, en: 1 onion } }
+    - food: attieke
+      grams: 500
+      display: { fr: 500 g d'attiéké, en: 500 g attieke, es: 500 g de attiéké, pt: 500 g de attiéké, ar: 500 غ من الأتييكي, zh: 500 克木薯粒, ja: アチェケ 500 g, de: 500 g Attiéké }
+    - food: poisson_braise
+      grams: 300
+      display: { fr: 2 poissons (300 g), en: 2 fish (300 g), es: 2 pescados (300 g), pt: 2 peixes (300 g), ar: سمكتان (300 غ), zh: 2 条鱼（300 克）, ja: 魚 2 尾（300 g）, de: 2 Fische (300 g) }
+    - food: tomate
+      grams: 120
+      display: { fr: 2 tomates, en: 2 tomatoes, es: 2 tomates, pt: 2 tomates, ar: حبتا طماطم, zh: 2 个番茄, ja: トマト 2 個, de: 2 Tomaten }
+    - food: oignon
+      grams: 60
+      display: { fr: 1 oignon, en: 1 onion, es: 1 cebolla, pt: 1 cebola, ar: بصلة واحدة, zh: 1 个洋葱, ja: 玉ねぎ 1 個, de: 1 Zwiebel }
   steps:
-    - { fr: Faire mariner le poisson avec l'oignon et les épices., en: Marinate the fish with onion and spices. }
-    - { fr: Braiser le poisson 10 minutes de chaque côté., en: Grill the fish 10 minutes on each side. }
-    - { fr: Réchauffer l'attiéké à la vapeur et servir avec les tomates., en: Steam the attieke and serve with the tomatoes. }
-- name: { fr: Ndolé aux crevettes, en: Ndole with shrimp }
-  description: { fr: Feuilles amères mijotées à la pâte d'arachide., en: Bitter leaves simmered in peanut paste. }
+    - fr: Faire mariner le poisson avec l'oignon et les épices.
+      en: Marinate the fish with onion and spices.
+      es: Marinar el pescado con la cebolla y las especias.
+      pt: Marinar o peixe com a cebola e as especiarias.
+      ar: تُتبَّل السمكة بالبصل والتوابل.
+      zh: 用洋葱和香料腌制鱼。
+      ja: 魚を玉ねぎとスパイスでマリネします。
+      de: Den Fisch mit Zwiebel und Gewürzen marinieren.
+    - fr: Braiser le poisson 10 minutes de chaque côté.
+      en: Grill the fish 10 minutes on each side.
+      es: Asar el pescado 10 minutos por cada lado.
+      pt: Grelhar o peixe 10 minutos de cada lado.
+      ar: تُشوى السمكة 10 دقائق على كل جانب.
+      zh: 每面烤鱼 10 分钟。
+      ja: 魚を片面10分ずつ焼きます。
+      de: Den Fisch 10 Minuten pro Seite grillen.
+    - fr: Réchauffer l'attiéké à la vapeur et servir avec les tomates.
+      en: Steam the attieke and serve with the tomatoes.
+      es: Calentar el attiéké al vapor y servir con los tomates.
+      pt: Aquecer o attiéké a vapor e servir com os tomates.
+      ar: يُسخَّن الأتييكي على البخار ويُقدَّم مع الطماطم.
+      zh: 将木薯粒蒸热，配番茄上桌。
+      ja: アチェケを蒸して温め、トマトを添えて盛り付けます。
+      de: Das Attiéké über Dampf erwärmen und mit den Tomaten servieren.
+- name:
+    fr: Ndolé aux crevettes
+    en: Ndole with shrimp
+    es: Ndolé con gambas
+    pt: Ndolé com camarão
+    ar: ندولي بالروبيان
+    zh: 虾仁苦叶炖（Ndolé）
+    ja: エビのンドレ
+    de: Ndolé mit Garnelen
+  description:
+    fr: Feuilles amères mijotées à la pâte d'arachide.
+    en: Bitter leaves simmered in peanut paste.
+    es: Hojas amargas guisadas a fuego lento con pasta de cacahuete.
+    pt: Folhas amargas estufadas em pasta de amendoim.
+    ar: أوراق مُرّة مطهوة على نار هادئة بمعجون الفول السوداني.
+    zh: 苦叶与花生酱一起慢炖。
+    ja: 苦味のある葉をピーナッツペーストで煮込んだ料理。
+    de: Bitterblätter, in Erdnusspaste geschmort.
   country: CM
   prep_minutes: 30
   cook_minutes: 60
@@ -28,17 +89,64 @@
   tags: [traditional, high_protein]
   goals: [gain_muscle, eat_balanced]
   ingredients:
-    - { food: feuilles_ndole, grams: 600, display: { fr: 600 g de feuilles de ndolé, en: 600 g bitterleaf } }
-    - { food: arachide_pate, grams: 160, display: { fr: 160 g de pâte d'arachide, en: 160 g peanut paste } }
-    - { food: crevettes, grams: 160, display: { fr: 160 g de crevettes, en: 160 g shrimp } }
-    - { food: boeuf, grams: 240, display: { fr: 240 g de bœuf, en: 240 g beef } }
-    - { food: huile_arachide, grams: 40, display: { fr: 4 cuillères d'huile, en: 4 tbsp oil } }
+    - food: feuilles_ndole
+      grams: 600
+      display: { fr: 600 g de feuilles de ndolé, en: 600 g bitterleaf, es: 600 g de hojas de ndolé, pt: 600 g de folhas de ndolé, ar: 600 غ من أوراق الندولي, zh: 600 克苦叶, ja: ンドレの葉 600 g, de: 600 g Ndolé-Blätter }
+    - food: arachide_pate
+      grams: 160
+      display: { fr: 160 g de pâte d'arachide, en: 160 g peanut paste, es: 160 g de pasta de cacahuete, pt: 160 g de pasta de amendoim, ar: 160 غ من معجون الفول السوداني, zh: 160 克花生酱, ja: ピーナッツペースト 160 g, de: 160 g Erdnusspaste }
+    - food: crevettes
+      grams: 160
+      display: { fr: 160 g de crevettes, en: 160 g shrimp, es: 160 g de gambas, pt: 160 g de camarão, ar: 160 غ من الروبيان, zh: 160 克虾, ja: エビ 160 g, de: 160 g Garnelen }
+    - food: boeuf
+      grams: 240
+      display: { fr: 240 g de bœuf, en: 240 g beef, es: 240 g de ternera, pt: 240 g de carne de vaca, ar: 240 غ من لحم البقر, zh: 240 克牛肉, ja: 牛肉 240 g, de: 240 g Rindfleisch }
+    - food: huile_arachide
+      grams: 40
+      display: { fr: 4 cuillères d'huile, en: 4 tbsp oil, es: 4 cucharadas de aceite, pt: 4 colheres de sopa de óleo, ar: 4 ملاعق كبيرة من الزيت, zh: 4 汤匙油, ja: 油 大さじ4, de: 4 EL Öl }
   steps:
-    - { fr: Laver et presser les feuilles pour retirer l'amertume., en: Wash and squeeze the leaves to remove bitterness. }
-    - { fr: "Cuire la viande, ajouter la pâte d'arachide puis les feuilles.", en: "Cook the meat, add the peanut paste, then the leaves." }
-    - { fr: Ajouter les crevettes en fin de cuisson., en: Add the shrimp at the end. }
-- name: { fr: Salade de niébé, en: Cowpea salad }
-  description: { fr: Riche en fibres et en protéines végétales., en: Rich in fibre and plant protein. }
+    - fr: Laver et presser les feuilles pour retirer l'amertume.
+      en: Wash and squeeze the leaves to remove bitterness.
+      es: Lavar y escurrir bien las hojas para quitarles el amargor.
+      pt: Lavar e espremer as folhas para retirar o amargor.
+      ar: تُغسل الأوراق وتُعصر لإزالة المرارة.
+      zh: 清洗叶子并挤压，去除苦味。
+      ja: 葉を洗って絞り、苦味を取ります。
+      de: Die Blätter waschen und ausdrücken, um die Bitterkeit zu entfernen.
+    - fr: "Cuire la viande, ajouter la pâte d'arachide puis les feuilles."
+      en: "Cook the meat, add the peanut paste, then the leaves."
+      es: "Cocinar la carne, añadir la pasta de cacahuete y después las hojas."
+      pt: "Cozinhar a carne, juntar a pasta de amendoim e depois as folhas."
+      ar: "تُطهى اللحمة، ثم يُضاف معجون الفول السوداني، ثم الأوراق."
+      zh: "先把肉煮熟，加入花生酱，再放入叶子。"
+      ja: "肉を煮て、ピーナッツペーストを加え、最後に葉を入れます。"
+      de: "Das Fleisch garen, die Erdnusspaste und dann die Blätter hinzufügen."
+    - fr: Ajouter les crevettes en fin de cuisson.
+      en: Add the shrimp at the end.
+      es: Añadir las gambas al final de la cocción.
+      pt: Juntar o camarão no fim da cozedura.
+      ar: يُضاف الروبيان في نهاية الطهي.
+      zh: 出锅前加入虾。
+      ja: 仕上げにエビを加えます。
+      de: Die Garnelen am Ende der Garzeit hinzufügen.
+- name:
+    fr: Salade de niébé
+    en: Cowpea salad
+    es: Ensalada de caupí
+    pt: Salada de feijão-frade
+    ar: سلطة اللوبياء
+    zh: 豇豆沙拉
+    ja: ササゲのサラダ
+    de: Augenbohnensalat
+  description:
+    fr: Riche en fibres et en protéines végétales.
+    en: Rich in fibre and plant protein.
+    es: Rica en fibra y en proteínas vegetales.
+    pt: Rica em fibra e proteína vegetal.
+    ar: غنية بالألياف والبروتين النباتي.
+    zh: 富含膳食纤维和植物蛋白。
+    ja: 食物繊維と植物性たんぱく質が豊富です。
+    de: Reich an Ballaststoffen und pflanzlichem Eiweiß.
   country: SN
   prep_minutes: 15
   cook_minutes: 0
@@ -48,10 +156,32 @@
   goals: [prevent_diabetes, prevent_hypertension, eat_balanced]
   is_free: true
   ingredients:
-    - { food: niebe, grams: 300, display: { fr: 300 g de niébé cuit, en: 300 g cooked cowpeas } }
-    - { food: tomate, grams: 120, display: { fr: 2 tomates, en: 2 tomatoes } }
-    - { food: oignon, grams: 40, display: { fr: 1/2 oignon, en: 1/2 onion } }
-    - { food: avocat, grams: 100, display: { fr: 1/2 avocat, en: 1/2 avocado } }
+    - food: niebe
+      grams: 300
+      display: { fr: 300 g de niébé cuit, en: 300 g cooked cowpeas, es: 300 g de caupí cocido, pt: 300 g de feijão-frade cozido, ar: 300 غ من اللوبياء المطبوخة, zh: 300 克熟豇豆, ja: ゆでたササゲ 300 g, de: 300 g gekochte Augenbohnen }
+    - food: tomate
+      grams: 120
+      display: { fr: 2 tomates, en: 2 tomatoes, es: 2 tomates, pt: 2 tomates, ar: حبتا طماطم, zh: 2 个番茄, ja: トマト 2 個, de: 2 Tomaten }
+    - food: oignon
+      grams: 40
+      display: { fr: 1/2 oignon, en: 1/2 onion, es: 1/2 cebolla, pt: 1/2 cebola, ar: نصف بصلة, zh: 半个洋葱, ja: 玉ねぎ 1/2 個, de: 1/2 Zwiebel }
+    - food: avocat
+      grams: 100
+      display: { fr: 1/2 avocat, en: 1/2 avocado, es: 1/2 aguacate, pt: 1/2 abacate, ar: نصف حبة أفوكادو, zh: 半个牛油果, ja: アボカド 1/2 個, de: 1/2 Avocado }
   steps:
-    - { fr: Couper les légumes en dés., en: Dice the vegetables. }
-    - { fr: Mélanger avec le niébé et assaisonner sans trop saler., en: Mix with the cowpeas and season lightly. }
+    - fr: Couper les légumes en dés.
+      en: Dice the vegetables.
+      es: Cortar las verduras en dados.
+      pt: Cortar os legumes em cubos.
+      ar: تُقطَّع الخضار مكعبات صغيرة.
+      zh: 将蔬菜切丁。
+      ja: 野菜をさいの目に切ります。
+      de: Das Gemüse würfeln.
+    - fr: Mélanger avec le niébé et assaisonner sans trop saler.
+      en: Mix with the cowpeas and season lightly.
+      es: Mezclar con el caupí y aliñar sin salar demasiado.
+      pt: Misturar com o feijão-frade e temperar sem salgar demasiado.
+      ar: تُخلط مع اللوبياء وتُتبَّل دون الإكثار من الملح.
+      zh: 与豇豆拌匀，少放盐调味。
+      ja: ササゲと混ぜ、塩は控えめに味付けします。
+      de: Mit den Augenbohnen mischen und sparsam salzen.

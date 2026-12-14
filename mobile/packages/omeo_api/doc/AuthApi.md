@@ -436,7 +436,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **verifyMfa**
-> AuthResult verifyMfa(verifyMfaRequest)
+> StaffAuthResult verifyMfa(verifyMfaRequest)
 
 Second facteur (TOTP ou code de secours) pour les comptes staff
 
@@ -463,7 +463,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**AuthResult**](AuthResult.md)
+[**StaffAuthResult**](StaffAuthResult.md)
 
 ### Authorization
 

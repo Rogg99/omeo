@@ -35,6 +35,8 @@ class PlanCatalogPlansInner {
     required this.featured,
 
     this.storeProductIds,
+
+    this.webAvailable,
   });
 
   @JsonKey(name: r'code', required: true, includeIfNull: false)
@@ -61,6 +63,10 @@ class PlanCatalogPlansInner {
   @JsonKey(name: r'store_product_ids', required: false, includeIfNull: false)
   final PlanCatalogPlansInnerStoreProductIds? storeProductIds;
 
+  /// Paiement possible sur le site (produit Chariow renseigné).
+  @JsonKey(name: r'web_available', required: false, includeIfNull: false)
+  final bool? webAvailable;
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -72,7 +78,8 @@ class PlanCatalogPlansInner {
           other.savingsPercent == savingsPercent &&
           other.interval == interval &&
           other.featured == featured &&
-          other.storeProductIds == storeProductIds;
+          other.storeProductIds == storeProductIds &&
+          other.webAvailable == webAvailable;
 
   @override
   int get hashCode =>
@@ -83,7 +90,8 @@ class PlanCatalogPlansInner {
       (savingsPercent == null ? 0 : savingsPercent.hashCode) +
       interval.hashCode +
       featured.hashCode +
-      storeProductIds.hashCode;
+      storeProductIds.hashCode +
+      webAvailable.hashCode;
 
   factory PlanCatalogPlansInner.fromJson(Map<String, dynamic> json) =>
       _$PlanCatalogPlansInnerFromJson(json);

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:omeo/core/api/api_providers.dart';
 import 'package:omeo/features/auth/data/auth_repository.dart';
+import 'package:omeo/features/notifications/application/push_notifications.dart';
 import 'package:omeo_api/omeo_api.dart';
 
 /// État de la session sur cet appareil.
@@ -51,6 +52,8 @@ class SessionController extends Notifier<SessionStatus> {
   /// l'API est injoignable : les jetons sont effacés de l'appareil.
   Future<void> signOut({bool allDevices = false}) async {
     try {
+      // Avant la révocation des jetons : l'appareil ne reçoit plus les push.
+      await ref.read(pushControllerProvider).unregister();
       await ref.read(authRepositoryProvider).logout(allDevices: allDevices);
     } on Object {
       // Le serveur révoquera le jeton à son expiration.

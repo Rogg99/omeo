@@ -39,6 +39,7 @@ from apps.billing.services import invalidate_entitlement
 from apps.content.models import FaqItem, Plant, PreventionTip, Recipe
 from apps.core.approvals import ApprovalService
 from apps.core.audit import RequestMeta
+from apps.core.i18n import fill_missing_locales
 from apps.core.localtime import day_bounds, local_today
 from apps.core.models import ApprovalKind, ApprovalRequest, ContentStatus
 from apps.foodscan.schemas import ScanOutput
@@ -291,10 +292,12 @@ class Command(BaseCommand):
     def seed_catalog(self) -> None:
         """Mini-catalogue publié (source `demo`), créé une fois puis conservé entre deux `--reset`."""
         foods: dict[str, Food] = {}
+        # Noms dans les autres langues du contrat (le tableau positionnel de foods.yaml ne porte que fr et en).
+        other_names = yaml.safe_load((DEMO_SEED_DIR / "foods_i18n.yaml").read_text(encoding="utf-8"))
         for key, row in yaml.safe_load((DEMO_SEED_DIR / "foods.yaml").read_text(encoding="utf-8")).items():
             name_fr, name_en, category, *values, portion, aliases = row
             food = Food.objects.filter(source="demo", source_ref=key).first() or Food(source="demo", source_ref=key)
-            food.name = {"fr": name_fr, "en": name_en}
+            food.name = {**other_names.get(key, {}), "fr": name_fr, "en": name_en}
             food.category = category
             food.aliases = list(aliases)
             food.default_portion_g = Decimal(str(portion))
@@ -303,7 +306,9 @@ class Command(BaseCommand):
                 setattr(food, field, Decimal(str(value)))
             foods[key] = nutrition.save_food(food=food)
         for row in yaml.safe_load((DEMO_SEED_DIR / "dishes.yaml").read_text(encoding="utf-8")).values():
-            if Dish.objects.filter(name__fr=row["name"]["fr"]).exists():
+            existing = Dish.objects.filter(name__fr=row["name"]["fr"]).first()
+            if existing is not None:
+                fill_missing_locales(existing, {"name": row["name"]})
                 continue
             components = row["components"]
             dish = Dish.objects.create(
@@ -585,8 +590,26 @@ class Command(BaseCommand):
         author = User.objects.get(email=demo_email("staff.content"))
         for status_value, offset in (("draft", None), ("scheduled", 2), ("sent", -3)):
             Campaign.objects.create(
-                title={"fr": "Nouvelles recettes", "en": "New recipes"},
-                body={"fr": "Découvre 3 recettes légères de la semaine.", "en": "Discover 3 light recipes this week."},
+                title={
+                    "fr": "Nouvelles recettes",
+                    "en": "New recipes",
+                    "es": "Nuevas recetas",
+                    "pt": "Novas receitas",
+                    "ar": "وصفات جديدة",
+                    "zh": "新食谱",
+                    "ja": "新しいレシピ",
+                    "de": "Neue Rezepte",
+                },
+                body={
+                    "fr": "Découvre 3 recettes légères de la semaine.",
+                    "en": "Discover 3 light recipes this week.",
+                    "es": "Descubre 3 recetas ligeras de la semana.",
+                    "pt": "Descobre 3 receitas leves da semana.",
+                    "ar": "اكتشف 3 وصفات خفيفة لهذا الأسبوع.",
+                    "zh": "发现本周 3 道清淡食谱。",
+                    "ja": "今週の軽めのレシピを3つご紹介します。",
+                    "de": "Entdecke 3 leichte Rezepte der Woche.",
+                },
                 segment={"locales": ["fr"]},
                 scheduled_at=timezone.now() + timedelta(days=offset) if offset is not None else None,
                 status=status_value,

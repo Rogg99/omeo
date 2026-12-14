@@ -21,6 +21,7 @@ import 'package:omeo_api/src/api/admin_users_api.dart';
 import 'package:omeo_api/src/api/app_api.dart';
 import 'package:omeo_api/src/api/auth_api.dart';
 import 'package:omeo_api/src/api/billing_api.dart';
+import 'package:omeo_api/src/api/blog_api.dart';
 import 'package:omeo_api/src/api/catalog_api.dart';
 import 'package:omeo_api/src/api/challenges_api.dart';
 import 'package:omeo_api/src/api/content_api.dart';
@@ -236,6 +237,12 @@ class OmeoApi {
   /// by doing that all interceptors will not be executed
   BillingApi getBillingApi() {
     return BillingApi(dio);
+  }
+
+  /// Get BlogApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  BlogApi getBlogApi() {
+    return BlogApi(dio);
   }
 
   /// Get CatalogApi instance, base route and serializer can be overridden by a given but be careful,

@@ -10,6 +10,8 @@ from django.contrib.auth import get_user_model
 from django.test import TestCase, override_settings
 from PIL import Image
 
+from apps.core import settings_store
+from apps.core.models import Setting
 from apps.foodscan import services
 from apps.foodscan.client import Completion, ProviderError, ProviderTimeoutError
 from apps.foodscan.models import ConfusionRule, DishKnowledge, ScanReview
@@ -239,3 +241,25 @@ class ReviewTests(TestCase):
     def test_correct_label_is_required(self) -> None:
         with self.assertRaises(ValueError):
             self.correct(self.users[0], correct="  ")
+
+
+@override_settings(FOODSCAN_VISION_MODEL="env-model")
+class ScanModelTests(TestCase):
+    def setUp(self) -> None:
+        settings_store.invalidate()
+        self.addCleanup(settings_store.invalidate)
+
+    def set(self, key: str, value: str) -> None:
+        Setting.objects.update_or_create(key=key, defaults={"value": value})
+        settings_store.invalidate()
+
+    def test_admin_scan_model_wins(self) -> None:
+        self.set("ai.vision_model", "vision-a")
+        self.set("ai.foodscan_model", "scan-b")
+        self.assertEqual(services.scan_model(), "scan-b")
+
+    def test_falls_back_to_vision_model_then_env(self) -> None:
+        self.assertEqual(services.scan_model(), "env-model")
+        self.set("ai.foodscan_model", "  ")
+        self.set("ai.vision_model", "vision-a")
+        self.assertEqual(services.scan_model(), "vision-a")

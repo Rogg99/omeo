@@ -29,6 +29,8 @@ class AdminPlan {
 
     this.isFeatured,
 
+    this.isPublic,
+
     this.storeProductIds,
 
     this.webPriceId,
@@ -53,6 +55,10 @@ class AdminPlan {
   @JsonKey(name: r'is_featured', required: false, includeIfNull: false)
   final bool? isFeatured;
 
+  /// Affichée dans le catalogue public (site, app).
+  @JsonKey(name: r'is_public', required: false, includeIfNull: false)
+  final bool? isPublic;
+
   @JsonKey(name: r'store_product_ids', required: false, includeIfNull: false)
   final PlanCatalogPlansInnerStoreProductIds? storeProductIds;
 
@@ -71,6 +77,7 @@ class AdminPlan {
           other.priceCents == priceCents &&
           other.interval == interval &&
           other.isFeatured == isFeatured &&
+          other.isPublic == isPublic &&
           other.storeProductIds == storeProductIds &&
           other.webPriceId == webPriceId &&
           other.active == active;
@@ -82,6 +89,7 @@ class AdminPlan {
       priceCents.hashCode +
       interval.hashCode +
       isFeatured.hashCode +
+      isPublic.hashCode +
       storeProductIds.hashCode +
       (webPriceId == null ? 0 : webPriceId.hashCode) +
       active.hashCode;

@@ -16,6 +16,7 @@ Name | Type | Description | Notes
 **interval** | **String** |  | 
 **featured** | **bool** |  | 
 **storeProductIds** | [**PlanCatalogPlansInnerStoreProductIds**](PlanCatalogPlansInnerStoreProductIds.md) |  | [optional] 
+**webAvailable** | **bool** | Paiement possible sur le site (produit Chariow renseigné). | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

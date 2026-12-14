@@ -1,0 +1,479 @@
+pillar: cardio
+author_name: Omeo
+sources:
+- who-hypertension
+- appel-1997
+- sacks-2001
+- who-salt
+slug:
+  fr: tension-arterielle-habitudes-pour-la-baisser
+  en: lower-blood-pressure-naturally-habits
+  es: bajar-la-tension-arterial-habitos
+  pt: baixar-tensao-arterial-habitos
+  ar: lower-blood-pressure-naturally-habits
+  zh: lower-blood-pressure-naturally-habits
+  ja: lower-blood-pressure-naturally-habits
+  de: blutdruck-senken-gewohnheiten
+title:
+  fr: 'Tension artérielle : 5 habitudes qui la font baisser'
+  en: 'Blood pressure: 5 habits that lower it'
+  es: 'Tensión arterial: 5 hábitos que la hacen bajar'
+  pt: 'Tensão arterial: 5 hábitos que a fazem baixar'
+  ar: 'ضغط الدم: 5 عادات تخفّضه'
+  zh: 血压：5 个帮你降压的习惯
+  ja: 血圧：血圧を下げる5つの習慣
+  de: 'Blutdruck: 5 Gewohnheiten, die ihn senken'
+excerpt:
+  fr: L'hypertension touche plus d'un milliard d'adultes et souvent sans symptôme. Bonne nouvelle, l'alimentation et le mode de vie ont un effet mesurable, prouvé par des essais cliniques.
+  en: High blood pressure affects over a billion adults, often without symptoms. The good news is that diet and lifestyle have a measurable effect, proven in clinical trials.
+  es: 'La hipertensión afecta a más de mil millones de adultos, a menudo sin síntomas. La buena noticia: la alimentación y el estilo de vida tienen un efecto medible, demostrado por ensayos clínicos.'
+  pt: 'A hipertensão afeta mais de mil milhões de adultos e muitas vezes sem sintomas. Boa notícia: a alimentação e o estilo de vida têm um efeito mensurável, comprovado por ensaios clínicos.'
+  ar: يصيب ارتفاع ضغط الدم أكثر من مليار بالغ، وغالباً دون أعراض. الخبر السار أن للتغذية ونمط الحياة تأثيراً ملموساً، أثبتته التجارب السريرية.
+  zh: 高血压影响着超过十亿成年人，而且常常没有症状。好消息是，饮食和生活方式能带来可测量的效果，这已被临床试验证实。
+  ja: 高血圧は10億人以上の成人がかかえ、多くの場合は自覚症状がありません。うれしいことに、食事と生活習慣には臨床試験で証明された、目に見える効果があります。
+  de: 'Bluthochdruck betrifft mehr als eine Milliarde Erwachsene, oft ohne Symptome. Die gute Nachricht: Ernährung und Lebensstil haben eine messbare Wirkung, belegt durch klinische Studien.'
+seo_title:
+  fr: 'Baisser sa tension naturellement : 5 habitudes prouvées'
+  en: 'Lower blood pressure naturally: 5 proven habits'
+  es: 'Bajar la tensión de forma natural: 5 hábitos demostrados'
+  pt: 'Baixar a tensão naturalmente: 5 hábitos comprovados'
+  ar: 'خفض ضغط الدم طبيعياً: 5 عادات مثبتة'
+  zh: 自然降血压：5 个经过证实的习惯
+  ja: 自然に血圧を下げる：効果が証明された5つの習慣
+  de: 'Blutdruck natürlich senken: 5 bewährte Gewohnheiten'
+seo_description:
+  fr: Sel, alimentation DASH, activité physique, poids, alcool... Les 5 habitudes qui font baisser la tension artérielle selon les études, et quand consulter.
+  en: Salt, the DASH diet, physical activity, weight, alcohol... The 5 habits that lower blood pressure according to research, and when to see a doctor.
+  es: Sal, dieta DASH, actividad física, peso, alcohol... Los 5 hábitos que hacen bajar la tensión arterial según los estudios, y cuándo consultar.
+  pt: Sal, alimentação DASH, atividade física, peso, álcool... Os 5 hábitos que fazem baixar a tensão arterial segundo os estudos, e quando consultar um médico.
+  ar: الملح، ونظام DASH الغذائي، والنشاط البدني، والوزن، والكحول... العادات الخمس التي تخفّض ضغط الدم وفق الدراسات، ومتى يجب استشارة الطبيب.
+  zh: 盐、DASH 饮食、运动、体重、酒精……研究证实能降低血压的 5 个习惯，以及什么时候该就医。
+  ja: 塩分、DASH食、運動、体重、アルコール…。研究によると血圧を下げる5つの習慣と、受診すべきタイミングを紹介します。
+  de: Salz, DASH-Ernährung, Bewegung, Gewicht, Alkohol... Die 5 Gewohnheiten, die laut Studien den Blutdruck senken, und wann du zum Arzt solltest.
+keyword:
+  fr: baisser sa tension
+  en: lower blood pressure
+  es: bajar la tensión
+  pt: baixar a tensão
+  ar: خفض ضغط الدم
+  zh: 降血压
+  ja: 血圧を下げる
+  de: Blutdruck senken
+cover_alt:
+  fr: Tensiomètre posé sur une table à côté de fruits et légumes
+  en: Blood pressure monitor on a table next to fruit and vegetables
+  es: Tensiómetro sobre una mesa junto a frutas y verduras
+  pt: Medidor de tensão pousado numa mesa ao lado de fruta e legumes
+  ar: جهاز قياس ضغط الدم موضوع على طاولة بجانب فواكه وخضار
+  zh: 桌上的血压计，旁边放着水果和蔬菜
+  ja: 果物や野菜の横、テーブルの上に置かれた血圧計
+  de: Blutdruckmessgerät auf einem Tisch neben Obst und Gemüse
+key_points:
+  fr:
+  - 'L''hypertension est souvent silencieuse : seule une mesure permet de la repérer.'
+  - Le régime DASH (fruits, légumes, céréales complètes, peu de graisses saturées) fait baisser la tension en quelques semaines.
+  - Réduire le sel renforce encore cet effet. L'OMS recommande moins de 5 g par jour.
+  - Bouger, limiter l'alcool et perdre du poids si nécessaire complètent le tableau.
+  en:
+  - High blood pressure is often silent; only a measurement can detect it.
+  - The DASH diet (fruit, vegetables, whole grains, little saturated fat) lowers blood pressure within weeks.
+  - Cutting salt strengthens the effect further. WHO recommends under 5 g a day.
+  - Moving more, limiting alcohol and losing weight if needed complete the picture.
+  es:
+  - 'La hipertensión suele ser silenciosa: solo una medición permite detectarla.'
+  - La dieta DASH (frutas, verduras, cereales integrales, pocas grasas saturadas) hace bajar la tensión en unas semanas.
+  - Reducir la sal refuerza aún más este efecto. La OMS recomienda menos de 5 g al día.
+  - Moverse, limitar el alcohol y perder peso si es necesario completan el cuadro.
+  pt:
+  - 'A hipertensão é muitas vezes silenciosa: só uma medição permite detetá-la.'
+  - A dieta DASH (fruta, legumes, cereais integrais, poucas gorduras saturadas) faz baixar a tensão em poucas semanas.
+  - Reduzir o sal reforça ainda mais este efeito. A OMS recomenda menos de 5 g por dia.
+  - Mexer-se, limitar o álcool e perder peso se necessário completam o quadro.
+  ar:
+  - 'ارتفاع ضغط الدم صامت في الغالب: وحده القياس يسمح باكتشافه.'
+  - نظام DASH الغذائي (فواكه، خضار، حبوب كاملة، قليل من الدهون المشبعة) يخفّض الضغط في غضون بضعة أسابيع.
+  - تقليل الملح يعزز هذا التأثير أكثر. وتوصي منظمة الصحة العالمية بأقل من 5 غ يومياً.
+  - الحركة، والحد من الكحول، وإنقاص الوزن عند الحاجة تكمل الصورة.
+  zh:
+  - 高血压常常悄无声息：只有测量才能发现它。
+  - DASH 饮食（水果、蔬菜、全谷物、少饱和脂肪）能在几周内降低血压。
+  - 减盐能进一步增强这一效果。世卫组织建议每天少于 5 克。
+  - 多运动、限酒，必要时减重，能让效果更完整。
+  ja:
+  - 高血圧は症状が出ないことが多く、測定によってしか見つけられません。
+  - DASH食（果物、野菜、全粒穀物、飽和脂肪の少ない食事）は、数週間で血圧を下げます。
+  - 塩分を減らすと、その効果はさらに高まります。WHOは1日5g未満を推奨しています。
+  - 体を動かす、アルコールを控える、必要なら体重を減らすことも効果を補います。
+  de:
+  - 'Bluthochdruck verläuft oft unbemerkt: Nur eine Messung kann ihn aufdecken.'
+  - Die DASH-Ernährung (Obst, Gemüse, Vollkorn, wenig gesättigte Fette) senkt den Blutdruck innerhalb weniger Wochen.
+  - Weniger Salz verstärkt diesen Effekt noch. Die WHO empfiehlt weniger als 5 g pro Tag.
+  - Bewegung, weniger Alkohol und bei Bedarf Abnehmen runden das Bild ab.
+faq:
+- question:
+    fr: À partir de quelle valeur parle-t-on d'hypertension ?
+    en: At what reading is it high blood pressure?
+    es: ¿A partir de qué valor se habla de hipertensión?
+    pt: A partir de que valor se fala de hipertensão?
+    ar: ابتداءً من أي قيمة نتحدث عن ارتفاع ضغط الدم؟
+    zh: 血压达到多少算高血压？
+    ja: どのくらいの値から高血圧と呼ばれますか？
+    de: Ab welchem Wert spricht man von Bluthochdruck?
+  answer:
+    fr: Selon l'OMS, on parle d'hypertension quand la tension mesurée à plusieurs reprises est d'au moins 140/90 mmHg. Ton médecin peut fixer des objectifs différents selon ta situation.
+    en: According to WHO, high blood pressure is a reading of at least 140/90 mmHg on repeated measurements. Your doctor may set different targets for your situation.
+    es: Según la OMS, se habla de hipertensión cuando la tensión medida en varias ocasiones es de al menos 140/90 mmHg. Tu médico puede fijar objetivos diferentes según tu situación.
+    pt: Segundo a OMS, fala-se de hipertensão quando a tensão medida várias vezes é de pelo menos 140/90 mmHg. O teu médico pode fixar objetivos diferentes consoante a tua situação.
+    ar: وفق منظمة الصحة العالمية، نتحدث عن ارتفاع ضغط الدم حين يبلغ الضغط المقاس عدة مرات 140/90 mmHg على الأقل. وقد يحدد طبيبك أهدافاً مختلفة حسب حالتك.
+    zh: 根据世卫组织的标准，多次测量血压均不低于 140/90 mmHg 即为高血压。你的医生可能会根据你的情况设定不同的目标。
+    ja: WHOによると、複数回測定した血圧が140/90 mmHg以上の場合に高血圧とされます。状況に応じて、医師が別の目標値を設定することもあります。
+    de: Laut WHO spricht man von Bluthochdruck, wenn der wiederholt gemessene Blutdruck mindestens 140/90 mmHg beträgt. Dein Arzt kann je nach deiner Situation andere Zielwerte festlegen.
+- question:
+    fr: Ces habitudes remplacent-elles un traitement ?
+    en: Can these habits replace treatment?
+    es: ¿Estos hábitos sustituyen a un tratamiento?
+    pt: Estes hábitos substituem um tratamento?
+    ar: هل تحل هذه العادات محل العلاج؟
+    zh: 这些习惯能代替治疗吗？
+    ja: これらの習慣は治療の代わりになりますか？
+    de: Ersetzen diese Gewohnheiten eine Behandlung?
+  answer:
+    fr: Non. Elles complètent la prise en charge et peuvent parfois réduire le besoin de médicaments, mais ne modifie jamais un traitement sans l'avis de ton médecin.
+    en: No. They complement care and can sometimes reduce the need for medication, but never change a treatment without your doctor's advice.
+    es: No. Complementan el tratamiento y a veces pueden reducir la necesidad de medicamentos, pero nunca modifiques un tratamiento sin la opinión de tu médico.
+    pt: Não. Complementam o acompanhamento e podem por vezes reduzir a necessidade de medicamentos, mas nunca alteres um tratamento sem a opinião do teu médico.
+    ar: لا. إنها تكمل الرعاية الطبية وقد تقلل أحياناً الحاجة إلى الأدوية، لكن لا تغيّر أبداً علاجك دون رأي طبيبك.
+    zh: 不能。它们是治疗的补充，有时可以减少对药物的需求，但未经医生同意，切勿自行更改治疗方案。
+    ja: いいえ。治療を補うもので、薬の必要量を減らせることもありますが、医師の意見なしに治療を変えることは絶対にしないでください。
+    de: Nein. Sie ergänzen die Behandlung und können manchmal den Bedarf an Medikamenten verringern, aber ändere eine Behandlung nie ohne Rücksprache mit deinem Arzt.
+- question:
+    fr: Faut-il mesurer sa tension à la maison ?
+    en: Should I measure my blood pressure at home?
+    es: ¿Conviene medirse la tensión en casa?
+    pt: Devo medir a tensão em casa?
+    ar: هل يجب قياس الضغط في المنزل؟
+    zh: 需要在家量血压吗？
+    ja: 家庭で血圧を測るべきですか？
+    de: Sollte ich meinen Blutdruck zu Hause messen?
+  answer:
+    fr: C'est utile, surtout si ton médecin te le demande. Utilise un appareil validé au bras, assis(e) et au calme depuis 5 minutes, et note plusieurs mesures sur quelques jours.
+    en: It helps, especially if your doctor asks. Use a validated upper-arm device, seated and calm for 5 minutes, and record several readings over a few days.
+    es: Es útil, sobre todo si tu médico te lo pide. Usa un aparato validado de brazo, sentado/a y tranquilo/a desde hace 5 minutos, y anota varias mediciones durante unos días.
+    pt: É útil, sobretudo se o teu médico to pedir. Usa um aparelho validado de braço, sentado(a) e calmo(a) há 5 minutos, e regista várias medições ao longo de alguns dias.
+    ar: هذا مفيد، خاصة إذا طلب منك طبيبك ذلك. استخدم جهازاً معتمداً يوضع على الذراع، وأنت جالس وهادئ منذ 5 دقائق، وسجّل عدة قياسات على مدى بضعة أيام.
+    zh: 很有用，尤其是医生要求你这样做的时候。使用经过验证的上臂式血压计，坐着并安静休息 5 分钟后测量，几天内记录多次结果。
+    ja: 役に立ちます。とくに医師にすすめられた場合はぜひ。上腕式の認証済みの機器を使い、座って5分間安静にしてから測り、数日間にわたって複数回の値を記録しましょう。
+    de: Das ist sinnvoll, vor allem wenn dein Arzt es dir rät. Verwende ein validiertes Oberarmgerät, im Sitzen und nach 5 Minuten Ruhe, und notiere mehrere Messungen über einige Tage.
+body:
+  fr: |
+    L'hypertension artérielle est l'un des principaux facteurs de risque d'accident vasculaire cérébral, d'infarctus et de maladie rénale. Selon l'Organisation mondiale de la Santé, elle concerne **plus d'un milliard d'adultes** dans le monde, et près de la moitié l'ignorent, car elle ne donne souvent **aucun symptôme**.
+
+    La première habitude, c'est donc de **la faire mesurer**. Ensuite, cinq leviers ont fait leurs preuves.
+
+    ## 1. Adopter une alimentation de type DASH
+
+    En 1997, l'essai **DASH**, publié dans le *New England Journal of Medicine*, a comparé trois régimes pendant huit semaines chez 459 adultes. Le régime DASH, riche en **fruits, légumes, légumineuses, céréales complètes et produits laitiers peu gras**, et pauvre en graisses saturées et en sucres, a fait baisser la tension systolique d'environ **5,5 mmHg** par rapport à un régime type occidental, et bien davantage chez les personnes hypertendues.
+
+    Cet effet a été obtenu **à poids stable** : c'est la composition de l'assiette qui compte.
+
+    ## 2. Réduire le sel
+
+    En 2001, l'essai **DASH-Sodium** a montré que réduire le sel faisait baisser la tension, avec ou sans régime DASH, et que **l'association des deux** donnait les meilleurs résultats.
+
+    L'OMS recommande **moins de 5 g de sel par jour**. La plus grande partie vient des aliments transformés, des cubes de bouillon, des sauces et du pain, plutôt que de la salière. Quelques pistes :
+
+    - goûter avant de saler ;
+    - utiliser herbes, épices, citron, ail, gingembre ;
+    - réduire progressivement les cubes et assaisonnements industriels ;
+    - lire les étiquettes des plats préparés.
+
+    ## 3. Bouger régulièrement
+
+    L'activité d'endurance (marche rapide, vélo, natation) pratiquée régulièrement contribue à baisser la tension. Les recommandations générales, 150 minutes d'activité modérée par semaine, sont un bon objectif.
+
+    ## 4. Limiter l'alcool
+
+    L'alcool fait monter la tension, et plus la consommation est élevée, plus l'effet est marqué. Réduire, voire arrêter, fait partie des conseils systématiques en cas d'hypertension.
+
+    ## 5. Viser un poids de forme
+
+    En cas de surpoids, perdre quelques kilos s'accompagne en général d'une baisse de la tension. Pas besoin d'atteindre un poids « idéal » pour en tirer un bénéfice.
+
+    ## Quand consulter
+
+    Fais mesurer ta tension au moins une fois par an chez un professionnel de santé, plus souvent si tu as des antécédents familiaux, un diabète ou un surpoids. Consulte en urgence en cas de mal de tête violent, de troubles de la vision, de douleur thoracique ou de difficulté à parler.
+
+    Dans Omeo, chaque repas enregistré indique son apport en sel : tu vois tout de suite d'où vient l'essentiel de ta consommation.
+  en: |
+    High blood pressure is one of the main risk factors for stroke, heart attack and kidney disease. According to the World Health Organization, it affects **more than a billion adults** worldwide, and nearly half don't know it, because it often causes **no symptoms**.
+
+    So the first habit is to **get it measured**. After that, five levers have proven their worth.
+
+    ## 1. Adopt a DASH-style diet
+
+    In 1997, the **DASH** trial, published in the *New England Journal of Medicine*, compared three diets over eight weeks in 459 adults. The DASH diet, rich in **fruit, vegetables, legumes, whole grains and low-fat dairy**, and low in saturated fat and sugar, lowered systolic blood pressure by about **5.5 mmHg** compared with a typical Western diet, and much more in people with hypertension.
+
+    This effect was achieved **at stable weight**: what is on the plate is what matters.
+
+    ## 2. Cut down on salt
+
+    In 2001, the **DASH-Sodium** trial showed that cutting salt lowered blood pressure, with or without the DASH diet, and that **combining both** gave the best results.
+
+    WHO recommends **less than 5 g of salt a day**. Most of it comes from processed foods, stock cubes, sauces and bread rather than the salt shaker. A few ideas:
+
+    - taste before salting;
+    - use herbs, spices, lemon, garlic, ginger;
+    - gradually reduce stock cubes and industrial seasonings;
+    - read ready-meal labels.
+
+    ## 3. Move regularly
+
+    Regular endurance activity (brisk walking, cycling, swimming) helps lower blood pressure. The general guideline, 150 minutes of moderate activity a week, is a good target.
+
+    ## 4. Limit alcohol
+
+    Alcohol raises blood pressure, and the higher the intake, the stronger the effect. Cutting down, or stopping, is standard advice for hypertension.
+
+    ## 5. Aim for a healthy weight
+
+    If you are overweight, losing a few kilos usually comes with lower blood pressure. You don't need to reach an "ideal" weight to benefit.
+
+    ## When to see a doctor
+
+    Have your blood pressure checked by a health professional at least once a year, more often if you have a family history, diabetes or excess weight. Seek urgent care for a severe headache, vision problems, chest pain or difficulty speaking.
+
+    In Omeo, every logged meal shows its salt content: you can see at once where most of your intake comes from.
+  es: |
+    La hipertensión arterial es uno de los principales factores de riesgo de ictus, infarto y enfermedad renal. Según la Organización Mundial de la Salud, afecta a **más de mil millones de adultos** en el mundo, y casi la mitad no lo sabe, porque a menudo no da **ningún síntoma**.
+
+    Así que el primer hábito es **hacértela medir**. Después, cinco palancas han demostrado su eficacia.
+
+    ## 1. Adoptar una alimentación tipo DASH
+
+    En 1997, el ensayo **DASH**, publicado en el *New England Journal of Medicine*, comparó tres dietas durante ocho semanas en 459 adultos. La dieta DASH, rica en **frutas, verduras, legumbres, cereales integrales y lácteos bajos en grasa**, y pobre en grasas saturadas y azúcares, hizo bajar la tensión sistólica unos **5,5 mmHg** respecto a una dieta de tipo occidental, y mucho más en las personas hipertensas.
+
+    Este efecto se obtuvo **con el peso estable**: lo que cuenta es la composición del plato.
+
+    ## 2. Reducir la sal
+
+    En 2001, el ensayo **DASH-Sodium** mostró que reducir la sal hacía bajar la tensión, con o sin dieta DASH, y que **la combinación de ambas** daba los mejores resultados.
+
+    La OMS recomienda **menos de 5 g de sal al día**. La mayor parte viene de los alimentos procesados, las pastillas de caldo, las salsas y el pan, más que del salero. Algunas ideas:
+
+    - probar antes de salar;
+    - usar hierbas, especias, limón, ajo, jengibre;
+    - reducir progresivamente las pastillas de caldo y los condimentos industriales;
+    - leer las etiquetas de los platos preparados.
+
+    ## 3. Moverse con regularidad
+
+    La actividad de resistencia (caminata rápida, bici, natación) practicada con regularidad contribuye a bajar la tensión. Las recomendaciones generales, 150 minutos de actividad moderada por semana, son un buen objetivo.
+
+    ## 4. Limitar el alcohol
+
+    El alcohol sube la tensión, y cuanto mayor es el consumo, más marcado es el efecto. Reducirlo, o incluso dejarlo, forma parte de los consejos sistemáticos en caso de hipertensión.
+
+    ## 5. Apuntar a un peso saludable
+
+    En caso de sobrepeso, perder unos kilos suele ir acompañado de una bajada de la tensión. No hace falta alcanzar un peso «ideal» para sacar beneficio.
+
+    ## Cuándo consultar
+
+    Hazte medir la tensión al menos una vez al año por un profesional de salud, más a menudo si tienes antecedentes familiares, diabetes o sobrepeso. Acude a urgencias en caso de dolor de cabeza violento, trastornos de la visión, dolor en el pecho o dificultad para hablar.
+
+    En Omeo, cada comida registrada indica su aporte de sal: ves enseguida de dónde viene lo esencial de tu consumo.
+  pt: |
+    A hipertensão arterial é um dos principais fatores de risco de acidente vascular cerebral, enfarte e doença renal. Segundo a Organização Mundial da Saúde, afeta **mais de mil milhões de adultos** no mundo, e quase metade não o sabe, porque muitas vezes não dá **nenhum sintoma**.
+
+    O primeiro hábito é, portanto, **medi-la**. Depois, cinco alavancas deram provas.
+
+    ## 1. Adotar uma alimentação do tipo DASH
+
+    Em 1997, o ensaio **DASH**, publicado no *New England Journal of Medicine*, comparou três dietas durante oito semanas em 459 adultos. A dieta DASH, rica em **fruta, legumes, leguminosas, cereais integrais e laticínios magros**, e pobre em gorduras saturadas e açúcares, fez baixar a tensão sistólica cerca de **5,5 mmHg** em relação a uma dieta de tipo ocidental, e muito mais nas pessoas hipertensas.
+
+    Este efeito foi obtido **com o peso estável**: é a composição do prato que conta.
+
+    ## 2. Reduzir o sal
+
+    Em 2001, o ensaio **DASH-Sodium** mostrou que reduzir o sal fazia baixar a tensão, com ou sem dieta DASH, e que **a associação das duas** dava os melhores resultados.
+
+    A OMS recomenda **menos de 5 g de sal por dia**. A maior parte vem dos alimentos processados, dos cubos de caldo, dos molhos e do pão, mais do que do saleiro. Algumas pistas:
+
+    - provar antes de salgar;
+    - usar ervas, especiarias, limão, alho, gengibre;
+    - reduzir progressivamente os cubos e temperos industriais;
+    - ler os rótulos dos pratos pré-cozinhados.
+
+    ## 3. Mexer-se regularmente
+
+    A atividade de resistência (caminhada rápida, bicicleta, natação) praticada regularmente contribui para baixar a tensão. As recomendações gerais, 150 minutos de atividade moderada por semana, são um bom objetivo.
+
+    ## 4. Limitar o álcool
+
+    O álcool faz subir a tensão, e quanto maior o consumo, mais marcado é o efeito. Reduzir, ou mesmo parar, faz parte dos conselhos sistemáticos em caso de hipertensão.
+
+    ## 5. Visar um peso saudável
+
+    Em caso de excesso de peso, perder alguns quilos é geralmente acompanhado de uma descida da tensão. Não é preciso atingir um peso «ideal» para tirar benefício.
+
+    ## Quando consultar
+
+    Mede a tua tensão pelo menos uma vez por ano num profissional de saúde, mais vezes se tiveres antecedentes familiares, diabetes ou excesso de peso. Procura urgência em caso de dor de cabeça violenta, perturbações da visão, dor no peito ou dificuldade em falar.
+
+    No Omeo, cada refeição registada indica o seu teor de sal: vês logo de onde vem a maior parte do teu consumo.
+  ar: |
+    ارتفاع ضغط الدم من أبرز عوامل خطر السكتة الدماغية والنوبة القلبية وأمراض الكلى. ووفق منظمة الصحة العالمية، يصيب **أكثر من مليار بالغ** في العالم، ونحو نصفهم لا يعلمون بذلك، لأنه في الغالب **لا يسبب أي أعراض**.
+
+    العادة الأولى إذن هي **أن تقيسه**. بعد ذلك، أثبتت خمس وسائل فعاليتها.
+
+    ## 1. اعتماد نظام غذائي من نوع DASH
+
+    في عام 1997، قارنت تجربة **DASH**، المنشورة في *New England Journal of Medicine*، بين ثلاثة أنظمة غذائية لمدة ثمانية أسابيع لدى 459 بالغاً. فنظام DASH، الغني **بالفواكه والخضار والبقوليات والحبوب الكاملة ومنتجات الألبان قليلة الدسم**، والفقير بالدهون المشبعة والسكريات، خفّض الضغط الانقباضي بنحو **5.5 mmHg** مقارنة بنظام غذائي غربي نموذجي، وبقدر أكبر بكثير لدى المصابين بارتفاع الضغط.
+
+    تحقق هذا التأثير **مع ثبات الوزن**: تركيبة الطبق هي ما يهم.
+
+    ## 2. تقليل الملح
+
+    في عام 2001، أظهرت تجربة **DASH-Sodium** أن تقليل الملح يخفّض الضغط، مع نظام DASH أو بدونه، وأن **الجمع بين الاثنين** يعطي أفضل النتائج.
+
+    توصي منظمة الصحة العالمية **بأقل من 5 غ من الملح يومياً**. ويأتي معظمه من الأطعمة المصنّعة، ومكعبات المرق، والصلصات، والخبز، أكثر مما يأتي من المملحة. بعض الأفكار:
+
+    - تذوّق قبل إضافة الملح؛
+    - استخدم الأعشاب والتوابل والليمون والثوم والزنجبيل؛
+    - قلّل تدريجياً من المكعبات والتوابل الصناعية؛
+    - اقرأ ملصقات الأطباق الجاهزة.
+
+    ## 3. الحركة بانتظام
+
+    نشاط التحمّل (المشي السريع، ركوب الدراجة، السباحة) الممارَس بانتظام يساهم في خفض الضغط. والتوصيات العامة، 150 دقيقة من النشاط المعتدل أسبوعياً، هدف جيد.
+
+    ## 4. الحد من الكحول
+
+    الكحول يرفع الضغط، وكلما زاد الاستهلاك كان التأثير أوضح. والتقليل، بل التوقف، جزء من النصائح المعتادة في حال ارتفاع الضغط.
+
+    ## 5. السعي إلى وزن صحي
+
+    في حال زيادة الوزن، يترافق فقدان بضعة كيلوغرامات عادةً مع انخفاض الضغط. ولا حاجة لبلوغ وزن «مثالي» للاستفادة من ذلك.
+
+    ## متى تستشير الطبيب
+
+    قِس ضغطك مرة واحدة على الأقل سنوياً لدى مختص صحي، وأكثر من ذلك إذا كان لديك تاريخ عائلي أو سكري أو زيادة في الوزن. واطلب استشارة عاجلة في حال صداع عنيف، أو اضطرابات في الرؤية، أو ألم في الصدر، أو صعوبة في الكلام.
+
+    في Omeo، تُظهر كل وجبة مسجلة كمية الملح فيها: فترى على الفور مصدر الجزء الأكبر من استهلاكك.
+  zh: |
+    高血压是中风、心肌梗死和肾病的主要风险因素之一。根据世界卫生组织的数据，全球有**超过十亿成年人**患有高血压，其中近一半并不知情，因为它常常**没有任何症状**。
+
+    所以，第一个习惯就是**去量血压**。此外，还有五个已被证实有效的手段。
+
+    ## 1. 采用 DASH 式饮食
+
+    1997 年，发表在 *New England Journal of Medicine* 上的 **DASH** 试验在 459 名成年人中比较了三种饮食，为期八周。DASH 饮食富含**水果、蔬菜、豆类、全谷物和低脂乳制品**，饱和脂肪和糖分较少，与典型的西式饮食相比，它让收缩压下降了约 **5.5 mmHg**，在高血压人群中降幅更大。
+
+    这一效果是在**体重不变**的情况下取得的：关键在于餐盘里吃什么。
+
+    ## 2. 减少盐
+
+    2001 年，**DASH-Sodium** 试验表明，无论是否采用 DASH 饮食，减盐都能降低血压，而**两者结合**效果最好。
+
+    世卫组织建议**每天摄入少于 5 克盐**。大部分盐来自加工食品、浓汤块、酱料和面包，而不是盐瓶。一些建议：
+
+    - 先尝再加盐；
+    - 使用香草、香料、柠檬、大蒜、姜；
+    - 逐步减少浓汤块和工业调味料；
+    - 阅读预制菜的标签。
+
+    ## 3. 规律运动
+
+    规律进行耐力运动（快走、骑车、游泳）有助于降低血压。一般建议的每周 150 分钟中等强度活动，是一个不错的目标。
+
+    ## 4. 限制饮酒
+
+    酒精会使血压升高，喝得越多，影响越明显。减少甚至戒酒，是针对高血压的常规建议之一。
+
+    ## 5. 争取健康体重
+
+    如果超重，减掉几公斤通常会伴随血压下降。无需达到“理想”体重就能从中受益。
+
+    ## 什么时候就医
+
+    每年至少请医护人员给你量一次血压；如果你有家族史、糖尿病或超重，要更频繁地测量。如果出现剧烈头痛、视力障碍、胸痛或说话困难，请立即就医。
+
+    在 Omeo 中，每一餐记录都会显示它的含盐量：你一眼就能看出盐主要来自哪里。
+  ja: |
+    高血圧は、脳卒中、心筋梗塞、腎臓病の主要な危険因子のひとつです。世界保健機関によると、世界で**10億人以上の成人**が高血圧をかかえており、その半数近くは気づいていません。多くの場合、**自覚症状がまったくない**からです。
+
+    ですから最初の習慣は、**血圧を測ってもらうこと**です。そのうえで、5つの方法が効果を証明しています。
+
+    ## 1. DASH型の食事を取り入れる
+
+    1997年、*New England Journal of Medicine* に掲載された **DASH** 試験では、459人の成人を対象に8週間、3種類の食事を比較しました。**果物、野菜、豆類、全粒穀物、低脂肪乳製品**が豊富で、飽和脂肪と糖分の少ないDASH食は、典型的な欧米型の食事と比べて収縮期血圧を約**5.5 mmHg**下げ、高血圧の人ではさらに大きく下げました。
+
+    この効果は**体重が変わらないまま**得られました。大切なのはお皿の中身なのです。
+
+    ## 2. 塩分を減らす
+
+    2001年の **DASH-Sodium** 試験では、DASH食の有無にかかわらず塩分を減らすと血圧が下がり、**両方を組み合わせる**と最もよい結果が得られることが示されました。
+
+    WHOは**1日5g未満の塩分**を推奨しています。その大部分は、食卓の塩よりも、加工食品、ブイヨンキューブ、ソース、パンから来ています。いくつかのヒントです。
+
+    - 塩をかける前に味見をする
+    - ハーブ、スパイス、レモン、にんにく、しょうがを使う
+    - ブイヨンキューブや市販の調味料を少しずつ減らす
+    - 調理済み食品のラベルを読む
+
+    ## 3. 定期的に体を動かす
+
+    定期的に行う持久系の運動（早歩き、サイクリング、水泳）は、血圧を下げる助けになります。一般的な推奨である週150分の中強度の運動は、よい目標です。
+
+    ## 4. アルコールを控える
+
+    アルコールは血圧を上げ、飲む量が多いほどその影響は大きくなります。減らす、あるいはやめることは、高血圧の場合の基本的なアドバイスのひとつです。
+
+    ## 5. 健康的な体重を目指す
+
+    体重過多の場合、数キロ減らすだけで、たいてい血圧も下がります。効果を得るために「理想」体重に達する必要はありません。
+
+    ## 受診のタイミング
+
+    少なくとも年に1回は医療従事者に血圧を測ってもらいましょう。家族歴、糖尿病、体重過多がある場合は、もっと頻繁に。激しい頭痛、視覚の異常、胸の痛み、話しにくさがある場合は、すぐに救急を受診してください。
+
+    Omeo では、記録した食事ごとに塩分量が表示されます。摂取量の大部分がどこから来ているのか、すぐにわかります。
+  de: |
+    Bluthochdruck ist einer der wichtigsten Risikofaktoren für Schlaganfall, Herzinfarkt und Nierenerkrankungen. Laut der Weltgesundheitsorganisation betrifft er weltweit **mehr als eine Milliarde Erwachsene**, und fast die Hälfte weiß nichts davon, weil er oft **keine Symptome** verursacht.
+
+    Die erste Gewohnheit ist also, **ihn messen zu lassen**. Danach haben sich fünf Hebel bewährt.
+
+    ## 1. Eine Ernährung nach DASH-Art übernehmen
+
+    1997 verglich die im *New England Journal of Medicine* veröffentlichte **DASH**-Studie drei Ernährungsweisen über acht Wochen bei 459 Erwachsenen. Die DASH-Ernährung, reich an **Obst, Gemüse, Hülsenfrüchten, Vollkorn und fettarmen Milchprodukten** und arm an gesättigten Fetten und Zucker, senkte den systolischen Blutdruck um etwa **5,5 mmHg** im Vergleich zu einer typisch westlichen Ernährung, und bei Menschen mit Bluthochdruck deutlich stärker.
+
+    Dieser Effekt wurde **bei gleichbleibendem Gewicht** erzielt: Es kommt auf die Zusammensetzung des Tellers an.
+
+    ## 2. Salz reduzieren
+
+    2001 zeigte die **DASH-Sodium**-Studie, dass weniger Salz den Blutdruck senkte, mit oder ohne DASH-Ernährung, und dass **die Kombination aus beidem** die besten Ergebnisse brachte.
+
+    Die WHO empfiehlt **weniger als 5 g Salz pro Tag**. Der größte Teil stammt aus verarbeiteten Lebensmitteln, Brühwürfeln, Soßen und Brot, nicht aus dem Salzstreuer. Ein paar Ansätze:
+
+    - probieren, bevor du salzt;
+    - Kräuter, Gewürze, Zitrone, Knoblauch, Ingwer verwenden;
+    - Brühwürfel und industrielle Würzmittel schrittweise reduzieren;
+    - die Etiketten von Fertiggerichten lesen.
+
+    ## 3. Sich regelmäßig bewegen
+
+    Regelmäßig betriebene Ausdaueraktivität (zügiges Gehen, Radfahren, Schwimmen) trägt dazu bei, den Blutdruck zu senken. Die allgemeinen Empfehlungen, 150 Minuten moderate Aktivität pro Woche, sind ein gutes Ziel.
+
+    ## 4. Alkohol einschränken
+
+    Alkohol lässt den Blutdruck steigen, und je höher der Konsum, desto stärker der Effekt. Reduzieren oder ganz aufhören gehört bei Bluthochdruck zu den Standardratschlägen.
+
+    ## 5. Ein Wohlfühlgewicht anstreben
+
+    Bei Übergewicht geht der Verlust von ein paar Kilos in der Regel mit einem niedrigeren Blutdruck einher. Du musst kein „Idealgewicht“ erreichen, um davon zu profitieren.
+
+    ## Wann du zum Arzt solltest
+
+    Lass deinen Blutdruck mindestens einmal im Jahr von einer medizinischen Fachperson messen, öfter, wenn du eine familiäre Vorbelastung, Diabetes oder Übergewicht hast. Such sofort ärztliche Hilfe bei heftigen Kopfschmerzen, Sehstörungen, Brustschmerzen oder Schwierigkeiten beim Sprechen.
+
+    In Omeo zeigt jede erfasste Mahlzeit ihren Salzgehalt an: So siehst du sofort, woher der Großteil deines Konsums stammt.

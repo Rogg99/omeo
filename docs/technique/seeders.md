@@ -28,7 +28,8 @@ Ce sont les données sans lesquelles l'API ne fonctionne pas. La commande est la
 - **Idempotente** : la commande crée ce qui manque et **n'écrase jamais** une valeur existante, puisque l'admin fait foi après la première installation. Avec `--dry-run`, elle affiche ce qui serait créé.
 - **Pas d'écriture d'audit** pour la création initiale : l'acteur enregistré est `system`.
 - **Documents légaux** : publiés directement en version 1, car l'inscription l'exige. **En production, la commande échoue tant qu'un texte contient une mention entre `[crochets]`** (identité de l'éditeur, âge minimum, hébergeur…).
-- Les textes du seed n'existent qu'en français et en anglais. Les autres langues se complètent dans l'admin, avec la traduction IA à relire. L'ordre de repli est anglais, puis français.
+- Les textes du seed sont écrits dans les 8 langues du contrat (fr, en, es, pt, ar, zh, ja, de). Les noms de villes ne portent que les graphies qui diffèrent. L'ordre de repli est anglais, puis français.
+- **Langues manquantes** : quand une ligne existe déjà, la commande lui ajoute seulement les langues absentes ou vides, sans jamais remplacer un texte présent. Une base installée avant l'ajout d'une langue la reçoit ainsi au déploiement suivant. `import_content`, `import_dishes` et `seed_blog` (piliers) suivent la même règle (`apps.core.i18n.fill_missing_locales`).
 - **Premier superadmin** : `manage.py create_superadmin --email …`, une commande interactive qui demande le mot de passe et affiche le QR de la double authentification. Ce n'est jamais une fixture ni une variable d'environnement.
 - **Équipe d'administration** : `manage.py init_staff --domain my-omeo.app [--email role=adresse]` crée un compte par rôle (superadmin, content, support, finance, moderation) avec un mot de passe aléatoire et la double authentification. Les identifiants sont affichés une seule fois. La commande est idempotente : un rôle déjà tenu est ignoré.
 

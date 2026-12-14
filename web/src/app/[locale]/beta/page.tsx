@@ -29,11 +29,11 @@ export default async function BetaPage({
   params,
 }: PageProps<"/[locale]/beta">) {
   const locale = await pageLocale(params);
-  const [t, config] = await Promise.all([
+  const [t, betaOpen] = await Promise.all([
     getTranslations("web.beta"),
-    source.content.config(locale),
+    source.beta.open(),
   ]);
-  const open = config.ok && config.data.beta_signup_open === true;
+  const open = betaOpen.ok && betaOpen.data;
   const captcha =
     source.captchaRequired && env.TURNSTILE_SITE_KEY
       ? { siteKey: env.TURNSTILE_SITE_KEY, locale }

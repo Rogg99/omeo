@@ -5,6 +5,12 @@ import { useState } from "react";
 
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { useAction } from "@/hooks/use-action";
+import {
+  AI_MODEL_SETTINGS,
+  type AIModelCategory,
+  suggestionAIModel,
+  suggestionAIModelCheckedAt,
+} from "@/lib/ai-models";
 import type { components } from "@/lib/api/schema";
 
 import { updateSettings } from "./actions";
@@ -38,11 +44,16 @@ function hasNaN(v: Json | undefined): boolean {
   return false;
 }
 
-function setIn(obj: Obj, path: string[], value: Json): Obj {
+/** `undefined` retire la clé (secret laissé inchangé). */
+function setIn(obj: Obj, path: string[], value: Json | undefined): Obj {
   const [head, ...rest] = path;
   if (head === undefined) return obj;
   const child = obj[head];
-  return { ...obj, [head]: rest.length ? setIn(isObj(child) ? child : {}, rest, value) : value };
+  if (!rest.length && value === undefined) {
+    const { [head]: _removed, ...others } = obj;
+    return others;
+  }
+  return { ...obj, [head]: rest.length ? setIn(isObj(child) ? child : {}, rest, value) : (value as Json) };
 }
 
 /** Un champ, selon le type de la valeur actuelle (nombre, texte, booléen, liste de textes). */
@@ -113,6 +124,19 @@ function Leaf({
       </div>
     );
   }
+  const category = AI_MODEL_SETTINGS[key];
+  if (category) {
+    return (
+      <ModelPicker
+        id={id}
+        label={label ?? key}
+        category={category}
+        value={String(value ?? "")}
+        onChange={onChange}
+        disabled={disabled}
+      />
+    );
+  }
   return (
     <div className="f">
       <label htmlFor={id}>{label}</label>
@@ -131,6 +155,117 @@ function Leaf({
   );
 }
 
+const CUSTOM = "__custom__";
+const usd = (n: number) => `${n.toFixed(2)} $`;
+
+/** Choix d'un modèle IA parmi les suggestions de sa catégorie, ou saisie libre d'un identifiant OpenRouter. */
+function ModelPicker({
+  id,
+  label,
+  category,
+  value,
+  onChange,
+  disabled,
+}: {
+  id: string;
+  label: string;
+  category: AIModelCategory;
+  value: string;
+  onChange: (v: Json) => void;
+  disabled: boolean;
+}) {
+  const t = useTranslations("admin.settings");
+  const options = suggestionAIModel[category];
+  const known = options.find((m) => m.id === value);
+  const [custom, setCustom] = useState(value !== "" && !known);
+
+  return (
+    <div className="f">
+      <label htmlFor={id}>{label}</label>
+      <select
+        id={id}
+        disabled={disabled}
+        value={custom ? CUSTOM : value}
+        onChange={(e) => {
+          const v = e.target.value;
+          setCustom(v === CUSTOM);
+          if (v !== CUSTOM) onChange(v);
+        }}
+      >
+        <option value="">{t("model_default")}</option>
+        {options.map((m, i) => (
+          <option key={m.id} value={m.id}>
+            {`${m.label} · ${usd(m.inputUsdPerM)} / ${usd(m.outputUsdPerM)}${i === 0 ? ` · ${t("model_recommended")}` : ""}`}
+          </option>
+        ))}
+        <option value={CUSTOM}>{t("model_custom")}</option>
+      </select>
+      {custom ? (
+        <input
+          aria-label={t("model_custom_id")}
+          placeholder="fournisseur/modele"
+          disabled={disabled}
+          value={value}
+          onChange={(e) => onChange(e.target.value.trim())}
+        />
+      ) : null}
+      <span className="hint">
+        {known ? `${known.note} ` : ""}
+        {t("model_price_hint", { date: suggestionAIModelCheckedAt })}
+      </span>
+    </div>
+  );
+}
+
+/** Secrets (clés d'API) : jamais relus. Champ vide = inchangé, null = effacé à l'enregistrement. */
+const SECRETS = ["unsplash_access_key"] as const;
+
+function SecretField({
+  id,
+  label,
+  isSet,
+  hint,
+  draft,
+  onChange,
+  disabled,
+}: {
+  id: string;
+  label: string;
+  isSet: boolean;
+  hint: string | null;
+  draft: Json | undefined;
+  onChange: (v: Json | undefined) => void;
+  disabled: boolean;
+}) {
+  const t = useTranslations("admin.settings");
+  const cleared = draft === null;
+  const status = cleared ? t("secret_will_clear") : isSet ? t("secret_set", { hint: hint ?? "" }) : t("secret_unset");
+  return (
+    <div className="f">
+      <label htmlFor={id}>{label}</label>
+      <div className="row">
+        <input
+          id={id}
+          className="grow"
+          type="password"
+          autoComplete="off"
+          spellCheck={false}
+          placeholder={isSet ? t("secret_replace") : t("secret_enter")}
+          disabled={disabled}
+          value={typeof draft === "string" ? draft : ""}
+          onChange={(e) => onChange(e.target.value.trim() || undefined)}
+        />
+        {isSet && !disabled ? (
+          <button type="button" className="btn ghost" onClick={() => onChange(cleared ? undefined : null)}>
+            {cleared ? t("secret_keep") : t("secret_clear")}
+          </button>
+        ) : null}
+      </div>
+      <span className="hint">{status}</span>
+    </div>
+  );
+}
+
 function Fields({
   path,
   value,
@@ -139,7 +274,7 @@ function Fields({
 }: {
   path: string[];
   value: Obj;
-  onChange: (path: string[], v: Json) => void;
+  onChange: (path: string[], v: Json | undefined) => void;
   disabled: boolean;
 }) {
   const t = useTranslations("admin.settings");
@@ -147,6 +282,24 @@ function Fields({
     <>
       {Object.entries(value).map(([k, v]) => {
         const p = [...path, k];
+        const secret = SECRETS.find((name) => k === name || k === `${name}_hint`);
+        if (secret) return null;
+        const secretOf = SECRETS.find((name) => k === `${name}_set`);
+        if (secretOf) {
+          const sp = [...path, secretOf];
+          return (
+            <SecretField
+              key={k}
+              id={`s-${sp.join("-")}`}
+              label={t.has(`f.${sp.join("__")}`) ? t(`f.${sp.join("__")}`) : secretOf}
+              isSet={v === true}
+              hint={typeof value[`${secretOf}_hint`] === "string" ? String(value[`${secretOf}_hint`]) : null}
+              draft={value[secretOf]}
+              onChange={(nv) => onChange(sp, nv)}
+              disabled={disabled}
+            />
+          );
+        }
         if (isObj(v)) {
           const msg = `f.${p.join("__")}`;
           return (

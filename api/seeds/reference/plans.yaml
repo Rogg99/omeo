@@ -4,23 +4,25 @@
 # Vide = pas de paiement web pour ce forfait (bouton masqué sur le site). Modifiable ensuite dans l'admin ;
 # seed_reference ne remplit que les valeurs encore vides, il n'écrase jamais une valeur saisie.
 - code: trial
-  name: { fr: Essai, en: Trial }
+  name: { fr: Essai, en: Trial, es: Prueba, pt: Teste, ar: تجربة, zh: 试用, ja: 無料体験, de: Testphase }
   price_cents: 0
   interval: none
 - code: free
-  name: { fr: Free, en: Free }
+  name: { fr: Free, en: Free, es: Free, pt: Free, ar: Free, zh: Free, ja: Free, de: Free }
   price_cents: 0
   interval: none
 - code: plus_monthly
-  name: { fr: Omeo Plus mensuel, en: Omeo Plus monthly }
+  name: { fr: Omeo Plus mensuel, en: Omeo Plus monthly, es: Omeo Plus mensual, pt: Omeo Plus mensal, ar: Omeo Plus الشهري, zh: Omeo Plus 月度, ja: Omeo Plus 月額, de: Omeo Plus monatlich }
   price_cents: 449
   interval: month
+  is_public: true
   store_product_ids: { google: omeo_plus_monthly, apple: app.omeo.plus.monthly }
   web_product_ids: { chariow: "", stripe: "" }
 - code: plus_annual
-  name: { fr: Omeo Plus annuel, en: Omeo Plus annual }
+  name: { fr: Omeo Plus annuel, en: Omeo Plus annual, es: Omeo Plus anual, pt: Omeo Plus anual, ar: Omeo Plus السنوي, zh: Omeo Plus 年度, ja: Omeo Plus 年額, de: Omeo Plus jährlich }
   price_cents: 4699
   interval: year
+  is_public: true
   is_featured: true
   store_product_ids: { google: omeo_plus_annual, apple: app.omeo.plus.annual }
   web_product_ids: { chariow: "", stripe: "" }

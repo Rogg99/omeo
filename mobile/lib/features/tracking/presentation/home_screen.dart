@@ -6,6 +6,8 @@ import 'package:omeo/core/l10n/gen/app_localizations.dart';
 import 'package:omeo/core/theme/tokens.g.dart';
 import 'package:omeo/core/widgets/widgets.dart';
 import 'package:omeo/features/auth/presentation/consent_screens.dart';
+import 'package:omeo/features/blog/application/blog_controller.dart';
+import 'package:omeo/features/blog/presentation/blog_widgets.dart';
 import 'package:omeo/features/tracking/application/home_controller.dart';
 import 'package:omeo/features/tracking/presentation/home_sections.dart';
 import 'package:omeo_api/omeo_api.dart';
@@ -21,6 +23,8 @@ typedef HomeNavigation = ({
   VoidCallback? openProgram,
   ValueChanged<ChallengeToday>? openChallenge,
   VoidCallback? openRewards,
+  ValueChanged<BlogArticleSummary>? openArticle,
+  VoidCallback? openBlog,
 });
 
 /// Accueil : une information clé en haut (calories restantes), puis les
@@ -66,7 +70,10 @@ class HomeScreen extends ConsumerWidget {
     };
 
     return RefreshIndicator(
-      onRefresh: () => ref.refresh(homeProvider.future),
+      onRefresh: () {
+        ref.invalidate(homeBlogProvider);
+        return ref.refresh(homeProvider.future);
+      },
       child: CustomScrollView(
         slivers: [
           SliverSafeArea(
@@ -232,6 +239,11 @@ class _HomeContent extends StatelessWidget {
           ShortcutsGrid(
             shortcuts: home.shortcuts,
             onTap: navigation.openShortcut,
+          ),
+        if (navigation.openArticle != null && navigation.openBlog != null)
+          BlogCarousel(
+            onArticle: navigation.openArticle!,
+            onSeeAll: navigation.openBlog!,
           ),
       ],
     );

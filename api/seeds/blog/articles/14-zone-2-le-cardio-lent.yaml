@@ -1,0 +1,509 @@
+pillar: cardio
+author_name: Omeo
+sources:
+- seiler-2010
+- who-pa-2020
+slug:
+  fr: zone-2-cardio-lent-endurance
+  en: zone-2-training-slow-cardio
+  es: zona-2-cardio-lento-resistencia
+  pt: zona-2-cardio-lento-resistencia
+  ar: zone-2-training-slow-cardio
+  zh: zone-2-training-slow-cardio
+  ja: zone-2-training-slow-cardio
+  de: zone-2-training-langsames-cardio-ausdauer
+title:
+  fr: 'Zone 2 : pourquoi le cardio lent change tout'
+  en: 'Zone 2: why slow cardio changes everything'
+  es: 'Zona 2: por qué el cardio lento lo cambia todo'
+  pt: 'Zona 2: porque é que o cardio lento muda tudo'
+  ar: 'المنطقة 2: لماذا يغيّر التمرين الهوائي البطيء كل شيء'
+  zh: 2 区训练：为什么慢有氧能改变一切
+  ja: ゾーン2：ゆっくりした有酸素運動がすべてを変える理由
+  de: 'Zone 2: Warum langsames Cardio alles verändert'
+excerpt:
+  fr: Courir moins vite pour progresser plus ? C'est le principe de la zone 2, une intensité modérée que les athlètes d'endurance pratiquent l'essentiel du temps. Explications et mode d'emploi.
+  en: Run slower to improve faster? That is the idea behind zone 2, a moderate intensity endurance athletes use most of the time. How it works and how to start.
+  es: ¿Correr más despacio para progresar más? Es el principio de la zona 2, una intensidad moderada que los atletas de resistencia practican la mayor parte del tiempo. Explicaciones e instrucciones de uso.
+  pt: Correr mais devagar para progredir mais? É o princípio da zona 2, uma intensidade moderada que os atletas de resistência praticam a maior parte do tempo. Explicações e modo de usar.
+  ar: أن تجري أبطأ لتتقدم أكثر؟ هذا هو مبدأ المنطقة 2، وهي شدة معتدلة يمارسها رياضيو التحمّل معظم الوقت. شرح وطريقة استخدام.
+  zh: 跑得更慢，进步更多？这就是 2 区训练的原理——一种耐力运动员大部分时间都在练习的中等强度。原理解释和操作指南。
+  ja: ゆっくり走ったほうが早く上達する？それがゾーン2の考え方です。持久系アスリートがトレーニングの大部分で使う中程度の強度について、しくみと始め方を紹介します。
+  de: Langsamer laufen, um mehr Fortschritte zu machen? Das ist das Prinzip der Zone 2, einer moderaten Intensität, in der Ausdauerathleten den Großteil ihrer Zeit trainieren. Erklärungen und Anleitung.
+seo_title:
+  fr: 'Zone 2 : définition, bienfaits et comment s''entraîner'
+  en: 'Zone 2 training: what it is and how to do it'
+  es: 'Zona 2: definición, beneficios y cómo entrenar'
+  pt: 'Zona 2: definição, benefícios e como treinar'
+  ar: 'المنطقة 2: التعريف والفوائد وكيفية التدرب'
+  zh: 2 区训练：定义、好处与训练方法
+  ja: ゾーン2：定義、効果、トレーニング方法
+  de: 'Zone 2: Definition, Vorteile und wie man trainiert'
+seo_description:
+  fr: La zone 2 est une intensité d'endurance modérée où l'on peut encore parler. Comment la trouver sans matériel, ses bienfaits et combien de temps y passer chaque semaine.
+  en: Zone 2 is a moderate endurance intensity at which you can still talk. How to find it without gear, its benefits and how much time to spend there each week.
+  es: La zona 2 es una intensidad de resistencia moderada en la que todavía puedes hablar. Cómo encontrarla sin material, sus beneficios y cuánto tiempo dedicarle cada semana.
+  pt: A zona 2 é uma intensidade de resistência moderada em que ainda se consegue falar. Como encontrá-la sem material, os seus benefícios e quanto tempo passar nela por semana.
+  ar: المنطقة 2 شدة تحمّل معتدلة يمكنك فيها الكلام. كيف تجدها دون معدات، وما فوائدها، وكم من الوقت تقضي فيها أسبوعياً.
+  zh: 2 区是一种还能说话的中等耐力强度。如何不借助设备找到它，它的好处，以及每周应该练多长时间。
+  ja: ゾーン2は、まだ会話ができる中程度の持久運動の強度です。器具なしで見つける方法、その効果、そして毎週どのくらいの時間を費やせばよいかを解説します。
+  de: Zone 2 ist eine moderate Ausdauerintensität, bei der man noch sprechen kann. Wie du sie ohne Ausrüstung findest, ihre Vorteile und wie viel Zeit du pro Woche darin verbringen solltest.
+keyword:
+  fr: zone 2 cardio
+  en: zone 2 training
+  es: zona 2 cardio
+  pt: zona 2 cardio
+  ar: تمارين المنطقة 2
+  zh: 2 区有氧
+  ja: ゾーン2 有酸素運動
+  de: Zone 2 Training
+cover_alt:
+  fr: Coureuse à allure tranquille sur un chemin au lever du soleil
+  en: Runner jogging at an easy pace on a path at sunrise
+  es: Corredora a ritmo tranquilo por un camino al amanecer
+  pt: Corredora a ritmo tranquilo num caminho ao nascer do sol
+  ar: عدّاءة تجري بوتيرة هادئة على درب عند شروق الشمس
+  zh: 日出时分，一位女性在小路上悠闲地慢跑
+  ja: 日の出の小道を、ゆったりしたペースで走る女性ランナー
+  de: Läuferin in gemächlichem Tempo auf einem Weg bei Sonnenaufgang
+key_points:
+  fr:
+  - La zone 2 est une intensité où tu peux encore tenir une conversation.
+  - Les athlètes d'endurance passent environ 80 % de leur entraînement à basse intensité.
+  - 'Pour la santé, l''OMS recommande 150 à 300 minutes d''activité modérée par semaine : la zone 2 en fait partie.'
+  - Le test de la parole suffit pour la trouver, sans montre ni capteur.
+  en:
+  - Zone 2 is an intensity at which you can still hold a conversation.
+  - Endurance athletes spend about 80% of their training at low intensity.
+  - 'For health, WHO recommends 150 to 300 minutes of moderate activity per week: zone 2 counts.'
+  - The talk test is enough to find it, no watch or sensor needed.
+  es:
+  - La zona 2 es una intensidad en la que todavía puedes mantener una conversación.
+  - Los atletas de resistencia pasan alrededor del 80 % de su entrenamiento a baja intensidad.
+  - 'Para la salud, la OMS recomienda de 150 a 300 minutos de actividad moderada por semana: la zona 2 forma parte de ella.'
+  - La prueba del habla basta para encontrarla, sin reloj ni sensor.
+  pt:
+  - A zona 2 é uma intensidade em que ainda consegues manter uma conversa.
+  - Os atletas de resistência passam cerca de 80 % do treino em baixa intensidade.
+  - 'Para a saúde, a OMS recomenda 150 a 300 minutos de atividade moderada por semana: a zona 2 faz parte disso.'
+  - O teste da fala basta para a encontrar, sem relógio nem sensor.
+  ar:
+  - المنطقة 2 شدة يمكنك فيها مواصلة الحديث.
+  - يقضي رياضيو التحمّل نحو 80 % من تدريبهم بشدة منخفضة.
+  - 'من أجل الصحة، توصي منظمة الصحة العالمية بـ 150 إلى 300 دقيقة من النشاط المعتدل أسبوعياً: والمنطقة 2 جزء منه.'
+  - اختبار الكلام يكفي لإيجادها، دون ساعة أو جهاز استشعار.
+  zh:
+  - 2 区是一种你仍然能够正常交谈的强度。
+  - 耐力运动员大约 80% 的训练都是低强度的。
+  - 为了健康，世卫组织建议每周进行 150 至 300 分钟中等强度活动：2 区就属于其中。
+  - 用说话测试就足以找到它，无需手表或传感器。
+  ja:
+  - ゾーン2は、まだ会話を続けられる強度です。
+  - 持久系アスリートは、トレーニングの約80%を低強度で行っています。
+  - 健康のために、WHOは週150〜300分の中強度の運動を推奨しています。ゾーン2はそこに含まれます。
+  - 時計もセンサーもなしで、トークテストだけで見つけられます。
+  de:
+  - Zone 2 ist eine Intensität, bei der du dich noch unterhalten kannst.
+  - Ausdauerathleten verbringen etwa 80 % ihres Trainings mit niedriger Intensität.
+  - 'Für die Gesundheit empfiehlt die WHO 150 bis 300 Minuten moderate Aktivität pro Woche: Zone 2 gehört dazu.'
+  - Der Sprechtest reicht, um sie zu finden, ohne Uhr oder Sensor.
+faq:
+- question:
+    fr: La zone 2 fait-elle maigrir ?
+    en: Does zone 2 help with weight loss?
+    es: ¿La zona 2 hace adelgazar?
+    pt: A zona 2 faz emagrecer?
+    ar: هل تُنقص المنطقة 2 الوزن؟
+    zh: 2 区训练能减肥吗？
+    ja: ゾーン2で痩せますか？
+    de: Nimmt man mit Zone 2 ab?
+  answer:
+    fr: Elle dépense de l'énergie et se tient longtemps, ce qui aide. Mais la perte de poids dépend surtout du bilan entre ce que tu manges et ce que tu dépenses sur la semaine.
+    en: It burns energy and can be sustained for a long time, which helps. But weight loss mostly depends on the balance between what you eat and what you burn over the week.
+    es: Gasta energía y se mantiene mucho tiempo, lo que ayuda. Pero la pérdida de peso depende sobre todo del balance entre lo que comes y lo que gastas a lo largo de la semana.
+    pt: Gasta energia e mantém-se durante muito tempo, o que ajuda. Mas a perda de peso depende sobretudo do balanço entre o que comes e o que gastas ao longo da semana.
+    ar: إنها تستهلك الطاقة ويمكن الاستمرار فيها طويلاً، وهذا يساعد. لكن فقدان الوزن يعتمد أساساً على الميزان بين ما تأكله وما تستهلكه على مدى الأسبوع.
+    zh: 它消耗能量且能持续很久，这有帮助。但减重主要取决于你一周内吃进去和消耗掉的热量之间的平衡。
+    ja: エネルギーを消費し、長く続けられるので、助けにはなります。でも体重が減るかどうかは、主に1週間で食べた量と消費した量の収支で決まります。
+    de: Sie verbraucht Energie und lässt sich lange durchhalten, was hilft. Der Gewichtsverlust hängt aber vor allem von der Bilanz zwischen dem ab, was du über die Woche isst und verbrauchst.
+- question:
+    fr: Faut-il une montre cardio ?
+    en: Do I need a heart rate monitor?
+    es: ¿Hace falta un pulsómetro?
+    pt: É preciso um relógio com cardiofrequencímetro?
+    ar: هل أحتاج إلى ساعة لقياس النبض؟
+    zh: 需要心率表吗？
+    ja: 心拍計付きの時計は必要ですか？
+    de: Braucht man eine Pulsuhr?
+  answer:
+    fr: Non. Le test de la parole est fiable et gratuit. Une montre peut aider à rester régulier, sans être indispensable.
+    en: No. The talk test is reliable and free. A watch can help you stay consistent, but it is not essential.
+    es: No. La prueba del habla es fiable y gratuita. Un reloj puede ayudar a ser constante, sin ser indispensable.
+    pt: Não. O teste da fala é fiável e gratuito. Um relógio pode ajudar a manter a regularidade, sem ser indispensável.
+    ar: لا. اختبار الكلام موثوق ومجاني. وقد تساعدك الساعة على الانتظام، دون أن تكون ضرورية.
+    zh: 不需要。说话测试可靠又免费。手表能帮你保持规律，但并非必需。
+    ja: いいえ。トークテストは信頼でき、お金もかかりません。時計は継続の助けにはなりますが、必須ではありません。
+    de: Nein. Der Sprechtest ist zuverlässig und kostenlos. Eine Uhr kann helfen, regelmäßig zu bleiben, ist aber nicht unverzichtbar.
+- question:
+    fr: Quels sports pour la zone 2 ?
+    en: Which sports work for zone 2?
+    es: ¿Qué deportes para la zona 2?
+    pt: Que desportos para a zona 2?
+    ar: ما الرياضات المناسبة للمنطقة 2؟
+    zh: 哪些运动适合 2 区训练？
+    ja: ゾーン2に向いているスポーツは？
+    de: Welche Sportarten eignen sich für Zone 2?
+  answer:
+    fr: Marche rapide, vélo, natation, rameur, footing lent, danse... Toute activité d'endurance dont tu peux contrôler l'allure.
+    en: Brisk walking, cycling, swimming, rowing, easy jogging, dancing... Any endurance activity where you control the pace.
+    es: Caminata rápida, bici, natación, remo, trote lento, baile... Cualquier actividad de resistencia en la que puedas controlar el ritmo.
+    pt: Caminhada rápida, bicicleta, natação, remo, corrida lenta, dança... Qualquer atividade de resistência cujo ritmo consigas controlar.
+    ar: المشي السريع، وركوب الدراجة، والسباحة، وآلة التجديف، والجري البطيء، والرقص... أي نشاط تحمّل يمكنك التحكم في وتيرته.
+    zh: 快走、骑车、游泳、划船机、慢跑、跳舞……任何你能控制节奏的耐力活动都可以。
+    ja: 早歩き、サイクリング、水泳、ローイングマシン、ゆっくりしたジョギング、ダンス…。ペースをコントロールできる持久系の運動なら何でも大丈夫です。
+    de: Zügiges Gehen, Radfahren, Schwimmen, Rudergerät, langsames Joggen, Tanzen... Jede Ausdaueraktivität, deren Tempo du steuern kannst.
+body:
+  fr: |
+    Sur les réseaux, la « zone 2 » est partout. Derrière le mot à la mode, il y a une idée ancienne et solide : pour bâtir l'endurance, il faut surtout de l'effort **modéré, long et régulier**.
+
+    ## Qu'est-ce que la zone 2 ?
+
+    On découpe souvent l'effort en cinq zones d'intensité, de la plus facile (zone 1) à l'effort maximal (zone 5). La zone 2 correspond à un effort **modéré** : tu respires plus fort, tu transpires, mais tu peux encore **parler en phrases complètes**.
+
+    C'est l'allure que tu pourrais tenir longtemps sans te mettre dans le rouge.
+
+    ## Ce que font les athlètes d'endurance
+
+    En 2010, le physiologiste Stephen Seiler a analysé la manière dont s'entraînent les meilleurs athlètes d'endurance (ski de fond, course, aviron, cyclisme). Leur point commun : environ **80 % de leurs séances à basse intensité** et 20 % seulement à haute intensité. Ce modèle « polarisé » leur permet d'accumuler beaucoup de volume sans s'épuiser.
+
+    Pour toi, la leçon est simple : **pas besoin de finir chaque séance à bout de souffle** pour progresser.
+
+    ## Pourquoi c'est bon pour la santé
+
+    Les lignes directrices de l'Organisation mondiale de la Santé (2020) recommandent aux adultes **150 à 300 minutes d'activité d'intensité modérée par semaine**, ou 75 à 150 minutes d'activité intense. La zone 2 coche la case « modérée ».
+
+    Ses atouts :
+
+    - **Accessible** : elle convient aux débutants comme aux sportifs confirmés.
+    - **Peu traumatisante** : le risque de blessure et de surmenage est plus faible qu'à haute intensité.
+    - **Durable** : on récupère vite, on peut donc en faire souvent.
+
+    ## Comment trouver ta zone 2 sans matériel
+
+    Le plus simple est le **test de la parole** :
+
+    1. Pendant l'effort, essaie de dire une phrase complète.
+    2. Si tu peux chanter, accélère un peu.
+    3. Si tu ne peux dire que quelques mots, ralentis.
+    4. Si tu parles, mais en reprenant ton souffle entre les phrases, tu y es.
+
+    Avec une montre, la zone 2 se situe en général autour de 60 à 70 % de la fréquence cardiaque maximale, mais les formules d'estimation sont imprécises : ton ressenti reste la meilleure boussole.
+
+    ## Combien de temps y passer
+
+    - **Débutant** : 3 séances de 20 à 30 minutes par semaine, en marche rapide ou à vélo.
+    - **Intermédiaire** : 3 à 4 séances de 40 à 60 minutes.
+    - Ajoute **une séance plus intense** par semaine quand la base est installée.
+
+    La régularité compte plus que la durée d'une séance isolée. Dans Omeo, tes séances sont enregistrées au fil de la semaine : tu vois d'un coup d'œil si tu tiens le rythme.
+  en: |
+    On social media, "zone 2" is everywhere. Behind the buzzword lies an old and solid idea: to build endurance, you mostly need **moderate, long and regular** effort.
+
+    ## What is zone 2?
+
+    Effort is often split into five intensity zones, from easiest (zone 1) to all-out (zone 5). Zone 2 is a **moderate** effort: you breathe harder and sweat, but you can still **speak in full sentences**.
+
+    It is the pace you could hold for a long time without going into the red.
+
+    ## What endurance athletes do
+
+    In 2010, physiologist Stephen Seiler analysed how top endurance athletes train (cross-country skiing, running, rowing, cycling). Their common trait: about **80% of sessions at low intensity** and only 20% at high intensity. This "polarised" model lets them build a lot of volume without burning out.
+
+    The lesson for you is simple: **you don't need to finish every session out of breath** to improve.
+
+    ## Why it is good for your health
+
+    The World Health Organization 2020 guidelines recommend that adults get **150 to 300 minutes of moderate-intensity activity per week**, or 75 to 150 minutes of vigorous activity. Zone 2 ticks the "moderate" box.
+
+    Its strengths:
+
+    - **Accessible**: it suits beginners and seasoned athletes alike.
+    - **Gentle**: the risk of injury and overtraining is lower than at high intensity.
+    - **Sustainable**: recovery is quick, so you can do it often.
+
+    ## How to find your zone 2 without gear
+
+    The easiest method is the **talk test**:
+
+    1. During the effort, try to say a full sentence.
+    2. If you can sing, speed up a little.
+    3. If you can only say a few words, slow down.
+    4. If you can talk but need a breath between sentences, you are there.
+
+    With a watch, zone 2 is usually around 60 to 70% of maximum heart rate, but estimation formulas are imprecise: how you feel remains the best compass.
+
+    ## How much time to spend there
+
+    - **Beginner**: 3 sessions of 20 to 30 minutes a week, brisk walking or cycling.
+    - **Intermediate**: 3 to 4 sessions of 40 to 60 minutes.
+    - Add **one harder session** a week once the base is in place.
+
+    Consistency matters more than the length of any single session. In Omeo, your workouts are logged throughout the week, so you can see at a glance whether you are keeping up.
+  es: |
+    En las redes, la «zona 2» está por todas partes. Detrás de la palabra de moda hay una idea antigua y sólida: para construir la resistencia, hace falta sobre todo un esfuerzo **moderado, largo y regular**.
+
+    ## ¿Qué es la zona 2?
+
+    El esfuerzo se suele dividir en cinco zonas de intensidad, desde la más fácil (zona 1) hasta el esfuerzo máximo (zona 5). La zona 2 corresponde a un esfuerzo **moderado**: respiras más fuerte, sudas, pero todavía puedes **hablar con frases completas**.
+
+    Es el ritmo que podrías mantener mucho tiempo sin ponerte en números rojos.
+
+    ## Lo que hacen los atletas de resistencia
+
+    En 2010, el fisiólogo Stephen Seiler analizó cómo entrenan los mejores atletas de resistencia (esquí de fondo, carrera, remo, ciclismo). Su punto en común: alrededor del **80 % de sus sesiones a baja intensidad** y solo el 20 % a alta intensidad. Este modelo «polarizado» les permite acumular mucho volumen sin agotarse.
+
+    Para ti, la lección es sencilla: **no hace falta acabar cada sesión sin aliento** para progresar.
+
+    ## Por qué es buena para la salud
+
+    Las directrices de la Organización Mundial de la Salud (2020) recomiendan a los adultos **de 150 a 300 minutos de actividad de intensidad moderada por semana**, o de 75 a 150 minutos de actividad intensa. La zona 2 cumple la casilla de «moderada».
+
+    Sus ventajas:
+
+    - **Accesible**: sirve tanto a principiantes como a deportistas experimentados.
+    - **Poco traumática**: el riesgo de lesión y de sobreentrenamiento es menor que a alta intensidad.
+    - **Sostenible**: te recuperas rápido, así que puedes hacerla a menudo.
+
+    ## Cómo encontrar tu zona 2 sin material
+
+    Lo más sencillo es la **prueba del habla**:
+
+    1. Durante el esfuerzo, intenta decir una frase completa.
+    2. Si puedes cantar, acelera un poco.
+    3. Si solo puedes decir unas pocas palabras, frena.
+    4. Si hablas, pero recuperando el aliento entre frases, estás en ella.
+
+    Con un reloj, la zona 2 suele situarse en torno al 60 a 70 % de la frecuencia cardíaca máxima, pero las fórmulas de estimación son imprecisas: tus sensaciones siguen siendo la mejor brújula.
+
+    ## Cuánto tiempo dedicarle
+
+    - **Principiante**: 3 sesiones de 20 a 30 minutos por semana, caminando rápido o en bici.
+    - **Intermedio**: de 3 a 4 sesiones de 40 a 60 minutos.
+    - Añade **una sesión más intensa** por semana cuando la base esté asentada.
+
+    La regularidad cuenta más que la duración de una sesión aislada. En Omeo, tus sesiones se registran a lo largo de la semana: ves de un vistazo si mantienes el ritmo.
+  pt: |
+    Nas redes sociais, a «zona 2» está em todo o lado. Por trás da palavra da moda, há uma ideia antiga e sólida: para construir resistência, é preciso sobretudo esforço **moderado, longo e regular**.
+
+    ## O que é a zona 2?
+
+    Divide-se muitas vezes o esforço em cinco zonas de intensidade, da mais fácil (zona 1) ao esforço máximo (zona 5). A zona 2 corresponde a um esforço **moderado**: respiras com mais força, transpiras, mas ainda consegues **falar em frases completas**.
+
+    É o ritmo que conseguirias manter durante muito tempo sem entrar no vermelho.
+
+    ## O que fazem os atletas de resistência
+
+    Em 2010, o fisiologista Stephen Seiler analisou a forma como treinam os melhores atletas de resistência (esqui de fundo, corrida, remo, ciclismo). O ponto em comum: cerca de **80 % das sessões em baixa intensidade** e apenas 20 % em alta intensidade. Este modelo «polarizado» permite-lhes acumular muito volume sem se esgotarem.
+
+    Para ti, a lição é simples: **não precisas de acabar cada sessão sem fôlego** para progredir.
+
+    ## Porque é que faz bem à saúde
+
+    As diretrizes da Organização Mundial da Saúde (2020) recomendam aos adultos **150 a 300 minutos de atividade de intensidade moderada por semana**, ou 75 a 150 minutos de atividade intensa. A zona 2 preenche a categoria «moderada».
+
+    Os seus trunfos:
+
+    - **Acessível**: convém tanto a iniciantes como a desportistas experientes.
+    - **Pouco traumática**: o risco de lesão e de sobretreino é menor do que em alta intensidade.
+    - **Sustentável**: recupera-se depressa, por isso pode fazer-se muitas vezes.
+
+    ## Como encontrar a tua zona 2 sem material
+
+    O mais simples é o **teste da fala**:
+
+    1. Durante o esforço, tenta dizer uma frase completa.
+    2. Se consegues cantar, acelera um pouco.
+    3. Se só consegues dizer algumas palavras, abranda.
+    4. Se falas, mas a recuperar o fôlego entre as frases, estás lá.
+
+    Com um relógio, a zona 2 situa-se em geral por volta de 60 a 70 % da frequência cardíaca máxima, mas as fórmulas de estimativa são imprecisas: o que sentes continua a ser a melhor bússola.
+
+    ## Quanto tempo passar nela
+
+    - **Iniciante**: 3 sessões de 20 a 30 minutos por semana, em caminhada rápida ou de bicicleta.
+    - **Intermédio**: 3 a 4 sessões de 40 a 60 minutos.
+    - Acrescenta **uma sessão mais intensa** por semana quando a base estiver instalada.
+
+    A regularidade conta mais do que a duração de uma sessão isolada. No Omeo, as tuas sessões são registadas ao longo da semana: vês num relance se estás a manter o ritmo.
+  ar: |
+    على مواقع التواصل، «المنطقة 2» في كل مكان. وخلف هذه الكلمة الرائجة فكرة قديمة ومتينة: لبناء التحمّل، تحتاج أساساً إلى مجهود **معتدل وطويل ومنتظم**.
+
+    ## ما هي المنطقة 2؟
+
+    كثيراً ما يُقسَّم المجهود إلى خمس مناطق شدة، من الأسهل (المنطقة 1) إلى المجهود الأقصى (المنطقة 5). وتوافق المنطقة 2 مجهوداً **معتدلاً**: تتنفس بقوة أكبر، وتتعرق، لكنك لا تزال قادراً على **الكلام بجمل كاملة**.
+
+    إنها الوتيرة التي يمكنك الاستمرار عليها طويلاً دون أن تُنهك نفسك.
+
+    ## ما يفعله رياضيو التحمّل
+
+    في عام 2010، حلل عالم وظائف الأعضاء ستيفن سيلر طريقة تدرب أفضل رياضيي التحمّل (التزلج الريفي، والجري، والتجديف، وركوب الدراجات). والقاسم المشترك بينهم: نحو **80 % من حصصهم بشدة منخفضة** و20 % فقط بشدة عالية. ويسمح لهم هذا النموذج «المستقطب» بتجميع حجم كبير من التدريب دون استنزاف.
+
+    بالنسبة لك، الدرس بسيط: **لا حاجة لإنهاء كل حصة وأنت تلهث** لكي تتقدم.
+
+    ## لماذا هي مفيدة للصحة
+
+    توصي الإرشادات التوجيهية لمنظمة الصحة العالمية (2020) البالغين بـ **150 إلى 300 دقيقة من النشاط المعتدل الشدة أسبوعياً**، أو 75 إلى 150 دقيقة من النشاط الشديد. والمنطقة 2 تحقق خانة «المعتدل».
+
+    مزاياها:
+
+    - **في المتناول**: تناسب المبتدئين والرياضيين المتمرسين على حد سواء.
+    - **قليلة الإجهاد**: خطر الإصابة والإرهاق أقل منه في الشدة العالية.
+    - **مستدامة**: التعافي سريع، لذا يمكن ممارستها كثيراً.
+
+    ## كيف تجد منطقتك 2 دون معدات
+
+    الأبسط هو **اختبار الكلام**:
+
+    1. أثناء المجهود، حاول قول جملة كاملة.
+    2. إذا كنت تستطيع الغناء، فأسرِع قليلاً.
+    3. إذا لم تستطع قول سوى بضع كلمات، فأبطئ.
+    4. إذا كنت تتكلم، لكن مع التقاط أنفاسك بين الجمل، فأنت فيها.
+
+    بالساعة، تقع المنطقة 2 عموماً عند نحو 60 إلى 70 % من الحد الأقصى لمعدل ضربات القلب، لكن معادلات التقدير غير دقيقة: يبقى إحساسك أفضل بوصلة.
+
+    ## كم من الوقت تقضي فيها
+
+    - **مبتدئ**: 3 حصص من 20 إلى 30 دقيقة أسبوعياً، مشياً سريعاً أو على الدراجة.
+    - **متوسط**: 3 إلى 4 حصص من 40 إلى 60 دقيقة.
+    - أضف **حصة أكثر شدة** أسبوعياً حين تترسخ القاعدة.
+
+    الانتظام أهم من مدة حصة منفردة. في Omeo، تُسجَّل حصصك على مدار الأسبوع: ترى بلمحة إن كنت تحافظ على الإيقاع.
+  zh: |
+    在社交网络上，“2 区”无处不在。在这个流行词背后，是一个古老而可靠的理念：要建立耐力，主要靠**中等强度、长时间、有规律**的运动。
+
+    ## 什么是 2 区？
+
+    人们常把运动强度分为五个区间，从最轻松的（1 区）到最大强度（5 区）。2 区对应的是**中等**强度：你呼吸加重、出汗，但仍然能**说出完整的句子**。
+
+    这是你可以长时间保持、而不会透支的速度。
+
+    ## 耐力运动员怎么做
+
+    2010 年，生理学家 Stephen Seiler 分析了顶尖耐力运动员（越野滑雪、跑步、赛艇、自行车）的训练方式。他们的共同点是：大约 **80% 的训练为低强度**，只有 20% 为高强度。这种“两极化”模式让他们能够积累大量训练量而不至于筋疲力尽。
+
+    对你来说，启示很简单：要进步，**不必每次训练都练到上气不接下气**。
+
+    ## 为什么它有益健康
+
+    世界卫生组织的指南（2020 年）建议成年人**每周进行 150 至 300 分钟中等强度活动**，或 75 至 150 分钟高强度活动。2 区正好符合“中等强度”这一项。
+
+    它的优势：
+
+    - **门槛低**：既适合初学者，也适合经验丰富的运动者。
+    - **损伤小**：受伤和过度训练的风险低于高强度运动。
+    - **可持续**：恢复快，因此可以经常练。
+
+    ## 不用设备，如何找到你的 2 区
+
+    最简单的方法是**说话测试**：
+
+    1. 运动时，试着说一句完整的话。
+    2. 如果你还能唱歌，就稍微加快一点。
+    3. 如果你只能说几个字，就放慢一点。
+    4. 如果你能说话，但句子之间需要换气，那就对了。
+
+    如果用手表，2 区通常在最大心率的 60% 至 70% 左右，但估算公式并不精确：你的身体感受仍是最好的指南针。
+
+    ## 应该练多长时间
+
+    - **初学者**：每周 3 次，每次 20 至 30 分钟，快走或骑车。
+    - **中级**：每周 3 至 4 次，每次 40 至 60 分钟。
+    - 基础打好后，每周增加**一次更高强度的训练**。
+
+    规律性比单次训练的时长更重要。在 Omeo 中，你的训练会按周记录：一眼就能看出你是否保持了节奏。
+  ja: |
+    SNSでは「ゾーン2」があちこちで話題です。流行りの言葉の裏には、古くから確かな考え方があります。持久力をつけるには、何より**中程度で、長く、規則的な**運動が必要だということです。
+
+    ## ゾーン2とは？
+
+    運動はよく、もっとも楽なもの（ゾーン1）から最大限の努力（ゾーン5）まで、5つの強度ゾーンに分けられます。ゾーン2は**中程度**の運動にあたります。呼吸は強くなり、汗もかきますが、まだ**文章で話す**ことができます。
+
+    無理をせずに長く続けられるペースです。
+
+    ## 持久系アスリートのやり方
+
+    2010年、生理学者のスティーブン・セイラーは、トップレベルの持久系アスリート（クロスカントリースキー、ランニング、ボート、自転車）のトレーニング方法を分析しました。共通点は、セッションの約**80%を低強度**で行い、高強度はわずか20%だったことです。この「二極化」モデルによって、疲れ果てることなく大量のトレーニングを積み重ねられるのです。
+
+    あなたにとっての教訓はシンプルです。上達するために**毎回息を切らして終える必要はありません**。
+
+    ## 健康によい理由
+
+    世界保健機関（WHO）のガイドライン（2020年）は、成人に**週150〜300分の中強度の運動**、または75〜150分の高強度の運動を推奨しています。ゾーン2は「中強度」の条件を満たします。
+
+    その利点は次のとおりです。
+
+    - **取り組みやすい**：初心者にも、経験豊富なスポーツ愛好家にも向いています。
+    - **体への負担が少ない**：高強度に比べて、ケガやオーバートレーニングのリスクが低くなります。
+    - **続けやすい**：回復が早いので、頻繁に行えます。
+
+    ## 器具なしでゾーン2を見つける方法
+
+    いちばん簡単なのは**トークテスト**です。
+
+    1. 運動中に、ひとつの文章を最後まで言ってみます。
+    2. 歌えるなら、少しペースを上げます。
+    3. 数語しか言えないなら、ペースを落とします。
+    4. 話せるけれど、文と文の間で息継ぎが必要なら、そこがゾーン2です。
+
+    時計を使う場合、ゾーン2は一般に最大心拍数の60〜70%あたりですが、推定式は正確ではありません。あなた自身の感覚が、いちばんの羅針盤です。
+
+    ## どのくらいの時間を費やすか
+
+    - **初心者**：早歩きかサイクリングで、20〜30分のセッションを週3回。
+    - **中級者**：40〜60分のセッションを週3〜4回。
+    - 基礎ができたら、週に**1回、強度の高いセッション**を加えましょう。
+
+    1回のセッションの長さより、継続することのほうが大切です。Omeo では1週間のセッションが記録されるので、ペースを保てているかがひと目でわかります。
+  de: |
+    In den sozialen Netzwerken ist „Zone 2“ überall. Hinter dem Modewort steckt eine alte und solide Idee: Um Ausdauer aufzubauen, braucht es vor allem **moderate, lange und regelmäßige** Belastung.
+
+    ## Was ist Zone 2?
+
+    Belastung wird oft in fünf Intensitätszonen eingeteilt, von der leichtesten (Zone 1) bis zur maximalen Anstrengung (Zone 5). Zone 2 entspricht einer **moderaten** Belastung: Du atmest stärker, du schwitzt, aber du kannst noch **in ganzen Sätzen sprechen**.
+
+    Es ist das Tempo, das du lange halten könntest, ohne an deine Grenze zu gehen.
+
+    ## Was Ausdauerathleten tun
+
+    2010 analysierte der Physiologe Stephen Seiler, wie die besten Ausdauerathleten trainieren (Skilanglauf, Laufen, Rudern, Radsport). Ihre Gemeinsamkeit: etwa **80 % ihrer Einheiten mit niedriger Intensität** und nur 20 % mit hoher Intensität. Dieses „polarisierte“ Modell erlaubt ihnen, viel Umfang zu sammeln, ohne sich zu erschöpfen.
+
+    Für dich ist die Lektion einfach: **Du musst nicht jede Einheit völlig außer Atem beenden**, um Fortschritte zu machen.
+
+    ## Warum es gut für die Gesundheit ist
+
+    Die Leitlinien der Weltgesundheitsorganisation (2020) empfehlen Erwachsenen **150 bis 300 Minuten Aktivität mit moderater Intensität pro Woche** oder 75 bis 150 Minuten intensive Aktivität. Zone 2 erfüllt das Kriterium „moderat“.
+
+    Ihre Vorteile:
+
+    - **Zugänglich**: Sie eignet sich für Anfänger wie für erfahrene Sportler.
+    - **Schonend**: Das Risiko für Verletzungen und Übertraining ist geringer als bei hoher Intensität.
+    - **Nachhaltig**: Man erholt sich schnell und kann sie deshalb oft machen.
+
+    ## So findest du deine Zone 2 ohne Ausrüstung
+
+    Am einfachsten ist der **Sprechtest**:
+
+    1. Versuche während der Belastung, einen ganzen Satz zu sagen.
+    2. Wenn du singen kannst, werde etwas schneller.
+    3. Wenn du nur ein paar Wörter herausbringst, werde langsamer.
+    4. Wenn du sprechen kannst, aber zwischen den Sätzen Luft holen musst, bist du richtig.
+
+    Mit einer Uhr liegt Zone 2 meist bei etwa 60 bis 70 % der maximalen Herzfrequenz, aber die Schätzformeln sind ungenau: Dein Körpergefühl bleibt der beste Kompass.
+
+    ## Wie viel Zeit du darin verbringen solltest
+
+    - **Anfänger**: 3 Einheiten von 20 bis 30 Minuten pro Woche, zügig gehend oder auf dem Rad.
+    - **Fortgeschrittene**: 3 bis 4 Einheiten von 40 bis 60 Minuten.
+    - Füg **eine intensivere Einheit** pro Woche hinzu, sobald die Basis steht.
+
+    Regelmäßigkeit zählt mehr als die Dauer einer einzelnen Einheit. In Omeo werden deine Einheiten über die Woche erfasst: Du siehst auf einen Blick, ob du den Rhythmus hältst.

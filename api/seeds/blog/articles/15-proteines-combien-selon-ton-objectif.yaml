@@ -1,0 +1,495 @@
+pillar: nutrition
+author_name: Omeo
+sources:
+- efsa-protein-2012
+- morton-2018
+- bauer-2013
+- who-pa-2020
+slug:
+  fr: proteines-combien-selon-ton-objectif
+  en: how-much-protein-do-you-need
+  es: proteinas-cuantas-segun-tu-objetivo
+  pt: proteinas-quantas-segundo-o-teu-objetivo
+  ar: how-much-protein-do-you-need
+  zh: how-much-protein-do-you-need
+  ja: how-much-protein-do-you-need
+  de: eiweiss-wie-viel-je-nach-ziel
+title:
+  fr: 'Protéines : combien en manger selon ton objectif ?'
+  en: 'Protein: how much do you need for your goal?'
+  es: 'Proteínas: ¿cuántas comer según tu objetivo?'
+  pt: 'Proteínas: quantas comer segundo o teu objetivo?'
+  ar: 'البروتينات: كم تأكل منها حسب هدفك؟'
+  zh: 蛋白质：根据你的目标，该吃多少？
+  ja: たんぱく質：目的に合わせて、どのくらい食べればいい？
+  de: 'Eiweiß: Wie viel solltest du je nach Ziel essen?'
+excerpt:
+  fr: Entre les recommandations officielles et les conseils de salle de sport, les chiffres varient du simple au triple. Voici ce que disent vraiment les études, objectif par objectif.
+  en: Official guidelines and gym advice can differ threefold. Here is what the research actually says, goal by goal.
+  es: Entre las recomendaciones oficiales y los consejos de gimnasio, las cifras van de una a tres veces más. Esto es lo que dicen realmente los estudios, objetivo por objetivo.
+  pt: Entre as recomendações oficiais e os conselhos de ginásio, os números variam do simples ao triplo. Eis o que dizem realmente os estudos, objetivo a objetivo.
+  ar: بين التوصيات الرسمية ونصائح النوادي الرياضية، تتفاوت الأرقام من الضعف إلى ثلاثة أضعاف. إليك ما تقوله الدراسات حقاً، هدفاً بهدف.
+  zh: 从官方建议到健身房里的说法，数字能相差三倍。下面按不同目标，看看研究到底怎么说。
+  ja: 公式の推奨とジムでのアドバイスでは、数字に最大3倍の差があります。研究が本当に示していることを、目的別に紹介します。
+  de: Zwischen offiziellen Empfehlungen und Tipps aus dem Fitnessstudio unterscheiden sich die Zahlen um das Dreifache. Hier ist, was Studien wirklich sagen, Ziel für Ziel.
+seo_title:
+  fr: 'Protéines : combien par jour selon ton objectif'
+  en: How much protein per day? Needs by goal
+  es: 'Proteínas: cuántas al día según tu objetivo'
+  pt: 'Proteínas: quantas por dia segundo o teu objetivo'
+  ar: 'البروتينات: كم تحتاج يومياً حسب هدفك'
+  zh: 蛋白质：根据目标每天该吃多少
+  ja: たんぱく質は1日どのくらい？目的別の必要量
+  de: 'Eiweiß: Wie viel pro Tag je nach Ziel'
+seo_description:
+  fr: Besoins en protéines par jour selon ton objectif (santé, muscle, perte de poids, après 65 ans), en grammes par kilo, avec les études et des exemples concrets.
+  en: Daily protein needs by goal (health, muscle, weight loss, over 65), in grams per kilo, with the research and practical examples.
+  es: Necesidades de proteínas al día según tu objetivo (salud, músculo, pérdida de peso, después de los 65), en gramos por kilo, con los estudios y ejemplos concretos.
+  pt: Necessidades de proteínas por dia segundo o teu objetivo (saúde, músculo, perda de peso, depois dos 65 anos), em gramas por quilo, com os estudos e exemplos concretos.
+  ar: احتياجاتك اليومية من البروتين حسب هدفك (الصحة، العضلات، إنقاص الوزن، بعد سن 65)، بالغرامات لكل كيلوغرام، مع الدراسات وأمثلة عملية.
+  zh: 根据你的目标（健康、增肌、减重、65 岁以后）每天需要多少蛋白质，以每公斤体重克数计算，附相关研究和具体例子。
+  ja: 目的別（健康、筋肉、減量、65歳以上）の1日のたんぱく質必要量を、体重1kgあたりのグラム数で。研究結果と具体例とともに紹介します。
+  de: Eiweißbedarf pro Tag je nach Ziel (Gesundheit, Muskeln, Abnehmen, ab 65), in Gramm pro Kilo, mit den Studien und konkreten Beispielen.
+keyword:
+  fr: protéines par jour
+  en: protein per day
+  es: proteínas al día
+  pt: proteínas por dia
+  ar: البروتينات يومياً
+  zh: 每日蛋白质摄入量
+  ja: 1日のたんぱく質
+  de: Eiweiß pro Tag
+cover_alt:
+  fr: Assiette avec du poisson grillé, des haricots et des légumes
+  en: Plate with grilled fish, beans and vegetables
+  es: Plato con pescado a la plancha, judías y verduras
+  pt: Prato com peixe grelhado, feijão e legumes
+  ar: طبق فيه سمك مشوي وفاصوليا وخضار
+  zh: 盘子里有烤鱼、豆子和蔬菜
+  ja: 焼き魚、豆、野菜がのったお皿
+  de: Teller mit gegrilltem Fisch, Bohnen und Gemüse
+key_points:
+  fr:
+  - 'Adulte en bonne santé : environ 0,83 g de protéines par kilo de poids et par jour suffit.'
+  - Pour prendre du muscle avec de la musculation, l'effet plafonne autour de 1,6 g/kg/jour.
+  - Après 65 ans, viser plutôt 1 à 1,2 g/kg/jour aide à préserver les muscles.
+  - Répartir les protéines sur les repas compte autant que le total.
+  en:
+  - 'Healthy adults: about 0.83 g of protein per kilo of body weight per day is enough.'
+  - To build muscle with resistance training, the benefit plateaus around 1.6 g/kg/day.
+  - Over 65, aiming for 1 to 1.2 g/kg/day helps preserve muscle.
+  - Spreading protein across meals matters as much as the total.
+  es:
+  - 'Adulto sano: unos 0,83 g de proteínas por kilo de peso y por día bastan.'
+  - Para ganar músculo con musculación, el efecto se estanca en torno a 1,6 g/kg/día.
+  - Después de los 65, apuntar más bien a 1 a 1,2 g/kg/día ayuda a preservar los músculos.
+  - Repartir las proteínas entre las comidas cuenta tanto como el total.
+  pt:
+  - 'Adulto saudável: cerca de 0,83 g de proteínas por quilo de peso e por dia é suficiente.'
+  - Para ganhar músculo com musculação, o efeito estabiliza por volta de 1,6 g/kg/dia.
+  - Depois dos 65 anos, apontar antes para 1 a 1,2 g/kg/dia ajuda a preservar os músculos.
+  - Distribuir as proteínas pelas refeições conta tanto como o total.
+  ar:
+  - 'البالغ السليم: تكفي نحو 0.83 غ من البروتين لكل كيلوغرام من الوزن يومياً.'
+  - لاكتساب العضلات مع تمارين القوة، يبلغ التأثير حده الأقصى عند نحو 1.6 غ/كغ/يوم.
+  - بعد سن 65، يساعد استهداف 1 إلى 1.2 غ/كغ/يوم على الحفاظ على العضلات.
+  - توزيع البروتين على الوجبات مهم بقدر الكمية الإجمالية.
+  zh:
+  - 健康成年人：每天每公斤体重约 0.83 克蛋白质就足够了。
+  - 通过力量训练增肌时，效果在每天每公斤约 1.6 克时达到上限。
+  - 65 岁以后，目标定在每天每公斤 1 至 1.2 克有助于保护肌肉。
+  - 把蛋白质分配到各餐中，和总量同样重要。
+  ja:
+  - 健康な成人なら、体重1kgあたり1日約0.83gのたんぱく質で十分です。
+  - 筋トレで筋肉をつける場合、効果は1日1.6 g/kgあたりで頭打ちになります。
+  - 65歳を過ぎたら、1日1〜1.2 g/kgを目指すと筋肉を守る助けになります。
+  - たんぱく質を食事ごとに分けてとることは、合計量と同じくらい大切です。
+  de:
+  - 'Gesunde Erwachsene: Etwa 0,83 g Eiweiß pro Kilo Körpergewicht und Tag reichen aus.'
+  - Um mit Krafttraining Muskeln aufzubauen, erreicht der Effekt bei etwa 1,6 g/kg/Tag ein Plateau.
+  - Ab 65 hilft eher 1 bis 1,2 g/kg/Tag, die Muskeln zu erhalten.
+  - Das Eiweiß auf die Mahlzeiten zu verteilen zählt ebenso viel wie die Gesamtmenge.
+faq:
+- question:
+    fr: Manger trop de protéines est-il dangereux ?
+    en: Is eating too much protein dangerous?
+    es: ¿Es peligroso comer demasiadas proteínas?
+    pt: Comer demasiadas proteínas é perigoso?
+    ar: هل الإفراط في تناول البروتين خطير؟
+    zh: 蛋白质吃太多危险吗？
+    ja: たんぱく質のとりすぎは危険ですか？
+    de: Ist zu viel Eiweiß gefährlich?
+  answer:
+    fr: Chez une personne en bonne santé, des apports jusqu'à environ deux fois la référence ne posent pas de problème connu. En cas de maladie rénale, en revanche, l'apport doit être fixé avec un médecin.
+    en: For healthy people, intakes up to about twice the reference level have no known adverse effect. With kidney disease, however, intake should be set with a doctor.
+    es: En una persona sana, aportes de hasta aproximadamente el doble de la referencia no plantean ningún problema conocido. En caso de enfermedad renal, en cambio, el aporte debe fijarse con un médico.
+    pt: Numa pessoa saudável, consumos até cerca do dobro da referência não colocam nenhum problema conhecido. Em caso de doença renal, pelo contrário, o consumo deve ser fixado com um médico.
+    ar: لدى الشخص السليم، لا تطرح كميات تصل إلى نحو ضعف القيمة المرجعية أي مشكلة معروفة. أما في حال مرض كلوي، فيجب تحديد الكمية مع الطبيب.
+    zh: 对于健康的人来说，摄入量达到参考值的约两倍，目前没有已知的问题。但如果患有肾病，摄入量应与医生一起确定。
+    ja: 健康な人であれば、基準値の約2倍までの摂取で知られている問題はありません。ただし腎臓病がある場合は、摂取量を医師と相談して決める必要があります。
+    de: Bei gesunden Menschen verursachen Mengen bis etwa zum Doppelten des Referenzwerts keine bekannten Probleme. Bei einer Nierenerkrankung muss die Zufuhr dagegen mit einem Arzt festgelegt werden.
+- question:
+    fr: Faut-il prendre de la whey ou des poudres protéinées ?
+    en: Do I need whey or protein powder?
+    es: ¿Hay que tomar whey o proteínas en polvo?
+    pt: É preciso tomar whey ou pós proteicos?
+    ar: هل يجب تناول الواي أو مساحيق البروتين؟
+    zh: 需要喝乳清蛋白或蛋白粉吗？
+    ja: ホエイやプロテインパウダーをとるべきですか？
+    de: Sollte ich Whey oder Proteinpulver nehmen?
+  answer:
+    fr: Non, ce n'est qu'un aliment pratique. Si tes repas atteignent ton objectif, une poudre n'apporte rien de plus.
+    en: No, it is just a convenient food. If your meals already reach your target, powder adds nothing.
+    es: No, no es más que un alimento práctico. Si tus comidas alcanzan tu objetivo, un polvo no aporta nada más.
+    pt: Não, é apenas um alimento prático. Se as tuas refeições atingem o teu objetivo, um pó não traz nada a mais.
+    ar: لا، إنها مجرد غذاء عملي. إذا كانت وجباتك تبلغ هدفك، فلن يضيف المسحوق شيئاً.
+    zh: 不需要，它只是一种方便的食物。如果你的三餐已经达到目标，蛋白粉不会带来额外好处。
+    ja: いいえ、便利な食品のひとつにすぎません。食事で目標に届いているなら、パウダーを加えても得られるものはありません。
+    de: Nein, das ist nur ein praktisches Lebensmittel. Wenn deine Mahlzeiten dein Ziel erreichen, bringt ein Pulver nichts zusätzlich.
+- question:
+    fr: Les protéines végétales suffisent-elles ?
+    en: Are plant proteins enough?
+    es: ¿Bastan las proteínas vegetales?
+    pt: As proteínas vegetais são suficientes?
+    ar: هل تكفي البروتينات النباتية؟
+    zh: 植物蛋白够吗？
+    ja: 植物性たんぱく質だけで足りますか？
+    de: Reicht pflanzliches Eiweiß aus?
+  answer:
+    fr: Oui, à condition de varier les sources (légumineuses, céréales, oléagineux, soja) sur la journée et d'en manger un peu plus, car elles sont un peu moins bien digérées.
+    en: Yes, as long as you vary sources (legumes, grains, nuts, soy) over the day and eat slightly more, as they are a little less digestible.
+    es: Sí, siempre que varíes las fuentes (legumbres, cereales, frutos secos, soja) a lo largo del día y comas un poco más, porque se digieren algo peor.
+    pt: Sim, desde que variem as fontes (leguminosas, cereais, frutos oleaginosos, soja) ao longo do dia e se coma um pouco mais, porque são um pouco menos bem digeridas.
+    ar: نعم، بشرط تنويع المصادر (البقوليات، والحبوب، والمكسرات، والصويا) على مدار اليوم وتناول كمية أكبر قليلاً، لأنها تُهضم بشكل أقل قليلاً.
+    zh: 够，前提是一天中变换来源（豆类、谷物、坚果、大豆），并且稍微多吃一点，因为植物蛋白的消化吸收略差一些。
+    ja: はい。1日の中でたんぱく源（豆類、穀物、ナッツ類、大豆）に変化をつけ、少し多めに食べれば大丈夫です。植物性たんぱく質はやや消化されにくいからです。
+    de: Ja, sofern du die Quellen über den Tag variierst (Hülsenfrüchte, Getreide, Nüsse und Samen, Soja) und etwas mehr davon isst, weil es etwas schlechter verdaut wird.
+body:
+  fr: |
+    Les protéines sont devenues la star des étiquettes : yaourts, barres, céréales, tout est « riche en protéines ». Pourtant, la plupart des adultes en mangent déjà assez. La vraie question n'est pas « faut-il plus de protéines ? » mais « combien, pour **ton** objectif ? ».
+
+    ## La référence pour un adulte en bonne santé
+
+    L'Autorité européenne de sécurité des aliments (EFSA) fixe la référence de population à **0,83 g de protéines par kilo de poids corporel et par jour**. Ce chiffre couvre les besoins de près de 98 % des adultes en bonne santé.
+
+    Concrètement, pour une personne de 70 kg : 0,83 × 70 ≈ **58 g par jour**. C'est atteint avec, par exemple, un œuf au petit-déjeuner, une portion de poisson au déjeuner, un plat de haricots le soir et un yaourt.
+
+    ## Pour prendre du muscle
+
+    Une grande méta-analyse publiée en 2018 dans le *British Journal of Sports Medicine* a regroupé 49 essais et plus de 1 800 participants qui pratiquaient la musculation. Résultat : augmenter les protéines améliore un peu le gain de masse musculaire, mais **l'effet plafonne autour de 1,6 g/kg/jour**. Au-delà, le bénéfice moyen devient négligeable.
+
+    Deux points clés :
+
+    - **Sans entraînement, pas de muscle** : les protéines sont les briques, la musculation est le chantier.
+    - L'effet des protéines est modeste comparé à celui de l'entraînement lui-même et de sa régularité.
+
+    ## Pour perdre du poids
+
+    Quand tu manges moins, garder un apport en protéines correct aide à **préserver la masse musculaire** et rassasie davantage. Viser le haut de la fourchette (environ 1,2 à 1,6 g/kg/jour), associé à une activité physique, est une stratégie raisonnable. Ce n'est pas une formule magique : c'est le déficit calorique qui fait perdre du poids.
+
+    ## Après 65 ans
+
+    Avec l'âge, le muscle répond moins bien aux protéines. Le groupe d'experts PROT-AGE recommande aux personnes âgées en bonne santé **1,0 à 1,2 g/kg/jour**, et davantage en cas de maladie aiguë ou chronique. Associer ces apports à du renforcement musculaire est la meilleure protection contre la fonte musculaire.
+
+    ## Répartir sur la journée
+
+    Beaucoup de gens mangent peu de protéines le matin et beaucoup le soir. Mieux vaut **en mettre à chaque repas** : le muscle utilise mieux plusieurs apports moyens qu'un seul gros apport.
+
+    | Aliment | Protéines (environ) |
+    |---|---|
+    | 1 œuf | 6 g |
+    | 100 g de poisson ou de poulet cuit | 20 à 25 g |
+    | 100 g de haricots ou lentilles cuits | 8 à 9 g |
+    | 1 yaourt nature | 4 à 5 g |
+    | 30 g d'arachides | 7 g |
+
+    ## Ce qu'il faut retenir
+
+    Calcule ta cible avec ton poids et ton objectif, répartis-la sur tes repas, et privilégie des aliments variés plutôt que des produits transformés « enrichis ». Dans Omeo, tes repas enregistrés indiquent les protéines de ta journée : c'est le moyen le plus simple de savoir où tu en es.
+  en: |
+    Protein has become the star of food labels: yogurts, bars, cereals, everything is "high protein". Yet most adults already eat enough. The real question is not "do I need more protein?" but "how much, for **my** goal?".
+
+    ## The reference for a healthy adult
+
+    The European Food Safety Authority (EFSA) sets the population reference intake at **0.83 g of protein per kilo of body weight per day**. This covers the needs of almost 98% of healthy adults.
+
+    For a 70 kg person: 0.83 × 70 ≈ **58 g per day**. You reach it with, for example, an egg at breakfast, a portion of fish at lunch, a bean dish in the evening and a yogurt.
+
+    ## To build muscle
+
+    A large meta-analysis published in 2018 in the *British Journal of Sports Medicine* pooled 49 trials and more than 1,800 participants doing resistance training. The result: more protein slightly improves muscle gain, but **the effect plateaus around 1.6 g/kg/day**. Beyond that, the average benefit becomes negligible.
+
+    Two key points:
+
+    - **No training, no muscle**: protein provides the bricks, training does the building.
+    - The effect of protein is modest compared with that of training itself and its consistency.
+
+    ## To lose weight
+
+    When you eat less, keeping protein intake adequate helps **preserve muscle mass** and keeps you fuller. Aiming for the upper range (about 1.2 to 1.6 g/kg/day), combined with physical activity, is a reasonable strategy. It is not a magic formula: the calorie deficit is what drives weight loss.
+
+    ## Over 65
+
+    With age, muscle responds less well to protein. The PROT-AGE expert group recommends **1.0 to 1.2 g/kg/day** for healthy older adults, and more during acute or chronic illness. Pairing this intake with strength training is the best protection against muscle loss.
+
+    ## Spread it across the day
+
+    Many people eat little protein in the morning and a lot in the evening. It is better to **include some at every meal**: muscle uses several moderate doses better than one large one.
+
+    | Food | Protein (approx.) |
+    |---|---|
+    | 1 egg | 6 g |
+    | 100 g cooked fish or chicken | 20 to 25 g |
+    | 100 g cooked beans or lentils | 8 to 9 g |
+    | 1 plain yogurt | 4 to 5 g |
+    | 30 g peanuts | 7 g |
+
+    ## The takeaway
+
+    Work out your target from your weight and goal, spread it across your meals, and favour varied foods over "fortified" processed products. In Omeo, your logged meals show your protein for the day: the simplest way to know where you stand.
+  es: |
+    Las proteínas se han convertido en la estrella de las etiquetas: yogures, barritas, cereales, todo es «rico en proteínas». Sin embargo, la mayoría de los adultos ya come suficientes. La verdadera pregunta no es «¿hacen falta más proteínas?» sino «¿cuántas, para **tu** objetivo?».
+
+    ## La referencia para un adulto sano
+
+    La Autoridad Europea de Seguridad Alimentaria (EFSA) fija la referencia de población en **0,83 g de proteínas por kilo de peso corporal y por día**. Esta cifra cubre las necesidades de casi el 98 % de los adultos sanos.
+
+    En concreto, para una persona de 70 kg: 0,83 × 70 ≈ **58 g al día**. Se alcanza con, por ejemplo, un huevo en el desayuno, una ración de pescado en la comida, un plato de judías por la noche y un yogur.
+
+    ## Para ganar músculo
+
+    Un gran metaanálisis publicado en 2018 en el *British Journal of Sports Medicine* reunió 49 ensayos y más de 1800 participantes que practicaban musculación. Resultado: aumentar las proteínas mejora un poco la ganancia de masa muscular, pero **el efecto se estanca en torno a 1,6 g/kg/día**. Por encima, el beneficio medio se vuelve insignificante.
+
+    Dos puntos clave:
+
+    - **Sin entrenamiento, no hay músculo**: las proteínas son los ladrillos, la musculación es la obra.
+    - El efecto de las proteínas es modesto comparado con el del propio entrenamiento y su regularidad.
+
+    ## Para perder peso
+
+    Cuando comes menos, mantener un aporte de proteínas correcto ayuda a **preservar la masa muscular** y sacia más. Apuntar a la parte alta del rango (aproximadamente 1,2 a 1,6 g/kg/día), junto con actividad física, es una estrategia razonable. No es una fórmula mágica: es el déficit calórico lo que hace perder peso.
+
+    ## Después de los 65
+
+    Con la edad, el músculo responde peor a las proteínas. El grupo de expertos PROT-AGE recomienda a las personas mayores sanas **de 1,0 a 1,2 g/kg/día**, y más en caso de enfermedad aguda o crónica. Combinar estos aportes con fortalecimiento muscular es la mejor protección contra la pérdida muscular.
+
+    ## Repartir a lo largo del día
+
+    Mucha gente come pocas proteínas por la mañana y muchas por la noche. Es mejor **incluirlas en cada comida**: el músculo aprovecha mejor varios aportes medianos que uno solo grande.
+
+    | Alimento | Proteínas (aprox.) |
+    |---|---|
+    | 1 huevo | 6 g |
+    | 100 g de pescado o pollo cocinado | 20 a 25 g |
+    | 100 g de judías o lentejas cocidas | 8 a 9 g |
+    | 1 yogur natural | 4 a 5 g |
+    | 30 g de cacahuetes | 7 g |
+
+    ## Lo que hay que retener
+
+    Calcula tu objetivo con tu peso y tu meta, repártelo entre tus comidas, y prioriza alimentos variados en lugar de productos procesados «enriquecidos». En Omeo, tus comidas registradas indican las proteínas de tu día: es la forma más sencilla de saber cómo vas.
+  pt: |
+    As proteínas tornaram-se a estrela dos rótulos: iogurtes, barras, cereais, tudo é «rico em proteínas». No entanto, a maioria dos adultos já come o suficiente. A verdadeira questão não é «são precisas mais proteínas?» mas «quantas, para **o teu** objetivo?».
+
+    ## A referência para um adulto saudável
+
+    A Autoridade Europeia para a Segurança dos Alimentos (EFSA) fixa a referência para a população em **0,83 g de proteínas por quilo de peso corporal e por dia**. Este número cobre as necessidades de quase 98 % dos adultos saudáveis.
+
+    Concretamente, para uma pessoa de 70 kg: 0,83 × 70 ≈ **58 g por dia**. Atinge-se com, por exemplo, um ovo ao pequeno-almoço, uma porção de peixe ao almoço, um prato de feijão ao jantar e um iogurte.
+
+    ## Para ganhar músculo
+
+    Uma grande meta-análise publicada em 2018 no *British Journal of Sports Medicine* reuniu 49 ensaios e mais de 1800 participantes que praticavam musculação. Resultado: aumentar as proteínas melhora um pouco o ganho de massa muscular, mas **o efeito estabiliza por volta de 1,6 g/kg/dia**. Para lá disso, o benefício médio torna-se negligenciável.
+
+    Dois pontos-chave:
+
+    - **Sem treino, não há músculo**: as proteínas são os tijolos, a musculação é a obra.
+    - O efeito das proteínas é modesto comparado com o do próprio treino e da sua regularidade.
+
+    ## Para perder peso
+
+    Quando comes menos, manter um consumo de proteínas correto ajuda a **preservar a massa muscular** e sacia mais. Apontar para o topo do intervalo (cerca de 1,2 a 1,6 g/kg/dia), associado a atividade física, é uma estratégia razoável. Não é uma fórmula mágica: é o défice calórico que faz perder peso.
+
+    ## Depois dos 65 anos
+
+    Com a idade, o músculo responde menos bem às proteínas. O grupo de especialistas PROT-AGE recomenda às pessoas idosas saudáveis **1,0 a 1,2 g/kg/dia**, e mais em caso de doença aguda ou crónica. Associar este consumo a fortalecimento muscular é a melhor proteção contra a perda de massa muscular.
+
+    ## Distribuir ao longo do dia
+
+    Muitas pessoas comem poucas proteínas de manhã e muitas à noite. Mais vale **pô-las em cada refeição**: o músculo aproveita melhor várias doses médias do que uma só dose grande.
+
+    | Alimento | Proteínas (cerca de) |
+    |---|---|
+    | 1 ovo | 6 g |
+    | 100 g de peixe ou frango cozinhado | 20 a 25 g |
+    | 100 g de feijão ou lentilhas cozinhados | 8 a 9 g |
+    | 1 iogurte natural | 4 a 5 g |
+    | 30 g de amendoins | 7 g |
+
+    ## O que reter
+
+    Calcula o teu alvo com o teu peso e o teu objetivo, distribui-o pelas refeições, e privilegia alimentos variados em vez de produtos processados «enriquecidos». No Omeo, as refeições registadas indicam as proteínas do teu dia: é a forma mais simples de saberes em que ponto estás.
+  ar: |
+    أصبحت البروتينات نجمة الملصقات: الزبادي، والألواح، والحبوب، كل شيء «غني بالبروتين». ومع ذلك، فإن معظم البالغين يتناولون ما يكفي منها أصلاً. السؤال الحقيقي ليس «هل أحتاج إلى مزيد من البروتين؟» بل «كم، من أجل **هدفك** أنت؟».
+
+    ## المرجع للبالغ السليم
+
+    تحدد الهيئة الأوروبية لسلامة الأغذية (EFSA) المرجع السكاني بـ **0.83 غ من البروتين لكل كيلوغرام من وزن الجسم يومياً**. ويغطي هذا الرقم احتياجات نحو 98 % من البالغين الأصحاء.
+
+    عملياً، لشخص وزنه 70 كغ: 0.83 × 70 ≈ **58 غ يومياً**. ويمكن بلوغ ذلك مثلاً ببيضة في الفطور، وحصة من السمك في الغداء، وطبق من الفاصوليا في العشاء، وكوب زبادي.
+
+    ## لاكتساب العضلات
+
+    جمع تحليل تلوي كبير نُشر عام 2018 في *British Journal of Sports Medicine* بين 49 تجربة وأكثر من 1 800 مشارك يمارسون تمارين القوة. النتيجة: زيادة البروتين تحسّن قليلاً اكتساب الكتلة العضلية، لكن **التأثير يبلغ حده الأقصى عند نحو 1.6 غ/كغ/يوم**. وما بعد ذلك، تصبح الفائدة المتوسطة ضئيلة.
+
+    نقطتان أساسيتان:
+
+    - **دون تدريب، لا عضلات**: البروتينات هي الطوب، وتمارين القوة هي ورشة البناء.
+    - تأثير البروتين متواضع مقارنة بتأثير التدريب نفسه وانتظامه.
+
+    ## لإنقاص الوزن
+
+    حين تأكل أقل، يساعد الحفاظ على كمية كافية من البروتين على **صون الكتلة العضلية** ويمنح شبعاً أكبر. واستهداف الحد الأعلى من النطاق (نحو 1.2 إلى 1.6 غ/كغ/يوم)، مع نشاط بدني، استراتيجية معقولة. لكنها ليست وصفة سحرية: العجز في السعرات هو ما يُنقص الوزن.
+
+    ## بعد سن 65
+
+    مع التقدم في السن، تستجيب العضلات للبروتين بشكل أقل. وتوصي مجموعة خبراء PROT-AGE كبار السن الأصحاء بـ **1.0 إلى 1.2 غ/كغ/يوم**، وأكثر في حال مرض حاد أو مزمن. والجمع بين هذه الكميات وتمارين تقوية العضلات هو أفضل حماية من ضمور العضلات.
+
+    ## التوزيع على مدار اليوم
+
+    كثير من الناس يتناولون قليلاً من البروتين صباحاً وكثيراً منه مساءً. والأفضل **وضع بعضه في كل وجبة**: فالعضلات تستفيد من عدة كميات متوسطة أكثر من كمية واحدة كبيرة.
+
+    | الغذاء | البروتين (تقريباً) |
+    |---|---|
+    | بيضة واحدة | 6 غ |
+    | 100 غ من السمك أو الدجاج المطبوخ | 20 إلى 25 غ |
+    | 100 غ من الفاصوليا أو العدس المطبوخ | 8 إلى 9 غ |
+    | كوب زبادي طبيعي | 4 إلى 5 غ |
+    | 30 غ من الفول السوداني | 7 غ |
+
+    ## ما يجب تذكره
+
+    احسب هدفك بناءً على وزنك وغايتك، ووزّعه على وجباتك، وفضّل الأطعمة المتنوعة على المنتجات المصنّعة «المدعّمة». في Omeo، تُظهر وجباتك المسجلة كمية البروتين في يومك: إنها أبسط طريقة لتعرف أين أنت.
+  zh: |
+    蛋白质已成为食品标签上的明星：酸奶、能量棒、麦片，样样都“富含蛋白质”。然而，大多数成年人的蛋白质摄入早已足够。真正的问题不是“要不要多吃蛋白质？”，而是“对于**你的**目标，该吃多少？”。
+
+    ## 健康成年人的参考值
+
+    欧洲食品安全局（EFSA）将人群参考摄入量定为**每天每公斤体重 0.83 克蛋白质**。这个数字能满足近 98% 健康成年人的需求。
+
+    具体来说，一个 70 公斤的人：0.83 × 70 ≈ **每天 58 克**。比如早餐一个鸡蛋、午餐一份鱼、晚餐一份豆子，再加一杯酸奶，就能达到。
+
+    ## 为了增肌
+
+    2018 年发表在 *British Journal of Sports Medicine* 上的一项大型荟萃分析汇总了 49 项试验、超过 1800 名进行力量训练的参与者。结果：增加蛋白质能略微提升肌肉增长，但**效果在每天每公斤约 1.6 克时达到上限**。超过这个量，平均收益就微乎其微了。
+
+    两个关键点：
+
+    - **不训练，就不长肌肉**：蛋白质是砖块，力量训练才是施工。
+    - 与训练本身及其规律性相比，蛋白质的作用是有限的。
+
+    ## 为了减重
+
+    当你吃得更少时，保持适当的蛋白质摄入有助于**保护肌肉量**，饱腹感也更强。把目标定在范围的上限（每天每公斤约 1.2 至 1.6 克），再配合运动，是一个合理的策略。但它并不是神奇公式：真正让你减重的是热量缺口。
+
+    ## 65 岁以后
+
+    随着年龄增长，肌肉对蛋白质的反应变差。PROT-AGE 专家组建议健康老年人每天摄入 **1.0 至 1.2 克/公斤**，患急性或慢性疾病时还应更多。将这些摄入与力量训练相结合，是防止肌肉流失的最佳保护。
+
+    ## 分配到一天当中
+
+    很多人早上吃的蛋白质很少，晚上却吃很多。最好**每餐都有一些**：比起一次大量摄入，肌肉能更好地利用多次中等量的摄入。
+
+    | 食物 | 蛋白质（约） |
+    |---|---|
+    | 1 个鸡蛋 | 6 克 |
+    | 100 克熟鱼肉或熟鸡肉 | 20 至 25 克 |
+    | 100 克熟豆子或熟扁豆 | 8 至 9 克 |
+    | 1 杯原味酸奶 | 4 至 5 克 |
+    | 30 克花生 | 7 克 |
+
+    ## 要点总结
+
+    根据你的体重和目标算出目标量，分配到各餐中，优先选择多样化的食物，而不是“强化”的加工食品。在 Omeo 中，你记录的餐食会显示当天的蛋白质摄入：这是了解自己现状最简单的方法。
+  ja: |
+    たんぱく質はラベルのスターになりました。ヨーグルト、バー、シリアル、何もかもが「高たんぱく」。でも、ほとんどの成人はすでに十分な量を食べています。本当の問題は「もっとたんぱく質が必要か？」ではなく、「**あなたの**目的には、どのくらい必要か？」です。
+
+    ## 健康な成人の基準値
+
+    欧州食品安全機関（EFSA）は、集団の基準値を**体重1kgあたり1日0.83gのたんぱく質**と定めています。この数字は、健康な成人の約98%の必要量をカバーします。
+
+    具体的には、体重70kgの人なら0.83 × 70 ≈ **1日58g**。たとえば朝食に卵1個、昼食に魚1切れ、夕食に豆料理1皿、そしてヨーグルト1個で達成できます。
+
+    ## 筋肉をつけるには
+
+    2018年に *British Journal of Sports Medicine* に掲載された大規模なメタ分析は、筋トレをしている1,800人以上の参加者を含む49の試験をまとめました。結果：たんぱく質を増やすと筋肉量の増加がわずかに改善しますが、**効果は1日1.6 g/kgあたりで頭打ち**になります。それを超えると、平均的な効果はごくわずかになります。
+
+    大切なポイントは2つです。
+
+    - **トレーニングなしに筋肉はつかない**：たんぱく質はレンガ、筋トレは建設工事です。
+    - たんぱく質の効果は、トレーニングそのものや、その継続の効果に比べれば控えめです。
+
+    ## 体重を減らすには
+
+    食べる量を減らすとき、たんぱく質を適切にとり続けると**筋肉量を守る**助けになり、満腹感も高まります。運動と組み合わせて、範囲の上のほう（1日約1.2〜1.6 g/kg）を目指すのは理にかなった戦略です。ただし魔法の公式ではありません。体重を減らすのはカロリー収支のマイナスです。
+
+    ## 65歳を過ぎたら
+
+    年齢とともに、筋肉はたんぱく質にあまり反応しなくなります。専門家グループ PROT-AGE は、健康な高齢者に**1日1.0〜1.2 g/kg**、急性または慢性の病気がある場合はそれ以上を推奨しています。この摂取に筋力トレーニングを組み合わせることが、筋肉の衰えに対する最良の防御です。
+
+    ## 1日に分けてとる
+
+    多くの人は、朝にたんぱく質をあまりとらず、夜にたくさんとっています。**毎食とる**ほうが効果的です。筋肉は、1回の大量摂取より、中くらいの量を何回かに分けたほうがうまく使えるのです。
+
+    | 食品 | たんぱく質（目安） |
+    |---|---|
+    | 卵1個 | 6 g |
+    | 加熱した魚または鶏肉100 g | 20〜25 g |
+    | 加熱したいんげん豆またはレンズ豆100 g | 8〜9 g |
+    | プレーンヨーグルト1個 | 4〜5 g |
+    | ピーナッツ30 g | 7 g |
+
+    ## 覚えておきたいこと
+
+    体重と目的から目標量を計算し、食事ごとに分けてとり、「強化」された加工食品よりも多様な食品を選びましょう。Omeo では、記録した食事から1日のたんぱく質量がわかります。自分がいまどこにいるのかを知る、いちばん簡単な方法です。
+  de: |
+    Eiweiß ist zum Star der Etiketten geworden: Joghurts, Riegel, Müsli, alles ist „proteinreich“. Dabei essen die meisten Erwachsenen bereits genug davon. Die eigentliche Frage lautet nicht „Braucht man mehr Eiweiß?“, sondern „Wie viel, für **dein** Ziel?“.
+
+    ## Der Referenzwert für gesunde Erwachsene
+
+    Die Europäische Behörde für Lebensmittelsicherheit (EFSA) legt den Referenzwert für die Bevölkerung auf **0,83 g Eiweiß pro Kilo Körpergewicht und Tag** fest. Dieser Wert deckt den Bedarf von fast 98 % der gesunden Erwachsenen.
+
+    Konkret für eine Person mit 70 kg: 0,83 × 70 ≈ **58 g pro Tag**. Das erreicht man zum Beispiel mit einem Ei zum Frühstück, einer Portion Fisch zum Mittagessen, einem Bohnengericht am Abend und einem Joghurt.
+
+    ## Um Muskeln aufzubauen
+
+    Eine große, 2018 im *British Journal of Sports Medicine* veröffentlichte Metaanalyse fasste 49 Studien mit über 1.800 Teilnehmenden zusammen, die Krafttraining betrieben. Ergebnis: Mehr Eiweiß verbessert den Muskelaufbau etwas, aber **der Effekt erreicht bei etwa 1,6 g/kg/Tag ein Plateau**. Darüber hinaus wird der durchschnittliche Nutzen vernachlässigbar.
+
+    Zwei Kernpunkte:
+
+    - **Ohne Training keine Muskeln**: Eiweiß sind die Bausteine, das Krafttraining ist die Baustelle.
+    - Die Wirkung von Eiweiß ist bescheiden im Vergleich zu der des Trainings selbst und seiner Regelmäßigkeit.
+
+    ## Um abzunehmen
+
+    Wenn du weniger isst, hilft eine ausreichende Eiweißzufuhr, **die Muskelmasse zu erhalten**, und sättigt stärker. Den oberen Bereich anzupeilen (etwa 1,2 bis 1,6 g/kg/Tag), kombiniert mit Bewegung, ist eine vernünftige Strategie. Es ist keine Zauberformel: Abnehmen bewirkt das Kaloriendefizit.
+
+    ## Ab 65
+
+    Mit dem Alter reagiert der Muskel schlechter auf Eiweiß. Die Expertengruppe PROT-AGE empfiehlt gesunden älteren Menschen **1,0 bis 1,2 g/kg/Tag**, und mehr bei akuter oder chronischer Krankheit. Diese Zufuhr mit Krafttraining zu verbinden, ist der beste Schutz gegen Muskelschwund.
+
+    ## Über den Tag verteilen
+
+    Viele Menschen essen morgens wenig Eiweiß und abends viel. Besser ist es, **zu jeder Mahlzeit etwas davon zu essen**: Der Muskel verwertet mehrere mittlere Portionen besser als eine einzige große.
+
+    | Lebensmittel | Eiweiß (ungefähr) |
+    |---|---|
+    | 1 Ei | 6 g |
+    | 100 g gegarter Fisch oder gegartes Hähnchen | 20 bis 25 g |
+    | 100 g gegarte Bohnen oder Linsen | 8 bis 9 g |
+    | 1 Naturjoghurt | 4 bis 5 g |
+    | 30 g Erdnüsse | 7 g |
+
+    ## Was du dir merken solltest
+
+    Berechne dein Ziel anhand deines Gewichts und deines Ziels, verteile es auf deine Mahlzeiten und setz auf abwechslungsreiche Lebensmittel statt auf verarbeitete „angereicherte“ Produkte. In Omeo zeigen deine erfassten Mahlzeiten das Eiweiß deines Tages an: der einfachste Weg zu wissen, wo du stehst.

@@ -5,7 +5,7 @@
  *   pnpm --dir shared build:i18n --strict   échoue s'il manque une traduction (CI de release)
  *
  * Espaces de noms : common + errors sont partagés ; app → mobile, web → site, admin → back-office.
- * Sorties (ne jamais les modifier à la main) :
+ * Sorties (ne jamais les modifier à la main ; le script s'arrête s'il y trouve une clé absente de shared/i18n) :
  *   mobile/lib/core/l10n/arb/app_<lang>.arb   (flutter gen_l10n ; clés en camelCase)
  *   web/messages/<lang>.json                  (next-intl ; clés imbriquées)
  *   admin/messages/<lang>.json                (next-intl)
@@ -149,6 +149,40 @@ function pluralHashToVariable(message) {
 /** Message résolu avec repli : langue → en → fr. */
 const resolveMessage = (locale, key) =>
   [locale, ...FALLBACK].map((l) => catalogs[l][key]).find((m) => m !== undefined);
+
+/**
+ * Garde-fou : une clé ajoutée à la main dans un fichier généré, et absente de shared/i18n, serait effacée.
+ * On s'arrête et on la liste (à reporter dans shared/i18n/<langue>.json). `--force` passe outre.
+ */
+async function orphanKeys() {
+  const camelSource = new Set(Object.keys(source).map(camel));
+  const orphans = [];
+  for (const app of Object.keys(TARGETS)) {
+    for (const locale of LOCALES) {
+      const path = app === "mobile" ? `mobile/lib/core/l10n/arb/app_${locale}.arb` : `${app}/messages/${locale}.json`;
+      let current;
+      try {
+        current = JSON.parse(await readFile(resolve(repo, path), "utf8"));
+      } catch {
+        continue; // fichier pas encore généré
+      }
+      const keys =
+        app === "mobile"
+          ? Object.keys(current).filter((k) => !k.startsWith("@") && !camelSource.has(k))
+          : Object.keys(flatten(current)).filter((k) => !(k in source));
+      orphans.push(...keys.map((k) => `${path} : ${k}`));
+    }
+  }
+  return orphans;
+}
+
+const orphans = await orphanKeys();
+if (orphans.length && !process.argv.includes("--force")) {
+  console.error(
+    `Ces clés n'existent que dans les fichiers générés et seraient effacées. Reportez-les dans shared/i18n, ou relancez avec --force :\n  ${orphans.join("\n  ")}`,
+  );
+  process.exit(1);
+}
 
 for (const [app, namespaces] of Object.entries(TARGETS)) {
   const keys = Object.keys(source).filter((k) => namespaces.includes(k.split(".")[0]));

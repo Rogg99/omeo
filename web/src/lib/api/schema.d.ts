@@ -1523,6 +1523,220 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/blog/pillars": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Piliers du blog, avec leur nombre d'articles parus */
+        get: operations["listBlogPillars"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/blog/articles": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Articles parus, du plus récent au plus ancien */
+        get: operations["listBlogArticles"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/blog/articles/home": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Les 8 derniers articles (carrousel de l'accueil) */
+        get: operations["listHomeBlogArticles"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/blog/articles/{slug}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Article (adresse dans l'une des langues rédigées)
+         * @description Texte dans la langue demandée si elle est rédigée, sinon en anglais puis en français (`locale` indique la langue servie).
+         */
+        get: operations["getBlogArticle"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/blog/articles/{slug}/like": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        /** Aimer un article (idempotent) */
+        put: operations["likeBlogArticle"];
+        post?: never;
+        /** Retirer son like (idempotent) */
+        delete: operations["unlikeBlogArticle"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/blog/articles/{slug}/comments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        /**
+         * Commentaires racines (du plus récent au plus ancien), avec leurs 2 premières réponses
+         * @description Public. Connecté, `liked` et `is_mine` sont renseignés et le lecteur voit aussi ses commentaires en attente.
+         */
+        get: operations["listBlogComments"];
+        put?: never;
+        /**
+         * Commenter, ou répondre (`parent_id`)
+         * @description Email vérifié requis. 5 par minute et 50 par jour. Répondre à une réponse rattache au commentaire racine et
+         *     mentionne son auteur (`reply_to_name`). Un texte suspect (lien, mot interdit, spam) est créé `pending` :
+         *     visible de son auteur seulement. L'auteur du commentaire visé reçoit une notification `blog_reply`.
+         */
+        post: operations["createBlogComment"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/blog/comments/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Supprimer son commentaire (une racine qui a des réponses devient « Commentaire supprimé ») */
+        delete: operations["deleteBlogComment"];
+        options?: never;
+        head?: never;
+        /** Modifier son commentaire (15 minutes après sa création) */
+        patch: operations["updateBlogComment"];
+        trace?: never;
+    };
+    "/blog/comments/{id}/replies": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        /** Toutes les réponses d'un commentaire racine (ordre chronologique, 200 au plus) */
+        get: operations["listBlogCommentReplies"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/blog/comments/{id}/like": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        get?: never;
+        /** Aimer un commentaire (idempotent) */
+        put: operations["likeBlogComment"];
+        post?: never;
+        /** Retirer son like d'un commentaire (idempotent) */
+        delete: operations["unlikeBlogComment"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/blog/comments/{id}/report": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Signaler un commentaire (masqué au 3e signalement, en attente de modération) */
+        post: operations["reportBlogComment"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/blog/sitemap": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Adresses de tous les articles parus (plan du site) */
+        get: operations["getBlogSitemap"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/legal/{kind}": {
         parameters: {
             query?: never;
@@ -2207,6 +2421,79 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/admin/blog/comments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** File de modération des commentaires du blog */
+        get: operations["adminListBlogComments"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/blog/comments/{id}/moderate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Approuver (solde les signalements), masquer ou supprimer un commentaire (journalisé) */
+        post: operations["adminModerateBlogComment"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/blog/topics": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Idées de sujets du bot, suggestions de mise à jour (Search Console) et sujets en cours */
+        get: operations["adminListBlogTopics"];
+        put?: never;
+        /** Ajouter une idée de sujet (journalisé) */
+        post: operations["adminCreateBlogTopic"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/blog/topics/{id}/action": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Écarter une idée, la remettre en idée, marquer une mise à jour comme faite, ou la supprimer (journalisé) */
+        post: operations["adminBlogTopicAction"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/admin/feedback": {
         parameters: {
             query?: never;
@@ -2820,6 +3107,121 @@ export interface components {
              */
             formatted?: string;
         };
+        BlogPillarRef: {
+            slug: string;
+            name: string;
+            color: string;
+        };
+        BlogPillar: components["schemas"]["BlogPillarRef"] & {
+            description: string;
+            articles_count: number;
+        };
+        /** @description Adresse de l'article par langue rédigée (clés = codes de langue) */
+        BlogSlugs: {
+            [key: string]: string;
+        };
+        BlogArticleSummary: {
+            /** Format: uuid */
+            id: string;
+            /** @description Adresse dans la langue servie */
+            slug: string;
+            /** @description Langue du texte servi */
+            locale: string;
+            pillar: components["schemas"]["BlogPillarRef"];
+            title: string;
+            excerpt: string;
+            cover: components["schemas"]["Image"] | null;
+            cover_alt: string;
+            reading_minutes: number;
+            /** Format: date-time */
+            published_at: string;
+            /** Format: date-time */
+            updated_at: string;
+            likes_count: number;
+            /** @description Commentaires et réponses visibles */
+            comments_count: number;
+        };
+        BlogArticle: components["schemas"]["BlogArticleSummary"] & {
+            /** @description Langues rédigées (les autres sont servies par repli) */
+            locales: string[];
+            slugs: components["schemas"]["BlogSlugs"];
+            /** @description Auteur de la photo de couverture, à afficher avec un lien (photos Unsplash) ; null sinon */
+            cover_credit?: {
+                name: string;
+                /** Format: uri */
+                url: string;
+            } | null;
+            /** @description Markdown, titres à partir de ## */
+            body: string;
+            key_points: string[];
+            faq: {
+                question: string;
+                answer: string;
+            }[];
+            quotes: {
+                text: string;
+                author: string;
+                /** Format: uri */
+                source_url: string;
+            }[];
+            sources: {
+                title: string;
+                publisher: string;
+                /** Format: uri */
+                url: string;
+                doi: string | null;
+                year: number | null;
+            }[];
+            seo: {
+                title: string;
+                description: string;
+                keyword: string;
+            };
+            author_name: string;
+            reviewed_by_name: string | null;
+            related: components["schemas"]["BlogArticleSummary"][];
+            /** @description Le lecteur connecté aime l'article (false si anonyme) */
+            liked: boolean;
+        };
+        BlogLikeState: {
+            liked: boolean;
+            likes_count: number;
+        };
+        /** @description Prénom et initiale du nom, jamais l'identifiant du compte */
+        BlogCommentAuthor: {
+            /** @example Awa D. */
+            name: string;
+            /** @example AD */
+            initials: string;
+        };
+        BlogComment: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            parent_id: string | null;
+            /** @description null si supprimé */
+            author: components["schemas"]["BlogCommentAuthor"] | null;
+            /** @description Texte brut ; vide si supprimé */
+            body: string;
+            /**
+             * @description `pending` : visible de son auteur seulement
+             * @enum {string}
+             */
+            status: "visible" | "pending" | "deleted";
+            is_mine: boolean;
+            liked: boolean;
+            likes_count: number;
+            replies_count: number;
+            /** @description Personne mentionnée (réponse à une réponse) */
+            reply_to_name: string | null;
+            edited: boolean;
+            /** @description Auteur et moins de 15 minutes */
+            can_edit: boolean;
+            /** Format: date-time */
+            created_at: string;
+            /** @description Racines de la liste seulement : les 2 premières réponses */
+            replies?: components["schemas"]["BlogComment"][];
+        };
         Image: {
             /** Format: uri */
             url: string;
@@ -2922,10 +3324,15 @@ export interface components {
             };
             /** Format: email */
             support_email?: string;
-            /** @description Liens publiés uniquement ; store absent = « Bientôt disponible » (bouton masqué) */
+            /** @description Liens des stores (vide : pas encore disponible). */
             store_urls?: {
                 google_play?: string;
                 app_store?: string;
+            };
+            /** @description Affichage de chaque bouton de store sur le site. */
+            store_visible?: {
+                google_play?: boolean;
+                app_store?: boolean;
             };
             /** @description Formulaire « Devenir testeur » ouvert */
             beta_signup_open?: boolean;
@@ -4033,6 +4440,8 @@ export interface components {
                 programs_challenges?: boolean;
                 rewards?: boolean;
                 prevention?: boolean;
+                /** @description Réponses à mes commentaires du blog */
+                blog_replies?: boolean;
                 /** @description Lié au consentement marketing */
                 campaigns?: boolean;
                 /** @description Toujours true : les notifications d'abonnement ne se désactivent pas */
@@ -4295,7 +4704,7 @@ export interface components {
             reason: string;
         };
         /** @enum {string} */
-        ContentTypeName: "foods" | "dishes" | "recipes" | "plants" | "exercises" | "workouts" | "programs" | "challenges" | "badges" | "levels" | "point-rules" | "prevention-tips" | "faq" | "legal" | "cities";
+        ContentTypeName: "foods" | "dishes" | "recipes" | "plants" | "exercises" | "workouts" | "programs" | "challenges" | "badges" | "levels" | "point-rules" | "prevention-tips" | "faq" | "legal" | "cities" | "blog-articles" | "blog-pillars" | "blog-sources";
         AdminContentRow: {
             /** Format: uuid */
             id: string;
@@ -4312,7 +4721,7 @@ export interface components {
             /** @description Verrou optimiste (requis en PATCH) */
             version?: number;
             /** @description Corps typé selon `type` dans l'URL */
-            data: components["schemas"]["AdminFood"] | components["schemas"]["AdminDish"] | components["schemas"]["AdminRecipe"] | components["schemas"]["AdminPlant"] | components["schemas"]["AdminExercise"] | components["schemas"]["AdminWorkout"] | components["schemas"]["AdminProgram"] | components["schemas"]["AdminChallenge"] | components["schemas"]["AdminBadge"] | components["schemas"]["AdminLevel"] | components["schemas"]["AdminPointRule"] | components["schemas"]["AdminPreventionTip"] | components["schemas"]["AdminFaq"] | components["schemas"]["AdminLegal"] | components["schemas"]["AdminCity"];
+            data: components["schemas"]["AdminFood"] | components["schemas"]["AdminDish"] | components["schemas"]["AdminRecipe"] | components["schemas"]["AdminPlant"] | components["schemas"]["AdminExercise"] | components["schemas"]["AdminWorkout"] | components["schemas"]["AdminProgram"] | components["schemas"]["AdminChallenge"] | components["schemas"]["AdminBadge"] | components["schemas"]["AdminLevel"] | components["schemas"]["AdminPointRule"] | components["schemas"]["AdminPreventionTip"] | components["schemas"]["AdminFaq"] | components["schemas"]["AdminLegal"] | components["schemas"]["AdminCity"] | components["schemas"]["AdminBlogArticle"] | components["schemas"]["AdminBlogPillar"] | components["schemas"]["AdminBlogSource"];
         };
         AdminContentItem: components["schemas"]["AdminContentRow"] & {
             version: number;
@@ -4526,6 +4935,114 @@ export interface components {
             timezone: string;
             is_suggested?: boolean;
         };
+        /** @description Publication refusée (400) sans source, ou sans adresse pour une langue rédigée. Sans `published_at`, parution immédiate ; une date future programme la parution. */
+        AdminBlogArticle: {
+            /** Format: uuid */
+            pillar_id: string;
+            slug: components["schemas"]["I18nText"];
+            title: components["schemas"]["I18nText"];
+            excerpt: components["schemas"]["I18nText"];
+            body: components["schemas"]["I18nText"];
+            key_points?: {
+                [key: string]: string[];
+            };
+            faq?: {
+                question: components["schemas"]["I18nText"];
+                answer: components["schemas"]["I18nText"];
+            }[];
+            seo_title?: components["schemas"]["I18nText"];
+            seo_description?: components["schemas"]["I18nText"];
+            keyword?: components["schemas"]["I18nText"];
+            cover_alt?: components["schemas"]["I18nText"];
+            /** Format: uuid */
+            cover_upload_id?: string | null;
+            author_name: string;
+            reviewed_by_name?: string;
+            source_ids?: string[];
+            quotes?: {
+                text: components["schemas"]["I18nText"];
+                author: string;
+                /** Format: uuid */
+                source_id: string;
+            }[];
+            /** Format: date-time */
+            published_at?: string | null;
+        };
+        AdminBlogPillar: {
+            slug: string;
+            name: components["schemas"]["I18nText"];
+            description: components["schemas"]["I18nText"];
+            color: string;
+            order?: number;
+        };
+        AdminBlogSource: {
+            title: string;
+            publisher: string;
+            /** Format: uri */
+            url: string;
+            doi?: string;
+            year?: number | null;
+        };
+        AdminBlogTopicPillar: {
+            /** Format: uuid */
+            id: string;
+            slug: string;
+            name: string;
+        };
+        AdminBlogTopicArticle: {
+            /** Format: uuid */
+            id: string;
+            title: string;
+            slug: string;
+        };
+        AdminBlogTopic: {
+            /** Format: uuid */
+            id: string;
+            title: string;
+            keyword: string;
+            pillar: components["schemas"]["AdminBlogTopicPillar"];
+            /** @enum {string} */
+            status: "idea" | "drafting" | "review" | "published" | "rejected";
+            /** @description Motif d'échec ou de rejet, ou baisse de clics pour une mise à jour */
+            note: string;
+            attempts: number;
+            sources_count: number;
+            /** @description Article publié à mettre à jour */
+            refresh_of: components["schemas"]["AdminBlogTopicArticle"] | null;
+            /** @description Brouillon ou article rédigé par le bot */
+            article: components["schemas"]["AdminBlogTopicArticle"] | null;
+            /** Format: date-time */
+            created_at: string;
+        };
+        AdminBlogCommentRow: {
+            /** Format: uuid */
+            id: string;
+            article: {
+                /** Format: uuid */
+                id: string;
+                title: string;
+                slug: string;
+            };
+            /** Format: uuid */
+            parent_id: string | null;
+            author: {
+                /** Format: uuid */
+                id: string;
+                name: string;
+                email: string;
+            } | null;
+            body: string;
+            /** @enum {string} */
+            status: "visible" | "pending" | "hidden";
+            moderation_reason: string;
+            reports_count: number;
+            report_reasons: {
+                [key: string]: number;
+            };
+            likes_count: number;
+            /** Format: date-time */
+            created_at: string;
+        };
         AdminFeedbackRow: {
             /** Format: uuid */
             id: string;
@@ -4580,6 +5097,8 @@ export interface components {
             /** @enum {string} */
             interval?: "month" | "year" | "none";
             is_featured?: boolean;
+            /** @description Affichée dans le catalogue public (site, app). */
+            is_public?: boolean;
             store_product_ids?: {
                 google?: string;
                 apple?: string;
@@ -4721,6 +5240,20 @@ export interface components {
                 vision_model?: string;
                 text_model?: string;
                 translation_model?: string;
+                /** @description Modèle du scan des repas ; vide : vision_model */
+                foodscan_model?: string;
+                /** @description Clé OpenRouter, stockée chiffrée et jamais renvoyée. Absente ou vide : inchangée ; null : effacée */
+                openrouter_api_key?: string | null;
+                /** @description Une clé OpenRouter est enregistrée */
+                readonly openrouter_api_key_set?: boolean;
+                /** @description 4 derniers caractères de la clé, précédés de … */
+                readonly openrouter_api_key_hint?: string | null;
+                /** @description Clé d'accès Unsplash (couvertures des brouillons du blog), stockée chiffrée et jamais renvoyée. Absente ou vide : inchangée ; null : effacée */
+                unsplash_access_key?: string | null;
+                /** @description Une clé Unsplash est enregistrée */
+                readonly unsplash_access_key_set?: boolean;
+                /** @description 4 derniers caractères de la clé, précédés de … */
+                readonly unsplash_access_key_hint?: string | null;
                 prompt_version?: string;
                 system_prompt?: string;
                 low_confidence_threshold?: number;
@@ -7639,6 +8172,403 @@ export interface operations {
             429: components["responses"]["RateLimited"];
         };
     };
+    listBlogPillars: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK, dans l'ordre de la rotation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BlogPillar"][];
+                };
+            };
+            429: components["responses"]["RateLimited"];
+        };
+    };
+    listBlogArticles: {
+        parameters: {
+            query?: {
+                /** @description Slug du pilier */
+                pillar?: string;
+                cursor?: components["parameters"]["Cursor"];
+                limit?: components["parameters"]["Limit"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CursorPage"] & {
+                        results: components["schemas"]["BlogArticleSummary"][];
+                    };
+                };
+            };
+            422: components["responses"]["ValidationError"];
+            429: components["responses"]["RateLimited"];
+        };
+    };
+    listHomeBlogArticles: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BlogArticleSummary"][];
+                };
+            };
+            429: components["responses"]["RateLimited"];
+        };
+    };
+    getBlogArticle: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BlogArticle"];
+                };
+            };
+            404: components["responses"]["NotFound"];
+            429: components["responses"]["RateLimited"];
+        };
+    };
+    likeBlogArticle: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BlogLikeState"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    unlikeBlogArticle: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BlogLikeState"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    listBlogComments: {
+        parameters: {
+            query?: {
+                cursor?: components["parameters"]["Cursor"];
+                limit?: components["parameters"]["Limit"];
+            };
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        results: components["schemas"]["BlogComment"][];
+                        next_cursor: string | null;
+                        comments_count: number;
+                    };
+                };
+            };
+            404: components["responses"]["NotFound"];
+            429: components["responses"]["RateLimited"];
+        };
+    };
+    createBlogComment: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @description Texte brut */
+                    body: string;
+                    /** Format: uuid */
+                    parent_id?: string | null;
+                };
+            };
+        };
+        responses: {
+            /** @description Créé */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BlogComment"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            422: components["responses"]["ValidationError"];
+            429: components["responses"]["RateLimited"];
+        };
+    };
+    deleteBlogComment: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Supprimé */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    updateBlogComment: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    body: string;
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BlogComment"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            422: components["responses"]["ValidationError"];
+        };
+    };
+    listBlogCommentReplies: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BlogComment"][];
+                };
+            };
+            404: components["responses"]["NotFound"];
+            429: components["responses"]["RateLimited"];
+        };
+    };
+    likeBlogComment: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BlogLikeState"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    unlikeBlogComment: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BlogLikeState"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    reportBlogComment: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @enum {string} */
+                    reason: "spam" | "abuse" | "misinformation" | "other";
+                };
+            };
+        };
+        responses: {
+            /** @description Signalé (un second signalement de la même personne est ignoré) */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            422: components["responses"]["ValidationError"];
+            429: components["responses"]["RateLimited"];
+        };
+    };
+    getBlogSitemap: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        pillar: string;
+                        slugs: components["schemas"]["BlogSlugs"];
+                        /** Format: date-time */
+                        updated_at: string;
+                    }[];
+                };
+            };
+            429: components["responses"]["RateLimited"];
+        };
+    };
     getLegalDocument: {
         parameters: {
             query?: never;
@@ -8836,6 +9766,189 @@ export interface operations {
             401: components["responses"]["Unauthorized"];
             403: components["responses"]["Forbidden"];
             422: components["responses"]["ValidationError"];
+        };
+    };
+    adminListBlogComments: {
+        parameters: {
+            query?: {
+                queue?: "pending" | "reported" | "hidden" | "visible";
+                q?: string;
+                page?: components["parameters"]["Page"];
+                page_size?: components["parameters"]["PageSize"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK (signalés : les plus signalés en premier ; autres files : les plus récents en premier) */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PageMeta"] & {
+                        results: components["schemas"]["AdminBlogCommentRow"][];
+                        counts: {
+                            pending: number;
+                            reported: number;
+                            hidden: number;
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+        };
+    };
+    adminModerateBlogComment: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @enum {string} */
+                    action: "approve" | "hide" | "delete";
+                    reason?: string;
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminBlogCommentRow"];
+                };
+            };
+            /** @description Supprimé */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: components["responses"]["ValidationError"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    adminListBlogTopics: {
+        parameters: {
+            query?: {
+                view?: "ideas" | "refresh" | "drafting" | "review" | "published" | "rejected";
+                q?: string;
+                page?: components["parameters"]["Page"];
+                page_size?: components["parameters"]["PageSize"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK (idées : les plus anciennes en premier, c'est l'ordre de reprise du bot) */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PageMeta"] & {
+                        results: components["schemas"]["AdminBlogTopic"][];
+                        counts: {
+                            ideas: number;
+                            refresh: number;
+                            rejected: number;
+                        };
+                        pillars: components["schemas"]["AdminBlogTopicPillar"][];
+                    };
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+        };
+    };
+    adminCreateBlogTopic: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    title: string;
+                    keyword?: string;
+                    /** Format: uuid */
+                    pillar_id: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Créée */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminBlogTopic"];
+                };
+            };
+            400: components["responses"]["ValidationError"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+        };
+    };
+    adminBlogTopicAction: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @enum {string} */
+                    action: "reject" | "restore" | "done" | "delete";
+                    reason?: string;
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminBlogTopic"];
+                };
+            };
+            /** @description Supprimé */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: components["responses"]["ValidationError"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     adminListFeedback: {

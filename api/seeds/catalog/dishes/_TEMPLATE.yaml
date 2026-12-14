@@ -3,7 +3,8 @@
 country: XX
 dishes:
   cle_du_plat:
-    name: { fr: Nom français, en: English name }
+    # fr et en obligatoires ; es, pt, ar, zh, ja, de conseillés (sinon repli sur l'anglais).
+    name: { fr: Nom français, en: English name, es: Nombre en español, pt: Nome em português, ar: الاسم بالعربية, zh: 中文名称, ja: 日本語名, de: Deutscher Name }
     aliases: [nom local 1, orthographe alternative, nom dans une autre langue du pays]
     # portion_g: 450            # facultatif : sinon somme des composants
     components:                  # grammes pour UNE portion standard, partie comestible, plat cuit

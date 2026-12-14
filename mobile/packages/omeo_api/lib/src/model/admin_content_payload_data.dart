@@ -3,14 +3,16 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:omeo_api/src/model/admin_blog_article_quotes_inner.dart';
+import 'package:omeo_api/src/model/admin_blog_article_faq_inner.dart';
+import 'package:omeo_api/src/model/admin_workout_steps_inner.dart';
+import 'package:omeo_api/src/model/meal_item_input.dart';
 import 'package:omeo_api/src/model/rule_def.dart';
 import 'package:omeo_api/src/model/legal_kind.dart';
 import 'package:omeo_api/src/model/goal.dart';
 import 'package:omeo_api/src/model/level.dart';
 import 'package:omeo_api/src/model/admin_recipe_ingredients_inner.dart';
 import 'package:omeo_api/src/model/admin_program_days_inner.dart';
-import 'package:omeo_api/src/model/admin_workout_steps_inner.dart';
-import 'package:omeo_api/src/model/meal_item_input.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
 
@@ -62,7 +64,7 @@ class AdminContentPayloadData {
 
     required this.components,
 
-    this.description,
+    required this.description,
 
     this.prepMinutes,
 
@@ -179,6 +181,44 @@ class AdminContentPayloadData {
     required this.timezone,
 
     this.isSuggested,
+
+    required this.pillarId,
+
+    required this.slug,
+
+    required this.excerpt,
+
+    this.keyPoints,
+
+    this.faq,
+
+    this.seoTitle,
+
+    this.seoDescription,
+
+    this.keyword,
+
+    this.coverAlt,
+
+    required this.authorName,
+
+    this.reviewedByName,
+
+    this.sourceIds,
+
+    this.quotes,
+
+    this.publishedAt,
+
+    required this.color,
+
+    required this.publisher,
+
+    required this.url,
+
+    this.doi,
+
+    this.year,
   });
 
   /// Admin uniquement. Clés = codes de langue.
@@ -253,8 +293,8 @@ class AdminContentPayloadData {
   final List<MealItemInput> components;
 
   /// Admin uniquement. Clés = codes de langue.
-  @JsonKey(name: r'description', required: false, includeIfNull: false)
-  final Map<String, String>? description;
+  @JsonKey(name: r'description', required: true, includeIfNull: false)
+  final Map<String, String> description;
 
   @JsonKey(name: r'prep_minutes', required: false, includeIfNull: false)
   final int? prepMinutes;
@@ -413,9 +453,8 @@ class AdminContentPayloadData {
   @JsonKey(name: r'topic', required: true, includeIfNull: false)
   final AdminContentPayloadDataTopicEnum topic;
 
-  /// Admin uniquement. Clés = codes de langue.
   @JsonKey(name: r'title', required: true, includeIfNull: false)
-  final Map<String, String> title;
+  final String title;
 
   /// Admin uniquement. Clés = codes de langue.
   @JsonKey(name: r'body', required: true, includeIfNull: false)
@@ -438,6 +477,7 @@ class AdminContentPayloadData {
   @JsonKey(name: r'answer', required: true, includeIfNull: false)
   final Map<String, String> answer;
 
+  // minimum: 0
   @JsonKey(name: r'order', required: false, includeIfNull: false)
   final int? order;
 
@@ -455,6 +495,68 @@ class AdminContentPayloadData {
 
   @JsonKey(name: r'is_suggested', required: false, includeIfNull: false)
   final bool? isSuggested;
+
+  @JsonKey(name: r'pillar_id', required: true, includeIfNull: false)
+  final String pillarId;
+
+  @JsonKey(name: r'slug', required: true, includeIfNull: false)
+  final String slug;
+
+  /// Admin uniquement. Clés = codes de langue.
+  @JsonKey(name: r'excerpt', required: true, includeIfNull: false)
+  final Map<String, String> excerpt;
+
+  @JsonKey(name: r'key_points', required: false, includeIfNull: false)
+  final Map<String, List<String>>? keyPoints;
+
+  @JsonKey(name: r'faq', required: false, includeIfNull: false)
+  final List<AdminBlogArticleFaqInner>? faq;
+
+  /// Admin uniquement. Clés = codes de langue.
+  @JsonKey(name: r'seo_title', required: false, includeIfNull: false)
+  final Map<String, String>? seoTitle;
+
+  /// Admin uniquement. Clés = codes de langue.
+  @JsonKey(name: r'seo_description', required: false, includeIfNull: false)
+  final Map<String, String>? seoDescription;
+
+  /// Admin uniquement. Clés = codes de langue.
+  @JsonKey(name: r'keyword', required: false, includeIfNull: false)
+  final Map<String, String>? keyword;
+
+  /// Admin uniquement. Clés = codes de langue.
+  @JsonKey(name: r'cover_alt', required: false, includeIfNull: false)
+  final Map<String, String>? coverAlt;
+
+  @JsonKey(name: r'author_name', required: true, includeIfNull: false)
+  final String authorName;
+
+  @JsonKey(name: r'reviewed_by_name', required: false, includeIfNull: false)
+  final String? reviewedByName;
+
+  @JsonKey(name: r'source_ids', required: false, includeIfNull: false)
+  final List<String>? sourceIds;
+
+  @JsonKey(name: r'quotes', required: false, includeIfNull: false)
+  final List<AdminBlogArticleQuotesInner>? quotes;
+
+  @JsonKey(name: r'published_at', required: false, includeIfNull: false)
+  final DateTime? publishedAt;
+
+  @JsonKey(name: r'color', required: true, includeIfNull: false)
+  final String color;
+
+  @JsonKey(name: r'publisher', required: true, includeIfNull: false)
+  final String publisher;
+
+  @JsonKey(name: r'url', required: true, includeIfNull: false)
+  final String url;
+
+  @JsonKey(name: r'doi', required: false, includeIfNull: false)
+  final String? doi;
+
+  @JsonKey(name: r'year', required: false, includeIfNull: false)
+  final int? year;
 
   @override
   bool operator ==(Object other) =>
@@ -536,7 +638,26 @@ class AdminContentPayloadData {
           other.kind == kind &&
           other.requiresReaccept == requiresReaccept &&
           other.timezone == timezone &&
-          other.isSuggested == isSuggested;
+          other.isSuggested == isSuggested &&
+          other.pillarId == pillarId &&
+          other.slug == slug &&
+          other.excerpt == excerpt &&
+          other.keyPoints == keyPoints &&
+          other.faq == faq &&
+          other.seoTitle == seoTitle &&
+          other.seoDescription == seoDescription &&
+          other.keyword == keyword &&
+          other.coverAlt == coverAlt &&
+          other.authorName == authorName &&
+          other.reviewedByName == reviewedByName &&
+          other.sourceIds == sourceIds &&
+          other.quotes == quotes &&
+          other.publishedAt == publishedAt &&
+          other.color == color &&
+          other.publisher == publisher &&
+          other.url == url &&
+          other.doi == doi &&
+          other.year == year;
 
   @override
   int get hashCode =>
@@ -583,7 +704,7 @@ class AdminContentPayloadData {
       videoUploadId.hashCode +
       subtitleUploadIds.hashCode +
       goal.hashCode +
-      coverUploadId.hashCode +
+      (coverUploadId == null ? 0 : coverUploadId.hashCode) +
       weeks.hashCode +
       points.hashCode +
       (badgeId == null ? 0 : badgeId.hashCode) +
@@ -616,7 +737,26 @@ class AdminContentPayloadData {
       kind.hashCode +
       requiresReaccept.hashCode +
       timezone.hashCode +
-      isSuggested.hashCode;
+      isSuggested.hashCode +
+      pillarId.hashCode +
+      slug.hashCode +
+      excerpt.hashCode +
+      keyPoints.hashCode +
+      faq.hashCode +
+      seoTitle.hashCode +
+      seoDescription.hashCode +
+      keyword.hashCode +
+      coverAlt.hashCode +
+      authorName.hashCode +
+      reviewedByName.hashCode +
+      sourceIds.hashCode +
+      quotes.hashCode +
+      (publishedAt == null ? 0 : publishedAt.hashCode) +
+      color.hashCode +
+      publisher.hashCode +
+      url.hashCode +
+      doi.hashCode +
+      (year == null ? 0 : year.hashCode);
 
   factory AdminContentPayloadData.fromJson(Map<String, dynamic> json) =>
       _$AdminContentPayloadDataFromJson(json);

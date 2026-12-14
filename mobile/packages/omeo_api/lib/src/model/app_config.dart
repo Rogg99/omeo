@@ -3,6 +3,7 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:omeo_api/src/model/app_config_store_visible.dart';
 import 'package:omeo_api/src/model/app_config_trial_days.dart';
 import 'package:omeo_api/src/model/locale.dart';
 import 'package:omeo_api/src/model/app_config_store_urls.dart';
@@ -43,6 +44,8 @@ class AppConfig {
     this.supportEmail,
 
     this.storeUrls,
+
+    this.storeVisible,
   });
 
   @JsonKey(name: r'min_version', required: true, includeIfNull: false)
@@ -82,6 +85,9 @@ class AppConfig {
   @JsonKey(name: r'store_urls', required: false, includeIfNull: false)
   final AppConfigStoreUrls? storeUrls;
 
+  @JsonKey(name: r'store_visible', required: false, includeIfNull: false)
+  final AppConfigStoreVisible? storeVisible;
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -96,7 +102,8 @@ class AppConfig {
           other.quotasDisplay == quotasDisplay &&
           other.legalVersions == legalVersions &&
           other.supportEmail == supportEmail &&
-          other.storeUrls == storeUrls;
+          other.storeUrls == storeUrls &&
+          other.storeVisible == storeVisible;
 
   @override
   int get hashCode =>
@@ -110,7 +117,8 @@ class AppConfig {
       quotasDisplay.hashCode +
       legalVersions.hashCode +
       supportEmail.hashCode +
-      storeUrls.hashCode;
+      storeUrls.hashCode +
+      storeVisible.hashCode;
 
   factory AppConfig.fromJson(Map<String, dynamic> json) =>
       _$AppConfigFromJson(json);

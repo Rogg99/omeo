@@ -13,6 +13,7 @@ class OmeoTextField extends StatelessWidget {
   const OmeoTextField({
     super.key,
     this.controller,
+    this.focusNode,
     this.label,
     this.hint,
     this.icon,
@@ -37,6 +38,9 @@ class OmeoTextField extends StatelessWidget {
   });
 
   final TextEditingController? controller;
+
+  /// Focus piloté par l'écran (réponse à un commentaire…).
+  final FocusNode? focusNode;
 
   /// Libellé au-dessus du champ ; à défaut [hint] sert de libellé lu.
   final String? label;
@@ -104,6 +108,7 @@ class OmeoTextField extends StatelessWidget {
           ),
         TextField(
           controller: controller,
+          focusNode: focusNode,
           autofocus: autofocus,
           enabled: enabled,
           obscureText: obscure,

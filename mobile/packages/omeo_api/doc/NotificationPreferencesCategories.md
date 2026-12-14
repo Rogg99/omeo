@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **programsChallenges** | **bool** |  | [optional] 
 **rewards** | **bool** |  | [optional] 
 **prevention** | **bool** |  | [optional] 
+**blogReplies** | **bool** | Réponses à mes commentaires du blog | [optional] 
 **campaigns** | **bool** | Lié au consentement marketing | [optional] 
 **subscription** | **bool** | Toujours true : les notifications d'abonnement ne se désactivent pas | [optional] 
 

@@ -70,8 +70,6 @@ def plan_catalog_out(plans: list[Plan], *, locale: str, provider_code: str | Non
     monthly = next((p for p in plans if p.interval == "month"), None)
     out = []
     for plan in plans:
-        if plan.code in ("trial", "free"):
-            continue
         equivalent = pricing.monthly_equivalent(plan.price_cents, plan.interval)
         body: dict[str, Any] = {
             "code": plan.code,

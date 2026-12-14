@@ -24,6 +24,7 @@ const planSchema = z.object({
   price_cents: z.number().int().min(0).max(100_000),
   active: z.boolean(),
   is_featured: z.boolean(),
+  is_public: z.boolean(),
   // Produit du forfait chez chaque agrégateur web (Chariow : lien de paiement ou prd_…)
   web_product_ids: z
     .object({ chariow: z.string().max(300), stripe: z.string().max(300) })
@@ -31,7 +32,7 @@ const planSchema = z.object({
     .optional(),
 });
 
-/** Modification d'une offre (prix, mise en avant, activation) : toujours à quatre yeux. */
+/** Modification d'une offre (prix, mise en avant, publication, produit Chariow, activation) : toujours à quatre yeux. */
 export async function updatePlan(raw: unknown): Promise<ActionResult<components["schemas"]["AdminPlan"]>> {
   return staffAppliedAction(raw, planSchema, ({ code, ...plan }, ctx) => source.billing.updatePlan(code, plan, ctx));
 }

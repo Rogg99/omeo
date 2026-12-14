@@ -28,6 +28,22 @@ function outOfBounds(nutrition: Settings["nutrition"]): Record<string, { code: s
   return errors;
 }
 
+/** Comme l'API : une clé n'est jamais conservée en clair ni renvoyée, seuls `_set` et `_hint` changent. */
+const SECRET_NAMES = ["unsplash_access_key"] as const;
+
+function mockSecret(current: Settings["ai"], next: Settings["ai"] | undefined): Settings["ai"] {
+  if (!next) return current;
+  const merged: Record<string, unknown> = { ...current, ...next };
+  for (const name of SECRET_NAMES) {
+    const key = next[name];
+    delete merged[name];
+    if (key === null) Object.assign(merged, { [`${name}_set`]: false, [`${name}_hint`]: null });
+    else if (key) Object.assign(merged, { [`${name}_set`]: true, [`${name}_hint`]: `…${key.slice(-4)}` });
+    else Object.assign(merged, { [`${name}_set`]: current?.[`${name}_set`], [`${name}_hint`]: current?.[`${name}_hint`] });
+  }
+  return merged as Settings["ai"];
+}
+
 export const settingsMock: SettingsRepository = {
   get: (ctx) => run(ctx, { permission: "settings.view" }, () => store().settings),
 
@@ -47,7 +63,7 @@ export const settingsMock: SettingsRepository = {
         changes.nutrition !== undefined && JSON.stringify(changes.nutrition) !== JSON.stringify(current.nutrition);
       const apply = () => {
         const before = structuredClone(current);
-        store().settings = { ...current, ...changes };
+        store().settings = { ...current, ...changes, ai: mockSecret(current.ai, changes.ai) };
         audit(staff, "settings.edit", { type: "settings", id: "app" }, before, { ...changes, reason });
       };
       if (nutritionChanged && fourEyesEnabled("settings")) {

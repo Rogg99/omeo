@@ -25,7 +25,8 @@
     "plus": {
       "name": "Omeo Plus",
       "discover": "Discover Omeo Plus"
-    }
+    },
+    "action_view": "View"
   },
   "errors": {
     "validation_error": "Some information is invalid.",
@@ -98,7 +99,10 @@
       "og_tagline": "Snap. Understand. Eat better.",
       "app_description": "Nutrition and fitness tracking with meal photo analysis, built for African dishes.",
       "org_description": "Omeo publishes a nutrition and fitness tracking app.",
-      "keywords": "nutrition app, calorie counter, African food, meal photo analysis, food tracking, diet, weight loss, fitness, health, Omeo"
+      "keywords": "nutrition app, calorie counter, African food, meal photo analysis, food tracking, diet, weight loss, fitness, health, Omeo",
+      "blog_title": "Health blog: nutrition, cardio, fitness and wellbeing",
+      "blog_description": "Clear, evidence-based articles on nutrition, heart health, exercise, health tracking, sleep and new research. A new article every week.",
+      "blog_pillar_title": "{pillar}: blog articles"
     },
     "a11y": {
       "skip_to_content": "Skip to content",
@@ -118,6 +122,7 @@
     "nav": {
       "features": "Features",
       "pricing": "Pricing",
+      "blog": "Blog",
       "faq": "FAQ",
       "contact": "Contact",
       "subscription": "My subscription",
@@ -158,6 +163,7 @@
       "apple_label": "Download Omeo on the App Store",
       "qr_label": "QR code: scan it with your phone to download Omeo",
       "qr_hint": "Scan to download",
+      "soon": "Coming soon on",
       "coming_soon": "Coming soon"
     },
     "home": {
@@ -491,6 +497,71 @@
     "error": {
       "title": "Something went wrong",
       "body": "The page couldn't be displayed. Please try again shortly."
+    },
+    "blog": {
+      "eyebrow": "The Omeo blog",
+      "title": "Understand your health, one article at a time",
+      "lead": "Nutrition, cardio, exercise, sleep and new research: clear, sourced articles that help day to day. A new one every Tuesday.",
+      "pillars": "Topics",
+      "all": "All articles",
+      "empty": "No articles yet. Check back soon!",
+      "older": "Older articles",
+      "unavailable": "The blog is temporarily unavailable. Please try again in a few minutes.",
+      "reading_time": "{minutes} min read",
+      "breadcrumb": "Breadcrumb",
+      "by": "By {author}",
+      "updated": "updated {date}",
+      "reviewed_by": "Reviewed by {name}",
+      "fallback_language": "This article is not yet translated into your language, so it is shown in its original language.",
+      "contents": "Contents",
+      "key_points": "Key points",
+      "faq": "Frequently asked questions",
+      "sources": "Sources",
+      "disclaimer": "This article is for information and does not replace medical advice. If you have a health condition, talk to a health professional before changing your treatment or diet.",
+      "cta_title": "Go from reading to doing",
+      "cta_lead": "Snap your plate, track your meals and activity, and see your progress week after week.",
+      "related": "Read next",
+      "social": {
+        "title": "Comments",
+        "count": "{count, plural, =0 {No comments} one {# comment} other {# comments}}",
+        "likes": "{count, plural, =0 {No likes} one {# like} other {# likes}}",
+        "like_article": "Like this article",
+        "like": "Like",
+        "placeholder": "Share your experience or ask a question",
+        "reply_placeholder": "Your reply to {name}",
+        "send": "Post",
+        "sending": "Posting…",
+        "reply": "Reply",
+        "cancel": "Cancel",
+        "edit": "Edit",
+        "save": "Save",
+        "delete": "Delete",
+        "delete_confirm": "Delete this comment?",
+        "report": "Report",
+        "report_title": "Why are you reporting this comment?",
+        "reason_spam": "Spam or advertising",
+        "reason_abuse": "Abusive language",
+        "reason_misinformation": "Health misinformation",
+        "reason_other": "Other",
+        "reported": "Thanks, we'll take a look at this comment.",
+        "deleted": "Comment deleted",
+        "edited": "edited",
+        "pending": "Awaiting review: only you can see it.",
+        "show_replies": "{count, plural, one {View reply} other {View # replies}}",
+        "more": "More comments",
+        "empty": "Be the first to comment.",
+        "login_prompt": "Sign in to like and comment.",
+        "login": "Sign in",
+        "verify_email": "Confirm your email address in the app to comment.",
+        "error": "That didn't work. Try again in a moment.",
+        "rate_limited": "Easy! Wait a little before posting again.",
+        "edit_closed": "The 15-minute editing window has passed.",
+        "loading": "Loading comments…",
+        "chars_left": "{count, plural, one {# character left} other {# characters left}}",
+        "rules": "Be kind. No links or medical advice: suspicious comments are reviewed before they appear.",
+        "replying_to": "replying to {name}"
+      },
+      "photo_credit": "Photo: {name} on Unsplash"
     },
     "beta": {
       "meta_title": "Become an Omeo tester",

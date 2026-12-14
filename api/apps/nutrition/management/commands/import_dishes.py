@@ -35,6 +35,7 @@ import yaml
 from django.core.management.base import BaseCommand, CommandError, CommandParser
 from django.db import transaction
 
+from apps.core.i18n import fill_missing_locales, with_missing_locales
 from apps.core.models import ContentStatus
 from apps.nutrition import services as nutrition
 from apps.nutrition.models import Dish, DishComponent, Food
@@ -151,10 +152,14 @@ class Command(BaseCommand):
     def _import(self, country: str, row: DishRow, foods: dict[str, Food], *, update_drafts: bool) -> str:
         dish = Dish.objects.filter(country=country, name__fr=row.name["fr"]).first()
         if dish is not None and not (update_drafts and dish.status == ContentStatus.DRAFT):
+            # Plat déjà relu : seules les langues qui manquent à son nom sont ajoutées.
+            fill_missing_locales(dish, {"name": row.name})
             return "skipped"
         outcome = "updated" if dish is not None else "created"
         if dish is None:
             dish = Dish(country=country, name=row.name, status=ContentStatus.DRAFT)
+        else:
+            dish.name = with_missing_locales(dish.name, row.name) or dish.name
         dish.aliases = sorted(set(dish.aliases) | set(row.aliases))
         dish.standard_portion_g = row.portion_g
         dish.save()

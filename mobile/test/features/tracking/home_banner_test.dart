@@ -16,6 +16,8 @@ const HomeNavigation _navigation = (
   openProgram: null,
   openChallenge: null,
   openRewards: null,
+  openArticle: null,
+  openBlog: null,
 );
 
 const _body =

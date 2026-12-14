@@ -11,6 +11,7 @@ import type { BillingRepository } from "./billing";
 import type { CampaignsRepository } from "./campaigns";
 import type { ContentRepository } from "./content";
 import type { DashboardRepository } from "./dashboard";
+import type { BlogModerationRepository } from "./blog";
 import type { FeedbackRepository } from "./feedback";
 import type { IntegrationsRepository } from "./integrations";
 import type { MeRepository } from "./me";
@@ -30,6 +31,7 @@ export interface DataSource {
   readonly users: UsersRepository;
   readonly content: ContentRepository;
   readonly feedback: FeedbackRepository;
+  readonly blog: BlogModerationRepository;
   readonly billing: BillingRepository;
   readonly support: SupportRepository;
   readonly campaigns: CampaignsRepository;

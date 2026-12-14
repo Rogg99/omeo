@@ -10,6 +10,8 @@ const phoneRequired = false;
 
 import type { AuthedContext, DataSource, Problem, Result } from "../types";
 import { ACCOUNTS, DEMO_PASSWORD, findAccount, me, planName, planPrice, PROMO_CODES, type AccountFixture } from "./fixtures/accounts";
+import { mockArticle, mockArticleId, mockArticles, mockPillars, mockSitemap } from "./fixtures/blog";
+import * as social from "./fixtures/blog-social";
 import { contentFor } from "./fixtures/content";
 import { usd } from "./money";
 import { fieldError, problem } from "./problems";
@@ -56,6 +58,24 @@ function authenticate(ctx: AuthedContext): Authed | Problem {
   if (!s) return problem(401, claims ? "not_authenticated" : "token_expired");
   const account = state.sessionAccount(s);
   return scenarioProblem(account) ?? { session: s, account };
+}
+
+/** Lecteur facultatif : un jeton invalide se lit comme un visiteur anonyme. */
+function viewerOf(ctx: object): social.Viewer {
+  if (!("accessToken" in ctx)) return undefined;
+  const a = authenticate(ctx as AuthedContext);
+  return isProblem(a) ? undefined : a.account;
+}
+
+const SOCIAL_FAILURES = {
+  not_found: 404,
+  not_comment_author: 403,
+  edit_window_closed: 409,
+  cannot_report_own_comment: 409,
+} as const;
+
+function socialFailure<T>(code: keyof typeof SOCIAL_FAILURES): Promise<Result<T>> {
+  return fail(problem(SOCIAL_FAILURES[code], code));
 }
 
 function isProblem(v: Authed | Problem): v is Problem {
@@ -114,21 +134,84 @@ const source: DataSource = {
       const doc = contentFor(locale).legal[kind];
       return doc ? respond({ kind, locale, ...doc }) : fail(problem(404, "not_found"));
     },
-    // Démo : stores pas encore publiés (« Bientôt disponible »), programme bêta ouvert
-    config: () =>
+    // Démo : Google Play disponible, App Store « Bientôt disponible »
+    stores: () =>
       respond({
-        min_version: { android: "1.0.0", ios: "1.0.0" },
-        latest_version: { android: "1.0.0", ios: "1.0.0" },
-        locales: ["fr", "en", "es", "pt", "ar", "zh", "ja", "de"],
-        features: {},
-        quotas_display: {},
-        legal_versions: {},
-        store_urls: {},
-        beta_signup_open: true,
+        store_urls: { google_play: "https://play.google.com/store/apps/details?id=com.steps.app.omeo", app_store: "" },
+        store_visible: { google_play: true, app_store: true },
       }),
   },
 
+  blog: {
+    pillars: (locale) => respond(mockPillars(locale)),
+    articles: (locale, { pillar, limit }) => respond({ results: mockArticles(locale, pillar).slice(0, limit ?? 20), next_cursor: null }),
+    article: (locale, slug) => {
+      const article = mockArticle(locale, slug);
+      return article ? respond(article) : fail(problem(404, "not_found"));
+    },
+    sitemap: () => respond(mockSitemap()),
+  },
+
+  blogSocial: {
+    viewer: (slug, ctx) => {
+      const a = authenticate(ctx);
+      const id = mockArticleId(slug);
+      if (isProblem(a)) return fail(a);
+      if (!id) return fail(problem(404, "not_found"));
+      return respond({ liked: social.articleLiked(id, a.account), likes_count: social.articleLikesCount(id) });
+    },
+    comments: (slug, _cursor, ctx) => {
+      const id = mockArticleId(slug);
+      if (!id) return fail(problem(404, "not_found"));
+      return respond({ results: social.listRoots(id, viewerOf(ctx)), next_cursor: null, comments_count: social.articleCommentsCount(id) });
+    },
+    replies: (id, ctx) => {
+      const replies = social.listReplies(id, viewerOf(ctx));
+      return replies ? respond(replies) : fail(problem(404, "not_found"));
+    },
+    likeArticle: (slug, liked, ctx) => {
+      const a = authenticate(ctx);
+      const id = mockArticleId(slug);
+      if (isProblem(a)) return fail(a);
+      return id ? respond(social.setArticleLike(id, a.account.id, liked)) : fail(problem(404, "not_found"));
+    },
+    likeComment: (id, liked, ctx) => {
+      const a = authenticate(ctx);
+      if (isProblem(a)) return fail(a);
+      const state = social.likeComment(id, a.account, liked);
+      return state ? respond(state) : fail(problem(404, "not_found"));
+    },
+    createComment: (slug, input, ctx) => {
+      const a = authenticate(ctx);
+      const id = mockArticleId(slug);
+      if (isProblem(a)) return fail(a);
+      if (!a.account.emailVerified) return fail(problem(403, "email_not_verified"));
+      if (!id) return fail(problem(404, "not_found"));
+      const created = social.addComment(id, a.account, input.body, input.parent_id ?? null);
+      return typeof created === "string" ? socialFailure(created) : respond(created);
+    },
+    editComment: (id, body, ctx) => {
+      const a = authenticate(ctx);
+      if (isProblem(a)) return fail(a);
+      const edited = social.editComment(id, a.account, body);
+      return typeof edited === "string" ? socialFailure(edited) : respond(edited);
+    },
+    deleteComment: (id, ctx) => {
+      const a = authenticate(ctx);
+      if (isProblem(a)) return fail(a);
+      const failure = social.removeComment(id, a.account);
+      return failure ? socialFailure(failure) : respond(null);
+    },
+    reportComment: (id, _reason, ctx) => {
+      const a = authenticate(ctx);
+      if (isProblem(a)) return fail(a);
+      const failure = social.reportComment(id, a.account);
+      return failure ? socialFailure(failure) : respond(null);
+    },
+  },
+
   beta: {
+    open: () => respond(true),
     signup: () => respond(null),
     confirm: (token) => (token ? respond(null) : fail(problem(400, "validation_error"))),
     unsubscribe: () => respond(null),

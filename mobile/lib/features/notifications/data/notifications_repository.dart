@@ -24,6 +24,16 @@ abstract interface class NotificationsRepository {
   Future<NotificationPreferences> updatePreferences(
     NotificationPreferences preferences,
   );
+
+  /// Enregistre (ou met à jour) le jeton push de cet appareil.
+  Future<void> registerDevice({
+    required String token,
+    required RegisterPushDeviceRequestPlatformEnum platform,
+    String? appVersion,
+  });
+
+  /// Retire le jeton push de cet appareil (déconnexion).
+  Future<void> unregisterDevice(String token);
 }
 
 /// Implémentation sur l'API réelle.
@@ -70,6 +80,25 @@ final class NotificationsApiRepository implements NotificationsRepository {
       notificationPreferences: preferences,
     ),
   );
+
+  @override
+  Future<void> registerDevice({
+    required String token,
+    required RegisterPushDeviceRequestPlatformEnum platform,
+    String? appVersion,
+  }) => guardApi(
+    () => _api.registerPushDevice(
+      registerPushDeviceRequest: RegisterPushDeviceRequest(
+        token: token,
+        platform: platform,
+        appVersion: appVersion,
+      ),
+    ),
+  );
+
+  @override
+  Future<void> unregisterDevice(String token) =>
+      guardApi(() => _api.unregisterPushDevice(token: token));
 }
 
 final Provider<NotificationsRepository> notificationsRepositoryProvider =

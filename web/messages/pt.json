@@ -127,7 +127,8 @@
       "contact": "Contato",
       "subscription": "Minha assinatura",
       "download": "Baixar",
-      "menu": "Menu"
+      "menu": "Menu",
+      "beta": "Ser testador"
     },
     "footer": {
       "tagline": "Fotografe. Entenda. Coma melhor. O acompanhamento nutricional pensado para os pratos da África, e depois do mundo.",
@@ -162,7 +163,8 @@
       "apple_label": "Baixar o Omeo na App Store",
       "qr_label": "QR code: escaneie com seu celular para baixar o Omeo",
       "qr_hint": "Escaneie para baixar",
-      "soon": "Em breve na"
+      "soon": "Em breve na",
+      "coming_soon": "Em breve"
     },
     "home": {
       "hero_lead": "Fotografe seu prato: o Omeo reconhece o prato, estima as porções e mostra como você está. Ndolé, thieboudienne, attiéké… a gente conhece.",
@@ -290,7 +292,8 @@
       "plan_plus": "Plus",
       "faq_title": "Dúvidas sobre a assinatura",
       "unavailable": "Os preços estão indisponíveis no momento. Tente de novo em instantes.",
-      "plan_trial": "Teste"
+      "plan_trial": "Teste",
+      "checkout_coming_soon": "Pagamento online em breve"
     },
     "faq": {
       "eyebrow": "Ajuda",
@@ -559,6 +562,37 @@
         "replying_to": "em resposta a {name}"
       },
       "photo_credit": "Foto: {name} no Unsplash"
+    },
+    "beta": {
+      "meta_title": "Seja testador do Omeo",
+      "meta_description": "Inscreva-se para testar antes de todos a última versão beta do Omeo.",
+      "eyebrow": "Programa beta",
+      "title": "Teste o Omeo antes de todos",
+      "lead": "Receba a última versão beta do app e ajude-nos a melhorá-lo.",
+      "step1": "Inscreva-se e confirme o seu e-mail.",
+      "step2": "A equipe valida a sua inscrição.",
+      "step3": "Você recebe por e-mail o link da última versão e de cada nova versão.",
+      "form_title": "Minha inscrição",
+      "email": "E-mail",
+      "name": "Nome (opcional)",
+      "platform": "Meu telefone",
+      "android": "Android",
+      "ios": "iPhone",
+      "consent": "Aceito receber os e-mails do programa beta (cancelamento com um clique).",
+      "submit": "Ser testador",
+      "sending": "Enviando…",
+      "sent_title": "Verifique o seu e-mail",
+      "sent_body": "Se a inscrição for possível, um link de confirmação foi enviado para {email}.",
+      "closed": "As inscrições no programa beta estão fechadas por enquanto.",
+      "confirm_title": "Confirmar minha inscrição",
+      "confirm_submit": "Confirmar meu e-mail",
+      "confirm_done_title": "E-mail confirmado",
+      "confirm_done_body": "A equipe vai validar a sua inscrição; depois você receberá por e-mail o link da última versão.",
+      "unsubscribe_title": "Sair do programa beta",
+      "unsubscribe_submit": "Cancelar inscrição",
+      "unsubscribe_done_title": "Inscrição cancelada",
+      "unsubscribe_done_body": "Você não receberá mais as versões beta.",
+      "token_invalid": "Este link é inválido ou expirou. Inscreva-se novamente na página do programa beta."
     }
   }
 }

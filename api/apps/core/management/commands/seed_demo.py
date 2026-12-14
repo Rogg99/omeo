@@ -437,8 +437,8 @@ class Command(BaseCommand):
         for slug in ("moussa", "aicha", "fatou", "koffi"):
             Trial.objects.filter(user=users[slug]).update(ends_at=now - timedelta(days=10))
             invalidate_entitlement(users[slug].pk)
-        Plan.objects.filter(code="plus_monthly").update(web_price_id="price_demo_monthly")
-        Plan.objects.filter(code="plus_annual").update(web_price_id="price_demo_annual")
+        Plan.objects.filter(code="plus_monthly").update(web_product_ids={"stripe": "price_demo_monthly"})
+        Plan.objects.filter(code="plus_annual").update(web_product_ids={"stripe": "price_demo_annual"})
         store = VerifiedSubscription(
             channel="google_play",
             external_id="demo-fatou-token",

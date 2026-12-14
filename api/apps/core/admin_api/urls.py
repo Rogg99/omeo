@@ -12,4 +12,6 @@ urlpatterns = [
     path("admin/approvals/<uuid:id>/cancel", views.ApprovalCancelView.as_view()),
     path("admin/audit", views.AuditView.as_view()),
     path("admin/settings", views.SettingsView.as_view()),
+    path("admin/integrations", views.IntegrationsView.as_view()),
+    path("admin/integrations/<str:kind>/<str:code>", views.IntegrationDetailView.as_view()),
 ]

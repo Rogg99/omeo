@@ -10,7 +10,6 @@ import logging
 from datetime import datetime, timedelta
 from typing import Any, Final
 
-from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.db import IntegrityError, transaction
 from django.db.models import F, Sum
@@ -29,11 +28,11 @@ from apps.billing.models import (
     WebhookEvent,
 )
 from apps.billing.providers import app_store, google_play
-from apps.billing.providers.base import PaymentProvider, VerifiedSubscription
-from apps.billing.providers.chariow import ChariowProvider
+from apps.billing.providers.base import InvalidSignatureError, PaymentProvider, VerifiedSubscription
+from apps.billing.providers.chariow import ChariowProvider, chariow_product_id
 from apps.billing.providers.stripe import StripeProvider
 from apps.billing.services import invalidate_entitlement
-from apps.core import events, settings_store
+from apps.core import events, integrations, settings_store
 from apps.core.errors import Conflict, ValidationFailed
 
 logger = logging.getLogger(__name__)
@@ -41,11 +40,39 @@ logger = logging.getLogger(__name__)
 STORE_CHANNELS: Final = (Channel.GOOGLE_PLAY, Channel.APP_STORE)
 
 
+class PaymentsUnavailable(Conflict):
+    def __init__(self) -> None:
+        super().__init__(code="web_checkout_unavailable", detail="no payment provider is configured")
+
+
+def payment_provider_code() -> str | None:
+    """Code de l'agrégateur en service (configuré dans l'admin), ou None si le paiement web est indisponible."""
+    active = integrations.active_payment()
+    return active.code if active else None
+
+
 def payment_provider() -> PaymentProvider:
-    """Agrégateur du paiement web, choisi par PAYMENTS_PROVIDER (stripe ou chariow)."""
-    if settings.PAYMENTS_PROVIDER == "chariow":
-        return ChariowProvider()
-    return StripeProvider()
+    """Agrégateur du paiement web actif (admin > fournisseurs). Aucun = paiement web indisponible (409)."""
+    active = integrations.active_payment()
+    if active is None:
+        raise PaymentsUnavailable()
+    if active.code == "chariow":
+        return ChariowProvider(api_key=active.secret("secret_key"), webhook_secret=active.secret("webhook_secret"))
+    return StripeProvider(secret_key=active.secret("secret_key"), webhook_secret=active.secret("webhook_secret"))
+
+
+def web_product_id(plan: Plan, provider_code: str | None) -> str:
+    """Produit du forfait chez l'agrégateur (Chariow : identifiant `prd_…` ou lien de paiement du produit)."""
+    if not provider_code:
+        return ""
+    ref = str((plan.web_product_ids or {}).get(provider_code) or "").strip()
+    if provider_code == "chariow":
+        return chariow_product_id(ref)
+    return ref
+
+
+def web_checkout_available(plan: Plan, provider_code: str | None) -> bool:
+    return bool(plan.active and web_product_id(plan, provider_code))
 
 
 # ───────────────────────── Abonnements ─────────────────────────
@@ -58,7 +85,11 @@ def _plan_for_product(channel: str, product_id: str) -> Plan:
             return plan
         if channel == Channel.APP_STORE and ids.get("apple") == product_id:
             return plan
-        if channel == Channel.WEB and plan.web_price_id == product_id:
+        if (
+            channel == Channel.WEB
+            and product_id
+            and product_id in {web_product_id(plan, code) for code in (plan.web_product_ids or {})}
+        ):
             return plan
     raise ValidationFailed(errors={"product_id": [{"code": "unknown_product", "message": product_id}]})
 
@@ -149,8 +180,8 @@ def _usable_promo(code: str, plan: Plan, user: Any) -> PromoCode | None:
 
 
 def _web_plan(plan_code: str) -> Plan:
-    plan = Plan.objects.filter(code=plan_code, active=True).exclude(web_price_id="").first()
-    if plan is None:
+    plan = Plan.objects.filter(code=plan_code, active=True).first()
+    if plan is None or not web_checkout_available(plan, payment_provider_code()):
         raise ValidationFailed(errors={"plan_code": [{"code": "unavailable", "message": plan_code}]})
     return plan
 
@@ -198,7 +229,7 @@ def create_checkout(
     session = provider.create_checkout(
         user_id=str(user.pk),
         email=user.email,
-        price_id=plan.web_price_id,
+        price_id=web_product_id(plan, payment_provider_code()),
         amount_off_cents=amount_off,
         percent_off=percent_off,
         success_url=success_url,
@@ -355,6 +386,8 @@ def _activate_paid_period(*, user: Any, payment: dict[str, Any], paid_at: dateti
 
 @transaction.atomic
 def handle_payments(*, body: bytes, headers: dict[str, str]) -> None:
+    if integrations.active_payment() is None:
+        raise InvalidSignatureError("no payment provider is configured")
     event = payment_provider().parse_webhook(body=body, headers=headers)
     if not _record_event(
         provider="payments", event_id=event.event_id, type_=event.type, payload=event.raw, occurred_at=event.occurred_at

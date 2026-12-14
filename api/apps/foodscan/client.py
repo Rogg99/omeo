@@ -1,5 +1,5 @@
 """
-Client OpenRouter (API compatible OpenAI) pour le scan.
+Clients IA compatibles OpenAI (OpenRouter, RodiumAI…) pour le scan et la traduction.
 
 - Délai maximal par appel, nouvelles tentatives à délai croissant sur les
   erreurs passagères (429, 5xx, coupure réseau).
@@ -8,6 +8,8 @@ Client OpenRouter (API compatible OpenAI) pour le scan.
   plutôt que de faire attendre chaque utilisateur jusqu'au délai maximal.
 - Le coût réel est demandé à OpenRouter (`usage.include`) et conservé pour le
   tableau de bord.
+- `ProviderChain` essaie les fournisseurs configurés dans l'admin par priorité :
+  si l'un échoue, le suivant prend le relais.
 
 Le module ne connaît ni l'ORM ni les modèles : `services` lui passe les
 messages et reçoit le texte brut.
@@ -79,12 +81,13 @@ class CircuitBreaker:
 _breaker = CircuitBreaker()
 
 
-class OpenRouterClient:
+class OpenAICompatibleClient:
     def __init__(
         self,
         *,
         api_key: str,
         base_url: str = "https://openrouter.ai/api/v1",
+        request_usage_cost: bool = True,
         timeout_s: float = 30.0,
         max_retries: int = 2,
         app_name: str = "Omeo",
@@ -99,6 +102,7 @@ class OpenRouterClient:
         self.timeout_s = timeout_s
         self.max_retries = max_retries
         self.app_name = app_name
+        self.request_usage_cost = request_usage_cost
         self.breaker = breaker or _breaker
         self._transport = transport
         self._sleep = sleep
@@ -107,7 +111,7 @@ class OpenRouterClient:
 
     def complete(self, *, messages: list[dict[str, Any]], model: str) -> Completion:
         if not self.api_key or not model:
-            raise ProviderUnavailableError("Clé OpenRouter ou modèle de vision non configuré.")
+            raise ProviderUnavailableError("Clé du fournisseur IA ou modèle non configuré.")
         if not self.breaker.allow():
             raise ProviderUnavailableError("Fournisseur IA momentanément coupé après des échecs répétés.")
 
@@ -117,8 +121,14 @@ class OpenRouterClient:
             "temperature": self.temperature,
             "max_tokens": self.max_tokens,
             "response_format": {"type": "json_object"},
-            "usage": {"include": True},
         }
+        if self.request_usage_cost:  # options propres à OpenRouter
+            body["usage"] = {"include": True}
+            # Seuls les fournisseurs de modèles qui ne conservent pas les
+            # requêtes et ne s'en servent pas pour s'entraîner : OpenRouter reste
+            # un sous-traitant (photos et voix non « partagées » au sens de la
+            # fiche Google Play, section Sécurité des données).
+            body["provider"] = {"data_collection": "deny"}
         headers = {"Authorization": f"Bearer {self.api_key}", "X-Title": self.app_name}
 
         last_error: ProviderError | None = None
@@ -169,3 +179,32 @@ class OpenRouterClient:
             cost_usd_micros=round(float(cost) * 1_000_000) if cost is not None else None,
             raw=payload,
         )
+
+
+OpenRouterClient = OpenAICompatibleClient
+
+
+class ProviderChain:
+    """Essaie chaque fournisseur dans l'ordre ; `model` propre au fournisseur, sinon le modèle demandé."""
+
+    def __init__(self, links: list[tuple[VisionClient, str]]) -> None:
+        self.links = links
+
+    def complete(self, *, messages: list[dict[str, Any]], model: str) -> Completion:
+        if not self.links:
+            raise ProviderUnavailableError("Aucun fournisseur IA configuré.")
+        last_error: ProviderError | None = None
+        for client, own_model in self.links:
+            try:
+                return client.complete(messages=messages, model=own_model or model)
+            except ProviderError as exc:
+                last_error = exc
+        raise last_error or ProviderError("Échec de l'appel au fournisseur IA.")
+
+
+_breakers: dict[str, CircuitBreaker] = {}
+
+
+def breaker_for(code: str) -> CircuitBreaker:
+    """Un coupe-circuit par fournisseur : la panne de l'un ne coupe pas les autres."""
+    return _breakers.setdefault(code, CircuitBreaker())

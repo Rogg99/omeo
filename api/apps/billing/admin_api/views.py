@@ -31,7 +31,10 @@ class PlanUpdateSerializer(serializers.Serializer[Any]):
     is_featured = serializers.BooleanField(required=False)
     is_public = serializers.BooleanField(required=False)
     store_product_ids = serializers.DictField(child=serializers.CharField(max_length=120), required=False)
-    web_price_id = serializers.CharField(max_length=120, required=False, allow_null=True, allow_blank=True)
+    # Produit chez chaque agrégateur web (Chariow : identifiant prd_… ou lien de paiement du produit)
+    web_product_ids = serializers.DictField(
+        child=serializers.CharField(max_length=300, allow_blank=True), required=False
+    )
     active = serializers.BooleanField(required=False)
     reason = serializers.CharField(min_length=3, max_length=500, required=False, default="Modification d'offre")
 

@@ -99,9 +99,15 @@ Légende : **PK** clé primaire, **FK** clé étrangère, **U** unique, **I** in
 - les langues actives ;
 - la version minimale de l'app ;
 - l'âge minimum ;
-- les pays où le lien vers le paiement web est autorisé.
+- les pays où le lien vers le paiement web est autorisé ;
+- les liens des stores (`app.store_urls`, vide = « Bientôt disponible » sur le site) ;
+- le programme bêta (`beta.enabled`, `beta.latest_version`, `beta.android_url`, `beta.ios_url`).
 
 Valeurs mises en cache dans Redis.
+
+### IntegrationProvider (fournisseurs externes)
+`kind` (`payment`, `ai`), `code` (`chariow`, `stripe`, `openrouter`, `rodiumai`), U (`kind`, `code`), `enabled`, `priority`, `config` jsonb (URL de base, modèles), `secrets` (JSON chiffré Fernet, jamais renvoyé en clair), `updated_by`.
+Configurés uniquement depuis l'admin (Réglages > Fournisseurs), jamais par l'environnement. Un seul agrégateur de paiement actif ; sans agrégateur complet, aucun paiement web n'est proposé. Les fournisseurs IA actifs sont essayés par priorité croissante.
 
 ---
 
@@ -319,7 +325,7 @@ Détail et règles de validation : [foodscan.md](foodscan.md). `Analysis` et `An
 ## billing — offres, quotas, abonnements, paiements
 
 ### Plan
-`code` U (`free`, `trial`, `plus_monthly`, `plus_annual`), `name` I18nText, `price_cents`, `currency` (`USD`), `interval` (`month`, `year`, `none`), `is_featured`, `store_product_ids` jsonb (`{"google": "...", "apple": "..."}`), `web_price_id?`, `active`.
+`code` U (`free`, `trial`, `plus_monthly`, `plus_annual`), `name` I18nText, `price_cents`, `currency` (`USD`), `interval` (`month`, `year`, `none`), `is_featured`, `store_product_ids` jsonb (`{"google": "...", "apple": "..."}`), `web_product_ids` jsonb (produit chez chaque agrégateur web : `{"chariow": "lien de paiement ou prd_…", "stripe": "price_…"}` ; vide = pas de paiement web pour l'offre), `active`.
 
 ### QuotaRule
 `plan_tier` (`trial`, `free`, `plus`), `feature` (`photo_analysis`, `text_analysis`, `challenges_active`), `limit` int? (vide = illimité), `period` (`day`, `month`, `trial`). Réglable dans l'admin.
@@ -384,6 +390,10 @@ Détail et règles de validation : [foodscan.md](foodscan.md). `Analysis` et `An
 
 ### ReplyTemplate
 `name`, `body` I18nText, `category?`.
+
+### BetaTester (app `beta`)
+`email` U (insensible à la casse), `name`, `platform` (`android`, `ios`), `locale`, `country`, `status` (`pending` → `confirmed` → `approved` / `rejected`, ou `unsubscribed`), `confirmed_at`, `decided_at`, `decided_by` FK?, `last_version_sent`, `last_sent_at`.
+Inscription depuis le site (captcha, double confirmation par email), validation dans l'admin, puis email avec le lien de la dernière version ; « Envoyer la dernière version » prévient les testeurs validés qui ne l'ont pas reçue.
 
 ### DataExport
 `id`, `user`, `status` (`queued`, `ready`, `expired`), `file` (archive ZIP JSON+CSV, lien signé valable 24 h), `requested_at`.

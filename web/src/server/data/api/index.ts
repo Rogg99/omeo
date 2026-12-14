@@ -86,6 +86,14 @@ async function cachedStores() {
   return { store_urls: config.store_urls, store_visible: config.store_visible };
 }
 
+async function cachedBetaOpen() {
+  "use cache";
+  cacheLife("content");
+  cacheTag(CACHE_TAGS.config);
+  const config = await orThrow(callWithBody(() => api.GET("/app/config", { headers: headers({ locale: "en" }), ...requestInit() })));
+  return Boolean(config.beta_signup_open);
+}
+
 const source: DataSource = {
   captchaRequired: true,
 
@@ -140,6 +148,40 @@ const source: DataSource = {
           api.POST("/blog/comments/{id}/report", { params: { path: { id } }, body: { reason }, headers: authHeaders(ctx), ...requestInit() }),
         ),
       ),
+  },
+
+  beta: {
+    open: () => settle(cachedBetaOpen()),
+    signup: async (input, ctx) => {
+      const r = await call(() =>
+        api.POST("/beta/testers", {
+          body: input,
+          headers: headers(ctx),
+          ...requestInit(),
+        }),
+      );
+      return r.ok ? { ok: true, data: null } : r;
+    },
+    confirm: async (token, ctx) => {
+      const r = await call(() =>
+        api.POST("/beta/testers/confirm", {
+          body: { token },
+          headers: headers(ctx),
+          ...requestInit(),
+        }),
+      );
+      return r.ok ? { ok: true, data: null } : r;
+    },
+    unsubscribe: async (token, ctx) => {
+      const r = await call(() =>
+        api.POST("/beta/testers/unsubscribe", {
+          body: { token },
+          headers: headers(ctx),
+          ...requestInit(),
+        }),
+      );
+      return r.ok ? { ok: true, data: null } : r;
+    },
   },
 
   referral: {

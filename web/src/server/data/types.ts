@@ -18,6 +18,8 @@ export type Money = Schemas["Money"];
 export type Tokens = Schemas["Tokens"];
 export type AuthResult = Schemas["AuthResult"];
 export type PlanCatalog = Schemas["PlanCatalog"];
+export type AppConfig = Schemas["AppConfig"];
+export type BetaSignupInput = Schemas["BetaSignupInput"];
 export type CatalogPlan = PlanCatalog["plans"][number];
 export type ComparisonRow = PlanCatalog["comparison"][number];
 export type LegalKind = Schemas["LegalKind"];
@@ -81,6 +83,15 @@ export interface BlogRepository {
   /** Article par adresse dans l'une de ses langues rédigées : 404 `not_found` sinon. */
   article(locale: Locale, slug: string): Promise<Result<BlogArticle>>;
   sitemap(): Promise<Result<BlogSitemapEntry[]>>;
+}
+
+export interface BetaRepository {
+  /** Formulaire « Devenir testeur » ouvert (réglage beta.enabled de l'admin). Mis en cache, tag `config`. */
+  open(): Promise<Result<boolean>>;
+  /** Répond pareil que l'adresse soit connue ou non (pas d'énumération). */
+  signup(input: BetaSignupInput, ctx: RequestContext): Promise<Result<null>>;
+  confirm(token: string, ctx: RequestContext): Promise<Result<null>>;
+  unsubscribe(token: string, ctx: RequestContext): Promise<Result<null>>;
 }
 
 export interface ReferralRepository {
@@ -169,6 +180,7 @@ export interface DataSource {
   referral: ReferralRepository;
   support: SupportRepository;
   accountDeletion: AccountDeletionRepository;
+  beta: BetaRepository;
   auth: AuthRepository;
   billing: BillingRepository;
   /** Absent avec l'API réelle. */

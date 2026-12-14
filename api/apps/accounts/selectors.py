@@ -72,6 +72,7 @@ def app_config() -> dict[str, Any]:
         "support_email": app.get("support_email", "support@my-omeo.app"),
         "store_urls": dict(app.get("store_urls", {})),
         "store_visible": {k: bool(v) for k, v in dict(app.get("store_visible", {})).items()},
+        "beta_signup_open": bool(settings_store.get("beta.enabled", False)),
     }
 
 

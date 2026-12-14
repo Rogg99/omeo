@@ -37,6 +37,7 @@ export const NAVIGATION: readonly NavGroup[] = [
     items: [
       { href: "/users", icon: "users", label: "users", permissions: ["users.view"] },
       { href: "/support", icon: "inbox", label: "support", permissions: ["support.view"] },
+      { href: "/beta", icon: "users", label: "beta", permissions: ["beta.view"] },
     ],
   },
   {
@@ -70,6 +71,7 @@ export const NAVIGATION: readonly NavGroup[] = [
     label: "group_system",
     items: [
       { href: "/settings", icon: "settings", label: "settings", permissions: ["settings.view"] },
+      { href: "/settings/providers", icon: "shield", label: "providers", permissions: ["settings.view"] },
       { href: "/team", icon: "shield", label: "team", permissions: ["team.manage"] },
       { href: "/audit", icon: "history", label: "audit", permissions: ["audit.view"] },
     ],

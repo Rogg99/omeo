@@ -14,7 +14,6 @@ from datetime import UTC, datetime
 from typing import Any, Final
 
 import httpx
-from django.conf import settings
 
 from apps.billing.providers.base import (
     CheckoutSession,
@@ -44,13 +43,13 @@ def _ts(value: int | None) -> datetime:
 
 
 class StripeProvider:
-    def __init__(self, *, secret_key: str | None = None, webhook_secret: str | None = None) -> None:
-        self.secret_key = secret_key if secret_key is not None else settings.PAYMENTS_SECRET_KEY
-        self.webhook_secret = webhook_secret if webhook_secret is not None else settings.PAYMENTS_WEBHOOK_SECRET
+    def __init__(self, *, secret_key: str = "", webhook_secret: str = "") -> None:
+        self.secret_key = secret_key
+        self.webhook_secret = webhook_secret
 
     def _post(self, path: str, data: dict[str, Any], *, idempotency_key: str | None = None) -> dict[str, Any]:
         if not self.secret_key:
-            raise ProviderError("PAYMENTS_SECRET_KEY is not configured")
+            raise ProviderError("payment secret key is not configured")
         headers = {"Idempotency-Key": idempotency_key} if idempotency_key else {}
         try:
             response = httpx.post(
@@ -115,7 +114,7 @@ class StripeProvider:
 
     def verify_signature(self, *, body: bytes, header: str, now: float | None = None) -> None:
         if not self.webhook_secret:
-            raise InvalidSignatureError("PAYMENTS_WEBHOOK_SECRET is not configured")
+            raise InvalidSignatureError("payment webhook secret is not configured")
         parts = dict(item.split("=", 1) for item in header.split(",") if "=" in item)
         timestamp, signature = parts.get("t", ""), parts.get("v1", "")
         if not timestamp.isdigit() or not signature:

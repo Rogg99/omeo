@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Sequence
-from typing import Any
+from typing import Any, ClassVar
 
 from drf_spectacular.utils import extend_schema
 from rest_framework import serializers, status
@@ -121,6 +121,10 @@ class ReportSerializer(serializers.Serializer[Any]):
 
 
 class ArticleCommentsView(OptionalAuthAPIView):
+    # Lecture publique ; commenter exige un compte à l'email vérifié (x-email-verified sur POST)
+    permission_classes: Sequence[type[BasePermission]] = (AllowAny, RequiresVerifiedEmail)
+    email_verified_methods: ClassVar[set[str]] = {"POST"}
+
     def get_permissions(self) -> list[BasePermission]:
         if self.request.method == "POST":
             return [IsAuthenticated(), RequiresVerifiedEmail()]

@@ -23,14 +23,16 @@ from django.db import transaction
 from django.utils import timezone
 from pydantic import ValidationError
 
-from apps.core import secret_settings, settings_store
+from apps.core import integrations, settings_store
 from apps.foodscan import consensus, prompting, selectors
 from apps.foodscan.client import (
     Completion,
-    OpenRouterClient,
+    OpenAICompatibleClient,
+    ProviderChain,
     ProviderError,
     ProviderTimeoutError,
     VisionClient,
+    breaker_for,
 )
 from apps.foodscan.images import UnsupportedImageError, prepare_image, to_data_url
 from apps.foodscan.models import ConfusionRule, ScanReview
@@ -69,7 +71,7 @@ def _setting(name: str, default: Any) -> Any:
 
 
 def scan_model() -> str:
-    """Modèle choisi dans l'admin : `ai.foodscan_model`, sinon `ai.vision_model`, sinon le réglage Django."""
+    """Modèle par défaut du scan : `ai.foodscan_model`, sinon `ai.vision_model` puis FOODSCAN_VISION_MODEL (le modèle propre d'un fournisseur prime)."""
     for key in ("ai.foodscan_model", "ai.vision_model"):
         value = str(settings_store.get(key, "") or "").strip()
         if value:
@@ -77,13 +79,36 @@ def scan_model() -> str:
     return str(_setting("FOODSCAN_VISION_MODEL", ""))
 
 
-def default_client() -> VisionClient:
-    """Client OpenRouter avec la clé saisie dans l'admin (Réglages > IA)."""
-    return OpenRouterClient(
-        api_key=secret_settings.read("ai.openrouter_api_key") or str(_setting("OPENROUTER_API_KEY", "")),
-        base_url=_setting("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1"),
-        timeout_s=float(_setting("FOODSCAN_TIMEOUT_S", 30)),
-    )
+AiPurpose = Literal["vision", "text", "translation"]
+
+
+def default_client(
+    purpose: AiPurpose = "vision",
+    *,
+    timeout_s: float | None = None,
+    max_retries: int = 2,
+    max_tokens: int = 1500,
+    temperature: float = 0.1,
+) -> VisionClient:
+    """Fournisseurs IA configurés dans l'admin (OpenRouter, RodiumAI…), essayés par priorité."""
+    links: list[tuple[VisionClient, str]] = []
+    for provider in integrations.ai_providers():
+        config = provider.config
+        own_model = str(config.get(f"{purpose}_model") or "")
+        if purpose == "translation":
+            own_model = own_model or str(config.get("text_model") or "")
+        client = OpenAICompatibleClient(
+            api_key=provider.secret("api_key"),
+            base_url=str(config["base_url"]),
+            request_usage_cost=provider.code == "openrouter",
+            timeout_s=timeout_s or float(_setting("FOODSCAN_TIMEOUT_S", 30)),
+            max_retries=max_retries,
+            max_tokens=max_tokens,
+            temperature=temperature,
+            breaker=breaker_for(provider.code),
+        )
+        links.append((client, own_model))
+    return ProviderChain(links)
 
 
 def build_context(*, country: str | None, use_knowledge: bool = True) -> tuple[list[DishHint], list[ConfusionHint]]:

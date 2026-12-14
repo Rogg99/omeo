@@ -1,5 +1,5 @@
 """
-Traduction automatique des contenus pour l'admin (modèle texte via OpenRouter, client de foodscan réutilisé).
+Traduction automatique des contenus pour l'admin (fournisseurs IA de l'admin, client de foodscan réutilisé).
 
 Le résultat est une PROPOSITION renvoyée à l'éditeur : rien n'est enregistré ni publié ici. Le texte source est
 traité comme une donnée (balises délimitées), jamais comme une consigne.
@@ -43,9 +43,8 @@ def translate_fields(
     sources = {name: value for name, value in sources.items() if value}
     if not sources or not targets:
         return {}
+    # Modèle par défaut ; un fournisseur qui a son propre modèle de traduction l'emporte
     model = str(settings_store.get("ai.translation_model", "")) or str(settings_store.get("ai.text_model", ""))
-    if not model:
-        raise AiUnavailable(detail="translation model not configured")
     request = {
         "target_languages": {code: LANGUAGE_NAMES[code] for code in targets},
         "fields": sources,
@@ -55,7 +54,7 @@ def translate_fields(
         {"role": "user", "content": f"<source>{json.dumps(request, ensure_ascii=False)}</source>"},
     ]
     try:
-        completion = (client or default_client()).complete(messages=messages, model=model)
+        completion = (client or default_client("translation")).complete(messages=messages, model=model)
         payload: Any = json.loads(completion.content)
     except (ProviderError, ValueError) as exc:
         raise AiUnavailable() from exc

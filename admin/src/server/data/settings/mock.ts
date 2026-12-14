@@ -29,7 +29,7 @@ function outOfBounds(nutrition: Settings["nutrition"]): Record<string, { code: s
 }
 
 /** Comme l'API : une clé n'est jamais conservée en clair ni renvoyée, seuls `_set` et `_hint` changent. */
-const SECRET_NAMES = ["openrouter_api_key", "unsplash_access_key"] as const;
+const SECRET_NAMES = ["unsplash_access_key"] as const;
 
 function mockSecret(current: Settings["ai"], next: Settings["ai"] | undefined): Settings["ai"] {
   if (!next) return current;

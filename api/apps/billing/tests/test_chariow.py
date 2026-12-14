@@ -18,6 +18,7 @@ from apps.billing.models import Payment, Plan, Subscription, WebhookEvent
 from apps.billing.providers.base import InvalidSignatureError, ProviderError
 from apps.billing.providers.chariow import ChariowProvider
 from apps.core.errors import ValidationFailed
+from conftest import configure_provider
 
 SECRET = "whsec_test"
 
@@ -148,11 +149,11 @@ class TestCheckout:
 @pytest.mark.django_db
 class TestWebhookActivatesAccess:
     @pytest.fixture(autouse=True)
-    def chariow(self, settings: Any, reference: None) -> None:
-        settings.PAYMENTS_PROVIDER = "chariow"
-        settings.PAYMENTS_WEBHOOK_SECRET = SECRET
-        Plan.objects.filter(code="plus_monthly").update(web_price_id="prd_m")
-        Plan.objects.filter(code="plus_annual").update(web_price_id="prd_y")
+    def chariow(self, reference: None) -> None:
+        configure_provider("payment", "chariow", secret_key="sk_live_x", webhook_secret=SECRET)
+        # Identifiant du produit, ou lien de paiement du produit (l'identifiant prd_… en est extrait)
+        Plan.objects.filter(code="plus_monthly").update(web_product_ids={"chariow": "prd_m"})
+        Plan.objects.filter(code="plus_annual").update(web_product_ids={"chariow": "https://omeo.mychariow.shop/prd_y"})
 
     def post(self, body: bytes, signature: str | None = None) -> Any:
         return APIClient().generic(

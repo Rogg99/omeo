@@ -6,6 +6,7 @@ import { MOCK_MARKER } from "@/server/mock/runtime";
 import { approvalsMock } from "./approvals/mock";
 import { auditMock } from "./audit/mock";
 import { authMock } from "./auth/mock";
+import { betaMock } from "./beta/mock";
 import { billingMock } from "./billing/mock";
 import { campaignsMock } from "./campaigns/mock";
 import { contentMock } from "./content/mock";
@@ -13,6 +14,7 @@ import type { DataSource } from "./contract";
 import { dashboardMock } from "./dashboard/mock";
 import { blogMock } from "./blog/mock";
 import { feedbackMock } from "./feedback/mock";
+import { integrationsMock } from "./integrations/mock";
 import { meMock } from "./me/mock";
 import { settingsMock } from "./settings/mock";
 import { supportMock } from "./support/mock";
@@ -39,6 +41,8 @@ const source: DataSource & { readonly marker: string } = {
   support: supportMock,
   campaigns: campaignsMock,
   settings: settingsMock,
+  integrations: integrationsMock,
+  beta: betaMock,
   team: teamMock,
   approvals: approvalsMock,
   audit: auditMock,

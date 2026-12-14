@@ -32,6 +32,11 @@ app:
   # Liens des stores affichés sur le site (vide : « Bientôt disponible ») et visibilité de chaque bouton
   store_urls: { google_play: "", app_store: "" }
   store_visible: { google_play: true, app_store: true }
+beta:
+  enabled: true                        # formulaire « Devenir testeur » sur le site
+  latest_version: ""                   # version bêta courante, citée dans les emails
+  android_url: ""                      # lien de test Google Play (test fermé/ouvert) ou APK
+  ios_url: ""                          # lien public TestFlight
 trial: { default_days: 3, invite_days: 7 }
 referral: { days_per_referral: 7, cap_days: 35 }
 challenges: { default_success_threshold: 0.8 }

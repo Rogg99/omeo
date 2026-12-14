@@ -13,16 +13,15 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta
 from typing import Any, Final
 
-from django.conf import settings
 from django.db import transaction
 from django.utils import timezone
 from django.utils.text import slugify
 from pydantic import BaseModel, Field, ValidationError
 
 from apps.blog.models import Article, GenerationLog, Quote, Source, Topic, TopicStatus
-from apps.core import secret_settings, settings_store
+from apps.core import settings_store
 from apps.core.models import ContentStatus
-from apps.foodscan.client import CircuitBreaker, Completion, OpenRouterClient, ProviderError, VisionClient
+from apps.foodscan.client import CircuitBreaker, Completion, ProviderError, VisionClient
 
 log = logging.getLogger(__name__)
 
@@ -93,15 +92,10 @@ def model_name() -> str:
 
 
 def default_client() -> VisionClient:
-    return OpenRouterClient(
-        api_key=secret_settings.read("ai.openrouter_api_key") or str(getattr(settings, "OPENROUTER_API_KEY", "")),
-        base_url=getattr(settings, "OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1"),
-        timeout_s=180.0,
-        max_retries=1,
-        breaker=_breaker,
-        max_tokens=8000,
-        temperature=0.4,
-    )
+    """Fournisseurs IA de l'admin (Réglages > Fournisseurs), essayés par priorité, avec leur modèle de texte."""
+    from apps.foodscan.services import default_client as provider_chain  # noqa: PLC0415 - évite un import circulaire
+
+    return provider_chain("text", timeout_s=180.0, max_retries=1, max_tokens=8000, temperature=0.4)
 
 
 SYSTEM_FR: Final = (

@@ -37,7 +37,9 @@ export async function PlanCards({ plans, comparison }: { plans: CatalogPlan[]; c
             </p>
             <p className="muted small mt8">
               {plan.monthly_equivalent
-                ? t("monthly_equivalent", { amount: plan.monthly_equivalent.formatted ?? "" })
+                ? t("monthly_equivalent", {
+                    amount: plan.monthly_equivalent.formatted ?? "",
+                  })
                 : isFree
                   ? t("free_lead")
                   : t("monthly_lead")}
@@ -59,8 +61,8 @@ export async function PlanCards({ plans, comparison }: { plans: CatalogPlan[]; c
                 </li>
               ) : null}
             </ul>
-            {/* Souscription sur le site seulement si le produit Chariow de l'offre est renseigné ; sinon, dans l'app. */}
-            {plan.web_available && !isFree ? (
+            {/* Souscription sur le site seulement si l'agrégateur est configuré dans l'admin et le produit de l'offre renseigné ; sinon, dans l'app. */}
+            {plan.web_checkout_available && !isFree ? (
               <Link className={`btn ${plan.featured ? "light" : "green"}`} href={{ pathname: "/subscription", query: { plan: plan.code } }}>
                 {t("subscribe_cta")}
               </Link>

@@ -29,6 +29,7 @@ const SECTIONS = [
   "notifications",
   "billing",
   "four_eyes",
+  "beta",
 ] as const;
 /** Champs texte longs. */
 const LONG = new Set(["ai.system_prompt"]);
@@ -217,7 +218,7 @@ function ModelPicker({
 }
 
 /** Secrets (clés d'API) : jamais relus. Champ vide = inchangé, null = effacé à l'enregistrement. */
-const SECRETS = ["openrouter_api_key", "unsplash_access_key"] as const;
+const SECRETS = ["unsplash_access_key"] as const;
 
 function SecretField({
   id,

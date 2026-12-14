@@ -25,12 +25,11 @@ const planSchema = z.object({
   active: z.boolean(),
   is_featured: z.boolean(),
   is_public: z.boolean(),
-  // Identifiant du produit Chariow : vide = pas de paiement sur le site
-  web_price_id: z
-    .string()
-    .trim()
-    .max(120)
-    .regex(/^[\w.-]*$/),
+  // Produit du forfait chez chaque agrégateur web (Chariow : lien de paiement ou prd_…)
+  web_product_ids: z
+    .object({ chariow: z.string().max(300), stripe: z.string().max(300) })
+    .partial()
+    .optional(),
 });
 
 /** Modification d'une offre (prix, mise en avant, publication, produit Chariow, activation) : toujours à quatre yeux. */

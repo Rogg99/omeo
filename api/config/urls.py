@@ -21,11 +21,13 @@ api_v1 = [
     path("", include("apps.billing.api.urls")),
     path("", include("apps.notifications.api.urls")),
     path("", include("apps.support.api.urls")),
+    path("", include("apps.beta.api.urls")),
     # Back-office (/admin/*)
     path("", include("apps.core.admin_api.urls")),
     path("", include("apps.accounts.admin_api.urls")),
     path("", include("apps.billing.admin_api.urls")),
     path("", include("apps.support.admin_api.urls")),
+    path("", include("apps.beta.admin_api.urls")),
     path("", include("apps.notifications.admin_api.urls")),
     path("", include("apps.meals.admin_api.urls")),
     path("", include("apps.content.admin_api.urls")),

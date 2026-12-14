@@ -51,6 +51,7 @@ LOCAL_APPS = [
     "apps.billing",  # offres, quotas, abonnements, paiements
     "apps.notifications",  # push, centre de notifications, campagnes
     "apps.support",  # tickets de support
+    "apps.beta",  # programme bêta : inscriptions des testeurs, validation, envoi de la version
 ]
 INSTALLED_APPS = DJANGO_APPS + THIRD_PARTY_APPS + LOCAL_APPS
 

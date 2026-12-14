@@ -2,8 +2,8 @@
 Adaptateur Chariow de l'interface `PaymentProvider` (API REST, sans SDK). Chariow encaisse et rien d'autre :
 pas d'abonnement chez eux, la durée d'accès est gérée par l'API Omeo (`subscriptions.handle_payments`).
 
-Paiement : POST /v1/checkout sur le produit Chariow du plan (`Plan.web_price_id`), l'utilisateur Omeo voyage dans
-`custom_metadata` et revient dans le webhook.
+Paiement : POST /v1/checkout sur le produit Chariow du plan (`Plan.web_product_ids["chariow"]`, id ou lien),
+l'utilisateur Omeo voyage dans `custom_metadata` et revient dans le webhook.
 
 Webhooks (« Pulses ») : en-tête `x-chariow-signature` = `sha256=<hex>`, HMAC-SHA256 du corps brut avec le secret
 `whsec_…` de la Pulse. Pas d'horodatage signé : l'idempotence repose sur l'identifiant de la vente.
@@ -14,12 +14,12 @@ from __future__ import annotations
 import hashlib
 import hmac
 import json
+import re
 from datetime import UTC, datetime, timedelta
 from decimal import Decimal
 from typing import Any, Final
 
 import httpx
-from django.conf import settings
 
 from apps.billing.providers.base import (
     CheckoutSession,
@@ -34,6 +34,18 @@ TIMEOUT_S: Final = 10.0
 CHECKOUT_TTL: Final = timedelta(hours=1)
 SIGNATURE_PREFIX: Final = "sha256="
 EVENT_TYPES: Final[dict[str, str]] = {"successful.sale": "payment_succeeded", "failed.sale": "payment_failed"}
+
+
+_PRODUCT_ID: Final = re.compile(r"\bprd_[A-Za-z0-9]+")
+
+
+def chariow_product_id(ref: str) -> str:
+    """Identifiant `prd_…` du produit, qu'on ait saisi l'identifiant ou le lien de paiement du produit."""
+    ref = (ref or "").strip()
+    if not ref.lower().startswith("http"):
+        return ref
+    match = _PRODUCT_ID.search(ref)
+    return match.group(0) if match else ""
 
 
 def _parse_ts(value: Any) -> datetime:
@@ -51,13 +63,13 @@ def _minor_units(amount: Any) -> int:
 class ChariowProvider:
     requires_phone: Final = True
 
-    def __init__(self, *, api_key: str | None = None, webhook_secret: str | None = None) -> None:
-        self.api_key = api_key if api_key is not None else settings.PAYMENTS_SECRET_KEY
-        self.webhook_secret = webhook_secret if webhook_secret is not None else settings.PAYMENTS_WEBHOOK_SECRET
+    def __init__(self, *, api_key: str = "", webhook_secret: str = "") -> None:
+        self.api_key = api_key
+        self.webhook_secret = webhook_secret
 
     def _post(self, path: str, data: dict[str, Any]) -> dict[str, Any]:
         if not self.api_key:
-            raise ProviderError("PAYMENTS_SECRET_KEY is not configured")
+            raise ProviderError("payment secret key is not configured")
         try:
             response = httpx.post(
                 f"{API}{path}",
@@ -118,7 +130,7 @@ class ChariowProvider:
 
     def verify_signature(self, *, body: bytes, header: str) -> None:
         if not self.webhook_secret:
-            raise InvalidSignatureError("PAYMENTS_WEBHOOK_SECRET is not configured")
+            raise InvalidSignatureError("payment webhook secret is not configured")
         if not header.startswith(SIGNATURE_PREFIX):
             raise InvalidSignatureError("malformed signature header")
         expected = hmac.new(self.webhook_secret.encode(), body, hashlib.sha256).hexdigest()

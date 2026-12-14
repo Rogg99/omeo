@@ -78,7 +78,9 @@
       "team": "Équipe & rôles",
       "audit": "Journal d'audit",
       "moderation": "Modération",
-      "blog_topics": "Idées de sujets"
+      "blog_topics": "Idées de sujets",
+      "beta": "Testeurs bêta",
+      "providers": "Fournisseurs"
     },
     "approval": {
       "pending": "En attente de validation par une autre personne.",
@@ -781,7 +783,10 @@
       "max_redemptions": "Utilisations maximum (facultatif)",
       "public": "Publique (site et app)",
       "web_product_id": "Produit Chariow (paiement sur le site)",
-      "web_product_hint": "Vide : pas de bouton S'abonner sur le site, l'offre s'achète dans l'app."
+      "web_product_hint": "Vide : pas de bouton S'abonner sur le site, l'offre s'achète dans l'app.",
+      "web_chariow": "Lien de paiement Chariow",
+      "web_stripe": "Prix Stripe",
+      "web_chariow_hint": "Lien du produit Chariow (ou son identifiant prd_…). Vide : pas de paiement web pour cette offre."
     },
     "support": {
       "title": "Support",
@@ -1042,8 +1047,16 @@
         "four_eyes__content": "Contenus",
         "four_eyes__finance": "Finance",
         "four_eyes__settings": "Réglages",
-        "ai__unsplash_access_key": "Clé d'accès Unsplash (couvertures du blog)"
-      }
+        "ai__unsplash_access_key": "Clé d'accès Unsplash (couvertures du blog)",
+        "beta__enabled": "Inscriptions ouvertes",
+        "beta__latest_version": "Version bêta courante",
+        "beta__android_url": "Lien de test Android (Google Play)",
+        "beta__ios_url": "Lien TestFlight (iPhone)",
+        "app__store_urls": "Liens des stores (vide = « Bientôt disponible »)",
+        "app__store_urls__google_play": "Google Play",
+        "app__store_urls__app_store": "App Store"
+      },
+      "section_beta": "Programme bêta"
     },
     "translations": {
       "title": "Traductions",
@@ -1141,6 +1154,59 @@
       "created": "Idée ajoutée",
       "field_title": "Titre",
       "field_keyword": "Mot-clé visé (facultatif)"
+    },
+    "providers": {
+      "title": "Fournisseurs",
+      "subtitle": "Paiement web et IA : rien n'est figé dans le code, tout se configure ici.",
+      "kind_payment": "Paiement web",
+      "kind_ai": "Intelligence artificielle",
+      "hint_payment": "Un seul agrégateur encaisse à la fois. Tant qu'il n'est pas complètement configuré, le site n'affiche aucun bouton de paiement.",
+      "hint_ai": "Les fournisseurs actifs sont essayés par priorité croissante : si l'un échoue, le suivant prend le relais.",
+      "col_provider": "Fournisseur",
+      "col_status": "État",
+      "col_priority": "Priorité",
+      "col_secrets": "Clés",
+      "enabled": "Actif",
+      "disabled": "Inactif",
+      "incomplete": "Incomplet",
+      "edit": "Modifier",
+      "edit_title": "Configurer {name}",
+      "edit_hint": "Les clés enregistrées ne sont jamais réaffichées : laisse un champ vide pour la conserver. Action vérifiée (2FA) et journalisée.",
+      "submit": "Enregistrer",
+      "saved": "Fournisseur enregistré",
+      "reason": "Motif",
+      "secret_keep": "Enregistrée (…{last4}) : vide = inchangée",
+      "f_secret_key": "Clé secrète d'API",
+      "f_webhook_secret": "Secret du webhook",
+      "f_api_key": "Clé d'API",
+      "f_base_url": "URL de l'API",
+      "f_vision_model": "Modèle de vision (photos)",
+      "f_text_model": "Modèle texte",
+      "f_translation_model": "Modèle de traduction"
+    },
+    "beta": {
+      "title": "Testeurs bêta",
+      "subtitle": "{count, plural, =0 {Aucun testeur} one {# testeur} other {# testeurs}}",
+      "hint": "Valider un testeur lui envoie par email le lien de la dernière version (Réglages > Programme bêta). « Envoyer la dernière version » prévient les testeurs validés qui ne l'ont pas encore reçue.",
+      "filter": "Filtrer par état",
+      "release": "Envoyer la dernière version",
+      "release_done": "Version envoyée aux testeurs",
+      "col_email": "Email",
+      "col_platform": "Téléphone",
+      "col_status": "État",
+      "col_version": "Dernière version reçue",
+      "col_created": "Inscription",
+      "actions": "Actions",
+      "approve": "Valider",
+      "reject": "Refuser",
+      "approved": "Testeur validé",
+      "rejected": "Inscription refusée",
+      "empty": "Aucun testeur dans cet état.",
+      "status_pending": "Email à confirmer",
+      "status_confirmed": "À valider",
+      "status_approved": "Validés",
+      "status_rejected": "Refusés",
+      "status_unsubscribed": "Désinscrits"
     }
   }
 }

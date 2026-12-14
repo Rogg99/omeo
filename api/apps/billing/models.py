@@ -33,8 +33,8 @@ class Plan(BaseModel):
     is_featured = models.BooleanField(default=False)
     is_public = models.BooleanField(default=False)  # affichée dans le catalogue public (site, app)
     store_product_ids = models.JSONField(default=dict)
-    # Produit Chariow (ou prix Stripe) : vide = pas de paiement sur le site
-    web_price_id = models.CharField(max_length=120, blank=True)
+    # Produit du forfait chez chaque agrégateur web : {"chariow": "prd_… ou lien de paiement", "stripe": "price_…"}
+    web_product_ids = models.JSONField(default=dict, blank=True)
     active = models.BooleanField(default=True)
 
     @property

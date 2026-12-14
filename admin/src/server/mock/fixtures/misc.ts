@@ -1,6 +1,8 @@
 import type { AuditEntry } from "@/server/data/audit";
 import type { Campaign } from "@/server/data/campaigns";
 import type { Dashboard } from "@/server/data/dashboard";
+import type { BetaTester } from "@/server/data/beta";
+import type { Integration } from "@/server/data/integrations";
 import type { Settings } from "@/server/data/settings";
 
 /** Campagnes, réglages, tableau de bord et journal d'audit simulés (previews/admin). */
@@ -81,8 +83,6 @@ export const SETTINGS: Settings = {
     text_model: "openai/gpt-4.1-mini",
     translation_model: "openai/gpt-4.1-mini",
     foodscan_model: "google/gemini-3.5-flash-lite",
-    openrouter_api_key_set: true,
-    openrouter_api_key_hint: "…3f9a",
     unsplash_access_key_set: false,
     unsplash_access_key_hint: null,
     prompt_version: "scan-v14",
@@ -98,6 +98,13 @@ export const SETTINGS: Settings = {
     active_locales: ["fr", "en", "es", "pt", "ar", "zh", "ja", "de"],
     features: { voice_input: true, programs: true, insights: true, web_payment_link: false, offline_workouts: true },
     web_checkout_countries: ["CM", "SN", "CI", "FR"],
+    store_urls: { google_play: "", app_store: "" },
+  },
+  beta: {
+    enabled: true,
+    latest_version: "1.2.0-beta.1",
+    android_url: "https://play.google.com/apps/testing/com.steps.app.omeo",
+    ios_url: "",
   },
   trial: { default_days: 3, invite_days: 7 },
   referral: { days_per_referral: 7, cap_days: 35 },
@@ -189,5 +196,111 @@ export const AUDIT: AuditEntry[] = [
     after: { trial_days_left: 3, reason: "Bug de quota" },
     ip: "102.244.1.18",
     created_at: "2026-11-15T15:40:00Z",
+  },
+];
+
+const AI_REQUIRED = { config: ["base_url"], secrets: ["api_key"] };
+const PAYMENT_REQUIRED = { config: [], secrets: ["secret_key", "webhook_secret"] };
+const unset = { set: false, last4: null };
+
+/** Fournisseurs : Chariow en service, Stripe prêt mais inactif, OpenRouter puis RodiumAI (non configuré). */
+export const INTEGRATIONS: Integration[] = [
+  {
+    kind: "payment",
+    code: "chariow",
+    label: "Chariow",
+    enabled: true,
+    priority: 1,
+    configured: true,
+    config: {},
+    secrets: { secret_key: { set: true, last4: "a1b2" }, webhook_secret: { set: true, last4: "c3d4" } },
+    required: PAYMENT_REQUIRED,
+    updated_at: "2026-12-01T09:00:00Z",
+  },
+  {
+    kind: "payment",
+    code: "stripe",
+    label: "Stripe",
+    enabled: false,
+    priority: 2,
+    configured: false,
+    config: {},
+    secrets: { secret_key: unset, webhook_secret: unset },
+    required: PAYMENT_REQUIRED,
+    updated_at: null,
+  },
+  {
+    kind: "ai",
+    code: "openrouter",
+    label: "OpenRouter",
+    enabled: true,
+    priority: 1,
+    configured: true,
+    config: {
+      base_url: "https://openrouter.ai/api/v1",
+      vision_model: "google/gemini-2.5-flash",
+      text_model: null,
+      translation_model: null,
+    },
+    secrets: { api_key: { set: true, last4: "9f0e" } },
+    required: AI_REQUIRED,
+    updated_at: "2026-12-01T09:00:00Z",
+  },
+  {
+    kind: "ai",
+    code: "rodiumai",
+    label: "RodiumAI",
+    enabled: false,
+    priority: 2,
+    configured: false,
+    config: { base_url: null, vision_model: null, text_model: null, translation_model: null },
+    secrets: { api_key: unset },
+    required: AI_REQUIRED,
+    updated_at: null,
+  },
+];
+
+export const BETA_TESTERS: BetaTester[] = [
+  {
+    id: "0193a000-0000-7000-8000-00000000b001",
+    email: "awa.diop@example.com",
+    name: "Awa",
+    platform: "android",
+    locale: "fr",
+    country: "SN",
+    status: "confirmed",
+    created_at: "2026-12-08T10:12:00Z",
+    confirmed_at: "2026-12-08T10:20:00Z",
+    decided_at: null,
+    last_version_sent: null,
+    last_sent_at: null,
+  },
+  {
+    id: "0193a000-0000-7000-8000-00000000b002",
+    email: "kofi.mensah@example.com",
+    name: "Kofi",
+    platform: "android",
+    locale: "en",
+    country: "GH",
+    status: "approved",
+    created_at: "2026-12-02T08:00:00Z",
+    confirmed_at: "2026-12-02T08:05:00Z",
+    decided_at: "2026-12-03T09:00:00Z",
+    last_version_sent: "1.1.0-beta.3",
+    last_sent_at: "2026-12-03T09:00:00Z",
+  },
+  {
+    id: "0193a000-0000-7000-8000-00000000b003",
+    email: "marie.ngono@example.com",
+    name: "",
+    platform: "ios",
+    locale: "fr",
+    country: "CM",
+    status: "pending",
+    created_at: "2026-12-10T18:40:00Z",
+    confirmed_at: null,
+    decided_at: null,
+    last_version_sent: null,
+    last_sent_at: null,
   },
 ];

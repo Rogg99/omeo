@@ -262,7 +262,8 @@
       "contact": "Contato",
       "subscription": "Minha assinatura",
       "download": "Baixar",
-      "menu": "Menu"
+      "menu": "Menu",
+      "beta": "Ser testador"
     },
     "footer": {
       "tagline": "Fotografe. Entenda. Coma melhor. O acompanhamento nutricional pensado para os pratos da África, e depois do mundo.",
@@ -297,7 +298,8 @@
       "apple_label": "Baixar o Omeo na App Store",
       "qr_label": "QR code: escaneie com seu celular para baixar o Omeo",
       "qr_hint": "Escaneie para baixar",
-      "soon": "Em breve na"
+      "soon": "Em breve na",
+      "coming_soon": "Em breve"
     },
     "home": {
       "hero_lead": "Fotografe seu prato: o Omeo reconhece o prato, estima as porções e mostra como você está. Ndolé, thieboudienne, attiéké… a gente conhece.",
@@ -425,7 +427,8 @@
       "plan_plus": "Plus",
       "faq_title": "Dúvidas sobre a assinatura",
       "unavailable": "Os preços estão indisponíveis no momento. Tente de novo em instantes.",
-      "plan_trial": "Teste"
+      "plan_trial": "Teste",
+      "checkout_coming_soon": "Pagamento online em breve"
     },
     "faq": {
       "eyebrow": "Ajuda",
@@ -694,6 +697,37 @@
         "replying_to": "em resposta a {name}"
       },
       "photo_credit": "Foto: {name} no Unsplash"
+    },
+    "beta": {
+      "meta_title": "Seja testador do Omeo",
+      "meta_description": "Inscreva-se para testar antes de todos a última versão beta do Omeo.",
+      "eyebrow": "Programa beta",
+      "title": "Teste o Omeo antes de todos",
+      "lead": "Receba a última versão beta do app e ajude-nos a melhorá-lo.",
+      "step1": "Inscreva-se e confirme o seu e-mail.",
+      "step2": "A equipe valida a sua inscrição.",
+      "step3": "Você recebe por e-mail o link da última versão e de cada nova versão.",
+      "form_title": "Minha inscrição",
+      "email": "E-mail",
+      "name": "Nome (opcional)",
+      "platform": "Meu telefone",
+      "android": "Android",
+      "ios": "iPhone",
+      "consent": "Aceito receber os e-mails do programa beta (cancelamento com um clique).",
+      "submit": "Ser testador",
+      "sending": "Enviando…",
+      "sent_title": "Verifique o seu e-mail",
+      "sent_body": "Se a inscrição for possível, um link de confirmação foi enviado para {email}.",
+      "closed": "As inscrições no programa beta estão fechadas por enquanto.",
+      "confirm_title": "Confirmar minha inscrição",
+      "confirm_submit": "Confirmar meu e-mail",
+      "confirm_done_title": "E-mail confirmado",
+      "confirm_done_body": "A equipe vai validar a sua inscrição; depois você receberá por e-mail o link da última versão.",
+      "unsubscribe_title": "Sair do programa beta",
+      "unsubscribe_submit": "Cancelar inscrição",
+      "unsubscribe_done_title": "Inscrição cancelada",
+      "unsubscribe_done_body": "Você não receberá mais as versões beta.",
+      "token_invalid": "Este link é inválido ou expirou. Inscreva-se novamente na página do programa beta."
     }
   },
   "admin": {
@@ -702,7 +736,9 @@
       "users": "Usuários",
       "approvals": "Aprovações",
       "moderation": "Moderação",
-      "blog_topics": "Ideias de temas"
+      "blog_topics": "Ideias de temas",
+      "beta": "Beta testers",
+      "providers": "Providers"
     },
     "approval": {
       "pending": "Aguardando aprovação de outra pessoa."
@@ -823,6 +859,76 @@
       "created": "Ideia adicionada",
       "field_title": "Título",
       "field_keyword": "Palavra-chave alvo (opcional)"
+    },
+    "billing": {
+      "web_chariow": "Chariow payment link",
+      "web_stripe": "Stripe price",
+      "web_chariow_hint": "Chariow product link (or its prd_… id). Empty: no web payment for this plan."
+    },
+    "settings": {
+      "f": {
+        "beta__enabled": "Sign-ups open",
+        "beta__latest_version": "Current beta version",
+        "beta__android_url": "Android test link (Google Play)",
+        "beta__ios_url": "TestFlight link (iPhone)",
+        "app__store_urls": "Store links (empty = “Coming soon”)",
+        "app__store_urls__google_play": "Google Play",
+        "app__store_urls__app_store": "App Store"
+      },
+      "section_beta": "Beta program"
+    },
+    "providers": {
+      "title": "Providers",
+      "subtitle": "Web payment and AI: nothing is hard-coded, everything is configured here.",
+      "kind_payment": "Web payment",
+      "kind_ai": "Artificial intelligence",
+      "hint_payment": "Only one aggregator collects payments at a time. Until it is fully configured, the website shows no payment button.",
+      "hint_ai": "Active providers are tried by increasing priority: if one fails, the next one takes over.",
+      "col_provider": "Provider",
+      "col_status": "Status",
+      "col_priority": "Priority",
+      "col_secrets": "Keys",
+      "enabled": "Active",
+      "disabled": "Inactive",
+      "incomplete": "Incomplete",
+      "edit": "Edit",
+      "edit_title": "Configure {name}",
+      "edit_hint": "Saved keys are never shown again: leave a field empty to keep it. Verified (2FA) and logged action.",
+      "submit": "Save",
+      "saved": "Provider saved",
+      "reason": "Reason",
+      "secret_keep": "Saved (…{last4}): empty = unchanged",
+      "f_secret_key": "API secret key",
+      "f_webhook_secret": "Webhook secret",
+      "f_api_key": "API key",
+      "f_base_url": "API URL",
+      "f_vision_model": "Vision model (photos)",
+      "f_text_model": "Text model",
+      "f_translation_model": "Translation model"
+    },
+    "beta": {
+      "title": "Beta testers",
+      "subtitle": "{count, plural, =0 {No testers} one {# tester} other {# testers}}",
+      "hint": "Approving a tester emails them the link to the latest version (Settings > Beta program). “Send latest version” notifies approved testers who have not received it yet.",
+      "filter": "Filter by status",
+      "release": "Send latest version",
+      "release_done": "Version sent to testers",
+      "col_email": "Email",
+      "col_platform": "Phone",
+      "col_status": "Status",
+      "col_version": "Last version received",
+      "col_created": "Signed up",
+      "actions": "Actions",
+      "approve": "Approve",
+      "reject": "Reject",
+      "approved": "Tester approved",
+      "rejected": "Sign-up rejected",
+      "empty": "No testers with this status.",
+      "status_pending": "Email to confirm",
+      "status_confirmed": "To review",
+      "status_approved": "Approved",
+      "status_rejected": "Rejected",
+      "status_unsubscribed": "Unsubscribed"
     }
   }
 }

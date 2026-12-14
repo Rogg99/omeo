@@ -37,6 +37,8 @@ const ROLE_PERMISSIONS: Record<StaffRole, readonly Permission[]> = {
     "support.view",
     "support.reply",
     "support.templates_manage",
+    "beta.view",
+    "beta.manage",
     "campaigns.view",
     "campaigns.edit",
     "campaigns.schedule",
@@ -73,6 +75,8 @@ const ROLE_PERMISSIONS: Record<StaffRole, readonly Permission[]> = {
     "support.view",
     "support.reply",
     "support.templates_manage",
+    "beta.view",
+    "beta.manage",
   ],
   finance: [
     "dashboard.product",

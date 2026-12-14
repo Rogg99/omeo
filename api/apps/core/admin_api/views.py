@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import json
 from typing import Any, ClassVar, Final
 
+from django.core.serializers.json import DjangoJSONEncoder
 from django.db import transaction
 from django.db.models import Q
 from drf_spectacular.utils import extend_schema
@@ -12,7 +14,7 @@ from rest_framework.permissions import IsAuthenticated
 from rest_framework.request import Request
 from rest_framework.response import Response
 
-from apps.core import access, audit, secret_settings, settings_store
+from apps.core import access, audit, integrations, secret_settings, settings_store
 from apps.core.approvals import ApprovalService, is_enabled
 from apps.core.errors import ForbiddenRole, NotFound, ValidationFailed
 from apps.core.models import ApprovalKind, ApprovalRequest, AuditLog
@@ -31,6 +33,7 @@ SETTING_SECTIONS: Final = (
     "referral",
     "challenges",
     "notifications",
+    "beta",
 )
 SUPERADMIN_ONLY_SECTIONS: Final = frozenset({"four_eyes"})
 
@@ -260,3 +263,65 @@ def apply_settings_nutrition(approval: ApprovalRequest, decider: Any) -> dict[st
     for key, value in changes.items():
         settings_store.set_value(key, value, updated_by_id=decider.pk)
     return changes
+
+
+# ───────────────────────── Fournisseurs (paiement web, IA) ─────────────────────────
+
+
+class IntegrationUpdateSerializer(serializers.Serializer[Any]):
+    enabled = serializers.BooleanField(required=False)
+    priority = serializers.IntegerField(min_value=1, max_value=1000, required=False)
+    config = serializers.DictField(
+        child=serializers.CharField(max_length=500, allow_blank=True, allow_null=True), required=False
+    )
+    # Clé absente = inchangée ; chaîne vide ou null = supprimée. Jamais renvoyées en clair.
+    secrets = serializers.DictField(
+        child=serializers.CharField(max_length=4000, allow_blank=True, allow_null=True, trim_whitespace=True),
+        required=False,
+    )
+    reason = serializers.CharField(min_length=3, max_length=500)
+
+
+class IntegrationsView(AdminAPIView):
+    required_permission = "settings.view"
+
+    @extend_schema(operation_id="adminListIntegrations")
+    def get(self, request: Request) -> Response:
+        return Response(integrations.list_out())
+
+
+class IntegrationDetailView(AdminAPIView):
+    permission_classes = (IsAuthenticated, HasPermission, RequiresStepUp)
+    required_permission = "settings.edit"
+
+    @extend_schema(operation_id="adminUpdateIntegration", request=IntegrationUpdateSerializer)
+    def patch(self, request: Request, kind: str, code: str) -> Response:
+        spec = integrations.spec_for(kind, code)
+        if spec is None:
+            raise NotFound()
+        data = validated(IntegrationUpdateSerializer, request.data)
+        try:
+            before, after = integrations.update(
+                spec=spec,
+                enabled=data.get("enabled"),
+                priority=data.get("priority"),
+                config=data.get("config"),
+                secrets=data.get("secrets"),
+                updated_by=request.user,
+            )
+        except integrations.IncompleteProvider as exc:
+            raise ValidationFailed(
+                errors={name: [{"code": "required", "message": "required to enable"}] for name in exc.missing}
+            ) from None
+        audit.record(
+            actor=request.user,
+            action="integration.update",
+            target_type="integration",
+            target_id=f"{kind}:{code}",
+            # secrets masqués (défini / 4 derniers caractères) ; dates sérialisées pour le JSON du journal
+            before=json.loads(json.dumps(before, cls=DjangoJSONEncoder)),
+            after=json.loads(json.dumps(after, cls=DjangoJSONEncoder)),
+            reason=data["reason"],
+            request=request,
+        )
+        return Response(after)

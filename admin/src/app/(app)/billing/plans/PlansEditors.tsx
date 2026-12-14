@@ -54,9 +54,11 @@ export function PlansTable({ plans, canEdit }: { plans: Plan[]; canEdit: boolean
                 <td className="num">{dollars(p.price_cents)}</td>
                 <td>{p.interval ? t(`interval_${p.interval}`) : "—"}</td>
                 <td className="small">
-                  {[p.store_product_ids?.google, p.store_product_ids?.apple, p.web_price_id]
-                    .filter(Boolean)
-                    .join(" · ") || "—"}
+                  {[p.store_product_ids?.google, p.store_product_ids?.apple].filter(Boolean).join(" · ") || "—"}
+                  <div className="faint">
+                    {t("web_chariow")} : {p.web_product_ids?.chariow || "—"} · {t("web_stripe")} :{" "}
+                    {p.web_product_ids?.stripe || "—"}
+                  </div>
                 </td>
                 <td>
                   <span className="r">
@@ -85,8 +87,9 @@ function PlanEdit({ plan }: { plan: Plan }) {
   const [price, setPrice] = useState(((plan.price_cents ?? 0) / 100).toFixed(2));
   const [active, setActive] = useState(plan.active !== false);
   const [featured, setFeatured] = useState(Boolean(plan.is_featured));
+  const [chariow, setChariow] = useState(plan.web_product_ids?.chariow ?? "");
+  const [stripe, setStripe] = useState(plan.web_product_ids?.stripe ?? "");
   const [isPublic, setIsPublic] = useState(Boolean(plan.is_public));
-  const [webProduct, setWebProduct] = useState(plan.web_price_id ?? "");
   const cents = Math.round(Number(price.replace(",", ".")) * 100);
   const valid = Number.isFinite(cents) && cents >= 0;
 
@@ -104,7 +107,14 @@ function PlanEdit({ plan }: { plan: Plan }) {
       canConfirm={valid}
       onConfirm={async () => {
         const result = await run(
-          { code: plan.code ?? "", price_cents: cents, active, is_featured: featured, is_public: isPublic, web_price_id: webProduct.trim() },
+          {
+            code: plan.code ?? "",
+            price_cents: cents,
+            active,
+            is_featured: featured,
+            is_public: isPublic,
+            web_product_ids: { chariow: chariow.trim(), stripe: stripe.trim() },
+          },
           { success: t("saved") },
         );
         return result.ok;
@@ -120,6 +130,30 @@ function PlanEdit({ plan }: { plan: Plan }) {
           aria-invalid={!valid}
         />
       </div>
+      {plan.price_cents ? (
+        <>
+          <div className="f">
+            <label htmlFor={`chariow-${plan.code}`}>{t("web_chariow")}</label>
+            <input
+              id={`chariow-${plan.code}`}
+              type="url"
+              placeholder="https://…/prd_…"
+              value={chariow}
+              onChange={(e) => setChariow(e.target.value)}
+            />
+            <p className="faint small">{t("web_chariow_hint")}</p>
+          </div>
+          <div className="f">
+            <label htmlFor={`stripe-${plan.code}`}>{t("web_stripe")}</label>
+            <input
+              id={`stripe-${plan.code}`}
+              placeholder="price_…"
+              value={stripe}
+              onChange={(e) => setStripe(e.target.value)}
+            />
+          </div>
+        </>
+      ) : null}
       <label className="row">
         <input type="checkbox" checked={active} onChange={(e) => setActive(e.target.checked)} />
         {t("active")}
@@ -132,21 +166,6 @@ function PlanEdit({ plan }: { plan: Plan }) {
         <input type="checkbox" checked={isPublic} onChange={(e) => setIsPublic(e.target.checked)} />
         {t("public")}
       </label>
-      <div className="f">
-        <label htmlFor={`web-${plan.code}`}>{t("web_product_id")}</label>
-        <input
-          id={`web-${plan.code}`}
-          value={webProduct}
-          onChange={(e) => setWebProduct(e.target.value)}
-          maxLength={120}
-          autoComplete="off"
-          spellCheck={false}
-          aria-describedby={`web-hint-${plan.code}`}
-        />
-        <p id={`web-hint-${plan.code}`} className="xs muted">
-          {t("web_product_hint")}
-        </p>
-      </div>
     </ConfirmDialog>
   );
 }

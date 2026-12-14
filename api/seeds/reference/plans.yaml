@@ -1,4 +1,8 @@
 # Offres (modèle Plan). Prix en cents USD — question ouverte n°1 (4,49 / 46,99 ou 4,99 / 49,99).
+# web_product_ids : produit de chaque forfait payant chez les agrégateurs web.
+#   chariow : lien de paiement du produit Chariow (ou son identifiant prd_…) ; stripe : identifiant price_….
+# Vide = pas de paiement web pour ce forfait (bouton masqué sur le site). Modifiable ensuite dans l'admin ;
+# seed_reference ne remplit que les valeurs encore vides, il n'écrase jamais une valeur saisie.
 - code: trial
   name: { fr: Essai, en: Trial, es: Prueba, pt: Teste, ar: تجربة, zh: 试用, ja: 無料体験, de: Testphase }
   price_cents: 0
@@ -13,6 +17,7 @@
   interval: month
   is_public: true
   store_product_ids: { google: omeo_plus_monthly, apple: app.omeo.plus.monthly }
+  web_product_ids: { chariow: "", stripe: "" }
 - code: plus_annual
   name: { fr: Omeo Plus annuel, en: Omeo Plus annual, es: Omeo Plus anual, pt: Omeo Plus anual, ar: Omeo Plus السنوي, zh: Omeo Plus 年度, ja: Omeo Plus 年額, de: Omeo Plus jährlich }
   price_cents: 4699
@@ -20,3 +25,4 @@
   is_public: true
   is_featured: true
   store_product_ids: { google: omeo_plus_annual, apple: app.omeo.plus.annual }
+  web_product_ids: { chariow: "", stripe: "" }

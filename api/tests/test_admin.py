@@ -171,29 +171,29 @@ class TestSecretSettings:
         from apps.core.models import Setting
 
         _, client = staff_client(make_staff, "superadmin")
-        response = self.patch(client, {"openrouter_api_key": f"  {self.KEY} "})
+        response = self.patch(client, {"unsplash_access_key": f"  {self.KEY} "})
         assert response.status_code == 200
         ai = response.json()["ai"]
-        assert ai["openrouter_api_key_set"] is True
-        assert ai["openrouter_api_key_hint"] == "…6789"
-        assert "openrouter_api_key" not in ai
-        assert self.KEY not in Setting.objects.get(key="ai.openrouter_api_key").value
-        assert secret_settings.read("ai.openrouter_api_key") == self.KEY
+        assert ai["unsplash_access_key_set"] is True
+        assert ai["unsplash_access_key_hint"] == "…6789"
+        assert "unsplash_access_key" not in ai
+        assert self.KEY not in Setting.objects.get(key="ai.unsplash_access_key").value
+        assert secret_settings.read("ai.unsplash_access_key") == self.KEY
         log = AuditLog.objects.get(action="settings.secret_update")
         assert self.KEY not in str(log.before) + str(log.after)
-        assert log.after == {"ai.openrouter_api_key": "***"}
+        assert log.after == {"ai.unsplash_access_key": "***"}
 
     def test_empty_keeps_null_deletes_and_view_fields_are_ignored(self, make_staff: StaffFactory) -> None:
         _, client = staff_client(make_staff, "superadmin")
-        self.patch(client, {"openrouter_api_key": self.KEY})
-        kept = self.patch(client, {"openrouter_api_key": "", "openrouter_api_key_set": False, "text_model": "x/y"})
-        assert kept.json()["ai"]["openrouter_api_key_set"] is True
+        self.patch(client, {"unsplash_access_key": self.KEY})
+        kept = self.patch(client, {"unsplash_access_key": "", "unsplash_access_key_set": False, "text_model": "x/y"})
+        assert kept.json()["ai"]["unsplash_access_key_set"] is True
         assert kept.json()["ai"]["text_model"] == "x/y"
-        deleted = self.patch(client, {"openrouter_api_key": None})
-        assert deleted.json()["ai"]["openrouter_api_key_set"] is False
-        assert deleted.json()["ai"]["openrouter_api_key_hint"] is None
+        deleted = self.patch(client, {"unsplash_access_key": None})
+        assert deleted.json()["ai"]["unsplash_access_key_set"] is False
+        assert deleted.json()["ai"]["unsplash_access_key_hint"] is None
 
     def test_invalid_key_is_refused(self, make_staff: StaffFactory) -> None:
         _, client = staff_client(make_staff, "superadmin")
-        assert self.patch(client, {"openrouter_api_key": "short"}).status_code == 400
-        assert self.patch(client, {"openrouter_api_key": "has spaces inside it"}).status_code == 400
+        assert self.patch(client, {"unsplash_access_key": "short"}).status_code == 400
+        assert self.patch(client, {"unsplash_access_key": "has spaces inside it"}).status_code == 400

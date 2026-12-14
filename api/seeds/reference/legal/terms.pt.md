@@ -181,7 +181,7 @@ Os Termos aplicam-se durante todo o período de utilização do Serviço. O Util
 
 20.2. Qualquer reclamação pode ser dirigida ao apoio (cláusula 22). Acusamos a receção no prazo de 7 dias e respondemos quanto ao mérito no prazo de 30 dias.
 
-20.3. Na falta de solução amigável, se residir na União Europeia, o Utilizador pode recorrer gratuitamente à seguinte entidade de resolução alternativa de litígios de consumo: [MÉDIATEUR DE LA CONSOMMATION, COORDONNÉES]. O Utilizador pode igualmente recorrer aos tribunais competentes, que são, para um consumidor, os do seu local de residência quando a lei o preveja; na sua falta, os tribunais de Iaundé.
+20.3. Na falta de solução amigável, se residir na União Europeia, o Utilizador pode recorrer gratuitamente à seguinte entidade de resolução alternativa de litígios de consumo: a que tivermos designado, se aplicável, cujos contactos são fornecidos mediante pedido para support@my-omeo.app. O Utilizador pode igualmente recorrer aos tribunais competentes, que são, para um consumidor, os do seu local de residência quando a lei o preveja; na sua falta, os tribunais de Iaundé.
 
 ## 21. Língua
 

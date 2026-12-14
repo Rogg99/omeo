@@ -17,7 +17,7 @@
 数据控制者为 STEPS Technologies，[FORME JURIDIQUE]，Biyem-Assi, 雅温得, 喀麦隆（“**Omeo**”、“**我们**”）。
 
 - 数据保护官（DPO）：[NOM OU SERVICE]，privacy@my-omeo.app。
-- 欧盟代表（GDPR 第 27 条）：[REPRÉSENTANT UE, ADRESSE]。
+- 欧盟代表（GDPR 第 27 条）：如适用，在 GDPR 要求时指定；届时可通过 privacy@my-omeo.app 索取其联系方式。
 
 ## 2. 处理的数据
 
@@ -72,7 +72,7 @@
 | OpenRouter, Inc. 及模型提供方 | 人工智能餐食分析 | 美国 |
 | Google（Firebase Cloud Messaging）、Apple（APNs） | 通知 | 美国 |
 | [PRESTATAIRE EMAIL] | 发送服务电子邮件 | [PAYS] |
-| Chariow | 网站支付 | [PAYS] |
+| Chariow (Axa Zara LLC) | 网站支付 | 美国 |
 | Sentry (Functional Software, Inc.) | 异常检测与修复 | 美国 |
 
 - **Google 和 Apple**，就在其应用商店进行的购买以及 Health Connect 和 Apple 健康，对其自身的处理活动负责。

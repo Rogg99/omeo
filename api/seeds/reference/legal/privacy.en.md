@@ -17,7 +17,7 @@ This policy applies to the Omeo mobile application and the my-omeo.app website (
 The controller is STEPS Technologies, [FORME JURIDIQUE], Biyem-Assi, Yaoundé, Cameroon ("**Omeo**", "**we**").
 
 - Data Protection Officer (DPO): [NOM OU SERVICE], privacy@my-omeo.app.
-- Representative in the European Union (Article 27 GDPR): [REPRÉSENTANT UE, ADRESSE].
+- Representative in the European Union (Article 27 GDPR): if applicable, appointed where the GDPR so requires; their contact details are then provided on request at privacy@my-omeo.app.
 
 ## 2. Data processed
 
@@ -72,7 +72,7 @@ The result is an estimate, presented as such and editable by you. No decision pr
 | OpenRouter, Inc. and model providers | AI meal analysis | United States |
 | Google (Firebase Cloud Messaging), Apple (APNs) | Notifications | United States |
 | [PRESTATAIRE EMAIL] | Sending service emails | [PAYS] |
-| Chariow | Payment on the website | [PAYS] |
+| Chariow (Axa Zara LLC) | Payment on the website | United States |
 | Sentry (Functional Software, Inc.) | Detection and correction of malfunctions | United States |
 
 - **Google and Apple**, as controllers of their own processing for purchases made in their Stores and for Health Connect and Apple Health.

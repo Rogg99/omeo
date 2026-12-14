@@ -181,7 +181,7 @@ The Terms apply for the entire duration of your use of the Service. You can dele
 
 20.2. Any complaint may be addressed to support (Article 22). We acknowledge receipt within 7 days and provide a substantive response within 30 days.
 
-20.3. Failing an amicable solution, if you reside in the European Union, you may refer the matter free of charge to the following consumer mediator: [MÉDIATEUR DE LA CONSOMMATION, COORDONNÉES]. You may also bring the matter before the competent courts, which, for a consumer, are those of their place of residence where the law so provides; failing that, the courts of Yaoundé.
+20.3. Failing an amicable solution, if you reside in the European Union, you may refer the matter free of charge to the following consumer mediator: the one we have appointed, if applicable, whose contact details are provided on request at support@my-omeo.app. You may also bring the matter before the competent courts, which, for a consumer, are those of their place of residence where the law so provides; failing that, the courts of Yaoundé.
 
 ## 21. Language
 

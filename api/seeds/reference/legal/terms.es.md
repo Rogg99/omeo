@@ -181,7 +181,7 @@ Las Condiciones se aplican durante todo el tiempo de uso del Servicio. Puede eli
 
 20.2. Cualquier reclamación puede dirigirse al soporte (cláusula 22). Acusamos recibo en un plazo de 7 días y respondemos sobre el fondo en un plazo de 30 días.
 
-20.3. A falta de solución amistosa, si reside en la Unión Europea, puede recurrir gratuitamente al siguiente mediador de consumo: [MÉDIATEUR DE LA CONSOMMATION, COORDONNÉES]. También puede acudir a los órganos jurisdiccionales competentes, que son, para un consumidor, los de su lugar de residencia cuando la ley así lo prevea; en su defecto, los órganos jurisdiccionales de Yaundé.
+20.3. A falta de solución amistosa, si reside en la Unión Europea, puede recurrir gratuitamente al siguiente mediador de consumo: el que hayamos designado, si procede, cuyos datos de contacto se facilitan previa solicitud a support@my-omeo.app. También puede acudir a los órganos jurisdiccionales competentes, que son, para un consumidor, los de su lugar de residencia cuando la ley así lo prevea; en su defecto, los órganos jurisdiccionales de Yaundé.
 
 ## 21. Idioma
 

@@ -17,7 +17,7 @@ Diese Erklärung gilt für die mobile Anwendung Omeo und die Website my-omeo.app
 Verantwortlicher ist STEPS Technologies, [FORME JURIDIQUE], Biyem-Assi, Jaunde, Kamerun („**Omeo**“, „**wir**“).
 
 - Datenschutzbeauftragte(r) (DSB): [NOM OU SERVICE], privacy@my-omeo.app.
-- Vertreter in der Europäischen Union (Artikel 27 DSGVO): [REPRÉSENTANT UE, ADRESSE].
+- Vertreter in der Europäischen Union (Artikel 27 DSGVO): sofern anwendbar, benannt, wenn die DSGVO dies verlangt; seine Kontaktdaten werden dann auf Anfrage unter privacy@my-omeo.app mitgeteilt.
 
 ## 2. Verarbeitete Daten
 
@@ -72,7 +72,7 @@ Das Ergebnis ist eine Schätzung, die als solche dargestellt wird und von Ihnen 
 | OpenRouter, Inc. und Modellanbieter | KI-gestützte Analyse der Mahlzeiten | Vereinigte Staaten |
 | Google (Firebase Cloud Messaging), Apple (APNs) | Benachrichtigungen | Vereinigte Staaten |
 | [PRESTATAIRE EMAIL] | Versand der Dienst-E-Mails | [PAYS] |
-| Chariow | Zahlung auf der Website | [PAYS] |
+| Chariow (Axa Zara LLC) | Zahlung auf der Website | Vereinigte Staaten |
 | Sentry (Functional Software, Inc.) | Erkennung und Behebung von Fehlern | Vereinigte Staaten |
 
 - **Google und Apple**, als Verantwortliche für ihre eigenen Verarbeitungen bei Käufen in ihren Stores sowie für Health Connect und Apple Health.

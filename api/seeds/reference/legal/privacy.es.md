@@ -17,7 +17,7 @@ Esta política se aplica a la aplicación móvil Omeo y al sitio my-omeo.app (el
 El responsable del tratamiento es STEPS Technologies, [FORME JURIDIQUE], Biyem-Assi, Yaundé, Camerún («**Omeo**», «**nosotros**»).
 
 - Delegado o delegada de protección de datos (DPD): [NOM OU SERVICE], privacy@my-omeo.app.
-- Representante en la Unión Europea (artículo 27 del RGPD): [REPRÉSENTANT UE, ADRESSE].
+- Representante en la Unión Europea (artículo 27 del RGPD): si procede, designado cuando el RGPD lo exija; sus datos de contacto se facilitan entonces previa solicitud a privacy@my-omeo.app.
 
 ## 2. Datos tratados
 
@@ -72,7 +72,7 @@ El resultado es una estimación, presentada como tal y modificable por usted. No
 | OpenRouter, Inc. y proveedores de modelos | Análisis de las comidas mediante IA | Estados Unidos |
 | Google (Firebase Cloud Messaging), Apple (APNs) | Notificaciones | Estados Unidos |
 | [PRESTATAIRE EMAIL] | Envío de los correos electrónicos de servicio | [PAYS] |
-| Chariow | Pago en el sitio | [PAYS] |
+| Chariow (Axa Zara LLC) | Pago en el sitio | Estados Unidos |
 | Sentry (Functional Software, Inc.) | Detección y corrección de anomalías | Estados Unidos |
 
 - **Google y Apple**, responsables de sus propios tratamientos en relación con las compras realizadas en sus Stores y con Health Connect y Apple Salud.

@@ -181,7 +181,7 @@ Die Bedingungen gelten während der gesamten Dauer der Nutzung des Dienstes. Sie
 
 20.2. Beschwerden können an den Support gerichtet werden (Artikel 22). Wir bestätigen den Eingang innerhalb von 7 Tagen und antworten in der Sache innerhalb von 30 Tagen.
 
-20.3. Kommt keine gütliche Lösung zustande und haben Sie Ihren Wohnsitz in der Europäischen Union, können Sie kostenlos die folgende Verbraucherschlichtungsstelle anrufen: [MÉDIATEUR DE LA CONSOMMATION, COORDONNÉES]. Sie können sich auch an die zuständigen Gerichte wenden; dies sind für Verbraucher, soweit gesetzlich vorgesehen, die Gerichte ihres Wohnorts, andernfalls die Gerichte von Jaunde.
+20.3. Kommt keine gütliche Lösung zustande und haben Sie Ihren Wohnsitz in der Europäischen Union, können Sie kostenlos die folgende Verbraucherschlichtungsstelle anrufen: die von uns benannte Stelle, sofern anwendbar, deren Kontaktdaten auf Anfrage unter support@my-omeo.app mitgeteilt werden. Sie können sich auch an die zuständigen Gerichte wenden; dies sind für Verbraucher, soweit gesetzlich vorgesehen, die Gerichte ihres Wohnorts, andernfalls die Gerichte von Jaunde.
 
 ## 21. Sprache
 

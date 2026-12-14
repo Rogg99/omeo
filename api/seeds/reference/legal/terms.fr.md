@@ -188,7 +188,7 @@ Les Conditions s'appliquent pendant toute la durée d'utilisation du Service. Vo
 
 20.2. Toute réclamation peut être adressée au support (article 22). Nous accusons réception sous 7 jours et répondons sur le fond dans un délai de 30 jours.
 
-20.3. À défaut de solution amiable, si vous résidez dans l'Union européenne, vous pouvez recourir gratuitement au médiateur de la consommation suivant : [MÉDIATEUR DE LA CONSOMMATION, COORDONNÉES]. Vous pouvez également saisir les juridictions compétentes, qui sont, pour un consommateur, celles de son lieu de résidence lorsque la loi le prévoit ; à défaut, les juridictions de Yaoundé.
+20.3. À défaut de solution amiable, si vous résidez dans l'Union européenne, vous pouvez recourir gratuitement au médiateur de la consommation suivant : celui que nous aurons désigné, si applicable, dont les coordonnées vous sont communiquées sur demande à support@my-omeo.app. Vous pouvez également saisir les juridictions compétentes, qui sont, pour un consommateur, celles de son lieu de résidence lorsque la loi le prévoit ; à défaut, les juridictions de Yaoundé.
 
 ## 21. Langue
 

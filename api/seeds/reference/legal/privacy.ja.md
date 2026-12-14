@@ -17,7 +17,7 @@
 管理者は、STEPS Technologies（[FORME JURIDIQUE]、Biyem-Assi, ヤウンデ, カメルーン）（以下「**Omeo**」または「**当社**」）です。
 
 - データ保護責任者（DPO）：[NOM OU SERVICE]、privacy@my-omeo.app
-- 欧州連合域内代理人（GDPR第27条）：[REPRÉSENTANT UE, ADRESSE]
+- 欧州連合域内代理人（GDPR第27条）：該当する場合、GDPRが求めるときに指定します。その連絡先は privacy@my-omeo.app へのご請求により提供します
 
 ## 2. 取り扱うデータ
 
@@ -72,7 +72,7 @@
 | OpenRouter, Inc.およびモデル提供者 | AIによる食事分析 | 米国 |
 | Google（Firebase Cloud Messaging）、Apple（APNs） | 通知 | 米国 |
 | [PRESTATAIRE EMAIL] | サービスメールの送信 | [PAYS] |
-| Chariow | ウェブサイト上の決済 | [PAYS] |
+| Chariow (Axa Zara LLC) | ウェブサイト上の決済 | 米国 |
 | Sentry (Functional Software, Inc.) | 不具合の検出および修正 | 米国 |
 
 - **GoogleおよびApple**。各ストアで行われた購入、ならびにHealth ConnectおよびAppleヘルスケアについては、それぞれが自らの取扱いの管理者となります。

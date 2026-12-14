@@ -2,7 +2,7 @@
 
 # Cookie-Richtlinie
 
-**Version 1. Gültig ab [DATE DE MISE EN LIGNE].**
+**Version 1. Gültig ab 15. Januar 2027.**
 
 > **Das Wichtigste**: Die Website my-omeo.app verwendet nur die für ihren Betrieb unbedingt erforderlichen Cookies und, **nur wenn Sie zustimmen**, ein datenschutzfreundliches Werkzeug zur Reichweitenmessung. **Keine Werbe-Cookies, keine Tracker sozialer Netzwerke.** Die mobile Anwendung verwendet keine Cookies.
 

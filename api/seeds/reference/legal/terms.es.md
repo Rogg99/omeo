@@ -2,7 +2,7 @@
 
 # Condiciones generales de uso y de venta
 
-**Versión 1. En vigor desde el [DATE DE MISE EN LIGNE].**
+**Versión 1. En vigor desde el 15 de enero de 2027.**
 
 > **Lo esencial**
 > - Omeo es un servicio de bienestar nutricional y de actividad física. **No es un servicio médico ni un producto sanitario**: no realiza ningún diagnóstico y no sustituye a un profesional de la salud.

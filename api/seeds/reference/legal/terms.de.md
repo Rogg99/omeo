@@ -2,7 +2,7 @@
 
 # Allgemeine Nutzungs- und Geschäftsbedingungen
 
-**Version 1. Gültig ab [DATE DE MISE EN LIGNE].**
+**Version 1. Gültig ab 15. Januar 2027.**
 
 > **Das Wichtigste**
 > - Omeo ist ein Dienst für Ernährungswohlbefinden und körperliche Aktivität. **Es handelt sich weder um einen medizinischen Dienst noch um ein Medizinprodukt**: Er stellt keine Diagnosen und ersetzt keine medizinische Fachkraft.

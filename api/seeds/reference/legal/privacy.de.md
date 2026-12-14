@@ -2,7 +2,7 @@
 
 # Datenschutzerklärung
 
-**Version 1. Gültig ab [DATE DE MISE EN LIGNE].**
+**Version 1. Gültig ab 15. Januar 2027.**
 
 > **Das Wichtigste**
 > - Wir verarbeiten nur die Daten, die zur Bereitstellung des Dienstes erforderlich sind: Ihr Profil, Ihre Mahlzeiten, Ihre Aktivität und Ihr Gewicht.
@@ -16,7 +16,7 @@ Diese Erklärung gilt für die mobile Anwendung Omeo und die Website my-omeo.app
 
 Verantwortlicher ist STEPS Technologies, [FORME JURIDIQUE], Biyem-Assi, Jaunde, Kamerun („**Omeo**“, „**wir**“).
 
-- Datenschutzbeauftragte(r) (DSB): [NOM OU SERVICE], privacy@my-omeo.app.
+- Datenschutzbeauftragte(r) (DSB): Abteilung Datenschutz, privacy@my-omeo.app.
 - Vertreter in der Europäischen Union (Artikel 27 DSGVO): sofern anwendbar, benannt, wenn die DSGVO dies verlangt; seine Kontaktdaten werden dann auf Anfrage unter privacy@my-omeo.app mitgeteilt.
 
 ## 2. Verarbeitete Daten

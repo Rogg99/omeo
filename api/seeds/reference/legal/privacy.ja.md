@@ -2,7 +2,7 @@
 
 # プライバシーポリシー
 
-**第1版。[DATE DE MISE EN LIGNE]施行。**
+**第1版。2027年1月15日施行。**
 
 > **要点**
 > - 当社は、本サービスの提供に必要なデータ（お客様のプロフィール、食事、活動および体重）のみを取り扱います。
@@ -16,7 +16,7 @@
 
 管理者は、STEPS Technologies（[FORME JURIDIQUE]、Biyem-Assi, ヤウンデ, カメルーン）（以下「**Omeo**」または「**当社**」）です。
 
-- データ保護責任者（DPO）：[NOM OU SERVICE]、privacy@my-omeo.app
+- データ保護責任者（DPO）：データ保護担当部門、privacy@my-omeo.app
 - 欧州連合域内代理人（GDPR第27条）：該当する場合、GDPRが求めるときに指定します。その連絡先は privacy@my-omeo.app へのご請求により提供します
 
 ## 2. 取り扱うデータ

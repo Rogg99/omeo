@@ -2,7 +2,7 @@
 
 # Privacy Policy
 
-**Version 1. Effective as of [DATE DE MISE EN LIGNE].**
+**Version 1. Effective as of 15 January 2027.**
 
 > **Key points**
 > - We process only the data necessary to provide you with the Service: your profile, your meals, your activity and your weight.
@@ -16,7 +16,7 @@ This policy applies to the Omeo mobile application and the my-omeo.app website (
 
 The controller is STEPS Technologies, [FORME JURIDIQUE], Biyem-Assi, Yaoundé, Cameroon ("**Omeo**", "**we**").
 
-- Data Protection Officer (DPO): [NOM OU SERVICE], privacy@my-omeo.app.
+- Data Protection Officer (DPO): Data Protection Department, privacy@my-omeo.app.
 - Representative in the European Union (Article 27 GDPR): if applicable, appointed where the GDPR so requires; their contact details are then provided on request at privacy@my-omeo.app.
 
 ## 2. Data processed

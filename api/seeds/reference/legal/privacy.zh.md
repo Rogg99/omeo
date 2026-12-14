@@ -2,7 +2,7 @@
 
 # 隐私政策
 
-**第 1 版。自 [DATE DE MISE EN LIGNE] 起生效。**
+**第 1 版。自 2027年1月15日 起生效。**
 
 > **要点**
 > - 我们仅处理为向您提供服务所必需的数据：您的个人资料、餐食、活动和体重。
@@ -16,7 +16,7 @@
 
 数据控制者为 STEPS Technologies，[FORME JURIDIQUE]，Biyem-Assi, 雅温得, 喀麦隆（“**Omeo**”、“**我们**”）。
 
-- 数据保护官（DPO）：[NOM OU SERVICE]，privacy@my-omeo.app。
+- 数据保护官（DPO）：数据保护部门，privacy@my-omeo.app。
 - 欧盟代表（GDPR 第 27 条）：如适用，在 GDPR 要求时指定；届时可通过 privacy@my-omeo.app 索取其联系方式。
 
 ## 2. 处理的数据

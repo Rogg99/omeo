@@ -2,7 +2,7 @@
 
 # Política de privacidad
 
-**Versión 1. En vigor desde el [DATE DE MISE EN LIGNE].**
+**Versión 1. En vigor desde el 15 de enero de 2027.**
 
 > **Lo esencial**
 > - Solo tratamos los datos necesarios para prestarle el Servicio: su perfil, sus comidas, su actividad y su peso.
@@ -16,7 +16,7 @@ Esta política se aplica a la aplicación móvil Omeo y al sitio my-omeo.app (el
 
 El responsable del tratamiento es STEPS Technologies, [FORME JURIDIQUE], Biyem-Assi, Yaundé, Camerún («**Omeo**», «**nosotros**»).
 
-- Delegado o delegada de protección de datos (DPD): [NOM OU SERVICE], privacy@my-omeo.app.
+- Delegado o delegada de protección de datos (DPD): Servicio de protección de datos, privacy@my-omeo.app.
 - Representante en la Unión Europea (artículo 27 del RGPD): si procede, designado cuando el RGPD lo exija; sus datos de contacto se facilitan entonces previa solicitud a privacy@my-omeo.app.
 
 ## 2. Datos tratados

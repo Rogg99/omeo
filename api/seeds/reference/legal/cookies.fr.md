@@ -8,7 +8,7 @@
 
 # Politique relative aux cookies
 
-**Version 1. En vigueur le [DATE DE MISE EN LIGNE].**
+**Version 1. En vigueur le 15 janvier 2027.**
 
 > **L'essentiel** : le site my-omeo.app n'utilise que les cookies strictement nécessaires à son fonctionnement et, **uniquement si vous l'acceptez**, un outil de mesure d'audience respectueux de la vie privée. **Aucun cookie publicitaire, aucun traceur de réseau social.** L'application mobile n'utilise pas de cookies.
 

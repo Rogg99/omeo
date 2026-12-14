@@ -2,7 +2,7 @@
 
 # Cookie Policy
 
-**Version 1. Effective as of [DATE DE MISE EN LIGNE].**
+**Version 1. Effective as of 15 January 2027.**
 
 > **Key points**: the my-omeo.app website uses only the cookies strictly necessary for its operation and, **only if you accept**, a privacy-friendly audience measurement tool. **No advertising cookies, no social network trackers.** The mobile application does not use cookies.
 

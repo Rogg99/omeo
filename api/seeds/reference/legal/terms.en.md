@@ -2,7 +2,7 @@
 
 # General Terms of Use and Sale
 
-**Version 1. Effective as of [DATE DE MISE EN LIGNE].**
+**Version 1. Effective as of 15 January 2027.**
 
 > **Key points**
 > - Omeo is a nutritional wellness and physical activity service. **It is neither a medical service nor a medical device**: it makes no diagnosis and does not replace a healthcare professional.

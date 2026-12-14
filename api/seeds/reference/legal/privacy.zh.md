@@ -16,7 +16,7 @@
 
 数据控制者为 [RAISON SOCIALE]，[FORME JURIDIQUE]，[ADRESSE]（“**Omeo**”、“**我们**”）。
 
-- 数据保护官（DPO）：[NOM OU SERVICE]，[EMAIL DPO / DONNÉES PERSONNELLES]。
+- 数据保护官（DPO）：[NOM OU SERVICE]，privacy@my-omeo.app。
 - 欧盟代表（GDPR 第 27 条）：[REPRÉSENTANT UE, ADRESSE]。
 
 ## 2. 处理的数据
@@ -67,13 +67,13 @@
 
 | 服务提供商 | 服务 | 所在地 |
 |---|---|---|
-| [HÉBERGEUR] | 服务器和数据库托管 | [PAYS] |
-| [STOCKAGE DE FICHIERS] | 照片存储 | [PAYS] |
+| Contabo GmbH | 服务器和数据库托管 | 德国 |
+| Contabo GmbH | 照片存储 | 德国 |
 | OpenRouter, Inc. 及模型提供方 | 人工智能餐食分析 | 美国 |
 | Google（Firebase Cloud Messaging）、Apple（APNs） | 通知 | 美国 |
 | [PRESTATAIRE EMAIL] | 发送服务电子邮件 | [PAYS] |
-| [PRESTATAIRE DE PAIEMENT] | 网站支付 | [PAYS] |
-| [SUIVI DES ERREURS] | 异常检测与修复 | [PAYS] |
+| Chariow | 网站支付 | [PAYS] |
+| Sentry (Functional Software, Inc.) | 异常检测与修复 | 美国 |
 
 - **Google 和 Apple**，就在其应用商店进行的购买以及 Health Connect 和 Apple 健康，对其自身的处理活动负责。
 - **行政或司法机关**，仅限于依法提出的请求。
@@ -98,7 +98,7 @@
 | 客服请求 | 结案后 3 年 |
 | 技术和安全日志 | 12 个月 |
 | 同意和接受的证明 | 账户存续期间，之后 5 年（时效期） |
-| 备份 | 按 [DURÉE DE ROTATION DES SAUVEGARDES] 的周期覆盖 |
+| 备份 | 按 14 天 的周期覆盖 |
 
 ## 8. 安全
 
@@ -109,7 +109,7 @@
 - 员工访问实名、按需限制、受双重身份验证保护并被记录；
 - 照片存储于私有空间，仅可通过临时链接访问；
 - 敏感管理操作遵循“四眼原则”；
-- 备份 [MODALITÉS DES SAUVEGARDES : chiffrement, localisation, tests de restauration]。
+- 备份 每日进行，复制到主服务器之外，并每月进行一次恢复测试。
 
 如发生数据泄露，在法律要求时，我们将在 72 小时内通知主管机关（GDPR 第 33 条）；如泄露可能对您的权利和自由造成高风险，我们将立即通知您（第 34 条）。
 
@@ -125,13 +125,13 @@
 - 随时**撤回同意**（第 7 条第 3 款）：*个人资料 › 隐私、条款与同意*，以及在您的设备设置中针对 Health Connect、Apple 健康和通知进行设置；
 - 在法律有规定时，就您的数据在您身故后的处置作出**身后指示**。
 
-如需行使您的权利，请致函 [EMAIL DPO / DONNÉES PERSONNELLES]。如有合理疑问，我们可能要求您证明身份。我们将在一个月内答复；如请求复杂，可延长两个月，届时会通知您。
+如需行使您的权利，请致函 privacy@my-omeo.app。如有合理疑问，我们可能要求您证明身份。我们将在一个月内答复；如请求复杂，可延长两个月，届时会通知您。
 
 您有权向您居住国的数据保护机构提出投诉（见附件）。
 
 ## 10. 未成年人
 
-本服务仅限年满 [ÂGE MINIMUM] 岁的人士使用。在适用法律要求时（尤其是 GDPR 第 8 条），须获得亲权（监护权）持有人的同意。如我们发现某账户系违反上述规则创建，我们将予以删除。
+本服务仅限年满 16 岁的人士使用。在适用法律要求时（尤其是 GDPR 第 8 条），须获得亲权（监护权）持有人的同意。如我们发现某账户系违反上述规则创建，我们将予以删除。
 
 ## 11. Cookie
 

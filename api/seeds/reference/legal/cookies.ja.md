@@ -21,7 +21,7 @@ Cookieとは、ウェブサイトの閲覧時にお客様の端末に保存さ�
 | `__Host-omeo_session`、`__Host-omeo_refresh` | 定期購入スペースへのログイン状態を維持する（セキュアCookie、スクリプトからアクセス不可） | Omeo | セッション、最長30日 |
 | `__Host-omeo_csrf` | リクエスト偽造からフォームを保護する | Omeo | セッション |
 | Cloudflare TurnstileのCookie | フォーム上で人間とボットを識別する（セキュリティ） | Cloudflare, Inc. | セッション |
-| 決済代行事業者のCookie | 決済の安全を確保する（当該事業者のページ上でのみ） | [PRESTATAIRE DE PAIEMENT] | 当該事業者の定めによる |
+| 決済代行事業者のCookie | 決済の安全を確保する（当該事業者のページ上でのみ） | Chariow | 当該事業者の定めによる |
 
 ## 3. アクセス解析（同意が必要）
 
@@ -40,4 +40,4 @@ Cookieとは、ウェブサイトの閲覧時にお客様の端末に保存さ�
 
 ## 5. お問い合わせ
 
-ご質問は[EMAIL DPO / DONNÉES PERSONNELLES]までお寄せください。個人データの取扱いについては、[プライバシーポリシー](privacy)に記載しています。
+ご質問はprivacy@my-omeo.appまでお寄せください。個人データの取扱いについては、[プライバシーポリシー](privacy)に記載しています。

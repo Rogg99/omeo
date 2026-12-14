@@ -14,7 +14,7 @@
 ## 1. Editor do Serviço
 
 A aplicação móvel Omeo e o sítio my-omeo.app (em conjunto, o «**Serviço**») são editados por [RAISON SOCIALE], [FORME JURIDIQUE] com o capital social de [MONTANT], matriculada no [RCCM / RCS] sob o número [NUMÉRO], com sede social em [ADRESSE] («**Omeo**», «**nós**»).
-Contacto: [EMAIL DE CONTACT]. As restantes menções obrigatórias constam do [aviso legal](legal_notice).
+Contacto: support@my-omeo.app. As restantes menções obrigatórias constam do [aviso legal](legal_notice).
 
 ## 2. Definições
 
@@ -36,7 +36,7 @@ Contacto: [EMAIL DE CONTACT]. As restantes menções obrigatórias constam do [a
 
 ## 4. Condições de acesso
 
-4.1. O Serviço destina-se exclusivamente a pessoas com pelo menos **[ÂGE MINIMUM] anos**. Se for menor de acordo com a lei do seu país de residência, o Utilizador declara dispor da autorização do titular ou titulares das responsabilidades parentais, que aceitam os Termos em seu nome.
+4.1. O Serviço destina-se exclusivamente a pessoas com pelo menos **16 anos**. Se for menor de acordo com a lei do seu país de residência, o Utilizador declara dispor da autorização do titular ou titulares das responsabilidades parentais, que aceitam os Termos em seu nome.
 
 4.2. O Utilizador compromete-se a fornecer informações exatas e atualizadas (data de nascimento, sexo, altura, peso, objetivos). As Referências são calculadas com base nessas informações; informações inexatas produzem Referências inexatas.
 
@@ -46,7 +46,7 @@ Contacto: [EMAIL DE CONTACT]. As restantes menções obrigatórias constam do [a
 
 5.1. A Conta é criada com um endereço de email e uma palavra-passe, ou através da Google ou da Apple. É pessoal e intransmissível; cada pessoa só pode ser titular de uma única Conta.
 
-5.2. O Utilizador é responsável pela confidencialidade das suas credenciais e por qualquer utilização da sua Conta. Comunique-nos sem demora qualquer utilização não autorizada para [EMAIL DE CONTACT]. O Utilizador pode consultar os dispositivos ligados à sua Conta e desligá-los a partir da aplicação.
+5.2. O Utilizador é responsável pela confidencialidade das suas credenciais e por qualquer utilização da sua Conta. Comunique-nos sem demora qualquer utilização não autorizada para support@my-omeo.app. O Utilizador pode consultar os dispositivos ligados à sua Conta e desligá-los a partir da aplicação.
 
 ## 6. Descrição do Serviço
 
@@ -90,7 +90,7 @@ O detalhe das funcionalidades e quotas de cada Oferta é apresentado na aplicaç
 ### 9.2 Preço e pagamento
 - Os preços são expressos em **dólares norte-americanos (USD)**, com todos os impostos aplicáveis incluídos consoante o canal de compra. As Lojas podem apresentar um montante convertido na sua moeda; o montante debitado é o confirmado pela Loja no momento da compra.
 - **Compra na aplicação**: o pagamento é processado pela Loja, segundo as suas próprias condições.
-- **Compra no sítio**: o pagamento (cartão bancário, Apple Pay, Google Pay ou outros meios propostos) é processado pelo nosso prestador de serviços de pagamento [PRESTATAIRE DE PAIEMENT]. O Omeo nunca tem acesso aos dados do seu cartão.
+- **Compra no sítio**: o pagamento (cartão bancário, Apple Pay, Google Pay ou outros meios propostos) é processado pelo nosso prestador de serviços de pagamento Chariow. O Omeo nunca tem acesso aos dados do seu cartão.
 - É apresentado ao Utilizador um resumo da encomenda antes da validação, sendo-lhe enviada uma confirmação por email.
 
 ### 9.3 Duração, renovação e rescisão
@@ -189,5 +189,5 @@ Os Termos são disponibilizados em francês, inglês, espanhol, português, ára
 
 ## 22. Contacto
 
-Apoio: a partir da aplicação (**Perfil › Ajuda e contacto**), em my-omeo.app/contact, ou através de [EMAIL DE CONTACT].
+Apoio: a partir da aplicação (**Perfil › Ajuda e contacto**), em my-omeo.app/contact, ou através de support@my-omeo.app.
 Endereço postal: [RAISON SOCIALE], [ADRESSE].

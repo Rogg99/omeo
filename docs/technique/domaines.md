@@ -35,6 +35,7 @@ Rien ne change : `http://api.localhost` (nginx). Depuis l'émulateur Android : `
 |---|---|
 | `no-reply@my-omeo.app` | Emails transactionnels (vérification, réinitialisation, reçus) |
 | `support@my-omeo.app` | Support utilisateur |
+| `privacy@my-omeo.app` | Données personnelles et DPO (cité dans les textes légaux) |
 
 Les comptes de démonstration (seeders) utilisent `@demo.my-omeo.app` et les comptes d'équipe de test `@staff.my-omeo.app`. Ces sous-domaines n'ont pas d'enregistrement MX : aucun email ne peut y être livré.
 

@@ -14,7 +14,7 @@
 ## 1. Anbieter des Dienstes
 
 Die mobile Anwendung Omeo und die Website my-omeo.app (zusammen der „**Dienst**“) werden angeboten von [RAISON SOCIALE], [FORME JURIDIQUE] mit einem Kapital von [MONTANT], eingetragen im [RCCM / RCS] unter der Nummer [NUMÉRO], mit Sitz in [ADRESSE] („**Omeo**“, „**wir**“).
-Kontakt: [EMAIL DE CONTACT]. Die übrigen Pflichtangaben finden Sie im [Impressum](legal_notice).
+Kontakt: support@my-omeo.app. Die übrigen Pflichtangaben finden Sie im [Impressum](legal_notice).
 
 ## 2. Begriffsbestimmungen
 
@@ -36,7 +36,7 @@ Kontakt: [EMAIL DE CONTACT]. Die übrigen Pflichtangaben finden Sie im [Impressu
 
 ## 4. Zugangsvoraussetzungen
 
-4.1. Der Dienst ist Personen vorbehalten, die mindestens **[ÂGE MINIMUM] Jahre** alt sind. Sind Sie nach dem Recht Ihres Wohnsitzlandes minderjährig, erklären Sie, über die Erlaubnis des oder der Inhaber der elterlichen Sorge zu verfügen, die die Bedingungen in Ihrem Namen annehmen.
+4.1. Der Dienst ist Personen vorbehalten, die mindestens **16 Jahre** alt sind. Sind Sie nach dem Recht Ihres Wohnsitzlandes minderjährig, erklären Sie, über die Erlaubnis des oder der Inhaber der elterlichen Sorge zu verfügen, die die Bedingungen in Ihrem Namen annehmen.
 
 4.2. Sie verpflichten sich, zutreffende und aktuelle Angaben zu machen (Geburtsdatum, Geschlecht, Körpergröße, Gewicht, Ziele). Die Richtwerte werden auf Grundlage dieser Angaben berechnet; unzutreffende Angaben führen zu unzutreffenden Richtwerten.
 
@@ -46,7 +46,7 @@ Kontakt: [EMAIL DE CONTACT]. Die übrigen Pflichtangaben finden Sie im [Impressu
 
 5.1. Das Konto wird mit einer E-Mail-Adresse und einem Passwort oder über Google oder Apple erstellt. Es ist persönlich und nicht übertragbar; eine Person darf nur ein Konto besitzen.
 
-5.2. Sie sind für die Vertraulichkeit Ihrer Zugangsdaten und für jede Nutzung Ihres Kontos verantwortlich. Melden Sie uns jede unbefugte Nutzung unverzüglich an [EMAIL DE CONTACT]. Sie können die mit Ihrem Konto verbundenen Geräte in der Anwendung einsehen und abmelden.
+5.2. Sie sind für die Vertraulichkeit Ihrer Zugangsdaten und für jede Nutzung Ihres Kontos verantwortlich. Melden Sie uns jede unbefugte Nutzung unverzüglich an support@my-omeo.app. Sie können die mit Ihrem Konto verbundenen Geräte in der Anwendung einsehen und abmelden.
 
 ## 6. Beschreibung des Dienstes
 
@@ -90,7 +90,7 @@ Die Einzelheiten zu Funktionen und Kontingenten jedes Angebots werden vor jedem 
 ### 9.2 Preise und Zahlung
 - Die Preise sind in **US-Dollar (USD)** angegeben, einschließlich aller je nach Kaufkanal anfallenden Steuern. Die Stores können einen in Ihre Währung umgerechneten Betrag anzeigen; abgebucht wird der vom Store zum Zeitpunkt des Kaufs bestätigte Betrag.
 - **Kauf in der Anwendung**: Die Zahlung wird vom Store nach dessen eigenen Bedingungen abgewickelt.
-- **Kauf auf der Website**: Die Zahlung (Bankkarte, Apple Pay, Google Pay oder andere angebotene Zahlungsmittel) wird von unserem Zahlungsdienstleister [PRESTATAIRE DE PAIEMENT] abgewickelt. Omeo hat niemals Zugriff auf Ihre Kartendaten.
+- **Kauf auf der Website**: Die Zahlung (Bankkarte, Apple Pay, Google Pay oder andere angebotene Zahlungsmittel) wird von unserem Zahlungsdienstleister Chariow abgewickelt. Omeo hat niemals Zugriff auf Ihre Kartendaten.
 - Vor der Bestätigung wird Ihnen eine Bestellübersicht angezeigt, und Sie erhalten eine Bestätigung per E-Mail.
 
 ### 9.3 Laufzeit, Verlängerung und Kündigung
@@ -189,5 +189,5 @@ Die Bedingungen werden auf Französisch, Englisch, Spanisch, Portugiesisch, Arab
 
 ## 22. Kontakt
 
-Support: in der Anwendung (**Profil › Hilfe und Kontakt**), unter my-omeo.app/contact oder an [EMAIL DE CONTACT].
+Support: in der Anwendung (**Profil › Hilfe und Kontakt**), unter my-omeo.app/contact oder an support@my-omeo.app.
 Postanschrift: [RAISON SOCIALE], [ADRESSE].

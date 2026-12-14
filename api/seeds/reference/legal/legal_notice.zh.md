@@ -10,18 +10,18 @@ Omeo 移动应用程序和 my-omeo.app 网站由以下主体发布：
 注册地址：[ADRESSE]
 注册登记：[RCCM / RCS]，注册号 [NUMÉRO]
 税务识别号：[NINEA / NCC / NIF] · 增值税号（如适用）：[NUMÉRO DE TVA]
-电子邮件：[EMAIL DE CONTACT] · 电话：[TÉLÉPHONE]
+电子邮件：support@my-omeo.app · 电话：[TÉLÉPHONE]
 
 出版负责人：[NOM]，职务为 [FONCTION]。
 
 ## 托管
 
-服务器和数据：**[HÉBERGEUR]**，[ADRESSE]，[TÉLÉPHONE OU SITE WEB]。
+服务器和数据：**Contabo GmbH**，Bayerwaldstraße 20, 81737 München, 德国，https://contabo.com。
 应用程序分发：Google Play（Google LLC）和 App Store（Apple Inc.）。
 
 ## 个人数据保护
 
-数据保护官：[EMAIL DPO / DONNÉES PERSONNELLES]。
+数据保护官：privacy@my-omeo.app。
 您的数据处理情况载于[隐私政策](privacy)和[Cookie 政策](cookies)。向相关国家数据保护机构办理的手续列于隐私政策的附件中。
 
 ## 服务性质与健康警示
@@ -40,8 +40,8 @@ Omeo 商标、其标识、应用程序、网站及其内容（文字、食谱、
 
 ## 内容举报
 
-如需举报非法内容或违反使用条款的内容（尤其是评论），请致函 [EMAIL DE CONTACT]，并注明该内容的地址及举报理由。
+如需举报非法内容或违反使用条款的内容（尤其是评论），请致函 support@my-omeo.app，并注明该内容的地址及举报理由。
 
 ## 联系方式
 
-[EMAIL DE CONTACT] 或 my-omeo.app/contact。
+support@my-omeo.app 或 my-omeo.app/contact。

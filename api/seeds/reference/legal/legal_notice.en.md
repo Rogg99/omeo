@@ -10,18 +10,18 @@ The Omeo mobile application and the my-omeo.app website are published by:
 Registered office: [ADRESSE]
 Registration: [RCCM / RCS], number [NUMÉRO]
 Tax identification number: [NINEA / NCC / NIF] · VAT number, where applicable: [NUMÉRO DE TVA]
-Email: [EMAIL DE CONTACT] · Telephone: [TÉLÉPHONE]
+Email: support@my-omeo.app · Telephone: [TÉLÉPHONE]
 
 Publication director: [NOM], in the capacity of [FONCTION].
 
 ## Hosting
 
-Servers and data: **[HÉBERGEUR]**, [ADRESSE], [TÉLÉPHONE OU SITE WEB].
+Servers and data: **Contabo GmbH**, Bayerwaldstraße 20, 81737 München, Germany, https://contabo.com.
 Distribution of the application: Google Play (Google LLC) and App Store (Apple Inc.).
 
 ## Personal Data Protection
 
-Data Protection Officer: [EMAIL DPO / DONNÉES PERSONNELLES].
+Data Protection Officer: privacy@my-omeo.app.
 The processing of your data is described in the [privacy policy](privacy) and the [cookie policy](cookies). The formalities completed with the data protection authorities of the countries concerned are listed in the appendix to the privacy policy.
 
 ## Nature of the Service and Health Disclaimer
@@ -40,8 +40,8 @@ The Omeo trademark, its logo, the application, the website and their content (te
 
 ## Reporting Content
 
-To report content that is unlawful or contrary to the terms of use, in particular a comment, write to [EMAIL DE CONTACT], specifying the address of the content and the reason for the report.
+To report content that is unlawful or contrary to the terms of use, in particular a comment, write to support@my-omeo.app, specifying the address of the content and the reason for the report.
 
 ## Contact
 
-[EMAIL DE CONTACT] or my-omeo.app/contact.
+support@my-omeo.app or my-omeo.app/contact.

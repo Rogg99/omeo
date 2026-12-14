@@ -21,7 +21,7 @@ Estas cookies son indispensables para el funcionamiento del sitio o para la pres
 | `__Host-omeo_session`, `__Host-omeo_refresh` | Mantener su sesión iniciada en el espacio Suscripción (cookies seguras, inaccesibles para los scripts) | Omeo | Sesión, 30 días como máximo |
 | `__Host-omeo_csrf` | Proteger los formularios contra la falsificación de solicitudes | Omeo | Sesión |
 | Cookies de Cloudflare Turnstile | Distinguir a las personas de los robots en los formularios (seguridad) | Cloudflare, Inc. | Sesión |
-| Cookies del proveedor de pagos | Proteger el pago, únicamente en su página | [PRESTATAIRE DE PAIEMENT] | Según el proveedor |
+| Cookies del proveedor de pagos | Proteger el pago, únicamente en su página | Chariow | Según el proveedor |
 
 ## 3. Medición de audiencia (sujeta a consentimiento)
 
@@ -40,4 +40,4 @@ Esta herramienta solo se activa tras su consentimiento. Las estadísticas no se 
 
 ## 5. Contacto
 
-Para cualquier pregunta: [EMAIL DPO / DONNÉES PERSONNELLES]. El tratamiento de los datos personales se describe en la [política de privacidad](privacy).
+Para cualquier pregunta: privacy@my-omeo.app. El tratamiento de los datos personales se describe en la [política de privacidad](privacy).

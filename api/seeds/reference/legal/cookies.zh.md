@@ -21,7 +21,7 @@ Cookie 是您在浏览网站时存放在您终端设备上的小文件。在本�
 | `__Host-omeo_session`, `__Host-omeo_refresh` | 保持您在“订阅”空间的登录状态（安全 Cookie，脚本无法访问） | Omeo | 会话期间，最长 30 天 |
 | `__Host-omeo_csrf` | 保护表单免受跨站请求伪造 | Omeo | 会话期间 |
 | Cloudflare Turnstile Cookie | 在表单上区分人类与机器人（安全） | Cloudflare, Inc. | 会话期间 |
-| 支付服务提供商的 Cookie | 保障支付安全，仅在其页面上使用 | [PRESTATAIRE DE PAIEMENT] | 依服务提供商而定 |
+| 支付服务提供商的 Cookie | 保障支付安全，仅在其页面上使用 | Chariow | 依服务提供商而定 |
 
 ## 3. 访问量统计（须经同意）
 
@@ -40,4 +40,4 @@ Cookie 是您在浏览网站时存放在您终端设备上的小文件。在本�
 
 ## 5. 联系方式
 
-如有任何疑问：[EMAIL DPO / DONNÉES PERSONNELLES]。个人数据的处理载于[隐私政策](privacy)。
+如有任何疑问：privacy@my-omeo.app。个人数据的处理载于[隐私政策](privacy)。

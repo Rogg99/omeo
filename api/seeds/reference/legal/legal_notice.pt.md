@@ -10,18 +10,18 @@ A aplicação móvel Omeo e o sítio my-omeo.app são editados por:
 Sede social: [ADRESSE]
 Matrícula: [RCCM / RCS], número [NUMÉRO]
 Identificação fiscal: [NINEA / NCC / NIF] · Número de IVA, se aplicável: [NUMÉRO DE TVA]
-Email: [EMAIL DE CONTACT] · Telefone: [TÉLÉPHONE]
+Email: support@my-omeo.app · Telefone: [TÉLÉPHONE]
 
 Diretor ou diretora da publicação: [NOM], na qualidade de [FONCTION].
 
 ## Alojamento
 
-Servidores e dados: **[HÉBERGEUR]**, [ADRESSE], [TÉLÉPHONE OU SITE WEB].
+Servidores e dados: **Contabo GmbH**, Bayerwaldstraße 20, 81737 München, Alemanha, https://contabo.com.
 Distribuição da aplicação: Google Play (Google LLC) e App Store (Apple Inc.).
 
 ## Proteção de dados pessoais
 
-Encarregado ou encarregada da proteção de dados: [EMAIL DPO / DONNÉES PERSONNELLES].
+Encarregado ou encarregada da proteção de dados: privacy@my-omeo.app.
 O tratamento dos seus dados está descrito na [política de privacidade](privacy) e na [política de cookies](cookies). As formalidades junto das autoridades de proteção de dados dos países em causa estão referenciadas no anexo da política de privacidade.
 
 ## Natureza do Serviço e advertência de saúde
@@ -40,8 +40,8 @@ A marca Omeo, o seu logótipo, a aplicação, o sítio e os respetivos conteúdo
 
 ## Denúncia de conteúdos
 
-Para denunciar um conteúdo ilícito ou contrário aos termos de utilização, nomeadamente um comentário, escreva para [EMAIL DE CONTACT] indicando o endereço do conteúdo e o motivo da denúncia.
+Para denunciar um conteúdo ilícito ou contrário aos termos de utilização, nomeadamente um comentário, escreva para support@my-omeo.app indicando o endereço do conteúdo e o motivo da denúncia.
 
 ## Contacto
 
-[EMAIL DE CONTACT] ou my-omeo.app/contact.
+support@my-omeo.app ou my-omeo.app/contact.

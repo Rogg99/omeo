@@ -21,7 +21,7 @@
 ## 1. Éditeur du Service
 
 L'application mobile Omeo et le site my-omeo.app (ensemble, le « **Service** ») sont édités par [RAISON SOCIALE], [FORME JURIDIQUE] au capital de [MONTANT], immatriculée au [RCCM / RCS] sous le numéro [NUMÉRO], dont le siège social est situé [ADRESSE] (« **Omeo** », « **nous** »).
-Contact : [EMAIL DE CONTACT]. Les autres mentions obligatoires figurent dans les [mentions légales](legal_notice).
+Contact : support@my-omeo.app. Les autres mentions obligatoires figurent dans les [mentions légales](legal_notice).
 
 ## 2. Définitions
 
@@ -43,7 +43,7 @@ Contact : [EMAIL DE CONTACT]. Les autres mentions obligatoires figurent dans les
 
 ## 4. Conditions d'accès
 
-4.1. Le Service est réservé aux personnes âgées d'au moins **[ÂGE MINIMUM] ans**. Si vous êtes mineur selon la loi de votre pays de résidence, vous déclarez disposer de l'autorisation du ou des titulaires de l'autorité parentale, qui acceptent les Conditions pour votre compte.
+4.1. Le Service est réservé aux personnes âgées d'au moins **16 ans**. Si vous êtes mineur selon la loi de votre pays de résidence, vous déclarez disposer de l'autorisation du ou des titulaires de l'autorité parentale, qui acceptent les Conditions pour votre compte.
 
 4.2. Vous vous engagez à fournir des informations exactes et à jour (date de naissance, sexe, taille, poids, objectifs). Les Repères sont calculés à partir de ces informations ; des informations inexactes produisent des Repères inexacts.
 
@@ -53,7 +53,7 @@ Contact : [EMAIL DE CONTACT]. Les autres mentions obligatoires figurent dans les
 
 5.1. Le Compte est créé avec une adresse email et un mot de passe, ou par l'intermédiaire de Google ou d'Apple. Il est personnel et incessible ; une personne ne peut détenir qu'un seul Compte.
 
-5.2. Vous êtes responsable de la confidentialité de vos identifiants et de toute utilisation de votre Compte. Signalez-nous sans délai toute utilisation non autorisée à [EMAIL DE CONTACT]. Vous pouvez consulter les appareils connectés à votre Compte et les déconnecter depuis l'application.
+5.2. Vous êtes responsable de la confidentialité de vos identifiants et de toute utilisation de votre Compte. Signalez-nous sans délai toute utilisation non autorisée à support@my-omeo.app. Vous pouvez consulter les appareils connectés à votre Compte et les déconnecter depuis l'application.
 
 ## 6. Description du Service
 
@@ -97,7 +97,7 @@ Le détail des fonctions et quotas de chaque Offre est présenté dans l'applica
 ### 9.2 Prix et paiement
 - Les prix sont exprimés en **dollars américains (USD)**, toutes taxes applicables comprises selon le canal d'achat. Les Stores peuvent afficher un montant converti dans votre devise ; le montant débité est celui confirmé par le Store au moment de l'achat.
 - **Achat dans l'application** : le paiement est traité par le Store, selon ses propres conditions.
-- **Achat sur le site** : le paiement (carte bancaire, Apple Pay, Google Pay ou autres moyens proposés) est traité par notre prestataire de paiement [PRESTATAIRE DE PAIEMENT]. Omeo n'a jamais accès à vos données de carte.
+- **Achat sur le site** : le paiement (carte bancaire, Apple Pay, Google Pay ou autres moyens proposés) est traité par notre prestataire de paiement Chariow. Omeo n'a jamais accès à vos données de carte.
 - Un récapitulatif de la commande vous est présenté avant validation, et une confirmation vous est adressée par email.
 
 ### 9.3 Durée, renouvellement et résiliation
@@ -196,5 +196,5 @@ Les Conditions sont proposées en français, anglais, espagnol, portugais, arabe
 
 ## 22. Contact
 
-Support : depuis l'application (**Profil › Aide et contact**), sur my-omeo.app/contact, ou à [EMAIL DE CONTACT].
+Support : depuis l'application (**Profil › Aide et contact**), sur my-omeo.app/contact, ou à support@my-omeo.app.
 Adresse postale : [RAISON SOCIALE], [ADRESSE].

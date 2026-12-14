@@ -16,7 +16,7 @@ Esta política se aplica a la aplicación móvil Omeo y al sitio my-omeo.app (el
 
 El responsable del tratamiento es [RAISON SOCIALE], [FORME JURIDIQUE], [ADRESSE] («**Omeo**», «**nosotros**»).
 
-- Delegado o delegada de protección de datos (DPD): [NOM OU SERVICE], [EMAIL DPO / DONNÉES PERSONNELLES].
+- Delegado o delegada de protección de datos (DPD): [NOM OU SERVICE], privacy@my-omeo.app.
 - Representante en la Unión Europea (artículo 27 del RGPD): [REPRÉSENTANT UE, ADRESSE].
 
 ## 2. Datos tratados
@@ -67,13 +67,13 @@ El resultado es una estimación, presentada como tal y modificable por usted. No
 
 | Proveedor | Servicio | Ubicación |
 |---|---|---|
-| [HÉBERGEUR] | Alojamiento de los servidores y de las bases de datos | [PAYS] |
-| [STOCKAGE DE FICHIERS] | Almacenamiento de las fotografías | [PAYS] |
+| Contabo GmbH | Alojamiento de los servidores y de las bases de datos | Alemania |
+| Contabo GmbH | Almacenamiento de las fotografías | Alemania |
 | OpenRouter, Inc. y proveedores de modelos | Análisis de las comidas mediante IA | Estados Unidos |
 | Google (Firebase Cloud Messaging), Apple (APNs) | Notificaciones | Estados Unidos |
 | [PRESTATAIRE EMAIL] | Envío de los correos electrónicos de servicio | [PAYS] |
-| [PRESTATAIRE DE PAIEMENT] | Pago en el sitio | [PAYS] |
-| [SUIVI DES ERREURS] | Detección y corrección de anomalías | [PAYS] |
+| Chariow | Pago en el sitio | [PAYS] |
+| Sentry (Functional Software, Inc.) | Detección y corrección de anomalías | Estados Unidos |
 
 - **Google y Apple**, responsables de sus propios tratamientos en relación con las compras realizadas en sus Stores y con Health Connect y Apple Salud.
 - **Autoridades administrativas o judiciales**, únicamente previa solicitud fundada en la ley.
@@ -98,7 +98,7 @@ Algunos destinatarios se encuentran fuera de su país, en particular en la Unió
 | Solicitudes de soporte | 3 años tras su cierre |
 | Registros técnicos y de seguridad | 12 meses |
 | Pruebas de consentimiento y de aceptación | Vigencia de la cuenta y, después, 5 años (prescripción) |
-| Copias de seguridad | Sobrescritas según un ciclo de [DURÉE DE ROTATION DES SAUVEGARDES] |
+| Copias de seguridad | Sobrescritas según un ciclo de 14 días |
 
 ## 8. Seguridad
 
@@ -109,7 +109,7 @@ De conformidad con el artículo 32 del RGPD, aplicamos medidas técnicas y organ
 - accesos del personal nominativos, limitados a lo necesario, protegidos mediante autenticación de dos factores y registrados;
 - fotografías almacenadas en un espacio privado, accesibles únicamente mediante enlaces temporales;
 - principio de los cuatro ojos para las operaciones de administración sensibles;
-- copias de seguridad [MODALITÉS DES SAUVEGARDES : chiffrement, localisation, tests de restauration].
+- copias de seguridad diarias, copiadas fuera del servidor principal, con una prueba de restauración cada mes.
 
 En caso de violación de datos, la notificamos a la autoridad competente en un plazo de 72 horas cuando la ley lo exija (artículo 33 del RGPD) y se lo comunicamos sin dilación si es probable que entrañe un alto riesgo para sus derechos y libertades (artículo 34).
 
@@ -125,13 +125,13 @@ Usted dispone, en las condiciones previstas por la ley aplicable, de los siguien
 - **retirada del consentimiento** en cualquier momento (artículo 7.3): *Perfil › Privacidad, condiciones y consentimientos*, y ajustes de su dispositivo para Health Connect, Apple Salud y las notificaciones;
 - **instrucciones post mortem** sobre el destino de sus datos, cuando la ley lo prevea.
 
-Para ejercer sus derechos, escriba a [EMAIL DPO / DONNÉES PERSONNELLES]. Podemos pedirle que acredite su identidad en caso de duda razonable. Respondemos en el plazo de un mes, prorrogable dos meses en caso de solicitud compleja, en cuyo caso se le informará de ello.
+Para ejercer sus derechos, escriba a privacy@my-omeo.app. Podemos pedirle que acredite su identidad en caso de duda razonable. Respondemos en el plazo de un mes, prorrogable dos meses en caso de solicitud compleja, en cuyo caso se le informará de ello.
 
 Tiene derecho a presentar una reclamación ante la autoridad de protección de datos de su país de residencia (véase el anexo).
 
 ## 10. Menores
 
-El Servicio está reservado a personas de al menos [ÂGE MINIMUM] años. Cuando la ley aplicable lo exija (en particular el artículo 8 del RGPD), se requiere el consentimiento del titular o titulares de la patria potestad. Si tenemos conocimiento de que se ha creado una cuenta incumpliendo estas normas, la eliminamos.
+El Servicio está reservado a personas de al menos 16 años. Cuando la ley aplicable lo exija (en particular el artículo 8 del RGPD), se requiere el consentimiento del titular o titulares de la patria potestad. Si tenemos conocimiento de que se ha creado una cuenta incumpliendo estas normas, la eliminamos.
 
 ## 11. Cookies
 

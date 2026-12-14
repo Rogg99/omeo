@@ -21,7 +21,7 @@ Diese Cookies sind für den Betrieb der Website oder für die Bereitstellung ein
 | `__Host-omeo_session`, `__Host-omeo_refresh` | Ihre Anmeldung im Bereich Abonnement aufrechterhalten (gesicherte Cookies, für Skripte nicht zugänglich) | Omeo | Sitzung, höchstens 30 Tage |
 | `__Host-omeo_csrf` | Formulare vor Request-Fälschung schützen | Omeo | Sitzung |
 | Cookies von Cloudflare Turnstile | Menschen von Bots in Formularen unterscheiden (Sicherheit) | Cloudflare, Inc. | Sitzung |
-| Cookies des Zahlungsdienstleisters | Die Zahlung absichern, nur auf dessen Seite | [PRESTATAIRE DE PAIEMENT] | Je nach Dienstleister |
+| Cookies des Zahlungsdienstleisters | Die Zahlung absichern, nur auf dessen Seite | Chariow | Je nach Dienstleister |
 
 ## 3. Reichweitenmessung (einwilligungspflichtig)
 
@@ -40,4 +40,4 @@ Dieses Werkzeug wird erst nach Ihrer Zustimmung aktiviert. Die Statistiken werde
 
 ## 5. Kontakt
 
-Bei Fragen: [EMAIL DPO / DONNÉES PERSONNELLES]. Die Verarbeitung personenbezogener Daten ist in der [Datenschutzerklärung](privacy) beschrieben.
+Bei Fragen: privacy@my-omeo.app. Die Verarbeitung personenbezogener Daten ist in der [Datenschutzerklärung](privacy) beschrieben.

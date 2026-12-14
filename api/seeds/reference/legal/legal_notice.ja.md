@@ -10,18 +10,18 @@ Omeoモバイルアプリケーションおよびウェブサイトmy-omeo.app�
 本店所在地：[ADRESSE]
 登記：[RCCM / RCS]、登記番号[NUMÉRO]
 納税者番号：[NINEA / NCC / NIF] · 付加価値税（VAT）番号（該当する場合）：[NUMÉRO DE TVA]
-メールアドレス：[EMAIL DE CONTACT] · 電話番号：[TÉLÉPHONE]
+メールアドレス：support@my-omeo.app · 電話番号：[TÉLÉPHONE]
 
 発行責任者：[NOM]（役職：[FONCTION]）
 
 ## ホスティング
 
-サーバーおよびデータ：**[HÉBERGEUR]**、[ADRESSE]、[TÉLÉPHONE OU SITE WEB]
+サーバーおよびデータ：**Contabo GmbH**、Bayerwaldstraße 20, 81737 München, ドイツ、https://contabo.com
 アプリケーションの配信：Google Play（Google LLC）およびApp Store（Apple Inc.）
 
 ## 個人データの保護
 
-データ保護責任者（DPO）：[EMAIL DPO / DONNÉES PERSONNELLES]
+データ保護責任者（DPO）：privacy@my-omeo.app
 お客様のデータの取扱いについては、[プライバシーポリシー](privacy)および[Cookieポリシー](cookies)に記載しています。関係各国のデータ保護機関に対する手続については、プライバシーポリシーの附属書に記載しています。
 
 ## 本サービスの性質および健康に関する注意事項
@@ -40,8 +40,8 @@ Omeoの商標、そのロゴ、アプリケーション、ウェブサイトお�
 
 ## コンテンツの通報
 
-違法なコンテンツまたは利用規約に違反するコンテンツ（特にコメント）を通報する場合は、当該コンテンツのアドレスおよび通報理由を明記のうえ、[EMAIL DE CONTACT]までご連絡ください。
+違法なコンテンツまたは利用規約に違反するコンテンツ（特にコメント）を通報する場合は、当該コンテンツのアドレスおよび通報理由を明記のうえ、support@my-omeo.appまでご連絡ください。
 
 ## お問い合わせ
 
-[EMAIL DE CONTACT]またはmy-omeo.app/contact
+support@my-omeo.appまたはmy-omeo.app/contact

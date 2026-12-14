@@ -16,7 +16,7 @@ This policy applies to the Omeo mobile application and the my-omeo.app website (
 
 The controller is [RAISON SOCIALE], [FORME JURIDIQUE], [ADRESSE] ("**Omeo**", "**we**").
 
-- Data Protection Officer (DPO): [NOM OU SERVICE], [EMAIL DPO / DONNÉES PERSONNELLES].
+- Data Protection Officer (DPO): [NOM OU SERVICE], privacy@my-omeo.app.
 - Representative in the European Union (Article 27 GDPR): [REPRÉSENTANT UE, ADRESSE].
 
 ## 2. Data processed
@@ -67,13 +67,13 @@ The result is an estimate, presented as such and editable by you. No decision pr
 
 | Provider | Service | Location |
 |---|---|---|
-| [HÉBERGEUR] | Hosting of servers and databases | [PAYS] |
-| [STOCKAGE DE FICHIERS] | Storage of photographs | [PAYS] |
+| Contabo GmbH | Hosting of servers and databases | Germany |
+| Contabo GmbH | Storage of photographs | Germany |
 | OpenRouter, Inc. and model providers | AI meal analysis | United States |
 | Google (Firebase Cloud Messaging), Apple (APNs) | Notifications | United States |
 | [PRESTATAIRE EMAIL] | Sending service emails | [PAYS] |
-| [PRESTATAIRE DE PAIEMENT] | Payment on the website | [PAYS] |
-| [SUIVI DES ERREURS] | Detection and correction of malfunctions | [PAYS] |
+| Chariow | Payment on the website | [PAYS] |
+| Sentry (Functional Software, Inc.) | Detection and correction of malfunctions | United States |
 
 - **Google and Apple**, as controllers of their own processing for purchases made in their Stores and for Health Connect and Apple Health.
 - **Administrative or judicial authorities**, only upon a request based on the law.
@@ -98,7 +98,7 @@ Some recipients are located outside your country, in particular in the European 
 | Support requests | 3 years after closure |
 | Technical and security logs | 12 months |
 | Evidence of consent and acceptance | Lifetime of the account, then 5 years (limitation period) |
-| Backups | Overwritten on a cycle of [DURÉE DE ROTATION DES SAUVEGARDES] |
+| Backups | Overwritten on a cycle of 14 days |
 
 ## 8. Security
 
@@ -109,7 +109,7 @@ In accordance with Article 32 GDPR, we implement technical and organisational me
 - staff access that is personal, limited to need, protected by two-factor authentication and logged;
 - photographs stored in a private space, accessible only through temporary links;
 - four-eyes principle for sensitive administrative operations;
-- backups [MODALITÉS DES SAUVEGARDES : chiffrement, localisation, tests de restauration].
+- backups made daily, copied off the main server, with a restore test every month.
 
 In the event of a data breach, we notify the competent authority within 72 hours where required by law (Article 33 GDPR) and inform you without undue delay if it is likely to result in a high risk to your rights and freedoms (Article 34).
 
@@ -125,13 +125,13 @@ Under the conditions laid down by applicable law, you have the following rights:
 - **withdrawal of consent** at any time (Article 7(3)): *Profile › Privacy, terms and consents*, and your device settings for Health Connect, Apple Health and notifications;
 - **post-mortem instructions** regarding the fate of your data, where provided for by law.
 
-To exercise your rights, write to [EMAIL DPO / DONNÉES PERSONNELLES]. We may ask you to prove your identity in case of reasonable doubt. We respond within one month, which may be extended by two months for complex requests, in which case you will be informed.
+To exercise your rights, write to privacy@my-omeo.app. We may ask you to prove your identity in case of reasonable doubt. We respond within one month, which may be extended by two months for complex requests, in which case you will be informed.
 
 You have the right to lodge a complaint with the data protection authority of your country of residence (see the appendix).
 
 ## 10. Minors
 
-The Service is reserved for persons aged at least [ÂGE MINIMUM]. Where required by applicable law (in particular Article 8 GDPR), the consent of the holder(s) of parental responsibility is required. If we learn that an account has been created in breach of these rules, we delete it.
+The Service is reserved for persons aged at least 16. Where required by applicable law (in particular Article 8 GDPR), the consent of the holder(s) of parental responsibility is required. If we learn that an account has been created in breach of these rules, we delete it.
 
 ## 11. Cookies
 

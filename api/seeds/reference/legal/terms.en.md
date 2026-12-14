@@ -14,7 +14,7 @@
 ## 1. Publisher of the Service
 
 The Omeo mobile application and the my-omeo.app website (together, the "**Service**") are published by [RAISON SOCIALE], a [FORME JURIDIQUE] with a share capital of [MONTANT], registered with the [RCCM / RCS] under number [NUMÉRO], whose registered office is located at [ADRESSE] ("**Omeo**", "**we**").
-Contact: [EMAIL DE CONTACT]. The other mandatory information appears in the [legal notice](legal_notice).
+Contact: support@my-omeo.app. The other mandatory information appears in the [legal notice](legal_notice).
 
 ## 2. Definitions
 
@@ -36,7 +36,7 @@ Contact: [EMAIL DE CONTACT]. The other mandatory information appears in the [leg
 
 ## 4. Conditions of access
 
-4.1. The Service is reserved for persons aged at least **[ÂGE MINIMUM] years**. If you are a minor under the law of your country of residence, you declare that you have the authorisation of the holder(s) of parental responsibility, who accept the Terms on your behalf.
+4.1. The Service is reserved for persons aged at least **16 years**. If you are a minor under the law of your country of residence, you declare that you have the authorisation of the holder(s) of parental responsibility, who accept the Terms on your behalf.
 
 4.2. You undertake to provide accurate and up-to-date information (date of birth, sex, height, weight, goals). The Guidelines are calculated from this information; inaccurate information produces inaccurate Guidelines.
 
@@ -46,7 +46,7 @@ Contact: [EMAIL DE CONTACT]. The other mandatory information appears in the [leg
 
 5.1. The Account is created with an email address and a password, or through Google or Apple. It is personal and non-transferable; a person may hold only one Account.
 
-5.2. You are responsible for keeping your login credentials confidential and for any use of your Account. Notify us without delay of any unauthorised use at [EMAIL DE CONTACT]. You can view the devices connected to your Account and sign them out from the application.
+5.2. You are responsible for keeping your login credentials confidential and for any use of your Account. Notify us without delay of any unauthorised use at support@my-omeo.app. You can view the devices connected to your Account and sign them out from the application.
 
 ## 6. Description of the Service
 
@@ -90,7 +90,7 @@ The details of the features and quotas of each Plan are presented in the applica
 ### 9.2 Prices and payment
 - Prices are expressed in **US dollars (USD)**, inclusive of all applicable taxes depending on the purchase channel. The Stores may display an amount converted into your currency; the amount charged is the one confirmed by the Store at the time of purchase.
 - **In-app purchase**: payment is processed by the Store, under its own terms.
-- **Purchase on the website**: payment (bank card, Apple Pay, Google Pay or other methods offered) is processed by our payment provider [PRESTATAIRE DE PAIEMENT]. Omeo never has access to your card data.
+- **Purchase on the website**: payment (bank card, Apple Pay, Google Pay or other methods offered) is processed by our payment provider Chariow. Omeo never has access to your card data.
 - An order summary is presented to you before validation, and a confirmation is sent to you by email.
 
 ### 9.3 Term, renewal and cancellation
@@ -189,5 +189,5 @@ The Terms are offered in French, English, Spanish, Portuguese, Arabic, Chinese, 
 
 ## 22. Contact
 
-Support: from the application (**Profile › Help and contact**), at my-omeo.app/contact, or at [EMAIL DE CONTACT].
+Support: from the application (**Profile › Help and contact**), at my-omeo.app/contact, or at support@my-omeo.app.
 Postal address: [RAISON SOCIALE], [ADRESSE].

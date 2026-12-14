@@ -16,7 +16,7 @@ Diese Erklärung gilt für die mobile Anwendung Omeo und die Website my-omeo.app
 
 Verantwortlicher ist [RAISON SOCIALE], [FORME JURIDIQUE], [ADRESSE] („**Omeo**“, „**wir**“).
 
-- Datenschutzbeauftragte(r) (DSB): [NOM OU SERVICE], [EMAIL DPO / DONNÉES PERSONNELLES].
+- Datenschutzbeauftragte(r) (DSB): [NOM OU SERVICE], privacy@my-omeo.app.
 - Vertreter in der Europäischen Union (Artikel 27 DSGVO): [REPRÉSENTANT UE, ADRESSE].
 
 ## 2. Verarbeitete Daten
@@ -67,13 +67,13 @@ Das Ergebnis ist eine Schätzung, die als solche dargestellt wird und von Ihnen 
 
 | Dienstleister | Leistung | Standort |
 |---|---|---|
-| [HÉBERGEUR] | Hosting der Server und Datenbanken | [PAYS] |
-| [STOCKAGE DE FICHIERS] | Speicherung der Fotos | [PAYS] |
+| Contabo GmbH | Hosting der Server und Datenbanken | Deutschland |
+| Contabo GmbH | Speicherung der Fotos | Deutschland |
 | OpenRouter, Inc. und Modellanbieter | KI-gestützte Analyse der Mahlzeiten | Vereinigte Staaten |
 | Google (Firebase Cloud Messaging), Apple (APNs) | Benachrichtigungen | Vereinigte Staaten |
 | [PRESTATAIRE EMAIL] | Versand der Dienst-E-Mails | [PAYS] |
-| [PRESTATAIRE DE PAIEMENT] | Zahlung auf der Website | [PAYS] |
-| [SUIVI DES ERREURS] | Erkennung und Behebung von Fehlern | [PAYS] |
+| Chariow | Zahlung auf der Website | [PAYS] |
+| Sentry (Functional Software, Inc.) | Erkennung und Behebung von Fehlern | Vereinigte Staaten |
 
 - **Google und Apple**, als Verantwortliche für ihre eigenen Verarbeitungen bei Käufen in ihren Stores sowie für Health Connect und Apple Health.
 - **Verwaltungs- oder Justizbehörden**, ausschließlich auf gesetzlich begründete Anfrage.
@@ -98,7 +98,7 @@ Bestimmte Empfänger befinden sich außerhalb Ihres Landes, insbesondere in der 
 | Support-Anfragen | 3 Jahre nach ihrem Abschluss |
 | Technische und Sicherheitsprotokolle | 12 Monate |
 | Nachweise über Einwilligung und Annahme | Dauer des Kontos, danach 5 Jahre (Verjährung) |
-| Sicherungskopien | Überschrieben nach einem Zyklus von [DURÉE DE ROTATION DES SAUVEGARDES] |
+| Sicherungskopien | Überschrieben nach einem Zyklus von 14 Tagen |
 
 ## 8. Sicherheit
 
@@ -109,7 +109,7 @@ Gemäß Artikel 32 DSGVO setzen wir technische und organisatorische Maßnahmen u
 - personenbezogene Zugriffe des Personals, auf das Erforderliche beschränkt, durch Zwei-Faktor-Authentifizierung geschützt und protokolliert;
 - Speicherung der Fotos in einem privaten Bereich, nur über zeitlich begrenzte Links zugänglich;
 - Vier-Augen-Prinzip für sensible Verwaltungsvorgänge;
-- Sicherungskopien [MODALITÉS DES SAUVEGARDES : chiffrement, localisation, tests de restauration].
+- Sicherungskopien täglich erstellt, außerhalb des Hauptservers kopiert, mit einem monatlichen Wiederherstellungstest.
 
 Im Falle einer Datenschutzverletzung melden wir diese, sofern gesetzlich vorgeschrieben, innerhalb von 72 Stunden der zuständigen Behörde (Artikel 33 DSGVO) und benachrichtigen Sie unverzüglich, wenn sie voraussichtlich ein hohes Risiko für Ihre Rechte und Freiheiten zur Folge hat (Artikel 34).
 
@@ -125,13 +125,13 @@ Nach Maßgabe des anwendbaren Rechts stehen Ihnen folgende Rechte zu:
 - **Widerruf der Einwilligung** jederzeit (Artikel 7 Abs. 3): *Profil › Datenschutz, AGB und Einwilligungen* sowie Einstellungen Ihres Geräts für Health Connect, Apple Health und Benachrichtigungen;
 - **Verfügungen für den Todesfall** über den Verbleib Ihrer Daten, sofern gesetzlich vorgesehen.
 
-Zur Ausübung Ihrer Rechte schreiben Sie an [EMAIL DPO / DONNÉES PERSONNELLES]. Bei begründeten Zweifeln können wir Sie auffordern, Ihre Identität nachzuweisen. Wir antworten innerhalb eines Monats; diese Frist kann bei komplexen Anträgen um zwei Monate verlängert werden, worüber Sie in diesem Fall informiert werden.
+Zur Ausübung Ihrer Rechte schreiben Sie an privacy@my-omeo.app. Bei begründeten Zweifeln können wir Sie auffordern, Ihre Identität nachzuweisen. Wir antworten innerhalb eines Monats; diese Frist kann bei komplexen Anträgen um zwei Monate verlängert werden, worüber Sie in diesem Fall informiert werden.
 
 Sie haben das Recht, Beschwerde bei der Datenschutzbehörde Ihres Wohnsitzlandes einzulegen (siehe Anhang).
 
 ## 10. Minderjährige
 
-Der Dienst ist Personen vorbehalten, die mindestens [ÂGE MINIMUM] Jahre alt sind. Soweit das anwendbare Recht dies verlangt (insbesondere Artikel 8 DSGVO), ist die Einwilligung des oder der Inhaber der elterlichen Sorge erforderlich. Erfahren wir, dass ein Konto unter Missachtung dieser Regeln erstellt wurde, löschen wir es.
+Der Dienst ist Personen vorbehalten, die mindestens 16 Jahre alt sind. Soweit das anwendbare Recht dies verlangt (insbesondere Artikel 8 DSGVO), ist die Einwilligung des oder der Inhaber der elterlichen Sorge erforderlich. Erfahren wir, dass ein Konto unter Missachtung dieser Regeln erstellt wurde, löschen wir es.
 
 ## 11. Cookies
 

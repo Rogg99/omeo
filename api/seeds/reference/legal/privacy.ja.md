@@ -71,9 +71,9 @@
 | Contabo GmbH | 写真の保存 | ドイツ |
 | OpenRouter, Inc.およびモデル提供者 | AIによる食事分析 | 米国 |
 | Google（Firebase Cloud Messaging）、Apple（APNs） | 通知 | 米国 |
-| [PRESTATAIRE EMAIL] | サービスメールの送信 | [PAYS] |
+| Stalwart Mail Server（Contabo GmbH上でセルフホスト） | サービスメールの送信 | ドイツ |
 | Chariow (Axa Zara LLC) | ウェブサイト上の決済 | 米国 |
-| Sentry (Functional Software, Inc.) | 不具合の検出および修正 | 米国 |
+| Umami (Umami Software, Inc.) | ウェブサイトのアクセス解析（Cookie不使用） | 米国 |
 
 - **GoogleおよびApple**。各ストアで行われた購入、ならびにHealth ConnectおよびAppleヘルスケアについては、それぞれが自らの取扱いの管理者となります。
 - **行政機関または司法機関**。法律に基づく要請がある場合に限ります。

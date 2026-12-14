@@ -27,7 +27,7 @@ Estas cookies son indispensables para el funcionamiento del sitio o para la pres
 
 | Herramienta | Finalidad | Datos | Duración |
 |---|---|---|---|
-| [OUTIL DE MESURE D'AUDIENCE] | Elaborar estadísticas agregadas de visitas (páginas vistas, procedencia, tipo de dispositivo), sin perfil individual ni cruce con otros datos | Datos de navegación seudonimizados; la dirección IP no se conserva | [DURÉE] |
+| Umami (Umami Software, Inc.) | Elaborar estadísticas agregadas de visitas (páginas vistas, procedencia, tipo de dispositivo), sin perfil individual ni cruce con otros datos | Datos de navegación seudonimizados; la dirección IP no se conserva | No se instala ninguna cookie |
 
 Esta herramienta solo se activa tras su consentimiento. Las estadísticas no se revenden ni se utilizan con fines publicitarios.
 

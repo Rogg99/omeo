@@ -71,9 +71,9 @@ O resultado é uma estimativa, apresentada como tal e que pode ser alterada pelo
 | Contabo GmbH | Armazenamento das fotografias | Alemanha |
 | OpenRouter, Inc. e fornecedores de modelos | Análise das refeições por IA | Estados Unidos |
 | Google (Firebase Cloud Messaging), Apple (APNs) | Notificações | Estados Unidos |
-| [PRESTATAIRE EMAIL] | Envio dos emails de serviço | [PAYS] |
+| Stalwart Mail Server, auto-alojado na Contabo GmbH | Envio dos emails de serviço | Alemanha |
 | Chariow (Axa Zara LLC) | Pagamento no sítio | Estados Unidos |
-| Sentry (Functional Software, Inc.) | Deteção e correção de anomalias | Estados Unidos |
+| Umami (Umami Software, Inc.) | Medição de audiência do sítio, sem cookies | Estados Unidos |
 
 - **Google e Apple**, responsáveis pelos seus próprios tratamentos relativamente às compras efetuadas nas respetivas Lojas e ao Health Connect e Apple Saúde.
 - **Autoridades administrativas ou judiciais**, apenas mediante pedido com fundamento legal.

@@ -27,7 +27,7 @@ Diese Cookies sind für den Betrieb der Website oder für die Bereitstellung ein
 
 | Werkzeug | Zweck | Daten | Dauer |
 |---|---|---|---|
-| [OUTIL DE MESURE D'AUDIENCE] | Aggregierte Besucherstatistiken erstellen (Seitenaufrufe, Herkunft, Gerätetyp), ohne individuelles Profil und ohne Verknüpfung mit anderen Daten | Pseudonymisierte Nutzungsdaten; die IP-Adresse wird nicht gespeichert | [DURÉE] |
+| Umami (Umami Software, Inc.) | Aggregierte Besucherstatistiken erstellen (Seitenaufrufe, Herkunft, Gerätetyp), ohne individuelles Profil und ohne Verknüpfung mit anderen Daten | Pseudonymisierte Nutzungsdaten; die IP-Adresse wird nicht gespeichert | Es wird kein Cookie gesetzt |
 
 Dieses Werkzeug wird erst nach Ihrer Zustimmung aktiviert. Die Statistiken werden weder weiterverkauft noch zu Werbezwecken verwendet.
 

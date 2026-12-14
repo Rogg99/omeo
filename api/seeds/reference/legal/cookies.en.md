@@ -27,7 +27,7 @@ These cookies are essential for the website to operate or to provide a service y
 
 | Tool | Purpose | Data | Duration |
 |---|---|---|---|
-| [OUTIL DE MESURE D'AUDIENCE] | Produce aggregated traffic statistics (page views, origin, device type), without individual profiling or combination with other data | Pseudonymised browsing data; the IP address is not retained | [DURÉE] |
+| Umami (Umami Software, Inc.) | Produce aggregated traffic statistics (page views, origin, device type), without individual profiling or combination with other data | Pseudonymised browsing data; the IP address is not retained | No cookie set |
 
 This tool is activated only after your consent. The statistics are neither resold nor used for advertising purposes.
 

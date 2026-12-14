@@ -10,7 +10,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { Photo } from "@/components/Photo";
 import { PlanCards } from "@/components/PlanCards";
 import { QrCode } from "@/components/QrCode";
-import { StoreButtons } from "@/components/StoreButtons";
+import { StoreButtons, storeUrls } from "@/components/StoreButtons";
 import { Link } from "@/i18n/navigation";
 import { LOCALES } from "@/i18n/routing";
 import { metadataLocale, pageLocale } from "@/i18n/page";
@@ -31,7 +31,8 @@ const CITIES = ["Dakar", "Abidjan", "Yaoundé", "Douala", "Lomé", "Cotonou", "P
 
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const locale = await pageLocale(params);
-  const [t, plans, faq] = await Promise.all([getTranslations("web"), source.content.plans(locale), source.content.faq(locale)]);
+  const [t, plans, faq, urls] = await Promise.all([getTranslations("web"), source.content.plans(locale), source.content.faq(locale), storeUrls(locale)]);
+  const downloadUrls = [playStoreUrl(urls), appStoreUrl(urls)].filter((u): u is string => Boolean(u));
   const faqItems = faq.ok ? faq.data.flatMap((c) => c.items).slice(0, 4) : [];
 
   const tiles: { tone: "dark" | "light" | "black"; key: string; screen: ScreenName }[] = [
@@ -271,7 +272,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           applicationSubCategory: "Nutrition",
           operatingSystem: "Android, iOS",
           description: t("meta.app_description"),
-          downloadUrl: [playStoreUrl(), appStoreUrl()],
+          ...(downloadUrls.length ? { downloadUrl: downloadUrls } : {}),
           offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
         }}
       />

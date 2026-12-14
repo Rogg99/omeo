@@ -1799,6 +1799,60 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/beta/testers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Inscription d'un visiteur comme testeur (captcha) ; envoie l'email de confirmation
+         * @description Réponse identique que l'adresse soit nouvelle ou déjà inscrite (aucune énumération).
+         */
+        post: operations["createBetaSignup"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/beta/testers/confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Confirme l'adresse du testeur (lien de l'email, valable 7 jours) */
+        post: operations["confirmBetaSignup"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/beta/testers/unsubscribe": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Désinscription du programme bêta (lien des emails) */
+        post: operations["unsubscribeBeta"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/support/tickets": {
         parameters: {
             query?: never;
@@ -2516,6 +2570,94 @@ export interface paths {
         patch: operations["adminUpdateSettings"];
         trace?: never;
     };
+    "/admin/integrations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Fournisseurs de paiement web (Chariow, Stripe) et d'IA (OpenRouter, RodiumAI), secrets masqués */
+        get: operations["adminListIntegrations"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/integrations/{kind}/{code}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Configure un fournisseur (clés, modèles, priorité, activation)
+         * @description Un fournisseur ne peut être activé que complet. Activer un agrégateur de paiement désactive les autres. Sans agrégateur actif, aucun paiement web n'est proposé (boutons masqués sur le site).
+         */
+        patch: operations["adminUpdateIntegration"];
+        trace?: never;
+    };
+    "/admin/beta-testers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Testeurs bêta inscrits */
+        get: operations["adminListBetaTesters"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/beta-testers/{id}/decision": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Valide (email avec le lien de la dernière version) ou refuse un testeur confirmé */
+        post: operations["adminDecideBetaTester"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/beta/release": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Envoie la version bêta courante (réglages beta.*) aux testeurs validés qui ne l'ont pas reçue */
+        post: operations["adminSendBetaRelease"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/admin/team": {
         parameters: {
             query?: never;
@@ -2780,10 +2922,13 @@ export interface components {
             };
             /** Format: email */
             support_email?: string;
+            /** @description Liens publiés uniquement ; store absent = « Bientôt disponible » (bouton masqué) */
             store_urls?: {
                 google_play?: string;
                 app_store?: string;
             };
+            /** @description Formulaire « Devenir testeur » ouvert */
+            beta_signup_open?: boolean;
         };
         City: {
             /** Format: uuid */
@@ -3801,7 +3946,15 @@ export interface components {
                     google?: string;
                     apple?: string;
                 };
+                /** @description Faux : aucun bouton de paiement web pour ce forfait */
+                web_checkout_available: boolean;
             }[];
+            /** @description Paiement web : disponible seulement si un agrégateur est entièrement configuré dans l'admin */
+            web_checkout: {
+                available: boolean;
+                /** @description Chariow : numéro de téléphone exigé au paiement */
+                phone_required: boolean;
+            };
             comparison: {
                 feature: string;
                 label: string;
@@ -3905,6 +4058,87 @@ export interface components {
             /** Format: date-time */
             created_at: string;
             read: boolean;
+        };
+        /** @enum {string} */
+        BetaStatus: "pending" | "confirmed" | "approved" | "rejected" | "unsubscribed";
+        BetaSignupInput: {
+            /** Format: email */
+            email: string;
+            name?: string;
+            /** @enum {string} */
+            platform: "android" | "ios";
+            country?: string;
+            /**
+             * @description Accepte de recevoir les emails du programme bêta
+             * @constant
+             */
+            consent: true;
+            captcha?: string;
+        };
+        BetaToken: {
+            token: string;
+        };
+        BetaTester: {
+            /** Format: uuid */
+            id: string;
+            /** Format: email */
+            email: string;
+            name?: string;
+            /** @enum {string} */
+            platform: "android" | "ios";
+            locale?: string;
+            country?: string | null;
+            status: components["schemas"]["BetaStatus"];
+            /** Format: date-time */
+            created_at: string;
+            /** Format: date-time */
+            confirmed_at?: string | null;
+            /** Format: date-time */
+            decided_at?: string | null;
+            last_version_sent?: string | null;
+            /** Format: date-time */
+            last_sent_at?: string | null;
+        };
+        Integration: {
+            /** @enum {string} */
+            kind: "payment" | "ai";
+            /** @enum {string} */
+            code: "chariow" | "stripe" | "openrouter" | "rodiumai";
+            label: string;
+            enabled: boolean;
+            /** @description Le plus petit est essayé en premier (IA) */
+            priority: number;
+            /** @description Toutes les valeurs obligatoires sont renseignées */
+            configured: boolean;
+            /** @description base_url, vision_model, text_model, translation_model (IA) */
+            config: {
+                [key: string]: string | null;
+            };
+            /** @description Jamais renvoyés en clair */
+            secrets: {
+                [key: string]: {
+                    set: boolean;
+                    last4?: string | null;
+                };
+            };
+            required: {
+                config?: string[];
+                secrets?: string[];
+            };
+            /** Format: date-time */
+            updated_at?: string | null;
+        };
+        IntegrationUpdate: {
+            enabled?: boolean;
+            priority?: number;
+            config?: {
+                [key: string]: string | null;
+            };
+            /** @description Clé absente = inchangée ; vide ou null = supprimée (secret_key, webhook_secret, api_key) */
+            secrets?: {
+                [key: string]: string | null;
+            };
+            reason: string;
         };
         TicketInput: {
             category: components["schemas"]["TicketCategory"];
@@ -4350,7 +4584,11 @@ export interface components {
                 google?: string;
                 apple?: string;
             };
-            web_price_id?: string | null;
+            /** @description Produit du forfait chez chaque agrégateur web. chariow : lien de paiement du produit ou identifiant prd_… ; stripe : price_… */
+            web_product_ids?: {
+                chariow?: string;
+                stripe?: string;
+            };
             active?: boolean;
         };
         QuotaRule: {
@@ -4497,6 +4735,18 @@ export interface components {
                     [key: string]: boolean;
                 };
                 web_checkout_countries?: string[];
+                store_urls?: {
+                    google_play?: string;
+                    app_store?: string;
+                };
+            };
+            beta?: {
+                enabled?: boolean;
+                latest_version?: string;
+                /** @description Lien de test Google Play ou APK */
+                android_url?: string;
+                /** @description Lien public TestFlight */
+                ios_url?: string;
             };
             trial?: {
                 default_days?: number;
@@ -4598,7 +4848,7 @@ export interface components {
                 "application/problem+json": components["schemas"]["Problem"];
             };
         };
-        /** @description Conflit d'état (`conflict`, `already_enrolled`, `idempotency_conflict`) */
+        /** @description Conflit d'état (`conflict`, `already_enrolled`, `idempotency_conflict`, `web_checkout_unavailable`, `beta_closed`, `beta_not_confirmed`, `beta_link_missing`, `beta_version_missing`) */
         Conflict: {
             headers: {
                 [name: string]: unknown;
@@ -7856,6 +8106,83 @@ export interface operations {
             404: components["responses"]["NotFound"];
         };
     };
+    createBetaSignup: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BetaSignupInput"];
+            };
+        };
+        responses: {
+            /** @description Demande enregistrée (email de confirmation envoyé si besoin) */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: components["responses"]["ValidationError"];
+            409: components["responses"]["Conflict"];
+            429: components["responses"]["RateLimited"];
+        };
+    };
+    confirmBetaSignup: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BetaToken"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        status: components["schemas"]["BetaStatus"];
+                    };
+                };
+            };
+            400: components["responses"]["ValidationError"];
+            429: components["responses"]["RateLimited"];
+        };
+    };
+    unsubscribeBeta: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BetaToken"];
+            };
+        };
+        responses: {
+            /** @description Désinscrit */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: components["responses"]["ValidationError"];
+            429: components["responses"]["RateLimited"];
+        };
+    };
     createTicket: {
         parameters: {
             query?: never;
@@ -9327,6 +9654,148 @@ export interface operations {
             };
             400: components["responses"]["ValidationError"];
             401: components["responses"]["Unauthorized"];
+        };
+    };
+    adminListIntegrations: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Integration"][];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+        };
+    };
+    adminUpdateIntegration: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                kind: "payment" | "ai";
+                code: "chariow" | "stripe" | "openrouter" | "rodiumai";
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["IntegrationUpdate"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Integration"];
+                };
+            };
+            400: components["responses"]["ValidationError"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    adminListBetaTesters: {
+        parameters: {
+            query?: {
+                status?: components["schemas"]["BetaStatus"];
+                platform?: "android" | "ios";
+                q?: string;
+                page?: components["parameters"]["Page"];
+                page_size?: components["parameters"]["PageSize"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PageMeta"] & {
+                        results?: components["schemas"]["BetaTester"][];
+                    };
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+        };
+    };
+    adminDecideBetaTester: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @enum {string} */
+                    decision: "approve" | "reject";
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BetaTester"];
+                };
+            };
+            400: components["responses"]["ValidationError"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+        };
+    };
+    adminSendBetaRelease: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        sent: number;
+                    };
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            409: components["responses"]["Conflict"];
         };
     };
     adminListTeam: {

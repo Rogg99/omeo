@@ -70,7 +70,9 @@ def app_config() -> dict[str, Any]:
         "quotas_display": quotas,
         "legal_versions": {kind: doc.version for kind, doc in latest_published_documents().items()},
         "support_email": app.get("support_email", "support@my-omeo.app"),
-        "store_urls": app.get("store_urls", {}),
+        # Lien vide = pas encore publié : le site affiche « Bientôt disponible » à la place du bouton
+        "store_urls": {store: url for store, url in (app.get("store_urls") or {}).items() if url},
+        "beta_signup_open": bool(settings_store.get("beta.enabled", False)),
     }
 
 

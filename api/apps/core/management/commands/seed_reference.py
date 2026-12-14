@@ -24,7 +24,7 @@ from apps.accounts.models import City, LegalDocument, LegalKind
 from apps.accounts.selectors import invalidate_legal_documents
 from apps.billing.models import Plan, QuotaRule
 from apps.billing.services import invalidate_quota_rules
-from apps.core import settings_store
+from apps.core import integrations, settings_store
 from apps.core.models import Setting
 from apps.gamification.models import Badge, Level, PointRule
 from apps.gamification.services import invalidate_levels
@@ -66,6 +66,7 @@ class Command(BaseCommand):
         sections: list[tuple[str, Callable[[], None]]] = [
             ("settings", self.seed_settings),
             ("plans", self.seed_plans),
+            ("integrations", self.seed_integrations),
             ("quotas", self.seed_quotas),
             ("point_rules", self.seed_point_rules),
             ("levels", self.seed_levels),
@@ -100,7 +101,7 @@ class Command(BaseCommand):
 
     def seed_plans(self) -> None:
         for row in _load("plans.yaml"):
-            _, created = Plan.objects.get_or_create(
+            plan, created = Plan.objects.get_or_create(
                 code=row["code"],
                 defaults={
                     "name": row["name"],
@@ -108,10 +109,24 @@ class Command(BaseCommand):
                     "interval": row.get("interval", "none"),
                     "is_featured": row.get("is_featured", False),
                     "store_product_ids": row.get("store_product_ids", {}),
+                    "web_product_ids": {k: v for k, v in (row.get("web_product_ids") or {}).items() if v},
                 },
             )
             if created:
                 self._mark(f"plan {row['code']}")
+                continue
+            # Plan existant : seuls les produits web encore vides sont complétés (jamais d'écrasement)
+            current = dict(plan.web_product_ids or {})
+            missing = {k: v for k, v in (row.get("web_product_ids") or {}).items() if v and not current.get(k)}
+            if missing:
+                plan.web_product_ids = {**current, **missing}
+                plan.save(update_fields=["web_product_ids", "updated_at"])
+                self._mark(f"plan {row['code']} web_product_ids {sorted(missing)}")
+
+    def seed_integrations(self) -> None:
+        """Fournisseurs de paiement et d'IA, désactivés et sans secret : à configurer dans l'admin."""
+        for label in integrations.ensure_rows():
+            self._mark(f"provider {label}")
 
     def seed_quotas(self) -> None:
         for row in _load("quotas.yaml"):

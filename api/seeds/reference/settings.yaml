@@ -28,6 +28,13 @@ app:
   active_locales: [fr, en, es, pt, ar, zh, ja, de]
   features: { text_analysis: true, programs: true, challenges: true, insights: true, offline_workouts: true, web_checkout: true }
   web_checkout_countries: []           # activé pays par pays (question ouverte n°4)
+  # Liens de téléchargement : vide = « Bientôt disponible » sur le site (boutons masqués)
+  store_urls: { google_play: "", app_store: "" }
+beta:
+  enabled: true                        # formulaire « Devenir testeur » sur le site
+  latest_version: ""                   # version bêta courante, citée dans les emails
+  android_url: ""                      # lien de test Google Play (test fermé/ouvert) ou APK
+  ios_url: ""                          # lien public TestFlight
 trial: { default_days: 3, invite_days: 7 }
 referral: { days_per_referral: 7, cap_days: 35 }
 challenges: { default_success_threshold: 0.8 }

@@ -23,13 +23,16 @@ from django.db import transaction
 from django.utils import timezone
 from pydantic import ValidationError
 
+from apps.core import integrations, settings_store
 from apps.foodscan import consensus, prompting, selectors
 from apps.foodscan.client import (
     Completion,
-    OpenRouterClient,
+    OpenAICompatibleClient,
+    ProviderChain,
     ProviderError,
     ProviderTimeoutError,
     VisionClient,
+    breaker_for,
 )
 from apps.foodscan.images import UnsupportedImageError, prepare_image, to_data_url
 from apps.foodscan.models import ConfusionRule, ScanReview
@@ -67,12 +70,26 @@ def _setting(name: str, default: Any) -> Any:
     return getattr(settings, name, default)
 
 
-def default_client() -> VisionClient:
-    return OpenRouterClient(
-        api_key=settings.OPENROUTER_API_KEY,
-        base_url=_setting("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1"),
-        timeout_s=float(_setting("FOODSCAN_TIMEOUT_S", 30)),
-    )
+AiPurpose = Literal["vision", "text", "translation"]
+
+
+def default_client(purpose: AiPurpose = "vision") -> VisionClient:
+    """Fournisseurs IA configurés dans l'admin (OpenRouter, RodiumAI…), essayés par priorité."""
+    links: list[tuple[VisionClient, str]] = []
+    for provider in integrations.ai_providers():
+        config = provider.config
+        own_model = str(config.get(f"{purpose}_model") or "")
+        if purpose == "translation":
+            own_model = own_model or str(config.get("text_model") or "")
+        client = OpenAICompatibleClient(
+            api_key=provider.secret("api_key"),
+            base_url=str(config["base_url"]),
+            request_usage_cost=provider.code == "openrouter",
+            timeout_s=float(_setting("FOODSCAN_TIMEOUT_S", 30)),
+            breaker=breaker_for(provider.code),
+        )
+        links.append((client, own_model))
+    return ProviderChain(links)
 
 
 def build_context(*, country: str | None, use_knowledge: bool = True) -> tuple[list[DishHint], list[ConfusionHint]]:
@@ -108,7 +125,7 @@ def _run(
     context: dict[str, Any],
     check_image_quality: bool,
 ) -> ScanResult:
-    model = str(_setting("FOODSCAN_VISION_MODEL", "") or settings.OPENROUTER_VISION_MODEL)
+    model = str(_setting("FOODSCAN_VISION_MODEL", "") or settings_store.get("ai.vision_model", ""))
     base = {"model": model, "prompt_version": prompting.PROMPT_VERSION, "context": context}
 
     try:

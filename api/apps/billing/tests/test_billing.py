@@ -23,7 +23,7 @@ from apps.billing.providers.base import CheckoutSession, InvalidSignatureError, 
 from apps.billing.providers.stripe import StripeProvider
 from apps.billing.services import entitlement_for, invalidate_entitlement
 from apps.nutrition.models import DailySummary
-from conftest import CONSENTS, META, PASSWORD, profile_payload
+from conftest import CONSENTS, META, PASSWORD, configure_provider, profile_payload
 
 NOW = datetime(2026, 11, 13, 12, tzinfo=UTC)
 
@@ -107,8 +107,8 @@ class TestSubscriptions:
                 user=make_user(), verified=verified("active", event_at=now, end=now + timedelta(days=30))
             )
 
-    def test_payments_webhook_idempotent(self, user: User, settings: Any) -> None:
-        settings.PAYMENTS_WEBHOOK_SECRET = "whsec_test"
+    def test_payments_webhook_idempotent(self, user: User) -> None:
+        configure_provider("payment", "stripe", secret_key="sk_test_x", webhook_secret="whsec_test")
         now = int(time.time())
         event = {
             "id": "evt_dup",
@@ -127,7 +127,7 @@ class TestSubscriptions:
                 }
             },
         }
-        Plan.objects.filter(code="plus_monthly").update(web_price_id="price_monthly")
+        Plan.objects.filter(code="plus_monthly").update(web_product_ids={"stripe": "price_monthly"})
         body = json.dumps(event).encode()
         digest = hmac.new(b"whsec_test", f"{now}.".encode() + body, hashlib.sha256).hexdigest()
         headers = {"stripe-signature": f"t={now},v1={digest}"}
@@ -144,8 +144,8 @@ class TestSubscriptions:
         assert WebhookEvent.objects.count() == 1
         assert Subscription.objects.get(channel="web").raw["customer"] == "cus_1"
 
-    def test_bad_signature_is_401(self, reference: None, settings: Any) -> None:
-        settings.PAYMENTS_WEBHOOK_SECRET = "whsec_test"
+    def test_bad_signature_is_401(self, reference: None) -> None:
+        configure_provider("payment", "stripe", secret_key="sk_test_x", webhook_secret="whsec_test")
         response = APIClient().generic(
             "POST",
             "/api/v1/webhooks/payments",
@@ -168,7 +168,8 @@ class TestWebCheckout:
                 return CheckoutSession(url="https://pay.test/s/1", expires_at=timezone.now() + timedelta(hours=1))
 
         monkeypatch.setattr(subscriptions, "payment_provider", Fake)
-        Plan.objects.filter(code__startswith="plus").update(web_price_id="price_x")
+        configure_provider("payment", "stripe", secret_key="sk_test_x", webhook_secret="whsec_test")
+        Plan.objects.filter(code__startswith="plus").update(web_product_ids={"stripe": "price_x"})
         return calls
 
     def _post(self, client: APIClient, **body: Any) -> Any:

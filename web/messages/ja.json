@@ -122,7 +122,8 @@
       "contact": "お問い合わせ",
       "subscription": "マイサブスクリプション",
       "download": "ダウンロード",
-      "menu": "メニュー"
+      "menu": "メニュー",
+      "beta": "テスターになる"
     },
     "footer": {
       "tagline": "撮って、知って、もっとよい食事を。アフリカ料理、そして世界の料理のための栄養管理。",
@@ -156,7 +157,8 @@
       "play_label": "Google PlayでOmeoをダウンロード",
       "apple_label": "App StoreでOmeoをダウンロード",
       "qr_label": "QRコード：スマホでスキャンしてOmeoをダウンロード",
-      "qr_hint": "スキャンしてダウンロード"
+      "qr_hint": "スキャンしてダウンロード",
+      "coming_soon": "近日公開"
     },
     "home": {
       "hero_lead": "お皿を撮るだけ。Omeoが料理を認識し、量を推定して、今の状況を教えてくれます。ンドレ、チェブジェン、アチェケ…どれも知っています。",
@@ -284,7 +286,8 @@
       "plan_plus": "Plus",
       "faq_title": "サブスクリプションについての質問",
       "unavailable": "現在、料金を表示できません。しばらくしてからもう一度お試しください。",
-      "plan_trial": "お試し"
+      "plan_trial": "お試し",
+      "checkout_coming_soon": "オンライン決済は近日対応"
     },
     "faq": {
       "eyebrow": "ヘルプ",
@@ -488,6 +491,37 @@
     "error": {
       "title": "問題が発生しました",
       "body": "ページを表示できませんでした。しばらくしてからもう一度お試しください。"
+    },
+    "beta": {
+      "meta_title": "Omeo のテスターになる",
+      "meta_description": "Omeo の最新ベータ版をいち早く試すには登録してください。",
+      "eyebrow": "ベータプログラム",
+      "title": "誰よりも早く Omeo を試そう",
+      "lead": "アプリの最新ベータ版を受け取り、改善にご協力ください。",
+      "step1": "登録してメールアドレスを確認します。",
+      "step2": "チームが登録を承認します。",
+      "step3": "最新版とその後の新しいバージョンのリンクがメールで届きます。",
+      "form_title": "登録",
+      "email": "メールアドレス",
+      "name": "名前（任意）",
+      "platform": "使用している端末",
+      "android": "Android",
+      "ios": "iPhone",
+      "consent": "ベータプログラムのメールを受け取ることに同意します（ワンクリックで解除）。",
+      "submit": "テスターになる",
+      "sending": "送信中…",
+      "sent_title": "メールを確認してください",
+      "sent_body": "登録が可能な場合、{email} に確認リンクを送信しました。",
+      "closed": "ベータプログラムの登録は現在受け付けていません。",
+      "confirm_title": "登録の確認",
+      "confirm_submit": "メールアドレスを確認",
+      "confirm_done_title": "確認しました",
+      "confirm_done_body": "チームが登録を確認した後、最新版のリンクをメールでお送りします。",
+      "unsubscribe_title": "ベータプログラムの退会",
+      "unsubscribe_submit": "退会する",
+      "unsubscribe_done_title": "退会しました",
+      "unsubscribe_done_body": "今後ベータ版は届きません。",
+      "token_invalid": "このリンクは無効か期限切れです。ベータプログラムのページから再度登録してください。"
     }
   }
 }

@@ -23,6 +23,7 @@ const SECTIONS = [
   "notifications",
   "billing",
   "four_eyes",
+  "beta",
 ] as const;
 /** Champs texte longs. */
 const LONG = new Set(["ai.system_prompt"]);

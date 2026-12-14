@@ -122,7 +122,8 @@
       "contact": "Contact",
       "subscription": "My subscription",
       "download": "Download",
-      "menu": "Menu"
+      "menu": "Menu",
+      "beta": "Become a tester"
     },
     "footer": {
       "tagline": "Snap. Understand. Eat better. Nutrition tracking built for African dishes, and then the world's.",
@@ -156,7 +157,8 @@
       "play_label": "Download Omeo on Google Play",
       "apple_label": "Download Omeo on the App Store",
       "qr_label": "QR code: scan it with your phone to download Omeo",
-      "qr_hint": "Scan to download"
+      "qr_hint": "Scan to download",
+      "coming_soon": "Coming soon"
     },
     "home": {
       "hero_lead": "Snap your plate: Omeo recognizes the dish, estimates portions and tells you where you stand. Ndolé, thieboudienne, attiéké… we know them.",
@@ -284,7 +286,8 @@
       "plan_plus": "Plus",
       "faq_title": "Subscription questions",
       "unavailable": "Pricing is temporarily unavailable. Please try again shortly.",
-      "plan_trial": "Trial"
+      "plan_trial": "Trial",
+      "checkout_coming_soon": "Online payment coming soon"
     },
     "faq": {
       "eyebrow": "Help",
@@ -488,6 +491,37 @@
     "error": {
       "title": "Something went wrong",
       "body": "The page couldn't be displayed. Please try again shortly."
+    },
+    "beta": {
+      "meta_title": "Become an Omeo tester",
+      "meta_description": "Sign up to try the latest beta version of Omeo before anyone else.",
+      "eyebrow": "Beta program",
+      "title": "Try Omeo before everyone else",
+      "lead": "Get the latest beta version of the app and help us improve it.",
+      "step1": "Sign up and confirm your email address.",
+      "step2": "The team approves your sign-up.",
+      "step3": "You receive the link to the latest version by email, then to each new version.",
+      "form_title": "My sign-up",
+      "email": "Email",
+      "name": "First name (optional)",
+      "platform": "My phone",
+      "android": "Android",
+      "ios": "iPhone",
+      "consent": "I agree to receive beta program emails (one-click unsubscribe).",
+      "submit": "Become a tester",
+      "sending": "Sending…",
+      "sent_title": "Check your inbox",
+      "sent_body": "If sign-up is possible, a confirmation link has just been sent to {email}.",
+      "closed": "Beta program sign-ups are closed for now.",
+      "confirm_title": "Confirm my sign-up",
+      "confirm_submit": "Confirm my address",
+      "confirm_done_title": "Address confirmed",
+      "confirm_done_body": "The team will review your sign-up; you will then receive the link to the latest version by email.",
+      "unsubscribe_title": "Leave the beta program",
+      "unsubscribe_submit": "Unsubscribe",
+      "unsubscribe_done_title": "Unsubscribed",
+      "unsubscribe_done_body": "You will no longer receive beta versions.",
+      "token_invalid": "This link is invalid or has expired. Sign up again from the beta program page."
     }
   }
 }

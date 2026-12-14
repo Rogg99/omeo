@@ -173,6 +173,7 @@ class ClientTests(SimpleTestCase):
         def handler(request: httpx.Request) -> httpx.Response:
             body = json.loads(request.content)
             self.assertEqual(body["response_format"], {"type": "json_object"})
+            self.assertEqual(body["provider"], {"data_collection": "deny"})
             self.assertEqual(request.headers["Authorization"], "Bearer k")
             return httpx.Response(200, json=_completion('{"contains_food": true}'))
 

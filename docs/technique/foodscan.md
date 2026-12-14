@@ -108,10 +108,12 @@ Il faut un jeu fixe par région (une cinquantaine de photos), qui ne sert **jama
 
 ## Réglages
 
+Fournisseurs IA (OpenRouter, RodiumAI…) : configurés dans l'admin (Réglages > Fournisseurs : clé, URL, modèles par
+usage, priorité), jamais par l'environnement. Les fournisseurs actifs sont essayés par priorité croissante, chacun
+avec son propre coupe-circuit ; le modèle propre au fournisseur l'emporte, sinon le réglage `ai.vision_model`.
+
 | Variable | Défaut | Rôle |
 |---|---|---|
-| `FOODSCAN_VISION_MODEL` | `OPENROUTER_VISION_MODEL` | modèle de vision |
-| `OPENROUTER_BASE_URL` | `https://openrouter.ai/api/v1` | |
 | `FOODSCAN_TIMEOUT_S` | 30 | délai maximal par appel (2 nouvelles tentatives, puis coupe-circuit après 5 échecs pendant 60 s) |
 | `FOODSCAN_LOW_CONFIDENCE` | 0,6 | en dessous, `low_confidence = true` : l'app invite à vérifier |
 | `FOODSCAN_MAX_DISH_HINTS` | 40 | nombre maximal de fiches dans le prompt |

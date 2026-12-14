@@ -3,7 +3,10 @@ import "server-only";
 import { setTimeout as sleep } from "node:timers/promises";
 
 import type { Locale } from "@/i18n/routing";
-import { env, phoneRequired, siteOrigin } from "@/server/env";
+import { env, siteOrigin } from "@/server/env";
+
+/** Démo : agrégateur de type carte (pas de numéro de téléphone exigé). */
+const phoneRequired = false;
 
 import type { AuthedContext, DataSource, Problem, Result } from "../types";
 import { ACCOUNTS, DEMO_PASSWORD, findAccount, me, planName, planPrice, PROMO_CODES, type AccountFixture } from "./fixtures/accounts";
@@ -82,7 +85,7 @@ const source: DataSource = {
       const c = contentFor(locale);
       return respond({
         plans: [
-          { code: "free", name: c.planNames.free, price: usd(0, locale), interval: "none", featured: false },
+          { code: "free", name: c.planNames.free, price: usd(0, locale), interval: "none", featured: false, web_checkout_available: false },
           {
             code: "plus_annual",
             name: c.planNames.plus_annual,
@@ -91,10 +94,19 @@ const source: DataSource = {
             savings_percent: 13,
             interval: "year",
             featured: true,
+            web_checkout_available: true,
           },
-          { code: "plus_monthly", name: c.planNames.plus_monthly, price: planPrice("plus_monthly", locale), interval: "month", featured: false },
+          {
+            code: "plus_monthly",
+            name: c.planNames.plus_monthly,
+            price: planPrice("plus_monthly", locale),
+            interval: "month",
+            featured: false,
+            web_checkout_available: true,
+          },
         ],
         comparison: c.comparison,
+        web_checkout: { available: true, phone_required: phoneRequired },
       });
     },
     faq: (locale) => respond(contentFor(locale).faq),
@@ -102,6 +114,24 @@ const source: DataSource = {
       const doc = contentFor(locale).legal[kind];
       return doc ? respond({ kind, locale, ...doc }) : fail(problem(404, "not_found"));
     },
+    // Démo : stores pas encore publiés (« Bientôt disponible »), programme bêta ouvert
+    config: () =>
+      respond({
+        min_version: { android: "1.0.0", ios: "1.0.0" },
+        latest_version: { android: "1.0.0", ios: "1.0.0" },
+        locales: ["fr", "en", "es", "pt", "ar", "zh", "ja", "de"],
+        features: {},
+        quotas_display: {},
+        legal_versions: {},
+        store_urls: {},
+        beta_signup_open: true,
+      }),
+  },
+
+  beta: {
+    signup: () => respond(null),
+    confirm: (token) => (token ? respond(null) : fail(problem(400, "validation_error"))),
+    unsubscribe: () => respond(null),
   },
 
   referral: {

@@ -9,6 +9,7 @@ from rest_framework import serializers
 
 from apps.billing import pricing
 from apps.billing.models import Payment, Plan, Subscription
+from apps.billing.subscriptions import web_checkout_available
 from apps.core.i18n import resolve
 
 COMPARISON: Final[list[tuple[str, Any, Any, Any, Any]]] = [
@@ -64,7 +65,8 @@ class PortalSerializer(serializers.Serializer[Any]):
     return_url = serializers.URLField()
 
 
-def plan_catalog_out(plans: list[Plan], *, locale: str) -> dict[str, Any]:
+def plan_catalog_out(plans: list[Plan], *, locale: str, provider_code: str | None = None) -> dict[str, Any]:
+    """`web_checkout_available` faux = aucun bouton de paiement web (agrégateur non configuré ou produit absent)."""
     monthly = next((p for p in plans if p.interval == "month"), None)
     out = []
     for plan in plans:
@@ -81,6 +83,7 @@ def plan_catalog_out(plans: list[Plan], *, locale: str) -> dict[str, Any]:
             if monthly and plan.interval == "year"
             else None,
             "store_product_ids": plan.store_product_ids or {},
+            "web_checkout_available": web_checkout_available(plan, provider_code),
         }
         if equivalent is not None:
             body["monthly_equivalent"] = pricing.money(equivalent, locale)
@@ -89,7 +92,14 @@ def plan_catalog_out(plans: list[Plan], *, locale: str) -> dict[str, Any]:
         {"feature": f, "label": str(label), "trial": str(trial), "free": str(free), "plus": str(plus)}
         for f, label, trial, free, plus in COMPARISON
     ]
-    return {"plans": out, "comparison": comparison}
+    return {
+        "plans": out,
+        "comparison": comparison,
+        "web_checkout": {
+            "available": any(p["web_checkout_available"] for p in out),
+            "phone_required": provider_code == "chariow",
+        },
+    }
 
 
 def subscription_out(subscription: Subscription | None, *, locale: str) -> dict[str, Any] | None:

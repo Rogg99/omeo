@@ -163,3 +163,33 @@ class ApprovalRequest(BaseModel):
 
     def __str__(self) -> str:
         return f"{self.kind} {self.target_type}:{self.target_id} ({self.status})"
+
+
+class IntegrationKind(models.TextChoices):
+    PAYMENT = "payment"
+    AI = "ai"
+
+
+class IntegrationProvider(BaseModel):
+    """Fournisseur externe (paiement web, IA) configuré depuis l'admin. Lu via `apps.core.integrations`.
+
+    Aucun fournisseur n'est figé dans le code ni dans l'environnement : un fournisseur désactivé ou incomplet est
+    simplement ignoré (paiement web masqué, IA indisponible ou fournisseur suivant)."""
+
+    kind = models.CharField(max_length=10, choices=IntegrationKind.choices)
+    code = models.CharField(max_length=24)
+    enabled = models.BooleanField(default=False)
+    priority = models.PositiveSmallIntegerField(default=100)  # le plus petit est essayé en premier
+    config = models.JSONField(default=dict, blank=True)  # valeurs non secrètes (URL de base, modèles…)
+    secrets = models.TextField(blank=True)  # JSON chiffré (Fernet, apps.core.crypto), jamais renvoyé en clair
+    updated_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name="+"
+    )
+
+    class Meta:
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(fields=["kind", "code"], name="integration_kind_code_uniq"),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.kind}:{self.code}"

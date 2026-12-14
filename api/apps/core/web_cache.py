@@ -27,6 +27,10 @@ TAGS_BY_MODEL: dict[str, tuple[str, ...]] = {
     "accounts.LegalDocument": ("legal",),
     "billing.Plan": ("plans",),
     "billing.QuotaRule": ("plans",),
+    # Agrégateur de paiement activé/désactivé : boutons de paiement du site
+    "core.IntegrationProvider": ("plans",),
+    # Liens des stores, ouverture du programme bêta
+    "core.Setting": ("config",),
 }
 
 

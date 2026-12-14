@@ -17,6 +17,20 @@ async function cachedPlans(locale: Locale) {
   return orThrow(callWithBody(() => api.GET("/billing/plans", { headers: headers({ locale }), ...requestInit() })));
 }
 
+async function cachedConfig(locale: Locale) {
+  "use cache";
+  cacheLife("content");
+  cacheTag(CACHE_TAGS.config);
+  return orThrow(
+    callWithBody(() =>
+      api.GET("/app/config", {
+        headers: headers({ locale }),
+        ...requestInit(),
+      }),
+    ),
+  );
+}
+
 async function cachedFaq(locale: Locale) {
   "use cache";
   cacheLife("content");
@@ -42,6 +56,40 @@ const source: DataSource = {
     plans: (locale) => settle(cachedPlans(locale)),
     faq: (locale) => settle(cachedFaq(locale)),
     legal: (locale, kind) => settle(cachedLegal(locale, kind)),
+    config: (locale) => settle(cachedConfig(locale)),
+  },
+
+  beta: {
+    signup: async (input, ctx) => {
+      const r = await call(() =>
+        api.POST("/beta/testers", {
+          body: input,
+          headers: headers(ctx),
+          ...requestInit(),
+        }),
+      );
+      return r.ok ? { ok: true, data: null } : r;
+    },
+    confirm: async (token, ctx) => {
+      const r = await call(() =>
+        api.POST("/beta/testers/confirm", {
+          body: { token },
+          headers: headers(ctx),
+          ...requestInit(),
+        }),
+      );
+      return r.ok ? { ok: true, data: null } : r;
+    },
+    unsubscribe: async (token, ctx) => {
+      const r = await call(() =>
+        api.POST("/beta/testers/unsubscribe", {
+          body: { token },
+          headers: headers(ctx),
+          ...requestInit(),
+        }),
+      );
+      return r.ok ? { ok: true, data: null } : r;
+    },
   },
 
   referral: {

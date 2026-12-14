@@ -38,6 +38,8 @@ Permission = Literal[
     "support.view",
     "support.reply",
     "support.templates_manage",
+    "beta.view",
+    "beta.manage",
     "campaigns.view",
     "campaigns.edit",
     "campaigns.schedule",
@@ -85,6 +87,8 @@ ROLE_PERMISSIONS: Final[dict[RoleName, frozenset[Permission]]] = {
             "support.view",
             "support.reply",
             "support.templates_manage",
+            "beta.view",
+            "beta.manage",
         }
     ),
     "finance": frozenset(

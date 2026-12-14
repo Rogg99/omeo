@@ -34,5 +34,7 @@ def subscription_state(user: Any) -> dict[str, Any]:
         "quotas": [q.as_dict() for q in quota_states(user=user)],
         "can_purchase_in_app": subscription is None or subscription.channel in subscriptions.STORE_CHANNELS,
         "can_manage": can_manage,
-        "web_checkout_allowed": country in settings_store.get("app.web_checkout_countries", []),
+        # Pays ouvert au paiement web ET agrégateur configuré dans l'admin
+        "web_checkout_allowed": country in settings_store.get("app.web_checkout_countries", [])
+        and subscriptions.payment_provider_code() is not None,
     }

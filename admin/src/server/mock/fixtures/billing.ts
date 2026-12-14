@@ -12,7 +12,7 @@ export const PLANS: Plan[] = [
     interval: "month",
     is_featured: false,
     store_product_ids: { google: "omeo_plus_monthly", apple: "app.omeo.plus.monthly" },
-    web_price_id: "price_plus_monthly",
+    web_product_ids: { chariow: "https://omeo.mychariow.shop/prd_plusmonthly" },
     active: true,
   },
   {
@@ -22,7 +22,7 @@ export const PLANS: Plan[] = [
     interval: "year",
     is_featured: true,
     store_product_ids: { google: "omeo_plus_annual", apple: "app.omeo.plus.annual" },
-    web_price_id: "price_plus_annual",
+    web_product_ids: { chariow: "" },
     active: true,
   },
 ];

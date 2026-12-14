@@ -32,7 +32,8 @@ class Plan(BaseModel):
     interval = models.CharField(max_length=5, choices=Interval.choices, default=Interval.NONE)
     is_featured = models.BooleanField(default=False)
     store_product_ids = models.JSONField(default=dict)
-    web_price_id = models.CharField(max_length=120, blank=True)
+    # Produit du forfait chez chaque agrégateur web : {"chariow": "prd_… ou lien de paiement", "stripe": "price_…"}
+    web_product_ids = models.JSONField(default=dict, blank=True)
     active = models.BooleanField(default=True)
 
     @property

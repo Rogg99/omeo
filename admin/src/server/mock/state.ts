@@ -1,8 +1,10 @@
 import type { AuditEntry } from "@/server/data/audit";
+import type { BetaTester } from "@/server/data/beta";
 import type { PaymentRow, Plan, PromoCode, QuotaRule, SubscriptionRow } from "@/server/data/billing";
 import type { Campaign } from "@/server/data/campaigns";
 import type { Revision } from "@/server/data/content";
 import type { FeedbackDetail } from "@/server/data/feedback";
+import type { Integration } from "@/server/data/integrations";
 import type { Settings } from "@/server/data/settings";
 import type { ReplyTemplate } from "@/server/data/support";
 import type { ApprovalRequest } from "@/server/data/types";
@@ -11,7 +13,7 @@ import type { UserDetail, UserHealth } from "@/server/data/users";
 import { PAYMENTS, PLANS, PROMO_CODES, QUOTAS, SUBSCRIPTIONS } from "./fixtures/billing";
 import { CONTENT, type ContentSeed } from "./fixtures/content";
 import { FEEDBACK } from "./fixtures/feedback";
-import { AUDIT, CAMPAIGNS, SETTINGS } from "./fixtures/misc";
+import { AUDIT, BETA_TESTERS, CAMPAIGNS, INTEGRATIONS, SETTINGS } from "./fixtures/misc";
 import { STAFF, type StaffFixture } from "./fixtures/staff";
 import { REPLY_TEMPLATES, TICKETS, type TicketSeed } from "./fixtures/support";
 import { HEALTH, USERS } from "./fixtures/users";
@@ -58,6 +60,8 @@ type Store = {
   templates: ReplyTemplate[];
   campaigns: Campaign[];
   settings: Settings;
+  integrations: Integration[];
+  betaTesters: BetaTester[];
   approvals: ApprovalRequest[];
   /** Auteur (id) de chaque demande : contrôle « jamais sa propre demande ». */
   approvalAuthors: Map<string, string>;
@@ -96,6 +100,8 @@ function seed(): Store {
     templates: structuredClone(REPLY_TEMPLATES),
     campaigns: structuredClone(CAMPAIGNS),
     settings: structuredClone(SETTINGS),
+    integrations: structuredClone(INTEGRATIONS),
+    betaTesters: structuredClone(BETA_TESTERS),
     approvals: [],
     approvalAuthors: new Map(),
     approvalActions: new Map(),

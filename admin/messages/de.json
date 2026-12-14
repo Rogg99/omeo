@@ -75,7 +75,9 @@
       "campaigns": "Notifications & campagnes",
       "settings": "Réglages",
       "team": "Équipe & rôles",
-      "audit": "Journal d'audit"
+      "audit": "Journal d'audit",
+      "beta": "Beta testers",
+      "providers": "Providers"
     },
     "approval": {
       "pending": "Wartet auf Freigabe durch eine andere Person.",
@@ -750,7 +752,10 @@
       "promo_plans_hint": "Aucune case cochée : valable pour toutes les offres.",
       "valid_from": "Valable à partir du",
       "valid_until": "Jusqu'au (facultatif)",
-      "max_redemptions": "Utilisations maximum (facultatif)"
+      "max_redemptions": "Utilisations maximum (facultatif)",
+      "web_chariow": "Chariow payment link",
+      "web_stripe": "Stripe price",
+      "web_chariow_hint": "Chariow product link (or its prd_… id). Empty: no web payment for this plan."
     },
     "support": {
       "title": "Support",
@@ -996,8 +1001,16 @@
         "billing__refund_approval_threshold_usd": "Remboursement à faire valider au-delà de (USD)",
         "four_eyes__content": "Contenus",
         "four_eyes__finance": "Finance",
-        "four_eyes__settings": "Réglages"
-      }
+        "four_eyes__settings": "Réglages",
+        "beta__enabled": "Sign-ups open",
+        "beta__latest_version": "Current beta version",
+        "beta__android_url": "Android test link (Google Play)",
+        "beta__ios_url": "TestFlight link (iPhone)",
+        "app__store_urls": "Store links (empty = “Coming soon”)",
+        "app__store_urls__google_play": "Google Play",
+        "app__store_urls__app_store": "App Store"
+      },
+      "section_beta": "Beta program"
     },
     "translations": {
       "title": "Traductions",
@@ -1005,6 +1018,59 @@
       "col_type": "Type de contenu",
       "missing": "{count, plural, one {# contenu} other {# contenus}} sur {total} sans cette langue",
       "legend": "Clique sur une case incomplète pour voir les contenus à traduire. Le français est la langue de référence."
+    },
+    "providers": {
+      "title": "Providers",
+      "subtitle": "Web payment and AI: nothing is hard-coded, everything is configured here.",
+      "kind_payment": "Web payment",
+      "kind_ai": "Artificial intelligence",
+      "hint_payment": "Only one aggregator collects payments at a time. Until it is fully configured, the website shows no payment button.",
+      "hint_ai": "Active providers are tried by increasing priority: if one fails, the next one takes over.",
+      "col_provider": "Provider",
+      "col_status": "Status",
+      "col_priority": "Priority",
+      "col_secrets": "Keys",
+      "enabled": "Active",
+      "disabled": "Inactive",
+      "incomplete": "Incomplete",
+      "edit": "Edit",
+      "edit_title": "Configure {name}",
+      "edit_hint": "Saved keys are never shown again: leave a field empty to keep it. Verified (2FA) and logged action.",
+      "submit": "Save",
+      "saved": "Provider saved",
+      "reason": "Reason",
+      "secret_keep": "Saved (…{last4}): empty = unchanged",
+      "f_secret_key": "API secret key",
+      "f_webhook_secret": "Webhook secret",
+      "f_api_key": "API key",
+      "f_base_url": "API URL",
+      "f_vision_model": "Vision model (photos)",
+      "f_text_model": "Text model",
+      "f_translation_model": "Translation model"
+    },
+    "beta": {
+      "title": "Beta testers",
+      "subtitle": "{count, plural, =0 {No testers} one {# tester} other {# testers}}",
+      "hint": "Approving a tester emails them the link to the latest version (Settings > Beta program). “Send latest version” notifies approved testers who have not received it yet.",
+      "filter": "Filter by status",
+      "release": "Send latest version",
+      "release_done": "Version sent to testers",
+      "col_email": "Email",
+      "col_platform": "Phone",
+      "col_status": "Status",
+      "col_version": "Last version received",
+      "col_created": "Signed up",
+      "actions": "Actions",
+      "approve": "Approve",
+      "reject": "Reject",
+      "approved": "Tester approved",
+      "rejected": "Sign-up rejected",
+      "empty": "No testers with this status.",
+      "status_pending": "Email to confirm",
+      "status_confirmed": "To review",
+      "status_approved": "Approved",
+      "status_rejected": "Rejected",
+      "status_unsubscribed": "Unsubscribed"
     }
   }
 }

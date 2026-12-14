@@ -3,12 +3,14 @@ import "server-only";
 import { approvalsApi } from "./approvals/api";
 import { auditApi } from "./audit/api";
 import { authApi } from "./auth/api";
+import { betaApi } from "./beta/api";
 import { billingApi } from "./billing/api";
 import { campaignsApi } from "./campaigns/api";
 import { contentApi } from "./content/api";
 import type { DataSource } from "./contract";
 import { dashboardApi } from "./dashboard/api";
 import { feedbackApi } from "./feedback/api";
+import { integrationsApi } from "./integrations/api";
 import { meApi } from "./me/api";
 import { settingsApi } from "./settings/api";
 import { supportApi } from "./support/api";
@@ -29,6 +31,8 @@ const source: DataSource = {
   support: supportApi,
   campaigns: campaignsApi,
   settings: settingsApi,
+  integrations: integrationsApi,
+  beta: betaApi,
   team: teamApi,
   approvals: approvalsApi,
   audit: auditApi,

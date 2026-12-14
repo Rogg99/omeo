@@ -21,7 +21,7 @@ def plan_out(plan: Plan) -> dict[str, Any]:
         "interval": plan.interval,
         "is_featured": plan.is_featured,
         "store_product_ids": plan.store_product_ids,
-        "web_price_id": plan.web_price_id or None,
+        "web_product_ids": plan.web_product_ids or {},
         "active": plan.active,
     }
 

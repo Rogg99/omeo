@@ -122,7 +122,8 @@
       "contact": "联系我们",
       "subscription": "我的订阅",
       "download": "下载",
-      "menu": "菜单"
+      "menu": "菜单",
+      "beta": "成为测试者"
     },
     "footer": {
       "tagline": "拍一拍，看明白，吃得更好。专为非洲菜、进而为全世界的菜设计的营养追踪。",
@@ -156,7 +157,8 @@
       "play_label": "在 Google Play 下载 Omeo",
       "apple_label": "在 App Store 下载 Omeo",
       "qr_label": "二维码：用手机扫描下载 Omeo",
-      "qr_hint": "扫码下载"
+      "qr_hint": "扫码下载",
+      "coming_soon": "即将推出"
     },
     "home": {
       "hero_lead": "拍下你的餐盘：Omeo 识别菜品、估算份量，并告诉你今天的进度。恩多莱、塞内加尔鱼饭、木薯粒饭……我们都认识。",
@@ -284,7 +286,8 @@
       "plan_plus": "Plus",
       "faq_title": "订阅相关问题",
       "unavailable": "价格暂时无法显示，请稍后再试。",
-      "plan_trial": "试用"
+      "plan_trial": "试用",
+      "checkout_coming_soon": "在线支付即将推出"
     },
     "faq": {
       "eyebrow": "帮助",
@@ -488,6 +491,37 @@
     "error": {
       "title": "出现了问题",
       "body": "页面无法显示，请稍后再试。"
+    },
+    "beta": {
+      "meta_title": "成为 Omeo 测试者",
+      "meta_description": "报名抢先体验 Omeo 最新测试版。",
+      "eyebrow": "测试计划",
+      "title": "抢先体验 Omeo",
+      "lead": "获取应用的最新测试版，帮助我们改进。",
+      "step1": "报名并确认你的邮箱。",
+      "step2": "团队审核你的报名。",
+      "step3": "你将通过邮件收到最新版本及之后每个新版本的链接。",
+      "form_title": "我的报名",
+      "email": "邮箱",
+      "name": "名字（可选）",
+      "platform": "我的手机",
+      "android": "Android",
+      "ios": "iPhone",
+      "consent": "我同意接收测试计划的邮件（一键退订）。",
+      "submit": "成为测试者",
+      "sending": "发送中…",
+      "sent_title": "请查看邮箱",
+      "sent_body": "如果可以报名，确认链接已发送至 {email}。",
+      "closed": "测试计划暂时不接受报名。",
+      "confirm_title": "确认报名",
+      "confirm_submit": "确认我的邮箱",
+      "confirm_done_title": "邮箱已确认",
+      "confirm_done_body": "团队将审核你的报名，之后你会通过邮件收到最新版本的链接。",
+      "unsubscribe_title": "退出测试计划",
+      "unsubscribe_submit": "退订",
+      "unsubscribe_done_title": "已退订",
+      "unsubscribe_done_body": "你将不再收到测试版。",
+      "token_invalid": "该链接无效或已过期。请在测试计划页面重新报名。"
     }
   }
 }

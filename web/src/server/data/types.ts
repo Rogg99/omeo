@@ -18,6 +18,8 @@ export type Money = Schemas["Money"];
 export type Tokens = Schemas["Tokens"];
 export type AuthResult = Schemas["AuthResult"];
 export type PlanCatalog = Schemas["PlanCatalog"];
+export type AppConfig = Schemas["AppConfig"];
+export type BetaSignupInput = Schemas["BetaSignupInput"];
 export type CatalogPlan = PlanCatalog["plans"][number];
 export type ComparisonRow = PlanCatalog["comparison"][number];
 export type LegalKind = Schemas["LegalKind"];
@@ -58,6 +60,15 @@ export interface ContentRepository {
   faq(locale: Locale): Promise<Result<FaqCategory[]>>;
   /** Dernière version publiée d'un document légal. Mise en cache, tag `legal`. */
   legal(locale: Locale, kind: LegalKind): Promise<Result<LegalDocument>>;
+  /** Configuration publique (liens des stores, programme bêta). Mise en cache, tag `config`. */
+  config(locale: Locale): Promise<Result<AppConfig>>;
+}
+
+export interface BetaRepository {
+  /** Répond pareil que l'adresse soit connue ou non (pas d'énumération). */
+  signup(input: BetaSignupInput, ctx: RequestContext): Promise<Result<null>>;
+  confirm(token: string, ctx: RequestContext): Promise<Result<null>>;
+  unsubscribe(token: string, ctx: RequestContext): Promise<Result<null>>;
 }
 
 export interface ReferralRepository {
@@ -128,6 +139,7 @@ export interface DataSource {
   referral: ReferralRepository;
   support: SupportRepository;
   accountDeletion: AccountDeletionRepository;
+  beta: BetaRepository;
   auth: AuthRepository;
   billing: BillingRepository;
   /** Absent avec l'API réelle. */

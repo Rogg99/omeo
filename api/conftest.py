@@ -17,6 +17,7 @@ from rest_framework.test import APIClient
 from apps.accounts import mfa, services
 from apps.accounts.models import Role, StaffRole, User
 from apps.accounts.tokens import open_session
+from apps.core import integrations
 from apps.core.audit import RequestMeta
 from config.celery import app as celery_app
 
@@ -156,3 +157,19 @@ def superadmin(make_staff: Callable[..., tuple[User, str]]) -> tuple[User, str]:
 
 def totp_now(secret: str) -> str:
     return pyotp.TOTP(secret).now()
+
+
+def configure_provider(kind: str, code: str, *, enabled: bool = True, **values: str) -> None:
+    """Configure un fournisseur comme le ferait l'admin (secrets chiffrés en base, aucun réglage d'environnement)."""
+    spec = integrations.spec_for(kind, code)
+    if spec is None:
+        raise ValueError(f"unknown provider {kind}:{code}")
+    integrations.update(
+        spec=spec,
+        enabled=enabled,
+        priority=None,
+        config={k: v for k, v in values.items() if k in spec.config},
+        secrets={k: v for k, v in values.items() if k in spec.secrets},
+        updated_by=None,
+    )
+    integrations.invalidate()

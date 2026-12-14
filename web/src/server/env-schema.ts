@@ -35,8 +35,6 @@ const schema = z
           .filter(Boolean),
       )
       .pipe(z.array(z.url())),
-    // Agrégateur du paiement web, identique à celui de l'API : chariow exige le numéro du payeur.
-    PAYMENTS_PROVIDER: z.enum(["stripe", "chariow"]).default("stripe"),
     GOOGLE_CLIENT_ID: optional,
     GOOGLE_CLIENT_SECRET: optional,
     APPLE_SERVICE_ID: optional,
@@ -44,7 +42,6 @@ const schema = z
     APPLE_KEY_ID: optional,
     APPLE_PRIVATE_KEY: optional,
     ANDROID_PACKAGE: z.string().default("com.steps.app.omeo"),
-    IOS_APP_ID: z.string().regex(/^\d+$/).default("6740000000"),
     ANALYTICS_PROVIDER: z.enum(["none", "plausible", "umami"]).default("none"),
     ANALYTICS_SCRIPT_URL: optional.pipe(z.url().optional()),
     ANALYTICS_EVENT_URL: optional.pipe(z.url().optional()),
@@ -80,9 +77,6 @@ export const env: Env = load();
 
 export const siteOrigin = new URL(env.SITE_URL).origin;
 export const isSecureSite = siteOrigin.startsWith("https://");
-
-/** Chariow (mobile money) : le formulaire de paiement demande le numéro de téléphone. */
-export const phoneRequired = env.PAYMENTS_PROVIDER === "chariow";
 
 export const googleSignInEnabled = Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
 export const appleSignInEnabled = Boolean(

@@ -9,7 +9,7 @@ import { DEFAULT_LOCALE, isLocale, type Locale } from "@/i18n/routing";
 import type { FormState } from "@/lib/form-state";
 import source from "@/server/data/source";
 import type { Problem } from "@/server/data/types";
-import { phoneRequired, siteOrigin } from "@/server/env";
+import { siteOrigin } from "@/server/env";
 import { errorMessage, formValues, invalidState, problemState, rateLimited } from "@/server/forms";
 import { RATE_LIMITS } from "@/server/rate-limit";
 import { requestContext } from "@/server/request";
@@ -94,6 +94,9 @@ export async function startCheckout(_previous: FormState, formData: FormData): P
 
   const base = `${siteOrigin}/${locale}/subscription`;
   const { plan_code, promo_code, idempotency_key, phone_number, phone_country } = parsed.data;
+  // Le numéro n'est exigé que par l'agrégateur en service (Chariow), indiqué par l'API
+  const catalog = await source.content.plans(locale);
+  const phoneRequired = catalog.ok && catalog.data.web_checkout.phone_required;
   if (phoneRequired && (!phone_number || !phone_country)) {
     return { status: "error", message: (await getTranslations("web.subscription"))("phone_invalid"), fields: ["phone_number"] };
   }

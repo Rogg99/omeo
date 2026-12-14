@@ -19,6 +19,7 @@ const SECTIONS = [
   "referral",
   "challenges",
   "notifications",
+  "beta",
 ] as const;
 
 /**

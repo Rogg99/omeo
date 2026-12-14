@@ -52,6 +52,8 @@ tags:
   - { name: admin-support, description: "Admin : demandes au support" }
   - { name: admin-campaigns, description: "Admin : campagnes de notifications" }
   - { name: admin-settings, description: "Admin : réglages de l'application" }
+  - { name: beta, description: "Programme bêta : inscription des testeurs depuis le site" }
+  - { name: admin-beta, description: "Admin : testeurs bêta et envoi des versions" }
   - { name: admin-team, description: "Admin : équipe, rôles et journal d'audit" }
 paths:
   # ───────────────────────────── APP ─────────────────────────────
@@ -2334,6 +2336,63 @@ paths:
         "401": { $ref: "#/components/responses/Unauthorized" }
         "404": { $ref: "#/components/responses/NotFound" }
 
+  # ───────────────────────────── BÊTA ─────────────────────────────
+  /beta/testers:
+    post:
+      tags: [beta]
+      operationId: createBetaSignup
+      summary: Inscription d'un visiteur comme testeur (captcha) ; envoie l'email de confirmation
+      description: Réponse identique que l'adresse soit nouvelle ou déjà inscrite (aucune énumération).
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/BetaSignupInput" }
+      responses:
+        "202": { description: Demande enregistrée (email de confirmation envoyé si besoin) }
+        "400": { $ref: "#/components/responses/ValidationError" }
+        "409": { $ref: "#/components/responses/Conflict" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+  /beta/testers/confirm:
+    post:
+      tags: [beta]
+      operationId: confirmBetaSignup
+      summary: Confirme l'adresse du testeur (lien de l'email, valable 7 jours)
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/BetaToken" }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status]
+                properties:
+                  status: { $ref: "#/components/schemas/BetaStatus" }
+        "400": { $ref: "#/components/responses/ValidationError" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+  /beta/testers/unsubscribe:
+    post:
+      tags: [beta]
+      operationId: unsubscribeBeta
+      summary: Désinscription du programme bêta (lien des emails)
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/BetaToken" }
+      responses:
+        "204": { description: Désinscrit }
+        "400": { $ref: "#/components/responses/ValidationError" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+
   # ───────────────────────────── SUPPORT ─────────────────────────────
   /support/tickets:
     post:
@@ -3413,6 +3472,123 @@ paths:
         "400": { $ref: "#/components/responses/ValidationError" }
         "401": { $ref: "#/components/responses/Unauthorized" }
 
+  # ── Fournisseurs externes (paiement web, IA)
+  /admin/integrations:
+    get:
+      tags: [admin-settings]
+      operationId: adminListIntegrations
+      summary: Fournisseurs de paiement web (Chariow, Stripe) et d'IA (OpenRouter, RodiumAI), secrets masqués
+      x-permission: settings.view
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/Integration" } }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+  /admin/integrations/{kind}/{code}:
+    patch:
+      tags: [admin-settings]
+      operationId: adminUpdateIntegration
+      summary: Configure un fournisseur (clés, modèles, priorité, activation)
+      description: >
+        Un fournisseur ne peut être activé que complet. Activer un agrégateur de paiement désactive les autres.
+        Sans agrégateur actif, aucun paiement web n'est proposé (boutons masqués sur le site).
+      x-permission: settings.edit
+      x-step-up: true
+      parameters:
+        - { name: kind, in: path, required: true, schema: { type: string, enum: [payment, ai] } }
+        - { name: code, in: path, required: true, schema: { type: string, enum: [chariow, stripe, openrouter, rodiumai] } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/IntegrationUpdate" }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Integration" }
+        "400": { $ref: "#/components/responses/ValidationError" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  # ── Programme bêta
+  /admin/beta-testers:
+    get:
+      tags: [admin-beta]
+      operationId: adminListBetaTesters
+      summary: Testeurs bêta inscrits
+      x-permission: beta.view
+      parameters:
+        - { name: status, in: query, schema: { $ref: "#/components/schemas/BetaStatus" } }
+        - { name: platform, in: query, schema: { type: string, enum: [android, ios] } }
+        - { name: q, in: query, schema: { type: string, maxLength: 120 } }
+        - { $ref: "#/components/parameters/Page" }
+        - { $ref: "#/components/parameters/PageSize" }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/PageMeta"
+                  - type: object
+                    properties:
+                      results: { type: array, items: { $ref: "#/components/schemas/BetaTester" } }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+  /admin/beta-testers/{id}/decision:
+    post:
+      tags: [admin-beta]
+      operationId: adminDecideBetaTester
+      summary: Valide (email avec le lien de la dernière version) ou refuse un testeur confirmé
+      x-permission: beta.manage
+      parameters: [{ name: id, in: path, required: true, schema: { type: string, format: uuid } }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [decision]
+              properties:
+                decision: { type: string, enum: [approve, reject] }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/BetaTester" }
+        "400": { $ref: "#/components/responses/ValidationError" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+  /admin/beta/release:
+    post:
+      tags: [admin-beta]
+      operationId: adminSendBetaRelease
+      summary: Envoie la version bêta courante (réglages beta.*) aux testeurs validés qui ne l'ont pas reçue
+      x-permission: beta.manage
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [sent]
+                properties:
+                  sent: { type: integer }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "409": { $ref: "#/components/responses/Conflict" }
+
   # ── Équipe et audit
   /admin/team:
     get:
@@ -3643,7 +3819,7 @@ components:
       description: Introuvable (ou appartient à un autre utilisateur)
       content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
     Conflict:
-      description: Conflit d'état (`conflict`, `already_enrolled`, `idempotency_conflict`)
+      description: Conflit d'état (`conflict`, `already_enrolled`, `idempotency_conflict`, `web_checkout_unavailable`, `beta_closed`, `beta_not_confirmed`, `beta_link_missing`, `beta_version_missing`)
       content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
     QuotaExceeded:
       description: Quota épuisé (`quota_exceeded`, `meta.resets_at`, `meta.upgrade`)
@@ -3778,7 +3954,11 @@ components:
         quotas_display: { type: object, additionalProperties: true }
         legal_versions: { type: object, additionalProperties: { type: integer } }
         support_email: { type: string, format: email }
-        store_urls: { type: object, properties: { google_play: { type: string }, app_store: { type: string } } }
+        store_urls:
+          type: object
+          description: "Liens publiés uniquement ; store absent = « Bientôt disponible » (bouton masqué)"
+          properties: { google_play: { type: string }, app_store: { type: string } }
+        beta_signup_open: { type: boolean, description: "Formulaire « Devenir testeur » ouvert" }
     City:
       type: object
       required: [id, name, country]
@@ -4810,13 +4990,13 @@ components:
     # ───────── Abonnement / parrainage
     PlanCatalog:
       type: object
-      required: [plans, comparison]
+      required: [plans, comparison, web_checkout]
       properties:
         plans:
           type: array
           items:
             type: object
-            required: [code, name, price, interval, featured]
+            required: [code, name, price, interval, featured, web_checkout_available]
             properties:
               code: { type: string }
               name: { type: string }
@@ -4826,6 +5006,14 @@ components:
               interval: { type: string, enum: [month, year, none] }
               featured: { type: boolean }
               store_product_ids: { type: object, properties: { google: { type: string }, apple: { type: string } } }
+              web_checkout_available: { type: boolean, description: "Faux : aucun bouton de paiement web pour ce forfait" }
+        web_checkout:
+          type: object
+          required: [available, phone_required]
+          description: "Paiement web : disponible seulement si un agrégateur est entièrement configuré dans l'admin"
+          properties:
+            available: { type: boolean }
+            phone_required: { type: boolean, description: "Chariow : numéro de téléphone exigé au paiement" }
         comparison:
           type: array
           items:
@@ -4924,6 +5112,76 @@ components:
         image: { anyOf: [{ $ref: "#/components/schemas/Image" }, { type: "null" }] }
         created_at: { type: string, format: date-time }
         read: { type: boolean }
+    BetaStatus: { type: string, enum: [pending, confirmed, approved, rejected, unsubscribed] }
+    BetaSignupInput:
+      type: object
+      required: [email, platform, consent]
+      properties:
+        email: { type: string, format: email, maxLength: 254 }
+        name: { type: string, maxLength: 80 }
+        platform: { type: string, enum: [android, ios] }
+        country: { type: string, pattern: "^[A-Za-z]{2}$" }
+        consent: { type: boolean, const: true, description: "Accepte de recevoir les emails du programme bêta" }
+        captcha: { type: string, maxLength: 2048 }
+    BetaToken:
+      type: object
+      required: [token]
+      properties:
+        token: { type: string, minLength: 1, maxLength: 500 }
+    BetaTester:
+      type: object
+      required: [id, email, platform, status, created_at]
+      properties:
+        id: { type: string, format: uuid }
+        email: { type: string, format: email }
+        name: { type: string }
+        platform: { type: string, enum: [android, ios] }
+        locale: { type: string }
+        country: { type: [string, "null"] }
+        status: { $ref: "#/components/schemas/BetaStatus" }
+        created_at: { type: string, format: date-time }
+        confirmed_at: { type: [string, "null"], format: date-time }
+        decided_at: { type: [string, "null"], format: date-time }
+        last_version_sent: { type: [string, "null"] }
+        last_sent_at: { type: [string, "null"], format: date-time }
+    Integration:
+      type: object
+      required: [kind, code, label, enabled, priority, configured, config, secrets, required]
+      properties:
+        kind: { type: string, enum: [payment, ai] }
+        code: { type: string, enum: [chariow, stripe, openrouter, rodiumai] }
+        label: { type: string }
+        enabled: { type: boolean }
+        priority: { type: integer, description: "Le plus petit est essayé en premier (IA)" }
+        configured: { type: boolean, description: "Toutes les valeurs obligatoires sont renseignées" }
+        config: { type: object, additionalProperties: { type: [string, "null"] }, description: "base_url, vision_model, text_model, translation_model (IA)" }
+        secrets:
+          type: object
+          description: "Jamais renvoyés en clair"
+          additionalProperties:
+            type: object
+            required: [set]
+            properties:
+              set: { type: boolean }
+              last4: { type: [string, "null"] }
+        required:
+          type: object
+          properties:
+            config: { type: array, items: { type: string } }
+            secrets: { type: array, items: { type: string } }
+        updated_at: { type: [string, "null"], format: date-time }
+    IntegrationUpdate:
+      type: object
+      required: [reason]
+      properties:
+        enabled: { type: boolean }
+        priority: { type: integer, minimum: 1, maximum: 1000 }
+        config: { type: object, additionalProperties: { type: [string, "null"], maxLength: 500 } }
+        secrets:
+          type: object
+          description: "Clé absente = inchangée ; vide ou null = supprimée (secret_key, webhook_secret, api_key)"
+          additionalProperties: { type: [string, "null"], maxLength: 4000 }
+        reason: { type: string, minLength: 3, maxLength: 500 }
     TicketInput:
       type: object
       required: [category, subject, message]
@@ -5330,7 +5588,10 @@ components:
         interval: { type: string, enum: [month, year, none] }
         is_featured: { type: boolean }
         store_product_ids: { type: object, properties: { google: { type: string }, apple: { type: string } } }
-        web_price_id: { type: [string, "null"] }
+        web_product_ids:
+          type: object
+          description: "Produit du forfait chez chaque agrégateur web. chariow : lien de paiement du produit ou identifiant prd_… ; stripe : price_…"
+          properties: { chariow: { type: string }, stripe: { type: string } }
         active: { type: boolean }
     QuotaRule:
       type: object
@@ -5468,6 +5729,14 @@ components:
             active_locales: { type: array, items: { $ref: "#/components/schemas/Locale" } }
             features: { type: object, additionalProperties: { type: boolean } }
             web_checkout_countries: { type: array, items: { type: string } }
+            store_urls: { type: object, properties: { google_play: { type: string }, app_store: { type: string } } }
+        beta:
+          type: object
+          properties:
+            enabled: { type: boolean }
+            latest_version: { type: string }
+            android_url: { type: string, description: "Lien de test Google Play ou APK" }
+            ios_url: { type: string, description: "Lien public TestFlight" }
         trial:
           type: object
           properties:

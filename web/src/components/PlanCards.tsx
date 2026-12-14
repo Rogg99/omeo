@@ -37,7 +37,9 @@ export async function PlanCards({ plans, comparison }: { plans: CatalogPlan[]; c
             </p>
             <p className="muted small mt8">
               {plan.monthly_equivalent
-                ? t("monthly_equivalent", { amount: plan.monthly_equivalent.formatted ?? "" })
+                ? t("monthly_equivalent", {
+                    amount: plan.monthly_equivalent.formatted ?? "",
+                  })
                 : isFree
                   ? t("free_lead")
                   : t("monthly_lead")}
@@ -63,10 +65,13 @@ export async function PlanCards({ plans, comparison }: { plans: CatalogPlan[]; c
               <Link className="btn ghost" href="/#download">
                 {t("download_cta")}
               </Link>
-            ) : (
+            ) : plan.web_checkout_available ? (
               <Link className={`btn ${plan.featured ? "light" : "green"}`} href={{ pathname: "/subscription", query: { plan: plan.code } }}>
                 {t("subscribe_cta")}
               </Link>
+            ) : (
+              // Paiement web pas encore configuré dans l'admin : aucun bouton de paiement
+              <p className="small muted">{t("checkout_coming_soon")}</p>
             )}
           </article>
         );

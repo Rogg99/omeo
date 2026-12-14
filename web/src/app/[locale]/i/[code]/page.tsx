@@ -5,7 +5,7 @@ import { getTranslations } from "next-intl/server";
 import { Icon } from "@/components/icons/Icon";
 import type { IconName } from "@/components/icons/paths";
 import { QrCode } from "@/components/QrCode";
-import { StoreButtons } from "@/components/StoreButtons";
+import { StoreButtons, storeUrls } from "@/components/StoreButtons";
 import { metadataLocale, pageLocale } from "@/i18n/page";
 import { rich } from "@/i18n/rich";
 import { pageMetadata } from "@/lib/seo";
@@ -48,7 +48,8 @@ export default async function InvitePage({ params }: PageProps<"/[locale]/i/[cod
   const code = check ? invite?.code : undefined;
   const days = check?.trial_days ?? 3;
   // Téléphone reconnu : le bon store en premier (le code suit le lien Google Play).
-  const primaryStore = platform === "android" ? playStoreUrl(code) : platform === "ios" ? appStoreUrl() : undefined;
+  const urls = await storeUrls(locale);
+  const primaryStore = platform === "android" ? playStoreUrl(urls, code) : platform === "ios" ? appStoreUrl(urls) : undefined;
 
   const reasons: [IconName, "why1" | "why2" | "why3"][] = [
     ["camera", "why1"],
@@ -66,7 +67,12 @@ export default async function InvitePage({ params }: PageProps<"/[locale]/i/[cod
           <>
             <h1 className="h2 mt24">
               {check.referrer_first_name
-                ? t.rich("title_rich", { ...rich, accent: (c) => <span className="serif accent-on-brand">{c}</span>, firstName: check.referrer_first_name, days })
+                ? t.rich("title_rich", {
+                    ...rich,
+                    accent: (c) => <span className="serif accent-on-brand">{c}</span>,
+                    firstName: check.referrer_first_name,
+                    days,
+                  })
                 : tw("meta.invite_title_generic")}
             </h1>
             <p className="lead mt16" style={{ color: "var(--sage-100)" }}>
@@ -86,7 +92,13 @@ export default async function InvitePage({ params }: PageProps<"/[locale]/i/[cod
           <div className="card mt32" style={{ color: "var(--text)", padding: "var(--space-5)" }}>
             <p className="small muted">{t("code_label")}</p>
             <div className="row wrapf mt8" style={{ justifyContent: "space-between" }}>
-              <b style={{ font: "var(--weight-semibold) var(--text-2xl) var(--font-display)", letterSpacing: "0.08em" }} translate="no">
+              <b
+                style={{
+                  font: "var(--weight-semibold) var(--text-2xl) var(--font-display)",
+                  letterSpacing: "0.08em",
+                }}
+                translate="no"
+              >
                 {code}
               </b>
               <CopyCode code={code} copyLabel={t("copy")} copiedLabel={t("copied")} />

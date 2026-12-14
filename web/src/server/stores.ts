@@ -1,5 +1,3 @@
-import { env } from "@/server/env-schema";
-
 /** Plateforme déduite du User-Agent, pour renvoyer vers le bon store. */
 export type Platform = "android" | "ios" | "other";
 
@@ -18,24 +16,27 @@ export function normalizeInviteCode(code: string | null | undefined): string | u
   return value && INVITE_CODE.test(value) ? value : undefined;
 }
 
+/** Liens publiés des stores (réglage `app.store_urls` de l'admin, via /app/config). Absent = pas encore publié. */
+export type StoreUrls = { google_play?: string; app_store?: string };
+
 /**
  * Lien Google Play. Le code d'invitation passe par le paramètre `referrer` (Play Install Referrer) :
  * l'app le lit au premier lancement et le remplit automatiquement.
  */
-export function playStoreUrl(inviteCode?: string): string {
-  const url = new URL("https://play.google.com/store/apps/details");
-  url.searchParams.set("id", env.ANDROID_PACKAGE);
+export function playStoreUrl(urls: StoreUrls, inviteCode?: string): string | undefined {
+  if (!urls.google_play) return undefined;
+  const url = new URL(urls.google_play);
   if (inviteCode) url.searchParams.set("referrer", `utm_source=invite&utm_medium=web&invite_code=${inviteCode}`);
   return url.toString();
 }
 
 /** Lien App Store (aucun paramètre ne survit à l'installation : le code est copié par l'utilisateur). */
-export function appStoreUrl(): string {
-  return `https://apps.apple.com/app/id${env.IOS_APP_ID}`;
+export function appStoreUrl(urls: StoreUrls): string | undefined {
+  return urls.app_store || undefined;
 }
 
-export function storeUrlFor(platform: Platform, inviteCode?: string): string | undefined {
-  if (platform === "android") return playStoreUrl(inviteCode);
-  if (platform === "ios") return appStoreUrl();
+export function storeUrlFor(platform: Platform, urls: StoreUrls, inviteCode?: string): string | undefined {
+  if (platform === "android") return playStoreUrl(urls, inviteCode);
+  if (platform === "ios") return appStoreUrl(urls);
   return undefined;
 }

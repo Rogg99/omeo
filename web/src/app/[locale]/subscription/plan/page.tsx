@@ -8,7 +8,6 @@ import { Link } from "@/i18n/navigation";
 import { pageLocale } from "@/i18n/page";
 import { rich } from "@/i18n/rich";
 import source from "@/server/data/source";
-import { phoneRequired } from "@/server/env";
 import { errorMessage } from "@/server/forms";
 import { sessionEmail } from "@/server/session";
 import { ensureStep, loadSubscription } from "@/server/subscription";
@@ -47,7 +46,9 @@ export default async function PlanPage({ params, searchParams }: PageProps<"/[lo
   const { state } = page;
   ensureStep(locale, state, "plan");
 
-  const plans = catalog.ok ? catalog.data.plans.filter((p) => PAID.includes(p.code)) : [];
+  // Seuls les forfaits payables sur le site (agrégateur configuré dans l'admin et produit renseigné)
+  const plans = catalog.ok ? catalog.data.plans.filter((p) => PAID.includes(p.code) && p.web_checkout_available) : [];
+  const phoneRequired = catalog.ok && catalog.data.web_checkout.phone_required;
   const options: PlanOption[] = plans.map((p) => ({
     code: p.code as PlanOption["code"],
     title: p.interval === "year" ? t("annual") : t("monthly"),

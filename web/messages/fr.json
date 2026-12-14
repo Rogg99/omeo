@@ -122,7 +122,8 @@
       "contact": "Contact",
       "subscription": "Mon abonnement",
       "download": "Télécharger",
-      "menu": "Menu"
+      "menu": "Menu",
+      "beta": "Devenir testeur"
     },
     "footer": {
       "tagline": "Scanne. Comprends. Mange mieux. Le suivi nutritionnel pensé pour les plats d'Afrique, puis du monde.",
@@ -156,7 +157,8 @@
       "play_label": "Télécharger Omeo sur Google Play",
       "apple_label": "Télécharger Omeo dans l'App Store",
       "qr_label": "QR code : scanne-le avec ton téléphone pour télécharger Omeo",
-      "qr_hint": "Scanne pour télécharger"
+      "qr_hint": "Scanne pour télécharger",
+      "coming_soon": "Bientôt disponible"
     },
     "home": {
       "hero_lead": "Photographie ton assiette : Omeo reconnaît le plat, estime les portions et te dit où tu en es. Ndolé, thiéboudienne, attiéké… on les connaît.",
@@ -284,7 +286,8 @@
       "plan_plus": "Plus",
       "faq_title": "Questions sur l'abonnement",
       "unavailable": "Les tarifs sont momentanément indisponibles. Réessaie dans quelques instants.",
-      "plan_trial": "Essai"
+      "plan_trial": "Essai",
+      "checkout_coming_soon": "Paiement en ligne bientôt disponible"
     },
     "faq": {
       "eyebrow": "Aide",
@@ -488,6 +491,37 @@
     "error": {
       "title": "Un problème est survenu",
       "body": "La page n'a pas pu s'afficher. Réessaie dans quelques instants."
+    },
+    "beta": {
+      "meta_title": "Devenir testeur d'Omeo",
+      "meta_description": "Inscris-toi pour tester en avant-première la dernière version bêta d'Omeo.",
+      "eyebrow": "Programme bêta",
+      "title": "Teste Omeo avant tout le monde",
+      "lead": "Reçois la dernière version bêta de l'application et aide-nous à l'améliorer.",
+      "step1": "Inscris-toi et confirme ton adresse email.",
+      "step2": "L'équipe valide ton inscription.",
+      "step3": "Tu reçois par email le lien de la dernière version, puis de chaque nouvelle version.",
+      "form_title": "Mon inscription",
+      "email": "Email",
+      "name": "Prénom (facultatif)",
+      "platform": "Mon téléphone",
+      "android": "Android",
+      "ios": "iPhone",
+      "consent": "J'accepte de recevoir les emails du programme bêta (désinscription en un clic).",
+      "submit": "Devenir testeur",
+      "sending": "Envoi…",
+      "sent_title": "Vérifie ta boîte mail",
+      "sent_body": "Si l'inscription est possible, un lien de confirmation vient d'être envoyé à {email}.",
+      "closed": "Les inscriptions au programme bêta sont fermées pour le moment.",
+      "confirm_title": "Confirmer mon inscription",
+      "confirm_submit": "Confirmer mon adresse",
+      "confirm_done_title": "Adresse confirmée",
+      "confirm_done_body": "L'équipe va valider ton inscription : tu recevras ensuite le lien de la dernière version par email.",
+      "unsubscribe_title": "Quitter le programme bêta",
+      "unsubscribe_submit": "Me désinscrire",
+      "unsubscribe_done_title": "Désinscription faite",
+      "unsubscribe_done_body": "Tu ne recevras plus les versions bêta.",
+      "token_invalid": "Ce lien est invalide ou a expiré. Inscris-toi à nouveau depuis la page du programme bêta."
     }
   }
 }

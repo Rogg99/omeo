@@ -6,11 +6,11 @@
 
 يتولى نشر تطبيق الهاتف المحمول Omeo والموقع my-omeo.app:
 
-**[RAISON SOCIALE]**، [FORME JURIDIQUE] برأسمال قدره [MONTANT]
-المقر الرئيسي: [ADRESSE]
+**STEPS Technologies**، [FORME JURIDIQUE] برأسمال قدره [MONTANT]
+المقر الرئيسي: Biyem-Assi, ياوندي, الكاميرون
 القيد: [RCCM / RCS]، رقم [NUMÉRO]
 المعرّف الضريبي: [NINEA / NCC / NIF] · رقم ضريبة القيمة المضافة، عند الاقتضاء: [NUMÉRO DE TVA]
-البريد الإلكتروني: support@my-omeo.app · الهاتف: [TÉLÉPHONE]
+البريد الإلكتروني: support@my-omeo.app · الهاتف: +237 691 75 38 86
 
 مدير(ة) النشر: [NOM]، بصفته/بصفتها [FONCTION].
 

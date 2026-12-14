@@ -13,7 +13,7 @@
 
 ## 1. Editor del Servicio
 
-La aplicación móvil Omeo y el sitio my-omeo.app (conjuntamente, el «**Servicio**») son editados por [RAISON SOCIALE], [FORME JURIDIQUE] con un capital de [MONTANT], inscrita en el [RCCM / RCS] con el número [NUMÉRO], con domicilio social en [ADRESSE] («**Omeo**», «**nosotros**»).
+La aplicación móvil Omeo y el sitio my-omeo.app (conjuntamente, el «**Servicio**») son editados por STEPS Technologies, [FORME JURIDIQUE] con un capital de [MONTANT], inscrita en el [RCCM / RCS] con el número [NUMÉRO], con domicilio social en Biyem-Assi, Yaundé, Camerún («**Omeo**», «**nosotros**»).
 Contacto: support@my-omeo.app. Las demás menciones obligatorias figuran en el [aviso legal](legal_notice).
 
 ## 2. Definiciones
@@ -177,11 +177,11 @@ Las Condiciones se aplican durante todo el tiempo de uso del Servicio. Puede eli
 
 ## 20. Ley aplicable, reclamaciones y litigios
 
-20.1. Las Condiciones se rigen por el derecho [PAYS DU SIÈGE]. Si usted actúa en calidad de consumidor, esta elección no le priva de la protección de las disposiciones imperativas de la ley de su país de residencia habitual (en particular, el artículo 6 del Reglamento (CE) n.º 593/2008 «Roma I» para los residentes en la Unión Europea).
+20.1. Las Condiciones se rigen por el derecho camerunés. Si usted actúa en calidad de consumidor, esta elección no le priva de la protección de las disposiciones imperativas de la ley de su país de residencia habitual (en particular, el artículo 6 del Reglamento (CE) n.º 593/2008 «Roma I» para los residentes en la Unión Europea).
 
 20.2. Cualquier reclamación puede dirigirse al soporte (cláusula 22). Acusamos recibo en un plazo de 7 días y respondemos sobre el fondo en un plazo de 30 días.
 
-20.3. A falta de solución amistosa, si reside en la Unión Europea, puede recurrir gratuitamente al siguiente mediador de consumo: [MÉDIATEUR DE LA CONSOMMATION, COORDONNÉES]. También puede acudir a los órganos jurisdiccionales competentes, que son, para un consumidor, los de su lugar de residencia cuando la ley así lo prevea; en su defecto, los órganos jurisdiccionales de [VILLE DU SIÈGE].
+20.3. A falta de solución amistosa, si reside en la Unión Europea, puede recurrir gratuitamente al siguiente mediador de consumo: [MÉDIATEUR DE LA CONSOMMATION, COORDONNÉES]. También puede acudir a los órganos jurisdiccionales competentes, que son, para un consumidor, los de su lugar de residencia cuando la ley así lo prevea; en su defecto, los órganos jurisdiccionales de Yaundé.
 
 ## 21. Idioma
 
@@ -190,4 +190,4 @@ Las Condiciones se ofrecen en francés, inglés, español, portugués, árabe, c
 ## 22. Contacto
 
 Soporte: desde la aplicación (**Perfil › Ayuda y contacto**), en my-omeo.app/contact, o en support@my-omeo.app.
-Dirección postal: [RAISON SOCIALE], [ADRESSE].
+Dirección postal: STEPS Technologies, Biyem-Assi, Yaundé, Camerún.

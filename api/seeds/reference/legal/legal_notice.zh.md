@@ -6,11 +6,11 @@
 
 Omeo 移动应用程序和 my-omeo.app 网站由以下主体发布：
 
-**[RAISON SOCIALE]**，[FORME JURIDIQUE]，注册资本为 [MONTANT]
-注册地址：[ADRESSE]
+**STEPS Technologies**，[FORME JURIDIQUE]，注册资本为 [MONTANT]
+注册地址：Biyem-Assi, 雅温得, 喀麦隆
 注册登记：[RCCM / RCS]，注册号 [NUMÉRO]
 税务识别号：[NINEA / NCC / NIF] · 增值税号（如适用）：[NUMÉRO DE TVA]
-电子邮件：support@my-omeo.app · 电话：[TÉLÉPHONE]
+电子邮件：support@my-omeo.app · 电话：+237 691 75 38 86
 
 出版负责人：[NOM]，职务为 [FONCTION]。
 

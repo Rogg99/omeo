@@ -13,7 +13,7 @@
 
 ## 1. Publisher of the Service
 
-The Omeo mobile application and the my-omeo.app website (together, the "**Service**") are published by [RAISON SOCIALE], a [FORME JURIDIQUE] with a share capital of [MONTANT], registered with the [RCCM / RCS] under number [NUMÉRO], whose registered office is located at [ADRESSE] ("**Omeo**", "**we**").
+The Omeo mobile application and the my-omeo.app website (together, the "**Service**") are published by STEPS Technologies, a [FORME JURIDIQUE] with a share capital of [MONTANT], registered with the [RCCM / RCS] under number [NUMÉRO], whose registered office is located at Biyem-Assi, Yaoundé, Cameroon ("**Omeo**", "**we**").
 Contact: support@my-omeo.app. The other mandatory information appears in the [legal notice](legal_notice).
 
 ## 2. Definitions
@@ -177,11 +177,11 @@ The Terms apply for the entire duration of your use of the Service. You can dele
 
 ## 20. Governing law, complaints and disputes
 
-20.1. The Terms are governed by the law of [PAYS DU SIÈGE]. If you act as a consumer, this choice does not deprive you of the protection afforded by the mandatory provisions of the law of your country of habitual residence (in particular Article 6 of Regulation (EC) No 593/2008 "Rome I" for residents of the European Union).
+20.1. The Terms are governed by the law of Cameroon. If you act as a consumer, this choice does not deprive you of the protection afforded by the mandatory provisions of the law of your country of habitual residence (in particular Article 6 of Regulation (EC) No 593/2008 "Rome I" for residents of the European Union).
 
 20.2. Any complaint may be addressed to support (Article 22). We acknowledge receipt within 7 days and provide a substantive response within 30 days.
 
-20.3. Failing an amicable solution, if you reside in the European Union, you may refer the matter free of charge to the following consumer mediator: [MÉDIATEUR DE LA CONSOMMATION, COORDONNÉES]. You may also bring the matter before the competent courts, which, for a consumer, are those of their place of residence where the law so provides; failing that, the courts of [VILLE DU SIÈGE].
+20.3. Failing an amicable solution, if you reside in the European Union, you may refer the matter free of charge to the following consumer mediator: [MÉDIATEUR DE LA CONSOMMATION, COORDONNÉES]. You may also bring the matter before the competent courts, which, for a consumer, are those of their place of residence where the law so provides; failing that, the courts of Yaoundé.
 
 ## 21. Language
 
@@ -190,4 +190,4 @@ The Terms are offered in French, English, Spanish, Portuguese, Arabic, Chinese, 
 ## 22. Contact
 
 Support: from the application (**Profile › Help and contact**), at my-omeo.app/contact, or at support@my-omeo.app.
-Postal address: [RAISON SOCIALE], [ADRESSE].
+Postal address: STEPS Technologies, Biyem-Assi, Yaoundé, Cameroon.

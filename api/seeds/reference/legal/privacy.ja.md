@@ -14,7 +14,7 @@
 
 ## 1. 管理者および連絡先
 
-管理者は、[RAISON SOCIALE]（[FORME JURIDIQUE]、[ADRESSE]）（以下「**Omeo**」または「**当社**」）です。
+管理者は、STEPS Technologies（[FORME JURIDIQUE]、Biyem-Assi, ヤウンデ, カメルーン）（以下「**Omeo**」または「**当社**」）です。
 
 - データ保護責任者（DPO）：[NOM OU SERVICE]、privacy@my-omeo.app
 - 欧州連合域内代理人（GDPR第27条）：[REPRÉSENTANT UE, ADRESSE]

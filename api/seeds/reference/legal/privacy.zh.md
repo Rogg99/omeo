@@ -14,7 +14,7 @@
 
 ## 1. 数据控制者及联系方式
 
-数据控制者为 [RAISON SOCIALE]，[FORME JURIDIQUE]，[ADRESSE]（“**Omeo**”、“**我们**”）。
+数据控制者为 STEPS Technologies，[FORME JURIDIQUE]，Biyem-Assi, 雅温得, 喀麦隆（“**Omeo**”、“**我们**”）。
 
 - 数据保护官（DPO）：[NOM OU SERVICE]，privacy@my-omeo.app。
 - 欧盟代表（GDPR 第 27 条）：[REPRÉSENTANT UE, ADRESSE]。

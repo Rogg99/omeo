@@ -14,7 +14,7 @@
 
 ## 1. المسؤول عن المعالجة وجهة التواصل
 
-المسؤول عن المعالجة هو [RAISON SOCIALE]، [FORME JURIDIQUE]، [ADRESSE] (« **Omeo** »، « **نحن** »).
+المسؤول عن المعالجة هو STEPS Technologies، [FORME JURIDIQUE]، Biyem-Assi, ياوندي, الكاميرون (« **Omeo** »، « **نحن** »).
 
 - مسؤول(ة) حماية البيانات (DPO): [NOM OU SERVICE]، privacy@my-omeo.app.
 - الممثل في الاتحاد الأوروبي (المادة 27 من اللائحة العامة لحماية البيانات): [REPRÉSENTANT UE, ADRESSE].

@@ -6,11 +6,11 @@
 
 Die mobile Anwendung Omeo und die Website my-omeo.app werden angeboten von:
 
-**[RAISON SOCIALE]**, [FORME JURIDIQUE] mit einem Kapital von [MONTANT]
-Sitz: [ADRESSE]
+**STEPS Technologies**, [FORME JURIDIQUE] mit einem Kapital von [MONTANT]
+Sitz: Biyem-Assi, Jaunde, Kamerun
 Registereintragung: [RCCM / RCS], Nummer [NUMÉRO]
 Steuernummer: [NINEA / NCC / NIF] · Umsatzsteuer-Identifikationsnummer, gegebenenfalls: [NUMÉRO DE TVA]
-E-Mail: support@my-omeo.app · Telefon: [TÉLÉPHONE]
+E-Mail: support@my-omeo.app · Telefon: +237 691 75 38 86
 
 Verantwortlich für den Inhalt (Direktor oder Direktorin der Veröffentlichung): [NOM], in der Funktion als [FONCTION].
 

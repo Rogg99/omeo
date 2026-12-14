@@ -13,7 +13,7 @@
 
 ## 1. 服务发布者
 
-Omeo 移动应用程序和 my-omeo.app 网站（统称“**服务**”）由 [RAISON SOCIALE] 发布，该公司为 [FORME JURIDIQUE]，注册资本为 [MONTANT]，在 [RCCM / RCS] 登记注册，注册号为 [NUMÉRO]，注册地址位于 [ADRESSE]（“**Omeo**”、“**我们**”）。
+Omeo 移动应用程序和 my-omeo.app 网站（统称“**服务**”）由 STEPS Technologies 发布，该公司为 [FORME JURIDIQUE]，注册资本为 [MONTANT]，在 [RCCM / RCS] 登记注册，注册号为 [NUMÉRO]，注册地址位于 Biyem-Assi, 雅温得, 喀麦隆（“**Omeo**”、“**我们**”）。
 联系方式：support@my-omeo.app。其他法定信息载于[法律声明](legal_notice)。
 
 ## 2. 定义
@@ -177,11 +177,11 @@ Omeo 移动应用程序和 my-omeo.app 网站（统称“**服务**”）由 [RA
 
 ## 20. 适用法律、投诉与争议
 
-20.1. 本条款受 [PAYS DU SIÈGE] 法律管辖。如您以消费者身份行事，该法律选择并不剥夺您惯常居住国法律强制性规定对您的保护（对于欧盟居民，尤其是第 593/2008 号（EC）条例“罗马 I”第 6 条）。
+20.1. 本条款受 喀麦隆 法律管辖。如您以消费者身份行事，该法律选择并不剥夺您惯常居住国法律强制性规定对您的保护（对于欧盟居民，尤其是第 593/2008 号（EC）条例“罗马 I”第 6 条）。
 
 20.2. 任何投诉均可提交至客服（第 22 条）。我们将在 7 天内确认收到，并在 30 天内作出实质性答复。
 
-20.3. 如未能友好解决，且您居住在欧盟，您可免费求助于以下消费者调解机构：[MÉDIATEUR DE LA CONSOMMATION, COORDONNÉES]。您亦可向有管辖权的法院提起诉讼；在法律有规定时，对消费者而言，有管辖权的法院为其居住地法院；否则为 [VILLE DU SIÈGE] 的法院。
+20.3. 如未能友好解决，且您居住在欧盟，您可免费求助于以下消费者调解机构：[MÉDIATEUR DE LA CONSOMMATION, COORDONNÉES]。您亦可向有管辖权的法院提起诉讼；在法律有规定时，对消费者而言，有管辖权的法院为其居住地法院；否则为 雅温得 的法院。
 
 ## 21. 语言
 
@@ -190,4 +190,4 @@ Omeo 移动应用程序和 my-omeo.app 网站（统称“**服务**”）由 [RA
 ## 22. 联系方式
 
 客服：通过应用程序（**个人资料 › 帮助与联系**）、my-omeo.app/contact 或 support@my-omeo.app 联系。
-邮寄地址：[RAISON SOCIALE]，[ADRESSE]。
+邮寄地址：STEPS Technologies，Biyem-Assi, 雅温得, 喀麦隆。

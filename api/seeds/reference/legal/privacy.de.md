@@ -14,7 +14,7 @@ Diese Erklärung gilt für die mobile Anwendung Omeo und die Website my-omeo.app
 
 ## 1. Verantwortlicher und Kontakt
 
-Verantwortlicher ist [RAISON SOCIALE], [FORME JURIDIQUE], [ADRESSE] („**Omeo**“, „**wir**“).
+Verantwortlicher ist STEPS Technologies, [FORME JURIDIQUE], Biyem-Assi, Jaunde, Kamerun („**Omeo**“, „**wir**“).
 
 - Datenschutzbeauftragte(r) (DSB): [NOM OU SERVICE], privacy@my-omeo.app.
 - Vertreter in der Europäischen Union (Artikel 27 DSGVO): [REPRÉSENTANT UE, ADRESSE].

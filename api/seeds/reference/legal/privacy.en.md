@@ -14,7 +14,7 @@ This policy applies to the Omeo mobile application and the my-omeo.app website (
 
 ## 1. Controller and contact
 
-The controller is [RAISON SOCIALE], [FORME JURIDIQUE], [ADRESSE] ("**Omeo**", "**we**").
+The controller is STEPS Technologies, [FORME JURIDIQUE], Biyem-Assi, Yaoundé, Cameroon ("**Omeo**", "**we**").
 
 - Data Protection Officer (DPO): [NOM OU SERVICE], privacy@my-omeo.app.
 - Representative in the European Union (Article 27 GDPR): [REPRÉSENTANT UE, ADRESSE].

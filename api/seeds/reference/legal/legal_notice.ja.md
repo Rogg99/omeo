@@ -6,11 +6,11 @@
 
 Omeoモバイルアプリケーションおよびウェブサイトmy-omeo.appは、以下の者が運営しています。
 
-**[RAISON SOCIALE]**、資本金[MONTANT]の[FORME JURIDIQUE]
-本店所在地：[ADRESSE]
+**STEPS Technologies**、資本金[MONTANT]の[FORME JURIDIQUE]
+本店所在地：Biyem-Assi, ヤウンデ, カメルーン
 登記：[RCCM / RCS]、登記番号[NUMÉRO]
 納税者番号：[NINEA / NCC / NIF] · 付加価値税（VAT）番号（該当する場合）：[NUMÉRO DE TVA]
-メールアドレス：support@my-omeo.app · 電話番号：[TÉLÉPHONE]
+メールアドレス：support@my-omeo.app · 電話番号：+237 691 75 38 86
 
 発行責任者：[NOM]（役職：[FONCTION]）
 

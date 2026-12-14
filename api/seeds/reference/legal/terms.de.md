@@ -13,7 +13,7 @@
 
 ## 1. Anbieter des Dienstes
 
-Die mobile Anwendung Omeo und die Website my-omeo.app (zusammen der „**Dienst**“) werden angeboten von [RAISON SOCIALE], [FORME JURIDIQUE] mit einem Kapital von [MONTANT], eingetragen im [RCCM / RCS] unter der Nummer [NUMÉRO], mit Sitz in [ADRESSE] („**Omeo**“, „**wir**“).
+Die mobile Anwendung Omeo und die Website my-omeo.app (zusammen der „**Dienst**“) werden angeboten von STEPS Technologies, [FORME JURIDIQUE] mit einem Kapital von [MONTANT], eingetragen im [RCCM / RCS] unter der Nummer [NUMÉRO], mit Sitz in Biyem-Assi, Jaunde, Kamerun („**Omeo**“, „**wir**“).
 Kontakt: support@my-omeo.app. Die übrigen Pflichtangaben finden Sie im [Impressum](legal_notice).
 
 ## 2. Begriffsbestimmungen
@@ -177,11 +177,11 @@ Die Bedingungen gelten während der gesamten Dauer der Nutzung des Dienstes. Sie
 
 ## 20. Anwendbares Recht, Beschwerden und Streitigkeiten
 
-20.1. Die Bedingungen unterliegen dem Recht von [PAYS DU SIÈGE]. Handeln Sie als Verbraucher, entzieht Ihnen diese Rechtswahl nicht den Schutz der zwingenden Bestimmungen des Rechts des Landes Ihres gewöhnlichen Aufenthalts (insbesondere Artikel 6 der Verordnung (EG) Nr. 593/2008 (Rom I) für Personen mit Wohnsitz in der Europäischen Union).
+20.1. Die Bedingungen unterliegen dem Recht von Kamerun. Handeln Sie als Verbraucher, entzieht Ihnen diese Rechtswahl nicht den Schutz der zwingenden Bestimmungen des Rechts des Landes Ihres gewöhnlichen Aufenthalts (insbesondere Artikel 6 der Verordnung (EG) Nr. 593/2008 (Rom I) für Personen mit Wohnsitz in der Europäischen Union).
 
 20.2. Beschwerden können an den Support gerichtet werden (Artikel 22). Wir bestätigen den Eingang innerhalb von 7 Tagen und antworten in der Sache innerhalb von 30 Tagen.
 
-20.3. Kommt keine gütliche Lösung zustande und haben Sie Ihren Wohnsitz in der Europäischen Union, können Sie kostenlos die folgende Verbraucherschlichtungsstelle anrufen: [MÉDIATEUR DE LA CONSOMMATION, COORDONNÉES]. Sie können sich auch an die zuständigen Gerichte wenden; dies sind für Verbraucher, soweit gesetzlich vorgesehen, die Gerichte ihres Wohnorts, andernfalls die Gerichte von [VILLE DU SIÈGE].
+20.3. Kommt keine gütliche Lösung zustande und haben Sie Ihren Wohnsitz in der Europäischen Union, können Sie kostenlos die folgende Verbraucherschlichtungsstelle anrufen: [MÉDIATEUR DE LA CONSOMMATION, COORDONNÉES]. Sie können sich auch an die zuständigen Gerichte wenden; dies sind für Verbraucher, soweit gesetzlich vorgesehen, die Gerichte ihres Wohnorts, andernfalls die Gerichte von Jaunde.
 
 ## 21. Sprache
 
@@ -190,4 +190,4 @@ Die Bedingungen werden auf Französisch, Englisch, Spanisch, Portugiesisch, Arab
 ## 22. Kontakt
 
 Support: in der Anwendung (**Profil › Hilfe und Kontakt**), unter my-omeo.app/contact oder an support@my-omeo.app.
-Postanschrift: [RAISON SOCIALE], [ADRESSE].
+Postanschrift: STEPS Technologies, Biyem-Assi, Jaunde, Kamerun.

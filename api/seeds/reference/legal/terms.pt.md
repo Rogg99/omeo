@@ -13,7 +13,7 @@
 
 ## 1. Editor do Serviço
 
-A aplicação móvel Omeo e o sítio my-omeo.app (em conjunto, o «**Serviço**») são editados por [RAISON SOCIALE], [FORME JURIDIQUE] com o capital social de [MONTANT], matriculada no [RCCM / RCS] sob o número [NUMÉRO], com sede social em [ADRESSE] («**Omeo**», «**nós**»).
+A aplicação móvel Omeo e o sítio my-omeo.app (em conjunto, o «**Serviço**») são editados por STEPS Technologies, [FORME JURIDIQUE] com o capital social de [MONTANT], matriculada no [RCCM / RCS] sob o número [NUMÉRO], com sede social em Biyem-Assi, Iaundé, Camarões («**Omeo**», «**nós**»).
 Contacto: support@my-omeo.app. As restantes menções obrigatórias constam do [aviso legal](legal_notice).
 
 ## 2. Definições
@@ -177,11 +177,11 @@ Os Termos aplicam-se durante todo o período de utilização do Serviço. O Util
 
 ## 20. Lei aplicável, reclamações e litígios
 
-20.1. Os Termos regem-se pelo direito [PAYS DU SIÈGE]. Se o Utilizador agir na qualidade de consumidor, esta escolha não o priva da proteção das disposições imperativas da lei do seu país de residência habitual (nomeadamente o artigo 6.º do Regulamento (CE) n.º 593/2008 «Roma I» para os residentes na União Europeia).
+20.1. Os Termos regem-se pelo direito camaronês. Se o Utilizador agir na qualidade de consumidor, esta escolha não o priva da proteção das disposições imperativas da lei do seu país de residência habitual (nomeadamente o artigo 6.º do Regulamento (CE) n.º 593/2008 «Roma I» para os residentes na União Europeia).
 
 20.2. Qualquer reclamação pode ser dirigida ao apoio (cláusula 22). Acusamos a receção no prazo de 7 dias e respondemos quanto ao mérito no prazo de 30 dias.
 
-20.3. Na falta de solução amigável, se residir na União Europeia, o Utilizador pode recorrer gratuitamente à seguinte entidade de resolução alternativa de litígios de consumo: [MÉDIATEUR DE LA CONSOMMATION, COORDONNÉES]. O Utilizador pode igualmente recorrer aos tribunais competentes, que são, para um consumidor, os do seu local de residência quando a lei o preveja; na sua falta, os tribunais de [VILLE DU SIÈGE].
+20.3. Na falta de solução amigável, se residir na União Europeia, o Utilizador pode recorrer gratuitamente à seguinte entidade de resolução alternativa de litígios de consumo: [MÉDIATEUR DE LA CONSOMMATION, COORDONNÉES]. O Utilizador pode igualmente recorrer aos tribunais competentes, que são, para um consumidor, os do seu local de residência quando a lei o preveja; na sua falta, os tribunais de Iaundé.
 
 ## 21. Língua
 
@@ -190,4 +190,4 @@ Os Termos são disponibilizados em francês, inglês, espanhol, português, ára
 ## 22. Contacto
 
 Apoio: a partir da aplicação (**Perfil › Ajuda e contacto**), em my-omeo.app/contact, ou através de support@my-omeo.app.
-Endereço postal: [RAISON SOCIALE], [ADRESSE].
+Endereço postal: STEPS Technologies, Biyem-Assi, Iaundé, Camarões.

@@ -6,11 +6,11 @@
 
 La aplicación móvil Omeo y el sitio my-omeo.app son editados por:
 
-**[RAISON SOCIALE]**, [FORME JURIDIQUE] con un capital de [MONTANT]
-Domicilio social: [ADRESSE]
+**STEPS Technologies**, [FORME JURIDIQUE] con un capital de [MONTANT]
+Domicilio social: Biyem-Assi, Yaundé, Camerún
 Inscripción registral: [RCCM / RCS], número [NUMÉRO]
 Identificación fiscal: [NINEA / NCC / NIF] · Número de IVA, en su caso: [NUMÉRO DE TVA]
-Correo electrónico: support@my-omeo.app · Teléfono: [TÉLÉPHONE]
+Correo electrónico: support@my-omeo.app · Teléfono: +237 691 75 38 86
 
 Director o directora de la publicación: [NOM], en calidad de [FONCTION].
 

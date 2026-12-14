@@ -6,11 +6,11 @@
 
 The Omeo mobile application and the my-omeo.app website are published by:
 
-**[RAISON SOCIALE]**, [FORME JURIDIQUE] with a share capital of [MONTANT]
-Registered office: [ADRESSE]
+**STEPS Technologies**, [FORME JURIDIQUE] with a share capital of [MONTANT]
+Registered office: Biyem-Assi, Yaoundé, Cameroon
 Registration: [RCCM / RCS], number [NUMÉRO]
 Tax identification number: [NINEA / NCC / NIF] · VAT number, where applicable: [NUMÉRO DE TVA]
-Email: support@my-omeo.app · Telephone: [TÉLÉPHONE]
+Email: support@my-omeo.app · Telephone: +237 691 75 38 86
 
 Publication director: [NOM], in the capacity of [FONCTION].
 

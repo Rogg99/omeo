@@ -14,7 +14,7 @@ Esta política se aplica a la aplicación móvil Omeo y al sitio my-omeo.app (el
 
 ## 1. Responsable del tratamiento y contacto
 
-El responsable del tratamiento es [RAISON SOCIALE], [FORME JURIDIQUE], [ADRESSE] («**Omeo**», «**nosotros**»).
+El responsable del tratamiento es STEPS Technologies, [FORME JURIDIQUE], Biyem-Assi, Yaundé, Camerún («**Omeo**», «**nosotros**»).
 
 - Delegado o delegada de protección de datos (DPD): [NOM OU SERVICE], privacy@my-omeo.app.
 - Representante en la Unión Europea (artículo 27 del RGPD): [REPRÉSENTANT UE, ADRESSE].

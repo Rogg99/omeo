@@ -1,6 +1,7 @@
 name: API
 
 on:
+  workflow_call: {}  # rejoué tel quel par release.yml sur les tags vX.Y.Z-stable
   push:
     branches: [main]
     paths: ["api/**", "contracts/**", ".github/workflows/api.yml"]

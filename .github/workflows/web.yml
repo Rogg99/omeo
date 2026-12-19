@@ -1,6 +1,7 @@
 name: Site web
 
 on:
+  workflow_call: {}  # rejoué tel quel par release.yml sur les tags vX.Y.Z-stable
   push:
     branches: [main]
     paths: ["web/**", "shared/**", "contracts/**", ".github/workflows/web.yml"]

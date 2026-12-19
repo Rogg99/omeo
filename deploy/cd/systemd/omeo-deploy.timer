@@ -1,0 +1,10 @@
+[Unit]
+Description=Omeo : cherche un nouveau tag à déployer toutes les 2 minutes
+
+[Timer]
+OnBootSec=3min
+OnUnitActiveSec=2min
+Persistent=false
+
+[Install]
+WantedBy=timers.target

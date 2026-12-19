@@ -1,6 +1,7 @@
 name: Admin
 
 on:
+  workflow_call: {}  # rejoué tel quel par release.yml sur les tags vX.Y.Z-stable
   push:
     branches: [main]
     paths: ["admin/**", "shared/**", "contracts/**", ".github/workflows/admin.yml"]

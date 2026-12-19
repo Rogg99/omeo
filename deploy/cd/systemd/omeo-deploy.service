@@ -1,0 +1,12 @@
+[Unit]
+Description=Omeo : déploiement continu par tag vX.Y.Z-stable
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=deployci
+Group=deployci
+ExecStart=/srv/omeo/bin/probe.sh
+TimeoutStartSec=45min
+Nice=10

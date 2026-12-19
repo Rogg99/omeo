@@ -52,6 +52,7 @@ LOCAL_APPS = [
     "apps.notifications",  # push, centre de notifications, campagnes
     "apps.support",  # tickets de support
     "apps.beta",  # programme bêta : inscriptions des testeurs, validation, envoi de la version
+    "apps.alerts",  # bot Telegram d'administration : alertes de modération, de sécurité, rapport financier
 ]
 INSTALLED_APPS = DJANGO_APPS + THIRD_PARTY_APPS + LOCAL_APPS
 
@@ -322,10 +323,16 @@ CELERY_BEAT_SCHEDULE = {
     "blog-draft": {"task": "apps.blog.tasks.draft_generate", "schedule": crontab(day_of_week=1, hour=9, minute=0)},
     "blog-publish": {"task": "apps.blog.tasks.publish", "schedule": crontab(day_of_week=2, hour=7, minute=0)},
     "blog-search": {"task": "apps.blog.tasks.search_sync", "schedule": crontab(day_of_week=0, hour=5, minute=0)},
+    "finance-report": {"task": "apps.alerts.tasks.daily_finance_report", "schedule": crontab(hour=23, minute=0)},
 }
 
 # Blog : adresse publique du site (liens envoyés à IndexNow) et clé IndexNow, la même que celle du site
 WEB_PUBLIC_URL = env("WEB_PUBLIC_URL", default="https://my-omeo.app")
+ADMIN_PUBLIC_URL = env("ADMIN_PUBLIC_URL", default="https://admin.my-omeo.app")
+
+# Bot Telegram d'administration (docs/technique/bot-telegram-admin.md) : envoi seul, conversations sur liste blanche
+TELEGRAM_BOT_TOKEN = env("TELEGRAM_BOT_TOKEN", default="")
+TELEGRAM_CHAT_IDS = env.list("TELEGRAM_CHAT_IDS", default=[])
 INDEXNOW_KEY = env("INDEXNOW_KEY", default="")
 # Search Console : propriété suivie et compte de service (JSON, lecture seule, ajouté comme utilisateur de la propriété)
 SEARCH_CONSOLE_PROPERTY = env("SEARCH_CONSOLE_PROPERTY", default="sc-domain:my-omeo.app")

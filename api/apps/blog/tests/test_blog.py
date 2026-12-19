@@ -62,7 +62,7 @@ class TestSeed:
             assert article.body.get("en")
             assert article.sources.exists()
         # Dates échelonnées d'une semaine, toutes passées
-        dates = sorted(Article.objects.values_list("published_at", flat=True))
+        dates = sorted(d for d in Article.objects.values_list("published_at", flat=True) if d is not None)
         assert all(b - a == timedelta(weeks=1) for a, b in pairwise(dates))
         assert dates[-1] <= timezone.now()
 

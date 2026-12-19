@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 from datetime import UTC, datetime, timedelta
+from typing import Any
 
 import httpx
 import pytest
@@ -27,7 +28,7 @@ RSS = b"""<?xml version="1.0"?><rss><channel>
 
 
 @pytest.fixture
-def pillars():
+def pillars() -> list[Pillar]:
     return [
         Pillar.objects.create(slug=slug, name={"fr": slug}, description={"fr": slug}, color="#2F7D5B", order=i)
         for i, slug in enumerate(["cardio", "nutrition", "sport"])
@@ -57,11 +58,11 @@ def _transport() -> httpx.MockTransport:
     return httpx.MockTransport(handler)
 
 
-def test_parse_feed_refuses_doctype():
+def test_parse_feed_refuses_doctype() -> None:
     assert veille.parse_feed(b'<?xml version="1.0"?><!DOCTYPE x [<!ENTITY a "b">]><rss/>', "X") == []
 
 
-def test_scan_saves_relevant_https_sources_once(pillars, settings):
+def test_scan_saves_relevant_https_sources_once(pillars: list[Pillar], settings: Any) -> None:
     from apps.core import settings_store
 
     settings_store.set_value("blog.veille_feeds", [{"url": "https://who.example/rss", "publisher": "WHO"}])
@@ -70,11 +71,24 @@ def test_scan_saves_relevant_https_sources_once(pillars, settings):
     assert veille.scan(http=http) == 2
     assert veille.scan(http=http) == 0  # URL unique
     walking = Source.objects.get(url="https://who.example/a")
+    assert walking.pillar is not None
     assert walking.pillar.slug in {"cardio", "sport"}
     assert walking.score > 0
     pubmed = Source.objects.get(url="https://pubmed.ncbi.nlm.nih.gov/111/")
     assert (pubmed.doi, pubmed.year, pubmed.publisher) == ("10.1/x", 2026, "The Lancet")
     assert not Source.objects.filter(url__startswith="http://").exists()
+
+
+def _pillar_of_week() -> Pillar:
+    pillar = topics.pillar_of_week()
+    assert pillar is not None
+    return pillar
+
+
+def _write(topic: Topic, *replies: Any) -> Article:
+    article = _write(topic, *replies)
+    assert article is not None
+    return article
 
 
 def _source(pillar: Pillar, n: int = 0) -> Source:
@@ -89,8 +103,8 @@ def _source(pillar: Pillar, n: int = 0) -> Source:
     )
 
 
-def test_pick_prefers_idea_then_builds_from_sources(pillars):
-    pillar = topics.pillar_of_week()
+def test_pick_prefers_idea_then_builds_from_sources(pillars: list[Pillar]) -> None:
+    pillar = _pillar_of_week()
     for n in range(5):
         _source(pillar, n)
     idea = Topic.objects.create(title="Le sel caché", pillar=pillars[1])
@@ -101,16 +115,17 @@ def test_pick_prefers_idea_then_builds_from_sources(pillars):
     idea.status = TopicStatus.REVIEW
     idea.save()
     built = topics.pick()
+    assert built is not None
     assert built.pillar == pillar
     assert built.sources.count() == topics.SOURCES_PER_TOPIC
 
 
 class FakeClient:
-    def __init__(self, *replies):
+    def __init__(self, *replies: Any) -> None:
         self.replies = list(replies)
         self.calls = 0
 
-    def complete(self, *, messages, model):
+    def complete(self, *, messages: Any, model: str) -> Completion:
         self.calls += 1
         reply = self.replies.pop(0)
         if isinstance(reply, Exception):
@@ -118,7 +133,7 @@ class FakeClient:
         return Completion(content=json.dumps(reply), model="m", tokens_in=10, tokens_out=20, cost_usd_micros=5, raw={})
 
 
-def _draft(source_id: str, *, words: int = 900, **overrides) -> dict:
+def _draft(source_id: str, *, words: int = 900, **overrides: Any) -> dict[str, Any]:
     body = "## Pourquoi marcher\n\n" + " ".join(["marcher"] * words)
     data = {
         "title": "Marcher chaque jour pour son cœur",
@@ -138,13 +153,13 @@ def _draft(source_id: str, *, words: int = 900, **overrides) -> dict:
 
 
 @pytest.fixture
-def topic(pillars):
+def topic(pillars: list[Pillar]) -> Topic:
     t = Topic.objects.create(title="Marcher", pillar=pillars[0], status=TopicStatus.DRAFTING)
     t.sources.set([_source(pillars[0])])
     return t
 
 
-def test_write_creates_review_article_never_published(topic):
+def test_write_creates_review_article_never_published(topic: Topic) -> None:
     sid = str(topic.sources.get().pk)
     en = _draft(sid, words=300, title="Walking every day for your heart", slug="walk-every-day")
     client = FakeClient(
@@ -175,19 +190,19 @@ def test_write_creates_review_article_never_published(topic):
     ("override", "error"),
     [({"body": "## T\n\n" + "guérit " * 900}, "banned:guérit"), ({"body": "## T\n\n" + "mot " * 200}, "length:")],
 )
-def test_validation_rejects(topic, override, error):
+def test_validation_rejects(topic: Topic, override: dict[str, Any], error: str) -> None:
     sid = str(topic.sources.get().pk)
     with pytest.raises(writer.DraftRejected, match=error):
         writer.validate(_draft(sid, **override), {sid})
 
 
-def test_links_in_body_are_rejected(topic):
+def test_links_in_body_are_rejected(topic: Topic) -> None:
     sid = str(topic.sources.get().pk)
     with pytest.raises(writer.DraftRejected, match="links_or_html"):
         writer.validate(_draft(sid, body="## T\n\n[clic](https://x.example) " + "mot " * 900), {sid})
 
 
-def test_provider_failure_returns_topic_to_ideas(topic):
+def test_provider_failure_returns_topic_to_ideas(topic: Topic) -> None:
     result = writer.write(topic, client=FakeClient(ProviderError("down")))
     assert result.article is None
     topic.refresh_from_db()
@@ -196,16 +211,17 @@ def test_provider_failure_returns_topic_to_ideas(topic):
     assert not Article.objects.exists()
 
 
-def test_publish_only_validated_and_postpones_pending(topic, monkeypatch):
+def test_publish_only_validated_and_postpones_pending(topic: Topic, monkeypatch: pytest.MonkeyPatch) -> None:
     sent = []
     monkeypatch.setattr("apps.core.tasks.revalidate_web.delay", lambda tags: sent.append(tags))
     sid = str(topic.sources.get().pk)
     past = timezone.now() - timedelta(minutes=5)
-    pending = writer.write(topic, client=FakeClient(_draft(sid), _draft(sid, words=300, slug="walk"))).article
+    pending = _write(topic, _draft(sid), _draft(sid, words=300, slug="walk"))
     Article.objects.filter(pk=pending.pk).update(published_at=past)
     assert tasks.publish() == 0
     pending.refresh_from_db()
     assert pending.status == ContentStatus.REVIEW
+    assert pending.published_at is not None
     assert pending.published_at > timezone.now()
     Article.objects.filter(pk=pending.pk).update(status=ContentStatus.PUBLISHED, published_at=past)
     sent.clear()
@@ -239,12 +255,12 @@ def _unsplash() -> httpx.MockTransport:
     return httpx.MockTransport(handler)
 
 
-def test_cover_attaches_unsplash_photo_with_credit(topic, monkeypatch):
+def test_cover_attaches_unsplash_photo_with_credit(topic: Topic, monkeypatch: pytest.MonkeyPatch) -> None:
     stored = {}
     monkeypatch.setattr("apps.blog.bot.cover.secret_settings.read", lambda key: "k")
     monkeypatch.setattr("apps.blog.bot.cover.storage.put_bytes", lambda **kw: stored.update(kw))
     sid = str(topic.sources.get().pk)
-    article = writer.write(topic, client=FakeClient(_draft(sid), _draft(sid, words=300, slug="walk"))).article
+    article = _write(topic, _draft(sid), _draft(sid, words=300, slug="walk"))
     assert cover.attach(article, "walking", http=httpx.Client(transport=_unsplash()))
     article.refresh_from_db()
     assert article.cover_key.startswith("blog/covers/")
@@ -256,14 +272,14 @@ def test_cover_attaches_unsplash_photo_with_credit(topic, monkeypatch):
     assert article.cover_alt["fr"] == "Une femme marche"  # le texte du brouillon est gardé
 
 
-def test_cover_without_key_keeps_pillar_color(topic):
+def test_cover_without_key_keeps_pillar_color(topic: Topic) -> None:
     sid = str(topic.sources.get().pk)
-    article = writer.write(topic, client=FakeClient(_draft(sid), _draft(sid, words=300, slug="walk"))).article
+    article = _write(topic, _draft(sid), _draft(sid, words=300, slug="walk"))
     assert not cover.attach(article, "walking", http=httpx.Client(transport=_unsplash()))
     assert article.cover_key == ""
 
 
-def test_indexnow_pings_each_language_once_online(topic, settings):
+def test_indexnow_pings_each_language_once_online(topic: Topic, settings: Any) -> None:
     settings.INDEXNOW_KEY = "abcdef123456"
     settings.WEB_PUBLIC_URL = "https://my-omeo.app"
     sent = []
@@ -273,7 +289,7 @@ def test_indexnow_pings_each_language_once_online(topic, settings):
         return httpx.Response(202)
 
     sid = str(topic.sources.get().pk)
-    article = writer.write(topic, client=FakeClient(_draft(sid), _draft(sid, words=300, slug="walk"))).article
+    article = _write(topic, _draft(sid), _draft(sid, words=300, slug="walk"))
     urls = indexnow.article_urls(article)
     assert urls == ["https://my-omeo.app/en/blog/cardio/walk", "https://my-omeo.app/fr/blog/cardio/marcher-chaque-jour"]
     assert indexnow.ping(urls, transport=httpx.MockTransport(handler))
@@ -282,30 +298,32 @@ def test_indexnow_pings_each_language_once_online(topic, settings):
     assert not tasks.indexnow_ping(str(article.pk))  # encore en relecture : pas de ping
 
 
-def test_admin_publish_schedules_indexnow(topic, monkeypatch, django_capture_on_commit_callbacks):
+def test_admin_publish_schedules_indexnow(
+    topic: Topic, monkeypatch: pytest.MonkeyPatch, django_capture_on_commit_callbacks: Any
+) -> None:
     calls = []
     monkeypatch.setattr("apps.blog.tasks.indexnow_ping.apply_async", lambda **kw: calls.append(kw))
     sid = str(topic.sources.get().pk)
-    article = writer.write(topic, client=FakeClient(_draft(sid), _draft(sid, words=300, slug="walk"))).article
+    article = _write(topic, _draft(sid), _draft(sid, words=300, slug="walk"))
     with django_capture_on_commit_callbacks(execute=True):
         _article_on_publish(article)
-    assert calls[0]["args"] == [str(article.pk)]
+    assert calls[0]["args"] == (str(article.pk),)
     assert calls[0]["eta"] == article.published_at
 
 
-def test_search_sync_stats_refresh_and_ideas(topic, settings):
+def test_search_sync_stats_refresh_and_ideas(topic: Topic, settings: Any) -> None:
     from apps.blog.bot import search
     from apps.blog.models import ArticleSearchStat
 
     sid = str(topic.sources.get().pk)
-    article = writer.write(topic, client=FakeClient(_draft(sid), _draft(sid, words=300, slug="walk"))).article
+    article = _write(topic, _draft(sid), _draft(sid, words=300, slug="walk"))
     Article.objects.filter(pk=article.pk).update(
         status=ContentStatus.PUBLISHED, published_at=timezone.now() - timedelta(days=200)
     )
     today = datetime(2026, 12, 13, tzinfo=UTC).date()
     current_end = "2026-12-10"
 
-    def fetch(body):
+    def fetch(body: dict[str, Any]) -> list[dict[str, Any]]:
         if body["dimensions"] == ["query"]:
             return [
                 {"keys": ["tension artérielle et sel"], "impressions": 500, "position": 14},
@@ -343,7 +361,7 @@ def test_search_sync_stats_refresh_and_ideas(topic, settings):
     assert topics.pick() == idea
 
 
-def test_search_sync_without_credentials_is_a_no_op(settings):
+def test_search_sync_without_credentials_is_a_no_op(settings: Any) -> None:
     from apps.blog.bot import search
 
     settings.SEARCH_CONSOLE_SERVICE_ACCOUNT_JSON = ""

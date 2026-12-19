@@ -70,7 +70,7 @@ def publish() -> int:
         count = live.update(status=TopicStatus.PUBLISHED, updated_at=now)
         pending = Article.objects.filter(author_name=writer.AUTHOR, status=ContentStatus.REVIEW, published_at__lte=now)
         for article in pending:
-            article.published_at = article.published_at + timedelta(days=7)
+            article.published_at = (article.published_at or now) + timedelta(days=7)
             article.save(update_fields=["published_at", "updated_at"])
     if count:
         transaction.on_commit(lambda: revalidate_web.delay(["blog"]))
@@ -104,4 +104,4 @@ def schedule_indexnow(article: Article) -> None:
     """À appeler après la validation : ping à l'heure de parution (tout de suite si elle est passée)."""
     eta = max(article.published_at or timezone.now(), timezone.now())
     article_id = str(article.pk)
-    transaction.on_commit(lambda: indexnow_ping.apply_async(args=[article_id], eta=eta))
+    transaction.on_commit(lambda: indexnow_ping.apply_async(args=(article_id,), eta=eta))

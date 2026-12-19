@@ -5,8 +5,9 @@ from __future__ import annotations
 from collections import defaultdict
 from dataclasses import dataclass, field
 from datetime import date, datetime, time, timedelta
+from typing import Any
 
-from django.db.models import Count, F, Q, Sum
+from django.db.models import Count, F, Q, QuerySet, Sum
 
 from apps.alerts.services import SEPARATOR, admin_url
 from apps.alerts.telegram import esc
@@ -25,7 +26,7 @@ from apps.billing.models import (
 # Un paiement remboursé plus tard a bien été encaissé le jour où il a été payé.
 COLLECTED_STATUSES = (PaymentStatus.SUCCEEDED, PaymentStatus.REFUNDED)
 PAYING_STATUSES = (SubscriptionStatus.ACTIVE, SubscriptionStatus.GRACE, SubscriptionStatus.CANCELED)
-CHANNEL_LABELS = {
+CHANNEL_LABELS: dict[str, str] = {
     Channel.GOOGLE_PLAY: "Google Play",
     Channel.APP_STORE: "App Store",
     Channel.WEB: "Web",
@@ -56,7 +57,7 @@ class FinanceReport:
     promo_redemptions: int = 0
 
 
-def _sum_by_currency(queryset, amount_field: str, currency_field: str) -> Amounts:
+def _sum_by_currency(queryset: QuerySet[Any], amount_field: str, currency_field: str) -> Amounts:
     rows = queryset.values(currency_field).annotate(total=Sum(amount_field))
     return {row[currency_field]: row["total"] or 0 for row in rows}
 

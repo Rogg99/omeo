@@ -465,11 +465,10 @@ def _legal_prepare(document: LegalDocument, data: dict[str, Any]) -> None:
 SLUG_RE = r"^[a-z0-9]+(?:-[a-z0-9]+)*$"
 
 
-def _slugs(value: dict[str, str]) -> dict[str, str]:
+def _slugs(value: dict[str, str]) -> None:
     for locale, slug in value.items():
         if slug and not re.match(SLUG_RE, slug):
             raise serializers.ValidationError(f"{locale}: lowercase letters, digits and hyphens only")
-    return value
 
 
 class BlogQuoteData(serializers.Serializer[Any]):
@@ -485,7 +484,7 @@ class BlogFaqData(serializers.Serializer[Any]):
 
 class BlogArticleData(serializers.Serializer[Any]):
     pillar_id = serializers.UUIDField()
-    slug = serializers.JSONField(validators=[validate_i18n_text, _slugs])  # type: ignore[arg-type]
+    slug = serializers.JSONField(validators=[validate_i18n_text, _slugs])
     title = i18n()
     excerpt = i18n()
     body = i18n()

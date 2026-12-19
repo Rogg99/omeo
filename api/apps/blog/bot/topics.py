@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import timedelta
+from datetime import date, timedelta
 
 from django.db import transaction
 from django.utils import timezone
@@ -13,7 +13,7 @@ SOURCES_PER_TOPIC = 4
 RECENT_DAYS = 21
 
 
-def pillar_of_week(today=None) -> Pillar | None:
+def pillar_of_week(today: date | None = None) -> Pillar | None:
     pillars = list(Pillar.objects.order_by("order", "slug"))
     if not pillars:
         return None
@@ -34,7 +34,7 @@ def used_keywords() -> set[str]:
 
 
 @transaction.atomic
-def pick(today=None) -> Topic | None:
+def pick(today: date | None = None) -> Topic | None:
     """Renvoie le sujet à rédiger, ou None s'il n'y a rien d'exploitable. Un sujet déjà en cours est repris."""
     current = Topic.objects.select_for_update().filter(status=TopicStatus.DRAFTING, refresh_of__isnull=True).first()
     if current is not None:

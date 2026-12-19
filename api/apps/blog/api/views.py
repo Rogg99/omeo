@@ -128,7 +128,7 @@ class ArticleCommentsView(OptionalAuthAPIView):
     def get_permissions(self) -> list[BasePermission]:
         if self.request.method == "POST":
             return [IsAuthenticated(), RequiresVerifiedEmail()]
-        return super().get_permissions()
+        return [permission() for permission in self.permission_classes]
 
     def get_throttles(self) -> list[BaseThrottle]:
         if self.request.method == "POST":

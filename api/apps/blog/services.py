@@ -110,7 +110,7 @@ def create_comment(*, user: Any, article: Article, body: str, parent_id: Any = N
         if target is None or target.status in {CommentStatus.HIDDEN, CommentStatus.PENDING}:
             raise NotFound()
         # Un seul niveau : répondre à une réponse rattache au commentaire racine et mentionne son auteur
-        parent = target.parent if target.parent_id else target
+        parent = target.parent if target.parent is not None else target
         if parent.status == CommentStatus.DELETED and not target.parent_id:
             raise Conflict(code="comment_deleted")
         reply_to = target.user if target.parent_id else None
@@ -234,5 +234,5 @@ def forget_user(user: Any) -> None:
         erase(comment)
     for like in ArticleLike.objects.filter(user=user):
         Article.objects.filter(pk=like.article_id, likes_count__gt=0).update(likes_count=F("likes_count") - 1)
-    for like in CommentLike.objects.filter(user=user):
-        Comment.objects.filter(pk=like.comment_id, likes_count__gt=0).update(likes_count=F("likes_count") - 1)
+    for comment_like in CommentLike.objects.filter(user=user):
+        Comment.objects.filter(pk=comment_like.comment_id, likes_count__gt=0).update(likes_count=F("likes_count") - 1)

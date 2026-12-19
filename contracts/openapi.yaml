@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Omeo API
-  version: 1.8.1
+  version: 1.8.2
   summary: API unique d'Omeo (mobile, admin, site web).
   license:
     name: Propriétaire, tous droits réservés
@@ -2028,7 +2028,7 @@ paths:
                     required: [results]
                     properties:
                       results: { type: array, items: { $ref: "#/components/schemas/BlogArticleSummary" } }
-        "422": { $ref: "#/components/responses/ValidationError" }
+        "400": { $ref: "#/components/responses/ValidationError" }
         "429": { $ref: "#/components/responses/RateLimited" }
   /blog/articles/home:
     get:
@@ -2103,6 +2103,7 @@ paths:
                   results: { type: array, items: { $ref: "#/components/schemas/BlogComment" } }
                   next_cursor: { type: [string, "null"] }
                   comments_count: { type: integer, minimum: 0 }
+        "400": { $ref: "#/components/responses/ValidationError" }
         "404": { $ref: "#/components/responses/NotFound" }
         "429": { $ref: "#/components/responses/RateLimited" }
     post:

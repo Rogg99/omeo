@@ -86,7 +86,7 @@ def _pillar_of_week() -> Pillar:
 
 
 def _write(topic: Topic, *replies: Any) -> Article:
-    article = _write(topic, *replies)
+    article = writer.write(topic, client=FakeClient(*replies)).article
     assert article is not None
     return article
 

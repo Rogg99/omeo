@@ -41,7 +41,9 @@ class AdminAlert(BaseModel):
     sent_at = models.DateTimeField(null=True, blank=True)
 
     class Meta:
-        indexes: ClassVar[list[models.Index]] = [models.Index(fields=["status", "created_at"])]
+        indexes: ClassVar[list[models.Index]] = [
+            models.Index(fields=["status", "created_at"], name="admin_alert_status_idx"),
+        ]
 
     def __str__(self) -> str:
         return f"{self.category}/{self.severity} {self.status}"

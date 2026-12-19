@@ -25,7 +25,7 @@ class Migration(migrations.Migration):
                 ('sent_at', models.DateTimeField(blank=True, null=True)),
             ],
             options={
-                'indexes': [models.Index(fields=['status', 'created_at'], name='alerts_admi_status_8c1f0e_idx')],
+                'indexes': [models.Index(fields=['status', 'created_at'], name='admin_alert_status_idx')],
             },
         ),
     ]

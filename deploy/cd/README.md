@@ -33,7 +33,7 @@ Un tag refusé ou en échec n'est jamais retenté : corriger, puis poser un nouv
 
 ## Installation (une fois, puis à chaque changement de ces scripts)
 
-Prérequis : `jq` installé, clé de déploiement GitHub en lecture seule pour `deployci`.
+Prérequis : `jq` installé ; clé de déploiement GitHub en lecture seule `~/.ssh/omeo_deploy_ro` pour `deployci`, déclarée dans `~/.ssh/config` sous l'alias `github-omeo` (`HostName github.com`, `IdentitiesOnly yes`).
 
 ```bash
 deploy/cd/install.sh

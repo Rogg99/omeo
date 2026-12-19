@@ -14,7 +14,8 @@ sudo install -d -o deployci -g deployci -m 700 "$OMEO_SECRETS"
 install -m 750 "$here/lib.sh" "$here/probe.sh" "$here/deploy.sh" "$OMEO_ROOT/bin/"
 
 if [[ ! -d "$REPO" ]]; then
-  git clone --bare "git@github.com:$GITHUB_REPO.git" "$REPO"
+  # Clé de déploiement en lecture seule (~/.ssh/omeo_deploy_ro), alias github-omeo dans ~/.ssh/config
+  git clone --bare "git@github-omeo:$GITHUB_REPO.git" "$REPO"
   git -C "$REPO" config remote.origin.fetch '+refs/heads/main:refs/heads/main'
 fi
 

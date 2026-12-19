@@ -6,7 +6,7 @@ Le bot prévient l'équipe d'administration sur Telegram de trois choses :
 2. Les tentatives d'intrusion détectées sur le site et l'API.
 3. Le rapport financier quotidien, envoyé à 23 h UTC.
 
-État : proposition, rien n'est encore construit. Les décisions à prendre sont listées à la fin.
+État : la file d'envoi (`apps/alerts`) et le rapport financier sont écrits. Les alertes de modération et de sécurité restent à faire.
 
 ## Architecture
 
@@ -112,8 +112,8 @@ La tâche beat tourne à 23 h 00 (`crontab(hour=23, minute=0)`). Le fuseau de Ce
 3. Alertes de modération.
 4. Alertes de sécurité.
 
-## Décisions à prendre
+## Décisions prises
 
-1. **Destinataires** : un seul chat, ou un groupe Telegram avec un sujet par volet (Modération, Sécurité, Finance) ? Recommandation : le groupe à sujets.
-2. **Boutons d'action dans Telegram** : déconseillés. Une approbation doit passer par l'admin, protégée par MFA.
+1. **Destinataires** : conversation privée pour commencer (`TELEGRAM_CHAT_IDS`), groupe à sujets possible plus tard.
+2. **Boutons d'action dans Telegram** : non, les approbations restent dans l'admin protégée par MFA.
 3. **Langue des messages** : français uniquement.

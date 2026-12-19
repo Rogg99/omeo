@@ -3,8 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Callable
-from datetime import datetime, timedelta
-from datetime import timezone as dt_timezone
+from datetime import UTC, datetime, timedelta
 from typing import Any
 
 import httpx
@@ -19,7 +18,7 @@ from apps.billing.models import Channel, Payment, PaymentStatus, Plan, Refund, S
 
 pytestmark = pytest.mark.django_db
 
-NOW = datetime(2026, 12, 19, 23, 0, tzinfo=dt_timezone.utc)
+NOW = datetime(2026, 12, 19, 23, 0, tzinfo=UTC)
 
 
 @pytest.fixture

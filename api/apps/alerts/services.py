@@ -8,6 +8,7 @@ from django.conf import settings
 from django.db import transaction
 from django.utils import timezone
 
+from apps.alerts.delivery import send_alert
 from apps.alerts.models import AdminAlert, AlertCategory, Severity
 from apps.alerts.telegram import esc
 
@@ -57,14 +58,13 @@ def notify(*, category: str, severity: str, text: str, dedup_key: str = "") -> A
 
     Une même `dedup_key` n'est envoyée qu'une fois par heure.
     """
-    if dedup_key and AdminAlert.objects.filter(
-        dedup_key=dedup_key, created_at__gte=timezone.now() - DEDUP_WINDOW
-    ).exists():
+    if (
+        dedup_key
+        and AdminAlert.objects.filter(dedup_key=dedup_key, created_at__gte=timezone.now() - DEDUP_WINDOW).exists()
+    ):
         return None
     alert = AdminAlert.objects.create(
         category=AlertCategory(category), severity=Severity(severity), text=text, dedup_key=dedup_key
     )
-    from apps.alerts.tasks import send_alert  # import tardif : tasks importe ce module
-
     transaction.on_commit(lambda: send_alert.delay(str(alert.id)))
     return alert

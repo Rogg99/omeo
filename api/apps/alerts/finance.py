@@ -7,7 +7,6 @@ from dataclasses import dataclass, field
 from datetime import date, datetime, time, timedelta
 
 from django.db.models import Count, F, Q, Sum
-from django.utils import timezone
 
 from apps.alerts.services import SEPARATOR, admin_url
 from apps.alerts.telegram import esc
@@ -85,9 +84,11 @@ def build_report(now: datetime) -> FinanceReport:
 
     paid_subscriptions = Subscription.objects.exclude(channel=Channel.GRANT)
     today = Q(updated_at__gte=start, updated_at__lt=now)
-    report.new_subscriptions = paid_subscriptions.filter(
-        created_at__gte=start, created_at__lt=now
-    ).exclude(status=SubscriptionStatus.TRIAL).count()
+    report.new_subscriptions = (
+        paid_subscriptions.filter(created_at__gte=start, created_at__lt=now)
+        .exclude(status=SubscriptionStatus.TRIAL)
+        .count()
+    )
     report.trials_started = Trial.objects.filter(starts_at__gte=start, starts_at__lt=now).count()
     report.canceled = paid_subscriptions.filter(today, status=SubscriptionStatus.CANCELED).count()
     report.expired = paid_subscriptions.filter(today, status=SubscriptionStatus.EXPIRED).count()

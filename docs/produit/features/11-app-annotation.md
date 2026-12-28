@@ -2,6 +2,65 @@
 
 Petite application dédiée **uniquement aux avis humains** sur les analyses de repas. Elle sert à constituer vite une base de scans fiable (photo + plat vrai + ingrédients), qui alimente `foodscan` (`ScanReview` → `ConfusionRule`, nouvelles `DishKnowledge`) et, plus tard, le jeu d'entraînement d'un modèle spécialisé (voir [foodscan.md](../../technique/foodscan.md)).
 
+## Workflow
+
+```
+ App Omeo (usager)                 App d'annotation                     foodscan
+ ─────────────────                 ────────────────                     ────────
+ 1. scan d'un repas ──► résultat IA
+ 2. l'usager refuse (et corrige)
+    ou accepte un scan peu sûr ──► 3. la file reçoit l'analyse
+                                      (même pays, photo consentie)
+                                   4. les annotateurs donnent leur avis
+                                      (gestes, sans texte) ──────────► 5. agrégation : consensus
+                                                                          ou validateur de confiance
+                                                                       6. règle active (pays)
+                                                                          ──► prompt des prochains scans
+ 8. « Votre repas a été vérifié » ◄──────────────────── 7. verdict final de l'analyse
+    repas corrigé, nutriments recalculés
+```
+
+### Étapes
+
+1. **Scan.** L'usager scanne un repas dans l'app Omeo. `foodscan` renvoie le plat, ses alternatives et sa confiance.
+2. **Entrée dans la file.** Une analyse part chez les annotateurs si :
+   - l'usager **refuse** le résultat (avec ou sans correction : sa correction est déjà un `ScanReview`) ;
+   - ou l'usager l'accepte mais l'IA était **peu sûre** (`low_confidence`), car beaucoup d'usagers valident sans regarder.
+
+   Condition commune : l'usager a **consenti à la conservation** de sa photo. Sans consentement, seule sa propre correction compte, la photo n'est jamais montrée.
+3. **File d'annotation.** L'analyse est proposée aux annotateurs **du même pays**, mêlée à des photos de contrôle (F9). La photo est anonymisée : ni EXIF, ni information sur l'usager.
+4. **Avis.** Chaque annotateur confirme, corrige (vignettes), passe ou signale une photo inexploitable. Il ne voit pas les votes des autres.
+5. **Agrégation** (règles existantes de `foodscan`, avis des annotateurs peu fiables exclus) :
+   - **consensus** : au moins 3 personnes distinctes du pays font la même correction, et elle représente au moins 60 % des corrections du plat ;
+   - **ou validateur de confiance** : son approbation tranche immédiatement.
+6. **Règle et prompt.** Une correction validée devient une `ConfusionRule` **propre au pays**, injectée dans le prompt des scans suivants. Aucun texte libre n'y entre. Un plat absent souvent proposé devient une fiche `DishKnowledge` après relecture de l'équipe. Chaque vague de règles est mesurée par `foodscan_benchmark --compare` et n'est gardée que si elle améliore la précision.
+7. **Verdict de l'analyse.** Indépendamment de la règle, chaque analyse reçoit son propre verdict dès qu'elle est tranchée : par l'accord d'au moins 3 annotateurs fiables sur cette photo, ou par un validateur.
+8. **Retour vers l'usager** (voir F13).
+
+### F13 — Retour vers l'usager (app Omeo)
+
+Quand le verdict d'une analyse de l'usager est connu :
+
+| Cas | Ce que voit l'usager |
+|---|---|
+| Le verdict confirme sa correction | Notification : « Merci ! Votre correction a été confirmée. » Badge « Repas vérifié » sur le repas. Aucun changement de données. |
+| Le verdict donne un autre plat que celui enregistré | Notification : « Votre repas a été vérifié : c'était plutôt de l'eru. » Dans le journal, une carte propose **Appliquer** ou **Garder ma version**. |
+| L'IA avait raison (l'usager avait refusé à tort) | Pas de notification intrusive : le badge « Repas vérifié » et la proposition discrète d'appliquer le plat de l'IA. |
+| Photo jugée inexploitable | Rien n'est modifié. Conseil de prise de vue à la prochaine occasion. |
+
+Règles :
+- **Jamais de modification silencieuse.** Le repas n'est corrigé que si l'usager touche **Appliquer**. Les nutriments sont alors recalculés depuis `nutrition.Food`, et les bilans du jour et de la semaine sont mis à jour.
+- **Délai.** Au-delà de 7 jours, la proposition n'est plus faite (les bilans passés restent stables) : seul le badge apparaît.
+- **Une seule notification** par repas, regroupée si plusieurs verdicts arrivent le même jour, et soumise aux préférences de notification de l'usager (voir [09-notifications.md](09-notifications.md)).
+- **Reconnaissance.** Quand une correction de l'usager contribue à une règle, il le voit dans son profil (« 2 de vos corrections améliorent Omeo »), sans nom d'annotateur.
+
+API côté app Omeo :
+- `GET /me/analyses/{id}` expose `review_status` (`pending`, `verified`, `unusable`) et `verified_dish` ;
+- `POST /me/meals/{id}/apply-verification` applique le plat vérifié et recalcule le repas ;
+- événement de notification `analysis_verified`.
+
+Données : `Analysis.review_status`, `Analysis.verified_dish_key`, `Analysis.verified_at`, `Analysis.verified_by` (`consensus` ou `validator`).
+
 ## Principes
 
 1. **Zéro texte libre par défaut.** Chaque avis se donne par des gestes : toucher, glisser, choisir dans une liste, régler un curseur. Le clavier n'apparaît qu'en dernier recours (plat absent du catalogue), et ce texte n'entre jamais dans le prompt.
@@ -169,6 +228,7 @@ Côté serveur, `PUT …/review` appelle `foodscan.services.submit_review` : le 
 2. **Lot 2 — vues du jour et de la semaine** : F1, F2, F3.
 3. **Lot 3 — qualité** : photos de contrôle, F10, F8 arbitrage.
 4. **Lot 4 — enrichissement** : F6 ingrédients, F7 photos de terrain, F11 motivation, F12 hors ligne.
+5. **Lot 5 — retour vers l'usager** : F13 dans l'app Omeo (verdict, notification, Appliquer).
 
 ## Questions ouvertes
 

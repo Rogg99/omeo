@@ -232,7 +232,7 @@ Total à payer : 48,36 USD · 23 comptes à payer · 4 sous le minimum · 1 gel�
 1. Awa N. (CM) · 412 retours corrects · 8,24 USD
    📱 Mobile money · MTN MoMo · +237 677 123 412 · titulaire : Awa Ngono
 2. Paul E. (CM) · 250 retours corrects · 5,00 USD
-   💳 Carte · Afriland First Bank · •••• 4821 · titulaire : Paul Essomba
+   📱 Mobile money · Orange Money · +237 699 456 821 · titulaire : Paul Essomba
 …
 SOUS LE MINIMUM (cumulé sur la semaine suivante)
 - Marie T. (CM) · 31 retours · 0,62 USD (cumul 0,62 USD)
@@ -245,7 +245,7 @@ SANS RETOUR CETTE SEMAINE
 Règles :
 - **Un message par lot de 30 comptes** si la liste dépasse la taille maximale d'un message Telegram, numérotés « 1/3, 2/3… ».
 - **Aucun paiement depuis Omeo, ni depuis l'admin.** Pour des raisons de sécurité, ni l'API ni l'admin n'ont de fonction de paiement (payout), ni de lien avec un service de paiement. Les transferts se font uniquement hors Omeo, à partir du rapport. Le rôle `finance` ne fait aucun payout dans l'admin : il y **enregistre** seulement le paiement fait ailleurs (voir ci-dessous).
-- **Numéros mobile money en clair** dans le rapport Telegram (nécessaires pour faire le transfert). Les numéros de carte n'y apparaissent qu'en partie (4 derniers chiffres). Telegram n'est pas chiffré de bout en bout pour les bots : la conversation finance reste limitée à la liste blanche.
+- **Numéros mobile money en clair** dans le rapport Telegram (nécessaires pour faire le transfert). Telegram n'est pas chiffré de bout en bout pour les bots : la conversation finance reste limitée à la liste blanche.
 - **Idempotente** : la tâche n'envoie qu'un rapport par semaine ; un renvoi manuel est possible depuis l'admin.
 - Les montants des relevés sont **figés** à la clôture : personne ne peut les modifier. Une erreur se corrige par une régularisation sur le relevé suivant.
 - Le rapport du lundi rappelle les relevés de la semaine précédente **encore non marqués payés**.
@@ -255,7 +255,7 @@ Règles :
 Une fois le transfert fait hors Omeo, `finance` marque le relevé **payé** dans l'admin. C'est un **enregistrement**, pas un paiement : l'admin ne déclenche aucun transfert.
 
 Champs **obligatoires** :
-- **référence de paiement** : identifiant de la transaction donné par l'opérateur mobile money ou la banque (unique : une même référence ne peut pas servir pour deux relevés) ;
+- **référence de paiement** : identifiant de la transaction donné par l'opérateur mobile money (unique : une même référence ne peut pas servir pour deux relevés) ;
 - **preuve de paiement en image** : capture du reçu ou du SMS de confirmation (JPEG, PNG ou WebP, 5 Mo au plus) ;
 - date du paiement (par défaut aujourd'hui).
 
@@ -271,22 +271,21 @@ Règles :
 
 Un annotateur **ne peut pas commencer à annoter** tant que son profil de paiement n'est pas complet. L'écran est le premier de l'app après l'invitation, avec des choix à toucher plutôt que du texte :
 
-| Canal | Champs obligatoires |
-|---|---|
-| 📱 **Mobile money** | opérateur (liste par pays : MTN MoMo, Orange Money…), numéro de téléphone au format international et vérifié par code SMS, nom complet du titulaire |
-| 💳 **Carte** | nom complet du titulaire, banque émettrice (liste), numéro de carte (vérifié par la clé de Luhn), pays de la carte |
-
-Commun aux deux : nom légal de l'annotateur, pays, et case à cocher confirmant que le compte lui appartient.
+**Le seul canal de paiement est le mobile money.** Champs obligatoires :
+- 📱 opérateur (liste par pays : MTN MoMo, Orange Money…) ;
+- numéro de téléphone au format international, vérifié par code SMS ;
+- nom complet du titulaire du compte mobile money ;
+- nom légal de l'annotateur et pays ;
+- case à cocher confirmant que le compte lui appartient.
 
 Sécurité :
 - les données de paiement sont **chiffrées au repos** (Fernet, comme les secrets des fournisseurs dans `core/integrations.py`) et jamais journalisées ;
-- **jamais de date d'expiration ni de code CVV** : on ne stocke que ce qui sert à recevoir un transfert ;
-- un changement de canal ou de numéro demande une nouvelle vérification (code SMS pour le mobile money), prévient l'annotateur et apparaît dans le rapport suivant avec la mention « ⚠️ coordonnées modifiées cette semaine » ;
+- un changement d'opérateur ou de numéro demande une nouvelle vérification (code SMS), prévient l'annotateur et apparaît dans le rapport suivant avec la mention « ⚠️ coordonnées modifiées cette semaine » ;
 - l'annotateur peut modifier ses données à tout moment ; l'équipe ne peut que les consulter.
 - **Fraude** : un avis reconnu frauduleux après coup est retiré du relevé suivant (régularisation visible, jamais silencieuse).
 - **Plafond** de sécurité par annotateur et par semaine (`ANNOTATION_PAYROLL_WEEKLY_CAP_USD`), au-delà examen manuel.
 
-**Dans l'app (onglet Moi)** : gain de la semaine en cours (« 34 retours corrects = 0,68 USD »), avis en attente, montant cumulé sous le minimum, historique des relevés avec leur statut (à payer, payé le…, référence), canal de paiement enregistré (masqué).
+**Dans l'app (onglet Moi)** : gain de la semaine en cours (« 34 retours corrects = 0,68 USD »), avis en attente, montant cumulé sous le minimum, historique des relevés avec leur statut (à payer, payé le…, référence), numéro mobile money enregistré.
 
 ### F16 — Panneau admin : annotateurs
 
@@ -314,7 +313,7 @@ Nouvelle section **Annotation** dans l'admin Next (rôles `moderation` et `finan
 | Rapport de paie du lundi 08:00 (liste complète et canaux de paiement) | `finance` |
 | Relevé au-dessus du plafond, ou relevé gelé | `finance` + `moderation` |
 
-**Paie** : relevés de la semaine (retours corrects, montant, canal de paiement (mobile money en clair, carte masquée)), renvoi du rapport Telegram, et **marquage payé** avec référence et preuve en image (voir F15). Aucune action de paiement, aucun numéro en clair, aucun montant modifiable. Filtres *à payer*, *payés*, *sous le minimum*, *gelés*.
+**Paie** : relevés de la semaine (retours corrects, montant, numéro mobile money en clair), renvoi du rapport Telegram, et **marquage payé** avec référence et preuve en image (voir F15). Aucune action de paiement, aucun numéro en clair, aucun montant modifiable. Filtres *à payer*, *payés*, *sous le minimum*, *gelés*.
 
 ### F11 — Motivation (onglet Moi)
 - série de jours, objectif quotidien (ex. 30 avis), badges par plat maîtrisé ;
@@ -341,7 +340,7 @@ Tout passe par le contrat OpenAPI existant, sous un préfixe dédié et des perm
 | `GET /annotation/me/warnings` | Avertissements reçus et non lus (F14) |
 | `GET /annotation/me/payroll` | Gain en cours, avis corrects / en attente / non comptés, montant cumulé sous le minimum, relevés (F15) |
 | `GET /admin/annotation/annotators` · `GET …/{id}` · `POST …/{id}/status` | Liste, fiche, remise à niveau, suspension, réactivation (F16) |
-| `GET /annotation/me/payout-method` · `PUT …` · `POST …/verify` | Profil de paiement obligatoire : mobile money ou carte, vérification par SMS (F15) |
+| `GET /annotation/me/payout-method` · `PUT …` · `POST …/verify` | Profil de paiement obligatoire : mobile money, vérification par SMS (F15) |
 | `GET /admin/annotation/payroll?week=…` · `POST …/{id}/mark-paid` (multipart : référence, date, image) · `POST …/{id}/cancel-paid` (motif) · `GET …/{id}/proof` (URL signée) · `POST …/report` | Relevés, enregistrement du paiement avec preuve, annulation motivée, renvoi du rapport Telegram (F15, F16). Aucun endpoint ne déclenche de transfert |
 | `GET /annotation/arbitration` · `POST …/{id}/decision` | Arbitrage des validateurs (F8) |
 
@@ -351,11 +350,11 @@ Côté serveur, `PUT …/review` appelle `foodscan.services.submit_review` : le 
 
 - `ScanReview` : `source` (`app`, `annotation`), `verdict`, `unusable_reason`, `duration_ms` (détection des réponses trop rapides), `is_control`.
 - `Annotator` : utilisateur, pays, fuseau, score de fiabilité, palier, nombre d'avis jugés, statut (actif, en remise à niveau, suspendu), date d'invitation.
-- `PayoutMethod` : annotateur (un seul actif), canal (`mobile_money`, `card`), opérateur ou banque, numéro chiffré, 4 derniers chiffres (affichage), nom du titulaire, nom légal, pays, vérifié le, modifié le.
+- `PayoutMethod` : annotateur (un seul actif), opérateur mobile money, numéro chiffré, nom du titulaire, nom légal, pays, vérifié le, modifié le.
 - `ScanReview` (suite) : `judged_at`, `is_correct`, `payable` (calculé au jugement, selon le palier au moment de l'avis).
 - `ReliabilitySnapshot` : score et palier par annotateur et par jour (courbes F14, F16).
 - `AnnotatorWarning` : annotateur, type, valeurs (score, seuil), envoyé le, lu le.
-- `PayrollStatement` : annotateur, semaine, retours corrects, montant en centimes USD, cumul entrant et sortant (sous le minimum), régularisations, statut (`to_pay`, `below_minimum`, `paid`, `frozen`), canal de paiement au moment de la clôture (masqué). Montants immuables après la clôture.
+- `PayrollStatement` : annotateur, semaine, retours corrects, montant en centimes USD, cumul entrant et sortant (sous le minimum), régularisations, statut (`to_pay`, `below_minimum`, `paid`, `frozen`), numéro mobile money au moment de la clôture. Montants immuables après la clôture.
 - `PayoutRecord` : relevé, référence de paiement (unique), date du paiement, image de preuve (stockage privé), enregistré par, enregistré le, annulé (par, le, motif). Jamais supprimé.
 - `ControlSample` : analyse de référence avec sa réponse attendue.
 - `DishProposal` : libellé nettoyé, photo, auteur, statut de relecture.
@@ -408,7 +407,7 @@ Tout le circuit tourne sans intervention humaine, en dehors des avis eux-mêmes 
 | `annotation.detect_anomalies` | toutes les heures | Réponses trop rapides, toujours identiques, rafales : suspension automatique et alerte |
 | `annotation.propose_dishes` | chaque jour, 03:00 | Regroupe les « plat absent » proches (trigram) ; au-delà de 5 propositions distinctes, crée une `DishProposal` à relire |
 | `annotation.close_payroll_week` | chaque heure le lundi (par fuseau) | Clôt la semaine des annotateurs dont le lundi 00:00 local est passé : compte les retours corrects payables, calcule le montant (0,02 USD par retour correct), le cumul sous le minimum et les régularisations ; crée le `PayrollStatement` ; gèle les comptes suspendus |
-| `annotation.send_payroll_report` | lundi 08:00 (Africa/Douala) | Rapport de paie Telegram : liste complète des comptes, montants, canaux de paiement (mobile money en clair, carte masquée), sous le minimum, gelés, relevés de la semaine précédente non marqués payés |
+| `annotation.send_payroll_report` | lundi 08:00 (Africa/Douala) | Rapport de paie Telegram : liste complète des comptes, montants, numéros mobile money en clair, sous le minimum, gelés, relevés de la semaine précédente non marqués payés |
 | `annotation.send_warnings` | toutes les heures | Compare palier et signaux aux seuils, crée les `AnnotatorWarning` (au plus un par jour, sauf suspension), notifie l'annotateur (F14) et l'admin (F16) |
 | `annotation.snapshot_reliability` | chaque jour, 00:30 | Fige score et palier du jour pour les courbes |
 | `annotation.daily_report` | chaque jour, 22:00 | Bilan au bot Telegram : avis du jour, file restante, règles activées ou rejetées, annotateurs suspendus |

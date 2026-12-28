@@ -45,6 +45,7 @@ from apps.annotation.models import (
 from apps.annotation.quality import UNUSABLE_ANSWER
 from apps.core import audit, storage
 from apps.core.errors import Conflict, NotFound, ValidationFailed
+from apps.core.models import ContentStatus
 from apps.foodscan import services as foodscan
 from apps.foodscan.images import UnsupportedImageError, prepare_image
 from apps.foodscan.models import ScanReview
@@ -52,7 +53,6 @@ from apps.foodscan.regions import normalize_country
 from apps.foodscan.schemas import clean_label, normalize_key
 from apps.meals import services as meals
 from apps.meals.presenters import annotation_source
-from apps.core.models import ContentStatus
 from apps.nutrition.models import Food
 
 logger = logging.getLogger(__name__)
@@ -269,9 +269,11 @@ def create_field_photo(*, annotator: Annotator, upload_id: Any, dish_key: str, p
     if dish is None:
         raise ValidationFailed(errors={"dish_key": [{"code": "invalid", "message": "unknown dish for this country"}]})
     analysis = meals.create_field_analysis(user=annotator.user, upload_id=upload_id)
-    return FieldPhoto.objects.create(
+    field = FieldPhoto.objects.create(
         annotator=annotator, analysis_id=analysis.pk, dish_key=dish.key, dish_label=dish.name, portion=portion
     )
+    meals.schedule_analysis(analysis.pk)  # après la photo de terrain : la fin du scan la retrouve
+    return field
 
 
 def is_field_photo(analysis_id: Any) -> bool:

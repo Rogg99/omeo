@@ -185,12 +185,15 @@ def create_analysis(*, user: Any, kind: str, upload_id: Any = None, text: str | 
 def create_field_analysis(*, user: Any, upload_id: Any) -> Analysis:
     """
     Photo de terrain d'un annotateur (annotation, F7) : même scan qu'un repas, mais hors quota, car
-    c'est un travail d'annotation et non un usage de l'app.
+    c'est un travail d'annotation et non un usage de l'app. L'appelant lance le scan avec
+    `schedule_analysis` une fois ses propres écritures faites.
     """
     upload = consume_upload(user=user, upload_id=upload_id, kind="meal_photo")
-    analysis = Analysis.objects.create(user=user, kind=AnalysisKind.PHOTO, upload=upload, counted_in_quota=False)
-    transaction.on_commit(lambda: current_app.send_task(RUN_ANALYSIS_TASK, args=[str(analysis.pk)]))
-    return analysis
+    return Analysis.objects.create(user=user, kind=AnalysisKind.PHOTO, upload=upload, counted_in_quota=False)
+
+
+def schedule_analysis(analysis_id: Any) -> None:
+    transaction.on_commit(lambda: current_app.send_task(RUN_ANALYSIS_TASK, args=[str(analysis_id)]))
 
 
 def _claim(analysis_id: Any) -> Analysis | None:

@@ -77,9 +77,7 @@ class TestIngredients:
         leaves, draft = food("Feuilles de ndolé"), food("Brouillon", published=False)
         _, client = make_annotator()
         url = review_url(item.analysis_id)
-        bad = client.put(
-            url, {"verdict": "confirm", "items": [{"food_id": str(draft.pk), "grams": 10}]}, format="json"
-        )
+        bad = client.put(url, {"verdict": "confirm", "items": [{"food_id": str(draft.pk), "grams": 10}]}, format="json")
         assert bad.json()["errors"]["items"][0]["code"] == "invalid"
         twice = [{"food_id": str(leaves.pk), "grams": 10}] * 2
         assert client.put(url, {"verdict": "confirm", "items": twice}, format="json").status_code == 400
@@ -108,7 +106,7 @@ class TestFieldPhotos:
         result = foodscan.ScanResult(
             succeeded=True, failure_reason=None, output=output, low_confidence=False, model="t", prompt_version="t"
         )
-        monkeypatch.setattr(meals.foodscan, "scan_photo", lambda **kw: result)
+        monkeypatch.setattr(meals.foodscan, "scan_photo", lambda **kw: result)  # type: ignore[attr-defined]
 
     def upload(self, user: User, bucket: dict[str, bytes]) -> Upload:
         key = storage.build_key(prefix="meal_photo", owner_id=user.pk, extension="jpg")

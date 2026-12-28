@@ -12,10 +12,10 @@ from apps.annotation.models import AnnotationItem, Annotator, AnnotatorStatus, I
 from apps.core import storage
 from apps.core.i18n import resolve
 from apps.core.models import ContentStatus
-from apps.nutrition.models import DishComponent, Food
-from apps.nutrition.services import match_dish
 from apps.foodscan.models import DishKnowledge, ScanReview
 from apps.foodscan.regions import region_of
+from apps.nutrition.models import DishComponent, Food
+from apps.nutrition.services import match_dish
 
 FAMILY_ORDER: tuple[str, ...] = tuple(DishKnowledge.Family.values)
 
@@ -152,8 +152,8 @@ def foods_for(item: AnnotationItem) -> list[dict[str, Any]]:
             ordered.setdefault(str(row["food_id"]), round(float(row.get("grams") or 0)) or None)
     dish = match_dish(label=item.predicted_label, country=item.country)
     if dish is not None:
-        for food_id, grams in DishComponent.objects.filter(dish=dish).values_list("food_id", "grams"):
-            ordered.setdefault(str(food_id), round(float(grams)))
+        for component_food, component_grams in DishComponent.objects.filter(dish=dish).values_list("food_id", "grams"):
+            ordered.setdefault(str(component_food), round(float(component_grams)))
     others = AnnotationItem.objects.filter(country=item.country, predicted_key=item.predicted_key).exclude(pk=item.pk)
     for rows in others.order_by("-created_at").values_list("items", flat=True)[:50]:
         for row in rows or []:

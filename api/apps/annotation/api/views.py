@@ -71,7 +71,7 @@ class ReviewSerializer(serializers.Serializer[Any]):
         choices=ScanReview.UnusableReason.choices, required=False, allow_null=True
     )
     duration_ms = serializers.IntegerField(min_value=0, max_value=3_600_000, required=False, allow_null=True)
-    items = ReviewItemSerializer(many=True, required=False, allow_null=True, max_length=15)
+    items = serializers.ListField(child=ReviewItemSerializer(), max_length=15, required=False, allow_null=True)
     portion = serializers.ChoiceField(choices=PORTIONS, required=False, allow_null=True)
 
     def validate(self, attrs: dict[str, Any]) -> dict[str, Any]:

@@ -71,10 +71,7 @@ def _leaderboard(annotator: Annotator, week_start: datetime) -> dict[str, Any]:
         .values_list("user_id", "n")
     )
     scored = sorted(
-        (
-            (round(correct.get(p.user_id, 0) * (p.reliability if p.reliability is not None else 0.5)), p)
-            for p in peers
-        ),
+        ((round(correct.get(p.user_id, 0) * (p.reliability if p.reliability is not None else 0.5)), p) for p in peers),
         key=lambda pair: (-pair[0], pair[1].created_at),
     )
     rank = next((i + 1 for i, (_, p) in enumerate(scored) if p.pk == annotator.pk), None)
@@ -119,14 +116,11 @@ def me_stats(*, annotator: Annotator, tz: ZoneInfo, now: datetime | None = None)
         labels.setdefault(key, label)
     mastery_min = int(_setting("ANNOTATION_MASTERY_MIN", 20))
     mastery_score = float(_setting("ANNOTATION_MASTERY_SCORE", 0.9))
-    badges = sorted(
-        (
-            {"key": key, "label": labels[key], "reviews": n}
-            for key, n in totals.items()
-            if n >= mastery_min and good[key] / n >= mastery_score
-        ),
-        key=lambda badge: (-badge["reviews"], badge["label"]),
+    mastered = sorted(
+        ((key, n) for key, n in totals.items() if n >= mastery_min and good[key] / n >= mastery_score),
+        key=lambda pair: (-pair[1], labels[pair[0]]),
     )
+    badges = [{"key": key, "label": labels[key], "reviews": n} for key, n in mastered]
     wrong = Counter({key: totals[key] - good[key] for key in totals if totals[key] > good[key]})
     weak = [{"key": key, "label": labels[key], "mistakes": n} for key, n in wrong.most_common(WEAK_DISHES_MAX)]
 

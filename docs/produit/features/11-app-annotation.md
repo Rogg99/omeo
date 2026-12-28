@@ -270,7 +270,11 @@ Tout passe par le contrat OpenAPI existant, sous un préfixe dédié et des perm
 | `PUT /annotation/analyses/{id}/review` | Avis : `verdict` (`confirm`, `wrong_dish`, `unusable`, `skip`), `corrected_dish_key`, `unusable_reason`, `items` corrigés, `portion` |
 | `GET /annotation/dishes/{key}/candidates` | Plats proches pour F5 (fiches du pays et de la région) |
 | `POST /annotation/dish-proposals` | Proposition de fiche « plat absent » (F5, étape 4) |
-| `GET /annotation/me/stats` | Progression, fiabilité, récompenses (F10, F11) |
+| `GET /annotation/me/stats` | Progression, score et palier de fiabilité, plats à revoir (F10, F11, F14) |
+| `GET /annotation/me/warnings` | Avertissements reçus et non lus (F14) |
+| `GET /annotation/me/payroll` | Lot en cours, avis corrects / en attente / non comptés, report, relevés (F15) |
+| `GET /admin/annotation/annotators` · `GET …/{id}` · `POST …/{id}/status` | Liste, fiche, remise à niveau, suspension, réactivation (F16) |
+| `GET /admin/annotation/payroll?week=…` · `POST …/{id}/approve` · `POST …/{id}/paid` | Relevés hebdomadaires, approbation quatre yeux, paiement (F15, F16) |
 | `GET /annotation/arbitration` · `POST …/{id}/decision` | Arbitrage des validateurs (F8) |
 
 Côté serveur, `PUT …/review` appelle `foodscan.services.submit_review` : le consensus et les garde-fous existants s'appliquent tels quels. Prérequis communs avec l'app principale : `corrected_dish_label` dans `FeedbackInput` et le motif `wrong_dish` (question ouverte n°1 de foodscan).
@@ -278,7 +282,11 @@ Côté serveur, `PUT …/review` appelle `foodscan.services.submit_review` : le 
 ## Données à ajouter
 
 - `ScanReview` : `source` (`app`, `annotation`), `verdict`, `unusable_reason`, `duration_ms` (détection des réponses trop rapides), `is_control`.
-- `Annotator` : utilisateur, pays, score de fiabilité, statut (actif, en remise à niveau, suspendu), date d'invitation.
+- `Annotator` : utilisateur, pays, fuseau, score de fiabilité, palier, nombre d'avis jugés, statut (actif, en remise à niveau, suspendu), moyen de paiement, date d'invitation.
+- `ScanReview` (suite) : `judged_at`, `is_correct`, `payable` (calculé au jugement, selon le palier au moment de l'avis).
+- `ReliabilitySnapshot` : score et palier par annotateur et par jour (courbes F14, F16).
+- `AnnotatorWarning` : annotateur, type, valeurs (score, seuil), envoyé le, lu le.
+- `PayrollStatement` : annotateur, semaine, retours corrects, lots, montant USD, report entrant et sortant, régularisations, statut (`draft`, `approved`, `paid`, `frozen`), approuvé par, référence de paiement.
 - `ControlSample` : analyse de référence avec sa réponse attendue.
 - `DishProposal` : libellé nettoyé, photo, auteur, statut de relecture.
 
@@ -329,6 +337,9 @@ Tout le circuit tourne sans intervention humaine, en dehors des avis eux-mêmes 
 | `annotation.expire_items` | chaque jour, 01:30 | Ferme les analyses sans verdict après 14 jours (statut `expired`) ; plus de proposition F13 après 7 jours |
 | `annotation.detect_anomalies` | toutes les heures | Réponses trop rapides, toujours identiques, rafales : suspension automatique et alerte |
 | `annotation.propose_dishes` | chaque jour, 03:00 | Regroupe les « plat absent » proches (trigram) ; au-delà de 5 propositions distinctes, crée une `DishProposal` à relire |
+| `annotation.close_payroll_week` | chaque heure le lundi (par fuseau) | Clôt la semaine des annotateurs dont le lundi 00:00 local est passé : compte les retours corrects payables, calcule les lots (2 USD les 50), le report et les régularisations ; crée le `PayrollStatement` en `draft` ; gèle les comptes suspendus ; prévient `finance` |
+| `annotation.send_warnings` | toutes les heures | Compare palier et signaux aux seuils, crée les `AnnotatorWarning` (au plus un par jour, sauf suspension), notifie l'annotateur (F14) et l'admin (F16) |
+| `annotation.snapshot_reliability` | chaque jour, 00:30 | Fige score et palier du jour pour les courbes |
 | `annotation.daily_report` | chaque jour, 22:00 | Bilan au bot Telegram : avis du jour, file restante, règles activées ou rejetées, annotateurs suspendus |
 | `annotation.purge_media` | chaque jour, 04:00 | Supprime les photos dont la durée de conservation consentie est dépassée, ou dont l'usager a retiré son consentement |
 
@@ -348,7 +359,14 @@ Tout le circuit tourne sans intervention humaine, en dehors des avis eux-mêmes 
 |---|---|---|
 | `ANNOTATION_VERDICT_MIN_AGREE` | 3 | annotateurs fiables d'accord pour un verdict d'analyse |
 | `ANNOTATION_ARBITRATION_AFTER` | 6 | avis sans accord avant envoi en arbitrage |
-| `ANNOTATION_RELIABILITY_MIN` | 0,7 | fiabilité sous laquelle les avis ne comptent plus |
+| `ANNOTATION_RELIABILITY_GOOD` | 0,85 | seuil du palier 🟢 |
+| `ANNOTATION_RELIABILITY_MIN` | 0,7 | sous ce seuil (🟠), les avis ne comptent plus ni pour le consensus ni pour la paie |
+| `ANNOTATION_RELIABILITY_SUSPEND` | 0,6 | sous ce seuil, suspension |
+| `ANNOTATION_RELIABILITY_WINDOW` | 200 | avis jugés pris en compte |
+| `ANNOTATION_CALIBRATION_MIN` | 30 | avis jugés avant un score définitif |
+| `ANNOTATION_PAYROLL_BATCH_SIZE` | 50 | retours corrects par lot |
+| `ANNOTATION_PAYROLL_BATCH_USD` | 2,00 | montant d'un lot |
+| `ANNOTATION_PAYROLL_WEEKLY_CAP_USD` | 40 | plafond hebdomadaire avant examen manuel |
 | `ANNOTATION_CONTROL_RATIO` | 0,1 | part de photos de contrôle dans la file |
 | `ANNOTATION_ITEM_TTL_DAYS` | 14 | fermeture d'une analyse sans verdict |
 | `ANNOTATION_USER_APPLY_DAYS` | 7 | délai pour proposer **Appliquer** à l'usager |
@@ -380,9 +398,11 @@ Tout le circuit tourne sans intervention humaine, en dehors des avis eux-mêmes 
 4. **Lot 4 — enrichissement** : F6 ingrédients, F7 photos de terrain, F11 motivation, F12 hors ligne.
 5. **Lot 5 — retour vers l'usager** : F13 dans l'app Omeo (verdict, notification, Appliquer).
 
+F14 (score et avertissements dans l'app) et F16 (panneau admin) arrivent avec le lot 3. F15 (paie) doit être prêt **avant le premier lundi de campagne rémunérée**.
+
 ## Questions ouvertes
 
 1. App séparée, ou mode « annotation » caché dans l'app principale (moins de maintenance, même binaire) ?
-2. Rémunération des annotateurs : forme, montant, cadre légal par pays.
-3. Seuil de fiabilité sous lequel un avis ne compte plus.
+2. Paiement des annotateurs : moyen (mobile money, autre), frais de transfert à la charge de qui, cadre légal et fiscal par pays (statut de l'annotateur).
+3. Conversion des 2 USD en monnaie locale : taux du jour de la clôture, ou taux fixé par l'équipe ?
 4. Faut-il montrer aux annotateurs le consensus après leur vote (pédagogique) ou jamais (risque d'influence sur les votes suivants) ?

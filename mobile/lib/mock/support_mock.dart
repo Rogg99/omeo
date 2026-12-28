@@ -1,12 +1,12 @@
 import 'dart:typed_data';
 
 import 'package:flutter_riverpod/misc.dart';
-import 'package:omeo/core/api/api_failure.dart';
 import 'package:omeo/features/support/data/support_repository.dart';
 import 'package:omeo/mock/fixtures/support_fixtures.dart';
 import 'package:omeo/mock/mock_backend.dart';
 import 'package:omeo/mock/mock_backend_provider.dart';
 import 'package:omeo_api/omeo_api.dart';
+import 'package:omeo_client/api_failure.dart';
 
 /// Aide et support simulés : les demandes envoyées s'ajoutent à la liste
 /// pendant la session. Premier lancement : aucune demande.

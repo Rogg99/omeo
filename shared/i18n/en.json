@@ -2070,5 +2070,94 @@
       "status_rejected": "Rejected",
       "status_unsubscribed": "Unsubscribed"
     }
+  },
+  "annot": {
+    "name": "Omeo Annot",
+    "login": {
+      "title": "Check meals, earn on every right answer",
+      "subtitle": "Sign in with your Omeo account.",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Sign in",
+      "mfa_unsupported": "This account requires two-factor authentication: use an annotator account."
+    },
+    "invite": {
+      "title": "Your invitation code",
+      "subtitle": "The Omeo team gave you a 10-character code. It links you to your country.",
+      "field": "Code",
+      "submit": "Confirm",
+      "invalid": "Invalid or expired code.",
+      "logout": "Switch account"
+    },
+    "home": {
+      "title": "Tasks",
+      "country": "Country: {country}",
+      "reward_rule": "$0.02 per correct answer, paid weekly",
+      "verify_title": "Check the recognized dish",
+      "verify_body": "One photo, one question, one answer",
+      "start": "Start",
+      "empty": "No cards right now. Come back a little later.",
+      "refresh": "Refresh"
+    },
+    "card": {
+      "progress": "Card {current} of {total}",
+      "question_label": "Question",
+      "question": "Is this dish: {dish}?",
+      "confidence": "AI confidence: {percent}%",
+      "zoom_hint": "Pinch to zoom",
+      "yes": "Yes, that's right",
+      "no": "No, it's another dish",
+      "skip": "I don't know",
+      "unusable": "Unusable photo",
+      "submit": "Confirm and next",
+      "quit": "Quit",
+      "sent": "Answer sent",
+      "undo": "Undo",
+      "photo_error": "Photo unavailable"
+    },
+    "unusable": {
+      "title": "Why is it unusable?",
+      "blurry": "Blurry",
+      "no_food": "No food",
+      "ambiguous": "Several dishes mixed"
+    },
+    "correction": {
+      "title": "It's rather…",
+      "ai": "Other AI ideas",
+      "families": "By family",
+      "submit": "Confirm: {dish}",
+      "pick": "Pick a dish",
+      "empty": "No other known dish in your country yet."
+    },
+    "family": {
+      "sauce": "Sauces",
+      "grill": "Grills",
+      "starch": "Starches",
+      "fritter": "Fritters",
+      "soup": "Soups",
+      "street": "Street food",
+      "other": "Other"
+    },
+    "done": {
+      "title": "Set complete",
+      "body": "{count, plural, one {# answer sent} other {# answers sent}}. Thank you!",
+      "again": "Continue",
+      "home": "Back to tasks"
+    },
+    "me": {
+      "title": "Me",
+      "status_active": "Active account",
+      "status_suspended": "Suspended account",
+      "since": "Annotator since {date}",
+      "logout": "Sign out"
+    },
+    "nav": {
+      "tasks": "Tasks",
+      "me": "Me"
+    },
+    "error": {
+      "not_annotator": "This account is not an annotator.",
+      "card_gone": "This card has already been decided. Moving to the next one."
+    }
   }
 }

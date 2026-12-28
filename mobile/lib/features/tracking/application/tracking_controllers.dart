@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
-import 'package:omeo/core/api/api_failure.dart';
 import 'package:omeo/core/offline/offline_queue.dart';
 import 'package:omeo/core/offline/offline_store.dart';
 import 'package:omeo/features/auth/application/session.dart';
@@ -9,6 +8,7 @@ import 'package:omeo/features/tracking/application/home_controller.dart';
 import 'package:omeo/features/tracking/data/health.dart';
 import 'package:omeo/features/tracking/data/tracking_repository.dart';
 import 'package:omeo_api/omeo_api.dart';
+import 'package:omeo_client/api_failure.dart';
 import 'package:uuid/uuid.dart';
 
 /// Types d'écriture du suivi dans la file hors connexion.

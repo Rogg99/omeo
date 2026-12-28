@@ -2,10 +2,10 @@ import 'dart:async';
 
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:omeo/core/api/api_failure.dart';
 import 'package:omeo/core/api/api_providers.dart';
 import 'package:omeo/core/offline/offline_database.dart';
 import 'package:omeo/core/offline/offline_store.dart';
+import 'package:omeo_client/api_failure.dart';
 import 'package:uuid/uuid.dart';
 
 /// Rejoue une écriture en attente auprès de l'API. Fourni par le module qui

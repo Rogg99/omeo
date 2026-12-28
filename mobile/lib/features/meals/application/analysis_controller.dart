@@ -2,11 +2,11 @@ import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:omeo/core/api/api_failure.dart';
 import 'package:omeo/core/api/api_providers.dart';
 import 'package:omeo/features/meals/data/meals_repository.dart';
 import 'package:omeo/features/meals/data/photo_compressor.dart';
 import 'package:omeo_api/omeo_api.dart';
+import 'package:omeo_client/api_failure.dart';
 import 'package:uuid/uuid.dart';
 
 /// Étape visible du parcours d'analyse (MEA-03).

@@ -4,7 +4,6 @@ import 'package:alchemist/alchemist.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:omeo/core/api/api_failure.dart';
 import 'package:omeo/core/l10n/gen/app_localizations.dart';
 import 'package:omeo/features/tracking/data/home_repository.dart';
 import 'package:omeo/features/tracking/presentation/home_screen.dart';
@@ -12,6 +11,7 @@ import 'package:omeo/mock/fixtures/home_fixtures.dart';
 import 'package:omeo/mock/mock_backend.dart';
 import 'package:omeo/mock/repositories/home_mock_repository.dart';
 import 'package:omeo_api/omeo_api.dart' hide Locale;
+import 'package:omeo_client/api_failure.dart';
 import 'package:omeo_ui/theme/omeo_theme.dart';
 
 import '../../helpers/pump_app.dart';

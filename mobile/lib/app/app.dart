@@ -5,7 +5,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:omeo/app/router.dart';
 import 'package:omeo/core/api/api_providers.dart';
-import 'package:omeo/core/api/global_errors.dart';
 import 'package:omeo/core/l10n/gen/app_localizations.dart';
 import 'package:omeo/features/auth/application/session.dart';
 import 'package:omeo/features/auth/auth_paths.dart';
@@ -17,6 +16,7 @@ import 'package:omeo/features/subscription/presentation/quota_exhausted_sheet.da
 import 'package:omeo/features/subscription/subscription_paths.dart';
 import 'package:omeo/features/support/presentation/system_screens.dart';
 import 'package:omeo/features/support/support_paths.dart';
+import 'package:omeo_client/global_errors.dart';
 import 'package:omeo_ui/theme/omeo_theme.dart';
 import 'package:omeo_ui/widgets/widgets.dart';
 

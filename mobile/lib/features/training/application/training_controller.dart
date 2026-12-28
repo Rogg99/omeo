@@ -2,10 +2,10 @@ import 'dart:io';
 
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:omeo/core/api/api_failure.dart';
 import 'package:omeo/core/api/api_providers.dart';
 import 'package:omeo/features/training/data/training_repository.dart';
 import 'package:omeo_api/omeo_api.dart';
+import 'package:omeo_client/api_failure.dart';
 import 'package:path_provider/path_provider.dart';
 
 /// Séances filtrées (EXO-03).

@@ -987,7 +987,14 @@ packages:
       path: "packages/omeo_api"
       relative: true
     source: path
-    version: "1.7.0"
+    version: "1.9.1"
+  omeo_client:
+    dependency: "direct main"
+    description:
+      path: "packages/omeo_client"
+      relative: true
+    source: path
+    version: "1.0.0"
   omeo_ui:
     dependency: "direct main"
     description:

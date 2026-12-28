@@ -1,0 +1,16 @@
+name: omeo_client
+description: Socle réseau Omeo (client Dio, jetons, erreurs problem+json, épinglage TLS), partagé par l'app Omeo et l'app d'annotation.
+publish_to: none
+version: 1.0.0
+
+environment:
+  sdk: ^3.10.0
+
+dependencies:
+  dio: ^5.7.0
+  flutter_secure_storage: ^11.2.0
+  omeo_api:
+    path: ../omeo_api
+
+dev_dependencies:
+  very_good_analysis: ^10.0.0

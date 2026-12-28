@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:omeo/core/api/api_failure.dart';
+import 'package:omeo_client/api_failure.dart';
 
 /// Événement d'erreur traité au niveau de l'app (écran ou feuille dédiés),
 /// quel que soit l'écran qui a fait l'appel.

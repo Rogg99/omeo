@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:omeo/core/api/api_failure.dart';
 import 'package:omeo/core/offline/offline_queue.dart';
 import 'package:omeo/core/offline/offline_store.dart';
+import 'package:omeo_client/api_failure.dart';
 
 void main() {
   late MemoryOfflineStore store;

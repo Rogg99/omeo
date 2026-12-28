@@ -1,5 +1,5 @@
-import 'package:omeo/core/api/api_failure.dart';
 import 'package:omeo/core/l10n/gen/app_localizations.dart';
+import 'package:omeo_client/api_failure.dart';
 
 /// Message à afficher pour une erreur, choisi selon son code (règle 2).
 /// Le `detail` traduit par l'API est préféré quand il existe.

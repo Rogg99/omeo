@@ -1,6 +1,5 @@
 import 'package:flutter_riverpod/misc.dart';
 import 'package:omeo/core/api/api_providers.dart';
-import 'package:omeo/core/api/token_store.dart';
 import 'package:omeo/mock/activity_mock.dart';
 import 'package:omeo/mock/auth_mock.dart';
 import 'package:omeo/mock/blog_mock.dart';
@@ -15,6 +14,7 @@ import 'package:omeo/mock/subscription_mock.dart';
 import 'package:omeo/mock/support_mock.dart';
 import 'package:omeo/mock/tracking_mock.dart';
 import 'package:omeo/mock/training_mock.dart';
+import 'package:omeo_client/token_store.dart';
 
 export 'package:omeo/mock/mock_backend_provider.dart';
 

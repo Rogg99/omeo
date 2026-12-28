@@ -3027,5 +3027,94 @@
       "status_rejected": "Refusés",
       "status_unsubscribed": "Désinscrits"
     }
+  },
+  "annot": {
+    "name": "Omeo Annot",
+    "login": {
+      "title": "Vérifie les repas, gagne à chaque bonne réponse",
+      "subtitle": "Connecte-toi avec ton compte Omeo.",
+      "email": "Email",
+      "password": "Mot de passe",
+      "submit": "Se connecter",
+      "mfa_unsupported": "Ce compte demande une double authentification : utilise un compte annotateur."
+    },
+    "invite": {
+      "title": "Ton code d'invitation",
+      "subtitle": "L'équipe Omeo t'a remis un code de 10 caractères. Il te rattache à ton pays.",
+      "field": "Code",
+      "submit": "Valider",
+      "invalid": "Code invalide ou expiré.",
+      "logout": "Changer de compte"
+    },
+    "home": {
+      "title": "Tâches",
+      "country": "Pays : {country}",
+      "reward_rule": "0,02 $ par réponse correcte, payés chaque semaine",
+      "verify_title": "Vérifier le plat reconnu",
+      "verify_body": "Une photo, une question, une réponse",
+      "start": "Commencer",
+      "empty": "Aucune carte pour l'instant. Reviens un peu plus tard.",
+      "refresh": "Actualiser"
+    },
+    "card": {
+      "progress": "Carte {current} sur {total}",
+      "question_label": "Question",
+      "question": "Ce plat est-il : {dish} ?",
+      "confidence": "Confiance de l'IA : {percent} %",
+      "zoom_hint": "Pince pour zoomer",
+      "yes": "Oui, c'est bien ça",
+      "no": "Non, c'est un autre plat",
+      "skip": "Je ne sais pas",
+      "unusable": "Photo inexploitable",
+      "submit": "Valider et suivante",
+      "quit": "Quitter",
+      "sent": "Avis envoyé",
+      "undo": "Annuler",
+      "photo_error": "Photo indisponible"
+    },
+    "unusable": {
+      "title": "Pourquoi est-elle inexploitable ?",
+      "blurry": "Floue",
+      "no_food": "Pas de nourriture",
+      "ambiguous": "Plusieurs plats mélangés"
+    },
+    "correction": {
+      "title": "C'est plutôt…",
+      "ai": "Autres idées de l'IA",
+      "families": "Par famille",
+      "submit": "Valider : {dish}",
+      "pick": "Choisis un plat",
+      "empty": "Aucun autre plat connu dans ton pays pour l'instant."
+    },
+    "family": {
+      "sauce": "Sauces",
+      "grill": "Grillades",
+      "starch": "Féculents",
+      "fritter": "Beignets",
+      "soup": "Soupes",
+      "street": "Plats de rue",
+      "other": "Autres"
+    },
+    "done": {
+      "title": "Série terminée",
+      "body": "{count, plural, one {# avis envoyé} other {# avis envoyés}}. Merci !",
+      "again": "Continuer",
+      "home": "Retour aux tâches"
+    },
+    "me": {
+      "title": "Moi",
+      "status_active": "Compte actif",
+      "status_suspended": "Compte suspendu",
+      "since": "Annotateur depuis le {date}",
+      "logout": "Se déconnecter"
+    },
+    "nav": {
+      "tasks": "Tâches",
+      "me": "Moi"
+    },
+    "error": {
+      "not_annotator": "Ce compte n'est pas annotateur.",
+      "card_gone": "Cette carte a déjà été tranchée. Passons à la suivante."
+    }
   }
 }

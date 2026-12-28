@@ -5,7 +5,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:omeo/core/api/tls_roots.dart';
+import 'package:omeo_client/tls_roots.dart';
 
 /// Vérifie contre les vrais serveurs que les racines épinglées suffisent.
 void main() {

@@ -1,7 +1,6 @@
 import 'dart:typed_data';
 
 import 'package:flutter_riverpod/misc.dart';
-import 'package:omeo/core/api/api_failure.dart';
 import 'package:omeo/features/profile/application/profile_controllers.dart';
 import 'package:omeo/features/profile/data/profile_repository.dart';
 import 'package:omeo/mock/auth_mock.dart';
@@ -10,8 +9,9 @@ import 'package:omeo/mock/fixtures/auth_fixtures.dart';
 import 'package:omeo/mock/fixtures/profile_fixtures.dart';
 import 'package:omeo/mock/mock_backend.dart';
 import 'package:omeo/mock/mock_backend_provider.dart';
-import 'package:omeo_api/omeo_api.dart' hide Image;
 import 'package:omeo_api/omeo_api.dart' as api show Image;
+import 'package:omeo_api/omeo_api.dart' hide Image;
+import 'package:omeo_client/api_failure.dart';
 
 /// Profil, compte et confidentialité simulés. L'utilisateur modifié est
 /// gardé dans l'état du faux serveur (partagé avec l'authentification).

@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:omeo/core/api/api_failure.dart';
 import 'package:omeo/core/api/api_providers.dart';
 import 'package:omeo_api/omeo_api.dart';
+import 'package:omeo_client/api_failure.dart';
 
 /// Accueil : journée résumée, semaine, actions rapides et ce qui est en cours.
 abstract interface class HomeRepository {

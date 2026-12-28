@@ -4,7 +4,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:omeo/app/app.dart';
 import 'package:omeo/app/bootstrap.dart';
 import 'package:omeo/core/api/api_providers.dart';
-import 'package:omeo/core/api/global_errors.dart';
 import 'package:omeo/core/config/app_config.dart';
 import 'package:omeo/core/offline/offline_queue.dart';
 import 'package:omeo/core/offline/offline_store.dart';
@@ -12,6 +11,7 @@ import 'package:omeo/features/auth/application/session.dart';
 import 'package:omeo/mock/fixtures/auth_fixtures.dart';
 import 'package:omeo/mock/mock_backend.dart';
 import 'package:omeo/mock/mock_overrides.dart';
+import 'package:omeo_client/global_errors.dart';
 import 'package:omeo_ui/theme/omeo_theme.dart';
 import 'package:omeo_ui/theme/tokens.g.dart';
 

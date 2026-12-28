@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:omeo/core/api/api_failure.dart';
 import 'package:omeo/core/offline/offline_queue.dart';
 import 'package:omeo/core/offline/offline_store.dart';
 import 'package:omeo/features/tracking/application/tracking_controllers.dart';
@@ -12,6 +11,7 @@ import 'package:omeo/features/tracking/presentation/progress_screen.dart';
 import 'package:omeo/features/tracking/presentation/weight_screen.dart';
 import 'package:omeo/mock/mock_backend.dart';
 import 'package:omeo/mock/tracking_mock.dart';
+import 'package:omeo_client/api_failure.dart';
 
 import '../auth/auth_test_app.dart';
 

@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
-import 'package:omeo/core/api/api_failure.dart';
 import 'package:omeo/core/l10n/error_messages.dart';
 import 'package:omeo/core/l10n/formatters.dart';
 import 'package:omeo/core/l10n/gen/app_localizations.dart';
@@ -19,6 +18,7 @@ import 'package:omeo_api/omeo_api.dart'
         ProgramDayViewStatusEnum,
         ProgramDayViewTasksInner,
         ProgramDayViewTasksInnerValidationEnum;
+import 'package:omeo_client/api_failure.dart';
 import 'package:omeo_ui/theme/omeo_theme.dart';
 import 'package:omeo_ui/theme/tokens.g.dart';
 import 'package:omeo_ui/widgets/widgets.dart';

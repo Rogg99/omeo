@@ -1,10 +1,10 @@
 import 'dart:typed_data';
 
-import 'package:omeo/core/api/api_failure.dart';
 import 'package:omeo/features/meals/data/meals_repository.dart';
 import 'package:omeo/mock/fixtures/meals_fixtures.dart';
 import 'package:omeo/mock/mock_backend.dart';
 import 'package:omeo_api/omeo_api.dart';
+import 'package:omeo_client/api_failure.dart';
 import 'package:uuid/uuid.dart';
 
 /// État de session des repas simulés, conservé dans [MockBackend.state].

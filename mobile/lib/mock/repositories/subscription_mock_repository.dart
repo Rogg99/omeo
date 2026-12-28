@@ -1,8 +1,8 @@
-import 'package:omeo/core/api/api_failure.dart';
 import 'package:omeo/features/subscription/data/subscription_repository.dart';
 import 'package:omeo/mock/fixtures/subscription_fixtures.dart';
 import 'package:omeo/mock/mock_backend.dart';
 import 'package:omeo_api/omeo_api.dart';
+import 'package:omeo_client/api_failure.dart';
 
 /// Abonnement simulé : l'état suit le scénario, puis passe en Plus après un
 /// achat vérifié ou une restauration.

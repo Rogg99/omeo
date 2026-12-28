@@ -3,11 +3,11 @@ import 'dart:io';
 
 import 'package:dio/dio.dart';
 import 'package:dio/io.dart';
-import 'package:omeo/core/api/global_errors.dart';
-import 'package:omeo/core/api/interceptors.dart';
-import 'package:omeo/core/api/tls_roots.dart';
-import 'package:omeo/core/api/token_store.dart';
 import 'package:omeo_api/omeo_api.dart';
+import 'package:omeo_client/global_errors.dart';
+import 'package:omeo_client/interceptors.dart';
+import 'package:omeo_client/tls_roots.dart';
+import 'package:omeo_client/token_store.dart';
 
 /// Paramètres de construction du client HTTP.
 typedef ApiClientOptions = ({

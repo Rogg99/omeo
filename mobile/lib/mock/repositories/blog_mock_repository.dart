@@ -1,9 +1,9 @@
-import 'package:omeo/core/api/api_failure.dart';
 import 'package:omeo/features/blog/application/blog_controller.dart';
 import 'package:omeo/features/blog/data/blog_repository.dart';
 import 'package:omeo/mock/fixtures/blog_fixtures.dart';
 import 'package:omeo/mock/mock_backend.dart';
 import 'package:omeo_api/omeo_api.dart';
+import 'package:omeo_client/api_failure.dart';
 
 /// Écritures de la session : likes et commentaires, avec les règles de
 /// l'API (réponse à un niveau, 15 minutes pour modifier, racine supprimée

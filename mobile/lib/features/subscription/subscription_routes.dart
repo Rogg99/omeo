@@ -4,7 +4,6 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:omeo/app/navigation/feature_routes.dart';
-import 'package:omeo/core/api/api_failure.dart';
 import 'package:omeo/core/api/api_providers.dart';
 import 'package:omeo/core/config/app_config.dart';
 import 'package:omeo/core/platform/external_links.dart';
@@ -14,6 +13,7 @@ import 'package:omeo/features/subscription/presentation/paywall_screen.dart';
 import 'package:omeo/features/subscription/presentation/referral_screen.dart';
 import 'package:omeo/features/subscription/presentation/subscription_screen.dart';
 import 'package:omeo/features/subscription/subscription_paths.dart';
+import 'package:omeo_client/api_failure.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 

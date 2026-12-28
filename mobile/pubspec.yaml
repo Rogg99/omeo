@@ -34,6 +34,8 @@ dependencies:
   keep_screen_on: ^5.0.0
   omeo_api:
     path: packages/omeo_api
+  omeo_client:
+    path: packages/omeo_client
   omeo_ui:
     path: packages/omeo_ui
   package_info_plus: ^10.2.2

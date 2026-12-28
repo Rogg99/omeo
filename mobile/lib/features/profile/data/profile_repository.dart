@@ -2,10 +2,10 @@ import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:omeo/core/api/api_failure.dart';
 import 'package:omeo/core/api/api_providers.dart';
-import 'package:omeo_api/omeo_api.dart' hide Image;
 import 'package:omeo_api/omeo_api.dart' as api show Image;
+import 'package:omeo_api/omeo_api.dart' hide Image;
+import 'package:omeo_client/api_failure.dart';
 
 /// Compte Google ou Apple lié.
 typedef SocialAccount = ListSocialAccounts200ResponseInner;

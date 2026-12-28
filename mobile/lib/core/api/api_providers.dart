@@ -3,10 +3,10 @@ import 'dart:io';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:omeo/app/bootstrap.dart';
-import 'package:omeo/core/api/api_client.dart';
-import 'package:omeo/core/api/global_errors.dart';
-import 'package:omeo/core/api/token_store.dart';
 import 'package:omeo_api/omeo_api.dart';
+import 'package:omeo_client/api_client.dart';
+import 'package:omeo_client/global_errors.dart';
+import 'package:omeo_client/token_store.dart';
 
 /// Bus des erreurs globales, unique pour toute l'app.
 final globalErrorBusProvider = Provider<GlobalErrorBus>((ref) {

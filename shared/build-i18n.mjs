@@ -7,6 +7,7 @@
  * Espaces de noms : common + errors sont partagés ; app → mobile, web → site, admin → back-office.
  * Sorties (ne jamais les modifier à la main ; le script s'arrête s'il y trouve une clé absente de shared/i18n) :
  *   mobile/lib/core/l10n/arb/app_<lang>.arb   (flutter gen_l10n ; clés en camelCase)
+ *   annot/lib/l10n/arb/app_<lang>.arb         (app d'annotation, flutter gen_l10n)
  *   web/messages/<lang>.json                  (next-intl ; clés imbriquées)
  *   admin/messages/<lang>.json                (next-intl)
  *
@@ -31,7 +32,10 @@ const TARGETS = {
   mobile: ["common", "errors", "app"],
   web: ["common", "errors", "web"],
   admin: ["common", "errors", "admin"],
+  annot: ["common", "errors", "annot"],
 };
+// Apps Flutter : fichiers ARB (clés en camelCase) au lieu de JSON imbriqué.
+const ARB_DIRS = { mobile: "mobile/lib/core/l10n/arb", annot: "annot/lib/l10n/arb" };
 const strict = process.argv.includes("--strict");
 
 function flatten(obj, prefix = "") {
@@ -159,7 +163,7 @@ async function orphanKeys() {
   const orphans = [];
   for (const app of Object.keys(TARGETS)) {
     for (const locale of LOCALES) {
-      const path = app === "mobile" ? `mobile/lib/core/l10n/arb/app_${locale}.arb` : `${app}/messages/${locale}.json`;
+      const path = app in ARB_DIRS ? `${ARB_DIRS[app]}/app_${locale}.arb` : `${app}/messages/${locale}.json`;
       let current;
       try {
         current = JSON.parse(await readFile(resolve(repo, path), "utf8"));
@@ -167,7 +171,7 @@ async function orphanKeys() {
         continue; // fichier pas encore généré
       }
       const keys =
-        app === "mobile"
+        app in ARB_DIRS
           ? Object.keys(current).filter((k) => !k.startsWith("@") && !camelSource.has(k))
           : Object.keys(flatten(current)).filter((k) => !(k in source));
       orphans.push(...keys.map((k) => `${path} : ${k}`));
@@ -188,7 +192,7 @@ for (const [app, namespaces] of Object.entries(TARGETS)) {
   const keys = Object.keys(source).filter((k) => namespaces.includes(k.split(".")[0]));
   for (const locale of LOCALES) {
     const messages = Object.fromEntries(keys.map((k) => [k, resolveMessage(locale, k)]));
-    if (app === "mobile") {
+    if (app in ARB_DIRS) {
       const arb = { "@@locale": locale };
       for (const [k, m] of Object.entries(messages)) {
         const id = camel(k);
@@ -204,7 +208,7 @@ for (const [app, namespaces] of Object.entries(TARGETS)) {
             : {};
         }
       }
-      const out = resolve(repo, `mobile/lib/core/l10n/arb/app_${locale}.arb`);
+      const out = resolve(repo, `${ARB_DIRS[app]}/app_${locale}.arb`);
       await mkdir(dirname(out), { recursive: true });
       await writeFile(out, `${JSON.stringify(arb, null, 2)}\n`);
     } else {

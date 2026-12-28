@@ -1,10 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:omeo/core/api/api_failure.dart';
 import 'package:omeo/features/blog/presentation/blog_markdown.dart';
 import 'package:omeo/mock/fixtures/blog_fixtures.dart';
 import 'package:omeo/mock/mock_backend.dart';
 import 'package:omeo/mock/repositories/blog_mock_repository.dart';
 import 'package:omeo_api/omeo_api.dart';
+import 'package:omeo_client/api_failure.dart';
 
 void main() {
   group('Markdown des articles', () {

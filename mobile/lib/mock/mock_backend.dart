@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:omeo/core/api/api_failure.dart';
 import 'package:omeo/mock/mock_language.dart';
+import 'package:omeo_client/api_failure.dart';
 
 /// Scénarios du panneau de développement (socle commun, « mock réaliste »).
 enum MockScenario {

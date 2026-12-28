@@ -1,12 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:omeo/core/api/api_failure.dart';
 import 'package:omeo/features/subscription/application/subscription_controller.dart';
 import 'package:omeo/features/subscription/data/store_billing.dart';
 import 'package:omeo/features/subscription/data/subscription_repository.dart';
 import 'package:omeo/mock/mock_backend.dart';
 import 'package:omeo/mock/repositories/subscription_mock_repository.dart';
 import 'package:omeo_api/omeo_api.dart';
+import 'package:omeo_client/api_failure.dart';
 
 final _log = <String>[];
 

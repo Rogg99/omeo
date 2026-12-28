@@ -1,9 +1,9 @@
 import 'dart:async';
 
 import 'package:dio/dio.dart';
-import 'package:omeo/core/api/api_failure.dart';
-import 'package:omeo/core/api/global_errors.dart';
-import 'package:omeo/core/api/token_store.dart';
+import 'package:omeo_client/api_failure.dart';
+import 'package:omeo_client/global_errors.dart';
+import 'package:omeo_client/token_store.dart';
 
 /// En-têtes communs (conventions-api.md) : langue, fuseau et client.
 class ClientHeadersInterceptor extends Interceptor {

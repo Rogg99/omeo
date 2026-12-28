@@ -10,6 +10,8 @@ Un prompt par livrable, à donner à un agent de code (Claude Code) **ouvert à 
 | Site web | [web.md](web.md) | contrat, puis données simulées, puis API réelle module par module |
 | Animations d'exercices | [exercices-motion.md](exercices-motion.md) | contrat (champ `animation` à proposer), puis widget mobile, puis lecteur web et admin |
 
+Prompt d'exploitation (pas un livrable de code) : [gestionnaire.md](gestionnaire.md), l'IA d'aide à la décision qui fait tourner la production (voir [exploitation-autonome.md](../technique/exploitation-autonome.md)).
+
 Chaque prompt commence par le **socle commun** ci-dessous : il faut le coller en tête du prompt du livrable.
 
 ---

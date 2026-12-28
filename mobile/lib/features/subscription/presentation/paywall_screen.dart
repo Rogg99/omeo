@@ -7,9 +7,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:omeo/core/api/api_failure.dart';
 import 'package:omeo/core/l10n/error_messages.dart';
 import 'package:omeo/core/l10n/gen/app_localizations.dart';
-import 'package:omeo/core/theme/omeo_theme.dart';
-import 'package:omeo/core/theme/tokens.g.dart';
-import 'package:omeo/core/widgets/widgets.dart';
 import 'package:omeo/features/meals/application/quotas_controller.dart';
 import 'package:omeo/features/subscription/application/subscription_controller.dart';
 import 'package:omeo/features/subscription/data/store_billing.dart';
@@ -19,6 +16,9 @@ import 'package:omeo_api/omeo_api.dart'
         PlanTier,
         QuotaFeatureEnum,
         SubscriptionState;
+import 'package:omeo_ui/theme/omeo_theme.dart';
+import 'package:omeo_ui/theme/tokens.g.dart';
+import 'package:omeo_ui/widgets/widgets.dart';
 
 /// Présentation d'Omeo Plus (PLS-01) : situation actuelle, annuel mis en
 /// avant avec son économie, bénéfices et mentions du store. Fermable.

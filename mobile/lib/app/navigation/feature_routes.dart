@@ -2,7 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:omeo/core/l10n/gen/app_localizations.dart';
-import 'package:omeo/core/widgets/widgets.dart';
+import 'package:omeo_ui/widgets/widgets.dart';
 
 /// Onglets de la barre principale, dans l'ordre d'affichage (deux de chaque
 /// côté de l'action centrale).

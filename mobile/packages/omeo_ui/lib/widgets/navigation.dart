@@ -4,10 +4,10 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:omeo/core/theme/omeo_theme.dart';
-import 'package:omeo/core/theme/tokens.g.dart';
-import 'package:omeo/core/widgets/buttons.dart';
-import 'package:omeo/core/widgets/omeo_icon.dart';
+import 'package:omeo_ui/theme/omeo_theme.dart';
+import 'package:omeo_ui/theme/tokens.g.dart';
+import 'package:omeo_ui/widgets/buttons.dart';
+import 'package:omeo_ui/widgets/omeo_icon.dart';
 
 /// En-tête des onglets principaux (`appbar`) : logo, aide, notifications.
 class OmeoAppBar extends StatelessWidget {

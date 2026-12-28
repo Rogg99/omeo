@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:omeo/core/offline/offline_queue.dart';
 import 'package:omeo/core/offline/offline_store.dart';
-import 'package:omeo/core/widgets/widgets.dart';
 import 'package:omeo/features/auth/application/session.dart';
 import 'package:omeo/features/profile/application/app_settings.dart';
 import 'package:omeo/features/profile/application/profile_controllers.dart';
@@ -20,6 +19,7 @@ import 'package:omeo/mock/mock_backend.dart';
 import 'package:omeo/mock/profile_mock.dart';
 import 'package:omeo/mock/tracking_mock.dart';
 import 'package:omeo_api/omeo_api.dart';
+import 'package:omeo_ui/widgets/widgets.dart';
 
 import '../auth/auth_test_app.dart';
 

@@ -6,7 +6,7 @@
  * Génère, sans jamais les éditer à la main :
  *   admin/src/styles/tokens.css          variables CSS, thème clair et thème sombre
  *   web/src/styles/tokens.css            idem
- *   mobile/lib/core/theme/tokens.g.dart  constantes Dart (OmeoTokens.light / OmeoTokens.dark)
+ *   mobile/packages/omeo_ui/lib/theme/tokens.g.dart  constantes Dart (OmeoTokens.light / OmeoTokens.dark)
  */
 import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
@@ -190,11 +190,11 @@ async function buildDart() {
     "}",
     "",
   ];
-  const out = resolve(repo, "mobile/lib/core/theme/tokens.g.dart");
+  const out = resolve(repo, "mobile/packages/omeo_ui/lib/theme/tokens.g.dart");
   await mkdir(dirname(out), { recursive: true });
   await writeFile(out, lines.join("\n").replace("import 'package:flutter/painting.dart';", "import 'package:flutter/animation.dart';\nimport 'package:flutter/painting.dart';"));
 }
 
 await buildCss();
 await buildDart();
-console.log("Tokens générés : admin/src/styles, web/src/styles, mobile/lib/core/theme/tokens.g.dart");
+console.log("Tokens générés : admin/src/styles, web/src/styles, mobile/packages/omeo_ui/lib/theme/tokens.g.dart");

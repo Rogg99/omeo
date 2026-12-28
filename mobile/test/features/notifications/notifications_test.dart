@@ -1,7 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:omeo/core/widgets/widgets.dart';
 import 'package:omeo/features/notifications/application/notifications_controllers.dart';
 import 'package:omeo/features/notifications/notifications_routes.dart';
 import 'package:omeo/features/notifications/presentation/notification_settings_screen.dart';
@@ -10,6 +9,7 @@ import 'package:omeo/mock/mock_backend.dart';
 import 'package:omeo/mock/mock_backend_provider.dart';
 import 'package:omeo/mock/notifications_mock.dart';
 import 'package:omeo/mock/profile_mock.dart';
+import 'package:omeo_ui/widgets/widgets.dart';
 
 import '../auth/auth_test_app.dart';
 

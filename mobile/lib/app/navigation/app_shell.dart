@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:omeo/app/navigation/feature_routes.dart';
 import 'package:omeo/core/l10n/gen/app_localizations.dart';
-import 'package:omeo/core/widgets/widgets.dart';
+import 'package:omeo_ui/widgets/widgets.dart';
 
 /// Coquille des onglets : la page de l'onglet courant sous la barre
 /// flottante. Un onglet sans module enregistré reste visible mais inactif.

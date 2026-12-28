@@ -34,6 +34,8 @@ dependencies:
   keep_screen_on: ^5.0.0
   omeo_api:
     path: packages/omeo_api
+  omeo_ui:
+    path: packages/omeo_ui
   package_info_plus: ^10.2.2
   path_provider: ^2.1.6
   permission_handler: ^12.0.1 # 13.x tire permission_handler_android 14 (AGP 9) ; projet en AGP 8

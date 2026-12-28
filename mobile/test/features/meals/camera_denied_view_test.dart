@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:omeo/core/l10n/gen/app_localizations.dart';
-import 'package:omeo/core/theme/omeo_theme.dart';
 import 'package:omeo/features/meals/presentation/camera_screen.dart';
+import 'package:omeo_ui/theme/omeo_theme.dart';
 
 void main() {
   testWidgets('caméra refusée : réglages, galerie et fermeture', (

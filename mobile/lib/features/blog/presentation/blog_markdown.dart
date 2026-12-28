@@ -3,8 +3,8 @@ import 'dart:async';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:omeo/core/platform/external_links.dart';
-import 'package:omeo/core/theme/omeo_theme.dart';
-import 'package:omeo/core/theme/tokens.g.dart';
+import 'package:omeo_ui/theme/omeo_theme.dart';
+import 'package:omeo_ui/theme/tokens.g.dart';
 
 /// Bloc d'un article : le corps est du Markdown simple (titres, paragraphes,
 /// listes, citations, tableaux), écrit et relu par l'équipe.

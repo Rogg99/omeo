@@ -4,12 +4,12 @@ import 'package:flutter/material.dart' hide Notification;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:omeo/core/l10n/error_messages.dart';
 import 'package:omeo/core/l10n/gen/app_localizations.dart';
-import 'package:omeo/core/theme/omeo_theme.dart';
-import 'package:omeo/core/theme/tokens.g.dart';
-import 'package:omeo/core/widgets/widgets.dart';
 import 'package:omeo/features/notifications/application/notifications_controllers.dart';
 import 'package:omeo/features/profile/presentation/goal_labels.dart';
 import 'package:omeo_api/omeo_api.dart' show Notification;
+import 'package:omeo_ui/theme/omeo_theme.dart';
+import 'package:omeo_ui/theme/tokens.g.dart';
+import 'package:omeo_ui/widgets/widgets.dart';
 
 /// Pastille d'une notification selon sa catégorie.
 (OmeoIcons, OmeoTone) notificationBadge(String category) => switch (category) {

@@ -16,7 +16,7 @@ pnpm --dir shared build:tokens  # après chaque modification
 | Sortie | Utilisation |
 |---|---|
 | `admin/src/styles/tokens.css`, `web/src/styles/tokens.css` | Variables CSS : `:root` pour le clair, `[data-theme="dark"]` pour le sombre, et `prefers-color-scheme` quand aucun thème n'est forcé. À brancher sur le thème Tailwind 4 (`@theme inline { --color-bg: var(--bg); … }`) |
-| `mobile/lib/core/theme/tokens.g.dart` | `OmeoTokens.light` et `OmeoTokens.dark` (classe `OmeoThemeTokens`), plus les constantes de palette, typographie, rayons, espacements et mouvement. À exposer via une `ThemeExtension` et à mapper sur `ColorScheme` |
+| `mobile/packages/omeo_ui/lib/theme/tokens.g.dart` | `OmeoTokens.light` et `OmeoTokens.dark` (classe `OmeoThemeTokens`), plus les constantes de palette, typographie, rayons, espacements et mouvement. À exposer via une `ThemeExtension` et à mapper sur `ColorScheme` |
 
 ## Noms (identiques sur toutes les plateformes)
 

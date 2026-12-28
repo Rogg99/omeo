@@ -6,9 +6,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:omeo/core/api/api_failure.dart';
 import 'package:omeo/core/l10n/error_messages.dart';
 import 'package:omeo/core/l10n/gen/app_localizations.dart';
-import 'package:omeo/core/theme/omeo_theme.dart';
-import 'package:omeo/core/theme/tokens.g.dart';
-import 'package:omeo/core/widgets/widgets.dart';
 import 'package:omeo/features/content/application/content_controller.dart';
 import 'package:omeo/features/content/presentation/plants_screen.dart'
     show plantTagTone, plantTags;
@@ -16,6 +13,9 @@ import 'package:omeo/features/content/presentation/recipes_screen.dart'
     show RecipeCard;
 import 'package:omeo/features/content/presentation/remote_image.dart';
 import 'package:omeo_api/omeo_api.dart' show PlantDetail;
+import 'package:omeo_ui/theme/omeo_theme.dart';
+import 'package:omeo_ui/theme/tokens.g.dart';
+import 'package:omeo_ui/widgets/widgets.dart';
 
 /// Fiche plante (PLA-02) : usage traditionnel et bienfaits dépliables ;
 /// précautions et contre-indications toujours visibles ; mention en bas.

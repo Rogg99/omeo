@@ -6,10 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:omeo/core/l10n/error_messages.dart';
 import 'package:omeo/core/l10n/formatters.dart';
 import 'package:omeo/core/l10n/gen/app_localizations.dart';
-import 'package:omeo/core/theme/omeo_theme.dart';
-import 'package:omeo/core/theme/tokens.g.dart';
 import 'package:omeo/core/units/units.dart';
-import 'package:omeo/core/widgets/widgets.dart';
 import 'package:omeo/features/auth/application/session.dart';
 import 'package:omeo/features/auth/presentation/auth_widgets.dart';
 import 'package:omeo/features/onboarding/data/onboarding_draft.dart';
@@ -19,6 +16,9 @@ import 'package:omeo/features/profile/presentation/goal_labels.dart';
 import 'package:omeo/features/profile/presentation/settings_screens.dart';
 import 'package:omeo/features/profile/presentation/unit_format.dart';
 import 'package:omeo_api/omeo_api.dart';
+import 'package:omeo_ui/theme/omeo_theme.dart';
+import 'package:omeo_ui/theme/tokens.g.dart';
+import 'package:omeo_ui/widgets/widgets.dart';
 
 /// Bornes acceptées par l'API (ProfileUpdate), en métrique.
 const ({double min, double max}) _heightCmRange = (min: 100.0, max: 250.0);

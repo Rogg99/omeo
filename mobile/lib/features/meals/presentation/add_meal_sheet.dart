@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:omeo/core/l10n/gen/app_localizations.dart';
-import 'package:omeo/core/theme/omeo_theme.dart';
-import 'package:omeo/core/theme/tokens.g.dart';
-import 'package:omeo/core/widgets/widgets.dart';
 import 'package:omeo/features/meals/application/quotas_controller.dart';
 import 'package:omeo_api/omeo_api.dart';
+import 'package:omeo_ui/theme/omeo_theme.dart';
+import 'package:omeo_ui/theme/tokens.g.dart';
+import 'package:omeo_ui/widgets/widgets.dart';
 
 /// Destinations du menu « + », fournies par le routeur. Une destination
 /// absente rend l'option non interactive.

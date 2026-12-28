@@ -5,14 +5,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:omeo/core/api/api_failure.dart';
 import 'package:omeo/core/l10n/error_messages.dart';
 import 'package:omeo/core/l10n/gen/app_localizations.dart';
-import 'package:omeo/core/theme/omeo_theme.dart';
-import 'package:omeo/core/theme/tokens.g.dart';
-import 'package:omeo/core/widgets/widgets.dart';
 import 'package:omeo/features/gamification/application/gamification_controller.dart';
 import 'package:omeo/features/gamification/presentation/challenges_screen.dart'
     show challengeIcon;
 import 'package:omeo_api/omeo_api.dart'
     show ChallengeSummary, ChallengeSummaryValidationEnum, Participation;
+import 'package:omeo_ui/theme/omeo_theme.dart';
+import 'package:omeo_ui/theme/tokens.g.dart';
+import 'package:omeo_ui/widgets/widgets.dart';
 
 /// Destinations du détail d'un challenge du catalogue.
 typedef ChallengeNavigation = ({

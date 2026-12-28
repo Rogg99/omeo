@@ -9,15 +9,15 @@ import 'package:omeo/core/l10n/error_messages.dart';
 import 'package:omeo/core/l10n/formatters.dart';
 import 'package:omeo/core/l10n/gen/app_localizations.dart';
 import 'package:omeo/core/platform/external_links.dart';
-import 'package:omeo/core/theme/omeo_theme.dart';
-import 'package:omeo/core/theme/tokens.g.dart';
-import 'package:omeo/core/widgets/widgets.dart';
 import 'package:omeo/features/blog/application/blog_controller.dart';
 import 'package:omeo/features/blog/data/blog_repository.dart';
 import 'package:omeo/features/blog/presentation/blog_comments.dart';
 import 'package:omeo/features/blog/presentation/blog_markdown.dart';
 import 'package:omeo/features/blog/presentation/blog_widgets.dart';
 import 'package:omeo_api/omeo_api.dart' hide AppConfig, Locale;
+import 'package:omeo_ui/theme/omeo_theme.dart';
+import 'package:omeo_ui/theme/tokens.g.dart';
+import 'package:omeo_ui/widgets/widgets.dart';
 import 'package:share_plus/share_plus.dart';
 
 /// Adresse publique d'un article sur le site (partage).

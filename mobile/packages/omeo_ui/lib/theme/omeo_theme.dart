@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:omeo/core/theme/tokens.g.dart';
+import 'package:omeo_ui/theme/tokens.g.dart';
 
 /// Expose les tokens du thème actif aux widgets : `context.omeo.primary`.
 @immutable

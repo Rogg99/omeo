@@ -3,14 +3,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:omeo/core/l10n/error_messages.dart';
 import 'package:omeo/core/l10n/formatters.dart';
 import 'package:omeo/core/l10n/gen/app_localizations.dart';
-import 'package:omeo/core/theme/tokens.g.dart';
-import 'package:omeo/core/widgets/widgets.dart';
 import 'package:omeo/features/auth/presentation/consent_screens.dart';
 import 'package:omeo/features/blog/application/blog_controller.dart';
 import 'package:omeo/features/blog/presentation/blog_widgets.dart';
 import 'package:omeo/features/tracking/application/home_controller.dart';
 import 'package:omeo/features/tracking/presentation/home_sections.dart';
 import 'package:omeo_api/omeo_api.dart';
+import 'package:omeo_ui/theme/tokens.g.dart';
+import 'package:omeo_ui/widgets/widgets.dart';
 
 /// Actions de navigation de l'accueil, fournies par le routeur. Une action
 /// absente rend l'élément correspondant non interactif.

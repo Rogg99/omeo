@@ -5,10 +5,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:omeo/core/api/api_providers.dart';
 import 'package:omeo/core/api/token_store.dart';
 import 'package:omeo/core/l10n/gen/app_localizations.dart';
-import 'package:omeo/core/theme/omeo_theme.dart';
 import 'package:omeo/mock/auth_mock.dart';
 import 'package:omeo/mock/mock_backend.dart';
 import 'package:omeo/mock/mock_backend_provider.dart';
+import 'package:omeo_ui/theme/omeo_theme.dart';
 
 /// Faux serveur sans latence, pour des tests rapides et déterministes.
 MockBackend instantBackend({MockScenario scenario = MockScenario.free}) =>

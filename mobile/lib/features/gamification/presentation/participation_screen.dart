@@ -7,9 +7,6 @@ import 'package:omeo/core/api/api_failure.dart';
 import 'package:omeo/core/l10n/error_messages.dart';
 import 'package:omeo/core/l10n/formatters.dart';
 import 'package:omeo/core/l10n/gen/app_localizations.dart';
-import 'package:omeo/core/theme/omeo_theme.dart';
-import 'package:omeo/core/theme/tokens.g.dart';
-import 'package:omeo/core/widgets/widgets.dart';
 import 'package:omeo/features/gamification/application/gamification_controller.dart';
 import 'package:omeo/features/gamification/presentation/challenge_screen.dart'
     show ChallengeRewardCard;
@@ -22,6 +19,9 @@ import 'package:omeo_api/omeo_api.dart'
         Participation,
         ParticipationDaysInnerStatusEnum,
         ParticipationStatusEnum;
+import 'package:omeo_ui/theme/omeo_theme.dart';
+import 'package:omeo_ui/theme/tokens.g.dart';
+import 'package:omeo_ui/widgets/widgets.dart';
 import 'package:share_plus/share_plus.dart';
 
 /// Destinations d'une participation, fournies par le routeur.

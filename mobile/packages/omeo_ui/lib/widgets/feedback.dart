@@ -1,10 +1,10 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:omeo/core/theme/omeo_theme.dart';
-import 'package:omeo/core/theme/tokens.g.dart';
-import 'package:omeo/core/widgets/buttons.dart';
-import 'package:omeo/core/widgets/omeo_icon.dart';
+import 'package:omeo_ui/theme/omeo_theme.dart';
+import 'package:omeo_ui/theme/tokens.g.dart';
+import 'package:omeo_ui/widgets/buttons.dart';
+import 'package:omeo_ui/widgets/omeo_icon.dart';
 
 /// Ouvre une feuille modale (`sheet`) : poignée, titre, fermeture, contenu.
 Future<T?> showOmeoSheet<T>({

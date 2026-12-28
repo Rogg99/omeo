@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
-import 'package:omeo/core/theme/omeo_theme.dart';
+import 'package:omeo_ui/theme/omeo_theme.dart';
 
 // Les graphiques ne font que placer des points : les valeurs viennent de l'API
 // et l'échelle verticale (maximum + 15 %) est une marge d'affichage.

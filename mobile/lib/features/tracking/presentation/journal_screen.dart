@@ -6,17 +6,17 @@ import 'package:intl/intl.dart';
 import 'package:omeo/core/l10n/error_messages.dart';
 import 'package:omeo/core/l10n/formatters.dart';
 import 'package:omeo/core/l10n/gen/app_localizations.dart';
-import 'package:omeo/core/theme/omeo_theme.dart';
-import 'package:omeo/core/theme/tokens.g.dart';
 import 'package:omeo/core/units/units.dart';
-import 'package:omeo/core/widgets/widgets.dart';
 import 'package:omeo/features/auth/application/session.dart';
 import 'package:omeo/features/profile/application/unit_preferences.dart';
 import 'package:omeo/features/profile/presentation/unit_format.dart';
 import 'package:omeo/features/tracking/application/tracking_controllers.dart';
 import 'package:omeo/features/tracking/presentation/water_sheet.dart';
-import 'package:omeo_api/omeo_api.dart' hide Image;
 import 'package:omeo_api/omeo_api.dart' as api show Image;
+import 'package:omeo_api/omeo_api.dart' hide Image;
+import 'package:omeo_ui/theme/omeo_theme.dart';
+import 'package:omeo_ui/theme/tokens.g.dart';
+import 'package:omeo_ui/widgets/widgets.dart';
 
 /// Fraction 0–1 d'une jauge, à partir du pourcentage arrondi par l'API.
 double gaugeFraction(Gauge g) => g.percent / 100;

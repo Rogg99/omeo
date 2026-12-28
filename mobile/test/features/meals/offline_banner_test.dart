@@ -4,9 +4,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:omeo/core/l10n/gen/app_localizations.dart';
 import 'package:omeo/core/offline/offline_queue.dart';
 import 'package:omeo/core/offline/offline_store.dart';
-import 'package:omeo/core/theme/omeo_theme.dart';
 import 'package:omeo/features/meals/application/meal_writer.dart';
 import 'package:omeo/features/meals/presentation/offline_banner.dart';
+import 'package:omeo_ui/theme/omeo_theme.dart';
 
 Future<MemoryOfflineStore> _pump(
   WidgetTester tester, {

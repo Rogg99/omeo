@@ -7,9 +7,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:omeo/core/l10n/error_messages.dart';
 import 'package:omeo/core/l10n/gen/app_localizations.dart';
 import 'package:omeo/core/offline/offline_queue.dart';
-import 'package:omeo/core/theme/omeo_theme.dart';
-import 'package:omeo/core/theme/tokens.g.dart';
-import 'package:omeo/core/widgets/widgets.dart';
 import 'package:omeo/features/auth/application/session.dart';
 import 'package:omeo/features/auth/presentation/entry_screens.dart';
 import 'package:omeo/features/profile/application/app_settings.dart';
@@ -22,6 +19,9 @@ import 'package:omeo/features/tracking/application/tracking_controllers.dart';
 import 'package:omeo/features/tracking/data/health.dart';
 import 'package:omeo/features/tracking/data/tracking_repository.dart';
 import 'package:omeo_api/omeo_api.dart';
+import 'package:omeo_ui/theme/omeo_theme.dart';
+import 'package:omeo_ui/theme/tokens.g.dart';
+import 'package:omeo_ui/widgets/widgets.dart';
 
 /// Store de l'appareil, pour les liens d'abonnement et de notation.
 String storeKey() =>

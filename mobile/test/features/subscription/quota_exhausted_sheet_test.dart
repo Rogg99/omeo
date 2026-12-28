@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:omeo/core/l10n/gen/app_localizations.dart';
-import 'package:omeo/core/theme/omeo_theme.dart';
 import 'package:omeo/features/subscription/presentation/quota_exhausted_sheet.dart';
+import 'package:omeo_ui/theme/omeo_theme.dart';
 
 Widget _app(Widget child) => MaterialApp(
   locale: const Locale('fr'),

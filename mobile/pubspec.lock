@@ -988,6 +988,13 @@ packages:
       relative: true
     source: path
     version: "1.7.0"
+  omeo_ui:
+    dependency: "direct main"
+    description:
+      path: "packages/omeo_ui"
+      relative: true
+    source: path
+    version: "1.0.0"
   package_config:
     dependency: transitive
     description:

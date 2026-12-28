@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:omeo/core/l10n/gen/app_localizations.dart';
-import 'package:omeo/core/theme/omeo_theme.dart';
 import 'package:omeo/features/activity/data/activity_repository.dart';
 import 'package:omeo/features/activity/data/health_reader.dart';
 import 'package:omeo/features/activity/presentation/add_activity_screen.dart';
@@ -10,6 +9,7 @@ import 'package:omeo/features/activity/presentation/sport_screen.dart';
 import 'package:omeo/features/activity/presentation/week_screen.dart';
 import 'package:omeo/mock/mock_backend.dart';
 import 'package:omeo/mock/repositories/activity_mock_repository.dart';
+import 'package:omeo_ui/theme/omeo_theme.dart';
 
 import '../../helpers/pump_app.dart';
 import 'activity_actions_test.dart' show FakeHealthReader;

@@ -8,9 +8,6 @@ import 'package:omeo/core/api/api_failure.dart';
 import 'package:omeo/core/api/api_providers.dart';
 import 'package:omeo/core/l10n/error_messages.dart';
 import 'package:omeo/core/l10n/gen/app_localizations.dart';
-import 'package:omeo/core/theme/omeo_theme.dart';
-import 'package:omeo/core/theme/tokens.g.dart';
-import 'package:omeo/core/widgets/widgets.dart';
 import 'package:omeo/features/auth/application/auth_actions.dart';
 import 'package:omeo/features/auth/data/social_sign_in.dart';
 import 'package:omeo/features/auth/presentation/auth_widgets.dart';
@@ -18,6 +15,9 @@ import 'package:omeo/features/auth/presentation/login_screens.dart';
 import 'package:omeo/features/onboarding/application/onboarding_controller.dart';
 import 'package:omeo/features/onboarding/presentation/step_scaffold.dart';
 import 'package:omeo_api/omeo_api.dart';
+import 'package:omeo_ui/theme/omeo_theme.dart';
+import 'package:omeo_ui/theme/tokens.g.dart';
+import 'package:omeo_ui/widgets/widgets.dart';
 
 /// Format d'un code d'invitation (contrat : 4 à 10 lettres ou chiffres).
 final _inviteFormat = RegExp(r'^[A-Za-z0-9]{4,10}$');

@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:omeo/core/theme/omeo_theme.dart';
+import 'package:omeo_ui/theme/omeo_theme.dart';
 
 /// Règle horizontale à faire glisser (ONB-08), un trait par unité entière.
 /// Lue comme un curseur par les lecteurs d'écran (augmenter / diminuer).

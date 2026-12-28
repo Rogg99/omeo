@@ -3,8 +3,6 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:omeo/core/l10n/gen/app_localizations.dart';
-import 'package:omeo/core/theme/tokens.g.dart';
-import 'package:omeo/core/widgets/widgets.dart';
 import 'package:omeo/features/auth/application/session.dart';
 import 'package:omeo/features/auth/presentation/entry_screens.dart';
 import 'package:omeo/features/meals/application/quotas_controller.dart';
@@ -13,6 +11,8 @@ import 'package:omeo/features/profile/presentation/profile_widgets.dart';
 import 'package:omeo/features/tracking/application/home_controller.dart';
 import 'package:omeo/mock/mock_backend.dart';
 import 'package:omeo/mock/mock_backend_provider.dart';
+import 'package:omeo_ui/theme/tokens.g.dart';
+import 'package:omeo_ui/widgets/widgets.dart';
 
 /// Panneau de développement (5 appuis sur la version, PRF-06) : scénario,
 /// latence, réseau, langue et remise à zéro. N'existe que dans le flavor

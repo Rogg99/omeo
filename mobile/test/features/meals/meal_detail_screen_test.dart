@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:omeo/core/l10n/gen/app_localizations.dart';
-import 'package:omeo/core/theme/omeo_theme.dart';
 import 'package:omeo/features/meals/application/meal_controller.dart';
 import 'package:omeo/features/meals/data/meals_repository.dart';
 import 'package:omeo/features/meals/presentation/meal_detail_screen.dart';
 import 'package:omeo/mock/mock_backend.dart';
 import 'package:omeo/mock/repositories/meals_mock_repository.dart';
 import 'package:omeo_api/omeo_api.dart' hide Locale;
+import 'package:omeo_ui/theme/omeo_theme.dart';
 
 const String _id = MealsMockRepository.demoMealId;
 

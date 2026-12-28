@@ -1,9 +1,9 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:omeo/core/theme/tokens.g.dart';
-import 'package:omeo/core/widgets/omeo_icons.g.dart';
+import 'package:omeo_ui/theme/tokens.g.dart';
+import 'package:omeo_ui/widgets/omeo_icons.g.dart';
 
-export 'package:omeo/core/widgets/omeo_icons.g.dart';
+export 'package:omeo_ui/widgets/omeo_icons.g.dart';
 
 /// Icône des maquettes : trait 1,75, couleur héritée de [IconTheme].
 ///

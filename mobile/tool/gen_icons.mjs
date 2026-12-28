@@ -1,4 +1,4 @@
-// Génère lib/core/widgets/omeo_icons.g.dart depuis previews/shared/icons.js (source unique des icônes).
+// Génère packages/omeo_ui/lib/widgets/omeo_icons.g.dart depuis previews/shared/icons.js (source unique des icônes).
 // Usage : depuis mobile/, `node tool/gen_icons.mjs`
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
@@ -45,5 +45,5 @@ const lines = [
   "",
 ];
 
-writeFileSync(resolve(root, "lib/core/widgets/omeo_icons.g.dart"), lines.join("\n"));
+writeFileSync(resolve(root, "packages/omeo_ui/lib/widgets/omeo_icons.g.dart"), lines.join("\n"));
 console.log(`${names.length} icônes générées.`);

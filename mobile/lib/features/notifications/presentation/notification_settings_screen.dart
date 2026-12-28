@@ -5,13 +5,13 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:omeo/core/l10n/error_messages.dart';
 import 'package:omeo/core/l10n/gen/app_localizations.dart';
-import 'package:omeo/core/theme/omeo_theme.dart';
-import 'package:omeo/core/theme/tokens.g.dart';
-import 'package:omeo/core/widgets/widgets.dart';
 import 'package:omeo/features/notifications/application/notifications_controllers.dart';
 import 'package:omeo/features/profile/presentation/goal_labels.dart';
 import 'package:omeo/features/profile/presentation/profile_widgets.dart';
 import 'package:omeo_api/omeo_api.dart';
+import 'package:omeo_ui/theme/omeo_theme.dart';
+import 'package:omeo_ui/theme/tokens.g.dart';
+import 'package:omeo_ui/widgets/widgets.dart';
 
 /// « 07:30 » vers une heure du sélecteur.
 TimeOfDay? _parse(String? hhmm) {

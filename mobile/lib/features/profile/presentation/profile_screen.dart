@@ -4,9 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:omeo/core/l10n/error_messages.dart';
 import 'package:omeo/core/l10n/gen/app_localizations.dart';
-import 'package:omeo/core/theme/omeo_theme.dart';
-import 'package:omeo/core/theme/tokens.g.dart';
-import 'package:omeo/core/widgets/widgets.dart';
 import 'package:omeo/features/auth/application/session.dart';
 import 'package:omeo/features/meals/application/quotas_controller.dart';
 import 'package:omeo/features/meals/data/photo_compressor.dart';
@@ -17,6 +14,9 @@ import 'package:omeo/features/profile/presentation/goal_labels.dart';
 import 'package:omeo/features/profile/presentation/profile_widgets.dart';
 import 'package:omeo/features/profile/presentation/unit_format.dart';
 import 'package:omeo_api/omeo_api.dart';
+import 'package:omeo_ui/theme/omeo_theme.dart';
+import 'package:omeo_ui/theme/tokens.g.dart';
+import 'package:omeo_ui/widgets/widgets.dart';
 
 /// Destinations ouvertes depuis le profil, branchées par le routeur.
 typedef ProfileNavigation = ({

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:omeo/core/widgets/widgets.dart';
+import 'package:omeo_ui/widgets/widgets.dart';
 
 import '../../helpers/pump_app.dart';
 

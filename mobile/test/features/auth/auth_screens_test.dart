@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:omeo/core/widgets/widgets.dart';
 import 'package:omeo/features/auth/application/session.dart';
 import 'package:omeo/features/auth/presentation/consent_screens.dart';
 import 'package:omeo/features/auth/presentation/entry_screens.dart';
 import 'package:omeo/features/auth/presentation/login_screens.dart';
 import 'package:omeo/mock/fixtures/auth_fixtures.dart';
+import 'package:omeo_ui/widgets/widgets.dart';
 
 import 'auth_test_app.dart';
 

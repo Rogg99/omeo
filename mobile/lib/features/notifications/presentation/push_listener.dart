@@ -4,11 +4,11 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:omeo/core/l10n/gen/app_localizations.dart';
-import 'package:omeo/core/widgets/widgets.dart';
 import 'package:omeo/features/auth/application/session.dart';
 import 'package:omeo/features/notifications/application/notifications_controllers.dart';
 import 'package:omeo/features/notifications/application/push_notifications.dart';
 import 'package:omeo/features/notifications/notifications_routes.dart';
+import 'package:omeo_ui/widgets/widgets.dart';
 
 /// Branche les notifications push sur la session et la navigation :
 /// enregistrement du jeton une fois connecté, ouverture du lien d'une push

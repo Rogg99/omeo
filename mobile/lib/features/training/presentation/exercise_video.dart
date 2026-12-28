@@ -4,10 +4,10 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:omeo/core/l10n/gen/app_localizations.dart';
-import 'package:omeo/core/theme/omeo_theme.dart';
-import 'package:omeo/core/widgets/widgets.dart';
 import 'package:omeo/features/training/application/training_controller.dart';
 import 'package:omeo_api/omeo_api.dart' show Media;
+import 'package:omeo_ui/theme/omeo_theme.dart';
+import 'package:omeo_ui/widgets/widgets.dart';
 import 'package:video_player/video_player.dart';
 
 /// Vidéo courte d'un exercice, en boucle et sans son : HLS, ou fichier

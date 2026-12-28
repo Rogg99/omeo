@@ -7,9 +7,6 @@ import 'package:omeo/core/api/api_failure.dart';
 import 'package:omeo/core/api/api_providers.dart';
 import 'package:omeo/core/l10n/error_messages.dart';
 import 'package:omeo/core/l10n/gen/app_localizations.dart';
-import 'package:omeo/core/theme/omeo_theme.dart';
-import 'package:omeo/core/theme/tokens.g.dart';
-import 'package:omeo/core/widgets/widgets.dart';
 import 'package:omeo/features/meals/data/meals_repository.dart';
 import 'package:omeo_api/omeo_api.dart'
     show
@@ -18,6 +15,9 @@ import 'package:omeo_api/omeo_api.dart'
         FeedbackReason,
         GaugeStatusEnum,
         MealWriteResult;
+import 'package:omeo_ui/theme/omeo_theme.dart';
+import 'package:omeo_ui/theme/tokens.g.dart';
+import 'package:omeo_ui/widgets/widgets.dart';
 
 /// Repas enregistré (MEA-09) : célébration courte, points gagnés, reste du
 /// jour renvoyé par l'API, et avis sur l'analyse en un geste.

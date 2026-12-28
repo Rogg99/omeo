@@ -3,7 +3,7 @@ include: package:very_good_analysis/analysis_options.yaml
 analyzer:
   exclude:
     - lib/core/l10n/gen/**
-    - lib/core/theme/tokens.g.dart
+    - packages/omeo_ui/lib/theme/tokens.g.dart
     - "**/*.g.dart"
     - "**/*.freezed.dart"
     - packages/**

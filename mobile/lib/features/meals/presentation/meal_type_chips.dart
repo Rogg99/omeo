@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:omeo/core/l10n/gen/app_localizations.dart';
-import 'package:omeo/core/widgets/widgets.dart';
 import 'package:omeo_api/omeo_api.dart' show MealType;
+import 'package:omeo_ui/widgets/widgets.dart';
 
 /// Icône de chaque type de repas, comme dans les maquettes.
 OmeoIcons mealTypeIcon(MealType type) => switch (type) {

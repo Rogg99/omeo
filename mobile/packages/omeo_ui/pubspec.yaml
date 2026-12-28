@@ -1,0 +1,16 @@
+name: omeo_ui
+description: Design system Omeo (thème, design tokens, icônes, composants), partagé par l'app Omeo et l'app d'annotation.
+publish_to: none
+version: 1.0.0
+
+environment:
+  sdk: ^3.10.0
+  flutter: ">=3.38.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_svg: ^2.3.0
+
+dev_dependencies:
+  very_good_analysis: ^10.0.0

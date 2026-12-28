@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:omeo/core/theme/omeo_theme.dart';
 import 'package:omeo_api/omeo_api.dart' as api show Image;
+import 'package:omeo_ui/theme/omeo_theme.dart';
 
 /// Image renvoyée par l'API (couverture, photo de recette ou de plante), avec
 /// un fond neutre en attendant ou en cas d'échec.

@@ -4,7 +4,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:omeo/core/l10n/gen/app_localizations.dart';
 import 'package:omeo/core/offline/offline_queue.dart';
 import 'package:omeo/core/offline/offline_store.dart';
-import 'package:omeo/core/theme/omeo_theme.dart';
 import 'package:omeo/features/meals/application/review_controller.dart';
 import 'package:omeo/features/meals/data/meals_repository.dart';
 import 'package:omeo/features/meals/presentation/review_screen.dart';
@@ -12,6 +11,7 @@ import 'package:omeo/mock/fixtures/meals_fixtures.dart';
 import 'package:omeo/mock/mock_backend.dart';
 import 'package:omeo/mock/repositories/meals_mock_repository.dart';
 import 'package:omeo_api/omeo_api.dart' hide Locale;
+import 'package:omeo_ui/theme/omeo_theme.dart';
 
 import '../../helpers/pump_app.dart';
 

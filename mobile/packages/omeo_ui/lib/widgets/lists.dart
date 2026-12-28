@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:omeo/core/theme/omeo_theme.dart';
-import 'package:omeo/core/theme/tokens.g.dart';
-import 'package:omeo/core/widgets/omeo_icon.dart';
-import 'package:omeo/core/widgets/surfaces.dart';
+import 'package:omeo_ui/theme/omeo_theme.dart';
+import 'package:omeo_ui/theme/tokens.g.dart';
+import 'package:omeo_ui/widgets/omeo_icon.dart';
+import 'package:omeo_ui/widgets/surfaces.dart';
 
 /// Groupe de lignes dans une carte (`.list`), séparées par un filet.
 class OmeoList extends StatelessWidget {

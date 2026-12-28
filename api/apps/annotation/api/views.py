@@ -62,7 +62,7 @@ class ArbitrationQuerySerializer(serializers.Serializer[Any]):
 
 class DecisionSerializer(serializers.Serializer[Any]):
     decision = serializers.ChoiceField(choices=["dish", "unusable"])
-    dish_key = serializers.RegexField(r"^[a-z0-9_]{1,80}$", required=False, allow_null=True)
+    dish_key = serializers.RegexField(r"^[a-z0-9_]{1,80}$", required=False)
 
     def validate(self, attrs: dict[str, Any]) -> dict[str, Any]:
         if attrs["decision"] == "dish" and not attrs.get("dish_key"):

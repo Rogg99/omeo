@@ -6124,7 +6124,7 @@ components:
       required: [decision]
       properties:
         decision: { type: string, enum: [dish, unusable] }
-        dish_key: { type: [string, "null"], pattern: "^[a-z0-9_]{1,80}$" }
+        dish_key: { type: string, pattern: "^[a-z0-9_]{1,80}$", description: Obligatoire avec `dish` }
     AnnotationDecision:
       type: object
       required: [analysis_id, status, verdict_key]

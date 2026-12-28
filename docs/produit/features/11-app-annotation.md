@@ -493,6 +493,12 @@ Tout le circuit tourne sans intervention humaine, en dehors des avis eux-mêmes 
 - App : pastille du palier en tête de série, bandeau de remise à niveau, retour de contrôle affiché 4 s, carte Fiabilité dans Moi (score, palier, avis jugés), écran bloquant de suspension, onglet Arbitrage pour les validateurs.
 - Restent pour F14 : courbe sur 4 semaines, plats à revoir, avertissements (`AnnotatorWarning`, `send_warnings`), détection des anomalies (`detect_anomalies`), instantanés (`snapshot_reliability`).
 
+**État du lot 4 (2026-12-28)** : contrat 1.12.0, `GET /annotation/analyses/{id}/foods`, `POST /annotation/field-photos`, `GET /annotation/me/stats` ; `items` sur la carte, `items` et `portion` dans l'avis.
+- F6 : après Oui ou Non, une feuille facultative montre les ingrédients du scan (toucher la croix pour retirer), une grille « + » d'aliments fréquents du plat (scan, composition de la fiche, autres scans du même plat du pays ; publiés seulement), un curseur de masse avec repères cuillère, louche, assiette, et trois tailles de portion. Gardés sur l'avis (`ScanReview.items`, `portion`) ; pas encore utilisés par les règles ni par le repas de l'usager (lot 5).
+- F7 : photo prise ou choisie (2 048 px, JPEG), plat choisi dans les fiches du pays, portion. Consentement `photo_training` demandé une fois, au premier envoi. Scan habituel, **hors quota** ; à la fin du scan, l'analyse entre dans la file (raison `field`) et le plat de l'auteur y compte comme son avis. 20 photos par jour au plus. Pas de contrôle de netteté avant envoi : une photo floue est signalée « inexploitable » par les autres annotateurs.
+- F11 : onglet Moi, objectif du jour (30 avis), série de jours, avis corrects de la semaine, corrections devenues règles, plats maîtrisés (20 avis jugés et 90 % de justes), plats à revoir, classement du pays de la semaine (avis corrects × fiabilité, prénom et initiale). Le gain de la semaine arrive avec F15.
+- F12 : les avis non envoyés (coupure réseau, app fermée, fenêtre d'annulation) sont gardés dans un fichier privé de l'app et renvoyés à la série suivante ; un bandeau compte les avis en attente. La file n'est pas encore préchargée en entier (photo suivante seulement) : une série commencée hors ligne ne s'affiche pas.
+
 F14 (avertissements) et F16 (panneau admin) restent à faire. F15 (paie) doit être prêt **avant le premier lundi de campagne rémunérée**.
 
 ## Questions ouvertes

@@ -10,9 +10,11 @@ All URIs are relative to *http://api.localhost/api/v1*
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**acceptAnnotatorInvitation**](AnnotationApi.md#acceptannotatorinvitation) | **POST** /annotation/invitations/accept | Devient annotateur avec un code d&#39;invitation (usage unique, rattaché à un pays)
+[**decideAnnotationArbitration**](AnnotationApi.md#decideannotationarbitration) | **POST** /annotation/arbitration/{id}/decision | Décision d&#39;un validateur sur une analyse en désaccord
 [**getAnnotationDish**](AnnotationApi.md#getannotationdish) | **GET** /annotation/dishes/{key} | Détail d&#39;un plat sur la période (F3) - galerie, répartition des avis, règles actives
 [**getAnnotationQueue**](AnnotationApi.md#getannotationqueue) | **GET** /annotation/queue | Prochaines cartes de la file (F4, F9) dans le pays de l&#39;annotateur
-[**getAnnotator**](AnnotationApi.md#getannotator) | **GET** /annotation/me | Profil d&#39;annotateur du compte connecté (pays, statut)
+[**getAnnotator**](AnnotationApi.md#getannotator) | **GET** /annotation/me | Profil d&#39;annotateur du compte connecté (pays, statut, fiabilité)
+[**listAnnotationArbitration**](AnnotationApi.md#listannotationarbitration) | **GET** /annotation/arbitration | Analyses en désaccord du pays, à trancher par un validateur (F8)
 [**listAnnotationDishCandidates**](AnnotationApi.md#listannotationdishcandidates) | **GET** /annotation/dishes/{key}/candidates | Plats proches pour corriger une prédiction (F5, étapes 2 et 3), sans texte libre
 [**listAnnotationDishes**](AnnotationApi.md#listannotationdishes) | **GET** /annotation/dishes | Plats ayant reçu des avis d&#39;annotateurs sur la période (F1, F2), dans le pays de l&#39;annotateur
 [**putAnnotationReview**](AnnotationApi.md#putannotationreview) | **PUT** /annotation/analyses/{id}/review | Avis d&#39;un annotateur sur une analyse (remplace son avis précédent)
@@ -49,6 +51,51 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**Annotator**](Annotator.md)
+
+### Authorization
+
+[bearer](../README.md#bearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json, application/problem+json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **decideAnnotationArbitration**
+> AnnotationDecision decideAnnotationArbitration(id, annotationDecisionInput)
+
+Décision d'un validateur sur une analyse en désaccord
+
+`dish` exige `dish_key`, qui doit être le plat de l'IA ou l'un des plats votés (400 `dish_key.invalid`). Une correction approuvée crée sa règle tout de suite, les autres corrections sont rejetées ; les avis sont jugés et l'analyse devient photo de contrôle. 404 si l'analyse n'est plus à trancher. Journalisé. 
+
+### Example
+```dart
+import 'package:omeo_api/api.dart';
+
+final api = OmeoApi().getAnnotationApi();
+final String id = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | 
+final AnnotationDecisionInput annotationDecisionInput = ; // AnnotationDecisionInput | 
+
+try {
+    final response = api.decideAnnotationArbitration(id, annotationDecisionInput);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling AnnotationApi->decideAnnotationArbitration: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+ **annotationDecisionInput** | [**AnnotationDecisionInput**](AnnotationDecisionInput.md)|  | 
+
+### Return type
+
+[**AnnotationDecision**](AnnotationDecision.md)
 
 ### Authorization
 
@@ -156,7 +203,9 @@ Name | Type | Description  | Notes
 # **getAnnotator**
 > Annotator getAnnotator()
 
-Profil d'annotateur du compte connecté (pays, statut)
+Profil d'annotateur du compte connecté (pays, statut, fiabilité)
+
+Renvoyé aussi pour un compte suspendu (`status: suspended`), pour que l'app affiche l'écran de suspension ; les autres opérations lui répondent 403 `not_annotator`. 
 
 ### Example
 ```dart
@@ -178,6 +227,49 @@ This endpoint does not need any parameter.
 ### Return type
 
 [**Annotator**](Annotator.md)
+
+### Authorization
+
+[bearer](../README.md#bearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json, application/problem+json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **listAnnotationArbitration**
+> AnnotationArbitrationList listAnnotationArbitration(dish)
+
+Analyses en désaccord du pays, à trancher par un validateur (F8)
+
+403 `not_validator` si l'annotateur n'est pas validateur. 50 analyses au plus, les plus anciennes d'abord.
+
+### Example
+```dart
+import 'package:omeo_api/api.dart';
+
+final api = OmeoApi().getAnnotationApi();
+final String dish = dish_example; // String | 
+
+try {
+    final response = api.listAnnotationArbitration(dish);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling AnnotationApi->listAnnotationArbitration: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **dish** | **String**|  | [optional] 
+
+### Return type
+
+[**AnnotationArbitrationList**](AnnotationArbitrationList.md)
 
 ### Authorization
 
@@ -283,7 +375,7 @@ Name | Type | Description  | Notes
 
 Avis d'un annotateur sur une analyse (remplace son avis précédent)
 
-`wrong_dish` exige `corrected_dish_key`, choisi parmi les alternatives de la carte ou les plats proposés (400 `corrected_dish_key.invalid` sinon) ; `unusable` exige `unusable_reason`. 404 si l'analyse n'est plus dans la file de l'annotateur. 60 avis par minute. 
+`wrong_dish` exige `corrected_dish_key`, choisi parmi les alternatives de la carte ou les plats proposés (400 `corrected_dish_key.invalid` sinon) ; `unusable` exige `unusable_reason`. 404 si l'analyse n'est plus dans la file de l'annotateur. 60 avis par minute. Sur une photo de contrôle, `control` donne parfois (toujours en remise à niveau) le retour immédiat ; il est null sinon, et rien ne distingue une carte de contrôle. 
 
 ### Example
 ```dart

@@ -10,7 +10,10 @@ import 'package:omeo_api/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
 import 'package:omeo_api/src/model/accept_annotator_invitation_request.dart';
+import 'package:omeo_api/src/model/annotation_arbitration_list.dart';
 import 'package:omeo_api/src/model/annotation_candidates.dart';
+import 'package:omeo_api/src/model/annotation_decision.dart';
+import 'package:omeo_api/src/model/annotation_decision_input.dart';
 import 'package:omeo_api/src/model/annotation_dish_detail.dart';
 import 'package:omeo_api/src/model/annotation_dishes.dart';
 import 'package:omeo_api/src/model/annotation_review.dart';
@@ -104,6 +107,105 @@ class AnnotationApi {
     }
 
     return Response<Annotator>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// Décision d&#39;un validateur sur une analyse en désaccord
+  /// &#x60;dish&#x60; exige &#x60;dish_key&#x60;, qui doit être le plat de l&#39;IA ou l&#39;un des plats votés (400 &#x60;dish_key.invalid&#x60;). Une correction approuvée crée sa règle tout de suite, les autres corrections sont rejetées ; les avis sont jugés et l&#39;analyse devient photo de contrôle. 404 si l&#39;analyse n&#39;est plus à trancher. Journalisé.
+  ///
+  /// Parameters:
+  /// * [id]
+  /// * [annotationDecisionInput]
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [AnnotationDecision] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<AnnotationDecision>> decideAnnotationArbitration({
+    required String id,
+    required AnnotationDecisionInput annotationDecisionInput,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/annotation/arbitration/{id}/decision'.replaceAll(
+      '{'
+      r'id'
+      '}',
+      id.toString(),
+    );
+    final _options = Options(
+      method: r'POST',
+      headers: <String, dynamic>{...?headers},
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {'type': 'http', 'scheme': 'bearer', 'name': 'bearer'},
+        ],
+        ...?extra,
+      },
+      contentType: 'application/json',
+      validateStatus: validateStatus,
+    );
+
+    dynamic _bodyData;
+
+    try {
+      _bodyData = jsonEncode(annotationDecisionInput);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _options.compose(_dio.options, _path),
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    final _response = await _dio.request<Object>(
+      _path,
+      data: _bodyData,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    AnnotationDecision? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<AnnotationDecision, AnnotationDecision>(
+              rawData,
+              'AnnotationDecision',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<AnnotationDecision>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -291,8 +393,8 @@ class AnnotationApi {
     );
   }
 
-  /// Profil d&#39;annotateur du compte connecté (pays, statut)
-  ///
+  /// Profil d&#39;annotateur du compte connecté (pays, statut, fiabilité)
+  /// Renvoyé aussi pour un compte suspendu (&#x60;status: suspended&#x60;), pour que l&#39;app affiche l&#39;écran de suspension ; les autres opérations lui répondent 403 &#x60;not_annotator&#x60;.
   ///
   /// Parameters:
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
@@ -355,6 +457,86 @@ class AnnotationApi {
     }
 
     return Response<Annotator>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// Analyses en désaccord du pays, à trancher par un validateur (F8)
+  /// 403 &#x60;not_validator&#x60; si l&#39;annotateur n&#39;est pas validateur. 50 analyses au plus, les plus anciennes d&#39;abord.
+  ///
+  /// Parameters:
+  /// * [dish]
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [AnnotationArbitrationList] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<AnnotationArbitrationList>> listAnnotationArbitration({
+    String? dish,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/annotation/arbitration';
+    final _options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{...?headers},
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {'type': 'http', 'scheme': 'bearer', 'name': 'bearer'},
+        ],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final _queryParameters = <String, dynamic>{if (dish != null) r'dish': dish};
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      queryParameters: _queryParameters,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    AnnotationArbitrationList? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<AnnotationArbitrationList, AnnotationArbitrationList>(
+              rawData,
+              'AnnotationArbitrationList',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<AnnotationArbitrationList>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -534,7 +716,7 @@ class AnnotationApi {
   }
 
   /// Avis d&#39;un annotateur sur une analyse (remplace son avis précédent)
-  /// &#x60;wrong_dish&#x60; exige &#x60;corrected_dish_key&#x60;, choisi parmi les alternatives de la carte ou les plats proposés (400 &#x60;corrected_dish_key.invalid&#x60; sinon) ; &#x60;unusable&#x60; exige &#x60;unusable_reason&#x60;. 404 si l&#39;analyse n&#39;est plus dans la file de l&#39;annotateur. 60 avis par minute.
+  /// &#x60;wrong_dish&#x60; exige &#x60;corrected_dish_key&#x60;, choisi parmi les alternatives de la carte ou les plats proposés (400 &#x60;corrected_dish_key.invalid&#x60; sinon) ; &#x60;unusable&#x60; exige &#x60;unusable_reason&#x60;. 404 si l&#39;analyse n&#39;est plus dans la file de l&#39;annotateur. 60 avis par minute. Sur une photo de contrôle, &#x60;control&#x60; donne parfois (toujours en remise à niveau) le retour immédiat ; il est null sinon, et rien ne distingue une carte de contrôle.
   ///
   /// Parameters:
   /// * [id]

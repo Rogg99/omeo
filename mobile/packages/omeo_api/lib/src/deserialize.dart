@@ -108,11 +108,14 @@ import 'package:omeo_api/src/model/admin_workout_steps_inner.dart';
 import 'package:omeo_api/src/model/analysis.dart';
 import 'package:omeo_api/src/model/analysis_alternative.dart';
 import 'package:omeo_api/src/model/analysis_item.dart';
+import 'package:omeo_api/src/model/annotation_arbitration_list.dart';
 import 'package:omeo_api/src/model/annotation_candidates.dart';
 import 'package:omeo_api/src/model/annotation_candidates_items_inner.dart';
 import 'package:omeo_api/src/model/annotation_card.dart';
 import 'package:omeo_api/src/model/annotation_card_alternatives_inner.dart';
 import 'package:omeo_api/src/model/annotation_card_predicted.dart';
+import 'package:omeo_api/src/model/annotation_decision.dart';
+import 'package:omeo_api/src/model/annotation_decision_input.dart';
 import 'package:omeo_api/src/model/annotation_dish_detail.dart';
 import 'package:omeo_api/src/model/annotation_dish_detail_breakdown.dart';
 import 'package:omeo_api/src/model/annotation_dish_detail_breakdown_corrections_inner.dart';
@@ -122,9 +125,17 @@ import 'package:omeo_api/src/model/annotation_dish_ref.dart';
 import 'package:omeo_api/src/model/annotation_dish_summary.dart';
 import 'package:omeo_api/src/model/annotation_dishes.dart';
 import 'package:omeo_api/src/model/annotation_dishes_confusions_inner.dart';
+import 'package:omeo_api/src/model/annotation_dispute.dart';
 import 'package:omeo_api/src/model/annotation_review.dart';
+import 'package:omeo_api/src/model/annotation_review_control.dart';
+import 'package:omeo_api/src/model/annotation_review_control_expected.dart';
 import 'package:omeo_api/src/model/annotation_review_input.dart';
+import 'package:omeo_api/src/model/annotation_vote.dart';
+import 'package:omeo_api/src/model/annotation_vote_dish.dart';
+import 'package:omeo_api/src/model/annotation_vote_voters_inner.dart';
 import 'package:omeo_api/src/model/annotator.dart';
+import 'package:omeo_api/src/model/annotator_reliability.dart';
+import 'package:omeo_api/src/model/annotator_reliability_retrain.dart';
 import 'package:omeo_api/src/model/app_config.dart';
 import 'package:omeo_api/src/model/app_config_min_version.dart';
 import 'package:omeo_api/src/model/app_config_store_urls.dart';
@@ -774,6 +785,9 @@ ReturnType deserialize<ReturnType, BaseType>(
           as ReturnType;
     case 'AnalysisItem':
       return AnalysisItem.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'AnnotationArbitrationList':
+      return AnnotationArbitrationList.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
     case 'AnnotationCandidates':
       return AnnotationCandidates.fromJson(value as Map<String, dynamic>)
           as ReturnType;
@@ -792,6 +806,12 @@ ReturnType deserialize<ReturnType, BaseType>(
           as ReturnType;
     case 'AnnotationCardPredicted':
       return AnnotationCardPredicted.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'AnnotationDecision':
+      return AnnotationDecision.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'AnnotationDecisionInput':
+      return AnnotationDecisionInput.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'AnnotationDishDetail':
       return AnnotationDishDetail.fromJson(value as Map<String, dynamic>)
@@ -832,15 +852,42 @@ ReturnType deserialize<ReturnType, BaseType>(
             value as Map<String, dynamic>,
           )
           as ReturnType;
+    case 'AnnotationDispute':
+      return AnnotationDispute.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
     case 'AnnotationReview':
       return AnnotationReview.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'AnnotationReviewControl':
+      return AnnotationReviewControl.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'AnnotationReviewControlExpected':
+      return AnnotationReviewControlExpected.fromJson(
+            value as Map<String, dynamic>,
+          )
           as ReturnType;
     case 'AnnotationReviewInput':
       return AnnotationReviewInput.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'AnnotationVerdict':
+    case 'AnnotationVote':
+      return AnnotationVote.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'AnnotationVoteDish':
+      return AnnotationVoteDish.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'AnnotationVoteVotersInner':
+      return AnnotationVoteVotersInner.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
     case 'Annotator':
       return Annotator.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'AnnotatorReliability':
+      return AnnotatorReliability.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'AnnotatorReliabilityRetrain':
+      return AnnotatorReliabilityRetrain.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'AnnotatorTier':
     case 'AppConfig':
       return AppConfig.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'AppConfigMinVersion':

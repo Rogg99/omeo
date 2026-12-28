@@ -1,0 +1,22 @@
+# omeo_api.model.AnnotationDispute
+
+## Load the model package
+```dart
+import 'package:omeo_api/api.dart';
+```
+
+## Properties
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**analysisId** | **String** |  | 
+**photoUrl** | **String** | Photo anonymisée (1 280 px) | 
+**thumbUrl** | **String** | Vignette 320 px | 
+**predicted** | [**AnnotationCardPredicted**](AnnotationCardPredicted.md) |  | 
+**alternatives** | [**List&lt;AnnotationCardAlternativesInner&gt;**](AnnotationCardAlternativesInner.md) |  | 
+**reviewsCount** | **int** |  | 
+**disputedAt** | [**DateTime**](DateTime.md) |  | 
+**votes** | [**List&lt;AnnotationVote&gt;**](AnnotationVote.md) |  | 
+
+[[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+

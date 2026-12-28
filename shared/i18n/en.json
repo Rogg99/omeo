@@ -2152,7 +2152,8 @@
     "nav": {
       "me": "Me",
       "today": "Today",
-      "week": "Week"
+      "week": "Week",
+      "arbitration": "Decide"
     },
     "error": {
       "not_annotator": "This account is not an annotator.",
@@ -2192,6 +2193,46 @@
       "rule": "Corrected to {dish} · {support} people, {percent}% agreement",
       "no_rules": "No active rule for this dish.",
       "annotate": "Annotate this dish"
+    },
+    "reliability": {
+      "title": "Reliability",
+      "tier_calibrating": "Calibrating",
+      "tier_good": "Reliable",
+      "tier_watch": "Under watch",
+      "tier_retrain": "Retraining",
+      "tier_suspended": "Suspended",
+      "judged": "{count, plural, one {# judged review} other {# judged reviews}}",
+      "calibrating_body": "{count} more judged reviews before your final score. Until then, your reviews count half.",
+      "good_body": "Your reviews count in full.",
+      "watch_body": "Your reliability is dropping. Take time to look at each photo, and answer “I don't know” when unsure.",
+      "retrain_title": "Your reviews don't count for now",
+      "retrain_body": "Pass {required} guided cards to resume.",
+      "retrain_progress": "{passed} of {required} passed"
+    },
+    "control": {
+      "correct": "Correct!",
+      "wrong": "Not quite: it was {dish}",
+      "wrong_unusable": "Not quite: the photo was unusable"
+    },
+    "suspended": {
+      "title": "Account suspended",
+      "body": "Your reliability fell below the threshold, or an anomaly was detected. The team is reviewing your account and will get back to you.",
+      "logout": "Sign out"
+    },
+    "arbitration": {
+      "title": "To decide",
+      "subtitle": "Analyses without agreement. Your decision creates the rule right away.",
+      "empty": "Nothing to decide for now.",
+      "ai": "AI suggests: {dish}",
+      "votes": "{count, plural, one {# vote} other {# votes}}",
+      "unusable": "Unusable photo",
+      "pick": "Keep",
+      "confirm_title": "Keep “{answer}”?",
+      "confirm_body": "Opposing reviews will be rejected. This decision is final.",
+      "confirm": "Confirm",
+      "cancel": "Cancel",
+      "done": "Decision saved",
+      "voter_calibrating": "calibrating"
     }
   }
 }

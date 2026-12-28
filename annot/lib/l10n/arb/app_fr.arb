@@ -148,8 +148,6 @@
   "@annotInviteInvalid": {},
   "annotInviteLogout": "Changer de compte",
   "@annotInviteLogout": {},
-  "annotHomeTitle": "Tâches",
-  "@annotHomeTitle": {},
   "annotHomeCountry": "Pays : {country}",
   "@annotHomeCountry": {
     "placeholders": {
@@ -160,12 +158,6 @@
   },
   "annotHomeRewardRule": "0,02 $ par réponse correcte, payés chaque semaine",
   "@annotHomeRewardRule": {},
-  "annotHomeVerifyTitle": "Vérifier le plat reconnu",
-  "@annotHomeVerifyTitle": {},
-  "annotHomeVerifyBody": "Une photo, une question, une réponse",
-  "@annotHomeVerifyBody": {},
-  "annotHomeStart": "Commencer",
-  "@annotHomeStart": {},
   "annotHomeEmpty": "Aucune carte pour l'instant. Reviens un peu plus tard.",
   "@annotHomeEmpty": {},
   "annotHomeRefresh": "Actualiser",
@@ -289,14 +281,14 @@
   },
   "annotMeLogout": "Se déconnecter",
   "@annotMeLogout": {},
-  "annotNavTasks": "Tâches",
-  "@annotNavTasks": {},
   "annotNavMe": "Moi",
   "@annotNavMe": {},
   "annotNavToday": "Aujourd'hui",
   "@annotNavToday": {},
   "annotNavWeek": "Semaine",
   "@annotNavWeek": {},
+  "annotNavArbitration": "Arbitrage",
+  "@annotNavArbitration": {},
   "annotErrorNotAnnotator": "Ce compte n'est pas annotateur.",
   "@annotErrorNotAnnotator": {},
   "annotErrorCardGone": "Cette carte a déjà été tranchée. Passons à la suivante.",
@@ -416,5 +408,120 @@
   "annotDishNoRules": "Aucune règle active pour ce plat.",
   "@annotDishNoRules": {},
   "annotDishAnnotate": "Annoter ce plat",
-  "@annotDishAnnotate": {}
+  "@annotDishAnnotate": {},
+  "annotReliabilityTitle": "Fiabilité",
+  "@annotReliabilityTitle": {},
+  "annotReliabilityTierCalibrating": "En calibrage",
+  "@annotReliabilityTierCalibrating": {},
+  "annotReliabilityTierGood": "Fiable",
+  "@annotReliabilityTierGood": {},
+  "annotReliabilityTierWatch": "À surveiller",
+  "@annotReliabilityTierWatch": {},
+  "annotReliabilityTierRetrain": "Remise à niveau",
+  "@annotReliabilityTierRetrain": {},
+  "annotReliabilityTierSuspended": "Suspendu",
+  "@annotReliabilityTierSuspended": {},
+  "annotReliabilityJudged": "{count, plural, one {{count} avis jugé} other {{count} avis jugés}}",
+  "@annotReliabilityJudged": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "annotReliabilityCalibratingBody": "Encore {count} avis jugés avant ton score définitif. En attendant, tes avis comptent à moitié.",
+  "@annotReliabilityCalibratingBody": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "annotReliabilityGoodBody": "Tes avis comptent pleinement.",
+  "@annotReliabilityGoodBody": {},
+  "annotReliabilityWatchBody": "Ta fiabilité baisse. Prends le temps de bien regarder chaque photo, et réponds « Je ne sais pas » en cas de doute.",
+  "@annotReliabilityWatchBody": {},
+  "annotReliabilityRetrainTitle": "Tes avis ne comptent plus pour l'instant",
+  "@annotReliabilityRetrainTitle": {},
+  "annotReliabilityRetrainBody": "Réussis {required} cartes guidées pour reprendre.",
+  "@annotReliabilityRetrainBody": {
+    "placeholders": {
+      "required": {
+        "type": "String"
+      }
+    }
+  },
+  "annotReliabilityRetrainProgress": "{passed} sur {required} réussies",
+  "@annotReliabilityRetrainProgress": {
+    "placeholders": {
+      "passed": {
+        "type": "String"
+      },
+      "required": {
+        "type": "String"
+      }
+    }
+  },
+  "annotControlCorrect": "Bonne réponse !",
+  "@annotControlCorrect": {},
+  "annotControlWrong": "Pas tout à fait : c'était {dish}",
+  "@annotControlWrong": {
+    "placeholders": {
+      "dish": {
+        "type": "String"
+      }
+    }
+  },
+  "annotControlWrongUnusable": "Pas tout à fait : la photo était inexploitable",
+  "@annotControlWrongUnusable": {},
+  "annotSuspendedTitle": "Compte suspendu",
+  "@annotSuspendedTitle": {},
+  "annotSuspendedBody": "Ta fiabilité est passée sous le seuil, ou une anomalie a été détectée. L'équipe examine ton compte et te recontactera.",
+  "@annotSuspendedBody": {},
+  "annotSuspendedLogout": "Se déconnecter",
+  "@annotSuspendedLogout": {},
+  "annotArbitrationTitle": "À trancher",
+  "@annotArbitrationTitle": {},
+  "annotArbitrationSubtitle": "Analyses sans accord. Ta décision crée la règle tout de suite.",
+  "@annotArbitrationSubtitle": {},
+  "annotArbitrationEmpty": "Rien à trancher pour l'instant.",
+  "@annotArbitrationEmpty": {},
+  "annotArbitrationAi": "L'IA propose : {dish}",
+  "@annotArbitrationAi": {
+    "placeholders": {
+      "dish": {
+        "type": "String"
+      }
+    }
+  },
+  "annotArbitrationVotes": "{count, plural, one {{count} vote} other {{count} votes}}",
+  "@annotArbitrationVotes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "annotArbitrationUnusable": "Photo inexploitable",
+  "@annotArbitrationUnusable": {},
+  "annotArbitrationPick": "Retenir",
+  "@annotArbitrationPick": {},
+  "annotArbitrationConfirmTitle": "Retenir « {answer} » ?",
+  "@annotArbitrationConfirmTitle": {
+    "placeholders": {
+      "answer": {
+        "type": "String"
+      }
+    }
+  },
+  "annotArbitrationConfirmBody": "Les avis contraires seront rejetés. Cette décision est définitive.",
+  "@annotArbitrationConfirmBody": {},
+  "annotArbitrationConfirm": "Confirmer",
+  "@annotArbitrationConfirm": {},
+  "annotArbitrationCancel": "Annuler",
+  "@annotArbitrationCancel": {},
+  "annotArbitrationDone": "Décision enregistrée",
+  "@annotArbitrationDone": {},
+  "annotArbitrationVoterCalibrating": "calibrage",
+  "@annotArbitrationVoterCalibrating": {}
 }

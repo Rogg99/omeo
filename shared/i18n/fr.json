@@ -3109,7 +3109,8 @@
     "nav": {
       "me": "Moi",
       "today": "Aujourd'hui",
-      "week": "Semaine"
+      "week": "Semaine",
+      "arbitration": "Arbitrage"
     },
     "error": {
       "not_annotator": "Ce compte n'est pas annotateur.",
@@ -3149,6 +3150,46 @@
       "rule": "Corrigé en {dish} · {support} personnes, {percent} % d'accord",
       "no_rules": "Aucune règle active pour ce plat.",
       "annotate": "Annoter ce plat"
+    },
+    "reliability": {
+      "title": "Fiabilité",
+      "tier_calibrating": "En calibrage",
+      "tier_good": "Fiable",
+      "tier_watch": "À surveiller",
+      "tier_retrain": "Remise à niveau",
+      "tier_suspended": "Suspendu",
+      "judged": "{count, plural, one {# avis jugé} other {# avis jugés}}",
+      "calibrating_body": "Encore {count} avis jugés avant ton score définitif. En attendant, tes avis comptent à moitié.",
+      "good_body": "Tes avis comptent pleinement.",
+      "watch_body": "Ta fiabilité baisse. Prends le temps de bien regarder chaque photo, et réponds « Je ne sais pas » en cas de doute.",
+      "retrain_title": "Tes avis ne comptent plus pour l'instant",
+      "retrain_body": "Réussis {required} cartes guidées pour reprendre.",
+      "retrain_progress": "{passed} sur {required} réussies"
+    },
+    "control": {
+      "correct": "Bonne réponse !",
+      "wrong": "Pas tout à fait : c'était {dish}",
+      "wrong_unusable": "Pas tout à fait : la photo était inexploitable"
+    },
+    "suspended": {
+      "title": "Compte suspendu",
+      "body": "Ta fiabilité est passée sous le seuil, ou une anomalie a été détectée. L'équipe examine ton compte et te recontactera.",
+      "logout": "Se déconnecter"
+    },
+    "arbitration": {
+      "title": "À trancher",
+      "subtitle": "Analyses sans accord. Ta décision crée la règle tout de suite.",
+      "empty": "Rien à trancher pour l'instant.",
+      "ai": "L'IA propose : {dish}",
+      "votes": "{count, plural, one {# vote} other {# votes}}",
+      "unusable": "Photo inexploitable",
+      "pick": "Retenir",
+      "confirm_title": "Retenir « {answer} » ?",
+      "confirm_body": "Les avis contraires seront rejetés. Cette décision est définitive.",
+      "confirm": "Confirmer",
+      "cancel": "Annuler",
+      "done": "Décision enregistrée",
+      "voter_calibrating": "calibrage"
     }
   }
 }

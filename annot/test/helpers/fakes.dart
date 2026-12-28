@@ -1,4 +1,5 @@
 import 'package:omeo_annot/features/session/annot_repository.dart';
+import 'package:omeo_annot/features/session/session.dart';
 import 'package:omeo_api/omeo_api.dart';
 import 'package:omeo_client/api_failure.dart';
 
@@ -40,10 +41,45 @@ class FakeAnnotRepository implements AnnotRepository {
     return cards;
   }
 
+  /// Retours de contrôle renvoyés par l'API, par analyse.
+  final controls = <String, AnnotationReviewControl>{};
+
   @override
-  Future<void> review(String analysisId, AnnotationReviewInput input) async {
+  Future<AnnotationReview> review(
+    String analysisId,
+    AnnotationReviewInput input,
+  ) async {
     if (reviewFailures.isNotEmpty) throw reviewFailures.removeAt(0);
     reviews.add((analysisId, input));
+    return AnnotationReview(
+      analysisId: analysisId,
+      verdict: input.verdict,
+      correctedDishKey: input.correctedDishKey,
+      control: controls[analysisId],
+    );
+  }
+
+  List<AnnotationDispute> disputes = [dispute('d1')];
+  final decisions = <(String, AnnotationDecisionInput)>[];
+
+  @override
+  Future<List<AnnotationDispute>> arbitration() async => disputes;
+
+  @override
+  Future<AnnotationDecision> decide(
+    String analysisId,
+    AnnotationDecisionInput input,
+  ) async {
+    decisions.add((analysisId, input));
+    disputes = [
+      for (final d in disputes)
+        if (d.analysisId != analysisId) d,
+    ];
+    return AnnotationDecision(
+      analysisId: analysisId,
+      status: AnnotationDecisionStatusEnum.verified,
+      verdictKey: input.dishKey,
+    );
   }
 
   @override
@@ -71,8 +107,10 @@ class FakeAnnotRepository implements AnnotRepository {
   @override
   Future<void> logout() async {}
 
+  Annotator profile = annotatorProfile();
+
   @override
-  Future<Annotator> annotator() => throw UnimplementedError();
+  Future<Annotator> annotator() async => profile;
 
   @override
   Future<Annotator> acceptInvitation(String code) => throw UnimplementedError();
@@ -175,3 +213,72 @@ AnnotationDishSummary summary(
   isNew: isNew,
   daily: const [],
 );
+
+Annotator annotatorProfile({
+  AnnotatorTier tier = AnnotatorTier.good,
+  int? score = 91,
+  bool validator = false,
+  AnnotatorStatusEnum status = AnnotatorStatusEnum.active,
+  AnnotatorReliabilityRetrain? retrain,
+}) => Annotator(
+  country: 'CM',
+  status: status,
+  since: DateTime.utc(2026, 12),
+  isValidator: validator,
+  reliability: AnnotatorReliability(
+    tier: tier,
+    scorePercent: score,
+    judgedCount: 42,
+    calibrationMin: 30,
+    retrain: retrain,
+  ),
+);
+
+AnnotationDispute dispute(String id) => AnnotationDispute(
+  analysisId: id,
+  photoUrl: 'https://photos.test/$id.jpg',
+  thumbUrl: 'https://photos.test/$id-t.jpg',
+  predicted: AnnotationCardPredicted(
+    key: 'ndole',
+    label: 'Ndolé',
+    confidencePercent: 40,
+  ),
+  alternatives: const [],
+  reviewsCount: 6,
+  disputedAt: DateTime.utc(2026, 12, 28),
+  votes: [
+    AnnotationVote(
+      dish: AnnotationVoteDish(key: 'eru', label: 'Eru'),
+      unusable: false,
+      count: 3,
+      voters: [
+        AnnotationVoteVotersInner(
+          tier: AnnotatorTier.good,
+          reliabilityPercent: 92,
+        ),
+        AnnotationVoteVotersInner(
+          tier: AnnotatorTier.calibrating,
+          reliabilityPercent: null,
+        ),
+      ],
+    ),
+    AnnotationVote(
+      dish: null,
+      unusable: true,
+      count: 1,
+      voters: [
+        AnnotationVoteVotersInner(
+          tier: AnnotatorTier.watch,
+          reliabilityPercent: 74,
+        ),
+      ],
+    ),
+  ],
+);
+
+/// Session déjà ouverte sur le profil du dépôt (sans stockage de jetons).
+class FakeSession extends SessionController {
+  @override
+  Future<SessionState> build() async =>
+      ReadyState(await ref.read(annotRepositoryProvider).annotator());
+}

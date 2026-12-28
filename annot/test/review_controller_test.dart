@@ -28,6 +28,23 @@ void main() {
 
   setUp(() => repo = FakeAnnotRepository());
 
+  testWidgets('expose le retour sur une photo de contrôle', (tester) async {
+    repo.controls['a1'] = AnnotationReviewControl(
+      correct: true,
+      expected: null,
+    );
+    final controller = await start(tester);
+    await controller.submit(_confirm);
+    expect(state().feedbackSeq, 0); // pas encore envoyé
+    await tester.pump(undoWindow);
+    expect(state().feedbackSeq, 1);
+    expect(state().feedback?.correct, isTrue);
+
+    await controller.submit(_confirm); // a2 : carte ordinaire
+    await tester.pump(undoWindow);
+    expect(state().feedbackSeq, 1);
+  });
+
   testWidgets('charge la file', (tester) async {
     await start(tester);
     expect(state().loading, isFalse);

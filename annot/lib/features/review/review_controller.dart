@@ -21,6 +21,8 @@ final class ReviewState {
     this.sent = 0,
     this.undoable = false,
     this.unsent = 0,
+    this.feedback,
+    this.feedbackSeq = 0,
   });
 
   final List<AnnotationCard> cards;
@@ -39,6 +41,11 @@ final class ReviewState {
   /// Avis qui n'ont pas pu partir (réseau) : renvoyés à la fin de la série.
   final int unsent;
 
+  /// Dernier retour sur une photo de contrôle (F14) ; [feedbackSeq] change
+  /// à chaque nouveau retour, même identique au précédent.
+  final AnnotationReviewControl? feedback;
+  final int feedbackSeq;
+
   AnnotationCard? get current => index < cards.length ? cards[index] : null;
   AnnotationCard? get next =>
       index + 1 < cards.length ? cards[index + 1] : null;
@@ -53,6 +60,8 @@ final class ReviewState {
     int? sent,
     bool? undoable,
     int? unsent,
+    AnnotationReviewControl? feedback,
+    int? feedbackSeq,
   }) => ReviewState(
     cards: cards ?? this.cards,
     index: index ?? this.index,
@@ -61,6 +70,8 @@ final class ReviewState {
     sent: sent ?? this.sent,
     undoable: undoable ?? this.undoable,
     unsent: unsent ?? this.unsent,
+    feedback: feedback ?? this.feedback,
+    feedbackSeq: feedbackSeq ?? this.feedbackSeq,
   );
 }
 
@@ -150,7 +161,13 @@ class ReviewController extends Notifier<ReviewState> {
 
   Future<void> _send(_Pending review) async {
     try {
-      await _repo.review(review.analysisId, review.input);
+      final saved = await _repo.review(review.analysisId, review.input);
+      if (saved.control case final control? when ref.mounted) {
+        state = state.copyWith(
+          feedback: control,
+          feedbackSeq: state.feedbackSeq + 1,
+        );
+      }
     } on ProblemFailure catch (e) {
       // 404 : l'analyse a été tranchée entre-temps, l'avis n'a plus d'objet.
       // Les autres refus (validation) ne réussiraient pas mieux plus tard.

@@ -4,8 +4,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:omeo_annot/app/failures.dart';
+import 'package:omeo_annot/features/reliability/reliability_widgets.dart';
 import 'package:omeo_annot/features/review/correction_sheet.dart';
 import 'package:omeo_annot/features/review/review_controller.dart';
+import 'package:omeo_annot/features/session/session.dart';
 import 'package:omeo_annot/l10n/gen/app_localizations.dart';
 import 'package:omeo_api/omeo_api.dart' hide Image;
 import 'package:omeo_ui/theme/omeo_theme.dart';
@@ -25,22 +27,31 @@ class ReviewScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final state = ref.watch(reviewProvider(dish));
+    final session = ref.watch(sessionProvider).value;
+    final reliability = session is ReadyState
+        ? session.annotator.reliability
+        : null;
 
-    // Toast « Avis envoyé · Annuler » tant que l'envoi peut être annulé.
-    ref.listen(reviewProvider(dish).select((s) => s.undoable), (_, undoable) {
-      if (!context.mounted) return;
-      if (undoable) {
-        showOmeoToast(
-          context,
-          l10n.annotCardSent,
-          icon: OmeoIcons.check,
-          actionLabel: l10n.annotCardUndo,
-          onAction: ref.read(reviewProvider(dish).notifier).undo,
-        );
-      } else {
-        ScaffoldMessenger.of(context).hideCurrentSnackBar();
-      }
-    });
+    // Toast « Avis envoyé · Annuler » tant que l'envoi peut être annulé ;
+    // en fin de série, le palier et le score ont pu changer.
+    ref
+      ..listen(reviewProvider(dish).select((s) => s.finished), (_, finished) {
+        if (finished) unawaited(ref.read(sessionProvider.notifier).refresh());
+      })
+      ..listen(reviewProvider(dish).select((s) => s.undoable), (_, undoable) {
+        if (!context.mounted) return;
+        if (undoable) {
+          showOmeoToast(
+            context,
+            l10n.annotCardSent,
+            icon: OmeoIcons.check,
+            actionLabel: l10n.annotCardUndo,
+            onAction: ref.read(reviewProvider(dish).notifier).undo,
+          );
+        } else {
+          ScaffoldMessenger.of(context).hideCurrentSnackBar();
+        }
+      });
 
     final Widget body;
     if (state.loading) {
@@ -77,6 +88,13 @@ class ReviewScreen extends ConsumerWidget {
           child: Text(l10n.annotCardQuit),
         ),
         leadingWidth: 96,
+        actions: [
+          if (reliability != null)
+            Padding(
+              padding: const EdgeInsets.only(right: 16),
+              child: TierTag(reliability.tier),
+            ),
+        ],
         title: state.current == null
             ? null
             : Text(
@@ -86,7 +104,23 @@ class ReviewScreen extends ConsumerWidget {
                 ),
               ),
       ),
-      body: SafeArea(top: false, child: body),
+      body: SafeArea(
+        top: false,
+        child: Column(
+          children: [
+            if (reliability?.retrain case final retrain?)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 4, 20, 8),
+                child: RetrainBanner(retrain),
+              ),
+            _ControlFeedbackBar(
+              feedback: state.feedback,
+              seq: state.feedbackSeq,
+            ),
+            Expanded(child: body),
+          ],
+        ),
+      ),
     );
   }
 }
@@ -437,6 +471,71 @@ class _Done extends ConsumerWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// Retour immédiat sur une photo de contrôle (F14) : visible quelques
+/// secondes, puis replié. Ne remplace pas le toast « Annuler ».
+class _ControlFeedbackBar extends StatefulWidget {
+  const _ControlFeedbackBar({required this.feedback, required this.seq});
+
+  final AnnotationReviewControl? feedback;
+  final int seq;
+
+  @override
+  State<_ControlFeedbackBar> createState() => _ControlFeedbackBarState();
+}
+
+class _ControlFeedbackBarState extends State<_ControlFeedbackBar> {
+  static const _visibleFor = Duration(seconds: 4);
+
+  Timer? _timer;
+  bool _visible = false;
+
+  @override
+  void didUpdateWidget(_ControlFeedbackBar old) {
+    super.didUpdateWidget(old);
+    if (widget.seq != old.seq && widget.feedback != null) {
+      _timer?.cancel();
+      _visible = true;
+      _timer = Timer(_visibleFor, () {
+        if (mounted) setState(() => _visible = false);
+      });
+    }
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final feedback = widget.feedback;
+    Widget? bar;
+    if (_visible && feedback != null) {
+      final message = feedback.correct
+          ? l10n.annotControlCorrect
+          : switch (feedback.expected) {
+              final expected? => l10n.annotControlWrong(expected.label),
+              null => l10n.annotControlWrongUnusable,
+            };
+      bar = Padding(
+        key: ValueKey(widget.seq),
+        padding: const EdgeInsets.fromLTRB(20, 4, 20, 8),
+        child: OmeoBanner(
+          icon: feedback.correct ? OmeoIcons.check : OmeoIcons.x,
+          tone: feedback.correct ? OmeoTone.primary : OmeoTone.danger,
+          child: Text(message),
+        ),
+      );
+    }
+    return AnimatedSize(
+      duration: const Duration(milliseconds: 200),
+      child: bar ?? const SizedBox(width: double.infinity),
     );
   }
 }

@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:omeo_annot/features/arbitration/arbitration_screen.dart';
 import 'package:omeo_annot/features/dishes/dish_screen.dart';
 import 'package:omeo_annot/features/dishes/dishes_providers.dart';
 import 'package:omeo_annot/features/dishes/dishes_screen.dart';
@@ -9,6 +10,8 @@ import 'package:omeo_annot/features/home/me_screen.dart';
 import 'package:omeo_annot/features/review/review_screen.dart';
 import 'package:omeo_annot/features/session/session.dart';
 import 'package:omeo_annot/features/session/session_screens.dart';
+import 'package:omeo_annot/features/session/suspended_screen.dart';
+import 'package:omeo_api/omeo_api.dart' show AnnotatorStatusEnum;
 
 abstract final class Paths {
   static const splash = '/';
@@ -18,6 +21,10 @@ abstract final class Paths {
   static const week = '/week';
   static const me = '/me';
   static const review = '/review';
+  static const suspended = '/suspended';
+
+  /// Analyses à trancher (validateurs seulement, F8).
+  static const arbitration = '/arbitration';
 
   /// Série filtrée sur un plat (bouton « Annoter ce plat », F3).
   static String reviewOf(String dish) =>
@@ -48,18 +55,30 @@ final routerProvider = Provider<GoRouter>((ref) {
       final target = switch (value) {
         AsyncData(value: SignedOutState()) => Paths.login,
         AsyncData(value: NeedsInvitationState()) => Paths.invite,
+        AsyncData(value: ReadyState(:final annotator))
+            when annotator.status == AnnotatorStatusEnum.suspended =>
+          Paths.suspended,
         AsyncData(value: ReadyState()) => null,
         _ => Paths.splash,
       };
       if (target != null) return here == target ? null : target;
       // Annotateur prêt : l'accueil et la connexion mènent aux tâches.
-      const entry = {Paths.splash, Paths.login, Paths.invite};
+      const entry = {
+        Paths.splash,
+        Paths.login,
+        Paths.invite,
+        Paths.suspended,
+      };
       return entry.contains(here) ? Paths.today : null;
     },
     routes: [
       GoRoute(path: Paths.splash, builder: (_, _) => const SplashScreen()),
       GoRoute(path: Paths.login, builder: (_, _) => const LoginScreen()),
       GoRoute(path: Paths.invite, builder: (_, _) => const InviteScreen()),
+      GoRoute(
+        path: Paths.suspended,
+        builder: (_, _) => const SuspendedScreen(),
+      ),
       GoRoute(
         path: Paths.review,
         builder: (_, state) =>
@@ -83,6 +102,10 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: Paths.week,
             builder: (_, _) => const DishesScreen(period: DishPeriod.week),
+          ),
+          GoRoute(
+            path: Paths.arbitration,
+            builder: (_, _) => const ArbitrationScreen(),
           ),
           GoRoute(path: Paths.me, builder: (_, _) => const MeScreen()),
         ],

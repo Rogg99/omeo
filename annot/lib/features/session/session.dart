@@ -83,6 +83,17 @@ class SessionController extends AsyncNotifier<SessionState> {
     state = const AsyncData(SignedOutState());
   }
 
+  /// Relit le profil (palier, score) sans écran de chargement ; un échec
+  /// garde l'état connu.
+  Future<void> refresh() async {
+    if (state.value is! ReadyState) return;
+    try {
+      state = AsyncData(await _resolve());
+    } on ApiFailure {
+      // Hors ligne : le profil affiché reste celui de la dernière lecture.
+    }
+  }
+
   Future<void> retry() async {
     state = const AsyncLoading();
     state = await AsyncValue.guard(_resolve);

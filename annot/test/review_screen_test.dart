@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:omeo_annot/features/review/review_controller.dart';
 import 'package:omeo_annot/features/review/review_screen.dart';
 import 'package:omeo_annot/features/session/annot_repository.dart';
+import 'package:omeo_annot/features/session/session.dart';
 import 'package:omeo_annot/l10n/gen/app_localizations.dart';
 import 'package:omeo_api/omeo_api.dart' hide Image, Locale;
 import 'package:omeo_ui/theme/omeo_theme.dart';
@@ -23,7 +24,10 @@ void main() {
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [annotRepositoryProvider.overrideWithValue(repo)],
+        overrides: [
+          annotRepositoryProvider.overrideWithValue(repo),
+          sessionProvider.overrideWith(FakeSession.new),
+        ],
         child: MaterialApp(
           locale: const Locale('fr'),
           theme: OmeoTheme.light(),
@@ -52,6 +56,37 @@ void main() {
     await pumpScreen(tester);
     expect(find.text('Ce plat est-il : Ndolé ?'), findsOneWidget);
     expect(find.text('Carte 1 sur 3'), findsOneWidget);
+    expect(find.text('Fiable'), findsOneWidget); // pastille du palier
+  });
+
+  testWidgets('retour sur une photo de contrôle, puis replié', (tester) async {
+    repo.controls['a1'] = AnnotationReviewControl(
+      correct: false,
+      expected: AnnotationReviewControlExpected(key: 'eru', label: 'Eru'),
+    );
+    await pumpScreen(tester);
+    await tapText(tester, 'Oui, c\'est bien ça');
+    await tapText(tester, 'Valider et suivante');
+    await tester.pump(undoWindow);
+    await tester.pump();
+    expect(find.text("Pas tout à fait : c'était Eru"), findsOneWidget);
+    await tester.pump(const Duration(seconds: 5));
+    await tester.pumpAndSettle();
+    expect(find.text("Pas tout à fait : c'était Eru"), findsNothing);
+  });
+
+  testWidgets('remise à niveau : bandeau des cartes guidées', (tester) async {
+    repo.profile = annotatorProfile(
+      tier: AnnotatorTier.retrain,
+      score: 64,
+      retrain: AnnotatorReliabilityRetrain(passed: 5, required_: 20),
+    );
+    await pumpScreen(tester);
+    expect(
+      find.text('Tes avis ne comptent plus pour l\'instant'),
+      findsOneWidget,
+    );
+    expect(find.text('5 sur 20 réussies'), findsOneWidget);
   });
 
   testWidgets('Valider reste désactivé sans réponse', (tester) async {

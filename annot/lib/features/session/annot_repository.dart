@@ -13,7 +13,12 @@ abstract interface class AnnotRepository {
   Future<Annotator> acceptInvitation(String code);
   Future<List<AnnotationCard>> queue({String? dish});
   Future<AnnotationCandidates> candidates(String predictedKey);
-  Future<void> review(String analysisId, AnnotationReviewInput input);
+
+  /// Renvoie l'avis enregistré, avec le retour sur une photo de contrôle.
+  Future<AnnotationReview> review(
+    String analysisId,
+    AnnotationReviewInput input,
+  );
 
   /// Plats ayant reçu des avis sur la période (`day` ou `week`) ; [tz] est
   /// le fuseau IANA du téléphone.
@@ -23,6 +28,13 @@ abstract interface class AnnotRepository {
     required String period,
     required String tz,
   });
+
+  /// Analyses en désaccord du pays (validateurs, F8).
+  Future<List<AnnotationDispute>> arbitration();
+  Future<AnnotationDecision> decide(
+    String analysisId,
+    AnnotationDecisionInput input,
+  );
 }
 
 final class AnnotApiRepository implements AnnotRepository {
@@ -77,13 +89,15 @@ final class AnnotApiRepository implements AnnotRepository {
   );
 
   @override
-  Future<void> review(String analysisId, AnnotationReviewInput input) =>
-      guardApi(
-        () => _annotation.putAnnotationReview(
-          id: analysisId,
-          annotationReviewInput: input,
-        ),
-      );
+  Future<AnnotationReview> review(
+    String analysisId,
+    AnnotationReviewInput input,
+  ) => guardApi(
+    () => _annotation.putAnnotationReview(
+      id: analysisId,
+      annotationReviewInput: input,
+    ),
+  );
 
   @override
   Future<AnnotationDishes> dishes({
@@ -99,6 +113,23 @@ final class AnnotApiRepository implements AnnotRepository {
     required String tz,
   }) => guardApi(
     () => _annotation.getAnnotationDish(key: key, period: period, tz: tz),
+  );
+
+  @override
+  Future<List<AnnotationDispute>> arbitration() async {
+    final list = await guardApi(_annotation.listAnnotationArbitration);
+    return list.items;
+  }
+
+  @override
+  Future<AnnotationDecision> decide(
+    String analysisId,
+    AnnotationDecisionInput input,
+  ) => guardApi(
+    () => _annotation.decideAnnotationArbitration(
+      id: analysisId,
+      annotationDecisionInput: input,
+    ),
   );
 }
 

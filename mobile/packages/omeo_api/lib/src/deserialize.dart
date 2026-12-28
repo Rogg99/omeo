@@ -113,6 +113,15 @@ import 'package:omeo_api/src/model/annotation_candidates_items_inner.dart';
 import 'package:omeo_api/src/model/annotation_card.dart';
 import 'package:omeo_api/src/model/annotation_card_alternatives_inner.dart';
 import 'package:omeo_api/src/model/annotation_card_predicted.dart';
+import 'package:omeo_api/src/model/annotation_dish_detail.dart';
+import 'package:omeo_api/src/model/annotation_dish_detail_breakdown.dart';
+import 'package:omeo_api/src/model/annotation_dish_detail_breakdown_corrections_inner.dart';
+import 'package:omeo_api/src/model/annotation_dish_detail_photos_inner.dart';
+import 'package:omeo_api/src/model/annotation_dish_detail_rules_inner.dart';
+import 'package:omeo_api/src/model/annotation_dish_ref.dart';
+import 'package:omeo_api/src/model/annotation_dish_summary.dart';
+import 'package:omeo_api/src/model/annotation_dishes.dart';
+import 'package:omeo_api/src/model/annotation_dishes_confusions_inner.dart';
 import 'package:omeo_api/src/model/annotation_review.dart';
 import 'package:omeo_api/src/model/annotation_review_input.dart';
 import 'package:omeo_api/src/model/annotator.dart';
@@ -784,7 +793,45 @@ ReturnType deserialize<ReturnType, BaseType>(
     case 'AnnotationCardPredicted':
       return AnnotationCardPredicted.fromJson(value as Map<String, dynamic>)
           as ReturnType;
+    case 'AnnotationDishDetail':
+      return AnnotationDishDetail.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'AnnotationDishDetailBreakdown':
+      return AnnotationDishDetailBreakdown.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
+    case 'AnnotationDishDetailBreakdownCorrectionsInner':
+      return AnnotationDishDetailBreakdownCorrectionsInner.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
+    case 'AnnotationDishDetailPhotosInner':
+      return AnnotationDishDetailPhotosInner.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
+    case 'AnnotationDishDetailRulesInner':
+      return AnnotationDishDetailRulesInner.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
     case 'AnnotationDishFamily':
+    case 'AnnotationDishRef':
+      return AnnotationDishRef.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'AnnotationDishState':
+    case 'AnnotationDishSummary':
+      return AnnotationDishSummary.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'AnnotationDishes':
+      return AnnotationDishes.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'AnnotationDishesConfusionsInner':
+      return AnnotationDishesConfusionsInner.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
     case 'AnnotationReview':
       return AnnotationReview.fromJson(value as Map<String, dynamic>)
           as ReturnType;

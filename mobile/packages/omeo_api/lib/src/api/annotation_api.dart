@@ -11,6 +11,8 @@ import 'package:dio/dio.dart';
 
 import 'package:omeo_api/src/model/accept_annotator_invitation_request.dart';
 import 'package:omeo_api/src/model/annotation_candidates.dart';
+import 'package:omeo_api/src/model/annotation_dish_detail.dart';
+import 'package:omeo_api/src/model/annotation_dishes.dart';
 import 'package:omeo_api/src/model/annotation_review.dart';
 import 'package:omeo_api/src/model/annotation_review_input.dart';
 import 'package:omeo_api/src/model/annotator.dart';
@@ -102,6 +104,98 @@ class AnnotationApi {
     }
 
     return Response<Annotator>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// Détail d&#39;un plat sur la période (F3) - galerie, répartition des avis, règles actives
+  /// 404 si le plat n&#39;a reçu aucun avis d&#39;annotateur sur la période dans le pays.
+  ///
+  /// Parameters:
+  /// * [key]
+  /// * [period]
+  /// * [tz] - Fuseau IANA du téléphone (« aujourd'hui » commence à minuit local)
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [AnnotationDishDetail] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<AnnotationDishDetail>> getAnnotationDish({
+    required String key,
+    String? period = 'day',
+    String? tz = 'UTC',
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/annotation/dishes/{key}'.replaceAll(
+      '{'
+      r'key'
+      '}',
+      key.toString(),
+    );
+    final _options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{...?headers},
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {'type': 'http', 'scheme': 'bearer', 'name': 'bearer'},
+        ],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final _queryParameters = <String, dynamic>{
+      if (period != null) r'period': period,
+      if (tz != null) r'tz': tz,
+    };
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      queryParameters: _queryParameters,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    AnnotationDishDetail? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<AnnotationDishDetail, AnnotationDishDetail>(
+              rawData,
+              'AnnotationDishDetail',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<AnnotationDishDetail>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -343,6 +437,91 @@ class AnnotationApi {
     }
 
     return Response<AnnotationCandidates>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// Plats ayant reçu des avis d&#39;annotateurs sur la période (F1, F2), dans le pays de l&#39;annotateur
+  /// Les plus discutés d&#39;abord. &#x60;day&#x60; &#x3D; depuis minuit local ; &#x60;week&#x60; &#x3D; 7 jours glissants, avec avis par jour (&#x60;daily&#x60;), tendance du taux de bonnes reconnaissances de l&#39;IA (points, contre les 7 jours précédents) et confusions les plus fréquentes. Vignettes : copies anonymisées, jamais les photos de l&#39;annotateur.
+  ///
+  /// Parameters:
+  /// * [period]
+  /// * [tz] - Fuseau IANA du téléphone (« aujourd'hui » commence à minuit local)
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [AnnotationDishes] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<AnnotationDishes>> listAnnotationDishes({
+    String? period = 'day',
+    String? tz = 'UTC',
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/annotation/dishes';
+    final _options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{...?headers},
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {'type': 'http', 'scheme': 'bearer', 'name': 'bearer'},
+        ],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final _queryParameters = <String, dynamic>{
+      if (period != null) r'period': period,
+      if (tz != null) r'tz': tz,
+    };
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      queryParameters: _queryParameters,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    AnnotationDishes? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<AnnotationDishes, AnnotationDishes>(
+              rawData,
+              'AnnotationDishes',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<AnnotationDishes>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

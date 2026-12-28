@@ -1,0 +1,178 @@
+# 11 — App d'annotation des scans (« Omeo Annot »)
+
+Petite application dédiée **uniquement aux avis humains** sur les analyses de repas. Elle sert à constituer vite une base de scans fiable (photo + plat vrai + ingrédients), qui alimente `foodscan` (`ScanReview` → `ConfusionRule`, nouvelles `DishKnowledge`) et, plus tard, le jeu d'entraînement d'un modèle spécialisé (voir [foodscan.md](../../technique/foodscan.md)).
+
+## Principes
+
+1. **Zéro texte libre par défaut.** Chaque avis se donne par des gestes : toucher, glisser, choisir dans une liste, régler un curseur. Le clavier n'apparaît qu'en dernier recours (plat absent du catalogue), et ce texte n'entre jamais dans le prompt.
+2. **Même API, mêmes outils.** Pas de backend séparé : l'app consomme l'API Omeo (contrat OpenAPI), l'auth existante, `foodscan.services` et le catalogue `nutrition` (`Food`, plats). Même stack que l'app mobile (Flutter, FVM), même design system, traductions dans `shared/i18n`.
+3. **Restreinte aux avis.** Pas de journal, pas de suivi nutrition, pas d'abonnement. Une seule mission : confirmer ou corriger des analyses.
+4. **Un avis = 5 secondes.** L'écran est pensé pour enchaîner : une carte, une décision, la suivante.
+5. **Qualité avant volume.** Chaque annotateur est mesuré (accord avec les autres, photos de contrôle). Les avis d'un annotateur peu fiable pèsent moins ou sont écartés.
+
+## Utilisateurs et rôles
+
+| Rôle | Peut | Accès |
+|---|---|---|
+| **Annotateur** | Donner des avis sur la file, prendre des photos de ses repas | Compte invité par l'équipe, pays rattaché |
+| **Validateur de confiance** (rôle `moderation`, D18) | Tout ce que fait l'annotateur, plus trancher un désaccord : son approbation crée la règle immédiatement | Staff, double authentification |
+| **Référent pays** | Voir les tableaux de bord de son pays, proposer une fiche de plat | Staff |
+
+Accès sur invitation uniquement (lien ou code), jamais en libre inscription. Un annotateur n'annote que les scans de **son pays** : les règles sont propres à un pays.
+
+## Navigation
+
+Trois onglets, pas plus :
+
+1. **Aujourd'hui** — les plats qui ont reçu des avis aujourd'hui, et la file à traiter.
+2. **Semaine** — la même vue sur 7 jours glissants.
+3. **Moi** — ma progression, ma fiabilité, mes récompenses.
+
+Un bouton flottant **Annoter** lance la file à tout moment.
+
+## Features
+
+### F1 — Vue « Plats du jour »
+Grille de cartes, une par plat ayant reçu au moins un avis aujourd'hui (dans le pays de l'annotateur).
+
+Chaque carte affiche, sans texte superflu :
+- la photo représentative du plat et son nom usuel ;
+- le nombre d'avis du jour (badge) ;
+- une **jauge d'accord** : part de 👍 contre corrections ;
+- une pastille d'état : 🟢 consensus atteint, 🟡 en cours, 🔴 désaccord fort (à trancher).
+
+Toucher une carte ouvre F3 (détail du plat). Filtres par puces (pas de recherche texte) : *À trancher*, *Peu d'avis*, *Nouveaux plats*.
+
+### F2 — Vue « Plats de la semaine »
+Même grille sur 7 jours glissants, plus :
+- une **mini-courbe** des avis par jour ;
+- la **tendance** (flèche) du taux de bonnes reconnaissances de l'IA ;
+- le classement des **confusions les plus fréquentes** (« Gombo → Eru ×12 »), sous forme de paires de vignettes.
+
+Bascule *Jour / Semaine* par un sélecteur segmenté en haut de l'écran, en plus des onglets.
+
+### F3 — Détail d'un plat
+- Galerie des photos annotées du jour ou de la semaine (défilement horizontal).
+- Répartition des avis en barres : *Confirmé*, *Corrigé en X*, *Corrigé en Y*.
+- Règles actives (`ConfusionRule`) liées à ce plat.
+- Bouton **Annoter ce plat** : lance la file filtrée sur ce plat.
+
+### F4 — La file d'annotation (cœur de l'app)
+Une carte plein écran par analyse, choisie par le serveur (F9).
+
+En haut : la photo (zoom à deux doigts). En dessous : la prédiction de l'IA (nom + confiance en jauge).
+
+Gestes :
+| Geste | Effet |
+|---|---|
+| Glisser à droite / bouton ✅ | **C'est bien ce plat** (👍) |
+| Glisser à gauche / bouton ❌ | **Ce n'est pas ce plat** → ouvre F5 |
+| Glisser vers le haut / bouton ⏭ | **Je ne sais pas** (passe, sans pénalité) |
+| Bouton 🚫 | **Photo inexploitable** : floue, pas de nourriture, plusieurs plats ambigus (choix par icônes) |
+
+Retour haptique et animation courte à chaque décision. **Annuler** le dernier avis pendant 5 s (bandeau). Compteur de session discret (« 12 / 20 »).
+
+### F5 — Correction du plat, sans texte
+Quand l'annotateur refuse la prédiction :
+1. **Les alternatives de l'IA** (`alternatives` de `ScanOutput`) en grandes vignettes photo : un toucher suffit.
+2. Sinon, **les plats locaux proches** (fiches `DishKnowledge` du pays et de la région, triées par ressemblance) en grille de vignettes.
+3. Sinon, **parcours par familles** à icônes : sauces, grillades, féculents, beignets, soupes, plats de rue…
+4. En dernier recours seulement : « Plat absent » → champ court (80 caractères, une ligne), qui crée une **proposition de fiche** à relire par l'équipe, jamais une règle directe.
+
+### F6 — Ingrédients et portions par manipulation
+Étape facultative, proposée après la confirmation ou la correction du plat :
+- liste des ingrédients détectés (`items`) en puces : toucher pour retirer, **+** pour ajouter depuis une grille d'aliments fréquents du plat (`Food`) ;
+- un **curseur de masse** par ingrédient, avec des repères visuels (cuillère, louche, assiette) plutôt que des grammes à taper ;
+- choix de la **taille de portion** par trois silhouettes d'assiette (petite, normale, grande).
+
+### F7 — Photos de terrain
+L'annotateur photographie ses propres repas depuis l'app :
+- l'appareil photo guide le cadrage (assiette entière, lumière), avec un contrôle de netteté avant envoi ;
+- la photo passe par `scan_photo`, puis l'annotateur l'annote lui-même tout de suite (il sait ce qu'il mange : c'est l'étiquette la plus fiable) ;
+- consentement explicite à la conservation de la photo, une fois, avec sa durée (question ouverte n°2 de foodscan).
+
+Objectif d'amorçage : 20 photos réelles par plat prioritaire (voir [seeding-plats.md](../../technique/seeding-plats.md)).
+
+### F8 — Arbitrage (validateurs)
+Onglet supplémentaire visible des seuls validateurs : les plats 🔴 « à trancher ».
+- vue côte à côte des votes, avec la fiabilité de chaque annotateur ;
+- trois boutons : **Approuver la correction** (crée la règle immédiatement), **Rejeter**, **Créer / compléter une fiche** (formulaire à listes et vignettes, l'indice visuel restant le seul texte, rédigé par l'équipe).
+
+### F9 — Répartition intelligente de la file
+Côté serveur, la file privilégie :
+1. les analyses à **faible confiance** (`low_confidence`) ;
+2. les plats **proches du consensus** (il manque 1 ou 2 avis) ;
+3. les plats en **désaccord** ;
+4. quelques **photos de contrôle** dont la réponse est connue (environ 1 sur 10), pour mesurer la fiabilité.
+
+Garde-fous : un annotateur ne voit jamais deux fois la même analyse, ne voit pas les votes des autres avant de voter (pas d'effet de suivisme), et ne voit que les scans de son pays.
+
+### F10 — Fiabilité de l'annotateur
+- score calculé sur les photos de contrôle et l'accord avec le consensus final ;
+- sous un seuil, ses avis ne comptent plus pour le consensus (ils restent enregistrés) et il reçoit une courte remise à niveau (quelques cartes guidées) ;
+- détection des réponses trop rapides ou toujours identiques.
+
+### F11 — Motivation (onglet Moi)
+- série de jours, objectif quotidien (ex. 30 avis), badges par plat maîtrisé ;
+- classement hebdomadaire par pays (pondéré par la fiabilité, pas seulement par le volume) ;
+- compteur de récompenses si la campagne est rémunérée (mois Premium, crédit, paiement à la tâche) ;
+- impact visible : « 3 de vos corrections sont devenues des règles cette semaine ».
+
+### F12 — Hors ligne
+La file précharge 20 cartes (photos réduites). Les avis donnés hors ligne sont mis en file et envoyés au retour du réseau, avec la règle existante « un nouvel avis sur la même analyse remplace le précédent ».
+
+## API à prévoir
+
+Tout passe par le contrat OpenAPI existant, sous un préfixe dédié et des permissions propres.
+
+| Endpoint | Rôle |
+|---|---|
+| `GET /annotation/dishes?period=day\|week` | Plats avec avis sur la période : compteurs, jauge d'accord, état (F1, F2) |
+| `GET /annotation/dishes/{key}?period=…` | Détail d'un plat : photos, répartition, règles (F3) |
+| `GET /annotation/queue?dish=…&limit=20` | Prochaines cartes de la file (F4, F9) |
+| `PUT /annotation/analyses/{id}/review` | Avis : `verdict` (`confirm`, `wrong_dish`, `unusable`, `skip`), `corrected_dish_key`, `unusable_reason`, `items` corrigés, `portion` |
+| `GET /annotation/dishes/{key}/candidates` | Plats proches pour F5 (fiches du pays et de la région) |
+| `POST /annotation/dish-proposals` | Proposition de fiche « plat absent » (F5, étape 4) |
+| `GET /annotation/me/stats` | Progression, fiabilité, récompenses (F10, F11) |
+| `GET /annotation/arbitration` · `POST …/{id}/decision` | Arbitrage des validateurs (F8) |
+
+Côté serveur, `PUT …/review` appelle `foodscan.services.submit_review` : le consensus et les garde-fous existants s'appliquent tels quels. Prérequis communs avec l'app principale : `corrected_dish_label` dans `FeedbackInput` et le motif `wrong_dish` (question ouverte n°1 de foodscan).
+
+## Données à ajouter
+
+- `ScanReview` : `source` (`app`, `annotation`), `verdict`, `unusable_reason`, `duration_ms` (détection des réponses trop rapides), `is_control`.
+- `Annotator` : utilisateur, pays, score de fiabilité, statut (actif, en remise à niveau, suspendu), date d'invitation.
+- `ControlSample` : analyse de référence avec sa réponse attendue.
+- `DishProposal` : libellé nettoyé, photo, auteur, statut de relecture.
+
+## Sécurité et confidentialité
+
+- Comptes sur invitation, rattachés à un pays, révocables à tout moment.
+- Les photos affichées aux annotateurs sont **sans métadonnées** (EXIF retiré, déjà fait par `images.py`) et ne portent aucune information sur l'utilisateur qui les a prises.
+- Seules les photos dont l'auteur a consenti à la conservation entrent dans la file.
+- Aucun texte d'annotateur n'entre dans le prompt sans relecture de l'équipe.
+- Quotas par compte et limitation de débit sur `PUT …/review`.
+
+## Mesure du succès
+
+| Indicateur | Cible V1 |
+|---|---|
+| Temps médian par avis | ≤ 5 s |
+| Part des avis donnés sans clavier | ≥ 95 % |
+| Plats prioritaires du Cameroun avec 20 photos annotées | 100 % en 4 semaines |
+| Accord des annotateurs sur les photos de contrôle | ≥ 85 % |
+| Gain top-1 de `foodscan_benchmark --compare` | mesuré à chaque vague de règles |
+
+## Lots de livraison
+
+1. **Lot 1 — file minimale** : invitation, F4, F5 (étapes 1 à 3), `PUT …/review`, F9 sans contrôle.
+2. **Lot 2 — vues du jour et de la semaine** : F1, F2, F3.
+3. **Lot 3 — qualité** : photos de contrôle, F10, F8 arbitrage.
+4. **Lot 4 — enrichissement** : F6 ingrédients, F7 photos de terrain, F11 motivation, F12 hors ligne.
+
+## Questions ouvertes
+
+1. App séparée, ou mode « annotation » caché dans l'app principale (moins de maintenance, même binaire) ?
+2. Rémunération des annotateurs : forme, montant, cadre légal par pays.
+3. Seuil de fiabilité sous lequel un avis ne compte plus.
+4. Faut-il montrer aux annotateurs le consensus après leur vote (pédagogique) ou jamais (risque d'influence sur les votes suivants) ?

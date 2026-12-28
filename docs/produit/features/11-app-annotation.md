@@ -367,7 +367,7 @@ Tout le circuit tourne sans intervention humaine, en dehors des avis eux-mêmes 
 | `ANNOTATION_CALIBRATION_MIN` | 30 | avis jugés avant un score définitif |
 | `ANNOTATION_PAYROLL_RATE_USD` | 0,02 | montant par retour correct |
 | `ANNOTATION_PAYROLL_MIN_PAYOUT_USD` | 1,00 | en dessous, le montant est cumulé sur le relevé suivant |
-| `ANNOTATION_PAYROLL_WEEKLY_CAP_USD` | 40 | plafond hebdomadaire avant examen manuel |
+| `ANNOTATION_PAYROLL_WEEKLY_CAP_USD` | 15 | plafond hebdomadaire avant examen manuel |
 | `ANNOTATION_CONTROL_RATIO` | 0,1 | part de photos de contrôle dans la file |
 | `ANNOTATION_ITEM_TTL_DAYS` | 14 | fermeture d'une analyse sans verdict |
 | `ANNOTATION_USER_APPLY_DAYS` | 7 | délai pour proposer **Appliquer** à l'usager |

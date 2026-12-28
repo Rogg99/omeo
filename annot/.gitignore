@@ -43,3 +43,6 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Généré par flutter gen-l10n (depuis les ARB, eux-mêmes générés depuis shared/i18n)
+lib/l10n/gen/

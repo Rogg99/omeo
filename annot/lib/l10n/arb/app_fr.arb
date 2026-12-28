@@ -1,0 +1,300 @@
+{
+  "@@locale": "fr",
+  "commonActionContinue": "Continuer",
+  "@commonActionContinue": {},
+  "commonActionBack": "Retour",
+  "@commonActionBack": {},
+  "commonActionCancel": "Annuler",
+  "@commonActionCancel": {},
+  "commonActionSave": "Enregistrer",
+  "@commonActionSave": {},
+  "commonActionDelete": "Supprimer",
+  "@commonActionDelete": {},
+  "commonActionRetry": "Réessayer",
+  "@commonActionRetry": {},
+  "commonActionClose": "Fermer",
+  "@commonActionClose": {},
+  "commonActionConfirm": "Confirmer",
+  "@commonActionConfirm": {},
+  "commonStateLoading": "Chargement…",
+  "@commonStateLoading": {},
+  "commonStateOffline": "Pas de connexion. Tes données seront envoyées au retour du réseau.",
+  "@commonStateOffline": {},
+  "commonStatePendingSync": "En cours de calcul",
+  "@commonStatePendingSync": {},
+  "commonStateEmpty": "Rien pour l'instant",
+  "@commonStateEmpty": {},
+  "commonUnitKcal": "{value} kcal",
+  "@commonUnitKcal": {
+    "placeholders": {
+      "value": {
+        "type": "num",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "commonUnitGrams": "{value} g",
+  "@commonUnitGrams": {
+    "placeholders": {
+      "value": {
+        "type": "num",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "commonUnitMinutes": "{count, plural, one {{count} minute} other {{count} minutes}}",
+  "@commonUnitMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "commonUnitDays": "{count, plural, one {{count} jour} other {{count} jours}}",
+  "@commonUnitDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "commonPlusName": "Omeo Plus",
+  "@commonPlusName": {},
+  "commonPlusDiscover": "Découvrir Omeo Plus",
+  "@commonPlusDiscover": {},
+  "commonActionView": "Voir",
+  "@commonActionView": {},
+  "errorsValidationError": "Certaines informations sont invalides.",
+  "@errorsValidationError": {},
+  "errorsInvalidCredentials": "Email ou mot de passe incorrect.",
+  "@errorsInvalidCredentials": {},
+  "errorsTokenExpired": "Ta session a expiré. Reconnecte-toi.",
+  "@errorsTokenExpired": {},
+  "errorsNotAuthenticated": "Connecte-toi pour continuer.",
+  "@errorsNotAuthenticated": {},
+  "errorsPlanRequired": "Cette fonctionnalité fait partie d'Omeo Plus.",
+  "@errorsPlanRequired": {},
+  "errorsQuotaExceeded": "Tu as atteint ta limite. Elle se réinitialise {resetsAt}.",
+  "@errorsQuotaExceeded": {
+    "placeholders": {
+      "resetsAt": {
+        "type": "String"
+      }
+    }
+  },
+  "errorsEmailNotVerified": "Vérifie ton email pour continuer.",
+  "@errorsEmailNotVerified": {},
+  "errorsAccountSuspended": "Ton compte est suspendu. Contacte le support.",
+  "@errorsAccountSuspended": {},
+  "errorsUpgradeRequired": "Une nouvelle version d'Omeo est nécessaire.",
+  "@errorsUpgradeRequired": {},
+  "errorsRateLimited": "Trop de tentatives. Réessaie dans quelques instants.",
+  "@errorsRateLimited": {},
+  "errorsAnalysisRejected": "Impossible de reconnaître le plat. Essaie avec une photo plus nette.",
+  "@errorsAnalysisRejected": {},
+  "errorsServerError": "Un problème est survenu de notre côté. Réessaie.",
+  "@errorsServerError": {},
+  "errorsStepUpRequired": "Saisis ton code d'authentification pour confirmer.",
+  "@errorsStepUpRequired": {},
+  "errorsSelfApprovalForbidden": "Une autre personne doit valider cette action.",
+  "@errorsSelfApprovalForbidden": {},
+  "errorsConflict": "Cette action n'est pas possible dans l'état actuel de ton compte.",
+  "@errorsConflict": {},
+  "errorsNotFound": "Introuvable.",
+  "@errorsNotFound": {},
+  "errorsForbidden": "Tu n'as pas accès à cette action.",
+  "@errorsForbidden": {},
+  "errorsMfaRequired": "Ce compte se connecte uniquement depuis l'espace d'administration.",
+  "@errorsMfaRequired": {},
+  "errorsCaptchaFailed": "La vérification anti-robot a échoué. Réessaie.",
+  "@errorsCaptchaFailed": {},
+  "errorsNetworkError": "Impossible de joindre nos serveurs. Vérifie ta connexion et réessaie.",
+  "@errorsNetworkError": {},
+  "errorsForbiddenRole": "Ton rôle ne permet pas cette action.",
+  "@errorsForbiddenRole": {},
+  "errorsCsrfFailed": "La page a expiré. Recharge-la puis réessaie.",
+  "@errorsCsrfFailed": {},
+  "errorsApprovalPending": "Une demande identique attend déjà une validation.",
+  "@errorsApprovalPending": {},
+  "errorsInvalidMfaCode": "Code incorrect. Réessaie.",
+  "@errorsInvalidMfaCode": {},
+  "annotName": "Omeo Annot",
+  "@annotName": {},
+  "annotLoginTitle": "Vérifie les repas, gagne à chaque bonne réponse",
+  "@annotLoginTitle": {},
+  "annotLoginSubtitle": "Connecte-toi avec ton compte Omeo.",
+  "@annotLoginSubtitle": {},
+  "annotLoginEmail": "Email",
+  "@annotLoginEmail": {},
+  "annotLoginPassword": "Mot de passe",
+  "@annotLoginPassword": {},
+  "annotLoginSubmit": "Se connecter",
+  "@annotLoginSubmit": {},
+  "annotLoginMfaUnsupported": "Ce compte demande une double authentification : utilise un compte annotateur.",
+  "@annotLoginMfaUnsupported": {},
+  "annotLoginShowPassword": "Afficher le mot de passe",
+  "@annotLoginShowPassword": {},
+  "annotLoginHidePassword": "Masquer le mot de passe",
+  "@annotLoginHidePassword": {},
+  "annotInviteTitle": "Ton code d'invitation",
+  "@annotInviteTitle": {},
+  "annotInviteSubtitle": "L'équipe Omeo t'a remis un code de 10 caractères. Il te rattache à ton pays.",
+  "@annotInviteSubtitle": {},
+  "annotInviteField": "Code",
+  "@annotInviteField": {},
+  "annotInviteSubmit": "Valider",
+  "@annotInviteSubmit": {},
+  "annotInviteInvalid": "Code invalide ou expiré.",
+  "@annotInviteInvalid": {},
+  "annotInviteLogout": "Changer de compte",
+  "@annotInviteLogout": {},
+  "annotHomeTitle": "Tâches",
+  "@annotHomeTitle": {},
+  "annotHomeCountry": "Pays : {country}",
+  "@annotHomeCountry": {
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "annotHomeRewardRule": "0,02 $ par réponse correcte, payés chaque semaine",
+  "@annotHomeRewardRule": {},
+  "annotHomeVerifyTitle": "Vérifier le plat reconnu",
+  "@annotHomeVerifyTitle": {},
+  "annotHomeVerifyBody": "Une photo, une question, une réponse",
+  "@annotHomeVerifyBody": {},
+  "annotHomeStart": "Commencer",
+  "@annotHomeStart": {},
+  "annotHomeEmpty": "Aucune carte pour l'instant. Reviens un peu plus tard.",
+  "@annotHomeEmpty": {},
+  "annotHomeRefresh": "Actualiser",
+  "@annotHomeRefresh": {},
+  "annotCardProgress": "Carte {current} sur {total}",
+  "@annotCardProgress": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "annotCardQuestionLabel": "Question",
+  "@annotCardQuestionLabel": {},
+  "annotCardQuestion": "Ce plat est-il : {dish} ?",
+  "@annotCardQuestion": {
+    "placeholders": {
+      "dish": {
+        "type": "String"
+      }
+    }
+  },
+  "annotCardConfidence": "Confiance de l'IA : {percent} %",
+  "@annotCardConfidence": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "annotCardZoomHint": "Pince pour zoomer",
+  "@annotCardZoomHint": {},
+  "annotCardYes": "Oui, c'est bien ça",
+  "@annotCardYes": {},
+  "annotCardNo": "Non, c'est un autre plat",
+  "@annotCardNo": {},
+  "annotCardSkip": "Je ne sais pas",
+  "@annotCardSkip": {},
+  "annotCardUnusable": "Photo inexploitable",
+  "@annotCardUnusable": {},
+  "annotCardSubmit": "Valider et suivante",
+  "@annotCardSubmit": {},
+  "annotCardQuit": "Quitter",
+  "@annotCardQuit": {},
+  "annotCardSent": "Avis envoyé",
+  "@annotCardSent": {},
+  "annotCardUndo": "Annuler",
+  "@annotCardUndo": {},
+  "annotCardPhotoError": "Photo indisponible",
+  "@annotCardPhotoError": {},
+  "annotUnusableTitle": "Pourquoi est-elle inexploitable ?",
+  "@annotUnusableTitle": {},
+  "annotUnusableBlurry": "Floue",
+  "@annotUnusableBlurry": {},
+  "annotUnusableNoFood": "Pas de nourriture",
+  "@annotUnusableNoFood": {},
+  "annotUnusableAmbiguous": "Plusieurs plats mélangés",
+  "@annotUnusableAmbiguous": {},
+  "annotCorrectionTitle": "C'est plutôt…",
+  "@annotCorrectionTitle": {},
+  "annotCorrectionAi": "Autres idées de l'IA",
+  "@annotCorrectionAi": {},
+  "annotCorrectionFamilies": "Par famille",
+  "@annotCorrectionFamilies": {},
+  "annotCorrectionSubmit": "Valider : {dish}",
+  "@annotCorrectionSubmit": {
+    "placeholders": {
+      "dish": {
+        "type": "String"
+      }
+    }
+  },
+  "annotCorrectionPick": "Choisis un plat",
+  "@annotCorrectionPick": {},
+  "annotCorrectionEmpty": "Aucun autre plat connu dans ton pays pour l'instant.",
+  "@annotCorrectionEmpty": {},
+  "annotFamilySauce": "Sauces",
+  "@annotFamilySauce": {},
+  "annotFamilyGrill": "Grillades",
+  "@annotFamilyGrill": {},
+  "annotFamilyStarch": "Féculents",
+  "@annotFamilyStarch": {},
+  "annotFamilyFritter": "Beignets",
+  "@annotFamilyFritter": {},
+  "annotFamilySoup": "Soupes",
+  "@annotFamilySoup": {},
+  "annotFamilyStreet": "Plats de rue",
+  "@annotFamilyStreet": {},
+  "annotFamilyOther": "Autres",
+  "@annotFamilyOther": {},
+  "annotDoneTitle": "Série terminée",
+  "@annotDoneTitle": {},
+  "annotDoneBody": "{count, plural, one {{count} avis envoyé} other {{count} avis envoyés}}. Merci !",
+  "@annotDoneBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "annotDoneAgain": "Continuer",
+  "@annotDoneAgain": {},
+  "annotDoneHome": "Retour aux tâches",
+  "@annotDoneHome": {},
+  "annotMeTitle": "Moi",
+  "@annotMeTitle": {},
+  "annotMeStatusActive": "Compte actif",
+  "@annotMeStatusActive": {},
+  "annotMeStatusSuspended": "Compte suspendu",
+  "@annotMeStatusSuspended": {},
+  "annotMeSince": "Annotateur depuis le {date}",
+  "@annotMeSince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "annotMeLogout": "Se déconnecter",
+  "@annotMeLogout": {},
+  "annotNavTasks": "Tâches",
+  "@annotNavTasks": {},
+  "annotNavMe": "Moi",
+  "@annotNavMe": {},
+  "annotErrorNotAnnotator": "Ce compte n'est pas annotateur.",
+  "@annotErrorNotAnnotator": {},
+  "annotErrorCardGone": "Cette carte a déjà été tranchée. Passons à la suivante.",
+  "@annotErrorCardGone": {}
+}

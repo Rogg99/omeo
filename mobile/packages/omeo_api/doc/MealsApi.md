@@ -9,6 +9,7 @@ All URIs are relative to *http://api.localhost/api/v1*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**applyMealVerification**](MealsApi.md#applymealverification) | **POST** /me/meals/{id}/apply-verification | Applique au repas le plat vérifié par les annotateurs
 [**createAnalysis**](MealsApi.md#createanalysis) | **POST** /me/analyses | Lance une analyse IA (photo ou texte)
 [**createMeal**](MealsApi.md#createmeal) | **POST** /me/meals | Enregistre un repas (depuis une analyse, un plat, une recette, ou des aliments)
 [**deleteMeal**](MealsApi.md#deletemeal) | **DELETE** /me/meals/{id} | Supprime un repas
@@ -16,13 +17,58 @@ Method | HTTP request | Description
 [**duplicateMeal**](MealsApi.md#duplicatemeal) | **POST** /me/meals/{id}/duplicate | Duplique un repas
 [**getAnalysis**](MealsApi.md#getanalysis) | **GET** /me/analyses/{id} | État et résultat d&#39;une analyse
 [**getMeal**](MealsApi.md#getmeal) | **GET** /me/meals/{id} | Détail d&#39;un repas
+[**getMyContributions**](MealsApi.md#getmycontributions) | **GET** /me/contributions | Corrections de l usager confirmées par les annotateurs
 [**getQuotas**](MealsApi.md#getquotas) | **GET** /me/quotas | Quotas restants (affichés avant chaque photo)
+[**keepMealVerification**](MealsApi.md#keepmealverification) | **POST** /me/meals/{id}/keep-verification | Garde la version de l usager et retire l offre
 [**listMeals**](MealsApi.md#listmeals) | **GET** /me/meals | Repas d&#39;un jour ou d&#39;une période
 [**putAnalysisFeedback**](MealsApi.md#putanalysisfeedback) | **PUT** /me/analyses/{id}/feedback | Avis 👍/👎 sur une analyse (crée ou remplace)
 [**selectAnalysisDish**](MealsApi.md#selectanalysisdish) | **POST** /me/analyses/{id}/dish | Remplace le plat détecté par un plat du catalogue (« Pas satisfait ? »)
 [**suggestMealType**](MealsApi.md#suggestmealtype) | **GET** /me/meal-type-suggestion | Type de repas proposé selon l&#39;heure locale
 [**updateMeal**](MealsApi.md#updatemeal) | **PATCH** /me/meals/{id} | Modifie les aliments, le type de repas, ou déplace vers un autre jour
 
+
+# **applyMealVerification**
+> MealWriteResult applyMealVerification(id)
+
+Applique au repas le plat vérifié par les annotateurs
+
+Refait les ingrédients du repas sur la fiche du plat vérifié, à la même portion. 409 quand l offre n est pas (ou plus) disponible.
+
+### Example
+```dart
+import 'package:omeo_api/api.dart';
+
+final api = OmeoApi().getMealsApi();
+final String id = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | 
+
+try {
+    final response = api.applyMealVerification(id);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling MealsApi->applyMealVerification: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+
+### Return type
+
+[**MealWriteResult**](MealWriteResult.md)
+
+### Authorization
+
+[bearer](../README.md#bearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json, application/problem+json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **createAnalysis**
 > Analysis createAnalysis(idempotencyKey, createAnalysisRequest)
@@ -322,6 +368,43 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **getMyContributions**
+> Contributions getMyContributions()
+
+Corrections de l usager confirmées par les annotateurs
+
+### Example
+```dart
+import 'package:omeo_api/api.dart';
+
+final api = OmeoApi().getMealsApi();
+
+try {
+    final response = api.getMyContributions();
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling MealsApi->getMyContributions: $e\n');
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+[**Contributions**](Contributions.md)
+
+### Authorization
+
+[bearer](../README.md#bearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json, application/problem+json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **getQuotas**
 > List<Quota> getQuotas()
 
@@ -347,6 +430,47 @@ This endpoint does not need any parameter.
 ### Return type
 
 [**List&lt;Quota&gt;**](Quota.md)
+
+### Authorization
+
+[bearer](../README.md#bearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json, application/problem+json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **keepMealVerification**
+> Meal keepMealVerification(id)
+
+Garde la version de l usager et retire l offre
+
+### Example
+```dart
+import 'package:omeo_api/api.dart';
+
+final api = OmeoApi().getMealsApi();
+final String id = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | 
+
+try {
+    final response = api.keepMealVerification(id);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling MealsApi->keepMealVerification: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+
+### Return type
+
+[**Meal**](Meal.md)
 
 ### Authorization
 

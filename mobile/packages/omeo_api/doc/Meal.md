@@ -19,6 +19,7 @@ Name | Type | Description | Notes
 **items** | [**List&lt;AnalysisItem&gt;**](AnalysisItem.md) |  | 
 **analysisId** | **String** |  | [optional] 
 **feedbackGiven** | **bool** |  | [optional] 
+**verification** | [**MealVerification**](MealVerification.md) |  | [optional] 
 **createdAt** | [**DateTime**](DateTime.md) |  | 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

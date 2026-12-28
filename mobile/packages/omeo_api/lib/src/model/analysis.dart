@@ -9,6 +9,8 @@ import 'package:omeo_api/src/model/quota.dart';
 import 'package:omeo_api/src/model/meal_type.dart';
 import 'package:omeo_api/src/model/image.dart';
 import 'package:omeo_api/src/model/analysis_alternative.dart';
+import 'package:omeo_api/src/model/analysis_review_status.dart';
+import 'package:omeo_api/src/model/verified_dish.dart';
 import 'package:omeo_api/src/model/dish_summary.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
@@ -54,6 +56,10 @@ class Analysis {
     this.suggestedMealType,
 
     this.suggestedRecipeId,
+
+    this.reviewStatus,
+
+    this.verifiedDish,
 
     this.quota,
 
@@ -106,6 +112,12 @@ class Analysis {
   @JsonKey(name: r'suggested_recipe_id', required: false, includeIfNull: false)
   final String? suggestedRecipeId;
 
+  @JsonKey(name: r'review_status', required: false, includeIfNull: false)
+  final AnalysisReviewStatus? reviewStatus;
+
+  @JsonKey(name: r'verified_dish', required: false, includeIfNull: false)
+  final VerifiedDish? verifiedDish;
+
   @JsonKey(name: r'quota', required: false, includeIfNull: false)
   final Quota? quota;
 
@@ -131,6 +143,8 @@ class Analysis {
           other.totals == totals &&
           other.suggestedMealType == suggestedMealType &&
           other.suggestedRecipeId == suggestedRecipeId &&
+          other.reviewStatus == reviewStatus &&
+          other.verifiedDish == verifiedDish &&
           other.quota == quota &&
           other.createdAt == createdAt;
 
@@ -151,6 +165,8 @@ class Analysis {
       totals.hashCode +
       suggestedMealType.hashCode +
       (suggestedRecipeId == null ? 0 : suggestedRecipeId.hashCode) +
+      (reviewStatus == null ? 0 : reviewStatus.hashCode) +
+      (verifiedDish == null ? 0 : verifiedDish.hashCode) +
       quota.hashCode +
       createdAt.hashCode;
 

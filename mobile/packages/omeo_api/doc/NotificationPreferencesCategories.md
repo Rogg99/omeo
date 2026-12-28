@@ -15,6 +15,7 @@ Name | Type | Description | Notes
 **rewards** | **bool** |  | [optional] 
 **prevention** | **bool** |  | [optional] 
 **blogReplies** | **bool** | Réponses à mes commentaires du blog | [optional] 
+**mealVerifications** | **bool** | Repas vérifiés par les annotateurs | [optional] 
 **campaigns** | **bool** | Lié au consentement marketing | [optional] 
 **subscription** | **bool** | Toujours true : les notifications d'abonnement ne se désactivent pas | [optional] 
 

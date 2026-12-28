@@ -23,6 +23,8 @@ Name | Type | Description | Notes
 **totals** | [**Nutrients**](Nutrients.md) |  | [optional] 
 **suggestedMealType** | [**MealType**](MealType.md) |  | [optional] 
 **suggestedRecipeId** | **String** |  | [optional] 
+**reviewStatus** | [**AnalysisReviewStatus**](AnalysisReviewStatus.md) |  | [optional] 
+**verifiedDish** | [**VerifiedDish**](VerifiedDish.md) |  | [optional] 
 **quota** | [**Quota**](Quota.md) |  | [optional] 
 **createdAt** | [**DateTime**](DateTime.md) |  | 
 

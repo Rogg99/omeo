@@ -32,6 +32,8 @@ class NotificationPreferencesCategories {
 
     this.blogReplies,
 
+    this.mealVerifications,
+
     this.campaigns,
 
     this.subscription,
@@ -59,6 +61,10 @@ class NotificationPreferencesCategories {
   @JsonKey(name: r'blog_replies', required: false, includeIfNull: false)
   final bool? blogReplies;
 
+  /// Repas vérifiés par les annotateurs
+  @JsonKey(name: r'meal_verifications', required: false, includeIfNull: false)
+  final bool? mealVerifications;
+
   /// Lié au consentement marketing
   @JsonKey(name: r'campaigns', required: false, includeIfNull: false)
   final bool? campaigns;
@@ -78,6 +84,7 @@ class NotificationPreferencesCategories {
           other.rewards == rewards &&
           other.prevention == prevention &&
           other.blogReplies == blogReplies &&
+          other.mealVerifications == mealVerifications &&
           other.campaigns == campaigns &&
           other.subscription == subscription;
 
@@ -90,6 +97,7 @@ class NotificationPreferencesCategories {
       rewards.hashCode +
       prevention.hashCode +
       blogReplies.hashCode +
+      mealVerifications.hashCode +
       campaigns.hashCode +
       subscription.hashCode;
 

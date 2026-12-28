@@ -195,6 +195,7 @@ import 'package:omeo_api/src/model/complete_workout_session_request.dart';
 import 'package:omeo_api/src/model/confirm_beta_signup200_response.dart';
 import 'package:omeo_api/src/model/consent_input.dart';
 import 'package:omeo_api/src/model/consent_state.dart';
+import 'package:omeo_api/src/model/contributions.dart';
 import 'package:omeo_api/src/model/create_analysis_request.dart';
 import 'package:omeo_api/src/model/create_billing_portal201_response.dart';
 import 'package:omeo_api/src/model/create_billing_portal_request.dart';
@@ -279,6 +280,7 @@ import 'package:omeo_api/src/model/meal.dart';
 import 'package:omeo_api/src/model/meal_input.dart';
 import 'package:omeo_api/src/model/meal_item_input.dart';
 import 'package:omeo_api/src/model/meal_update.dart';
+import 'package:omeo_api/src/model/meal_verification.dart';
 import 'package:omeo_api/src/model/meal_write_result.dart';
 import 'package:omeo_api/src/model/media.dart';
 import 'package:omeo_api/src/model/media_subtitles_inner.dart';
@@ -385,6 +387,7 @@ import 'package:omeo_api/src/model/update_user_tip_request.dart';
 import 'package:omeo_api/src/model/upload_ticket.dart';
 import 'package:omeo_api/src/model/user_badge.dart';
 import 'package:omeo_api/src/model/user_tip.dart';
+import 'package:omeo_api/src/model/verified_dish.dart';
 import 'package:omeo_api/src/model/verify_email_request.dart';
 import 'package:omeo_api/src/model/verify_mfa_request.dart';
 import 'package:omeo_api/src/model/verify_store_purchase_request.dart';
@@ -796,6 +799,7 @@ ReturnType deserialize<ReturnType, BaseType>(
           as ReturnType;
     case 'AnalysisItem':
       return AnalysisItem.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'AnalysisReviewStatus':
     case 'AnnotationArbitrationList':
       return AnnotationArbitrationList.fromJson(value as Map<String, dynamic>)
           as ReturnType;
@@ -1084,6 +1088,9 @@ ReturnType deserialize<ReturnType, BaseType>(
       return ConsentState.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'ContentStatus':
     case 'ContentTypeName':
+    case 'Contributions':
+      return Contributions.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
     case 'CreateAnalysisRequest':
       return CreateAnalysisRequest.fromJson(value as Map<String, dynamic>)
           as ReturnType;
@@ -1346,6 +1353,9 @@ ReturnType deserialize<ReturnType, BaseType>(
     case 'MealType':
     case 'MealUpdate':
       return MealUpdate.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'MealVerification':
+      return MealVerification.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
     case 'MealWriteResult':
       return MealWriteResult.fromJson(value as Map<String, dynamic>)
           as ReturnType;
@@ -1659,6 +1669,8 @@ ReturnType deserialize<ReturnType, BaseType>(
       return UserBadge.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'UserTip':
       return UserTip.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'VerifiedDish':
+      return VerifiedDish.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'VerifyEmailRequest':
       return VerifyEmailRequest.fromJson(value as Map<String, dynamic>)
           as ReturnType;

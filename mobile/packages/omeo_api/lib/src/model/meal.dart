@@ -5,6 +5,7 @@
 // ignore_for_file: unused_element
 import 'package:omeo_api/src/model/nutrients.dart';
 import 'package:omeo_api/src/model/analysis_item.dart';
+import 'package:omeo_api/src/model/meal_verification.dart';
 import 'package:omeo_api/src/model/meal_type.dart';
 import 'package:omeo_api/src/model/image.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
@@ -44,6 +45,8 @@ class Meal {
 
     this.feedbackGiven,
 
+    this.verification,
+
     required this.createdAt,
   });
 
@@ -80,6 +83,9 @@ class Meal {
   @JsonKey(name: r'feedback_given', required: false, includeIfNull: false)
   final bool? feedbackGiven;
 
+  @JsonKey(name: r'verification', required: false, includeIfNull: false)
+  final MealVerification? verification;
+
   @JsonKey(name: r'created_at', required: true, includeIfNull: false)
   final DateTime createdAt;
 
@@ -98,6 +104,7 @@ class Meal {
           other.items == items &&
           other.analysisId == analysisId &&
           other.feedbackGiven == feedbackGiven &&
+          other.verification == verification &&
           other.createdAt == createdAt;
 
   @override
@@ -113,6 +120,7 @@ class Meal {
       items.hashCode +
       (analysisId == null ? 0 : analysisId.hashCode) +
       feedbackGiven.hashCode +
+      (verification == null ? 0 : verification.hashCode) +
       createdAt.hashCode;
 
   factory Meal.fromJson(Map<String, dynamic> json) => _$MealFromJson(json);

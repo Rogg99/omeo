@@ -126,6 +126,7 @@ doc/AdminWorkoutStepsInner.md
 doc/Analysis.md
 doc/AnalysisAlternative.md
 doc/AnalysisItem.md
+doc/AnalysisReviewStatus.md
 doc/AnnotationApi.md
 doc/AnnotationArbitrationList.md
 doc/AnnotationCandidates.md
@@ -232,6 +233,7 @@ doc/ConsentState.md
 doc/ContentApi.md
 doc/ContentStatus.md
 doc/ContentTypeName.md
+doc/Contributions.md
 doc/CreateAnalysisRequest.md
 doc/CreateBillingPortal201Response.md
 doc/CreateBillingPortalRequest.md
@@ -323,6 +325,7 @@ doc/MealInput.md
 doc/MealItemInput.md
 doc/MealType.md
 doc/MealUpdate.md
+doc/MealVerification.md
 doc/MealWriteResult.md
 doc/MealsApi.md
 doc/Media.md
@@ -442,6 +445,7 @@ doc/UpdateUserTipRequest.md
 doc/UploadTicket.md
 doc/UserBadge.md
 doc/UserTip.md
+doc/VerifiedDish.md
 doc/VerifyEmailRequest.md
 doc/VerifyMfaRequest.md
 doc/VerifyStorePurchaseRequest.md
@@ -602,6 +606,7 @@ lib/src/model/admin_workout_steps_inner.dart
 lib/src/model/analysis.dart
 lib/src/model/analysis_alternative.dart
 lib/src/model/analysis_item.dart
+lib/src/model/analysis_review_status.dart
 lib/src/model/annotation_arbitration_list.dart
 lib/src/model/annotation_candidates.dart
 lib/src/model/annotation_candidates_items_inner.dart
@@ -699,6 +704,7 @@ lib/src/model/consent_kind.dart
 lib/src/model/consent_state.dart
 lib/src/model/content_status.dart
 lib/src/model/content_type_name.dart
+lib/src/model/contributions.dart
 lib/src/model/create_analysis_request.dart
 lib/src/model/create_billing_portal201_response.dart
 lib/src/model/create_billing_portal_request.dart
@@ -789,6 +795,7 @@ lib/src/model/meal_input.dart
 lib/src/model/meal_item_input.dart
 lib/src/model/meal_type.dart
 lib/src/model/meal_update.dart
+lib/src/model/meal_verification.dart
 lib/src/model/meal_write_result.dart
 lib/src/model/media.dart
 lib/src/model/media_subtitles_inner.dart
@@ -901,6 +908,7 @@ lib/src/model/update_user_tip_request.dart
 lib/src/model/upload_ticket.dart
 lib/src/model/user_badge.dart
 lib/src/model/user_tip.dart
+lib/src/model/verified_dish.dart
 lib/src/model/verify_email_request.dart
 lib/src/model/verify_mfa_request.dart
 lib/src/model/verify_store_purchase_request.dart
@@ -1034,6 +1042,7 @@ test/admin_workout_steps_inner_test.dart
 test/admin_workout_test.dart
 test/analysis_alternative_test.dart
 test/analysis_item_test.dart
+test/analysis_review_status_test.dart
 test/analysis_test.dart
 test/annotation_api_test.dart
 test/annotation_arbitration_list_test.dart
@@ -1141,6 +1150,7 @@ test/consent_state_test.dart
 test/content_api_test.dart
 test/content_status_test.dart
 test/content_type_name_test.dart
+test/contributions_test.dart
 test/create_analysis_request_test.dart
 test/create_billing_portal201_response_test.dart
 test/create_billing_portal_request_test.dart
@@ -1232,6 +1242,7 @@ test/meal_item_input_test.dart
 test/meal_test.dart
 test/meal_type_test.dart
 test/meal_update_test.dart
+test/meal_verification_test.dart
 test/meal_write_result_test.dart
 test/meals_api_test.dart
 test/media_subtitles_inner_test.dart
@@ -1351,6 +1362,7 @@ test/update_user_tip_request_test.dart
 test/upload_ticket_test.dart
 test/user_badge_test.dart
 test/user_tip_test.dart
+test/verified_dish_test.dart
 test/verify_email_request_test.dart
 test/verify_mfa_request_test.dart
 test/verify_store_purchase_request_test.dart

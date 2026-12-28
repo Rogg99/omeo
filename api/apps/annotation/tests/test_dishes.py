@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Callable
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 from typing import Any
 from zoneinfo import ZoneInfo
 
@@ -49,7 +49,7 @@ class TestWindow:
         now = datetime(2026, 12, 28, 23, 30, tzinfo=ZoneInfo("UTC"))  # 00:30 le 29 à Douala
         win = stats.window(period="day", tz=tz, now=now)
         assert win.start == datetime(2026, 12, 29, tzinfo=tz)
-        assert win.days == (datetime(2026, 12, 29).date(),)
+        assert win.days == (date(2026, 12, 29),)
 
     def test_week_covers_seven_days(self) -> None:
         win = stats.window(period="week", tz=ZoneInfo("UTC"), now=datetime(2026, 12, 28, 9, tzinfo=ZoneInfo("UTC")))
@@ -70,7 +70,8 @@ class TestDishesOfTheDay:
         _, viewer = make_annotator()
         body = viewer.get(DISHES, {"tz": "Africa/Douala"}).json()
         assert body["period"] == "day"
-        assert body["confusions"] == [] and body["ai_accuracy_trend"] is None
+        assert body["confusions"] == []
+        assert body["ai_accuracy_trend"] is None
         ndole, soya_row = body["items"]  # les plus discutés d'abord
         assert (ndole["key"], ndole["reviews_count"], ndole["confirmed_count"], ndole["corrected_count"]) == (
             "ndole",
@@ -80,7 +81,8 @@ class TestDishesOfTheDay:
         )
         assert ndole["agreement_percent"] == 75
         assert ndole["state"] == "in_progress"  # une analyse tranchée, l'autre non
-        assert ndole["is_new"] is True and ndole["daily"] == []
+        assert ndole["is_new"] is True
+        assert ndole["daily"] == []
         assert ndole["thumb_url"].startswith("https://s3.test/annotation/")
         assert soya_row["agreement_percent"] is None  # seulement « je ne sais pas »
         assert body["ai_accuracy_percent"] == 75
@@ -97,7 +99,7 @@ class TestDishesOfTheDay:
         assert [(i["key"], i["reviews_count"], i["is_new"]) for i in body["items"]] == [("ndole", 1, False)]
 
     def test_states(self, items: list[AnnotationItem], make_annotator: Annotate) -> None:
-        ndole_a, ndole_b, soya = items
+        ndole_a, _, soya = items
         for _ in range(3):
             _, client = make_annotator()
             review(client, soya, "confirm")
@@ -158,7 +160,8 @@ class TestWeek:
         body = second.get(DISHES, {"period": "week"}).json()
         ndole = next(i for i in body["items"] if i["key"] == "ndole")
         assert len(ndole["daily"]) == 7
-        assert ndole["daily"][-1] == 1 and ndole["daily"][-3] == 1
+        assert ndole["daily"][-1] == 1
+        assert ndole["daily"][-3] == 1
         assert ndole["is_new"] is False
         assert body["ai_accuracy_percent"] == 33  # 1 accord sur 3
         assert body["ai_accuracy_trend"] == 33 - 50
@@ -198,4 +201,5 @@ class TestDishDetail:
         review(client, items[0], "confirm")
         AnnotationItem.objects.filter(pk=items[0].pk).update(status=ItemStatus.WITHDRAWN)
         body = client.get(f"{DISHES}/ndole").json()
-        assert body["photos"] == [] and body["thumb_url"] is None
+        assert body["photos"] == []
+        assert body["thumb_url"] is None

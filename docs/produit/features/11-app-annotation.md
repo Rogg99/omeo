@@ -467,6 +467,10 @@ Tout le circuit tourne sans intervention humaine, en dehors des avis eux-mêmes 
 3. **Lot 3 — qualité** : photos de contrôle, F10, F8 arbitrage.
 4. **Lot 4 — enrichissement** : F6 ingrédients, F7 photos de terrain, F11 motivation, F12 hors ligne.
 5. **Lot 5 — retour vers l'usager** : F13 dans l'app Omeo (verdict, notification, Appliquer).
+6. **Lot 6 — avertissements et anomalies** : F14 (avertissements `AnnotatorWarning`, `send_warnings`, au plus un par jour sauf suspension ; courbe sur 4 semaines par `snapshot_reliability` ; `GET /annotation/me/warnings`), `detect_anomalies` (trop rapide, réponses identiques, rafales), `expire_items` (14 jours), préchargement complet de la file (F12). Avant la paie : un avis trop rapide ou frauduleux n'est pas payé.
+7. **Lot 7 — paie hebdomadaire** : F15 (profil mobile money obligatoire vérifié par SMS et chiffré, `close_payroll_week` et `PayrollStatement` en centimes, minimum cumulé, plafond, gel des suspendus, rapport Telegram du lundi 08:00, gain et relevés dans l'onglet Moi). À livrer avant le premier lundi de campagne rémunérée.
+8. **Lot 8 — panneau admin** : F16 (liste et fiche des annotateurs, remise à niveau, suspension, réactivation, nomination des validateurs, écran de paie avec marquage « payé » sur référence et preuve, annulation motivée, alertes au bot).
+9. **Finitions (hors lots)** : contrôle de netteté avant envoi, galerie en plein écran, notifications F13 regroupées par jour, ingrédients et portion corrigés proposés à l'usager.
 
 **État du lot 1 (API, 2026-12-28)** : app Django `annotation`, contrat 1.9.0.
 - Invitation : code à usage unique de 10 caractères, rattaché à un pays, valable 14 jours, créé par `moderation` (`/admin/annotation/invitations`) ; seule son empreinte est stockée.

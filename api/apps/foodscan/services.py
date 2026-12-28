@@ -269,6 +269,7 @@ def submit_review(
     verdict: str = "",
     unusable_reason: str = "",
     duration_ms: int | None = None,
+    is_control: bool = False,
     rebuild: bool = True,
 ) -> ScanReview:
     """
@@ -299,6 +300,9 @@ def submit_review(
         "verdict": verdict,
         "unusable_reason": unusable_reason if verdict == ScanReview.Verdict.UNUSABLE else "",
         "duration_ms": duration_ms,
+        "is_control": is_control,
+        "judged_at": None,
+        "is_correct": None,
         "photo_key": photo_key,
         "status": ScanReview.Status.PROPOSED,
         "decided_by": None,
@@ -309,7 +313,7 @@ def submit_review(
     else:
         review = ScanReview.objects.create(user=user, **values)
 
-    if rebuild and code and review.is_correction:
+    if rebuild and code and review.is_correction and not is_control:
         rebuild_confusion_rules(country=code)
         review.refresh_from_db()
     return review
@@ -369,7 +373,7 @@ def rebuild_confusion_rules(*, country: str) -> list[consensus.RuleCandidate]:
         return []
 
     reviews = list(
-        ScanReview.objects.filter(country=code)
+        ScanReview.objects.filter(country=code, is_control=False)
         .exclude(status=ScanReview.Status.REJECTED)
         .exclude(user__isnull=True)
         .values("id", "user_id", "predicted_key", "predicted_label", "correct_key", "correct_label")

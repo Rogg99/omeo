@@ -6,6 +6,8 @@ App d'annotation des scans (docs/produit/features/11-app-annotation.md).
 - AnnotationItem : une analyse photo proposée aux annotateurs, avec sa copie de photo
   anonymisée et ses compteurs. Les avis eux-mêmes sont des `foodscan.ScanReview`
   (source `annotation`) : consensus et garde-fous de foodscan s'appliquent tels quels.
+- ControlSample : analyse tranchée dont la réponse est connue, glissée dans la file pour mesurer
+  la fiabilité des annotateurs (F10).
 """
 
 from __future__ import annotations
@@ -22,6 +24,16 @@ from apps.core.models import BaseModel
 class AnnotatorStatus(models.TextChoices):
     ACTIVE = "active"
     SUSPENDED = "suspended"
+
+
+class Tier(models.TextChoices):
+    """Palier de fiabilité (F10). Le poids d'un avis dans le consensus en dépend."""
+
+    CALIBRATING = "calibrating"  # moins de ANNOTATION_CALIBRATION_MIN avis jugés : avis à moitié
+    GOOD = "good"  # 🟢
+    WATCH = "watch"  # 🟡 avis comptés, avertissement
+    RETRAIN = "retrain"  # 🟠 avis exclus, cartes guidées à réussir
+    SUSPENDED = "suspended"  # 🔴 file fermée
 
 
 class AnnotatorInvitation(BaseModel):
@@ -48,6 +60,15 @@ class Annotator(BaseModel):
     invitation = models.ForeignKey(
         AnnotatorInvitation, null=True, blank=True, on_delete=models.SET_NULL, related_name="+"
     )
+    # Fiabilité (F10), recalculée par `score_annotator` à chaque avis jugé.
+    tier = models.CharField(max_length=12, choices=Tier.choices, default=Tier.CALIBRATING)
+    reliability = models.FloatField(null=True, blank=True)  # avis corrects / avis jugés, pondérés
+    judged_count = models.PositiveIntegerField(default=0)
+    tier_changed_at = models.DateTimeField(null=True, blank=True)
+    # Après une remise à niveau réussie, le score repart de zéro : seuls les avis jugés après comptent.
+    window_start = models.DateTimeField(null=True, blank=True)
+    # Validateur du pays : tranche les analyses en désaccord (F8). Nommé par l'équipe.
+    is_validator = models.BooleanField(default=False)
 
     class Meta:
         indexes: ClassVar[list[models.Index]] = [models.Index(fields=["country", "status"])]
@@ -87,6 +108,10 @@ class AnnotationItem(BaseModel):
     reviews_count = models.PositiveIntegerField(default=0)
     verdict_key = models.CharField(max_length=80, blank=True)
     decided_at = models.DateTimeField(null=True, blank=True)
+    # Validateur qui a tranché (F8) ; vide pour un verdict de consensus.
+    decided_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name="+"
+    )
 
     class Meta:
         indexes: ClassVar[list[models.Index]] = [
@@ -97,3 +122,26 @@ class AnnotationItem(BaseModel):
             ),
             models.Index(fields=["country", "predicted_key"]),
         ]
+
+
+class ControlOrigin(models.TextChoices):
+    CONSENSUS = "consensus"  # verdict unanime des annotateurs
+    VALIDATOR = "validator"  # décision d'un validateur
+
+
+class ControlSample(BaseModel):
+    """
+    Photo de contrôle : une analyse tranchée, dont la réponse est connue, remise dans la file sans
+    marque distinctive. La copie de photo est celle de l'analyse : un retrait du consentement la retire.
+    """
+
+    item = models.OneToOneField(AnnotationItem, on_delete=models.CASCADE, related_name="control")
+    country = models.CharField(max_length=2)
+    # Plat attendu ; vide quand la bonne réponse est « photo inexploitable ».
+    expected_key = models.CharField(max_length=80, blank=True)
+    expected_label = models.CharField(max_length=80, blank=True)
+    origin = models.CharField(max_length=10, choices=ControlOrigin.choices)
+    is_active = models.BooleanField(default=True)
+
+    class Meta:
+        indexes: ClassVar[list[models.Index]] = [models.Index(fields=["country", "is_active"])]

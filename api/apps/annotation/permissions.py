@@ -27,3 +27,18 @@ class IsActiveAnnotator(BasePermission):
             raise NotAnnotator()
         request.annotator = annotator  # type: ignore[attr-defined]
         return True
+
+
+class NotValidator(Forbidden):
+    code = "not_validator"
+    title = _("Ce compte n'est pas validateur")
+
+
+class IsValidator(IsActiveAnnotator):
+    """Annotateur actif nommé validateur de son pays (F8)."""
+
+    def has_permission(self, request: Request, view: APIView) -> bool:
+        super().has_permission(request, view)
+        if not request.annotator.is_validator:  # type: ignore[attr-defined]
+            raise NotValidator()
+        return True

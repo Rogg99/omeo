@@ -7,7 +7,8 @@ from typing import Any
 
 from django.db.models import Exists, OuterRef, Q, QuerySet
 
-from apps.annotation.models import AnnotationItem, Annotator, AnnotatorStatus, ItemStatus
+from apps.annotation import quality
+from apps.annotation.models import AnnotationItem, Annotator, AnnotatorStatus, ItemStatus, Tier
 from apps.core import storage
 from apps.foodscan.models import DishKnowledge, ScanReview
 from apps.foodscan.regions import region_of
@@ -21,6 +22,13 @@ def active_annotator(user: Any) -> Annotator | None:
     return Annotator.objects.filter(user=user, status=AnnotatorStatus.ACTIVE).first()
 
 
+def annotator_of(user: Any) -> Annotator | None:
+    """Annotateur quel que soit son statut : un compte suspendu voit son écran de suspension."""
+    if not getattr(user, "is_authenticated", False):
+        return None
+    return Annotator.objects.filter(user=user).first()
+
+
 def visible_items(*, annotator: Annotator) -> QuerySet[AnnotationItem]:
     """Analyses ouvertes du pays de l'annotateur, photo prête, hors ses propres scans."""
     return AnnotationItem.objects.filter(country=annotator.country, status=ItemStatus.OPEN, media_ready=True).exclude(
@@ -31,13 +39,18 @@ def visible_items(*, annotator: Annotator) -> QuerySet[AnnotationItem]:
 def queue(*, annotator: Annotator, dish: str | None, limit: int) -> list[AnnotationItem]:
     """
     Prochaines cartes (F9) : jamais une analyse déjà notée par l'annotateur. Les votes des autres ne sont
-    pas exposés (pas d'effet de suivisme).
+    pas exposés (pas d'effet de suivisme). Environ une carte sur dix est une photo de contrôle, que rien
+    ne distingue ; en remise à niveau, la file ne contient que des contrôles (cartes guidées).
     """
+    if annotator.tier == Tier.RETRAIN:
+        return quality.pick_controls(annotator, dish=dish, count=limit)
     already = ScanReview.objects.filter(user_id=annotator.user_id, analysis_id=OuterRef("analysis_id"))
     queryset = visible_items(annotator=annotator).exclude(Exists(already))
     if dish:
         queryset = queryset.filter(predicted_key=dish)
-    return list(queryset.order_by("-priority", "created_at")[:limit])
+    cards = list(queryset.order_by("-priority", "created_at")[:limit])
+    controls = quality.pick_controls(annotator, dish=dish, count=quality.controls_count(len(cards)))
+    return quality.mix(cards[: max(0, limit - len(controls))], controls)
 
 
 @dataclass(frozen=True, slots=True)
@@ -108,4 +121,19 @@ def card_out(item: AnnotationItem) -> dict[str, Any]:
 
 
 def annotator_out(annotator: Annotator) -> dict[str, Any]:
-    return {"country": annotator.country, "status": annotator.status, "since": annotator.created_at}
+    retrain = None
+    if annotator.tier == Tier.RETRAIN:
+        retrain = {"passed": quality.retrain_progress(annotator), "required": quality.retrain_cards()}
+    return {
+        "country": annotator.country,
+        "status": annotator.status,
+        "since": annotator.created_at,
+        "is_validator": annotator.is_validator,
+        "reliability": {
+            "tier": annotator.tier,
+            "score_percent": None if annotator.reliability is None else round(annotator.reliability * 100),
+            "judged_count": annotator.judged_count,
+            "calibration_min": quality.calibration_min(),
+            "retrain": retrain,
+        },
+    }

@@ -108,6 +108,12 @@ class ScanReview(models.Model):
     unusable_reason = models.CharField(max_length=10, choices=UnusableReason.choices, blank=True)
     # Temps passé sur la carte : détection des avis trop rapides (F10, F14).
     duration_ms = models.PositiveIntegerField(null=True, blank=True)
+    # Photo de contrôle (réponse connue) : mesure la fiabilité, ne compte ni pour les règles ni pour le verdict.
+    is_control = models.BooleanField(default=False)
+    # Jugement de l'avis (F10) : posé quand la bonne réponse est connue (contrôle, verdict final).
+    # `is_correct` reste vide pour « je ne sais pas », qui n'est ni juste ni faux.
+    judged_at = models.DateTimeField(null=True, blank=True)
+    is_correct = models.BooleanField(null=True, blank=True)
     # Photo conservée seulement si l'utilisateur y a consenti (clé du bucket privé).
     photo_key = models.CharField(max_length=255, blank=True)
     status = models.CharField(max_length=10, choices=Status.choices, default=Status.PROPOSED)

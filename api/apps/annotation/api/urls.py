@@ -14,4 +14,6 @@ urlpatterns = [
     path("annotation/dishes/<str:key>", views.DishDetailView.as_view()),
     path("annotation/dishes/<str:key>/candidates", views.CandidatesView.as_view()),
     path("annotation/analyses/<uuid:id>/review", views.ReviewView.as_view()),
+    path("annotation/arbitration", views.ArbitrationView.as_view()),
+    path("annotation/arbitration/<uuid:id>/decision", views.ArbitrationDecisionView.as_view()),
 ]

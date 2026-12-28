@@ -207,6 +207,7 @@ class TestReview:
             "analysis_id": str(item.analysis_id),
             "verdict": "wrong_dish",
             "corrected_dish_key": "soya",
+            "control": None,
         }
         review = ScanReview.objects.get(source=ScanReview.Source.ANNOTATION)
         assert (review.correct_key, review.correct_label, review.duration_ms) == ("soya", "Soya", 4200)
@@ -233,10 +234,12 @@ class TestReview:
         assert (item.status, item.verdict_key, item.reviews_count) == (ItemStatus.VERIFIED, "eru", 3)
         rule = ConfusionRule.objects.get(country="CM", predicted_key="ndole", correct_key="eru")
         assert rule.status == ConfusionRule.Status.ACTIVE
-        # Tranchée : plus dans la file, plus d'avis possible
+        # Tranchée : plus dans la file ; l'avis d'un nouvel annotateur n'y touche plus (photo de contrôle)
         _, late = make_annotator()
         assert late.get(QUEUE).json()["items"] == []
-        assert late.put(review_url(item.analysis_id), {"verdict": "confirm"}, format="json").status_code == 404
+        assert late.put(review_url(item.analysis_id), {"verdict": "confirm"}, format="json").status_code == 200
+        item.refresh_from_db()
+        assert (item.status, item.reviews_count) == (ItemStatus.VERIFIED, 3)
 
     def test_skips_do_not_count_and_disagreement_goes_to_arbitration(
         self, item: AnnotationItem, make_annotator: Callable[..., tuple[User, APIClient]]

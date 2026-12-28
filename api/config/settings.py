@@ -362,6 +362,15 @@ ANNOTATION_VERDICT_MIN_AGREE = env.int("ANNOTATION_VERDICT_MIN_AGREE", default=3
 ANNOTATION_ARBITRATION_AFTER = env.int("ANNOTATION_ARBITRATION_AFTER", default=6)
 ANNOTATION_INVITATION_TTL_DAYS = env.int("ANNOTATION_INVITATION_TTL_DAYS", default=14)
 ANNOTATION_QUEUE_MAX = env.int("ANNOTATION_QUEUE_MAX", default=20)
+# Fiabilité des annotateurs (lot 3, F10) : paliers, fenêtre glissante, calibrage, photos de contrôle.
+ANNOTATION_RELIABILITY_GOOD = env.float("ANNOTATION_RELIABILITY_GOOD", default=0.85)
+ANNOTATION_RELIABILITY_MIN = env.float("ANNOTATION_RELIABILITY_MIN", default=0.7)
+ANNOTATION_RELIABILITY_SUSPEND = env.float("ANNOTATION_RELIABILITY_SUSPEND", default=0.6)
+ANNOTATION_RELIABILITY_WINDOW = env.int("ANNOTATION_RELIABILITY_WINDOW", default=200)
+ANNOTATION_CALIBRATION_MIN = env.int("ANNOTATION_CALIBRATION_MIN", default=30)
+ANNOTATION_RETRAIN_CARDS = env.int("ANNOTATION_RETRAIN_CARDS", default=20)
+ANNOTATION_CONTROL_RATIO = env.float("ANNOTATION_CONTROL_RATIO", default=0.1)
+ANNOTATION_CONTROL_FEEDBACK_RATE = env.float("ANNOTATION_CONTROL_FEEDBACK_RATE", default=0.5)
 
 # ───────────────────────── Proxy et sécurité ─────────────────────────
 # Derrière nginx et les proxys Next (web/admin) : liens générés sur le domaine d'origine

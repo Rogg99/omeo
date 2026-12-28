@@ -55,7 +55,9 @@ def window(*, period: Period, tz: ZoneInfo, now: datetime | None = None) -> Wind
 
 
 def _reviews(annotator: Annotator) -> QuerySet[ScanReview]:
-    return ScanReview.objects.filter(source=ScanReview.Source.ANNOTATION, country=annotator.country).exclude(
+    return ScanReview.objects.filter(
+        source=ScanReview.Source.ANNOTATION, country=annotator.country, is_control=False
+    ).exclude(
         predicted_key=""
     )
 

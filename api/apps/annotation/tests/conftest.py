@@ -13,7 +13,7 @@ from PIL import Image
 from rest_framework.test import APIClient
 
 from apps.accounts.models import Consent, ConsentKind, User
-from apps.annotation.models import Annotator
+from apps.annotation.models import Annotator, Tier
 from apps.core import storage
 from apps.foodscan import services as foodscan
 from apps.foodscan.models import DishKnowledge
@@ -106,11 +106,12 @@ def make_analysis(bucket: dict[str, bytes]) -> Callable[..., Analysis]:
 
 @pytest.fixture
 def make_annotator(make_user: Callable[..., User]) -> Callable[..., tuple[User, APIClient]]:
-    def _make(country: str = "CM") -> tuple[User, APIClient]:
+    # Fiable par défaut : un avis pèse 1 dans le consensus (le calibrage est testé à part).
+    def _make(country: str = "CM", *, tier: str = Tier.GOOD, validator: bool = False) -> tuple[User, APIClient]:
         member = make_user()
         member.profile.country = country
         member.profile.save(update_fields=["country"])
-        Annotator.objects.create(user=member, country=country)
+        Annotator.objects.create(user=member, country=country, tier=tier, is_validator=validator)
         return member, login_client(member)
 
     return _make

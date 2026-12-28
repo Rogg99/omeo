@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from celery import shared_task
 
-from apps.annotation import services
+from apps.annotation import quality, services
 from apps.foodscan import services as foodscan
 
 
@@ -26,3 +26,8 @@ def rebuild_rules(country: str) -> None:
 @shared_task(name=services.WITHDRAW_TASK, acks_late=True, ignore_result=True)
 def withdraw_user_items(user_id: str) -> None:
     services.withdraw_user_items(user_id=user_id)
+
+
+@shared_task(name=quality.SCORE_TASK, acks_late=True, ignore_result=True)
+def score_annotator(annotator_id: str) -> None:
+    quality.score_annotator(annotator_id=annotator_id)

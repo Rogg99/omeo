@@ -32,14 +32,16 @@ from rest_framework.request import Request
 
 from apps.accounts.models import ConsentKind
 from apps.accounts.selectors import consent_granted
-from apps.annotation import selectors
+from apps.annotation import quality, selectors
 from apps.annotation.models import (
     AnnotationItem,
     Annotator,
     AnnotatorInvitation,
+    ControlOrigin,
     ItemReason,
     ItemStatus,
 )
+from apps.annotation.quality import UNUSABLE_ANSWER
 from apps.core import audit, storage
 from apps.core.errors import Conflict, NotFound, ValidationFailed
 from apps.foodscan import services as foodscan
@@ -61,7 +63,6 @@ CODE_ALPHABET: Final = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
 CODE_LENGTH: Final = 10
 THUMB_SIDE: Final = 320
 MAX_SOURCE_BYTES: Final = 8 * 1024 * 1024
-UNUSABLE_ANSWER: Final = "__unusable__"
 
 
 def _setting(name: str, default: Any) -> Any:
@@ -291,8 +292,9 @@ def withdraw_user_items(*, user_id: Any) -> int:
 
 def _priority(item: AnnotationItem, answers: Counter[str]) -> int:
     """
-    Ordre de la file (F9, sans photos de contrôle) : analyses peu sûres, puis proches du consensus,
-    puis en désaccord. Un refus de l'usager passe devant à confiance égale.
+    Ordre de la file (F9) : analyses peu sûres, puis proches du consensus (poids d'avis manquant),
+    puis en désaccord. Un refus de l'usager passe devant à confiance égale. Les photos de contrôle
+    sont mêlées à part (`quality.mix`).
     """
     score = 0
     if item.low_confidence:
@@ -301,36 +303,35 @@ def _priority(item: AnnotationItem, answers: Counter[str]) -> int:
         score += 20
     top = max(answers.values(), default=0)
     missing = verdict_min_agree() - top
-    if top and missing in (1, 2):
-        score += 40 if missing == 1 else 30
+    if top and 0 < missing <= 2:
+        score += 40 if missing <= 1 else 30
     if len(answers) > 1:
         score += 10
     return score
 
 
-def _answers(item: AnnotationItem) -> Counter[str]:
-    """Réponses des annotateurs sur l'analyse (« je ne sais pas » exclu) : plat ou photo inexploitable."""
-    rows = ScanReview.objects.filter(
-        analysis_id=item.analysis_id, source=ScanReview.Source.ANNOTATION, user__isnull=False
-    ).exclude(verdict=ScanReview.Verdict.SKIP)
-    return Counter(
-        UNUSABLE_ANSWER if verdict == ScanReview.Verdict.UNUSABLE else key
-        for verdict, key in rows.values_list("verdict", "correct_key")
-    )
-
-
 def _refresh_item(item: AnnotationItem) -> None:
-    answers = _answers(item)
-    item.reviews_count = sum(answers.values())
-    answer, top = answers.most_common(1)[0] if answers else ("", 0)
+    """
+    Consensus pondéré par la fiabilité (F10) : un avis pèse 1 (🟢 🟡), 0,5 en calibrage, 0 en remise à
+    niveau. Verdict quand une réponse atteint ANNOTATION_VERDICT_MIN_AGREE ; arbitrage quand le poids
+    total atteint ANNOTATION_ARBITRATION_AFTER sans accord. Tranchée, l'analyse juge ses avis, et une
+    réponse unanime en fait une photo de contrôle.
+    """
+    answers = quality.answers(item)
+    item.reviews_count = sum(answers.raw.values())
+    answer, top = answers.weighted.most_common(1)[0] if answers.weighted else ("", 0.0)
     if top >= verdict_min_agree():
         item.status = ItemStatus.UNUSABLE if answer == UNUSABLE_ANSWER else ItemStatus.VERIFIED
         item.verdict_key = "" if answer == UNUSABLE_ANSWER else answer
         item.decided_at = timezone.now()
-    elif item.reviews_count >= arbitration_after():
+    elif sum(answers.weighted.values()) >= arbitration_after():
         item.status, item.decided_at = ItemStatus.DISPUTED, timezone.now()
-    item.priority = _priority(item, answers)
+    item.priority = _priority(item, answers.weighted)
     item.save(update_fields=["reviews_count", "status", "verdict_key", "decided_at", "priority", "updated_at"])
+    if item.status in (ItemStatus.VERIFIED, ItemStatus.UNUSABLE):
+        quality.judge_item(item, expected=answer)
+        if len(answers.raw) == 1:
+            quality.add_control(item, expected=answer, origin=ControlOrigin.CONSENSUS)
 
 
 def _corrected_dish(*, item: AnnotationItem, key: str) -> tuple[str, str]:
@@ -349,9 +350,17 @@ def _corrected_dish(*, item: AnnotationItem, key: str) -> tuple[str, str]:
 
 
 @dataclass(frozen=True, slots=True)
+class ControlFeedback:
+    correct: bool
+    expected_key: str  # vide : la bonne réponse était « photo inexploitable »
+    expected_label: str
+
+
+@dataclass(frozen=True, slots=True)
 class ReviewRecorded:
     review: ScanReview
     item: AnnotationItem
+    control: ControlFeedback | None = None  # retour immédiat sur une photo de contrôle (F14)
 
 
 @transaction.atomic
@@ -364,15 +373,22 @@ def record_review(
     unusable_reason: str | None,
     duration_ms: int | None,
 ) -> ReviewRecorded:
-    """Avis d'un annotateur. Un nouvel avis sur la même analyse remplace le précédent."""
+    """
+    Avis d'un annotateur. Un nouvel avis sur la même analyse remplace le précédent. Sur une photo de
+    contrôle, l'avis est jugé tout de suite et ne touche ni au verdict ni aux règles.
+    """
     item = (
         selectors.visible_items(annotator=annotator)
         .select_for_update(of=("self",))
         .filter(analysis_id=analysis_id)
         .first()
     )
+    control = None
     if item is None:
-        raise NotFound()
+        control = quality.reviewable_control(annotator, analysis_id)
+        if control is None:
+            raise NotFound()
+        item = control.item
     correct_key, correct_label = "", ""
     if verdict == ScanReview.Verdict.WRONG_DISH:
         correct_key, correct_label = _corrected_dish(item=item, key=corrected_dish_key or "")
@@ -391,8 +407,17 @@ def record_review(
         verdict=verdict,
         unusable_reason=unusable_reason or "",
         duration_ms=duration_ms,
+        is_control=control is not None,
         rebuild=False,
     )
+    if control is not None:
+        quality.judge_control(review, control)
+        feedback = None
+        if review.is_correct is not None and quality.show_feedback(annotator):
+            feedback = ControlFeedback(
+                correct=review.is_correct, expected_key=control.expected_key, expected_label=control.expected_label
+            )
+        return ReviewRecorded(review=review, item=item, control=feedback)
     _refresh_item(item)
     if review.is_correction:
         country = item.country

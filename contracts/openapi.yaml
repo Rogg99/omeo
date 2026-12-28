@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Omeo API
-  version: 1.10.0
+  version: 1.11.0
   summary: API unique d'Omeo (mobile, admin, site web).
   license:
     name: Propriétaire, tous droits réservés
@@ -2652,7 +2652,10 @@ paths:
     get:
       tags: [annotation]
       operationId: getAnnotator
-      summary: Profil d'annotateur du compte connecté (pays, statut)
+      summary: Profil d'annotateur du compte connecté (pays, statut, fiabilité)
+      description: |
+        Renvoyé aussi pour un compte suspendu (`status: suspended`), pour que l'app affiche l'écran de
+        suspension ; les autres opérations lui répondent 403 `not_annotator`.
       responses:
         "200":
           description: OK
@@ -2779,7 +2782,8 @@ paths:
       description: |
         `wrong_dish` exige `corrected_dish_key`, choisi parmi les alternatives de la carte ou les plats proposés
         (400 `corrected_dish_key.invalid` sinon) ; `unusable` exige `unusable_reason`. 404 si l'analyse n'est
-        plus dans la file de l'annotateur. 60 avis par minute.
+        plus dans la file de l'annotateur. 60 avis par minute. Sur une photo de contrôle, `control` donne parfois
+        (toujours en remise à niveau) le retour immédiat ; il est null sinon, et rien ne distingue une carte de contrôle.
       parameters: [{ name: id, in: path, required: true, schema: { type: string, format: uuid } }]
       requestBody:
         required: true
@@ -2792,6 +2796,49 @@ paths:
           content:
             application/json:
               schema: { $ref: "#/components/schemas/AnnotationReview" }
+        "400": { $ref: "#/components/responses/ValidationError" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+  /annotation/arbitration:
+    get:
+      tags: [annotation]
+      operationId: listAnnotationArbitration
+      summary: Analyses en désaccord du pays, à trancher par un validateur (F8)
+      description: 403 `not_validator` si l'annotateur n'est pas validateur. 50 analyses au plus, les plus anciennes d'abord.
+      parameters:
+        - { name: dish, in: query, required: false, schema: { type: string, pattern: "^[a-z0-9_]{1,80}$" } }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AnnotationArbitrationList" }
+        "400": { $ref: "#/components/responses/ValidationError" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+  /annotation/arbitration/{id}/decision:
+    post:
+      tags: [annotation]
+      operationId: decideAnnotationArbitration
+      summary: Décision d'un validateur sur une analyse en désaccord
+      description: |
+        `dish` exige `dish_key`, qui doit être le plat de l'IA ou l'un des plats votés (400 `dish_key.invalid`).
+        Une correction approuvée crée sa règle tout de suite, les autres corrections sont rejetées ; les avis sont
+        jugés et l'analyse devient photo de contrôle. 404 si l'analyse n'est plus à trancher. Journalisé.
+      parameters: [{ name: id, in: path, required: true, schema: { type: string, format: uuid } }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/AnnotationDecisionInput" }
+      responses:
+        "200":
+          description: Analyse tranchée
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AnnotationDecision" }
         "400": { $ref: "#/components/responses/ValidationError" }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
@@ -5850,11 +5897,32 @@ components:
         token: { type: string, minLength: 1, maxLength: 500 }
     Annotator:
       type: object
-      required: [country, status, since]
+      required: [country, status, since, is_validator, reliability]
       properties:
         country: { type: string, description: ISO 3166-1 alpha-2 }
         status: { type: string, enum: [active, suspended] }
         since: { type: string, format: date-time }
+        is_validator: { type: boolean, description: Peut trancher les analyses en désaccord (F8) }
+        reliability: { $ref: "#/components/schemas/AnnotatorReliability" }
+    AnnotatorTier:
+      type: string
+      enum: [calibrating, good, watch, retrain, suspended]
+      description: calibrating (avis à moitié), good 🟢, watch 🟡, retrain 🟠 (avis exclus, cartes guidées), suspended 🔴
+    AnnotatorReliability:
+      type: object
+      required: [tier, score_percent, judged_count, calibration_min, retrain]
+      properties:
+        tier: { $ref: "#/components/schemas/AnnotatorTier" }
+        score_percent: { type: [integer, "null"], minimum: 0, maximum: 100, description: Avis corrects / avis jugés (contrôles comptés double) }
+        judged_count: { type: integer, minimum: 0 }
+        calibration_min: { type: integer, minimum: 0, description: Avis jugés nécessaires pour sortir du calibrage }
+        retrain:
+          type: [object, "null"]
+          description: Progression des cartes guidées, en remise à niveau seulement
+          required: [passed, required]
+          properties:
+            passed: { type: integer, minimum: 0 }
+            required: { type: integer, minimum: 1 }
     AnnotationCard:
       type: object
       required: [analysis_id, photo_url, thumb_url, predicted, alternatives]
@@ -6003,6 +6071,67 @@ components:
         analysis_id: { type: string, format: uuid }
         verdict: { $ref: "#/components/schemas/AnnotationVerdict" }
         corrected_dish_key: { type: [string, "null"] }
+        control:
+          type: [object, "null"]
+          description: Retour sur une photo de contrôle (F14), null sinon
+          required: [correct, expected]
+          properties:
+            correct: { type: boolean }
+            expected:
+              type: [object, "null"]
+              description: Bonne réponse ; null quand c'était « photo inexploitable »
+              required: [key, label]
+              properties:
+                key: { type: string }
+                label: { type: string }
+    AnnotationVote:
+      type: object
+      required: [dish, unusable, count, voters]
+      properties:
+        dish:
+          type: [object, "null"]
+          required: [key, label]
+          properties:
+            key: { type: string }
+            label: { type: string }
+        unusable: { type: boolean }
+        count: { type: integer, minimum: 1 }
+        voters:
+          type: array
+          description: Fiabilité de chaque votant, sans identité
+          items:
+            type: object
+            required: [tier, reliability_percent]
+            properties:
+              tier: { $ref: "#/components/schemas/AnnotatorTier" }
+              reliability_percent: { type: [integer, "null"], minimum: 0, maximum: 100 }
+    AnnotationDispute:
+      allOf:
+        - { $ref: "#/components/schemas/AnnotationCard" }
+        - type: object
+          required: [reviews_count, disputed_at, votes]
+          properties:
+            reviews_count: { type: integer, minimum: 0 }
+            disputed_at: { type: [string, "null"], format: date-time }
+            votes: { type: array, items: { $ref: "#/components/schemas/AnnotationVote" } }
+    AnnotationArbitrationList:
+      type: object
+      required: [items]
+      properties:
+        items: { type: array, items: { $ref: "#/components/schemas/AnnotationDispute" } }
+    AnnotationDecisionInput:
+      type: object
+      required: [decision]
+      properties:
+        decision: { type: string, enum: [dish, unusable] }
+        dish_key: { type: [string, "null"], pattern: "^[a-z0-9_]{1,80}$" }
+    AnnotationDecision:
+      type: object
+      required: [analysis_id, status, verdict_key]
+      properties:
+        analysis_id: { type: string, format: uuid }
+        status: { type: string, enum: [verified, unusable] }
+        verdict_key: { type: [string, "null"] }
     AdminAnnotatorInvitation:
       type: object
       required: [id, country, note, state, invited_by, accepted_by, expires_at, accepted_at, created_at]

@@ -11,8 +11,8 @@ from rest_framework import serializers, status
 from rest_framework.request import Request
 from rest_framework.response import Response
 
-from apps.annotation import selectors, services, stats
-from apps.annotation.permissions import IsActiveAnnotator, NotAnnotator
+from apps.annotation import quality, selectors, services, stats
+from apps.annotation.permissions import IsActiveAnnotator, IsValidator, NotAnnotator
 from apps.core.errors import NotFound
 from apps.core.throttles import AnnotationInviteThrottle, AnnotationReviewThrottle, UserThrottle
 from apps.core.views import AppAPIView, authenticated_user, validated
@@ -56,10 +56,26 @@ class ReviewSerializer(serializers.Serializer[Any]):
         return attrs
 
 
+class ArbitrationQuerySerializer(serializers.Serializer[Any]):
+    dish = serializers.RegexField(r"^[a-z0-9_]{1,80}$", required=False)
+
+
+class DecisionSerializer(serializers.Serializer[Any]):
+    decision = serializers.ChoiceField(choices=["dish", "unusable"])
+    dish_key = serializers.RegexField(r"^[a-z0-9_]{1,80}$", required=False, allow_null=True)
+
+    def validate(self, attrs: dict[str, Any]) -> dict[str, Any]:
+        if attrs["decision"] == "dish" and not attrs.get("dish_key"):
+            raise serializers.ValidationError(
+                {"dish_key": serializers.ErrorDetail("required for dish", code="required")}
+            )
+        return attrs
+
+
 class AnnotatorView(AppAPIView):
     @extend_schema(operation_id="getAnnotator")
     def get(self, request: Request) -> Response:
-        annotator = selectors.active_annotator(request.user)
+        annotator = selectors.annotator_of(request.user)
         if annotator is None:
             raise NotAnnotator()
         return Response(selectors.annotator_out(annotator))
@@ -139,6 +155,7 @@ class ReviewView(AppAPIView):
             unusable_reason=data.get("unusable_reason"),
             duration_ms=data.get("duration_ms"),
         )
+        control = recorded.control
         return Response(
             {
                 "analysis_id": recorded.item.analysis_id,
@@ -146,5 +163,40 @@ class ReviewView(AppAPIView):
                 "corrected_dish_key": recorded.review.correct_key
                 if recorded.review.verdict == ScanReview.Verdict.WRONG_DISH
                 else None,
+                "control": None
+                if control is None
+                else {
+                    "correct": control.correct,
+                    "expected": {"key": control.expected_key, "label": control.expected_label}
+                    if control.expected_key
+                    else None,
+                },
             }
         )
+
+
+class ArbitrationView(AppAPIView):
+    permission_classes = (*AppAPIView.permission_classes, IsValidator)
+
+    @extend_schema(operation_id="listAnnotationArbitration")
+    def get(self, request: Request) -> Response:
+        params = validated(ArbitrationQuerySerializer, request.query_params)
+        items = quality.disputed_items(validator=request.annotator, dish=params.get("dish"), limit=50)
+        return Response({"items": items})
+
+
+class ArbitrationDecisionView(AppAPIView):
+    permission_classes = (*AppAPIView.permission_classes, IsValidator)
+    throttle_classes = (UserThrottle, AnnotationReviewThrottle)
+
+    @extend_schema(operation_id="decideAnnotationArbitration", request=DecisionSerializer)
+    def post(self, request: Request, id: Any) -> Response:  # noqa: A002 - nom imposé par le contrat
+        data = validated(DecisionSerializer, request.data)
+        item = quality.arbitrate(
+            validator=request.annotator,
+            analysis_id=id,
+            decision=data["decision"],
+            dish_key=data.get("dish_key"),
+            request=request,
+        )
+        return Response({"analysis_id": item.analysis_id, "status": item.status, "verdict_key": item.verdict_key or None})

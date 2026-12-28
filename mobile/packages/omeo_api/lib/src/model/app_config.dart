@@ -46,6 +46,8 @@ class AppConfig {
     this.storeUrls,
 
     this.storeVisible,
+
+    this.betaSignupOpen,
   });
 
   @JsonKey(name: r'min_version', required: true, includeIfNull: false)
@@ -88,6 +90,10 @@ class AppConfig {
   @JsonKey(name: r'store_visible', required: false, includeIfNull: false)
   final AppConfigStoreVisible? storeVisible;
 
+  /// Formulaire « Devenir testeur » ouvert
+  @JsonKey(name: r'beta_signup_open', required: false, includeIfNull: false)
+  final bool? betaSignupOpen;
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -103,7 +109,8 @@ class AppConfig {
           other.legalVersions == legalVersions &&
           other.supportEmail == supportEmail &&
           other.storeUrls == storeUrls &&
-          other.storeVisible == storeVisible;
+          other.storeVisible == storeVisible &&
+          other.betaSignupOpen == betaSignupOpen;
 
   @override
   int get hashCode =>
@@ -118,7 +125,8 @@ class AppConfig {
       legalVersions.hashCode +
       supportEmail.hashCode +
       storeUrls.hashCode +
-      storeVisible.hashCode;
+      storeVisible.hashCode +
+      betaSignupOpen.hashCode;
 
   factory AppConfig.fromJson(Map<String, dynamic> json) =>
       _$AppConfigFromJson(json);

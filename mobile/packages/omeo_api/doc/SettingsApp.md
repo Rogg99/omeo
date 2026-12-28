@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **activeLocales** | [**List&lt;Locale&gt;**](Locale.md) |  | [optional] 
 **features** | **Map&lt;String, bool&gt;** |  | [optional] 
 **webCheckoutCountries** | **List&lt;String&gt;** |  | [optional] 
+**storeUrls** | [**SettingsAppStoreUrls**](SettingsAppStoreUrls.md) |  | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

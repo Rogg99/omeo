@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Omeo API
-  version: 1.9.0
+  version: 1.9.1
   summary: API unique d'Omeo (mobile, admin, site web).
   license:
     name: Propriétaire, tous droits réservés
@@ -5800,7 +5800,7 @@ components:
         name: { type: string, maxLength: 80 }
         platform: { type: string, enum: [android, ios] }
         country: { type: string, pattern: "^[A-Za-z]{2}$" }
-        consent: { type: boolean, const: true, description: "Accepte de recevoir les emails du programme bêta" }
+        consent: { type: boolean, description: "Accepte de recevoir les emails du programme bêta (toujours true, 400 sinon)" }
         captcha: { type: string, maxLength: 2048 }
     BetaToken:
       type: object

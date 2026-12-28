@@ -3,6 +3,7 @@
 README.md
 analysis_options.yaml
 build.yaml
+doc/AcceptAnnotatorInvitationRequest.md
 doc/AccountApi.md
 doc/Activity.md
 doc/ActivityApi.md
@@ -15,7 +16,10 @@ doc/AddWater201Response.md
 doc/AddWaterRequest.md
 doc/AddWeight201Response.md
 doc/AddWeightRequest.md
+doc/AdminAnnotationApi.md
+doc/AdminAnnotatorInvitation.md
 doc/AdminBadge.md
+doc/AdminBetaApi.md
 doc/AdminBillingApi.md
 doc/AdminBlogArticle.md
 doc/AdminBlogArticleFaqInner.md
@@ -37,6 +41,8 @@ doc/AdminContentItem.md
 doc/AdminContentPayload.md
 doc/AdminContentPayloadData.md
 doc/AdminContentRow.md
+doc/AdminCreateAnnotatorInvitation201Response.md
+doc/AdminCreateAnnotatorInvitationRequest.md
 doc/AdminCreateBlogTopicRequest.md
 doc/AdminCreateMediaUploadRequest.md
 doc/AdminDashboard.md
@@ -45,6 +51,7 @@ doc/AdminDashboardApi.md
 doc/AdminDashboardRetention.md
 doc/AdminDashboardRevenueByChannelInner.md
 doc/AdminDecideApprovalRequest.md
+doc/AdminDecideBetaTesterRequest.md
 doc/AdminDish.md
 doc/AdminEstimateAudience200Response.md
 doc/AdminExercise.md
@@ -60,8 +67,10 @@ doc/AdminFood.md
 doc/AdminInviteStaffRequest.md
 doc/AdminLegal.md
 doc/AdminLevel.md
+doc/AdminListAnnotatorInvitations200Response.md
 doc/AdminListApprovals200Response.md
 doc/AdminListAudit200Response.md
+doc/AdminListBetaTesters200Response.md
 doc/AdminListBlogComments200Response.md
 doc/AdminListBlogComments200ResponseAllOfCounts.md
 doc/AdminListBlogTopics200Response.md
@@ -80,6 +89,7 @@ doc/AdminMachineTranslateRequest.md
 doc/AdminModerateBlogCommentRequest.md
 doc/AdminPaymentRow.md
 doc/AdminPlan.md
+doc/AdminPlanWebProductIds.md
 doc/AdminPlant.md
 doc/AdminPointRule.md
 doc/AdminPreventionTip.md
@@ -93,6 +103,7 @@ doc/AdminRefundPaymentRequest.md
 doc/AdminReplyTicketRequest.md
 doc/AdminResolveFeedback200Response.md
 doc/AdminResolveFeedbackRequest.md
+doc/AdminSendBetaRelease200Response.md
 doc/AdminSettingsApi.md
 doc/AdminSetupMfa200Response.md
 doc/AdminSetupMfaRequest.md
@@ -115,6 +126,17 @@ doc/AdminWorkoutStepsInner.md
 doc/Analysis.md
 doc/AnalysisAlternative.md
 doc/AnalysisItem.md
+doc/AnnotationApi.md
+doc/AnnotationCandidates.md
+doc/AnnotationCandidatesItemsInner.md
+doc/AnnotationCard.md
+doc/AnnotationCardAlternativesInner.md
+doc/AnnotationCardPredicted.md
+doc/AnnotationDishFamily.md
+doc/AnnotationReview.md
+doc/AnnotationReviewInput.md
+doc/AnnotationVerdict.md
+doc/Annotator.md
 doc/AppApi.md
 doc/AppConfig.md
 doc/AppConfigMinVersion.md
@@ -129,6 +151,11 @@ doc/AuthApi.md
 doc/AuthResult.md
 doc/BadgeRef.md
 doc/Balance.md
+doc/BetaApi.md
+doc/BetaSignupInput.md
+doc/BetaStatus.md
+doc/BetaTester.md
+doc/BetaToken.md
 doc/BillingApi.md
 doc/BlogApi.md
 doc/BlogArticle.md
@@ -164,6 +191,7 @@ doc/City.md
 doc/CompleteWorkoutSession201Response.md
 doc/CompleteWorkoutSession201ResponseChallenge.md
 doc/CompleteWorkoutSessionRequest.md
+doc/ConfirmBetaSignup200Response.md
 doc/ConsentInput.md
 doc/ConsentKind.md
 doc/ConsentState.md
@@ -200,6 +228,7 @@ doc/FeedbackReason.md
 doc/FoodSummary.md
 doc/ForgotPasswordRequest.md
 doc/Gauge.md
+doc/GetAnnotationQueue200Response.md
 doc/GetBlogSitemap200ResponseInner.md
 doc/GetCalendar200ResponseInner.md
 doc/GetWorkoutDownload200Response.md
@@ -219,6 +248,10 @@ doc/HomeGettingStartedItemsInner.md
 doc/HomeQuickActionsInner.md
 doc/Image.md
 doc/Insight.md
+doc/Integration.md
+doc/IntegrationRequired.md
+doc/IntegrationSecretsValue.md
+doc/IntegrationUpdate.md
 doc/KpiSeries.md
 doc/KpiSeriesSeriesInner.md
 doc/LegalDocument.md
@@ -279,6 +312,7 @@ doc/PlanCatalog.md
 doc/PlanCatalogComparisonInner.md
 doc/PlanCatalogPlansInner.md
 doc/PlanCatalogPlansInnerStoreProductIds.md
+doc/PlanCatalogWebCheckout.md
 doc/PlanTier.md
 doc/PlantDetail.md
 doc/PlantDetailAllOfContraindications.md
@@ -334,6 +368,8 @@ doc/SetHealthConnectionRequest.md
 doc/Settings.md
 doc/SettingsAi.md
 doc/SettingsApp.md
+doc/SettingsAppStoreUrls.md
+doc/SettingsBeta.md
 doc/SettingsBilling.md
 doc/SettingsChallenges.md
 doc/SettingsFourEyes.md
@@ -387,6 +423,8 @@ lib/omeo_api.dart
 lib/src/api.dart
 lib/src/api/account_api.dart
 lib/src/api/activity_api.dart
+lib/src/api/admin_annotation_api.dart
+lib/src/api/admin_beta_api.dart
 lib/src/api/admin_billing_api.dart
 lib/src/api/admin_campaigns_api.dart
 lib/src/api/admin_content_api.dart
@@ -396,8 +434,10 @@ lib/src/api/admin_settings_api.dart
 lib/src/api/admin_support_api.dart
 lib/src/api/admin_team_api.dart
 lib/src/api/admin_users_api.dart
+lib/src/api/annotation_api.dart
 lib/src/api/app_api.dart
 lib/src/api/auth_api.dart
+lib/src/api/beta_api.dart
 lib/src/api/billing_api.dart
 lib/src/api/blog_api.dart
 lib/src/api/catalog_api.dart
@@ -418,6 +458,7 @@ lib/src/auth/basic_auth.dart
 lib/src/auth/bearer_auth.dart
 lib/src/auth/oauth.dart
 lib/src/deserialize.dart
+lib/src/model/accept_annotator_invitation_request.dart
 lib/src/model/activity.dart
 lib/src/model/activity_input.dart
 lib/src/model/activity_overview.dart
@@ -428,6 +469,7 @@ lib/src/model/add_water201_response.dart
 lib/src/model/add_water_request.dart
 lib/src/model/add_weight201_response.dart
 lib/src/model/add_weight_request.dart
+lib/src/model/admin_annotator_invitation.dart
 lib/src/model/admin_badge.dart
 lib/src/model/admin_blog_article.dart
 lib/src/model/admin_blog_article_faq_inner.dart
@@ -447,6 +489,8 @@ lib/src/model/admin_content_item.dart
 lib/src/model/admin_content_payload.dart
 lib/src/model/admin_content_payload_data.dart
 lib/src/model/admin_content_row.dart
+lib/src/model/admin_create_annotator_invitation201_response.dart
+lib/src/model/admin_create_annotator_invitation_request.dart
 lib/src/model/admin_create_blog_topic_request.dart
 lib/src/model/admin_create_media_upload_request.dart
 lib/src/model/admin_dashboard.dart
@@ -454,6 +498,7 @@ lib/src/model/admin_dashboard_active_users.dart
 lib/src/model/admin_dashboard_retention.dart
 lib/src/model/admin_dashboard_revenue_by_channel_inner.dart
 lib/src/model/admin_decide_approval_request.dart
+lib/src/model/admin_decide_beta_tester_request.dart
 lib/src/model/admin_dish.dart
 lib/src/model/admin_estimate_audience200_response.dart
 lib/src/model/admin_exercise.dart
@@ -468,8 +513,10 @@ lib/src/model/admin_food.dart
 lib/src/model/admin_invite_staff_request.dart
 lib/src/model/admin_legal.dart
 lib/src/model/admin_level.dart
+lib/src/model/admin_list_annotator_invitations200_response.dart
 lib/src/model/admin_list_approvals200_response.dart
 lib/src/model/admin_list_audit200_response.dart
+lib/src/model/admin_list_beta_testers200_response.dart
 lib/src/model/admin_list_blog_comments200_response.dart
 lib/src/model/admin_list_blog_comments200_response_all_of_counts.dart
 lib/src/model/admin_list_blog_topics200_response.dart
@@ -488,6 +535,7 @@ lib/src/model/admin_machine_translate_request.dart
 lib/src/model/admin_moderate_blog_comment_request.dart
 lib/src/model/admin_payment_row.dart
 lib/src/model/admin_plan.dart
+lib/src/model/admin_plan_web_product_ids.dart
 lib/src/model/admin_plant.dart
 lib/src/model/admin_point_rule.dart
 lib/src/model/admin_prevention_tip.dart
@@ -501,6 +549,7 @@ lib/src/model/admin_refund_payment_request.dart
 lib/src/model/admin_reply_ticket_request.dart
 lib/src/model/admin_resolve_feedback200_response.dart
 lib/src/model/admin_resolve_feedback_request.dart
+lib/src/model/admin_send_beta_release200_response.dart
 lib/src/model/admin_setup_mfa200_response.dart
 lib/src/model/admin_setup_mfa_request.dart
 lib/src/model/admin_subscription_row.dart
@@ -519,6 +568,16 @@ lib/src/model/admin_workout_steps_inner.dart
 lib/src/model/analysis.dart
 lib/src/model/analysis_alternative.dart
 lib/src/model/analysis_item.dart
+lib/src/model/annotation_candidates.dart
+lib/src/model/annotation_candidates_items_inner.dart
+lib/src/model/annotation_card.dart
+lib/src/model/annotation_card_alternatives_inner.dart
+lib/src/model/annotation_card_predicted.dart
+lib/src/model/annotation_dish_family.dart
+lib/src/model/annotation_review.dart
+lib/src/model/annotation_review_input.dart
+lib/src/model/annotation_verdict.dart
+lib/src/model/annotator.dart
 lib/src/model/app_config.dart
 lib/src/model/app_config_min_version.dart
 lib/src/model/app_config_store_urls.dart
@@ -531,6 +590,10 @@ lib/src/model/audit_entry.dart
 lib/src/model/auth_result.dart
 lib/src/model/badge_ref.dart
 lib/src/model/balance.dart
+lib/src/model/beta_signup_input.dart
+lib/src/model/beta_status.dart
+lib/src/model/beta_tester.dart
+lib/src/model/beta_token.dart
 lib/src/model/blog_article.dart
 lib/src/model/blog_article_all_of_cover_credit.dart
 lib/src/model/blog_article_all_of_faq.dart
@@ -562,6 +625,7 @@ lib/src/model/city.dart
 lib/src/model/complete_workout_session201_response.dart
 lib/src/model/complete_workout_session201_response_challenge.dart
 lib/src/model/complete_workout_session_request.dart
+lib/src/model/confirm_beta_signup200_response.dart
 lib/src/model/consent_input.dart
 lib/src/model/consent_kind.dart
 lib/src/model/consent_state.dart
@@ -597,6 +661,7 @@ lib/src/model/feedback_reason.dart
 lib/src/model/food_summary.dart
 lib/src/model/forgot_password_request.dart
 lib/src/model/gauge.dart
+lib/src/model/get_annotation_queue200_response.dart
 lib/src/model/get_blog_sitemap200_response_inner.dart
 lib/src/model/get_calendar200_response_inner.dart
 lib/src/model/get_workout_download200_response.dart
@@ -615,6 +680,10 @@ lib/src/model/home_getting_started_items_inner.dart
 lib/src/model/home_quick_actions_inner.dart
 lib/src/model/image.dart
 lib/src/model/insight.dart
+lib/src/model/integration.dart
+lib/src/model/integration_required.dart
+lib/src/model/integration_secrets_value.dart
+lib/src/model/integration_update.dart
 lib/src/model/kpi_series.dart
 lib/src/model/kpi_series_series_inner.dart
 lib/src/model/legal_document.dart
@@ -673,6 +742,7 @@ lib/src/model/plan_catalog.dart
 lib/src/model/plan_catalog_comparison_inner.dart
 lib/src/model/plan_catalog_plans_inner.dart
 lib/src/model/plan_catalog_plans_inner_store_product_ids.dart
+lib/src/model/plan_catalog_web_checkout.dart
 lib/src/model/plan_tier.dart
 lib/src/model/plant_detail.dart
 lib/src/model/plant_detail_all_of_contraindications.dart
@@ -726,6 +796,8 @@ lib/src/model/set_health_connection_request.dart
 lib/src/model/settings.dart
 lib/src/model/settings_ai.dart
 lib/src/model/settings_app.dart
+lib/src/model/settings_app_store_urls.dart
+lib/src/model/settings_beta.dart
 lib/src/model/settings_billing.dart
 lib/src/model/settings_challenges.dart
 lib/src/model/settings_four_eyes.dart
@@ -772,6 +844,7 @@ lib/src/model/workout_detail.dart
 lib/src/model/workout_detail_all_of_steps.dart
 lib/src/model/workout_summary.dart
 pubspec.yaml
+test/accept_annotator_invitation_request_test.dart
 test/account_api_test.dart
 test/activity_api_test.dart
 test/activity_input_test.dart
@@ -784,7 +857,10 @@ test/add_water201_response_test.dart
 test/add_water_request_test.dart
 test/add_weight201_response_test.dart
 test/add_weight_request_test.dart
+test/admin_annotation_api_test.dart
+test/admin_annotator_invitation_test.dart
 test/admin_badge_test.dart
+test/admin_beta_api_test.dart
 test/admin_billing_api_test.dart
 test/admin_blog_article_faq_inner_test.dart
 test/admin_blog_article_quotes_inner_test.dart
@@ -806,6 +882,8 @@ test/admin_content_item_test.dart
 test/admin_content_payload_data_test.dart
 test/admin_content_payload_test.dart
 test/admin_content_row_test.dart
+test/admin_create_annotator_invitation201_response_test.dart
+test/admin_create_annotator_invitation_request_test.dart
 test/admin_create_blog_topic_request_test.dart
 test/admin_create_media_upload_request_test.dart
 test/admin_dashboard_active_users_test.dart
@@ -814,6 +892,7 @@ test/admin_dashboard_retention_test.dart
 test/admin_dashboard_revenue_by_channel_inner_test.dart
 test/admin_dashboard_test.dart
 test/admin_decide_approval_request_test.dart
+test/admin_decide_beta_tester_request_test.dart
 test/admin_dish_test.dart
 test/admin_estimate_audience200_response_test.dart
 test/admin_exercise_test.dart
@@ -829,8 +908,10 @@ test/admin_food_test.dart
 test/admin_invite_staff_request_test.dart
 test/admin_legal_test.dart
 test/admin_level_test.dart
+test/admin_list_annotator_invitations200_response_test.dart
 test/admin_list_approvals200_response_test.dart
 test/admin_list_audit200_response_test.dart
+test/admin_list_beta_testers200_response_test.dart
 test/admin_list_blog_comments200_response_all_of_counts_test.dart
 test/admin_list_blog_comments200_response_test.dart
 test/admin_list_blog_topics200_response_all_of_counts_test.dart
@@ -849,6 +930,7 @@ test/admin_machine_translate_request_test.dart
 test/admin_moderate_blog_comment_request_test.dart
 test/admin_payment_row_test.dart
 test/admin_plan_test.dart
+test/admin_plan_web_product_ids_test.dart
 test/admin_plant_test.dart
 test/admin_point_rule_test.dart
 test/admin_prevention_tip_test.dart
@@ -862,6 +944,7 @@ test/admin_refund_payment_request_test.dart
 test/admin_reply_ticket_request_test.dart
 test/admin_resolve_feedback200_response_test.dart
 test/admin_resolve_feedback_request_test.dart
+test/admin_send_beta_release200_response_test.dart
 test/admin_settings_api_test.dart
 test/admin_setup_mfa200_response_test.dart
 test/admin_setup_mfa_request_test.dart
@@ -884,6 +967,17 @@ test/admin_workout_test.dart
 test/analysis_alternative_test.dart
 test/analysis_item_test.dart
 test/analysis_test.dart
+test/annotation_api_test.dart
+test/annotation_candidates_items_inner_test.dart
+test/annotation_candidates_test.dart
+test/annotation_card_alternatives_inner_test.dart
+test/annotation_card_predicted_test.dart
+test/annotation_card_test.dart
+test/annotation_dish_family_test.dart
+test/annotation_review_input_test.dart
+test/annotation_review_test.dart
+test/annotation_verdict_test.dart
+test/annotator_test.dart
 test/app_api_test.dart
 test/app_config_min_version_test.dart
 test/app_config_store_urls_test.dart
@@ -898,6 +992,11 @@ test/auth_api_test.dart
 test/auth_result_test.dart
 test/badge_ref_test.dart
 test/balance_test.dart
+test/beta_api_test.dart
+test/beta_signup_input_test.dart
+test/beta_status_test.dart
+test/beta_tester_test.dart
+test/beta_token_test.dart
 test/billing_api_test.dart
 test/blog_api_test.dart
 test/blog_article_all_of_cover_credit_test.dart
@@ -933,6 +1032,7 @@ test/city_test.dart
 test/complete_workout_session201_response_challenge_test.dart
 test/complete_workout_session201_response_test.dart
 test/complete_workout_session_request_test.dart
+test/confirm_beta_signup200_response_test.dart
 test/consent_input_test.dart
 test/consent_kind_test.dart
 test/consent_state_test.dart
@@ -969,6 +1069,7 @@ test/feedback_reason_test.dart
 test/food_summary_test.dart
 test/forgot_password_request_test.dart
 test/gauge_test.dart
+test/get_annotation_queue200_response_test.dart
 test/get_blog_sitemap200_response_inner_test.dart
 test/get_calendar200_response_inner_test.dart
 test/get_workout_download200_response_files_inner_test.dart
@@ -988,6 +1089,10 @@ test/home_quick_actions_inner_test.dart
 test/home_test.dart
 test/image_test.dart
 test/insight_test.dart
+test/integration_required_test.dart
+test/integration_secrets_value_test.dart
+test/integration_test.dart
+test/integration_update_test.dart
 test/kpi_series_series_inner_test.dart
 test/kpi_series_test.dart
 test/legal_document_ref_test.dart
@@ -1048,6 +1153,7 @@ test/plan_catalog_comparison_inner_test.dart
 test/plan_catalog_plans_inner_store_product_ids_test.dart
 test/plan_catalog_plans_inner_test.dart
 test/plan_catalog_test.dart
+test/plan_catalog_web_checkout_test.dart
 test/plan_tier_test.dart
 test/plant_detail_all_of_contraindications_test.dart
 test/plant_detail_test.dart
@@ -1101,7 +1207,9 @@ test/session_test.dart
 test/set_avatar_request_test.dart
 test/set_health_connection_request_test.dart
 test/settings_ai_test.dart
+test/settings_app_store_urls_test.dart
 test/settings_app_test.dart
+test/settings_beta_test.dart
 test/settings_billing_test.dart
 test/settings_challenges_test.dart
 test/settings_four_eyes_test.dart

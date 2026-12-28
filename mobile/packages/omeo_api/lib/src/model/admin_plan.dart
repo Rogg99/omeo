@@ -4,6 +4,7 @@
 
 // ignore_for_file: unused_element
 import 'package:omeo_api/src/model/plan_catalog_plans_inner_store_product_ids.dart';
+import 'package:omeo_api/src/model/admin_plan_web_product_ids.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
 
@@ -33,7 +34,7 @@ class AdminPlan {
 
     this.storeProductIds,
 
-    this.webPriceId,
+    this.webProductIds,
 
     this.active,
   });
@@ -62,8 +63,8 @@ class AdminPlan {
   @JsonKey(name: r'store_product_ids', required: false, includeIfNull: false)
   final PlanCatalogPlansInnerStoreProductIds? storeProductIds;
 
-  @JsonKey(name: r'web_price_id', required: false, includeIfNull: false)
-  final String? webPriceId;
+  @JsonKey(name: r'web_product_ids', required: false, includeIfNull: false)
+  final AdminPlanWebProductIds? webProductIds;
 
   @JsonKey(name: r'active', required: false, includeIfNull: false)
   final bool? active;
@@ -79,7 +80,7 @@ class AdminPlan {
           other.isFeatured == isFeatured &&
           other.isPublic == isPublic &&
           other.storeProductIds == storeProductIds &&
-          other.webPriceId == webPriceId &&
+          other.webProductIds == webProductIds &&
           other.active == active;
 
   @override
@@ -91,7 +92,7 @@ class AdminPlan {
       isFeatured.hashCode +
       isPublic.hashCode +
       storeProductIds.hashCode +
-      (webPriceId == null ? 0 : webPriceId.hashCode) +
+      webProductIds.hashCode +
       active.hashCode;
 
   factory AdminPlan.fromJson(Map<String, dynamic> json) =>

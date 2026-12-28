@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **nutrition** | [**SettingsNutrition**](SettingsNutrition.md) |  | [optional] 
 **ai** | [**SettingsAi**](SettingsAi.md) |  | [optional] 
 **app** | [**SettingsApp**](SettingsApp.md) |  | [optional] 
+**beta** | [**SettingsBeta**](SettingsBeta.md) |  | [optional] 
 **trial** | [**SettingsTrial**](SettingsTrial.md) |  | [optional] 
 **referral** | [**SettingsReferral**](SettingsReferral.md) |  | [optional] 
 **challenges** | [**SettingsChallenges**](SettingsChallenges.md) |  | [optional] 

@@ -1,0 +1,19 @@
+# omeo_api.model.AnnotationCard
+
+## Load the model package
+```dart
+import 'package:omeo_api/api.dart';
+```
+
+## Properties
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**analysisId** | **String** |  | 
+**photoUrl** | **String** | Photo anonymisée (1 280 px) | 
+**thumbUrl** | **String** | Vignette 320 px | 
+**predicted** | [**AnnotationCardPredicted**](AnnotationCardPredicted.md) |  | 
+**alternatives** | [**List&lt;AnnotationCardAlternativesInner&gt;**](AnnotationCardAlternativesInner.md) |  | 
+
+[[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+

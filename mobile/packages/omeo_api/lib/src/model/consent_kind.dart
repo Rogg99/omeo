@@ -13,7 +13,9 @@ enum ConsentKind {
   @JsonValue(r'health_data')
   healthData(r'health_data'),
   @JsonValue(r'marketing')
-  marketing(r'marketing');
+  marketing(r'marketing'),
+  @JsonValue(r'photo_training')
+  photoTraining(r'photo_training');
 
   const ConsentKind(this.value);
 

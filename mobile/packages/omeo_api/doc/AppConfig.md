@@ -20,6 +20,7 @@ Name | Type | Description | Notes
 **supportEmail** | **String** |  | [optional] 
 **storeUrls** | [**AppConfigStoreUrls**](AppConfigStoreUrls.md) |  | [optional] 
 **storeVisible** | [**AppConfigStoreVisible**](AppConfigStoreVisible.md) |  | [optional] 
+**betaSignupOpen** | **bool** | Formulaire « Devenir testeur » ouvert | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

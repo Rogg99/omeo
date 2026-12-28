@@ -3,6 +3,7 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:omeo_api/src/model/settings_app_store_urls.dart';
 import 'package:omeo_api/src/model/locale.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
@@ -30,6 +31,8 @@ class SettingsApp {
     this.features,
 
     this.webCheckoutCountries,
+
+    this.storeUrls,
   });
 
   @JsonKey(name: r'min_version_android', required: false, includeIfNull: false)
@@ -54,6 +57,9 @@ class SettingsApp {
   )
   final List<String>? webCheckoutCountries;
 
+  @JsonKey(name: r'store_urls', required: false, includeIfNull: false)
+  final SettingsAppStoreUrls? storeUrls;
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -63,7 +69,8 @@ class SettingsApp {
           other.minAge == minAge &&
           other.activeLocales == activeLocales &&
           other.features == features &&
-          other.webCheckoutCountries == webCheckoutCountries;
+          other.webCheckoutCountries == webCheckoutCountries &&
+          other.storeUrls == storeUrls;
 
   @override
   int get hashCode =>
@@ -72,7 +79,8 @@ class SettingsApp {
       minAge.hashCode +
       activeLocales.hashCode +
       features.hashCode +
-      webCheckoutCountries.hashCode;
+      webCheckoutCountries.hashCode +
+      storeUrls.hashCode;
 
   factory SettingsApp.fromJson(Map<String, dynamic> json) =>
       _$SettingsAppFromJson(json);

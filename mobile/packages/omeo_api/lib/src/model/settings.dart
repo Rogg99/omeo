@@ -6,6 +6,7 @@
 import 'package:omeo_api/src/model/settings_notifications.dart';
 import 'package:omeo_api/src/model/settings_ai.dart';
 import 'package:omeo_api/src/model/settings_trial.dart';
+import 'package:omeo_api/src/model/settings_beta.dart';
 import 'package:omeo_api/src/model/settings_challenges.dart';
 import 'package:omeo_api/src/model/settings_four_eyes.dart';
 import 'package:omeo_api/src/model/settings_nutrition.dart';
@@ -39,6 +40,8 @@ class Settings {
 
     this.app,
 
+    this.beta,
+
     this.trial,
 
     this.referral,
@@ -67,6 +70,9 @@ class Settings {
   @JsonKey(name: r'app', required: false, includeIfNull: false)
   final SettingsApp? app;
 
+  @JsonKey(name: r'beta', required: false, includeIfNull: false)
+  final SettingsBeta? beta;
+
   @JsonKey(name: r'trial', required: false, includeIfNull: false)
   final SettingsTrial? trial;
 
@@ -89,6 +95,7 @@ class Settings {
           other.nutrition == nutrition &&
           other.ai == ai &&
           other.app == app &&
+          other.beta == beta &&
           other.trial == trial &&
           other.referral == referral &&
           other.challenges == challenges &&
@@ -102,6 +109,7 @@ class Settings {
       nutrition.hashCode +
       ai.hashCode +
       app.hashCode +
+      beta.hashCode +
       trial.hashCode +
       referral.hashCode +
       challenges.hashCode +

@@ -1,3 +1,4 @@
+import 'package:omeo_api/src/model/accept_annotator_invitation_request.dart';
 import 'package:omeo_api/src/model/activity.dart';
 import 'package:omeo_api/src/model/activity_input.dart';
 import 'package:omeo_api/src/model/activity_overview.dart';
@@ -8,6 +9,7 @@ import 'package:omeo_api/src/model/add_water201_response.dart';
 import 'package:omeo_api/src/model/add_water_request.dart';
 import 'package:omeo_api/src/model/add_weight201_response.dart';
 import 'package:omeo_api/src/model/add_weight_request.dart';
+import 'package:omeo_api/src/model/admin_annotator_invitation.dart';
 import 'package:omeo_api/src/model/admin_badge.dart';
 import 'package:omeo_api/src/model/admin_blog_article.dart';
 import 'package:omeo_api/src/model/admin_blog_article_faq_inner.dart';
@@ -27,6 +29,8 @@ import 'package:omeo_api/src/model/admin_content_item.dart';
 import 'package:omeo_api/src/model/admin_content_payload.dart';
 import 'package:omeo_api/src/model/admin_content_payload_data.dart';
 import 'package:omeo_api/src/model/admin_content_row.dart';
+import 'package:omeo_api/src/model/admin_create_annotator_invitation201_response.dart';
+import 'package:omeo_api/src/model/admin_create_annotator_invitation_request.dart';
 import 'package:omeo_api/src/model/admin_create_blog_topic_request.dart';
 import 'package:omeo_api/src/model/admin_create_media_upload_request.dart';
 import 'package:omeo_api/src/model/admin_dashboard.dart';
@@ -34,6 +38,7 @@ import 'package:omeo_api/src/model/admin_dashboard_active_users.dart';
 import 'package:omeo_api/src/model/admin_dashboard_retention.dart';
 import 'package:omeo_api/src/model/admin_dashboard_revenue_by_channel_inner.dart';
 import 'package:omeo_api/src/model/admin_decide_approval_request.dart';
+import 'package:omeo_api/src/model/admin_decide_beta_tester_request.dart';
 import 'package:omeo_api/src/model/admin_dish.dart';
 import 'package:omeo_api/src/model/admin_estimate_audience200_response.dart';
 import 'package:omeo_api/src/model/admin_exercise.dart';
@@ -48,8 +53,10 @@ import 'package:omeo_api/src/model/admin_food.dart';
 import 'package:omeo_api/src/model/admin_invite_staff_request.dart';
 import 'package:omeo_api/src/model/admin_legal.dart';
 import 'package:omeo_api/src/model/admin_level.dart';
+import 'package:omeo_api/src/model/admin_list_annotator_invitations200_response.dart';
 import 'package:omeo_api/src/model/admin_list_approvals200_response.dart';
 import 'package:omeo_api/src/model/admin_list_audit200_response.dart';
+import 'package:omeo_api/src/model/admin_list_beta_testers200_response.dart';
 import 'package:omeo_api/src/model/admin_list_blog_comments200_response.dart';
 import 'package:omeo_api/src/model/admin_list_blog_comments200_response_all_of_counts.dart';
 import 'package:omeo_api/src/model/admin_list_blog_topics200_response.dart';
@@ -68,6 +75,7 @@ import 'package:omeo_api/src/model/admin_machine_translate_request.dart';
 import 'package:omeo_api/src/model/admin_moderate_blog_comment_request.dart';
 import 'package:omeo_api/src/model/admin_payment_row.dart';
 import 'package:omeo_api/src/model/admin_plan.dart';
+import 'package:omeo_api/src/model/admin_plan_web_product_ids.dart';
 import 'package:omeo_api/src/model/admin_plant.dart';
 import 'package:omeo_api/src/model/admin_point_rule.dart';
 import 'package:omeo_api/src/model/admin_prevention_tip.dart';
@@ -81,6 +89,7 @@ import 'package:omeo_api/src/model/admin_refund_payment_request.dart';
 import 'package:omeo_api/src/model/admin_reply_ticket_request.dart';
 import 'package:omeo_api/src/model/admin_resolve_feedback200_response.dart';
 import 'package:omeo_api/src/model/admin_resolve_feedback_request.dart';
+import 'package:omeo_api/src/model/admin_send_beta_release200_response.dart';
 import 'package:omeo_api/src/model/admin_setup_mfa200_response.dart';
 import 'package:omeo_api/src/model/admin_setup_mfa_request.dart';
 import 'package:omeo_api/src/model/admin_subscription_row.dart';
@@ -99,6 +108,14 @@ import 'package:omeo_api/src/model/admin_workout_steps_inner.dart';
 import 'package:omeo_api/src/model/analysis.dart';
 import 'package:omeo_api/src/model/analysis_alternative.dart';
 import 'package:omeo_api/src/model/analysis_item.dart';
+import 'package:omeo_api/src/model/annotation_candidates.dart';
+import 'package:omeo_api/src/model/annotation_candidates_items_inner.dart';
+import 'package:omeo_api/src/model/annotation_card.dart';
+import 'package:omeo_api/src/model/annotation_card_alternatives_inner.dart';
+import 'package:omeo_api/src/model/annotation_card_predicted.dart';
+import 'package:omeo_api/src/model/annotation_review.dart';
+import 'package:omeo_api/src/model/annotation_review_input.dart';
+import 'package:omeo_api/src/model/annotator.dart';
 import 'package:omeo_api/src/model/app_config.dart';
 import 'package:omeo_api/src/model/app_config_min_version.dart';
 import 'package:omeo_api/src/model/app_config_store_urls.dart';
@@ -111,6 +128,9 @@ import 'package:omeo_api/src/model/audit_entry.dart';
 import 'package:omeo_api/src/model/auth_result.dart';
 import 'package:omeo_api/src/model/badge_ref.dart';
 import 'package:omeo_api/src/model/balance.dart';
+import 'package:omeo_api/src/model/beta_signup_input.dart';
+import 'package:omeo_api/src/model/beta_tester.dart';
+import 'package:omeo_api/src/model/beta_token.dart';
 import 'package:omeo_api/src/model/blog_article.dart';
 import 'package:omeo_api/src/model/blog_article_all_of_cover_credit.dart';
 import 'package:omeo_api/src/model/blog_article_all_of_faq.dart';
@@ -141,6 +161,7 @@ import 'package:omeo_api/src/model/city.dart';
 import 'package:omeo_api/src/model/complete_workout_session201_response.dart';
 import 'package:omeo_api/src/model/complete_workout_session201_response_challenge.dart';
 import 'package:omeo_api/src/model/complete_workout_session_request.dart';
+import 'package:omeo_api/src/model/confirm_beta_signup200_response.dart';
 import 'package:omeo_api/src/model/consent_input.dart';
 import 'package:omeo_api/src/model/consent_state.dart';
 import 'package:omeo_api/src/model/create_analysis_request.dart';
@@ -172,6 +193,7 @@ import 'package:omeo_api/src/model/feedback_input.dart';
 import 'package:omeo_api/src/model/food_summary.dart';
 import 'package:omeo_api/src/model/forgot_password_request.dart';
 import 'package:omeo_api/src/model/gauge.dart';
+import 'package:omeo_api/src/model/get_annotation_queue200_response.dart';
 import 'package:omeo_api/src/model/get_blog_sitemap200_response_inner.dart';
 import 'package:omeo_api/src/model/get_calendar200_response_inner.dart';
 import 'package:omeo_api/src/model/get_workout_download200_response.dart';
@@ -189,6 +211,10 @@ import 'package:omeo_api/src/model/home_getting_started_items_inner.dart';
 import 'package:omeo_api/src/model/home_quick_actions_inner.dart';
 import 'package:omeo_api/src/model/image.dart';
 import 'package:omeo_api/src/model/insight.dart';
+import 'package:omeo_api/src/model/integration.dart';
+import 'package:omeo_api/src/model/integration_required.dart';
+import 'package:omeo_api/src/model/integration_secrets_value.dart';
+import 'package:omeo_api/src/model/integration_update.dart';
 import 'package:omeo_api/src/model/kpi_series.dart';
 import 'package:omeo_api/src/model/kpi_series_series_inner.dart';
 import 'package:omeo_api/src/model/legal_document.dart';
@@ -243,6 +269,7 @@ import 'package:omeo_api/src/model/plan_catalog.dart';
 import 'package:omeo_api/src/model/plan_catalog_comparison_inner.dart';
 import 'package:omeo_api/src/model/plan_catalog_plans_inner.dart';
 import 'package:omeo_api/src/model/plan_catalog_plans_inner_store_product_ids.dart';
+import 'package:omeo_api/src/model/plan_catalog_web_checkout.dart';
 import 'package:omeo_api/src/model/plant_detail.dart';
 import 'package:omeo_api/src/model/plant_detail_all_of_contraindications.dart';
 import 'package:omeo_api/src/model/plant_summary.dart';
@@ -295,6 +322,8 @@ import 'package:omeo_api/src/model/set_health_connection_request.dart';
 import 'package:omeo_api/src/model/settings.dart';
 import 'package:omeo_api/src/model/settings_ai.dart';
 import 'package:omeo_api/src/model/settings_app.dart';
+import 'package:omeo_api/src/model/settings_app_store_urls.dart';
+import 'package:omeo_api/src/model/settings_beta.dart';
 import 'package:omeo_api/src/model/settings_billing.dart';
 import 'package:omeo_api/src/model/settings_challenges.dart';
 import 'package:omeo_api/src/model/settings_four_eyes.dart';
@@ -358,6 +387,11 @@ ReturnType deserialize<ReturnType, BaseType>(
       return (valueString == 'true' || valueString == '1') as ReturnType;
     case 'double':
       return (value is double ? value : double.parse('$value')) as ReturnType;
+    case 'AcceptAnnotatorInvitationRequest':
+      return AcceptAnnotatorInvitationRequest.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
     case 'Activity':
       return Activity.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'ActivityInput':
@@ -388,6 +422,9 @@ ReturnType deserialize<ReturnType, BaseType>(
           as ReturnType;
     case 'AddWeightRequest':
       return AddWeightRequest.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'AdminAnnotatorInvitation':
+      return AdminAnnotatorInvitation.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'AdminBadge':
       return AdminBadge.fromJson(value as Map<String, dynamic>) as ReturnType;
@@ -444,6 +481,16 @@ ReturnType deserialize<ReturnType, BaseType>(
     case 'AdminContentRow':
       return AdminContentRow.fromJson(value as Map<String, dynamic>)
           as ReturnType;
+    case 'AdminCreateAnnotatorInvitation201Response':
+      return AdminCreateAnnotatorInvitation201Response.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
+    case 'AdminCreateAnnotatorInvitationRequest':
+      return AdminCreateAnnotatorInvitationRequest.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
     case 'AdminCreateBlogTopicRequest':
       return AdminCreateBlogTopicRequest.fromJson(value as Map<String, dynamic>)
           as ReturnType;
@@ -468,6 +515,11 @@ ReturnType deserialize<ReturnType, BaseType>(
           as ReturnType;
     case 'AdminDecideApprovalRequest':
       return AdminDecideApprovalRequest.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'AdminDecideBetaTesterRequest':
+      return AdminDecideBetaTesterRequest.fromJson(
+            value as Map<String, dynamic>,
+          )
           as ReturnType;
     case 'AdminDish':
       return AdminDish.fromJson(value as Map<String, dynamic>) as ReturnType;
@@ -514,6 +566,11 @@ ReturnType deserialize<ReturnType, BaseType>(
       return AdminLegal.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'AdminLevel':
       return AdminLevel.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'AdminListAnnotatorInvitations200Response':
+      return AdminListAnnotatorInvitations200Response.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
     case 'AdminListApprovals200Response':
       return AdminListApprovals200Response.fromJson(
             value as Map<String, dynamic>,
@@ -521,6 +578,11 @@ ReturnType deserialize<ReturnType, BaseType>(
           as ReturnType;
     case 'AdminListAudit200Response':
       return AdminListAudit200Response.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'AdminListBetaTesters200Response':
+      return AdminListBetaTesters200Response.fromJson(
+            value as Map<String, dynamic>,
+          )
           as ReturnType;
     case 'AdminListBlogComments200Response':
       return AdminListBlogComments200Response.fromJson(
@@ -601,6 +663,9 @@ ReturnType deserialize<ReturnType, BaseType>(
           as ReturnType;
     case 'AdminPlan':
       return AdminPlan.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'AdminPlanWebProductIds':
+      return AdminPlanWebProductIds.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
     case 'AdminPlant':
       return AdminPlant.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'AdminPointRule':
@@ -640,6 +705,11 @@ ReturnType deserialize<ReturnType, BaseType>(
           as ReturnType;
     case 'AdminResolveFeedbackRequest':
       return AdminResolveFeedbackRequest.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'AdminSendBetaRelease200Response':
+      return AdminSendBetaRelease200Response.fromJson(
+            value as Map<String, dynamic>,
+          )
           as ReturnType;
     case 'AdminSetupMfa200Response':
       return AdminSetupMfa200Response.fromJson(value as Map<String, dynamic>)
@@ -695,6 +765,35 @@ ReturnType deserialize<ReturnType, BaseType>(
           as ReturnType;
     case 'AnalysisItem':
       return AnalysisItem.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'AnnotationCandidates':
+      return AnnotationCandidates.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'AnnotationCandidatesItemsInner':
+      return AnnotationCandidatesItemsInner.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
+    case 'AnnotationCard':
+      return AnnotationCard.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'AnnotationCardAlternativesInner':
+      return AnnotationCardAlternativesInner.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
+    case 'AnnotationCardPredicted':
+      return AnnotationCardPredicted.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'AnnotationDishFamily':
+    case 'AnnotationReview':
+      return AnnotationReview.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'AnnotationReviewInput':
+      return AnnotationReviewInput.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'AnnotationVerdict':
+    case 'Annotator':
+      return Annotator.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'AppConfig':
       return AppConfig.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'AppConfigMinVersion':
@@ -726,6 +825,14 @@ ReturnType deserialize<ReturnType, BaseType>(
       return BadgeRef.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'Balance':
       return Balance.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'BetaSignupInput':
+      return BetaSignupInput.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'BetaStatus':
+    case 'BetaTester':
+      return BetaTester.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'BetaToken':
+      return BetaToken.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'BlogArticle':
       return BlogArticle.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'BlogArticleAllOfCoverCredit':
@@ -820,6 +927,11 @@ ReturnType deserialize<ReturnType, BaseType>(
             value as Map<String, dynamic>,
           )
           as ReturnType;
+    case 'ConfirmBetaSignup200Response':
+      return ConfirmBetaSignup200Response.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
     case 'ConsentInput':
       return ConsentInput.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'ConsentKind':
@@ -909,6 +1021,11 @@ ReturnType deserialize<ReturnType, BaseType>(
           as ReturnType;
     case 'Gauge':
       return Gauge.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'GetAnnotationQueue200Response':
+      return GetAnnotationQueue200Response.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
     case 'GetBlogSitemap200ResponseInner':
       return GetBlogSitemap200ResponseInner.fromJson(
             value as Map<String, dynamic>,
@@ -968,6 +1085,17 @@ ReturnType deserialize<ReturnType, BaseType>(
       return Image.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'Insight':
       return Insight.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'Integration':
+      return Integration.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'IntegrationRequired':
+      return IntegrationRequired.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'IntegrationSecretsValue':
+      return IntegrationSecretsValue.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'IntegrationUpdate':
+      return IntegrationUpdate.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
     case 'KpiSeries':
       return KpiSeries.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'KpiSeriesSeriesInner':
@@ -1135,6 +1263,9 @@ ReturnType deserialize<ReturnType, BaseType>(
             value as Map<String, dynamic>,
           )
           as ReturnType;
+    case 'PlanCatalogWebCheckout':
+      return PlanCatalogWebCheckout.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
     case 'PlanTier':
     case 'PlantDetail':
       return PlantDetail.fromJson(value as Map<String, dynamic>) as ReturnType;
@@ -1289,6 +1420,11 @@ ReturnType deserialize<ReturnType, BaseType>(
       return SettingsAi.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'SettingsApp':
       return SettingsApp.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'SettingsAppStoreUrls':
+      return SettingsAppStoreUrls.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'SettingsBeta':
+      return SettingsBeta.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'SettingsBilling':
       return SettingsBilling.fromJson(value as Map<String, dynamic>)
           as ReturnType;

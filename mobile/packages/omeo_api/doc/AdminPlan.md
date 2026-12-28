@@ -15,7 +15,7 @@ Name | Type | Description | Notes
 **isFeatured** | **bool** |  | [optional] 
 **isPublic** | **bool** | Affichée dans le catalogue public (site, app). | [optional] 
 **storeProductIds** | [**PlanCatalogPlansInnerStoreProductIds**](PlanCatalogPlansInnerStoreProductIds.md) |  | [optional] 
-**webPriceId** | **String** |  | [optional] 
+**webProductIds** | [**AdminPlanWebProductIds**](AdminPlanWebProductIds.md) |  | [optional] 
 **active** | **bool** |  | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

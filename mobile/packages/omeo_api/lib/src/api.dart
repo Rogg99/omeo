@@ -9,6 +9,8 @@ import 'package:omeo_api/src/auth/bearer_auth.dart';
 import 'package:omeo_api/src/auth/oauth.dart';
 import 'package:omeo_api/src/api/account_api.dart';
 import 'package:omeo_api/src/api/activity_api.dart';
+import 'package:omeo_api/src/api/admin_annotation_api.dart';
+import 'package:omeo_api/src/api/admin_beta_api.dart';
 import 'package:omeo_api/src/api/admin_billing_api.dart';
 import 'package:omeo_api/src/api/admin_campaigns_api.dart';
 import 'package:omeo_api/src/api/admin_content_api.dart';
@@ -18,8 +20,10 @@ import 'package:omeo_api/src/api/admin_settings_api.dart';
 import 'package:omeo_api/src/api/admin_support_api.dart';
 import 'package:omeo_api/src/api/admin_team_api.dart';
 import 'package:omeo_api/src/api/admin_users_api.dart';
+import 'package:omeo_api/src/api/annotation_api.dart';
 import 'package:omeo_api/src/api/app_api.dart';
 import 'package:omeo_api/src/api/auth_api.dart';
+import 'package:omeo_api/src/api/beta_api.dart';
 import 'package:omeo_api/src/api/billing_api.dart';
 import 'package:omeo_api/src/api/blog_api.dart';
 import 'package:omeo_api/src/api/catalog_api.dart';
@@ -167,6 +171,18 @@ class OmeoApi {
     return ActivityApi(dio);
   }
 
+  /// Get AdminAnnotationApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  AdminAnnotationApi getAdminAnnotationApi() {
+    return AdminAnnotationApi(dio);
+  }
+
+  /// Get AdminBetaApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  AdminBetaApi getAdminBetaApi() {
+    return AdminBetaApi(dio);
+  }
+
   /// Get AdminBillingApi instance, base route and serializer can be overridden by a given but be careful,
   /// by doing that all interceptors will not be executed
   AdminBillingApi getAdminBillingApi() {
@@ -221,6 +237,12 @@ class OmeoApi {
     return AdminUsersApi(dio);
   }
 
+  /// Get AnnotationApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  AnnotationApi getAnnotationApi() {
+    return AnnotationApi(dio);
+  }
+
   /// Get AppApi instance, base route and serializer can be overridden by a given but be careful,
   /// by doing that all interceptors will not be executed
   AppApi getAppApi() {
@@ -231,6 +253,12 @@ class OmeoApi {
   /// by doing that all interceptors will not be executed
   AuthApi getAuthApi() {
     return AuthApi(dio);
+  }
+
+  /// Get BetaApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  BetaApi getBetaApi() {
+    return BetaApi(dio);
   }
 
   /// Get BillingApi instance, base route and serializer can be overridden by a given but be careful,

@@ -206,11 +206,12 @@ class TestEnqueue:
         scanner = make_scanner()
         analysis = make_analysis(scanner, confidence=0.9)
         assert not AnnotationItem.objects.exists()
-        login_client(scanner).post(
+        feedback = login_client(scanner).put(
             f"/api/v1/me/analyses/{analysis.pk}/feedback",
             {"rating": "down", "reason": "wrong_dish", "corrected_dish_label": "Eru"},
             format="json",
         )
+        assert feedback.status_code == 200
         assert AnnotationItem.objects.get(analysis_id=analysis.pk).reason == ItemReason.REFUSED
         # Idempotent : rejouer l'entrée ne crée rien de plus
         services.enqueue_analysis(analysis_id=analysis.pk, reason=ItemReason.REFUSED)

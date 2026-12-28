@@ -1,0 +1,112 @@
+"""Vues de l'app d'annotation (préfixe /api/v1/annotation) : invitation, file, plats proposés, avis."""
+
+from __future__ import annotations
+
+from typing import Any
+
+from django.conf import settings
+from drf_spectacular.utils import extend_schema
+from rest_framework import serializers, status
+from rest_framework.request import Request
+from rest_framework.response import Response
+
+from apps.annotation import selectors, services
+from apps.annotation.permissions import IsActiveAnnotator, NotAnnotator
+from apps.core.errors import NotFound
+from apps.core.throttles import AnnotationInviteThrottle, AnnotationReviewThrottle, UserThrottle
+from apps.core.views import AppAPIView, authenticated_user, validated
+from apps.foodscan.models import ScanReview
+from apps.foodscan.schemas import normalize_key
+
+
+class AcceptSerializer(serializers.Serializer[Any]):
+    code = serializers.RegexField(r"^[A-Za-z0-9 -]{6,20}$")
+
+
+class QueueSerializer(serializers.Serializer[Any]):
+    dish = serializers.RegexField(r"^[a-z0-9_]{1,80}$", required=False)
+    limit = serializers.IntegerField(min_value=1, max_value=50, required=False)
+
+
+class ReviewSerializer(serializers.Serializer[Any]):
+    verdict = serializers.ChoiceField(choices=ScanReview.Verdict.choices)
+    corrected_dish_key = serializers.RegexField(r"^[a-z0-9_]{1,80}$", required=False, allow_null=True)
+    unusable_reason = serializers.ChoiceField(
+        choices=ScanReview.UnusableReason.choices, required=False, allow_null=True
+    )
+    duration_ms = serializers.IntegerField(min_value=0, max_value=3_600_000, required=False, allow_null=True)
+
+    def validate(self, attrs: dict[str, Any]) -> dict[str, Any]:
+        if attrs["verdict"] == ScanReview.Verdict.WRONG_DISH and not attrs.get("corrected_dish_key"):
+            raise serializers.ValidationError(
+                {"corrected_dish_key": serializers.ErrorDetail("required for wrong_dish", code="required")}
+            )
+        return attrs
+
+
+class AnnotatorView(AppAPIView):
+    @extend_schema(operation_id="getAnnotator")
+    def get(self, request: Request) -> Response:
+        annotator = selectors.active_annotator(request.user)
+        if annotator is None:
+            raise NotAnnotator()
+        return Response(selectors.annotator_out(annotator))
+
+
+class AcceptInvitationView(AppAPIView):
+    throttle_classes = (UserThrottle, AnnotationInviteThrottle)
+
+    @extend_schema(operation_id="acceptAnnotatorInvitation", request=AcceptSerializer)
+    def post(self, request: Request) -> Response:
+        data = validated(AcceptSerializer, request.data)
+        annotator = services.accept_invitation(user=authenticated_user(request), code=data["code"])
+        return Response(selectors.annotator_out(annotator), status=status.HTTP_201_CREATED)
+
+
+class QueueView(AppAPIView):
+    permission_classes = (*AppAPIView.permission_classes, IsActiveAnnotator)
+
+    @extend_schema(operation_id="getAnnotationQueue")
+    def get(self, request: Request) -> Response:
+        params = validated(QueueSerializer, request.query_params)
+        limit = min(params.get("limit") or settings.ANNOTATION_QUEUE_MAX, settings.ANNOTATION_QUEUE_MAX)
+        items = selectors.queue(annotator=request.annotator, dish=params.get("dish"), limit=limit)
+        return Response({"items": [selectors.card_out(item) for item in items]})
+
+
+class CandidatesView(AppAPIView):
+    permission_classes = (*AppAPIView.permission_classes, IsActiveAnnotator)
+
+    @extend_schema(operation_id="listAnnotationDishCandidates")
+    def get(self, request: Request, key: str) -> Response:
+        predicted_key = normalize_key(key)
+        if not predicted_key:
+            raise NotFound()
+        country = request.annotator.country
+        return Response(selectors.candidates_for(country=country, predicted_key=predicted_key))
+
+
+class ReviewView(AppAPIView):
+    permission_classes = (*AppAPIView.permission_classes, IsActiveAnnotator)
+    throttle_classes = (UserThrottle, AnnotationReviewThrottle)
+
+    @extend_schema(operation_id="putAnnotationReview", request=ReviewSerializer)
+    def put(self, request: Request, id: Any) -> Response:  # noqa: A002 - nom imposé par le contrat
+        data = validated(ReviewSerializer, request.data)
+        recorded = services.record_review(
+            annotator=request.annotator,
+            analysis_id=id,
+            verdict=data["verdict"],
+            corrected_dish_key=data.get("corrected_dish_key"),
+            unusable_reason=data.get("unusable_reason"),
+            duration_ms=data.get("duration_ms"),
+        )
+        return Response(
+            {
+                "analysis_id": recorded.item.analysis_id,
+                "verdict": recorded.review.verdict,
+                "corrected_dish_key": recorded.review.correct_key
+                if recorded.review.verdict == ScanReview.Verdict.WRONG_DISH
+                else None,
+            }
+        )

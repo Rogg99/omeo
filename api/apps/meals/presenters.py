@@ -2,10 +2,11 @@
 
 from __future__ import annotations
 
+from dataclasses import dataclass
 from typing import Any
 
 from apps.core.presenters import image_out
-from apps.meals.models import Meal
+from apps.meals.models import Analysis, AnalysisKind, AnalysisStatus, Meal, UploadStatus
 from apps.nutrition import calculations
 from apps.nutrition.presenters import nutrients_out
 
@@ -34,3 +35,38 @@ def meal_out(meal: Meal) -> dict[str, Any]:
         "feedback_given": bool(getattr(meal, "feedback_given", False)),
         "created_at": meal.created_at,
     }
+
+
+@dataclass(frozen=True, slots=True)
+class AnnotationSource:
+    """Ce dont la file d'annotation a besoin d'une analyse photo réussie (sans rien sur l'usager)."""
+
+    analysis_id: Any
+    user_id: Any
+    country: str
+    dish_label: str
+    confidence: float
+    low_confidence: bool
+    alternatives: list[dict[str, Any]]
+    photo_key: str
+
+
+def annotation_source(analysis_id: Any) -> AnnotationSource | None:
+    """Analyse photo réussie avec sa photo vérifiée, sinon None."""
+    analysis = (
+        Analysis.objects.select_related("upload", "user__profile")
+        .filter(pk=analysis_id, kind=AnalysisKind.PHOTO, status=AnalysisStatus.SUCCEEDED)
+        .first()
+    )
+    if analysis is None or analysis.upload is None or analysis.upload.status != UploadStatus.READY:
+        return None
+    return AnnotationSource(
+        analysis_id=analysis.pk,
+        user_id=analysis.user_id,
+        country=(analysis.user.profile.country or "").upper(),
+        dish_label=analysis.dish_label,
+        confidence=float(analysis.confidence or 0.0),
+        low_confidence=analysis.low_confidence,
+        alternatives=list(analysis.alternatives or []),
+        photo_key=analysis.upload.storage_key,
+    )

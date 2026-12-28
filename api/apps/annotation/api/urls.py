@@ -1,0 +1,15 @@
+"""Routes de l'app d'annotation (préfixe /api/v1)."""
+
+from __future__ import annotations
+
+from django.urls import path
+
+from apps.annotation.api import views
+
+urlpatterns = [
+    path("annotation/me", views.AnnotatorView.as_view()),
+    path("annotation/invitations/accept", views.AcceptInvitationView.as_view()),
+    path("annotation/queue", views.QueueView.as_view()),
+    path("annotation/dishes/<str:key>/candidates", views.CandidatesView.as_view()),
+    path("annotation/analyses/<uuid:id>/review", views.ReviewView.as_view()),
+]

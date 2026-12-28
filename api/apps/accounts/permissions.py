@@ -40,6 +40,8 @@ Permission = Literal[
     "support.templates_manage",
     "beta.view",
     "beta.manage",
+    "annotation.view",
+    "annotation.manage",
     "campaigns.view",
     "campaigns.edit",
     "campaigns.schedule",
@@ -107,7 +109,16 @@ ROLE_PERMISSIONS: Final[dict[RoleName, frozenset[Permission]]] = {
             "settings.view",
         }
     ),
-    "moderation": frozenset({"dashboard.product", "content.view", "feedback.view", "feedback.resolve"}),
+    "moderation": frozenset(
+        {
+            "dashboard.product",
+            "content.view",
+            "feedback.view",
+            "feedback.resolve",
+            "annotation.view",
+            "annotation.manage",
+        }
+    ),
 }
 
 # `approvals.decide` est limité au domaine du rôle (contenu, finance) ; le superadmin décide partout.

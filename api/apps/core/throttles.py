@@ -122,3 +122,15 @@ class BlogCommentDailyThrottle(_PerUserThrottle):
 
 class BlogReportThrottle(_PerUserThrottle):
     scope = "blog_report"
+
+
+class AnnotationInviteThrottle(_PerUserThrottle):
+    """Saisie d'un code d'invitation annotateur : 10 par heure (anti force brute)."""
+
+    scope = "annotation_invite"
+
+
+class AnnotationReviewThrottle(_PerUserThrottle):
+    """Avis d'annotation : 60 par minute (un avis prend environ 5 s)."""
+
+    scope = "annotation_review"

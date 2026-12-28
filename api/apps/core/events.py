@@ -55,6 +55,20 @@ class FeedbackGiven(DomainEvent):
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
+class AnalysisCompleted(DomainEvent):
+    """Analyse photo réussie, publiée par `meals` (entrée possible dans la file d'annotation)."""
+
+    analysis_id: uuid.UUID
+    low_confidence: bool
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class ConsentChanged(DomainEvent):
+    kind: str
+    granted: bool
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
 class DayRecomputed(DomainEvent):
     day: date
 

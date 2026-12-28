@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Omeo API
-  version: 1.8.2
+  version: 1.9.0
   summary: API unique d'Omeo (mobile, admin, site web).
   license:
     name: Propriétaire, tous droits réservés
@@ -55,6 +55,8 @@ tags:
   - { name: admin-settings, description: "Admin : réglages de l'application" }
   - { name: beta, description: "Programme bêta : inscription des testeurs depuis le site" }
   - { name: admin-beta, description: "Admin : testeurs bêta et envoi des versions" }
+  - { name: annotation, description: "App d'annotation des scans : invitation, file, avis" }
+  - { name: admin-annotation, description: "Admin : invitations des annotateurs" }
   - { name: admin-team, description: "Admin : équipe, rôles et journal d'audit" }
 paths:
   # ───────────────────────────── APP ─────────────────────────────
@@ -2643,6 +2645,118 @@ paths:
         "400": { $ref: "#/components/responses/ValidationError" }
         "429": { $ref: "#/components/responses/RateLimited" }
 
+  # ───────────────────────────── ANNOTATION ─────────────────────────────
+  # App d'annotation des scans (docs/produit/features/11-app-annotation.md), lot 1.
+  # Hors invitation, chaque opération exige un annotateur actif : sinon 403 `not_annotator`.
+  /annotation/me:
+    get:
+      tags: [annotation]
+      operationId: getAnnotator
+      summary: Profil d'annotateur du compte connecté (pays, statut)
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Annotator" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+  /annotation/invitations/accept:
+    post:
+      tags: [annotation]
+      operationId: acceptAnnotatorInvitation
+      summary: Devient annotateur avec un code d'invitation (usage unique, rattaché à un pays)
+      description: |
+        Même erreur (400 `code.invalid`) que le code soit inconnu, expiré, révoqué ou déjà utilisé.
+        409 `already_annotator` si le compte est déjà annotateur. 10 essais par heure.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [code]
+              properties:
+                code: { type: string, pattern: "^[A-Za-z0-9 -]{6,20}$" }
+      responses:
+        "201":
+          description: Annotateur créé
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Annotator" }
+        "400": { $ref: "#/components/responses/ValidationError" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "409": { $ref: "#/components/responses/Conflict" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+  /annotation/queue:
+    get:
+      tags: [annotation]
+      operationId: getAnnotationQueue
+      summary: Prochaines cartes de la file (F4, F9) dans le pays de l'annotateur
+      description: |
+        Analyses peu sûres d'abord, puis proches du consensus, puis en désaccord. Jamais une analyse déjà
+        notée par l'annotateur, ni l'une de ses propres photos ; les votes des autres ne sont pas exposés.
+        Les URL de photo sont signées et de courte durée.
+      parameters:
+        - { name: dish, in: query, description: Clé du plat prédit (file filtrée), schema: { type: string, pattern: "^[a-z0-9_]{1,80}$" } }
+        - { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 50, default: 20 } }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items: { type: array, items: { $ref: "#/components/schemas/AnnotationCard" } }
+        "400": { $ref: "#/components/responses/ValidationError" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+  /annotation/dishes/{key}/candidates:
+    get:
+      tags: [annotation]
+      operationId: listAnnotationDishCandidates
+      summary: Plats proches pour corriger une prédiction (F5, étapes 2 et 3), sans texte libre
+      description: Fiches du pays puis de sa région, celles de la même famille que le plat prédit en tête.
+      parameters:
+        - { name: key, in: path, required: true, schema: { type: string, maxLength: 80 } }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AnnotationCandidates" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /annotation/analyses/{id}/review:
+    put:
+      tags: [annotation]
+      operationId: putAnnotationReview
+      summary: Avis d'un annotateur sur une analyse (remplace son avis précédent)
+      description: |
+        `wrong_dish` exige `corrected_dish_key`, choisi parmi les alternatives de la carte ou les plats proposés
+        (400 `corrected_dish_key.invalid` sinon) ; `unusable` exige `unusable_reason`. 404 si l'analyse n'est
+        plus dans la file de l'annotateur. 60 avis par minute.
+      parameters: [{ name: id, in: path, required: true, schema: { type: string, format: uuid } }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/AnnotationReviewInput" }
+      responses:
+        "200":
+          description: Avis enregistré
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AnnotationReview" }
+        "400": { $ref: "#/components/responses/ValidationError" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+
   # ───────────────────────────── SUPPORT ─────────────────────────────
   /support/tickets:
     post:
@@ -3963,6 +4077,73 @@ paths:
         "403": { $ref: "#/components/responses/Forbidden" }
         "409": { $ref: "#/components/responses/Conflict" }
 
+  # ── Annotation
+  /admin/annotation/invitations:
+    get:
+      tags: [admin-annotation]
+      operationId: adminListAnnotatorInvitations
+      summary: Invitations d'annotateurs (les codes ne sont jamais renvoyés)
+      x-permission: annotation.view
+      parameters:
+        - { $ref: "#/components/parameters/Page" }
+        - { $ref: "#/components/parameters/PageSize" }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/PageMeta"
+                  - type: object
+                    properties:
+                      results: { type: array, items: { $ref: "#/components/schemas/AdminAnnotatorInvitation" } }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+    post:
+      tags: [admin-annotation]
+      operationId: adminCreateAnnotatorInvitation
+      summary: Crée une invitation d'annotateur pour un pays ; le code n'est montré qu'ici (journalisé)
+      x-permission: annotation.manage
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [country]
+              properties:
+                country: { type: string, pattern: "^[A-Za-z]{2}$" }
+                note: { type: string, maxLength: 80 }
+      responses:
+        "201":
+          description: Invitation créée
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/AdminAnnotatorInvitation"
+                  - type: object
+                    required: [code]
+                    properties:
+                      code: { type: string, description: Code à usage unique, valable 14 jours }
+        "400": { $ref: "#/components/responses/ValidationError" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+  /admin/annotation/invitations/{id}:
+    delete:
+      tags: [admin-annotation]
+      operationId: adminRevokeAnnotatorInvitation
+      summary: Révoque une invitation non utilisée (journalisé) ; 409 `invitation_used` si déjà acceptée
+      x-permission: annotation.manage
+      parameters: [{ name: id, in: path, required: true, schema: { type: string, format: uuid } }]
+      responses:
+        "204": { description: Révoquée }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+
   # ── Équipe et audit
   /admin/team:
     get:
@@ -4392,7 +4573,7 @@ components:
     Channel: { type: string, enum: [google_play, app_store, web, grant] }
     SubscriptionStatus: { type: string, enum: [trial, active, grace, canceled, expired, refunded] }
     LegalKind: { type: string, enum: [terms, privacy, cookies, legal_notice] }
-    ConsentKind: { type: string, enum: [terms, privacy, health_data, marketing] }
+    ConsentKind: { type: string, enum: [terms, privacy, health_data, marketing, photo_training] }
     ContentStatus: { type: string, enum: [draft, review, published, archived] }
     FeedbackReason: { type: string, enum: [wrong_dish, missing_ingredient, wrong_quantities, other] }
     TicketStatus: { type: string, enum: [new, open, waiting_user, resolved, closed] }
@@ -5626,6 +5807,80 @@ components:
       required: [token]
       properties:
         token: { type: string, minLength: 1, maxLength: 500 }
+    Annotator:
+      type: object
+      required: [country, status, since]
+      properties:
+        country: { type: string, description: ISO 3166-1 alpha-2 }
+        status: { type: string, enum: [active, suspended] }
+        since: { type: string, format: date-time }
+    AnnotationCard:
+      type: object
+      required: [analysis_id, photo_url, thumb_url, predicted, alternatives]
+      properties:
+        analysis_id: { type: string, format: uuid }
+        photo_url: { type: string, format: uri, description: Photo anonymisée (1 280 px), URL signée de courte durée }
+        thumb_url: { type: string, format: uri, description: Vignette 320 px, URL signée de courte durée }
+        predicted:
+          type: object
+          required: [key, label, confidence_percent]
+          properties:
+            key: { type: string }
+            label: { type: string }
+            confidence_percent: { type: integer, minimum: 0, maximum: 100 }
+        alternatives:
+          type: array
+          items:
+            type: object
+            required: [key, label, probability_percent]
+            properties:
+              key: { type: string }
+              label: { type: string }
+              probability_percent: { type: [integer, "null"] }
+    AnnotationDishFamily: { type: string, enum: [sauce, grill, starch, fritter, soup, street, other] }
+    AnnotationCandidates:
+      type: object
+      required: [items, families]
+      properties:
+        items:
+          type: array
+          items:
+            type: object
+            required: [key, name, family]
+            properties:
+              key: { type: string }
+              name: { type: string }
+              family: { $ref: "#/components/schemas/AnnotationDishFamily" }
+        families: { type: array, items: { $ref: "#/components/schemas/AnnotationDishFamily" } }
+    AnnotationVerdict: { type: string, enum: [confirm, wrong_dish, unusable, skip] }
+    AnnotationReviewInput:
+      type: object
+      required: [verdict]
+      properties:
+        verdict: { $ref: "#/components/schemas/AnnotationVerdict" }
+        corrected_dish_key: { type: [string, "null"], pattern: "^[a-z0-9_]{1,80}$" }
+        unusable_reason: { type: [string, "null"], enum: [blurry, no_food, ambiguous, null] }
+        duration_ms: { type: [integer, "null"], minimum: 0, maximum: 3600000, description: Temps passé sur la carte }
+    AnnotationReview:
+      type: object
+      required: [analysis_id, verdict, corrected_dish_key]
+      properties:
+        analysis_id: { type: string, format: uuid }
+        verdict: { $ref: "#/components/schemas/AnnotationVerdict" }
+        corrected_dish_key: { type: [string, "null"] }
+    AdminAnnotatorInvitation:
+      type: object
+      required: [id, country, note, state, invited_by, accepted_by, expires_at, accepted_at, created_at]
+      properties:
+        id: { type: string, format: uuid }
+        country: { type: string }
+        note: { type: string }
+        state: { type: string, enum: [pending, accepted, revoked, expired] }
+        invited_by: { type: [string, "null"], format: email }
+        accepted_by: { type: [string, "null"], format: email }
+        expires_at: { type: string, format: date-time }
+        accepted_at: { type: [string, "null"], format: date-time }
+        created_at: { type: string, format: date-time }
     BetaTester:
       type: object
       required: [id, email, platform, status, created_at]

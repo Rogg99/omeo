@@ -123,6 +123,8 @@ def record_consents(*, user: User, consents: list[dict[str, Any]], meta: Request
             )
         )
     Consent.objects.bulk_create(rows)
+    for row in rows:
+        events.publish(events.ConsentChanged(user_id=user.pk, kind=row.kind, granted=row.granted))
 
 
 # ───────────────────────── Parrainage ─────────────────────────

@@ -53,6 +53,7 @@ LOCAL_APPS = [
     "apps.support",  # tickets de support
     "apps.beta",  # programme bêta : inscriptions des testeurs, validation, envoi de la version
     "apps.alerts",  # bot Telegram d'administration : alertes de modération, de sécurité, rapport financier
+    "apps.annotation",  # app d'annotation des scans : invitations, file, avis humains (foodscan)
 ]
 INSTALLED_APPS = DJANGO_APPS + THIRD_PARTY_APPS + LOCAL_APPS
 
@@ -219,6 +220,8 @@ REST_FRAMEWORK = {
         "blog_comment": "5/min",
         "blog_comment_day": "50/day",
         "blog_report": "20/hour",
+        "annotation_invite": "10/hour",
+        "annotation_review": "60/min",
     },
     "NUM_PROXIES": TRUSTED_PROXY_COUNT,
     "EXCEPTION_HANDLER": "apps.core.errors.problem_exception_handler",
@@ -297,7 +300,10 @@ CELERY_TIMEZONE = "UTC"
 CELERY_TASK_ACKS_LATE = True
 CELERY_TASK_REJECT_ON_WORKER_LOST = True
 CELERY_WORKER_PREFETCH_MULTIPLIER = 1
-CELERY_TASK_ROUTES = {"apps.meals.tasks.*": {"queue": "ai"}}
+CELERY_TASK_ROUTES = {
+    "apps.meals.tasks.*": {"queue": "ai"},
+    "apps.annotation.tasks.*": {"queue": "annot"},  # rapide : jamais bloquée par les appels IA
+}
 # Tâches planifiées (toutes idempotentes). Les tâches « par fuseau » tournent chaque heure et ne traitent que les
 # utilisateurs dont l'heure locale correspond.
 CELERY_BEAT_SCHEDULE = {
@@ -350,6 +356,12 @@ FOODSCAN_MAX_RULES = env.int("FOODSCAN_MAX_RULES", default=20)
 # Une correction devient règle quand assez d'utilisateurs DISTINCTS l'ont faite
 FOODSCAN_CONSENSUS_MIN_USERS = env.int("FOODSCAN_CONSENSUS_MIN_USERS", default=3)
 FOODSCAN_CONSENSUS_MIN_AGREEMENT = env.float("FOODSCAN_CONSENSUS_MIN_AGREEMENT", default=0.6)
+
+# App d'annotation (docs/produit/features/11-app-annotation.md)
+ANNOTATION_VERDICT_MIN_AGREE = env.int("ANNOTATION_VERDICT_MIN_AGREE", default=3)
+ANNOTATION_ARBITRATION_AFTER = env.int("ANNOTATION_ARBITRATION_AFTER", default=6)
+ANNOTATION_INVITATION_TTL_DAYS = env.int("ANNOTATION_INVITATION_TTL_DAYS", default=14)
+ANNOTATION_QUEUE_MAX = env.int("ANNOTATION_QUEUE_MAX", default=20)
 
 # ───────────────────────── Proxy et sécurité ─────────────────────────
 # Derrière nginx et les proxys Next (web/admin) : liens générés sur le domaine d'origine

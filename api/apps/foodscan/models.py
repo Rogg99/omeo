@@ -26,6 +26,17 @@ class DishKnowledge(models.Model):
         COUNTRY = "country", "Pays"
         REGION = "region", "Région"
 
+    class Family(models.TextChoices):
+        """Familles du parcours par icônes de l'app d'annotation (F5, étape 3)."""
+
+        SAUCE = "sauce", "Sauces"
+        GRILL = "grill", "Grillades"
+        STARCH = "starch", "Féculents"
+        FRITTER = "fritter", "Beignets"
+        SOUP = "soup", "Soupes"
+        STREET = "street", "Plats de rue"
+        OTHER = "other", "Autres"
+
     class Origin(models.TextChoices):
         EDITORIAL = "editorial", "Rédigée par l'équipe"
         REVIEW = "review", "Issue des avis"
@@ -37,6 +48,7 @@ class DishKnowledge(models.Model):
     scope = models.CharField(max_length=10, choices=Scope.choices, default=Scope.COUNTRY)
     country = models.CharField(max_length=2, blank=True, help_text="ISO 3166-1 alpha-2, si scope = pays")
     region = models.CharField(max_length=32, help_text="Région culinaire (voir regions.py)")
+    family = models.CharField(max_length=10, choices=Family.choices, default=Family.OTHER)
     visual_description = models.TextField(help_text="Aspect : couleur, texture, composition")
     distinguishing_tips = models.TextField(blank=True, help_text="Comment ne pas le confondre")
     origin = models.CharField(max_length=10, choices=Origin.choices, default=Origin.EDITORIAL)
@@ -65,6 +77,21 @@ class ScanReview(models.Model):
         VALIDATED = "validated", "Validé"
         REJECTED = "rejected", "Rejeté"
 
+    class Source(models.TextChoices):
+        APP = "app", "App Omeo (auteur du repas)"
+        ANNOTATION = "annotation", "App d'annotation"
+
+    class Verdict(models.TextChoices):
+        CONFIRM = "confirm", "C'est bien ce plat"
+        WRONG_DISH = "wrong_dish", "Autre plat"
+        UNUSABLE = "unusable", "Photo inexploitable"
+        SKIP = "skip", "Je ne sais pas"
+
+    class UnusableReason(models.TextChoices):
+        BLURRY = "blurry", "Floue"
+        NO_FOOD = "no_food", "Pas de nourriture"
+        AMBIGUOUS = "ambiguous", "Plusieurs plats ambigus"
+
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     user = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, on_delete=models.SET_NULL, related_name="+")
     # Identifiant de l'analyse côté `meals` (pas de FK : foodscan ne dépend pas de meals).
@@ -72,8 +99,15 @@ class ScanReview(models.Model):
     country = models.CharField(max_length=2, blank=True)
     predicted_key = models.CharField(max_length=80, blank=True)
     predicted_label = models.CharField(max_length=80, blank=True)
-    correct_key = models.CharField(max_length=80)
-    correct_label = models.CharField(max_length=80)
+    # Vides quand l'avis ne désigne aucun plat (photo inexploitable, « je ne sais pas »).
+    correct_key = models.CharField(max_length=80, blank=True)
+    correct_label = models.CharField(max_length=80, blank=True)
+    source = models.CharField(max_length=10, choices=Source.choices, default=Source.APP)
+    # Vide pour les avis de l'app Omeo antérieurs à l'annotation (une correction vaut `wrong_dish`).
+    verdict = models.CharField(max_length=10, choices=Verdict.choices, blank=True)
+    unusable_reason = models.CharField(max_length=10, choices=UnusableReason.choices, blank=True)
+    # Temps passé sur la carte : détection des avis trop rapides (F10, F14).
+    duration_ms = models.PositiveIntegerField(null=True, blank=True)
     # Photo conservée seulement si l'utilisateur y a consenti (clé du bucket privé).
     photo_key = models.CharField(max_length=255, blank=True)
     status = models.CharField(max_length=10, choices=Status.choices, default=Status.PROPOSED)
@@ -100,7 +134,7 @@ class ScanReview(models.Model):
 
     @property
     def is_correction(self) -> bool:
-        return bool(self.predicted_key) and self.predicted_key != self.correct_key
+        return bool(self.predicted_key and self.correct_key) and self.predicted_key != self.correct_key
 
 
 class ConfusionRule(models.Model):

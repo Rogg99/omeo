@@ -101,6 +101,14 @@ def latest_consents(user: User) -> dict[str, Consent]:
     return {row.kind: row for row in rows}
 
 
+def consent_granted(*, user_id: Any, kind: str) -> bool:
+    """État courant d'un consentement (dernier enregistrement), faux s'il n'a jamais été donné."""
+    latest = (
+        Consent.objects.filter(user_id=user_id, kind=kind).order_by("-created_at").values_list("granted", flat=True)
+    )
+    return bool(latest.first())
+
+
 def pending_documents(user: User) -> list[LegalDocument]:
     """CGU et confidentialité publiées dans une version à réaccepter, plus récente que celle acceptée."""
     documents = latest_published_documents()

@@ -286,6 +286,12 @@ def store_result(*, analysis_id: Any, result: foodscan.ScanResult) -> Analysis:
         )
         analysis.counted_in_quota = False
     analysis.save()
+    if analysis.status == AnalysisStatus.SUCCEEDED and analysis.kind == AnalysisKind.PHOTO:
+        events.publish(
+            events.AnalysisCompleted(
+                user_id=analysis.user_id, analysis_id=analysis.pk, low_confidence=analysis.low_confidence
+            )
+        )
     return analysis
 
 

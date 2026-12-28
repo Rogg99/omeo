@@ -38,6 +38,8 @@ export const PERMISSIONS = [
   "support.templates_manage",
   "beta.view",
   "beta.manage",
+  "annotation.view",
+  "annotation.manage",
   "campaigns.view",
   "campaigns.edit",
   "campaigns.schedule",

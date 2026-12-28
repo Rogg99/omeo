@@ -265,24 +265,40 @@ def submit_review(
     predicted_key: str | None = None,
     correct_key: str | None = None,
     photo_key: str = "",
+    source: str = ScanReview.Source.APP,
+    verdict: str = "",
+    unusable_reason: str = "",
+    duration_ms: int | None = None,
+    rebuild: bool = True,
 ) -> ScanReview:
     """
-    Enregistre la correction d'un utilisateur, puis recalcule les règles du pays.
+    Enregistre l'avis d'un utilisateur, puis recalcule les règles du pays.
 
-    Appelé par `meals` quand l'utilisateur corrige le plat d'une analyse. Un
-    second avis sur la même analyse remplace le premier.
+    Appelé par `meals` quand l'utilisateur corrige le plat d'une analyse, et par
+    `annotation` pour chaque avis d'annotateur (`verdict`). Un second avis du
+    même utilisateur sur la même analyse remplace le premier. Un avis sans plat
+    (`unusable`, `skip`) n'a pas de plat correct et ne compte jamais pour une
+    règle. Avec `rebuild=False`, l'appelant recalcule les règles lui-même
+    (tâche asynchrone).
     """
     code = normalize_country(country) or ""
-    correct = clean_label(correct_label)
-    if not correct:
-        raise ValueError("Le plat corrigé est obligatoire.")
     predicted = clean_label(predicted_label)
+    names_dish = verdict not in (ScanReview.Verdict.UNUSABLE, ScanReview.Verdict.SKIP)
+    if verdict == ScanReview.Verdict.CONFIRM:
+        correct_label, correct_key = predicted, predicted_key
+    correct = clean_label(correct_label) if names_dish else ""
+    if names_dish and not correct:
+        raise ValueError("Le plat corrigé est obligatoire.")
     values = {
         "country": code,
         "predicted_label": predicted,
         "predicted_key": normalize_key(predicted_key or predicted),
         "correct_label": correct,
-        "correct_key": normalize_key(correct_key or correct),
+        "correct_key": normalize_key(correct_key or correct) if names_dish else "",
+        "source": source,
+        "verdict": verdict,
+        "unusable_reason": unusable_reason if verdict == ScanReview.Verdict.UNUSABLE else "",
+        "duration_ms": duration_ms,
         "photo_key": photo_key,
         "status": ScanReview.Status.PROPOSED,
         "decided_by": None,
@@ -293,7 +309,7 @@ def submit_review(
     else:
         review = ScanReview.objects.create(user=user, **values)
 
-    if code and review.is_correction:
+    if rebuild and code and review.is_correction:
         rebuild_confusion_rules(country=code)
         review.refresh_from_db()
     return review

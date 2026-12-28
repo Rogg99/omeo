@@ -259,6 +259,8 @@ class ConsentKind(models.TextChoices):
     PRIVACY = "privacy"
     HEALTH_DATA = "health_data"
     MARKETING = "marketing"
+    # Conservation des photos de repas pour vérification humaine et amélioration du scan (facultatif)
+    PHOTO_TRAINING = "photo_training"
 
 
 REQUIRED_CONSENTS: tuple[str, ...] = (ConsentKind.TERMS, ConsentKind.PRIVACY, ConsentKind.HEALTH_DATA)

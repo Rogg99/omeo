@@ -19,12 +19,12 @@ void main() {
       overrides: [annotRepositoryProvider.overrideWithValue(repo)],
     );
     addTearDown(container.dispose);
-    container.listen(reviewProvider, (_, _) {});
+    container.listen(reviewProvider(null), (_, _) {});
     await tester.pump();
-    return container.read(reviewProvider.notifier);
+    return container.read(reviewProvider(null).notifier);
   }
 
-  ReviewState state() => container.read(reviewProvider);
+  ReviewState state() => container.read(reviewProvider(null));
 
   setUp(() => repo = FakeAnnotRepository());
 

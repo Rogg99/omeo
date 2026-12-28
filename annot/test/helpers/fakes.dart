@@ -76,4 +76,102 @@ class FakeAnnotRepository implements AnnotRepository {
 
   @override
   Future<Annotator> acceptInvitation(String code) => throw UnimplementedError();
+
+  final dishRequests = <(String, String, String)>[];
+
+  @override
+  Future<AnnotationDishes> dishes({
+    required String period,
+    required String tz,
+  }) async {
+    dishRequests.add(('*', period, tz));
+    return AnnotationDishes(
+      period: period == 'week'
+          ? AnnotationDishesPeriodEnum.week
+          : AnnotationDishesPeriodEnum.day,
+      items: [
+        summary('ndole', 'Ndolé', state: AnnotationDishState.disputed),
+        summary('soya', 'Soya', reviews: 1, isNew: true),
+      ],
+      aiAccuracyPercent: 62,
+      aiAccuracyTrend: period == 'week' ? -8 : null,
+      confusions: [
+        if (period == 'week')
+          AnnotationDishesConfusionsInner(
+            predicted: AnnotationDishRef(
+              key: 'gombo',
+              label: 'Gombo',
+              thumbUrl: null,
+            ),
+            correct: AnnotationDishRef(
+              key: 'eru',
+              label: 'Eru',
+              thumbUrl: null,
+            ),
+            count: 12,
+          ),
+      ],
+    );
+  }
+
+  @override
+  Future<AnnotationDishDetail> dish(
+    String key, {
+    required String period,
+    required String tz,
+  }) async {
+    dishRequests.add((key, period, tz));
+    return AnnotationDishDetail(
+      key: key,
+      label: 'Ndolé',
+      thumbUrl: null,
+      reviewsCount: 5,
+      confirmedCount: 3,
+      correctedCount: 2,
+      agreementPercent: 60,
+      state: AnnotationDishState.inProgress,
+      isNew: false,
+      daily: const [],
+      photos: const [],
+      breakdown: AnnotationDishDetailBreakdown(
+        confirmed: 3,
+        unusable: 0,
+        skipped: 0,
+        corrections: [
+          AnnotationDishDetailBreakdownCorrectionsInner(
+            key: 'eru',
+            label: 'Eru',
+            count: 2,
+          ),
+        ],
+      ),
+      rules: [
+        AnnotationDishDetailRulesInner(
+          correctKey: 'eru',
+          correctLabel: 'Eru',
+          support: 4,
+          agreementPercent: 80,
+        ),
+      ],
+    );
+  }
 }
+
+AnnotationDishSummary summary(
+  String key,
+  String label, {
+  int reviews = 6,
+  bool isNew = false,
+  AnnotationDishState state = AnnotationDishState.inProgress,
+}) => AnnotationDishSummary(
+  key: key,
+  label: label,
+  thumbUrl: null,
+  reviewsCount: reviews,
+  confirmedCount: reviews ~/ 2,
+  correctedCount: reviews - reviews ~/ 2,
+  agreementPercent: 50,
+  state: state,
+  isNew: isNew,
+  daily: const [],
+);

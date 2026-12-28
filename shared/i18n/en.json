@@ -2092,12 +2092,8 @@
       "logout": "Switch account"
     },
     "home": {
-      "title": "Tasks",
       "country": "Country: {country}",
       "reward_rule": "$0.02 per correct answer, paid weekly",
-      "verify_title": "Check the recognized dish",
-      "verify_body": "One photo, one question, one answer",
-      "start": "Start",
       "empty": "No cards right now. Come back a little later.",
       "refresh": "Refresh"
     },
@@ -2154,12 +2150,48 @@
       "logout": "Sign out"
     },
     "nav": {
-      "tasks": "Tasks",
-      "me": "Me"
+      "me": "Me",
+      "today": "Today",
+      "week": "Week"
     },
     "error": {
       "not_annotator": "This account is not an annotator.",
       "card_gone": "This card has already been decided. Moving to the next one."
+    },
+    "dishes": {
+      "today_title": "Today's dishes",
+      "week_title": "This week's dishes",
+      "period_day": "Day",
+      "period_week": "Week",
+      "annotate": "Annotate",
+      "reviews": "{count, plural, one {# review} other {# reviews}}",
+      "agreement": "{percent}% agreement",
+      "state_consensus": "Consensus",
+      "state_in_progress": "In progress",
+      "state_disputed": "To settle",
+      "is_new": "New",
+      "filter_disputed": "To settle",
+      "filter_few": "Few reviews",
+      "filter_new": "New dishes",
+      "empty": "No reviews for this period yet.",
+      "empty_filter": "No dish for this filter.",
+      "accuracy": "The AI was right {percent}% of the time",
+      "trend": "{points} pts vs previous week",
+      "confusions": "Frequent mix-ups",
+      "confusion": "{from} taken for {to}, {count} times",
+      "reviews_per_day": "Reviews per day"
+    },
+    "dish": {
+      "photos": "Annotated photos",
+      "breakdown": "Reviews breakdown",
+      "confirmed": "Confirmed",
+      "corrected": "Corrected to {dish}",
+      "unusable": "Unusable",
+      "skipped": "Skipped",
+      "rules": "Active rules",
+      "rule": "Corrected to {dish} · {support} people, {percent}% agreement",
+      "no_rules": "No active rule for this dish.",
+      "annotate": "Annotate this dish"
     }
   }
 }

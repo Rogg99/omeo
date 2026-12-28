@@ -16,15 +16,18 @@ import 'package:omeo_ui/widgets/surfaces.dart';
 
 /// Série de cartes : une photo, une question, une réponse (proposition B).
 class ReviewScreen extends ConsumerWidget {
-  const ReviewScreen({super.key});
+  const ReviewScreen({super.key, this.dish});
+
+  /// Clé du plat quand la série est lancée depuis son détail (F3).
+  final String? dish;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final state = ref.watch(reviewProvider);
+    final state = ref.watch(reviewProvider(dish));
 
     // Toast « Avis envoyé · Annuler » tant que l'envoi peut être annulé.
-    ref.listen(reviewProvider.select((s) => s.undoable), (_, undoable) {
+    ref.listen(reviewProvider(dish).select((s) => s.undoable), (_, undoable) {
       if (!context.mounted) return;
       if (undoable) {
         showOmeoToast(
@@ -32,7 +35,7 @@ class ReviewScreen extends ConsumerWidget {
           l10n.annotCardSent,
           icon: OmeoIcons.check,
           actionLabel: l10n.annotCardUndo,
-          onAction: ref.read(reviewProvider.notifier).undo,
+          onAction: ref.read(reviewProvider(dish).notifier).undo,
         );
       } else {
         ScaffoldMessenger.of(context).hideCurrentSnackBar();
@@ -46,12 +49,13 @@ class ReviewScreen extends ConsumerWidget {
       body = _Message(
         text: failureMessage(l10n, failure),
         action: l10n.annotHomeRefresh,
-        onAction: ref.read(reviewProvider.notifier).load,
+        onAction: ref.read(reviewProvider(dish).notifier).load,
       );
     } else if (state.current case final card?) {
       body = _CardView(
         key: ValueKey(card.analysisId),
         card: card,
+        dish: dish,
         position: state.index + 1,
         total: state.cards.length,
         next: state.next,
@@ -63,7 +67,7 @@ class ReviewScreen extends ConsumerWidget {
         onAction: () => context.pop(),
       );
     } else {
-      body = _Done(sent: state.sent);
+      body = _Done(sent: state.sent, dish: dish);
     }
 
     return Scaffold(
@@ -92,6 +96,7 @@ enum _Choice { yes, no }
 class _CardView extends ConsumerStatefulWidget {
   const _CardView({
     required this.card,
+    required this.dish,
     required this.position,
     required this.total,
     this.next,
@@ -99,6 +104,7 @@ class _CardView extends ConsumerStatefulWidget {
   });
 
   final AnnotationCard card;
+  final String? dish;
   final int position;
   final int total;
   final AnnotationCard? next;
@@ -133,7 +139,7 @@ class _CardViewState extends ConsumerState<_CardView> {
   }) {
     unawaited(
       ref
-          .read(reviewProvider.notifier)
+          .read(reviewProvider(widget.dish).notifier)
           .submit(
             AnnotationReviewInput(
               verdict: verdict,
@@ -394,9 +400,10 @@ class _Option extends StatelessWidget {
 }
 
 class _Done extends ConsumerWidget {
-  const _Done({required this.sent});
+  const _Done({required this.sent, required this.dish});
 
   final int sent;
+  final String? dish;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -420,7 +427,7 @@ class _Done extends ConsumerWidget {
           const SizedBox(height: 28),
           OmeoButton(
             label: l10n.annotDoneAgain,
-            onPressed: ref.read(reviewProvider.notifier).load,
+            onPressed: ref.read(reviewProvider(dish).notifier).load,
           ),
           const SizedBox(height: 10),
           OmeoButton(

@@ -3049,12 +3049,8 @@
       "logout": "Changer de compte"
     },
     "home": {
-      "title": "Tâches",
       "country": "Pays : {country}",
       "reward_rule": "0,02 $ par réponse correcte, payés chaque semaine",
-      "verify_title": "Vérifier le plat reconnu",
-      "verify_body": "Une photo, une question, une réponse",
-      "start": "Commencer",
       "empty": "Aucune carte pour l'instant. Reviens un peu plus tard.",
       "refresh": "Actualiser"
     },
@@ -3111,12 +3107,48 @@
       "logout": "Se déconnecter"
     },
     "nav": {
-      "tasks": "Tâches",
-      "me": "Moi"
+      "me": "Moi",
+      "today": "Aujourd'hui",
+      "week": "Semaine"
     },
     "error": {
       "not_annotator": "Ce compte n'est pas annotateur.",
       "card_gone": "Cette carte a déjà été tranchée. Passons à la suivante."
+    },
+    "dishes": {
+      "today_title": "Plats du jour",
+      "week_title": "Plats de la semaine",
+      "period_day": "Jour",
+      "period_week": "Semaine",
+      "annotate": "Annoter",
+      "reviews": "{count, plural, one {# avis} other {# avis}}",
+      "agreement": "{percent} % d'accord",
+      "state_consensus": "Consensus",
+      "state_in_progress": "En cours",
+      "state_disputed": "À trancher",
+      "is_new": "Nouveau",
+      "filter_disputed": "À trancher",
+      "filter_few": "Peu d'avis",
+      "filter_new": "Nouveaux plats",
+      "empty": "Aucun avis sur cette période pour l'instant.",
+      "empty_filter": "Aucun plat pour ce filtre.",
+      "accuracy": "L'IA a vu juste {percent} % du temps",
+      "trend": "{points} pts vs semaine précédente",
+      "confusions": "Confusions fréquentes",
+      "confusion": "{from} pris pour {to}, {count} fois",
+      "reviews_per_day": "Avis par jour"
+    },
+    "dish": {
+      "photos": "Photos annotées",
+      "breakdown": "Répartition des avis",
+      "confirmed": "Confirmé",
+      "corrected": "Corrigé en {dish}",
+      "unusable": "Inexploitable",
+      "skipped": "Passé",
+      "rules": "Règles actives",
+      "rule": "Corrigé en {dish} · {support} personnes, {percent} % d'accord",
+      "no_rules": "Aucune règle active pour ce plat.",
+      "annotate": "Annoter ce plat"
     }
   }
 }

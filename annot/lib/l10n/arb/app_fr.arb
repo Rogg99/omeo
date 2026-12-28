@@ -293,8 +293,128 @@
   "@annotNavTasks": {},
   "annotNavMe": "Moi",
   "@annotNavMe": {},
+  "annotNavToday": "Aujourd'hui",
+  "@annotNavToday": {},
+  "annotNavWeek": "Semaine",
+  "@annotNavWeek": {},
   "annotErrorNotAnnotator": "Ce compte n'est pas annotateur.",
   "@annotErrorNotAnnotator": {},
   "annotErrorCardGone": "Cette carte a déjà été tranchée. Passons à la suivante.",
-  "@annotErrorCardGone": {}
+  "@annotErrorCardGone": {},
+  "annotDishesTodayTitle": "Plats du jour",
+  "@annotDishesTodayTitle": {},
+  "annotDishesWeekTitle": "Plats de la semaine",
+  "@annotDishesWeekTitle": {},
+  "annotDishesPeriodDay": "Jour",
+  "@annotDishesPeriodDay": {},
+  "annotDishesPeriodWeek": "Semaine",
+  "@annotDishesPeriodWeek": {},
+  "annotDishesAnnotate": "Annoter",
+  "@annotDishesAnnotate": {},
+  "annotDishesReviews": "{count, plural, one {{count} avis} other {{count} avis}}",
+  "@annotDishesReviews": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "annotDishesAgreement": "{percent} % d'accord",
+  "@annotDishesAgreement": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "annotDishesStateConsensus": "Consensus",
+  "@annotDishesStateConsensus": {},
+  "annotDishesStateInProgress": "En cours",
+  "@annotDishesStateInProgress": {},
+  "annotDishesStateDisputed": "À trancher",
+  "@annotDishesStateDisputed": {},
+  "annotDishesIsNew": "Nouveau",
+  "@annotDishesIsNew": {},
+  "annotDishesFilterDisputed": "À trancher",
+  "@annotDishesFilterDisputed": {},
+  "annotDishesFilterFew": "Peu d'avis",
+  "@annotDishesFilterFew": {},
+  "annotDishesFilterNew": "Nouveaux plats",
+  "@annotDishesFilterNew": {},
+  "annotDishesEmpty": "Aucun avis sur cette période pour l'instant.",
+  "@annotDishesEmpty": {},
+  "annotDishesEmptyFilter": "Aucun plat pour ce filtre.",
+  "@annotDishesEmptyFilter": {},
+  "annotDishesAccuracy": "L'IA a vu juste {percent} % du temps",
+  "@annotDishesAccuracy": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "annotDishesTrend": "{points} pts vs semaine précédente",
+  "@annotDishesTrend": {
+    "placeholders": {
+      "points": {
+        "type": "String"
+      }
+    }
+  },
+  "annotDishesConfusions": "Confusions fréquentes",
+  "@annotDishesConfusions": {},
+  "annotDishesConfusion": "{from} pris pour {to}, {count} fois",
+  "@annotDishesConfusion": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "annotDishesReviewsPerDay": "Avis par jour",
+  "@annotDishesReviewsPerDay": {},
+  "annotDishPhotos": "Photos annotées",
+  "@annotDishPhotos": {},
+  "annotDishBreakdown": "Répartition des avis",
+  "@annotDishBreakdown": {},
+  "annotDishConfirmed": "Confirmé",
+  "@annotDishConfirmed": {},
+  "annotDishCorrected": "Corrigé en {dish}",
+  "@annotDishCorrected": {
+    "placeholders": {
+      "dish": {
+        "type": "String"
+      }
+    }
+  },
+  "annotDishUnusable": "Inexploitable",
+  "@annotDishUnusable": {},
+  "annotDishSkipped": "Passé",
+  "@annotDishSkipped": {},
+  "annotDishRules": "Règles actives",
+  "@annotDishRules": {},
+  "annotDishRule": "Corrigé en {dish} · {support} personnes, {percent} % d'accord",
+  "@annotDishRule": {
+    "placeholders": {
+      "dish": {
+        "type": "String"
+      },
+      "support": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "annotDishNoRules": "Aucune règle active pour ce plat.",
+  "@annotDishNoRules": {},
+  "annotDishAnnotate": "Annoter ce plat",
+  "@annotDishAnnotate": {}
 }

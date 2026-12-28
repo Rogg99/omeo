@@ -14,6 +14,15 @@ abstract interface class AnnotRepository {
   Future<List<AnnotationCard>> queue({String? dish});
   Future<AnnotationCandidates> candidates(String predictedKey);
   Future<void> review(String analysisId, AnnotationReviewInput input);
+
+  /// Plats ayant reçu des avis sur la période (`day` ou `week`) ; [tz] est
+  /// le fuseau IANA du téléphone.
+  Future<AnnotationDishes> dishes({required String period, required String tz});
+  Future<AnnotationDishDetail> dish(
+    String key, {
+    required String period,
+    required String tz,
+  });
 }
 
 final class AnnotApiRepository implements AnnotRepository {
@@ -75,6 +84,22 @@ final class AnnotApiRepository implements AnnotRepository {
           annotationReviewInput: input,
         ),
       );
+
+  @override
+  Future<AnnotationDishes> dishes({
+    required String period,
+    required String tz,
+  }) =>
+      guardApi(() => _annotation.listAnnotationDishes(period: period, tz: tz));
+
+  @override
+  Future<AnnotationDishDetail> dish(
+    String key, {
+    required String period,
+    required String tz,
+  }) => guardApi(
+    () => _annotation.getAnnotationDish(key: key, period: period, tz: tz),
+  );
 }
 
 final annotRepositoryProvider = Provider<AnnotRepository>(

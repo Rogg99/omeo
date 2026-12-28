@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart';
 import 'package:omeo_annot/features/session/annot_repository.dart';
 import 'package:omeo_api/omeo_api.dart';
 import 'package:omeo_client/api_failure.dart';
@@ -65,7 +66,12 @@ final class ReviewState {
 
 typedef _Pending = ({String analysisId, AnnotationReviewInput input});
 
+/// Série de cartes, filtrée sur un plat quand [dish] est donné (F3).
 class ReviewController extends Notifier<ReviewState> {
+  ReviewController(this.dish);
+
+  final String? dish;
+
   AnnotRepository get _repo => ref.read(annotRepositoryProvider);
 
   _Pending? _pending;
@@ -87,7 +93,7 @@ class ReviewController extends Notifier<ReviewState> {
     await flush();
     state = ReviewState(sent: state.sent, unsent: _failed.length);
     try {
-      final cards = await _repo.queue();
+      final cards = await _repo.queue(dish: dish);
       state = state.copyWith(cards: cards, index: 0, loading: false);
     } on ApiFailure catch (failure) {
       state = state.copyWith(loading: false, failure: failure);
@@ -155,7 +161,6 @@ class ReviewController extends Notifier<ReviewState> {
   }
 }
 
-final NotifierProvider<ReviewController, ReviewState> reviewProvider =
-    NotifierProvider.autoDispose<ReviewController, ReviewState>(
-      ReviewController.new,
-    );
+final NotifierProviderFamily<ReviewController, ReviewState, String?>
+reviewProvider = NotifierProvider.autoDispose
+    .family<ReviewController, ReviewState, String?>(ReviewController.new);

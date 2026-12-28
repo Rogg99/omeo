@@ -1,9 +1,11 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:omeo_annot/features/dishes/dish_screen.dart';
+import 'package:omeo_annot/features/dishes/dishes_providers.dart';
+import 'package:omeo_annot/features/dishes/dishes_screen.dart';
 import 'package:omeo_annot/features/home/home_shell.dart';
 import 'package:omeo_annot/features/home/me_screen.dart';
-import 'package:omeo_annot/features/home/tasks_screen.dart';
 import 'package:omeo_annot/features/review/review_screen.dart';
 import 'package:omeo_annot/features/session/session.dart';
 import 'package:omeo_annot/features/session/session_screens.dart';
@@ -12,9 +14,20 @@ abstract final class Paths {
   static const splash = '/';
   static const login = '/login';
   static const invite = '/invite';
-  static const tasks = '/tasks';
+  static const today = '/today';
+  static const week = '/week';
   static const me = '/me';
   static const review = '/review';
+
+  /// Série filtrée sur un plat (bouton « Annoter ce plat », F3).
+  static String reviewOf(String dish) =>
+      Uri(path: review, queryParameters: {'dish': dish}).toString();
+
+  /// Détail d'un plat (F3) sur la période de l'onglet d'origine.
+  static String dish(String key, DishPeriod period) => Uri(
+    path: '/dishes/${Uri.encodeComponent(key)}',
+    queryParameters: {'period': period.value},
+  ).toString();
 }
 
 final routerProvider = Provider<GoRouter>((ref) {
@@ -41,18 +54,36 @@ final routerProvider = Provider<GoRouter>((ref) {
       if (target != null) return here == target ? null : target;
       // Annotateur prêt : l'accueil et la connexion mènent aux tâches.
       const entry = {Paths.splash, Paths.login, Paths.invite};
-      return entry.contains(here) ? Paths.tasks : null;
+      return entry.contains(here) ? Paths.today : null;
     },
     routes: [
       GoRoute(path: Paths.splash, builder: (_, _) => const SplashScreen()),
       GoRoute(path: Paths.login, builder: (_, _) => const LoginScreen()),
       GoRoute(path: Paths.invite, builder: (_, _) => const InviteScreen()),
-      GoRoute(path: Paths.review, builder: (_, _) => const ReviewScreen()),
+      GoRoute(
+        path: Paths.review,
+        builder: (_, state) =>
+            ReviewScreen(dish: state.uri.queryParameters['dish']),
+      ),
+      GoRoute(
+        path: '/dishes/:key',
+        builder: (_, state) => DishScreen(
+          dishKey: state.pathParameters['key']!,
+          period: DishPeriod.parse(state.uri.queryParameters['period']),
+        ),
+      ),
       ShellRoute(
         builder: (_, state, child) =>
             HomeShell(location: state.matchedLocation, child: child),
         routes: [
-          GoRoute(path: Paths.tasks, builder: (_, _) => const TasksScreen()),
+          GoRoute(
+            path: Paths.today,
+            builder: (_, _) => const DishesScreen(period: DishPeriod.day),
+          ),
+          GoRoute(
+            path: Paths.week,
+            builder: (_, _) => const DishesScreen(period: DishPeriod.week),
+          ),
           GoRoute(path: Paths.me, builder: (_, _) => const MeScreen()),
         ],
       ),

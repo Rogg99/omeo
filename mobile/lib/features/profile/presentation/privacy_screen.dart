@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:omeo/core/l10n/error_messages.dart';
 import 'package:omeo/core/l10n/gen/app_localizations.dart';
 import 'package:omeo/core/platform/external_links.dart';
+import 'package:omeo/features/meals/application/meal_controller.dart';
 import 'package:omeo/features/profile/application/profile_controllers.dart';
 import 'package:omeo/features/profile/presentation/goal_labels.dart';
 import 'package:omeo/features/profile/presentation/profile_widgets.dart';
@@ -60,11 +61,13 @@ class _Consents extends ConsumerWidget {
       for (final kind in [ConsentKind.terms, ConsentKind.privacy]) ?of(kind),
     ].where((c) => c.granted);
     final marketing = of(ConsentKind.marketing);
+    final photoTraining = of(ConsentKind.photoTraining);
+    final contributions = ref.watch(contributionsProvider).value ?? 0;
 
-    Future<void> setMarketing({required bool granted}) async {
+    Future<void> setConsent(ConsentKind kind, {required bool granted}) async {
       final ok = await ref
           .read(consentWriterProvider.notifier)
-          .set(ConsentKind.marketing, granted: granted);
+          .set(kind, granted: granted);
       if (!context.mounted) return;
       showOmeoToast(
         context,
@@ -126,11 +129,37 @@ class _Consents extends ConsumerWidget {
                 semanticLabel: l.appProfileConsentMarketing,
                 onChanged: writing || marketing?.withdrawable == false
                     ? null
-                    : (value) => unawaited(setMarketing(granted: value)),
+                    : (value) => unawaited(
+                        setConsent(ConsentKind.marketing, granted: value),
+                      ),
+              ),
+            ),
+            OmeoListTile(
+              icon: OmeoIcons.sparkles,
+              iconTone: OmeoTone.neutral,
+              title: l.appProfileConsentPhotoTraining,
+              subtitle: l.appProfileConsentPhotoTrainingSub,
+              showChevron: false,
+              trailing: OmeoSwitch(
+                value: photoTraining?.granted ?? false,
+                semanticLabel: l.appProfileConsentPhotoTraining,
+                onChanged: writing || photoTraining?.withdrawable == false
+                    ? null
+                    : (value) => unawaited(
+                        setConsent(ConsentKind.photoTraining, granted: value),
+                      ),
               ),
             ),
           ],
         ),
+        if (contributions > 0)
+          Padding(
+            padding: const EdgeInsets.only(top: OmeoTokens.space2),
+            child: Text(
+              l.appMealDetailContributions(contributions),
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+          ),
       ],
     );
   }

@@ -72,6 +72,15 @@ abstract interface class MealsRepository {
   /// Supprime la photo seulement ; le repas reste au journal.
   Future<void> deleteMealPhoto(String id);
 
+  /// « Appliquer » : refait le repas sur le plat vérifié par les annotateurs.
+  Future<MealWriteResult> applyMealVerification(String id);
+
+  /// « Garder ma version » : retire l'offre, le repas ne change pas.
+  Future<Meal> keepMealVerification(String id);
+
+  /// Nombre de corrections de l'usager confirmées par les annotateurs.
+  Future<int> getContributions();
+
   /// Type de repas proposé selon l'heure locale (X-Timezone).
   Future<MealType> suggestMealType();
 
@@ -260,6 +269,18 @@ final class MealsApiRepository implements MealsRepository {
   @override
   Future<void> deleteMealPhoto(String id) =>
       guardApi(() => _meals.deleteMealPhoto(id: id));
+
+  @override
+  Future<MealWriteResult> applyMealVerification(String id) =>
+      guardApi(() => _meals.applyMealVerification(id: id));
+
+  @override
+  Future<Meal> keepMealVerification(String id) =>
+      guardApi(() => _meals.keepMealVerification(id: id));
+
+  @override
+  Future<int> getContributions() async =>
+      (await guardApi(_meals.getMyContributions)).confirmedCorrections;
 
   @override
   Future<MealType> suggestMealType() async =>

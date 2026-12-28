@@ -82,7 +82,17 @@ class MealActions {
   );
 
   Future<void> deletePhoto(String id) => _repo.deleteMealPhoto(id);
+
+  Future<MealWriteResult> applyVerification(String id) =>
+      _repo.applyMealVerification(id);
+
+  Future<Meal> keepVerification(String id) => _repo.keepMealVerification(id);
 }
+
+/// « N de tes corrections améliorent Omeo » (F13).
+final FutureProvider<int> contributionsProvider = FutureProvider(
+  (ref) => ref.watch(mealsRepositoryProvider).getContributions(),
+);
 
 final Provider<MealActions> mealActionsProvider = Provider(
   (ref) => MealActions(ref.watch(mealsRepositoryProvider)),

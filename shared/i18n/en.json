@@ -335,7 +335,15 @@
         "ingredient": "{grams, number} g · {kcal, number} kcal",
         "delete_photo": "Delete the photo only",
         "photo_deleted": "Photo deleted",
-        "error_title": "This meal couldn't be loaded"
+        "error_title": "This meal couldn't be loaded",
+        "verify_pending": "Being checked",
+        "verify_done": "Checked by the community",
+        "verify_other": "Our annotators think it was more likely {dish}.",
+        "verify_apply": "Apply",
+        "verify_keep": "Keep my version",
+        "verify_applied": "Meal updated",
+        "verify_kept": "Your version is kept",
+        "contributions": "{count, plural, =1{1 of your corrections improves Omeo} other{{count} of your corrections improve Omeo}}"
       },
       "move": {
         "title": "Move the meal",
@@ -765,7 +773,9 @@
       "unlink_body": "You won't be able to sign in with {provider} anymore. You can link it again at any time.",
       "social_already_linked": "This account is already linked.",
       "social_in_use": "This {provider} account is already used by another Omeo account.",
-      "last_login_method": "This is your only sign-in method: set a password first."
+      "last_login_method": "This is your only sign-in method: set a password first.",
+      "consent_photo_training": "Improve recognition",
+      "consent_photo_training_sub": "Annotators check your meal photos, without your name. Withdrawing deletes their copies."
     },
     "journal": {
       "load_error": "Couldn't load this day.",

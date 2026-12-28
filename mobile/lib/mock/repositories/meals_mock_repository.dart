@@ -261,6 +261,20 @@ final class MealsMockRepository implements MealsRepository {
   });
 
   @override
+  Future<MealWriteResult> applyMealVerification(String id) => _backend.call(
+    () => throw const ProblemFailure(status: 409, code: 'conflict'),
+  );
+
+  @override
+  Future<Meal> keepMealVerification(String id) => _backend.call(() {
+    final json = _meal(id).toJson()..remove('verification');
+    return _s.meals[id] = Meal.fromJson(json);
+  });
+
+  @override
+  Future<int> getContributions() => _backend.call(() => 2);
+
+  @override
   Future<MealType> suggestMealType() => _backend.call(() {
     final hour = DateTime.now().hour;
     return switch (hour) {

@@ -1014,6 +1014,34 @@
   "@appMealDetailPhotoDeleted": {},
   "appMealDetailErrorTitle": "Ce repas n'a pas pu être chargé",
   "@appMealDetailErrorTitle": {},
+  "appMealDetailVerifyPending": "En cours de vérification",
+  "@appMealDetailVerifyPending": {},
+  "appMealDetailVerifyDone": "Vérifié par la communauté",
+  "@appMealDetailVerifyDone": {},
+  "appMealDetailVerifyOther": "Nos annotateurs pensent que c’était plutôt {dish}.",
+  "@appMealDetailVerifyOther": {
+    "placeholders": {
+      "dish": {
+        "type": "String"
+      }
+    }
+  },
+  "appMealDetailVerifyApply": "Appliquer",
+  "@appMealDetailVerifyApply": {},
+  "appMealDetailVerifyKeep": "Garder ma version",
+  "@appMealDetailVerifyKeep": {},
+  "appMealDetailVerifyApplied": "Repas mis à jour",
+  "@appMealDetailVerifyApplied": {},
+  "appMealDetailVerifyKept": "Ta version est gardée",
+  "@appMealDetailVerifyKept": {},
+  "appMealDetailContributions": "{count, plural, =1{1 de tes corrections améliore Omeo} other{{count} de tes corrections améliorent Omeo}}",
+  "@appMealDetailContributions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "appMealMoveTitle": "Déplacer le repas",
   "@appMealMoveTitle": {},
   "appMealMoveDuplicateTitle": "Dupliquer le repas",
@@ -2520,6 +2548,10 @@
   },
   "appProfileLastLoginMethod": "C'est ton seul moyen de connexion : définis d'abord un mot de passe.",
   "@appProfileLastLoginMethod": {},
+  "appProfileConsentPhotoTraining": "Améliorer la reconnaissance",
+  "@appProfileConsentPhotoTraining": {},
+  "appProfileConsentPhotoTrainingSub": "Des annotateurs vérifient tes photos de repas, sans ton nom. Le retirer supprime leurs copies.",
+  "@appProfileConsentPhotoTrainingSub": {},
   "appJournalLoadError": "Impossible de charger ce jour.",
   "@appJournalLoadError": {},
   "appJournalCalendar": "Calendrier",

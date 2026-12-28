@@ -10,7 +10,8 @@ import 'package:omeo/core/l10n/formatters.dart';
 import 'package:omeo/core/l10n/gen/app_localizations.dart';
 import 'package:omeo/features/meals/application/meal_controller.dart';
 import 'package:omeo/features/meals/presentation/meal_type_chips.dart';
-import 'package:omeo_api/omeo_api.dart' show Meal, MealType;
+import 'package:omeo_api/omeo_api.dart'
+    show AnalysisReviewStatus, Meal, MealType, MealVerification;
 import 'package:omeo_client/api_failure.dart';
 import 'package:omeo_ui/theme/omeo_theme.dart';
 import 'package:omeo_ui/theme/tokens.g.dart';
@@ -93,6 +94,33 @@ class _MealContent extends ConsumerWidget {
   void _report(BuildContext context, WidgetRef ref, ApiFailure e) {
     ref.read(globalErrorBusProvider).report(e);
     _snack(context, failureMessage(AppLocalizations.of(context), e));
+  }
+
+  /// « Appliquer » ou « Garder ma version » (F13) : rien ne change sans
+  /// ce geste.
+  Future<void> _resolve(
+    BuildContext context,
+    WidgetRef ref, {
+    required bool apply,
+  }) async {
+    final l = AppLocalizations.of(context);
+    final actions = ref.read(mealActionsProvider);
+    try {
+      if (apply) {
+        await actions.applyVerification(meal.id);
+      } else {
+        await actions.keepVerification(meal.id);
+      }
+      ref.invalidate(mealProvider(meal.id));
+      if (context.mounted) {
+        _snack(
+          context,
+          apply ? l.appMealDetailVerifyApplied : l.appMealDetailVerifyKept,
+        );
+      }
+    } on ApiFailure catch (e) {
+      if (context.mounted) _report(context, ref, e);
+    }
   }
 
   Future<void> _move(
@@ -261,6 +289,12 @@ class _MealContent extends ConsumerWidget {
                 l.appMealDetailSource(meal.source_),
                 style: text.bodySmall?.copyWith(color: t.text2),
               ),
+              if (meal.verification case final verification?)
+                VerificationPanel(
+                  verification: verification,
+                  onApply: () => unawaited(_resolve(context, ref, apply: true)),
+                  onKeep: () => unawaited(_resolve(context, ref, apply: false)),
+                ),
               const SizedBox(height: OmeoTokens.space4),
               OmeoCard(
                 variant: OmeoCardVariant.black,
@@ -341,6 +375,79 @@ class _MealContent extends ConsumerWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+/// Vérification du repas par les annotateurs : badge discret, et offre
+/// d'appliquer le plat vérifié tant qu'elle est disponible.
+class VerificationPanel extends StatelessWidget {
+  const VerificationPanel({
+    required this.verification,
+    required this.onApply,
+    required this.onKeep,
+    super.key,
+  });
+
+  final MealVerification verification;
+  final VoidCallback onApply;
+  final VoidCallback onKeep;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final text = Theme.of(context).textTheme;
+    final dish = verification.dish;
+    final tag = switch (verification.status) {
+      AnalysisReviewStatus.pending => OmeoTag(
+        l.appMealDetailVerifyPending,
+        tone: OmeoTone.neutral,
+      ),
+      AnalysisReviewStatus.verified => OmeoTag(
+        l.appMealDetailVerifyDone,
+        icon: OmeoIcons.check,
+      ),
+      AnalysisReviewStatus.unusable => null,
+    };
+    if (tag == null) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(top: OmeoTokens.space2),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Align(alignment: AlignmentDirectional.centerStart, child: tag),
+          if (verification.applyAvailable && dish != null) ...[
+            const SizedBox(height: OmeoTokens.space3),
+            OmeoCard(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(
+                    l.appMealDetailVerifyOther(dish.label),
+                    style: text.bodyMedium,
+                  ),
+                  const SizedBox(height: OmeoTokens.space3),
+                  Wrap(
+                    spacing: OmeoTokens.space2,
+                    runSpacing: OmeoTokens.space2,
+                    alignment: WrapAlignment.end,
+                    children: [
+                      TextButton(
+                        onPressed: onKeep,
+                        child: Text(l.appMealDetailVerifyKeep),
+                      ),
+                      FilledButton(
+                        onPressed: onApply,
+                        child: Text(l.appMealDetailVerifyApply),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ],
+      ),
     );
   }
 }

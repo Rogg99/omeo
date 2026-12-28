@@ -365,7 +365,7 @@ Tout le circuit tourne sans intervention humaine, en dehors des avis eux-mêmes 
 | `ANNOTATION_RELIABILITY_SUSPEND` | 0,6 | sous ce seuil, suspension |
 | `ANNOTATION_RELIABILITY_WINDOW` | 200 | avis jugés pris en compte |
 | `ANNOTATION_CALIBRATION_MIN` | 30 | avis jugés avant un score définitif |
-| `ANNOTATION_PAYROLL_RATE_USD` | 2,00 pour 50 | barème, appliqué (0,02 USD par retour correct) |
+| `ANNOTATION_PAYROLL_RATE_USD` | 0,02 | montant par retour correct |
 | `ANNOTATION_PAYROLL_MIN_PAYOUT_USD` | 1,00 | en dessous, le montant est cumulé sur le relevé suivant |
 | `ANNOTATION_PAYROLL_WEEKLY_CAP_USD` | 40 | plafond hebdomadaire avant examen manuel |
 | `ANNOTATION_CONTROL_RATIO` | 0,1 | part de photos de contrôle dans la file |

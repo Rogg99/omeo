@@ -468,6 +468,14 @@ Tout le circuit tourne sans intervention humaine, en dehors des avis eux-mêmes 
 4. **Lot 4 — enrichissement** : F6 ingrédients, F7 photos de terrain, F11 motivation, F12 hors ligne.
 5. **Lot 5 — retour vers l'usager** : F13 dans l'app Omeo (verdict, notification, Appliquer).
 
+**État du lot 1 (API, 2026-12-28)** : app Django `annotation`, contrat 1.9.0.
+- Invitation : code à usage unique de 10 caractères, rattaché à un pays, valable 14 jours, créé par `moderation` (`/admin/annotation/invitations`) ; seule son empreinte est stockée.
+- Entrée dans la file : analyse photo peu sûre, ou avis 👎 de l'usager, **si l'usager a donné le consentement `photo_training`** (nouveau, facultatif). Le retirer sort ses analyses de la file et supprime les copies de photos.
+- Photo : copie ré-encodée sans métadonnées (1 280 px + vignette 320 px), clé sans lien avec l'usager, URL signées.
+- F5 étapes 1 à 3 : alternatives de l'IA, puis fiches `DishKnowledge` du pays et de la région (nouveau champ `family` pour le parcours par icônes). Aucune clé hors de ces listes n'est acceptée.
+- Verdict provisoire (sans fiabilité, en attendant le lot 3) : 3 réponses identiques tranchent l'analyse (`verified` ou `unusable`) ; 6 avis sans accord la passent `disputed` (arbitrage F8).
+- Reste à faire pour clore le lot 1 : l'écran de consentement `photo_training` dans l'app Omeo, et le client d'annotation (question ouverte n°1).
+
 F14 (score et avertissements dans l'app) et F16 (panneau admin) arrivent avec le lot 3. F15 (paie) doit être prêt **avant le premier lundi de campagne rémunérée**.
 
 ## Questions ouvertes

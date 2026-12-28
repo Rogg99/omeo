@@ -208,11 +208,11 @@ Chaque avertissement est **expliqué** (le chiffre et la raison) et propose une 
 
 ### F15 — Rémunération hebdomadaire
 
-**Règle** : **2 USD pour 50 retours corrects, au prorata**, soit **0,04 USD par retour correct**, payés chaque semaine.
+**Règle** : **0,02 USD par retour correct**, payés chaque semaine.
 
 - **Retour correct** : avis jugé correct (F10), donné pendant que l'annotateur est 🟢 ou 🟡. Ne comptent pas : « je ne sais pas », avis trop rapides, avis donnés en 🟠 ou 🔴, avis sur des photos de contrôle de remise à niveau.
 - **Semaine** : du lundi 00:00 au dimanche 23:59, heure du pays de l'annotateur.
-- **Prorata** : montant = retours corrects × 2 / 50. Exemple : 137 retours corrects = 5,48 USD. Rien n'est reporté d'une semaine à l'autre. Calcul en centimes entiers (pas de flottants) ; le montant est arrondi au centime inférieur.
+- **Prorata** : montant = retours corrects × 0,02 USD. Exemple : 137 retours corrects = 2,74 USD. Rien n'est reporté d'une semaine à l'autre. Calcul en centimes entiers (pas de flottants) ; le montant est arrondi au centime inférieur.
 - **Minimum de paiement** (`ANNOTATION_PAYROLL_MIN_PAYOUT_USD`, 1 USD par défaut) : en dessous, pour éviter que les frais de transfert dépassent le gain, le montant est **cumulé** sur le relevé suivant, jamais perdu.
 - **Avis en attente** : un avis pas encore jugé (pas de verdict final) compte dans la semaine où il est **jugé**, pas celle où il est donné. L'app distingue *corrects*, *en attente* et *non comptés*.
 - **Clôture** : chaque lundi, tâche `annotation.close_payroll_week` (idempotente) qui fige le relevé (`PayrollStatement`).
@@ -220,7 +220,7 @@ Chaque avertissement est **expliqué** (le chiffre et la raison) et propose une 
 - **Fraude** : un avis reconnu frauduleux après coup est retiré du relevé suivant (régularisation visible, jamais silencieuse).
 - **Plafond** de sécurité par annotateur et par semaine (`ANNOTATION_PAYROLL_WEEKLY_CAP_USD`), au-delà examen manuel.
 
-**Dans l'app (onglet Moi)** : gain de la semaine en cours (« 34 retours corrects = 1,36 USD »), avis en attente, montant cumulé sous le minimum, historique des relevés et statut de paiement (préparé, approuvé, payé).
+**Dans l'app (onglet Moi)** : gain de la semaine en cours (« 34 retours corrects = 0,68 USD »), avis en attente, montant cumulé sous le minimum, historique des relevés et statut de paiement (préparé, approuvé, payé).
 
 ### F16 — Panneau admin : annotateurs
 
@@ -338,7 +338,7 @@ Tout le circuit tourne sans intervention humaine, en dehors des avis eux-mêmes 
 | `annotation.expire_items` | chaque jour, 01:30 | Ferme les analyses sans verdict après 14 jours (statut `expired`) ; plus de proposition F13 après 7 jours |
 | `annotation.detect_anomalies` | toutes les heures | Réponses trop rapides, toujours identiques, rafales : suspension automatique et alerte |
 | `annotation.propose_dishes` | chaque jour, 03:00 | Regroupe les « plat absent » proches (trigram) ; au-delà de 5 propositions distinctes, crée une `DishProposal` à relire |
-| `annotation.close_payroll_week` | chaque heure le lundi (par fuseau) | Clôt la semaine des annotateurs dont le lundi 00:00 local est passé : compte les retours corrects payables, calcule le montant au prorata (0,04 USD par retour correct), le cumul sous le minimum et les régularisations ; crée le `PayrollStatement` en `draft` ; gèle les comptes suspendus ; prévient `finance` |
+| `annotation.close_payroll_week` | chaque heure le lundi (par fuseau) | Clôt la semaine des annotateurs dont le lundi 00:00 local est passé : compte les retours corrects payables, calcule le montant (0,02 USD par retour correct), le cumul sous le minimum et les régularisations ; crée le `PayrollStatement` en `draft` ; gèle les comptes suspendus ; prévient `finance` |
 | `annotation.send_warnings` | toutes les heures | Compare palier et signaux aux seuils, crée les `AnnotatorWarning` (au plus un par jour, sauf suspension), notifie l'annotateur (F14) et l'admin (F16) |
 | `annotation.snapshot_reliability` | chaque jour, 00:30 | Fige score et palier du jour pour les courbes |
 | `annotation.daily_report` | chaque jour, 22:00 | Bilan au bot Telegram : avis du jour, file restante, règles activées ou rejetées, annotateurs suspendus |
@@ -365,7 +365,7 @@ Tout le circuit tourne sans intervention humaine, en dehors des avis eux-mêmes 
 | `ANNOTATION_RELIABILITY_SUSPEND` | 0,6 | sous ce seuil, suspension |
 | `ANNOTATION_RELIABILITY_WINDOW` | 200 | avis jugés pris en compte |
 | `ANNOTATION_CALIBRATION_MIN` | 30 | avis jugés avant un score définitif |
-| `ANNOTATION_PAYROLL_RATE_USD` | 2,00 pour 50 | barème, appliqué au prorata (0,04 USD par retour correct) |
+| `ANNOTATION_PAYROLL_RATE_USD` | 2,00 pour 50 | barème, appliqué (0,02 USD par retour correct) |
 | `ANNOTATION_PAYROLL_MIN_PAYOUT_USD` | 1,00 | en dessous, le montant est cumulé sur le relevé suivant |
 | `ANNOTATION_PAYROLL_WEEKLY_CAP_USD` | 40 | plafond hebdomadaire avant examen manuel |
 | `ANNOTATION_CONTROL_RATIO` | 0,1 | part de photos de contrôle dans la file |

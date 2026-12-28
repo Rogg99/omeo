@@ -216,7 +216,12 @@ Chaque avertissement est **expliqué** (le chiffre et la raison) et propose une 
 - **Minimum de paiement** (`ANNOTATION_PAYROLL_MIN_PAYOUT_USD`, 1 USD par défaut) : en dessous, pour éviter que les frais de transfert dépassent le gain, le montant est **cumulé** sur le relevé suivant, jamais perdu.
 - **Avis en attente** : un avis pas encore jugé (pas de verdict final) compte dans la semaine où il est **jugé**, pas celle où il est donné. L'app distingue *corrects*, *en attente* et *non comptés*.
 - **Clôture** : chaque lundi, tâche `annotation.close_payroll_week` (idempotente) qui fige le relevé (`PayrollStatement`).
-- **Validation quatre yeux** (D27) : le relevé est préparé automatiquement, approuvé par une personne du rôle `finance`, puis payé (mobile money ou autre moyen choisi par l'annotateur). Un relevé d'un compte suspendu est **gelé** jusqu'à examen.
+- **Paiement manuel.** Omeo ne fait **aucun virement automatique** et n'est relié à aucun service de paiement. Seul le relevé est calculé par la tâche. Ensuite :
+  1. une personne du rôle `finance` relit et **approuve** le relevé (quatre yeux, D27 : jamais la personne qui le marquera payé, si possible) ;
+  2. elle effectue elle-même le transfert, hors Omeo (mobile money ou autre moyen choisi par l'annotateur) ;
+  3. elle marque le relevé **payé** dans l'admin, avec la date, le moyen, la référence de la transaction et, si besoin, une capture du reçu.
+
+  Un relevé approuvé mais non payé 3 jours après est rappelé à `finance`. Un relevé d'un compte suspendu est **gelé** jusqu'à examen.
 - **Fraude** : un avis reconnu frauduleux après coup est retiré du relevé suivant (régularisation visible, jamais silencieuse).
 - **Plafond** de sécurité par annotateur et par semaine (`ANNOTATION_PAYROLL_WEEKLY_CAP_USD`), au-delà examen manuel.
 
@@ -246,9 +251,10 @@ Nouvelle section **Annotation** dans l'admin Next (rôles `moderation` et `finan
 | Chute brutale du score (−15 points en une semaine) | `moderation` |
 | Accord global d'un pays sous 80 % sur les contrôles | `moderation` + référent pays |
 | Relevés de la semaine prêts à approuver, total en USD | `finance` |
+| Relevés approuvés non payés depuis 3 jours | `finance` |
 | Relevé au-dessus du plafond, ou relevé gelé | `finance` + `moderation` |
 
-**Paie** : liste des relevés de la semaine, détail par annotateur, approbation (quatre yeux), export, marquage « payé » avec la référence du paiement.
+**Paie (manuelle)** : liste des relevés de la semaine avec le numéro de paiement de chaque annotateur (mobile money), détail par annotateur, approbation (quatre yeux), export CSV pour faire les transferts à la main, puis marquage « payé » avec la date, le moyen, la référence de la transaction et le reçu facultatif. Filtres *à approuver*, *à payer*, *payés*, *gelés*.
 
 ### F11 — Motivation (onglet Moi)
 - série de jours, objectif quotidien (ex. 30 avis), badges par plat maîtrisé ;

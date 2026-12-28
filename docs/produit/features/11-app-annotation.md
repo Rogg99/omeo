@@ -204,6 +204,78 @@ Côté serveur, `PUT …/review` appelle `foodscan.services.submit_review` : le 
 - `ControlSample` : analyse de référence avec sa réponse attendue.
 - `DishProposal` : libellé nettoyé, photo, auteur, statut de relecture.
 
+## Automatisation par workers
+
+Tout le circuit tourne sans intervention humaine, en dehors des avis eux-mêmes et de l'arbitrage. Chaque étape est une **tâche Celery**, déclenchée par un événement (après `transaction.on_commit`, jamais avant l'écriture en base) ou par Celery Beat. Les humains n'interviennent que là où leur jugement est la donnée.
+
+### Chaîne de tâches
+
+```
+ app Omeo                    workers                                               effets
+ ────────                    ───────                                               ──────
+ scan ──────► [ai]       meals.run_analysis (existe)
+ refus / faible confiance
+      ──────► [annot]    annotation.enqueue_analysis ─────────────────────────► carte dans la file
+ avis annotateur
+      ──────► [annot]    annotation.process_review ──┬─► score_annotator
+                                                     ├─► decide_analysis ──────► verdict de l'analyse
+                                                     │        └─► [notif] notify_user_verdict ─► notification F13
+                                                     └─► foodscan.rebuild_rules(pays) ─► ConfusionRule (inactive, « candidate »)
+ Beat                    foodscan.benchmark_candidates ─► activation si gain, sinon rejet
+ Beat                    annotation.* (maintenance, voir plus bas)
+```
+
+### Tâches déclenchées par événement
+
+| Tâche | File | Déclencheur | Rôle |
+|---|---|---|---|
+| `meals.run_analysis` | `ai` | scan de l'usager | Existe déjà : appelle `foodscan.scan_photo`, enregistre `Analysis` |
+| `annotation.enqueue_analysis` | `annot` | fin de `run_analysis` avec `low_confidence`, ou feedback négatif de l'usager | Vérifie le consentement photo et le pays, crée l'`AnnotationItem` avec sa priorité (F9). Sans consentement : seule la correction de l'usager est transmise à `submit_review` |
+| `annotation.prepare_media` | `media` | création de l'`AnnotationItem` | Produit une copie anonymisée de la photo (EXIF retiré, 1 280 px + vignette 320 px), URL signée à durée courte |
+| `annotation.process_review` | `annot` | `PUT /annotation/analyses/{id}/review` | Enregistre l'avis via `submit_review`, puis enchaîne les trois tâches suivantes |
+| `annotation.score_annotator` | `annot` | avis sur une photo de contrôle, ou verdict final connu | Met à jour la fiabilité ; sous le seuil, passe l'annotateur « en remise à niveau » et retire ses avis du calcul |
+| `annotation.decide_analysis` | `annot` | chaque avis | Si 3 annotateurs fiables sont d'accord : verdict `verified` ; si désaccord fort après N avis : envoi en arbitrage (F8) ; si 3 « inexploitable » : `unusable` |
+| `foodscan.rebuild_rules` | `annot` | verdict ou décision de validateur | `rebuild_confusion_rules(country=…)` (idempotent). Une règle issue du consensus naît **candidate** (inactive) ; une règle de validateur est active tout de suite |
+| `notifications.notify_user_verdict` | `notif` | verdict final | Applique la grille de F13 (regroupement par jour, préférences, limite de 7 jours) |
+| `meals.apply_verification` | `default` | l'usager touche **Appliquer** | Change le plat, rapproche les `items` de `Food`, recalcule le repas puis les bilans du jour et de la semaine |
+| `annotation.notify_arbitration` | `notif` | analyse envoyée en arbitrage | Prévient les validateurs du pays (admin et bot Telegram) |
+
+### Tâches planifiées (Celery Beat)
+
+| Tâche | Fréquence | Rôle |
+|---|---|---|
+| `foodscan.benchmark_candidates` | chaque nuit, 02:30 | Passe le jeu de test du pays avec et sans les règles candidates (`foodscan_benchmark --compare`). Gain top-1 ≥ 0 et pas de régression sur les autres plats : la règle devient active. Sinon : rejetée, et signalée aux validateurs |
+| `annotation.refresh_dish_stats` | toutes les 10 min | Agrège les compteurs du jour et de la semaine par plat et par pays (vues F1, F2, F3), dans une table dédiée pour que les écrans ne calculent rien |
+| `annotation.reprioritize_queue` | toutes les 15 min | Recalcule les priorités : plats proches du consensus, désaccords, ancienneté |
+| `annotation.inject_controls` | toutes les heures | Maintient environ 1 photo de contrôle sur 10 dans chaque file de pays |
+| `annotation.expire_items` | chaque jour, 01:30 | Ferme les analyses sans verdict après 14 jours (statut `expired`) ; plus de proposition F13 après 7 jours |
+| `annotation.detect_anomalies` | toutes les heures | Réponses trop rapides, toujours identiques, rafales : suspension automatique et alerte |
+| `annotation.propose_dishes` | chaque jour, 03:00 | Regroupe les « plat absent » proches (trigram) ; au-delà de 5 propositions distinctes, crée une `DishProposal` à relire |
+| `annotation.daily_report` | chaque jour, 22:00 | Bilan au bot Telegram : avis du jour, file restante, règles activées ou rejetées, annotateurs suspendus |
+| `annotation.purge_media` | chaque jour, 04:00 | Supprime les photos dont la durée de conservation consentie est dépassée, ou dont l'usager a retiré son consentement |
+
+### Règles de robustesse
+
+- **Idempotence partout.** Chaque tâche peut être rejouée sans effet de bord : clé unique `(analysis, annotator)` pour les avis, verrou par analyse pour `decide_analysis`, `rebuild_rules` déjà idempotent.
+- **Déclenchement après commit.** Une tâche ne part qu'après `transaction.on_commit`, pour ne jamais lire une donnée non encore écrite.
+- **Files séparées.** `ai` (appels payants et lents) ne bloque jamais `annot` (rapide) ni `notif`. Routage dans `CELERY_TASK_ROUTES`, un worker par file en production, concurrence réglée par file.
+- **Nouvelles tentatives** avec délai croissant sur les erreurs temporaires (réseau, fournisseur IA) ; au-delà, l'élément passe en `failed` et une alerte part, sans boucle infinie.
+- **Coupe-circuit.** Si le fournisseur IA échoue, `benchmark_candidates` est reporté et aucune règle n'est activée « à l'aveugle ».
+- **Garde de volume.** Si une règle est activée, puis que le taux de corrections sur ce plat remonte au benchmark suivant, elle est désactivée automatiquement (et, comme toute règle désactivée, jamais réactivée par le calcul sans validateur).
+- **Observabilité.** Durée, échecs et longueur de chaque file exposés à la supervision ; alerte si la file `annot` dépasse un seuil ou si aucun avis n'arrive pendant 24 h dans un pays actif.
+
+### Réglages
+
+| Réglage | Défaut | Rôle |
+|---|---|---|
+| `ANNOTATION_VERDICT_MIN_AGREE` | 3 | annotateurs fiables d'accord pour un verdict d'analyse |
+| `ANNOTATION_ARBITRATION_AFTER` | 6 | avis sans accord avant envoi en arbitrage |
+| `ANNOTATION_RELIABILITY_MIN` | 0,7 | fiabilité sous laquelle les avis ne comptent plus |
+| `ANNOTATION_CONTROL_RATIO` | 0,1 | part de photos de contrôle dans la file |
+| `ANNOTATION_ITEM_TTL_DAYS` | 14 | fermeture d'une analyse sans verdict |
+| `ANNOTATION_USER_APPLY_DAYS` | 7 | délai pour proposer **Appliquer** à l'usager |
+| `ANNOTATION_MIN_REVIEW_MS` | 800 | sous cette durée, un avis est suspect |
+
 ## Sécurité et confidentialité
 
 - Comptes sur invitation, rattachés à un pays, révocables à tout moment.

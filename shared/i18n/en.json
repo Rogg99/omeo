@@ -2079,7 +2079,9 @@
       "email": "Email",
       "password": "Password",
       "submit": "Sign in",
-      "mfa_unsupported": "This account requires two-factor authentication: use an annotator account."
+      "mfa_unsupported": "This account requires two-factor authentication: use an annotator account.",
+      "show_password": "Show password",
+      "hide_password": "Hide password"
     },
     "invite": {
       "title": "Your invitation code",

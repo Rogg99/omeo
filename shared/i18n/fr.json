@@ -3036,7 +3036,9 @@
       "email": "Email",
       "password": "Mot de passe",
       "submit": "Se connecter",
-      "mfa_unsupported": "Ce compte demande une double authentification : utilise un compte annotateur."
+      "mfa_unsupported": "Ce compte demande une double authentification : utilise un compte annotateur.",
+      "show_password": "Afficher le mot de passe",
+      "hide_password": "Masquer le mot de passe"
     },
     "invite": {
       "title": "Ton code d'invitation",

@@ -167,14 +167,92 @@ Côté serveur, la file privilégie :
 Garde-fous : un annotateur ne voit jamais deux fois la même analyse, ne voit pas les votes des autres avant de voter (pas d'effet de suivisme), et ne voit que les scans de son pays.
 
 ### F10 — Fiabilité de l'annotateur
-- score calculé sur les photos de contrôle et l'accord avec le consensus final ;
-- sous un seuil, ses avis ne comptent plus pour le consensus (ils restent enregistrés) et il reçoit une courte remise à niveau (quelques cartes guidées) ;
-- détection des réponses trop rapides ou toujours identiques.
+
+**Calcul** (tâche `annotation.score_annotator`) :
+- un avis est **jugé** quand on connaît la bonne réponse : photo de contrôle, ou analyse au verdict final ;
+- un avis jugé est **correct** s'il donne la bonne réponse (« je ne sais pas » n'est ni correct ni faux, et ne compte pas) ;
+- **score = avis corrects / avis jugés**, sur les **200 derniers avis jugés** (fenêtre glissante : un annotateur peut remonter) ;
+- les photos de contrôle comptent **double** (réponse certaine) ;
+- tant qu'il y a moins de 30 avis jugés, le score est affiché « en calibrage » et les avis comptent à moitié pour le consensus.
+
+**Paliers** :
+
+| Palier | Score | Effet |
+|---|---|---|
+| 🟢 Fiable | ≥ 85 % | Avis pleinement pris en compte |
+| 🟡 À surveiller | 70 à 85 % | Avis pris en compte, avertissement affiché |
+| 🟠 Remise à niveau | 60 à 70 % | Avis enregistrés mais **exclus du consensus et de la paie**, 20 cartes guidées à réussir pour revenir |
+| 🔴 Suspendu | < 60 %, ou fraude détectée | File fermée, compte examiné par l'équipe |
+
+Seuils réglables (`ANNOTATION_RELIABILITY_*`). Détection des réponses trop rapides, toujours identiques ou en rafale (`detect_anomalies`).
+
+### F14 — Affichage de la fiabilité et avertissements dans l'app
+
+**Où le score apparaît** :
+- **onglet Moi** : grand cercle de score coloré selon le palier, courbe sur 4 semaines, nombre d'avis jugés, et les 3 plats où l'annotateur se trompe le plus (en vignettes, pour qu'il sache quoi revoir) ;
+- **en-tête de la file** : pastille de couleur du palier, toujours visible ;
+- **après chaque photo de contrôle** (une fois sur deux, pour ne pas révéler lesquelles sont des contrôles) : retour immédiat ✅ ou ❌ avec la bonne réponse en vignette.
+
+**Avertissements** (bandeaux et notifications, jamais bloquants sauf suspension) :
+
+| Déclencheur | Message (icône + phrase courte) |
+|---|---|
+| Passage en 🟡 | « Votre fiabilité baisse (78 %). Prenez le temps de bien regarder chaque photo. » + plats à revoir |
+| Réponses trop rapides (5 avis sous `ANNOTATION_MIN_REVIEW_MS`) | « Vous allez trop vite. Les avis trop rapides ne sont pas payés. » |
+| Réponses toujours identiques | « Vos réponses se ressemblent toutes. Utilisez « Je ne sais pas » en cas de doute. » |
+| Passage en 🟠 | Écran dédié : « Vos avis ne comptent plus pour l'instant. Réussissez 20 cartes guidées pour reprendre. » |
+| Suspension 🔴 | Écran bloquant avec le motif et le contact de l'équipe |
+| Remontée de palier | Message positif : « Bravo, vous êtes de nouveau fiable ! » |
+
+Chaque avertissement est **expliqué** (le chiffre et la raison) et propose une action. Pas plus d'un avertissement par jour, sauf suspension.
+
+### F15 — Rémunération hebdomadaire
+
+**Règle** : **2 USD par lot de 50 retours corrects**, payés chaque semaine.
+
+- **Retour correct** : avis jugé correct (F10), donné pendant que l'annotateur est 🟢 ou 🟡. Ne comptent pas : « je ne sais pas », avis trop rapides, avis donnés en 🟠 ou 🔴, avis sur des photos de contrôle de remise à niveau.
+- **Semaine** : du lundi 00:00 au dimanche 23:59, heure du pays de l'annotateur.
+- **Lots entiers seulement** : 137 retours corrects = 2 lots = 4 USD. Le reste (37) est **reporté** à la semaine suivante, jamais perdu.
+- **Avis en attente** : un avis pas encore jugé (pas de verdict final) compte dans la semaine où il est **jugé**, pas celle où il est donné. L'app distingue *corrects*, *en attente* et *non comptés*.
+- **Clôture** : chaque lundi, tâche `annotation.close_payroll_week` (idempotente) qui fige le relevé (`PayrollStatement`).
+- **Validation quatre yeux** (D27) : le relevé est préparé automatiquement, approuvé par une personne du rôle `finance`, puis payé (mobile money ou autre moyen choisi par l'annotateur). Un relevé d'un compte suspendu est **gelé** jusqu'à examen.
+- **Fraude** : un avis reconnu frauduleux après coup est retiré du relevé suivant (régularisation visible, jamais silencieuse).
+- **Plafond** de sécurité par annotateur et par semaine (`ANNOTATION_PAYROLL_WEEKLY_CAP_USD`), au-delà examen manuel.
+
+**Dans l'app (onglet Moi)** : jauge du lot en cours (« 34 / 50 »), lots gagnés cette semaine et montant, report, avis en attente, historique des relevés et statut de paiement (préparé, approuvé, payé).
+
+### F16 — Panneau admin : annotateurs
+
+Nouvelle section **Annotation** dans l'admin Next (rôles `moderation` et `finance` selon l'écran).
+
+**Liste des annotateurs** : pays, palier (pastille), score, tendance, avis de la semaine, retours corrects, lots, statut. Filtres par pays, palier, statut. Tri par score ou volume.
+
+**Fiche d'un annotateur** :
+- courbe du score, répartition corrects / faux / « je ne sais pas » ;
+- taux sur les photos de contrôle à part ;
+- plats où il se trompe le plus ;
+- temps médian par avis, signaux d'anomalie ;
+- historique des avertissements envoyés et des changements de palier ;
+- historique des relevés de paie ;
+- actions : **remettre à niveau**, **suspendre**, **réactiver** (avec motif obligatoire, journal d'audit).
+
+**Avertissements côté admin** (tableau de bord + bot Telegram) :
+
+| Alerte | Destinataire |
+|---|---|
+| Annotateur passé en 🟠 ou 🔴 | `moderation` |
+| Anomalie détectée (rafales, réponses identiques, vitesse) | `moderation` |
+| Chute brutale du score (−15 points en une semaine) | `moderation` |
+| Accord global d'un pays sous 80 % sur les contrôles | `moderation` + référent pays |
+| Relevés de la semaine prêts à approuver, total en USD | `finance` |
+| Relevé au-dessus du plafond, ou relevé gelé | `finance` + `moderation` |
+
+**Paie** : liste des relevés de la semaine, détail par annotateur, approbation (quatre yeux), export, marquage « payé » avec la référence du paiement.
 
 ### F11 — Motivation (onglet Moi)
 - série de jours, objectif quotidien (ex. 30 avis), badges par plat maîtrisé ;
 - classement hebdomadaire par pays (pondéré par la fiabilité, pas seulement par le volume) ;
-- compteur de récompenses si la campagne est rémunérée (mois Premium, crédit, paiement à la tâche) ;
+- jauge du lot de paie en cours (F15) ;
 - impact visible : « 3 de vos corrections sont devenues des règles cette semaine ».
 
 ### F12 — Hors ligne

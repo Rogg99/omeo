@@ -2668,7 +2668,7 @@ paths:
     get:
       tags: [annotation]
       operationId: getAnnotatorStats
-      summary: Motivation de l'annotateur (F11) : objectif du jour, série, plats maîtrisés, règles, classement
+      summary: Motivation de l'annotateur (F11), objectif du jour, série, plats maîtrisés, règles, classement
       description: Jours et semaine (du lundi) dans le fuseau `tz` du téléphone. Le classement ne montre que prénom et initiale.
       parameters:
         - { name: tz, in: query, required: false, schema: { type: string, maxLength: 64, default: UTC }, description: Fuseau IANA }

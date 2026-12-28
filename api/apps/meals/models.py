@@ -68,6 +68,19 @@ class FailureReason(models.TextChoices):
     TIMEOUT = "timeout"
 
 
+class ReviewStatus(models.TextChoices):
+    """Vérification humaine de l'analyse (annotation, F13). Vide : jamais proposée aux annotateurs."""
+
+    PENDING = "pending"
+    VERIFIED = "verified"
+    UNUSABLE = "unusable"
+
+
+class VerificationOutcome(models.TextChoices):
+    APPLIED = "applied"  # l'usager a touché « Appliquer »
+    KEPT = "kept"  # « Garder ma version »
+
+
 class Analysis(BaseModel):
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="analyses")
     kind = models.CharField(max_length=5, choices=AnalysisKind.choices)
@@ -97,6 +110,18 @@ class Analysis(BaseModel):
     counted_in_quota = models.BooleanField(default=False)
     started_at = models.DateTimeField(null=True, blank=True)
     completed_at = models.DateTimeField(null=True, blank=True)
+    # Vérification humaine (F13) : posée par l'annotation, jamais appliquée sans l'accord de l'usager.
+    review_status = models.CharField(max_length=8, choices=ReviewStatus.choices, blank=True)
+    verified_dish_key = models.CharField(max_length=80, blank=True)
+    verified_dish_label = models.CharField(max_length=80, blank=True)
+    # Fiche du catalogue rapprochée du plat vérifié : sans elle, « Appliquer » n'est pas proposé.
+    verified_dish = models.ForeignKey(
+        "nutrition.Dish", null=True, blank=True, on_delete=models.SET_NULL, related_name="+"
+    )
+    verified_by = models.CharField(max_length=10, blank=True)  # consensus | validator
+    verified_at = models.DateTimeField(null=True, blank=True)
+    verification_outcome = models.CharField(max_length=8, choices=VerificationOutcome.choices, blank=True)
+    verification_resolved_at = models.DateTimeField(null=True, blank=True)
 
     class Meta:
         verbose_name_plural = "analyses"

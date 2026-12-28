@@ -30,7 +30,7 @@ def dishes_by_id(ids: Iterable[Any]) -> dict[str, Dish]:
 def meals_for(*, user: Any) -> QuerySet[Meal]:
     return (
         Meal.objects.filter(user=user)
-        .select_related("photo")
+        .select_related("photo", "analysis")
         .prefetch_related(Prefetch("items", queryset=MealItem.objects.order_by("position")))
         .annotate(feedback_given=Exists(AnalysisFeedback.objects.filter(analysis_id=OuterRef("analysis_id"))))
     )

@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Omeo API
-  version: 1.12.0
+  version: 1.13.0
   summary: API unique d'Omeo (mobile, admin, site web).
   license:
     name: Propriétaire, tous droits réservés
@@ -988,6 +988,49 @@ paths:
         "401": { $ref: "#/components/responses/Unauthorized" }
         "404": { $ref: "#/components/responses/NotFound" }
         "422": { $ref: "#/components/responses/ValidationError" }
+  /me/meals/{id}/apply-verification:
+    post:
+      tags: [meals]
+      operationId: applyMealVerification
+      summary: Applique au repas le plat vérifié par les annotateurs
+      description: Refait les ingrédients du repas sur la fiche du plat vérifié, à la même portion. 409 quand l offre n est pas (ou plus) disponible.
+      parameters: [{ $ref: "#/components/parameters/Id" }]
+      responses:
+        "200":
+          description: Repas mis à jour
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/MealWriteResult" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+  /me/meals/{id}/keep-verification:
+    post:
+      tags: [meals]
+      operationId: keepMealVerification
+      summary: Garde la version de l usager et retire l offre
+      parameters: [{ $ref: "#/components/parameters/Id" }]
+      responses:
+        "200":
+          description: Repas inchangé
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Meal" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+  /me/contributions:
+    get:
+      tags: [meals]
+      operationId: getMyContributions
+      summary: Corrections de l usager confirmées par les annotateurs
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Contributions" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
   /me/meals/{id}/photo:
     delete:
       tags: [meals]
@@ -5176,6 +5219,14 @@ components:
         totals: { $ref: "#/components/schemas/Nutrients" }
         suggested_meal_type: { $ref: "#/components/schemas/MealType" }
         suggested_recipe_id: { type: [string, "null"], format: uuid }
+        review_status:
+          oneOf:
+            - { $ref: "#/components/schemas/AnalysisReviewStatus" }
+            - { type: "null" }
+        verified_dish:
+          oneOf:
+            - { $ref: "#/components/schemas/VerifiedDish" }
+            - { type: "null" }
         quota: { $ref: "#/components/schemas/Quota" }
         created_at: { type: string, format: date-time }
     PhotoAnalysisInput:
@@ -5266,7 +5317,38 @@ components:
         items: { type: array, items: { $ref: "#/components/schemas/AnalysisItem" } }
         analysis_id: { type: [string, "null"], format: uuid }
         feedback_given: { type: boolean }
+        verification:
+          oneOf:
+            - { $ref: "#/components/schemas/MealVerification" }
+            - { type: "null" }
         created_at: { type: string, format: date-time }
+    AnalysisReviewStatus:
+      type: string
+      enum: [pending, verified, unusable]
+      description: Vérification humaine par les annotateurs (F13). Absente tant que l analyse n est pas proposée.
+    VerifiedDish:
+      type: object
+      required: [key, label]
+      properties:
+        key: { type: string }
+        label: { type: string }
+    MealVerification:
+      type: object
+      required: [status, dish, apply_available]
+      properties:
+        status: { $ref: "#/components/schemas/AnalysisReviewStatus" }
+        dish:
+          oneOf:
+            - { $ref: "#/components/schemas/VerifiedDish" }
+            - { type: "null" }
+        apply_available:
+          type: boolean
+          description: Vrai quand le plat vérifié diffère du repas, a une fiche, et que l offre a moins de 7 jours.
+    Contributions:
+      type: object
+      required: [confirmed_corrections]
+      properties:
+        confirmed_corrections: { type: integer, minimum: 0 }
     MealWriteResult:
       type: object
       required: [meal, day, rewards]
@@ -5915,6 +5997,7 @@ components:
             rewards: { type: boolean }
             prevention: { type: boolean }
             blog_replies: { type: boolean, description: Réponses à mes commentaires du blog }
+            meal_verifications: { type: boolean, description: Repas vérifiés par les annotateurs }
             campaigns: { type: boolean, description: Lié au consentement marketing }
             subscription: { type: boolean, readOnly: true, description: "Toujours true : les notifications d'abonnement ne se désactivent pas" }
         meal_reminder_times:

@@ -11,6 +11,20 @@ from apps.nutrition import calculations
 from apps.nutrition.presenters import nutrients_out
 
 
+def verification_out(analysis: Analysis | None, meal: Meal | None = None) -> dict[str, Any] | None:
+    """Vérification par les annotateurs (F13) : None tant que l'analyse n'est pas proposée."""
+    from apps.meals.verification import verification_of  # noqa: PLC0415  (verification importe services)
+
+    found = verification_of(analysis, meal)
+    if found is None:
+        return None
+    return {
+        "status": found.status,
+        "dish": {"key": found.dish_key, "label": found.dish_label} if found.dish_key else None,
+        "apply_available": found.apply_available,
+    }
+
+
 def meal_out(meal: Meal) -> dict[str, Any]:
     items = [
         {
@@ -33,6 +47,7 @@ def meal_out(meal: Meal) -> dict[str, Any]:
         "items": items,
         "analysis_id": meal.analysis_id,
         "feedback_given": bool(getattr(meal, "feedback_given", False)),
+        "verification": verification_out(meal.analysis, meal) if meal.analysis_id else None,
         "created_at": meal.created_at,
     }
 

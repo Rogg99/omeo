@@ -36,6 +36,7 @@ DEFAULT_CATEGORIES: dict[str, bool] = {
     "rewards": True,
     "prevention": True,
     "blog_replies": True,
+    "meal_verifications": True,
     "campaigns": False,
 }
 DEFAULT_MEAL_TIMES: dict[str, str] = {"breakfast": "08:00", "lunch": "12:30", "dinner": "19:30"}
@@ -75,11 +76,12 @@ class Category(models.TextChoices):
     CAMPAIGN = "campaign"
     SUPPORT = "support"
     BLOG_REPLY = "blog_reply"
+    ANALYSIS_VERIFIED = "analysis_verified"  # verdict des annotateurs sur un repas (F13)
 
 
 class Notification(BaseModel):
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="notifications")
-    category = models.CharField(max_length=16, choices=Category.choices)
+    category = models.CharField(max_length=24, choices=Category.choices)
     title = models.CharField(max_length=140)
     body = models.CharField(max_length=500)
     deeplink = models.CharField(max_length=200, blank=True)

@@ -53,6 +53,8 @@ from apps.foodscan.regions import normalize_country
 from apps.foodscan.schemas import clean_label, normalize_key
 from apps.meals import services as meals
 from apps.meals.presenters import annotation_source
+from apps.meals.verification import clear_pending as clear_review_pending
+from apps.meals.verification import mark_pending as mark_review_pending
 from apps.nutrition.models import Food
 
 logger = logging.getLogger(__name__)
@@ -218,6 +220,7 @@ def enqueue_analysis(*, analysis_id: Any, reason: str) -> AnnotationItem | None:
     )
     item.priority = _priority(item, {})
     item.save()
+    mark_review_pending(item.analysis_id)
     if reason == ItemReason.FIELD:
         _record_author_label(item)
     transaction.on_commit(lambda: current_app.send_task(PREPARE_MEDIA_TASK, args=[str(item.pk)]))
@@ -346,6 +349,7 @@ def withdraw_user_items(*, user_id: Any) -> int:
             item.status, item.decided_at = ItemStatus.WITHDRAWN, timezone.now()
         item.photo_key, item.thumb_key, item.media_ready = "", "", False
         item.save(update_fields=["status", "decided_at", "photo_key", "thumb_key", "media_ready", "updated_at"])
+    clear_review_pending(user_id)
     transaction.on_commit(lambda: _delete_media(*keys))
     return len(items)
 
@@ -393,6 +397,7 @@ def _refresh_item(item: AnnotationItem) -> None:
     item.save(update_fields=["reviews_count", "status", "verdict_key", "decided_at", "priority", "updated_at"])
     if item.status in (ItemStatus.VERIFIED, ItemStatus.UNUSABLE):
         quality.judge_item(item, expected=answer)
+        quality.publish_verdict(item, by="consensus")
         if len(answers.raw) == 1:
             quality.add_control(item, expected=answer, origin=ControlOrigin.CONSENSUS)
 

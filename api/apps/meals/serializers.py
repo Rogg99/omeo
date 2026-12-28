@@ -149,6 +149,12 @@ def analysis_out(
         "totals": nutrients_out(totals),
         "suggested_meal_type": suggested_meal_type,
         "suggested_recipe_id": None,
+        "review_status": analysis.review_status or None,
+        "verified_dish": (
+            {"key": analysis.verified_dish_key, "label": analysis.verified_dish_label}
+            if analysis.verified_dish_key
+            else None
+        ),
         "created_at": analysis.created_at,
     }
     if quota is not None:

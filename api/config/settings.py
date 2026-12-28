@@ -377,6 +377,7 @@ ANNOTATION_MASTERY_MIN = env.int("ANNOTATION_MASTERY_MIN", default=20)
 ANNOTATION_MASTERY_SCORE = env.float("ANNOTATION_MASTERY_SCORE", default=0.9)
 ANNOTATION_LEADERBOARD_SIZE = env.int("ANNOTATION_LEADERBOARD_SIZE", default=10)
 ANNOTATION_FIELD_PHOTOS_PER_DAY = env.int("ANNOTATION_FIELD_PHOTOS_PER_DAY", default=20)
+ANNOTATION_USER_APPLY_DAYS = env.int("ANNOTATION_USER_APPLY_DAYS", default=7)  # offre « Appliquer » (F13)
 
 # ───────────────────────── Proxy et sécurité ─────────────────────────
 # Derrière nginx et les proxys Next (web/admin) : liens générés sur le domaine d'origine

@@ -42,6 +42,7 @@ from apps.core.errors import NotFound, ValidationFailed
 from apps.foodscan import services as foodscan
 from apps.foodscan.models import ScanReview
 from apps.foodscan.schemas import normalize_key
+from apps.meals import verification
 
 logger = logging.getLogger(__name__)
 
@@ -294,6 +295,29 @@ def show_feedback(annotator: Annotator) -> bool:
 
 
 @transaction.atomic
+def verdict_label(item: AnnotationItem, key: str) -> str:
+    """Libellé du plat retenu : celui de l'IA, d'une alternative ou d'une correction votée."""
+    if key == item.predicted_key:
+        return item.predicted_label
+    for alternative in item.alternatives:
+        if alternative.get("key") == key:
+            return str(alternative.get("label") or key)
+    review = ScanReview.objects.filter(analysis_id=item.analysis_id, correct_key=key).exclude(correct_label="").first()
+    return review.correct_label if review is not None else key
+
+
+def publish_verdict(item: AnnotationItem, *, by: str) -> None:
+    """Transmet le verdict à l'usager (F13) ; une photo de terrain n'a pas de repas, rien ne part."""
+    key = item.verdict_key if item.status == ItemStatus.VERIFIED else ""
+    verification.record_verification(
+        analysis_id=item.analysis_id,
+        dish_key=key,
+        dish_label=verdict_label(item, key) if key else "",
+        country=item.country,
+        by=by,
+    )
+
+
 def arbitrate(
     *, validator: Annotator, analysis_id: Any, decision: str, dish_key: str | None, request: Any = None
 ) -> AnnotationItem:
@@ -335,6 +359,7 @@ def arbitrate(
 
     judge_item(item, expected=expected)
     add_control(item, expected=expected, origin=ControlOrigin.VALIDATOR)
+    publish_verdict(item, by="validator")
     audit.record(
         actor=validator.user,
         action="annotation.arbitrate",

@@ -15,6 +15,9 @@ urlpatterns = [
     path("me/meals", views.MealsView.as_view()),
     path("me/meals/<uuid:id>", views.MealDetailView.as_view()),
     path("me/meals/<uuid:id>/duplicate", views.MealDuplicateView.as_view()),
+    path("me/meals/<uuid:id>/apply-verification", views.MealApplyVerificationView.as_view()),
+    path("me/meals/<uuid:id>/keep-verification", views.MealKeepVerificationView.as_view()),
+    path("me/contributions", views.ContributionsView.as_view()),
     path("me/meals/<uuid:id>/photo", views.MealPhotoView.as_view()),
     path("me/meal-type-suggestion", views.MealTypeSuggestionView.as_view()),
 ]

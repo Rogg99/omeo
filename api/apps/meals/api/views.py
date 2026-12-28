@@ -18,7 +18,7 @@ from apps.core.idempotency import idempotent
 from apps.core.pagination import cursor_body, cursor_paginate
 from apps.core.rewards import collect_rewards
 from apps.core.views import AppAPIView, validated
-from apps.meals import selectors, services
+from apps.meals import selectors, services, verification
 from apps.meals import serializers as s
 from apps.meals.models import Analysis, AnalysisStatus, Meal
 from apps.meals.presenters import meal_out
@@ -195,6 +195,30 @@ class MealDuplicateView(AppAPIView):
                 user=request.user, meal_id=id, day=data["date"], meal_type=data["meal_type"]
             )
         return Response(_meal_write_body(write, rewards.as_dict()), status=status.HTTP_201_CREATED)
+
+
+class MealApplyVerificationView(AppAPIView):
+    @extend_schema(operation_id="applyMealVerification", request=None)
+    def post(self, request: Request, id: Any) -> Response:  # noqa: A002
+        with collect_rewards() as rewards:
+            write = verification.apply_verification(user=request.user, meal_id=id)
+        return Response(_meal_write_body(write, rewards.as_dict()))
+
+
+class MealKeepVerificationView(AppAPIView):
+    @extend_schema(operation_id="keepMealVerification", request=None)
+    def post(self, request: Request, id: Any) -> Response:  # noqa: A002
+        verification.keep_verification(user=request.user, meal_id=id)
+        meal = selectors.meal_for(user=request.user, meal_id=id)
+        if meal is None:
+            raise NotFound()
+        return Response(meal_out(meal))
+
+
+class ContributionsView(AppAPIView):
+    @extend_schema(operation_id="getMyContributions")
+    def get(self, request: Request) -> Response:
+        return Response({"confirmed_corrections": verification.contributions_count(request.user)})
 
 
 class MealPhotoView(AppAPIView):

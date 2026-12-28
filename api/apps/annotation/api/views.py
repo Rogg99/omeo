@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from typing import Any
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from django.conf import settings
 from drf_spectacular.utils import extend_schema
@@ -10,7 +11,7 @@ from rest_framework import serializers, status
 from rest_framework.request import Request
 from rest_framework.response import Response
 
-from apps.annotation import selectors, services
+from apps.annotation import selectors, services, stats
 from apps.annotation.permissions import IsActiveAnnotator, NotAnnotator
 from apps.core.errors import NotFound
 from apps.core.throttles import AnnotationInviteThrottle, AnnotationReviewThrottle, UserThrottle
@@ -26,6 +27,17 @@ class AcceptSerializer(serializers.Serializer[Any]):
 class QueueSerializer(serializers.Serializer[Any]):
     dish = serializers.RegexField(r"^[a-z0-9_]{1,80}$", required=False)
     limit = serializers.IntegerField(min_value=1, max_value=50, required=False)
+
+
+class PeriodSerializer(serializers.Serializer[Any]):
+    period = serializers.ChoiceField(choices=["day", "week"], required=False, default="day")
+    tz = serializers.CharField(max_length=64, required=False, default="UTC")
+
+    def validate_tz(self, value: str) -> ZoneInfo:
+        try:
+            return ZoneInfo(value)
+        except (ZoneInfoNotFoundError, ValueError) as exc:
+            raise serializers.ValidationError("unknown time zone", code="invalid") from exc
 
 
 class ReviewSerializer(serializers.Serializer[Any]):
@@ -84,6 +96,32 @@ class CandidatesView(AppAPIView):
             raise NotFound()
         country = request.annotator.country
         return Response(selectors.candidates_for(country=country, predicted_key=predicted_key))
+
+
+class DishesView(AppAPIView):
+    permission_classes = (*AppAPIView.permission_classes, IsActiveAnnotator)
+
+    @extend_schema(operation_id="listAnnotationDishes")
+    def get(self, request: Request) -> Response:
+        params = validated(PeriodSerializer, request.query_params)
+        return Response(stats.dishes_overview(annotator=request.annotator, period=params["period"], tz=params["tz"]))
+
+
+class DishDetailView(AppAPIView):
+    permission_classes = (*AppAPIView.permission_classes, IsActiveAnnotator)
+
+    @extend_schema(operation_id="getAnnotationDish")
+    def get(self, request: Request, key: str) -> Response:
+        params = validated(PeriodSerializer, request.query_params)
+        dish_key = normalize_key(key)
+        detail = (
+            stats.dish_detail(annotator=request.annotator, key=dish_key, period=params["period"], tz=params["tz"])
+            if dish_key
+            else None
+        )
+        if detail is None:
+            raise NotFound()
+        return Response(detail)
 
 
 class ReviewView(AppAPIView):

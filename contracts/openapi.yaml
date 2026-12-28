@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Omeo API
-  version: 1.9.1
+  version: 1.10.0
   summary: API unique d'Omeo (mobile, admin, site web).
   license:
     name: Propriétaire, tous droits réservés
@@ -2713,6 +2713,47 @@ paths:
         "400": { $ref: "#/components/responses/ValidationError" }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
+  /annotation/dishes:
+    get:
+      tags: [annotation]
+      operationId: listAnnotationDishes
+      summary: Plats ayant reçu des avis d'annotateurs sur la période (F1, F2), dans le pays de l'annotateur
+      description: |
+        Les plus discutés d'abord. `day` = depuis minuit local ; `week` = 7 jours glissants, avec avis par jour
+        (`daily`), tendance du taux de bonnes reconnaissances de l'IA (points, contre les 7 jours précédents)
+        et confusions les plus fréquentes. Vignettes : copies anonymisées, jamais les photos de l'annotateur.
+      parameters:
+        - { name: period, in: query, schema: { type: string, enum: [day, week], default: day } }
+        - { name: tz, in: query, description: "Fuseau IANA du téléphone (« aujourd'hui » commence à minuit local)", schema: { type: string, maxLength: 64, default: UTC } }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AnnotationDishes" }
+        "400": { $ref: "#/components/responses/ValidationError" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+  /annotation/dishes/{key}:
+    get:
+      tags: [annotation]
+      operationId: getAnnotationDish
+      summary: Détail d'un plat sur la période (F3) - galerie, répartition des avis, règles actives
+      description: 404 si le plat n'a reçu aucun avis d'annotateur sur la période dans le pays.
+      parameters:
+        - { name: key, in: path, required: true, schema: { type: string, maxLength: 80 } }
+        - { name: period, in: query, schema: { type: string, enum: [day, week], default: day } }
+        - { name: tz, in: query, description: "Fuseau IANA du téléphone (« aujourd'hui » commence à minuit local)", schema: { type: string, maxLength: 64, default: UTC } }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AnnotationDishDetail" }
+        "400": { $ref: "#/components/responses/ValidationError" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
   /annotation/dishes/{key}/candidates:
     get:
       tags: [annotation]
@@ -5852,6 +5893,100 @@ components:
               name: { type: string }
               family: { $ref: "#/components/schemas/AnnotationDishFamily" }
         families: { type: array, items: { $ref: "#/components/schemas/AnnotationDishFamily" } }
+    AnnotationDishState:
+      type: string
+      enum: [consensus, in_progress, disputed]
+      description: "consensus : toutes les analyses tranchées ; disputed : au moins une à arbitrer ; in_progress sinon"
+    AnnotationDishSummary:
+      type: object
+      required: [key, label, thumb_url, reviews_count, confirmed_count, corrected_count, agreement_percent, state, is_new, daily]
+      properties:
+        key: { type: string }
+        label: { type: string }
+        thumb_url: { type: [string, "null"], format: uri }
+        reviews_count: { type: integer, minimum: 0 }
+        confirmed_count: { type: integer, minimum: 0 }
+        corrected_count: { type: integer, minimum: 0 }
+        agreement_percent: { type: [integer, "null"], minimum: 0, maximum: 100, description: "Confirmations / (confirmations + corrections) ; null sans l'un ni l'autre" }
+        state: { $ref: "#/components/schemas/AnnotationDishState" }
+        is_new: { type: boolean, description: Premier avis sur ce plat dans la période }
+        daily: { type: array, items: { type: integer, minimum: 0 }, description: "Avis par jour, du plus ancien à aujourd'hui (week) ; vide pour day" }
+    AnnotationDishRef:
+      type: object
+      required: [key, label, thumb_url]
+      properties:
+        key: { type: string }
+        label: { type: string }
+        thumb_url: { type: [string, "null"], format: uri }
+    AnnotationDishes:
+      type: object
+      required: [period, items, ai_accuracy_percent, ai_accuracy_trend, confusions]
+      properties:
+        period: { type: string, enum: [day, week] }
+        items: { type: array, items: { $ref: "#/components/schemas/AnnotationDishSummary" } }
+        ai_accuracy_percent: { type: [integer, "null"], minimum: 0, maximum: 100, description: Part des avis qui confirment l'IA }
+        ai_accuracy_trend: { type: [integer, "null"], description: "Écart en points avec la période précédente (week seulement)" }
+        confusions:
+          type: array
+          description: Paires les plus corrigées, au plus 5 (week seulement)
+          items:
+            type: object
+            required: [predicted, correct, count]
+            properties:
+              predicted: { $ref: "#/components/schemas/AnnotationDishRef" }
+              correct: { $ref: "#/components/schemas/AnnotationDishRef" }
+              count: { type: integer, minimum: 1 }
+    AnnotationDishDetail:
+      type: object
+      required: [key, label, thumb_url, reviews_count, confirmed_count, corrected_count, agreement_percent, state, is_new, daily, photos, breakdown, rules]
+      properties:
+        key: { type: string }
+        label: { type: string }
+        thumb_url: { type: [string, "null"], format: uri }
+        reviews_count: { type: integer, minimum: 0 }
+        confirmed_count: { type: integer, minimum: 0 }
+        corrected_count: { type: integer, minimum: 0 }
+        agreement_percent: { type: [integer, "null"], minimum: 0, maximum: 100, description: "Confirmations / (confirmations + corrections) ; null sans l'un ni l'autre" }
+        state: { $ref: "#/components/schemas/AnnotationDishState" }
+        is_new: { type: boolean, description: Premier avis sur ce plat dans la période }
+        daily: { type: array, items: { type: integer, minimum: 0 }, description: "Avis par jour, du plus ancien à aujourd'hui (week) ; vide pour day" }
+        photos:
+          type: array
+          description: Au plus 20, les plus récentes d'abord
+          items:
+            type: object
+            required: [analysis_id, thumb_url, photo_url]
+            properties:
+              analysis_id: { type: string, format: uuid }
+              thumb_url: { type: string, format: uri }
+              photo_url: { type: string, format: uri }
+        breakdown:
+          type: object
+          required: [confirmed, unusable, skipped, corrections]
+          properties:
+            confirmed: { type: integer, minimum: 0 }
+            unusable: { type: integer, minimum: 0 }
+            skipped: { type: integer, minimum: 0 }
+            corrections:
+              type: array
+              items:
+                type: object
+                required: [key, label, count]
+                properties:
+                  key: { type: string }
+                  label: { type: string }
+                  count: { type: integer, minimum: 1 }
+        rules:
+          type: array
+          description: Règles de confusion actives du pays pour ce plat
+          items:
+            type: object
+            required: [correct_key, correct_label, support, agreement_percent]
+            properties:
+              correct_key: { type: string }
+              correct_label: { type: string }
+              support: { type: integer, minimum: 0 }
+              agreement_percent: { type: integer, minimum: 0, maximum: 100 }
     AnnotationVerdict: { type: string, enum: [confirm, wrong_dish, unusable, skip] }
     AnnotationReviewInput:
       type: object

@@ -19,7 +19,7 @@
 | Voisins | ~35 conteneurs (Coolify, muntur, findlove, nextcloud, grafana…) | Ports pris : 3000, 8000, 80/443 (nginx hôte), 447, 5432… |
 | `~/omeo` | Ancien clone HTTPS figé au 2026-11-15 (`6e75cc7`), inutilisé | À supprimer |
 | `/srv/omeo` | ✅ créé le 2026-12-19 : `repo/` (clone nu par la clé de déploiement, à `ba0d73b`), `bin/` (probe, deploy, lib), `backups/`, `releases/` et `state/` vides | Prêt |
-| Swap | aucun | À ajouter (4 Go) |
+| Swap | ✅ 16 Go (`/swapfile`, dans `/etc/fstab`), `vm.swappiness=10` (`/etc/sysctl.d/99-swap.conf`), depuis le 2026-12-29 | OK |
 
 ## 2. Prérequis avant la première mise en prod
 
@@ -30,7 +30,7 @@ Bloquants :
 4. ✅ **Secrets** dans `/etc/omeo/` (remplis le 2026-12-28 : api, web, admin, db, minio, deploy, `media-url-secret.prod`, `allowed_signers`) (600, propriétaire `deployci`) : `.env` prod, Chariow, stores, OpenRouter, email, `MEDIA_URL_SECRET`, jeton Cloudflare.
 5. ✅ **Clé de déploiement GitHub** en lecture seule sur `Rogg99/omeo`, dédiée au VPS.
 
-Recommandés (même passage) : swap 4 Go, fail2ban sur sshd, `PasswordAuthentication no` et `PermitRootLogin prohibit-password` (vérifier d'abord que toutes les clés d'accès sont en place), `unattended-upgrades` sécurité seulement.
+Recommandés (même passage) : ✅ swap (16 Go), ✅ fail2ban sur sshd, `PasswordAuthentication no` et `PermitRootLogin prohibit-password` (vérifier d'abord que toutes les clés d'accès sont en place), `unattended-upgrades` sécurité seulement.
 
 ## 2 bis. Pare-feu (en place depuis le 2026-12-11)
 
@@ -127,7 +127,7 @@ Un workflow `release.yml` sur `push: tags: ['v*']` qui rejoue lint, tests et bui
 
 | # | Étape | Qui |
 |---|---|---|
-| 1 | ✅ Pare-feu, ✅ fail2ban ; reste swap, durcissement SSH | VPS (sudo) |
+| 1 | ✅ Pare-feu, ✅ fail2ban, ✅ swap ; reste durcissement SSH | VPS (sudo) |
 | 2 | ✅ nginx.org 1.28, reprise des 3 sites existants | VPS (sudo) |
 | 3 | ✅ `compose.prod.yml`, `deploy/cd/{probe,deploy}.sh`, unités systemd, `release.yml` | dépôt |
 | 4 | ✅ `/srv/omeo` (propriétaire `deployci`), clé de déploiement, secrets `/etc/omeo` | VPS |

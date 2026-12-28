@@ -484,7 +484,16 @@ Tout le circuit tourne sans intervention humaine, en dehors des avis eux-mêmes 
 - App : onglets Aujourd'hui, Semaine, Moi, bouton flottant **Annoter** ; le détail d'un plat lance la file filtrée sur ce plat. Le sélecteur segmenté Jour / Semaine n'a pas été ajouté : il ferait doublon avec les onglets.
 - Restent hors lot 2 : la galerie ne s'agrandit pas encore en plein écran.
 
-F14 (score et avertissements dans l'app) et F16 (panneau admin) arrivent avec le lot 3. F15 (paie) doit être prêt **avant le premier lundi de campagne rémunérée**.
+**État du lot 3 (2026-12-28)** : contrat 1.11.0, `GET /annotation/arbitration`, `POST /annotation/arbitration/{id}/decision`, fiabilité dans `GET /annotation/me` et retour de contrôle dans la réponse de `PUT …/review`.
+- Consensus pondéré : un avis pèse 1 (🟢 🟡), 0,5 en calibrage, 0 en remise à niveau ou suspendu. Verdict quand une réponse atteint 3 ; arbitrage quand le **poids** total atteint 6 sans accord (en calibrage, il faut donc 12 avis).
+- Jugement : une analyse tranchée (consensus ou validateur) rend ses avis justes ou faux ; « je ne sais pas » n'est pas jugé. `score_annotator` calcule le score sur les 200 derniers avis jugés, contrôles comptés double, puis le palier ; un changement de palier est journalisé, `suspended` ferme la file.
+- Photos de contrôle : une analyse tranchée à l'unanimité ou par un validateur devient contrôle (`ControlSample`). Environ 1 carte sur 10 dans la file, sans marque distinctive ; l'avis est jugé tout de suite et ne compte ni pour le verdict, ni pour les règles, ni pour les vues des plats. Retour ✅/❌ une fois sur deux environ (`ANNOTATION_CONTROL_FEEDBACK_RATE`).
+- Remise à niveau 🟠 : la file ne sert que des contrôles, avec retour à chaque carte. 20 réussis (`ANNOTATION_RETRAIN_CARDS`) : le score repart de zéro, en calibrage.
+- Arbitrage F8 : validateurs = annotateurs avec `is_validator` (nommés par l'équipe : pas encore d'écran admin, à faire avec F16). Choix limité au plat de l'IA, aux plats votés ou à « inexploitable » ; une correction retenue crée sa règle active, les corrections contraires sont rejetées. Le bouton « Créer / compléter une fiche » n'est pas fait (fiche rédigée par l'équipe).
+- App : pastille du palier en tête de série, bandeau de remise à niveau, retour de contrôle affiché 4 s, carte Fiabilité dans Moi (score, palier, avis jugés), écran bloquant de suspension, onglet Arbitrage pour les validateurs.
+- Restent pour F14 : courbe sur 4 semaines, plats à revoir, avertissements (`AnnotatorWarning`, `send_warnings`), détection des anomalies (`detect_anomalies`), instantanés (`snapshot_reliability`).
+
+F14 (avertissements) et F16 (panneau admin) restent à faire. F15 (paie) doit être prêt **avant le premier lundi de campagne rémunérée**.
 
 ## Questions ouvertes
 

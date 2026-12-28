@@ -65,7 +65,7 @@ void main() {
       expected: AnnotationReviewControlExpected(key: 'eru', label: 'Eru'),
     );
     await pumpScreen(tester);
-    await tapText(tester, 'Oui, c\'est bien ça');
+    await tapText(tester, "Oui, c'est bien ça");
     await tapText(tester, 'Valider et suivante');
     await tester.pump(undoWindow);
     await tester.pump();
@@ -83,7 +83,7 @@ void main() {
     );
     await pumpScreen(tester);
     expect(
-      find.text('Tes avis ne comptent plus pour l\'instant'),
+      find.text("Tes avis ne comptent plus pour l'instant"),
       findsOneWidget,
     );
     expect(find.text('5 sur 20 réussies'), findsOneWidget);

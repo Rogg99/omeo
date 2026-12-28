@@ -95,7 +95,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(repo.decisions.single.$1, 'd1');
       expect(repo.decisions.single.$2.dishKey, 'eru');
-      expect(find.text('Rien à trancher pour l\'instant.'), findsOneWidget);
+      expect(find.text("Rien à trancher pour l'instant."), findsOneWidget);
     });
 
     testWidgets('inexploitable : décision sans plat', (tester) async {

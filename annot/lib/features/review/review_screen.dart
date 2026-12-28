@@ -117,7 +117,12 @@ class _CardViewState extends ConsumerState<_CardView> {
     super.didChangeDependencies();
     // La photo suivante se charge pendant que l'annotateur répond.
     if (widget.next case final next?) {
-      precacheImage(NetworkImage(next.photoUrl), context).ignore();
+      // Échec sans gravité : la photo sera retentée à l'affichage.
+      precacheImage(
+        NetworkImage(next.photoUrl),
+        context,
+        onError: (_, _) {},
+      ).ignore();
     }
   }
 

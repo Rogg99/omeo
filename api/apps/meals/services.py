@@ -181,6 +181,18 @@ def create_analysis(*, user: Any, kind: str, upload_id: Any = None, text: str | 
     return AnalysisCreated(analysis=analysis, quota=quota)
 
 
+@transaction.atomic
+def create_field_analysis(*, user: Any, upload_id: Any) -> Analysis:
+    """
+    Photo de terrain d'un annotateur (annotation, F7) : même scan qu'un repas, mais hors quota, car
+    c'est un travail d'annotation et non un usage de l'app.
+    """
+    upload = consume_upload(user=user, upload_id=upload_id, kind="meal_photo")
+    analysis = Analysis.objects.create(user=user, kind=AnalysisKind.PHOTO, upload=upload, counted_in_quota=False)
+    transaction.on_commit(lambda: current_app.send_task(RUN_ANALYSIS_TASK, args=[str(analysis.pk)]))
+    return analysis
+
+
 def _claim(analysis_id: Any) -> Analysis | None:
     """Passe l'analyse de `queued` à `processing` (une seule fois, même si la tâche est rejouée)."""
     with transaction.atomic():

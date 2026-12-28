@@ -12,7 +12,9 @@ from apps.core import events
 
 
 def on_analysis_completed(event: events.AnalysisCompleted) -> None:
-    if event.low_confidence:
+    if services.is_field_photo(event.analysis_id):
+        services.queue_enqueue(analysis_id=event.analysis_id, reason=ItemReason.FIELD)
+    elif event.low_confidence:
         services.queue_enqueue(analysis_id=event.analysis_id, reason=ItemReason.LOW_CONFIDENCE)
 
 

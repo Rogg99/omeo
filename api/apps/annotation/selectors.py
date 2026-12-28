@@ -10,6 +10,10 @@ from django.db.models import Exists, OuterRef, Q, QuerySet
 from apps.annotation import quality
 from apps.annotation.models import AnnotationItem, Annotator, AnnotatorStatus, ItemStatus, Tier
 from apps.core import storage
+from apps.core.i18n import resolve
+from apps.core.models import ContentStatus
+from apps.nutrition.models import DishComponent, Food
+from apps.nutrition.services import match_dish
 from apps.foodscan.models import DishKnowledge, ScanReview
 from apps.foodscan.regions import region_of
 
@@ -34,6 +38,15 @@ def visible_items(*, annotator: Annotator) -> QuerySet[AnnotationItem]:
     return AnnotationItem.objects.filter(country=annotator.country, status=ItemStatus.OPEN, media_ready=True).exclude(
         owner_id=annotator.user_id
     )
+
+
+def reviewable_item(*, annotator: Annotator, analysis_id: Any) -> AnnotationItem | None:
+    """Carte que l'annotateur peut noter : analyse ouverte de son pays, ou photo de contrôle."""
+    item = visible_items(annotator=annotator).filter(analysis_id=analysis_id).first()
+    if item is None:
+        control = quality.reviewable_control(annotator, analysis_id)
+        item = control.item if control is not None else None
+    return item
 
 
 def queue(*, annotator: Annotator, dish: str | None, limit: int) -> list[AnnotationItem]:
@@ -117,7 +130,49 @@ def card_out(item: AnnotationItem) -> dict[str, Any]:
             }
             for a in item.alternatives
         ],
+        "items": [
+            {"food_id": i["food_id"], "label": i.get("label") or "", "grams": round(float(i.get("grams") or 0))}
+            for i in item.items
+            if i.get("food_id")
+        ],
     }
+
+
+FOODS_LIMIT = 24
+
+
+def foods_for(item: AnnotationItem) -> list[dict[str, Any]]:
+    """
+    Aliments fréquents du plat pour la grille « + » (F6) : ingrédients du scan, composition de la fiche
+    du plat, puis aliments vus dans les autres scans du même plat du pays. Aliments publiés seulement.
+    """
+    ordered: dict[str, int | None] = {}
+    for row in item.items:
+        if row.get("food_id"):
+            ordered.setdefault(str(row["food_id"]), round(float(row.get("grams") or 0)) or None)
+    dish = match_dish(label=item.predicted_label, country=item.country)
+    if dish is not None:
+        for food_id, grams in DishComponent.objects.filter(dish=dish).values_list("food_id", "grams"):
+            ordered.setdefault(str(food_id), round(float(grams)))
+    others = AnnotationItem.objects.filter(country=item.country, predicted_key=item.predicted_key).exclude(pk=item.pk)
+    for rows in others.order_by("-created_at").values_list("items", flat=True)[:50]:
+        for row in rows or []:
+            if row.get("food_id"):
+                ordered.setdefault(str(row["food_id"]), round(float(row.get("grams") or 0)) or None)
+    foods = {
+        str(food.pk): food
+        for food in Food.objects.filter(pk__in=list(ordered)[: FOODS_LIMIT * 2], status=ContentStatus.PUBLISHED)
+    }
+    out = []
+    for food_id, grams in ordered.items():
+        food = foods.get(food_id)
+        if food is None:
+            continue
+        default = grams or (round(float(food.default_portion_g)) if food.default_portion_g else 100)
+        out.append({"food_id": food_id, "label": resolve(food.name), "category": food.category, "grams": default})
+        if len(out) >= FOODS_LIMIT:
+            break
+    return out
 
 
 def annotator_out(annotator: Annotator) -> dict[str, Any]:

@@ -77,6 +77,7 @@ class Annotator(BaseModel):
 class ItemReason(models.TextChoices):
     REFUSED = "refused"  # l'usager a refusé le résultat de l'IA
     LOW_CONFIDENCE = "low_confidence"  # l'IA était peu sûre
+    FIELD = "field"  # photo de terrain d'un annotateur (F7)
 
 
 class ItemStatus(models.TextChoices):
@@ -99,6 +100,7 @@ class AnnotationItem(BaseModel):
     confidence = models.FloatField(default=0.0)
     low_confidence = models.BooleanField(default=False)
     alternatives = models.JSONField(default=list, blank=True)  # [{key, label, probability_percent}]
+    items = models.JSONField(default=list, blank=True)  # ingrédients du scan : [{food_id, label, grams}] (F6)
     # Copie anonymisée (JPEG ré-encodé, sans métadonnées) dans le bucket privé, prête quand media_ready.
     photo_key = models.CharField(max_length=255, blank=True)
     thumb_key = models.CharField(max_length=255, blank=True)
@@ -145,3 +147,21 @@ class ControlSample(BaseModel):
 
     class Meta:
         indexes: ClassVar[list[models.Index]] = [models.Index(fields=["country", "is_active"])]
+
+
+class FieldPhoto(BaseModel):
+    """
+    Photo de terrain (F7) : un annotateur photographie son propre repas et donne le plat. L'analyse passe
+    par le scan habituel ; une fois faite, elle entre dans la file et le plat de l'auteur y compte comme
+    un avis (il sait ce qu'il mange).
+    """
+
+    annotator = models.ForeignKey(Annotator, on_delete=models.CASCADE, related_name="field_photos")
+    analysis_id = models.UUIDField(unique=True)
+    dish_key = models.CharField(max_length=80)
+    dish_label = models.CharField(max_length=80)
+    portion = models.CharField(max_length=6, blank=True)
+    enqueued_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        indexes: ClassVar[list[models.Index]] = [models.Index(fields=["annotator", "-created_at"])]

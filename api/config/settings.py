@@ -371,6 +371,12 @@ ANNOTATION_CALIBRATION_MIN = env.int("ANNOTATION_CALIBRATION_MIN", default=30)
 ANNOTATION_RETRAIN_CARDS = env.int("ANNOTATION_RETRAIN_CARDS", default=20)
 ANNOTATION_CONTROL_RATIO = env.float("ANNOTATION_CONTROL_RATIO", default=0.1)
 ANNOTATION_CONTROL_FEEDBACK_RATE = env.float("ANNOTATION_CONTROL_FEEDBACK_RATE", default=0.5)
+# Motivation (lot 4, F11) : objectif quotidien, plat maîtrisé, taille du classement.
+ANNOTATION_DAILY_GOAL = env.int("ANNOTATION_DAILY_GOAL", default=30)
+ANNOTATION_MASTERY_MIN = env.int("ANNOTATION_MASTERY_MIN", default=20)
+ANNOTATION_MASTERY_SCORE = env.float("ANNOTATION_MASTERY_SCORE", default=0.9)
+ANNOTATION_LEADERBOARD_SIZE = env.int("ANNOTATION_LEADERBOARD_SIZE", default=10)
+ANNOTATION_FIELD_PHOTOS_PER_DAY = env.int("ANNOTATION_FIELD_PHOTOS_PER_DAY", default=20)
 
 # ───────────────────────── Proxy et sécurité ─────────────────────────
 # Derrière nginx et les proxys Next (web/admin) : liens générés sur le domaine d'origine

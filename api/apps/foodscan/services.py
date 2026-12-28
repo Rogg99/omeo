@@ -270,6 +270,8 @@ def submit_review(
     unusable_reason: str = "",
     duration_ms: int | None = None,
     is_control: bool = False,
+    items: list[dict[str, Any]] | None = None,
+    portion: str = "",
     rebuild: bool = True,
 ) -> ScanReview:
     """
@@ -301,6 +303,8 @@ def submit_review(
         "unusable_reason": unusable_reason if verdict == ScanReview.Verdict.UNUSABLE else "",
         "duration_ms": duration_ms,
         "is_control": is_control,
+        "items": items or [],
+        "portion": portion,
         "judged_at": None,
         "is_correct": None,
         "photo_key": photo_key,

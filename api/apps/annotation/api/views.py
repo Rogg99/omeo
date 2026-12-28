@@ -11,7 +11,7 @@ from rest_framework import serializers, status
 from rest_framework.request import Request
 from rest_framework.response import Response
 
-from apps.annotation import quality, selectors, services, stats
+from apps.annotation import motivation, quality, selectors, services, stats
 from apps.annotation.permissions import IsActiveAnnotator, IsValidator, NotAnnotator
 from apps.core.errors import NotFound
 from apps.core.throttles import AnnotationInviteThrottle, AnnotationReviewThrottle, UserThrottle
@@ -40,6 +40,30 @@ class PeriodSerializer(serializers.Serializer[Any]):
             raise serializers.ValidationError("unknown time zone", code="invalid") from exc
 
 
+PORTIONS = ["small", "normal", "large"]
+
+
+class ReviewItemSerializer(serializers.Serializer[Any]):
+    food_id = serializers.UUIDField()
+    grams = serializers.IntegerField(min_value=1, max_value=2000)
+
+
+class TimezoneSerializer(serializers.Serializer[Any]):
+    tz = serializers.CharField(max_length=64, required=False, default="UTC")
+
+    def validate_tz(self, value: str) -> ZoneInfo:
+        try:
+            return ZoneInfo(value)
+        except (ZoneInfoNotFoundError, ValueError) as exc:
+            raise serializers.ValidationError("unknown time zone", code="invalid") from exc
+
+
+class FieldPhotoSerializer(serializers.Serializer[Any]):
+    upload_id = serializers.UUIDField()
+    dish_key = serializers.RegexField(r"^[a-z0-9_]{1,80}$")
+    portion = serializers.ChoiceField(choices=PORTIONS, required=False, allow_null=True)
+
+
 class ReviewSerializer(serializers.Serializer[Any]):
     verdict = serializers.ChoiceField(choices=ScanReview.Verdict.choices)
     corrected_dish_key = serializers.RegexField(r"^[a-z0-9_]{1,80}$", required=False, allow_null=True)
@@ -47,6 +71,8 @@ class ReviewSerializer(serializers.Serializer[Any]):
         choices=ScanReview.UnusableReason.choices, required=False, allow_null=True
     )
     duration_ms = serializers.IntegerField(min_value=0, max_value=3_600_000, required=False, allow_null=True)
+    items = ReviewItemSerializer(many=True, required=False, allow_null=True, max_length=15)
+    portion = serializers.ChoiceField(choices=PORTIONS, required=False, allow_null=True)
 
     def validate(self, attrs: dict[str, Any]) -> dict[str, Any]:
         if attrs["verdict"] == ScanReview.Verdict.WRONG_DISH and not attrs.get("corrected_dish_key"):
@@ -154,6 +180,8 @@ class ReviewView(AppAPIView):
             corrected_dish_key=data.get("corrected_dish_key"),
             unusable_reason=data.get("unusable_reason"),
             duration_ms=data.get("duration_ms"),
+            items=[dict(i) for i in data.get("items") or []],
+            portion=data.get("portion"),
         )
         control = recorded.control
         return Response(
@@ -201,4 +229,43 @@ class ArbitrationDecisionView(AppAPIView):
         )
         return Response(
             {"analysis_id": item.analysis_id, "status": item.status, "verdict_key": item.verdict_key or None}
+        )
+
+
+class FoodsView(AppAPIView):
+    permission_classes = (*AppAPIView.permission_classes, IsActiveAnnotator)
+
+    @extend_schema(operation_id="listAnnotationFoods")
+    def get(self, request: Request, id: Any) -> Response:  # noqa: A002 - nom imposé par le contrat
+        item = selectors.reviewable_item(annotator=request.annotator, analysis_id=id)
+        if item is None:
+            raise NotFound()
+        return Response({"items": selectors.foods_for(item)})
+
+
+class StatsView(AppAPIView):
+    permission_classes = (*AppAPIView.permission_classes, IsActiveAnnotator)
+
+    @extend_schema(operation_id="getAnnotatorStats")
+    def get(self, request: Request) -> Response:
+        params = validated(TimezoneSerializer, request.query_params)
+        return Response(motivation.me_stats(annotator=request.annotator, tz=params["tz"]))
+
+
+class FieldPhotosView(AppAPIView):
+    permission_classes = (*AppAPIView.permission_classes, IsActiveAnnotator)
+    throttle_classes = (UserThrottle, AnnotationReviewThrottle)
+
+    @extend_schema(operation_id="createAnnotationFieldPhoto", request=FieldPhotoSerializer)
+    def post(self, request: Request) -> Response:
+        data = validated(FieldPhotoSerializer, request.data)
+        field = services.create_field_photo(
+            annotator=request.annotator,
+            upload_id=data["upload_id"],
+            dish_key=data["dish_key"],
+            portion=data.get("portion") or "",
+        )
+        return Response(
+            {"analysis_id": field.analysis_id, "dish_key": field.dish_key, "dish_label": field.dish_label},
+            status=status.HTTP_201_CREATED,
         )

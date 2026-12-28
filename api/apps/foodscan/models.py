@@ -114,6 +114,10 @@ class ScanReview(models.Model):
     # `is_correct` reste vide pour « je ne sais pas », qui n'est ni juste ni faux.
     judged_at = models.DateTimeField(null=True, blank=True)
     is_correct = models.BooleanField(null=True, blank=True)
+    # Ingrédients et portion corrigés par l'annotateur (F6), facultatifs :
+    # [{food_id, grams}] parmi les aliments publiés ; portion small | normal | large.
+    items = models.JSONField(default=list, blank=True)
+    portion = models.CharField(max_length=6, blank=True)
     # Photo conservée seulement si l'utilisateur y a consenti (clé du bucket privé).
     photo_key = models.CharField(max_length=255, blank=True)
     status = models.CharField(max_length=10, choices=Status.choices, default=Status.PROPOSED)

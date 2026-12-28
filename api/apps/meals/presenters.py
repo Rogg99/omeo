@@ -49,6 +49,7 @@ class AnnotationSource:
     low_confidence: bool
     alternatives: list[dict[str, Any]]
     photo_key: str
+    items: list[dict[str, Any]]  # [{food_id, label, grams}] reconnus par le scan
 
 
 def annotation_source(analysis_id: Any) -> AnnotationSource | None:
@@ -69,4 +70,9 @@ def annotation_source(analysis_id: Any) -> AnnotationSource | None:
         low_confidence=analysis.low_confidence,
         alternatives=list(analysis.alternatives or []),
         photo_key=analysis.upload.storage_key,
+        items=[
+            {"food_id": i.get("food_id"), "label": i.get("label"), "grams": i.get("grams")}
+            for i in (analysis.items or [])
+            if i.get("food_id")
+        ],
     )

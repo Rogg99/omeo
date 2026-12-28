@@ -38,6 +38,7 @@ from apps.annotation.models import (
     Annotator,
     AnnotatorInvitation,
     ControlOrigin,
+    FieldPhoto,
     ItemReason,
     ItemStatus,
 )
@@ -49,7 +50,10 @@ from apps.foodscan.images import UnsupportedImageError, prepare_image
 from apps.foodscan.models import ScanReview
 from apps.foodscan.regions import normalize_country
 from apps.foodscan.schemas import clean_label, normalize_key
+from apps.meals import services as meals
 from apps.meals.presenters import annotation_source
+from apps.core.models import ContentStatus
+from apps.nutrition.models import Food
 
 logger = logging.getLogger(__name__)
 
@@ -210,11 +214,68 @@ def enqueue_analysis(*, analysis_id: Any, reason: str) -> AnnotationItem | None:
         confidence=source.confidence,
         low_confidence=source.low_confidence,
         alternatives=_clean_alternatives(source.alternatives, predicted_key),
+        items=source.items,
     )
     item.priority = _priority(item, {})
     item.save()
+    if reason == ItemReason.FIELD:
+        _record_author_label(item)
     transaction.on_commit(lambda: current_app.send_task(PREPARE_MEDIA_TASK, args=[str(item.pk)]))
     return item
+
+
+def _record_author_label(item: AnnotationItem) -> None:
+    """Photo de terrain : le plat donné par l'auteur compte comme son avis sur l'analyse."""
+    field = FieldPhoto.objects.select_related("annotator__user").filter(analysis_id=item.analysis_id).first()
+    if field is None:
+        return
+    confirm = field.dish_key == item.predicted_key
+    foodscan.submit_review(
+        user=field.annotator.user,
+        country=item.country,
+        analysis_id=item.analysis_id,
+        predicted_key=item.predicted_key,
+        predicted_label=item.predicted_label,
+        correct_key="" if confirm else field.dish_key,
+        correct_label="" if confirm else field.dish_label,
+        source=ScanReview.Source.ANNOTATION,
+        verdict=ScanReview.Verdict.CONFIRM if confirm else ScanReview.Verdict.WRONG_DISH,
+        portion=field.portion,
+        rebuild=False,
+    )
+    field.enqueued_at = timezone.now()
+    field.save(update_fields=["enqueued_at", "updated_at"])
+    _refresh_item(item)
+    if not confirm:
+        country = item.country
+        transaction.on_commit(lambda: current_app.send_task(REBUILD_RULES_TASK, args=[country]))
+
+
+@transaction.atomic
+def create_field_photo(*, annotator: Annotator, upload_id: Any, dish_key: str, portion: str) -> FieldPhoto:
+    """
+    Photo de terrain (F7). Exige le consentement à la conservation des photos (409 `photo_consent_required`),
+    un plat connu du pays, et au plus ANNOTATION_FIELD_PHOTOS_PER_DAY photos par jour.
+    """
+    if not consent_granted(user_id=annotator.user_id, kind=ConsentKind.PHOTO_TRAINING):
+        raise Conflict(code="photo_consent_required", detail="photo_training consent required")
+    since = timezone.now() - timedelta(days=1)
+    if annotator.field_photos.filter(created_at__gte=since).count() >= int(
+        _setting("ANNOTATION_FIELD_PHOTOS_PER_DAY", 20)
+    ):
+        raise Conflict(code="field_photo_limit", detail="daily field photo limit reached")
+    key = normalize_key(dish_key)
+    dish = next((c for c in selectors.dish_candidates(country=annotator.country) if c.key == key), None)
+    if dish is None:
+        raise ValidationFailed(errors={"dish_key": [{"code": "invalid", "message": "unknown dish for this country"}]})
+    analysis = meals.create_field_analysis(user=annotator.user, upload_id=upload_id)
+    return FieldPhoto.objects.create(
+        annotator=annotator, analysis_id=analysis.pk, dish_key=dish.key, dish_label=dish.name, portion=portion
+    )
+
+
+def is_field_photo(analysis_id: Any) -> bool:
+    return FieldPhoto.objects.filter(analysis_id=analysis_id).exists()
 
 
 def _thumbnail(jpeg: bytes) -> bytes:
@@ -334,6 +395,17 @@ def _refresh_item(item: AnnotationItem) -> None:
             quality.add_control(item, expected=answer, origin=ControlOrigin.CONSENSUS)
 
 
+def _clean_items(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Ingrédients corrigés (F6) : aliments publiés seulement, un par aliment, masse en grammes."""
+    ids = [str(i["food_id"]) for i in items]
+    published = {
+        str(pk) for pk in Food.objects.filter(pk__in=ids, status=ContentStatus.PUBLISHED).values_list("pk", flat=True)
+    }
+    if len(set(ids)) != len(ids) or not set(ids) <= published:
+        raise ValidationFailed(errors={"items": [{"code": "invalid", "message": "unknown or duplicated food"}]})
+    return [{"food_id": str(i["food_id"]), "grams": int(i["grams"])} for i in items]
+
+
 def _corrected_dish(*, item: AnnotationItem, key: str) -> tuple[str, str]:
     """Plat corrigé choisi parmi les alternatives de l'IA ou les fiches du pays : jamais de texte libre."""
     normalized = normalize_key(key)
@@ -372,6 +444,8 @@ def record_review(
     corrected_dish_key: str | None,
     unusable_reason: str | None,
     duration_ms: int | None,
+    items: list[dict[str, Any]] | None = None,
+    portion: str | None = None,
 ) -> ReviewRecorded:
     """
     Avis d'un annotateur. Un nouvel avis sur la même analyse remplace le précédent. Sur une photo de
@@ -394,6 +468,8 @@ def record_review(
         correct_key, correct_label = _corrected_dish(item=item, key=corrected_dish_key or "")
     if verdict == ScanReview.Verdict.UNUSABLE and not unusable_reason:
         raise ValidationFailed(errors={"unusable_reason": [{"code": "required", "message": "required for unusable"}]})
+    names_dish = verdict in (ScanReview.Verdict.CONFIRM, ScanReview.Verdict.WRONG_DISH)
+    clean_items = _clean_items(items) if names_dish and items else []
 
     review = foodscan.submit_review(
         user=annotator.user,
@@ -408,6 +484,8 @@ def record_review(
         unusable_reason=unusable_reason or "",
         duration_ms=duration_ms,
         is_control=control is not None,
+        items=clean_items,
+        portion=(portion or "") if names_dish else "",
         rebuild=False,
     )
     if control is not None:

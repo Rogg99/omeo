@@ -216,16 +216,58 @@ Chaque avertissement est **expliqué** (le chiffre et la raison) et propose une 
 - **Minimum de paiement** (`ANNOTATION_PAYROLL_MIN_PAYOUT_USD`, 1 USD par défaut) : en dessous, pour éviter que les frais de transfert dépassent le gain, le montant est **cumulé** sur le relevé suivant, jamais perdu.
 - **Avis en attente** : un avis pas encore jugé (pas de verdict final) compte dans la semaine où il est **jugé**, pas celle où il est donné. L'app distingue *corrects*, *en attente* et *non comptés*.
 - **Clôture** : chaque lundi, tâche `annotation.close_payroll_week` (idempotente) qui fige le relevé (`PayrollStatement`).
-- **Paiement manuel.** Omeo ne fait **aucun virement automatique** et n'est relié à aucun service de paiement. Seul le relevé est calculé par la tâche. Ensuite :
-  1. une personne du rôle `finance` relit et **approuve** le relevé (quatre yeux, D27 : jamais la personne qui le marquera payé, si possible) ;
-  2. elle effectue elle-même le transfert, hors Omeo (mobile money ou autre moyen choisi par l'annotateur) ;
-  3. elle marque le relevé **payé** dans l'admin, avec la date, le moyen, la référence de la transaction et, si besoin, une capture du reçu.
+- **Paiement manuel, piloté par un rapport Telegram.** Omeo ne fait **aucun virement** et n'est relié à aucun service de paiement. Le relevé est calculé automatiquement, puis l'équipe paie à la main à partir du rapport du lundi (voir ci-dessous). Un relevé d'un compte suspendu est **gelé** : il apparaît dans le rapport, marqué « ne pas payer ».
 
-  Un relevé approuvé mais non payé 3 jours après est rappelé à `finance`. Un relevé d'un compte suspendu est **gelé** jusqu'à examen.
+#### Rapport de paie Telegram (chaque lundi à 08:00)
+
+Tâche `annotation.send_payroll_report`, lundi 08:00 heure de Douala (Africa/Douala), envoyée par le bot d'administration sur la conversation finance (liste blanche `TELEGRAM_CHAT_IDS`, voir [bot-telegram-admin.md](../../technique/bot-telegram-admin.md)). Elle part après la clôture de la semaine et reprend **tous les comptes annotateurs**, y compris ceux à 0 USD.
+
+Contenu :
+
+```
+💰 Paie annotateurs — semaine du 21 au 27 déc. 2026
+Total à payer : 48,36 USD · 23 comptes à payer · 4 sous le minimum · 1 gelé
+
+À PAYER
+1. Awa N. (CM) · 412 retours corrects · 8,24 USD
+   📱 Mobile money · MTN MoMo · +237 6•• ••• 412 · titulaire : Awa Ngono
+2. Paul E. (CM) · 250 retours corrects · 5,00 USD
+   💳 Carte · Afriland First Bank · •••• 4821 · titulaire : Paul Essomba
+…
+SOUS LE MINIMUM (cumulé sur la semaine suivante)
+- Marie T. (CM) · 31 retours · 0,62 USD (cumul 0,62 USD)
+GELÉS (ne pas payer)
+- Jean K. (CM) · 310 retours · 6,20 USD · compte suspendu
+SANS RETOUR CETTE SEMAINE
+- Luc M. (CM) · 0 retour
+```
+
+Règles :
+- **Un message par lot de 30 comptes** si la liste dépasse la taille maximale d'un message Telegram, numérotés « 1/3, 2/3… ».
+- **Données de paiement masquées** dans Telegram : les numéros de téléphone et de carte n'y apparaissent qu'en partie (4 derniers chiffres). Les numéros complets se lisent dans l'admin (rôle `finance`, double authentification), où se fait le paiement. Telegram n'est pas un canal chiffré de bout en bout pour les bots.
+- **Idempotente** : la tâche n'envoie qu'un rapport par semaine ; un renvoi manuel est possible depuis l'admin.
+- Après le paiement, `finance` marque chaque relevé **payé** dans l'admin (date, référence de la transaction). Le rapport du lundi suivant rappelle les relevés de la semaine précédente encore non payés.
+
+#### Données de paiement obligatoires (profil de l'annotateur)
+
+Un annotateur **ne peut pas commencer à annoter** tant que son profil de paiement n'est pas complet. L'écran est le premier de l'app après l'invitation, avec des choix à toucher plutôt que du texte :
+
+| Canal | Champs obligatoires |
+|---|---|
+| 📱 **Mobile money** | opérateur (liste par pays : MTN MoMo, Orange Money…), numéro de téléphone au format international et vérifié par code SMS, nom complet du titulaire |
+| 💳 **Carte** | nom complet du titulaire, banque émettrice (liste), numéro de carte (vérifié par la clé de Luhn), pays de la carte |
+
+Commun aux deux : nom légal de l'annotateur, pays, et case à cocher confirmant que le compte lui appartient.
+
+Sécurité :
+- les données de paiement sont **chiffrées au repos** (Fernet, comme les secrets des fournisseurs dans `core/integrations.py`) et jamais journalisées ;
+- **jamais de date d'expiration ni de code CVV** : on ne stocke que ce qui sert à recevoir un transfert ;
+- un changement de canal ou de numéro demande une nouvelle vérification (code SMS pour le mobile money), prévient l'annotateur et apparaît dans le rapport suivant avec la mention « ⚠️ coordonnées modifiées cette semaine » ;
+- l'annotateur peut modifier ses données à tout moment ; l'équipe ne peut que les consulter.
 - **Fraude** : un avis reconnu frauduleux après coup est retiré du relevé suivant (régularisation visible, jamais silencieuse).
 - **Plafond** de sécurité par annotateur et par semaine (`ANNOTATION_PAYROLL_WEEKLY_CAP_USD`), au-delà examen manuel.
 
-**Dans l'app (onglet Moi)** : gain de la semaine en cours (« 34 retours corrects = 0,68 USD »), avis en attente, montant cumulé sous le minimum, historique des relevés et statut de paiement (préparé, approuvé, payé).
+**Dans l'app (onglet Moi)** : gain de la semaine en cours (« 34 retours corrects = 0,68 USD »), avis en attente, montant cumulé sous le minimum, historique des relevés et statut de paiement (à payer, payé), canal de paiement enregistré.
 
 ### F16 — Panneau admin : annotateurs
 
@@ -250,11 +292,10 @@ Nouvelle section **Annotation** dans l'admin Next (rôles `moderation` et `finan
 | Anomalie détectée (rafales, réponses identiques, vitesse) | `moderation` |
 | Chute brutale du score (−15 points en une semaine) | `moderation` |
 | Accord global d'un pays sous 80 % sur les contrôles | `moderation` + référent pays |
-| Relevés de la semaine prêts à approuver, total en USD | `finance` |
-| Relevés approuvés non payés depuis 3 jours | `finance` |
+| Rapport de paie du lundi 08:00 (liste complète et canaux de paiement) | `finance` |
 | Relevé au-dessus du plafond, ou relevé gelé | `finance` + `moderation` |
 
-**Paie (manuelle)** : liste des relevés de la semaine avec le numéro de paiement de chaque annotateur (mobile money), détail par annotateur, approbation (quatre yeux), export CSV pour faire les transferts à la main, puis marquage « payé » avec la date, le moyen, la référence de la transaction et le reçu facultatif. Filtres *à approuver*, *à payer*, *payés*, *gelés*.
+**Paie (manuelle)** : relevés de la semaine avec le canal de paiement complet de chaque annotateur (mobile money ou carte, numéros en clair pour `finance` uniquement), marquage « payé » avec la date et la référence de la transaction, renvoi du rapport Telegram. Filtres *à payer*, *payés*, *gelés*.
 
 ### F11 — Motivation (onglet Moi)
 - série de jours, objectif quotidien (ex. 30 avis), badges par plat maîtrisé ;
@@ -281,7 +322,8 @@ Tout passe par le contrat OpenAPI existant, sous un préfixe dédié et des perm
 | `GET /annotation/me/warnings` | Avertissements reçus et non lus (F14) |
 | `GET /annotation/me/payroll` | Gain en cours, avis corrects / en attente / non comptés, montant cumulé sous le minimum, relevés (F15) |
 | `GET /admin/annotation/annotators` · `GET …/{id}` · `POST …/{id}/status` | Liste, fiche, remise à niveau, suspension, réactivation (F16) |
-| `GET /admin/annotation/payroll?week=…` · `POST …/{id}/approve` · `POST …/{id}/paid` | Relevés hebdomadaires, approbation quatre yeux, paiement (F15, F16) |
+| `GET /annotation/me/payout-method` · `PUT …` · `POST …/verify` | Profil de paiement obligatoire : mobile money ou carte, vérification par SMS (F15) |
+| `GET /admin/annotation/payroll?week=…` · `POST …/{id}/paid` · `POST …/report` | Relevés hebdomadaires, marquage payé, renvoi du rapport Telegram (F15, F16) |
 | `GET /annotation/arbitration` · `POST …/{id}/decision` | Arbitrage des validateurs (F8) |
 
 Côté serveur, `PUT …/review` appelle `foodscan.services.submit_review` : le consensus et les garde-fous existants s'appliquent tels quels. Prérequis communs avec l'app principale : `corrected_dish_label` dans `FeedbackInput` et le motif `wrong_dish` (question ouverte n°1 de foodscan).
@@ -289,11 +331,12 @@ Côté serveur, `PUT …/review` appelle `foodscan.services.submit_review` : le 
 ## Données à ajouter
 
 - `ScanReview` : `source` (`app`, `annotation`), `verdict`, `unusable_reason`, `duration_ms` (détection des réponses trop rapides), `is_control`.
-- `Annotator` : utilisateur, pays, fuseau, score de fiabilité, palier, nombre d'avis jugés, statut (actif, en remise à niveau, suspendu), moyen de paiement, date d'invitation.
+- `Annotator` : utilisateur, pays, fuseau, score de fiabilité, palier, nombre d'avis jugés, statut (actif, en remise à niveau, suspendu), date d'invitation.
+- `PayoutMethod` : annotateur (un seul actif), canal (`mobile_money`, `card`), opérateur ou banque, numéro chiffré, 4 derniers chiffres (affichage), nom du titulaire, nom légal, pays, vérifié le, modifié le.
 - `ScanReview` (suite) : `judged_at`, `is_correct`, `payable` (calculé au jugement, selon le palier au moment de l'avis).
 - `ReliabilitySnapshot` : score et palier par annotateur et par jour (courbes F14, F16).
 - `AnnotatorWarning` : annotateur, type, valeurs (score, seuil), envoyé le, lu le.
-- `PayrollStatement` : annotateur, semaine, retours corrects, montant en centimes USD, cumul entrant et sortant (sous le minimum), régularisations, statut (`draft`, `approved`, `paid`, `frozen`), approuvé par, référence de paiement.
+- `PayrollStatement` : annotateur, semaine, retours corrects, montant en centimes USD, cumul entrant et sortant (sous le minimum), régularisations, statut (`to_pay`, `below_minimum`, `paid`, `frozen`), canal utilisé, payé par, payé le, référence de la transaction.
 - `ControlSample` : analyse de référence avec sa réponse attendue.
 - `DishProposal` : libellé nettoyé, photo, auteur, statut de relecture.
 
@@ -344,7 +387,8 @@ Tout le circuit tourne sans intervention humaine, en dehors des avis eux-mêmes 
 | `annotation.expire_items` | chaque jour, 01:30 | Ferme les analyses sans verdict après 14 jours (statut `expired`) ; plus de proposition F13 après 7 jours |
 | `annotation.detect_anomalies` | toutes les heures | Réponses trop rapides, toujours identiques, rafales : suspension automatique et alerte |
 | `annotation.propose_dishes` | chaque jour, 03:00 | Regroupe les « plat absent » proches (trigram) ; au-delà de 5 propositions distinctes, crée une `DishProposal` à relire |
-| `annotation.close_payroll_week` | chaque heure le lundi (par fuseau) | Clôt la semaine des annotateurs dont le lundi 00:00 local est passé : compte les retours corrects payables, calcule le montant (0,02 USD par retour correct), le cumul sous le minimum et les régularisations ; crée le `PayrollStatement` en `draft` ; gèle les comptes suspendus ; prévient `finance` |
+| `annotation.close_payroll_week` | chaque heure le lundi (par fuseau) | Clôt la semaine des annotateurs dont le lundi 00:00 local est passé : compte les retours corrects payables, calcule le montant (0,02 USD par retour correct), le cumul sous le minimum et les régularisations ; crée le `PayrollStatement` ; gèle les comptes suspendus |
+| `annotation.send_payroll_report` | lundi 08:00 (Africa/Douala) | Rapport de paie Telegram : liste complète des comptes, montants, canaux de paiement masqués, sous le minimum, gelés, impayés de la semaine précédente |
 | `annotation.send_warnings` | toutes les heures | Compare palier et signaux aux seuils, crée les `AnnotatorWarning` (au plus un par jour, sauf suspension), notifie l'annotateur (F14) et l'admin (F16) |
 | `annotation.snapshot_reliability` | chaque jour, 00:30 | Fige score et palier du jour pour les courbes |
 | `annotation.daily_report` | chaque jour, 22:00 | Bilan au bot Telegram : avis du jour, file restante, règles activées ou rejetées, annotateurs suspendus |
@@ -410,6 +454,6 @@ F14 (score et avertissements dans l'app) et F16 (panneau admin) arrivent avec le
 ## Questions ouvertes
 
 1. App séparée, ou mode « annotation » caché dans l'app principale (moins de maintenance, même binaire) ?
-2. Paiement des annotateurs : moyen (mobile money, autre), frais de transfert à la charge de qui, cadre légal et fiscal par pays (statut de l'annotateur).
+2. Paiement des annotateurs : frais de transfert à la charge de qui, cadre légal et fiscal par pays (statut de l'annotateur).
 3. Conversion des 2 USD en monnaie locale : taux du jour de la clôture, ou taux fixé par l'équipe ?
 4. Faut-il montrer aux annotateurs le consensus après leur vote (pédagogique) ou jamais (risque d'influence sur les votes suivants) ?

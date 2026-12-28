@@ -476,6 +476,14 @@ Tout le circuit tourne sans intervention humaine, en dehors des avis eux-mêmes 
 - Verdict provisoire (sans fiabilité, en attendant le lot 3) : 3 réponses identiques tranchent l'analyse (`verified` ou `unusable`) ; 6 avis sans accord la passent `disputed` (arbitrage F8).
 - Reste à faire pour clore le lot 1 : l'écran de consentement `photo_training` dans l'app Omeo, et le client d'annotation (question ouverte n°1).
 
+**État du lot 2 (2026-12-28)** : contrat 1.10.0, `GET /annotation/dishes` et `GET /annotation/dishes/{key}`.
+- Calculé sur les avis des annotateurs du pays (les 👍/👎 des usagers ne comptent pas). « Aujourd'hui » commence à minuit dans le fuseau du téléphone (paramètre `tz`) ; « Semaine » = 7 jours glissants.
+- État d'un plat : *consensus* si toutes ses analyses de la période sont tranchées, *à trancher* si l'une est en arbitrage, *en cours* sinon. *Nouveau* : premier avis sur ce plat dans la période.
+- Semaine : avis par jour, part des avis qui confirment l'IA et écart en points avec les 7 jours précédents, 5 confusions les plus fréquentes.
+- Filtre *Peu d'avis* : moins de 3 avis (seuil d'un verdict). Les filtres s'appliquent dans l'app.
+- App : onglets Aujourd'hui, Semaine, Moi, bouton flottant **Annoter** ; le détail d'un plat lance la file filtrée sur ce plat. Le sélecteur segmenté Jour / Semaine n'a pas été ajouté : il ferait doublon avec les onglets.
+- Restent hors lot 2 : la galerie ne s'agrandit pas encore en plein écran.
+
 F14 (score et avertissements dans l'app) et F16 (panneau admin) arrivent avec le lot 3. F15 (paie) doit être prêt **avant le premier lundi de campagne rémunérée**.
 
 ## Questions ouvertes

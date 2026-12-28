@@ -28,6 +28,7 @@ from django.db import transaction
 from django.db.models import Exists, OuterRef, QuerySet
 from django.utils import timezone
 
+from apps.annotation import vigilance
 from apps.annotation.models import (
     AnnotationItem,
     Annotator,
@@ -211,6 +212,7 @@ def score_annotator(*, annotator_id: Any) -> Annotator | None:
             before={"tier": before},
             after={"tier": annotator.tier, "reliability": annotator.reliability},
         )
+        vigilance.on_tier_change(annotator, before)
     return annotator
 
 

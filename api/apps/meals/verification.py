@@ -46,6 +46,12 @@ def clear_pending(user_id: Any) -> None:
     Analysis.objects.filter(user_id=user_id, review_status=ReviewStatus.PENDING).update(review_status="")
 
 
+def clear_pending_for(analysis_ids: list[Any]) -> None:
+    """Analyses fermées sans verdict : plus de vérification annoncée à l'usager."""
+    if analysis_ids:
+        Analysis.objects.filter(pk__in=analysis_ids, review_status=ReviewStatus.PENDING).update(review_status="")
+
+
 def _shown_key(analysis: Analysis) -> str:
     return normalize_key(analysis.corrected_dish_label or analysis.dish_label)
 

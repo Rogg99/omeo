@@ -69,6 +69,8 @@ class Annotator(BaseModel):
     window_start = models.DateTimeField(null=True, blank=True)
     # Validateur du pays : tranche les analyses en désaccord (F8). Nommé par l'équipe.
     is_validator = models.BooleanField(default=False)
+    # Motif montré sur l'écran de suspension (F14) : anomaly | reliability | team.
+    suspended_reason = models.CharField(max_length=12, blank=True)
 
     class Meta:
         indexes: ClassVar[list[models.Index]] = [models.Index(fields=["country", "status"])]
@@ -86,6 +88,7 @@ class ItemStatus(models.TextChoices):
     UNUSABLE = "unusable"  # assez d'annotateurs jugent la photo inexploitable
     DISPUTED = "disputed"  # trop d'avis sans accord : à trancher par un validateur (lot 3)
     WITHDRAWN = "withdrawn"  # consentement retiré par l'usager : photo supprimée
+    EXPIRED = "expired"  # sans verdict après ANNOTATION_EXPIRE_DAYS jours
 
 
 class AnnotationItem(BaseModel):
@@ -165,3 +168,43 @@ class FieldPhoto(BaseModel):
 
     class Meta:
         indexes: ClassVar[list[models.Index]] = [models.Index(fields=["annotator", "-created_at"])]
+
+
+class WarningKind(models.TextChoices):
+    """Avertissements de l'annotateur (F14) : expliqués, jamais bloquants sauf suspension."""
+
+    TIER_WATCH = "tier_watch"  # passage en 🟡
+    TOO_FAST = "too_fast"  # avis sous ANNOTATION_MIN_REVIEW_MS
+    SAME_ANSWERS = "same_answers"  # réponses toutes identiques
+    RETRAIN = "retrain"  # passage en 🟠
+    SUSPENDED = "suspended"  # 🔴
+    TIER_UP = "tier_up"  # remontée de palier (message positif)
+
+
+class AnnotatorWarning(BaseModel):
+    annotator = models.ForeignKey(Annotator, on_delete=models.CASCADE, related_name="warnings")
+    kind = models.CharField(max_length=14, choices=WarningKind.choices)
+    # Chiffres de l'explication (score, nombre d'avis trop rapides…) ; jamais de donnée d'un autre usager.
+    params = models.JSONField(default=dict, blank=True)
+    read_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        indexes: ClassVar[list[models.Index]] = [models.Index(fields=["annotator", "-created_at"])]
+
+
+class ReliabilitySnapshot(models.Model):
+    """Score et palier figés chaque jour (courbe sur 4 semaines, F14 et F16)."""
+
+    annotator = models.ForeignKey(Annotator, on_delete=models.CASCADE, related_name="snapshots")
+    day = models.DateField()
+    reliability = models.FloatField(null=True, blank=True)
+    tier = models.CharField(max_length=12, choices=Tier.choices)
+    judged_count = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(fields=["annotator", "day"], name="annotation_snapshot_unique_day")
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.annotator_id} {self.day} {self.tier}"

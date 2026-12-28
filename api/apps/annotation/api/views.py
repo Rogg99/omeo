@@ -11,7 +11,7 @@ from rest_framework import serializers, status
 from rest_framework.request import Request
 from rest_framework.response import Response
 
-from apps.annotation import motivation, quality, selectors, services, stats
+from apps.annotation import motivation, quality, selectors, services, stats, vigilance
 from apps.annotation.permissions import IsActiveAnnotator, IsValidator, NotAnnotator
 from apps.core.errors import NotFound
 from apps.core.throttles import AnnotationInviteThrottle, AnnotationReviewThrottle, UserThrottle
@@ -250,6 +250,36 @@ class StatsView(AppAPIView):
     def get(self, request: Request) -> Response:
         params = validated(TimezoneSerializer, request.query_params)
         return Response(motivation.me_stats(annotator=request.annotator, tz=params["tz"]))
+
+
+def warning_out(warning: Any) -> dict[str, Any]:
+    return {
+        "id": warning.pk,
+        "kind": warning.kind,
+        "params": warning.params,
+        "read": warning.read_at is not None,
+        "created_at": warning.created_at,
+    }
+
+
+class WarningsView(AppAPIView):
+    permission_classes = (*AppAPIView.permission_classes, IsActiveAnnotator)
+
+    @extend_schema(operation_id="listAnnotatorWarnings")
+    def get(self, request: Request) -> Response:
+        rows = vigilance.warnings_for(request.annotator)
+        return Response(
+            {"warnings": [warning_out(w) for w in rows], "unread_count": sum(1 for w in rows if w.read_at is None)}
+        )
+
+
+class WarningsReadView(AppAPIView):
+    permission_classes = (*AppAPIView.permission_classes, IsActiveAnnotator)
+
+    @extend_schema(operation_id="markAnnotatorWarningsRead", request=None)
+    def post(self, request: Request) -> Response:
+        vigilance.mark_read(request.annotator)
+        return Response(status=status.HTTP_204_NO_CONTENT)
 
 
 class FieldPhotosView(AppAPIView):

@@ -179,11 +179,13 @@ def annotator_out(annotator: Annotator) -> dict[str, Any]:
     retrain = None
     if annotator.tier == Tier.RETRAIN:
         retrain = {"passed": quality.retrain_progress(annotator), "required": quality.retrain_cards()}
+    suspended = annotator.status == AnnotatorStatus.SUSPENDED
     return {
         "country": annotator.country,
         "status": annotator.status,
         "since": annotator.created_at,
         "is_validator": annotator.is_validator,
+        "suspended_reason": (annotator.suspended_reason or "team") if suspended else None,
         "reliability": {
             "tier": annotator.tier,
             "score_percent": None if annotator.reliability is None else round(annotator.reliability * 100),

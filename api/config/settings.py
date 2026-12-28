@@ -328,6 +328,12 @@ CELERY_BEAT_SCHEDULE = {
     "blog-topic": {"task": "apps.blog.tasks.topic_pick", "schedule": crontab(day_of_week=1, hour=8, minute=0)},
     "blog-draft": {"task": "apps.blog.tasks.draft_generate", "schedule": crontab(day_of_week=1, hour=9, minute=0)},
     "blog-publish": {"task": "apps.blog.tasks.publish", "schedule": crontab(day_of_week=2, hour=7, minute=0)},
+    "annotation-anomalies": {"task": "apps.annotation.tasks.detect_anomalies", "schedule": crontab(minute=7)},
+    "annotation-snapshots": {
+        "task": "apps.annotation.tasks.snapshot_reliability",
+        "schedule": crontab(hour=0, minute=30),
+    },
+    "annotation-expiry": {"task": "apps.annotation.tasks.expire_items", "schedule": crontab(hour=1, minute=30)},
     "blog-search": {"task": "apps.blog.tasks.search_sync", "schedule": crontab(day_of_week=0, hour=5, minute=0)},
     "finance-report": {"task": "apps.alerts.tasks.daily_finance_report", "schedule": crontab(hour=23, minute=0)},
 }
@@ -377,6 +383,11 @@ ANNOTATION_MASTERY_MIN = env.int("ANNOTATION_MASTERY_MIN", default=20)
 ANNOTATION_MASTERY_SCORE = env.float("ANNOTATION_MASTERY_SCORE", default=0.9)
 ANNOTATION_LEADERBOARD_SIZE = env.int("ANNOTATION_LEADERBOARD_SIZE", default=10)
 ANNOTATION_FIELD_PHOTOS_PER_DAY = env.int("ANNOTATION_FIELD_PHOTOS_PER_DAY", default=20)
+ANNOTATION_MIN_REVIEW_MS = env.int("ANNOTATION_MIN_REVIEW_MS", default=2000)  # sous ce temps : avis trop rapide
+ANNOTATION_TOO_FAST_COUNT = env.int("ANNOTATION_TOO_FAST_COUNT", default=5)  # par heure, avant avertissement
+ANNOTATION_SAME_ANSWERS_STREAK = env.int("ANNOTATION_SAME_ANSWERS_STREAK", default=30)
+ANNOTATION_BURST_MAX = env.int("ANNOTATION_BURST_MAX", default=150)  # avis en 10 min : suspension automatique
+ANNOTATION_EXPIRE_DAYS = env.int("ANNOTATION_EXPIRE_DAYS", default=14)
 ANNOTATION_USER_APPLY_DAYS = env.int("ANNOTATION_USER_APPLY_DAYS", default=7)  # offre « Appliquer » (F13)
 
 # ───────────────────────── Proxy et sécurité ─────────────────────────

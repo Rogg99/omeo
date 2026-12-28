@@ -9,6 +9,8 @@ from apps.annotation.api import views
 urlpatterns = [
     path("annotation/me", views.AnnotatorView.as_view()),
     path("annotation/me/stats", views.StatsView.as_view()),
+    path("annotation/me/warnings", views.WarningsView.as_view()),
+    path("annotation/me/warnings/read", views.WarningsReadView.as_view()),
     path("annotation/field-photos", views.FieldPhotosView.as_view()),
     path("annotation/invitations/accept", views.AcceptInvitationView.as_view()),
     path("annotation/queue", views.QueueView.as_view()),

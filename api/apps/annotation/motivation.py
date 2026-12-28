@@ -18,6 +18,7 @@ from django.db.models import Count, Q
 from django.db.models.functions import TruncDate
 from django.utils import timezone
 
+from apps.annotation import vigilance
 from apps.annotation.models import Annotator, AnnotatorStatus
 from apps.foodscan.models import ConfusionRule, ScanReview
 
@@ -153,4 +154,5 @@ def me_stats(*, annotator: Annotator, tz: ZoneInfo, now: datetime | None = None)
         "badges": badges,
         "weak_dishes": weak,
         "leaderboard": _leaderboard(annotator, week_start),
+        "reliability_history": vigilance.history(annotator),
     }

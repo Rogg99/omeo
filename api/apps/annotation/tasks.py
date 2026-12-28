@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from celery import shared_task
 
-from apps.annotation import quality, services
+from apps.annotation import quality, services, vigilance
 from apps.foodscan import services as foodscan
 
 
@@ -31,3 +31,18 @@ def withdraw_user_items(user_id: str) -> None:
 @shared_task(name=quality.SCORE_TASK, acks_late=True, ignore_result=True)
 def score_annotator(annotator_id: str) -> None:
     quality.score_annotator(annotator_id=annotator_id)
+
+
+@shared_task(name="apps.annotation.tasks.detect_anomalies", acks_late=True, ignore_result=True)
+def detect_anomalies() -> None:
+    vigilance.detect_anomalies()
+
+
+@shared_task(name="apps.annotation.tasks.snapshot_reliability", acks_late=True, ignore_result=True)
+def snapshot_reliability() -> None:
+    vigilance.snapshot_reliability()
+
+
+@shared_task(name="apps.annotation.tasks.expire_items", acks_late=True, ignore_result=True)
+def expire_items() -> None:
+    vigilance.expire_items()

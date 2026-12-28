@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Omeo API
-  version: 1.13.0
+  version: 1.14.0
   summary: API unique d'Omeo (mobile, admin, site web).
   license:
     name: Propriétaire, tous droits réservés
@@ -2722,6 +2722,28 @@ paths:
             application/json:
               schema: { $ref: "#/components/schemas/AnnotatorStats" }
         "400": { $ref: "#/components/responses/ValidationError" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+  /annotation/me/warnings:
+    get:
+      tags: [annotation]
+      operationId: listAnnotatorWarnings
+      summary: Avertissements reçus (F14), du plus récent au plus ancien, 20 au plus
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AnnotatorWarnings" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+  /annotation/me/warnings/read:
+    post:
+      tags: [annotation]
+      operationId: markAnnotatorWarningsRead
+      summary: Marque tous les avertissements comme lus
+      responses:
+        "204": { description: Lus }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
   /annotation/field-photos:
@@ -6046,6 +6068,10 @@ components:
         since: { type: string, format: date-time }
         is_validator: { type: boolean, description: Peut trancher les analyses en désaccord (F8) }
         reliability: { $ref: "#/components/schemas/AnnotatorReliability" }
+        suspended_reason:
+          type: [string, "null"]
+          enum: [anomaly, reliability, team, null]
+          description: Motif montré sur l écran de suspension (F14) ; null pour un compte actif
     AnnotatorTier:
       type: string
       enum: [calibrating, good, watch, retrain, suspended]
@@ -6130,7 +6156,7 @@ components:
         dish_label: { type: string }
     AnnotatorStats:
       type: object
-      required: [today_count, daily_goal, streak_days, week_count, week_correct, rules_this_week, badges, weak_dishes, leaderboard]
+      required: [today_count, daily_goal, streak_days, week_count, week_correct, rules_this_week, badges, weak_dishes, leaderboard, reliability_history]
       properties:
         today_count: { type: integer, minimum: 0 }
         daily_goal: { type: integer, minimum: 1 }
@@ -6175,6 +6201,39 @@ components:
                   name: { type: string, description: Prénom et initiale du nom }
                   points: { type: integer, minimum: 0 }
                   me: { type: boolean }
+        reliability_history:
+          type: array
+          description: Score et palier figés chaque nuit, sur 28 jours au plus, du plus ancien au plus récent (F14)
+          items:
+            type: object
+            required: [day, score_percent, tier]
+            properties:
+              day: { type: string, format: date }
+              score_percent: { type: [integer, "null"], minimum: 0, maximum: 100 }
+              tier: { $ref: "#/components/schemas/AnnotatorTier" }
+    AnnotatorWarningKind:
+      type: string
+      enum: [tier_watch, too_fast, same_answers, retrain, suspended, tier_up]
+    AnnotatorWarning:
+      type: object
+      required: [id, kind, params, read, created_at]
+      properties:
+        id: { type: string, format: uuid }
+        kind: { $ref: "#/components/schemas/AnnotatorWarningKind" }
+        params:
+          type: object
+          additionalProperties: true
+          description: Chiffres de l explication (score_percent, count, reason)
+        read: { type: boolean }
+        created_at: { type: string, format: date-time }
+    AnnotatorWarnings:
+      type: object
+      required: [warnings, unread_count]
+      properties:
+        warnings:
+          type: array
+          items: { $ref: "#/components/schemas/AnnotatorWarning" }
+        unread_count: { type: integer, minimum: 0 }
     AnnotationDishFamily: { type: string, enum: [sauce, grill, starch, fritter, soup, street, other] }
     AnnotationCandidates:
       type: object

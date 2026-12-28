@@ -244,9 +244,10 @@ SANS RETOUR CETTE SEMAINE
 
 Règles :
 - **Un message par lot de 30 comptes** si la liste dépasse la taille maximale d'un message Telegram, numérotés « 1/3, 2/3… ».
-- **Données de paiement masquées** dans Telegram : les numéros de téléphone et de carte n'y apparaissent qu'en partie (4 derniers chiffres). Les numéros complets se lisent dans l'admin (rôle `finance`, double authentification), où se fait le paiement. Telegram n'est pas un canal chiffré de bout en bout pour les bots.
+- **Aucun paiement depuis Omeo, ni depuis l'admin.** Pour des raisons de sécurité, ni l'API ni l'admin n'ont de fonction de paiement (payout), ni de lien avec un service de paiement. Les transferts se font uniquement hors Omeo, à partir du rapport. Le rôle `finance` ne fait aucun payout dans l'admin.
+- **Données de paiement masquées** dans Telegram : les numéros de téléphone et de carte n'y apparaissent qu'en partie (4 derniers chiffres). Telegram n'est pas un canal chiffré de bout en bout pour les bots.
 - **Idempotente** : la tâche n'envoie qu'un rapport par semaine ; un renvoi manuel est possible depuis l'admin.
-- Après le paiement, `finance` marque chaque relevé **payé** dans l'admin (date, référence de la transaction). Le rapport du lundi suivant rappelle les relevés de la semaine précédente encore non payés.
+- Les relevés sont **figés** à la clôture : personne ne peut les modifier, ni dans l'admin ni ailleurs. Une erreur se corrige par une régularisation sur le relevé suivant.
 
 #### Données de paiement obligatoires (profil de l'annotateur)
 
@@ -267,7 +268,7 @@ Sécurité :
 - **Fraude** : un avis reconnu frauduleux après coup est retiré du relevé suivant (régularisation visible, jamais silencieuse).
 - **Plafond** de sécurité par annotateur et par semaine (`ANNOTATION_PAYROLL_WEEKLY_CAP_USD`), au-delà examen manuel.
 
-**Dans l'app (onglet Moi)** : gain de la semaine en cours (« 34 retours corrects = 0,68 USD »), avis en attente, montant cumulé sous le minimum, historique des relevés et statut de paiement (à payer, payé), canal de paiement enregistré.
+**Dans l'app (onglet Moi)** : gain de la semaine en cours (« 34 retours corrects = 0,68 USD »), avis en attente, montant cumulé sous le minimum, historique des relevés, canal de paiement enregistré (masqué).
 
 ### F16 — Panneau admin : annotateurs
 
@@ -295,7 +296,7 @@ Nouvelle section **Annotation** dans l'admin Next (rôles `moderation` et `finan
 | Rapport de paie du lundi 08:00 (liste complète et canaux de paiement) | `finance` |
 | Relevé au-dessus du plafond, ou relevé gelé | `finance` + `moderation` |
 
-**Paie (manuelle)** : relevés de la semaine avec le canal de paiement complet de chaque annotateur (mobile money ou carte, numéros en clair pour `finance` uniquement), marquage « payé » avec la date et la référence de la transaction, renvoi du rapport Telegram. Filtres *à payer*, *payés*, *gelés*.
+**Paie (lecture seule)** : consultation des relevés de la semaine (retours corrects, montant, canal de paiement **masqué**) et renvoi du rapport Telegram. Aucune action de paiement, aucun numéro en clair, aucune modification d'un relevé. Filtres *à payer*, *sous le minimum*, *gelés*.
 
 ### F11 — Motivation (onglet Moi)
 - série de jours, objectif quotidien (ex. 30 avis), badges par plat maîtrisé ;
@@ -323,7 +324,7 @@ Tout passe par le contrat OpenAPI existant, sous un préfixe dédié et des perm
 | `GET /annotation/me/payroll` | Gain en cours, avis corrects / en attente / non comptés, montant cumulé sous le minimum, relevés (F15) |
 | `GET /admin/annotation/annotators` · `GET …/{id}` · `POST …/{id}/status` | Liste, fiche, remise à niveau, suspension, réactivation (F16) |
 | `GET /annotation/me/payout-method` · `PUT …` · `POST …/verify` | Profil de paiement obligatoire : mobile money ou carte, vérification par SMS (F15) |
-| `GET /admin/annotation/payroll?week=…` · `POST …/{id}/paid` · `POST …/report` | Relevés hebdomadaires, marquage payé, renvoi du rapport Telegram (F15, F16) |
+| `GET /admin/annotation/payroll?week=…` · `POST …/report` | Relevés hebdomadaires en lecture seule, renvoi du rapport Telegram (F15, F16). Aucun endpoint de paiement |
 | `GET /annotation/arbitration` · `POST …/{id}/decision` | Arbitrage des validateurs (F8) |
 
 Côté serveur, `PUT …/review` appelle `foodscan.services.submit_review` : le consensus et les garde-fous existants s'appliquent tels quels. Prérequis communs avec l'app principale : `corrected_dish_label` dans `FeedbackInput` et le motif `wrong_dish` (question ouverte n°1 de foodscan).
@@ -336,7 +337,7 @@ Côté serveur, `PUT …/review` appelle `foodscan.services.submit_review` : le 
 - `ScanReview` (suite) : `judged_at`, `is_correct`, `payable` (calculé au jugement, selon le palier au moment de l'avis).
 - `ReliabilitySnapshot` : score et palier par annotateur et par jour (courbes F14, F16).
 - `AnnotatorWarning` : annotateur, type, valeurs (score, seuil), envoyé le, lu le.
-- `PayrollStatement` : annotateur, semaine, retours corrects, montant en centimes USD, cumul entrant et sortant (sous le minimum), régularisations, statut (`to_pay`, `below_minimum`, `paid`, `frozen`), canal utilisé, payé par, payé le, référence de la transaction.
+- `PayrollStatement` : annotateur, semaine, retours corrects, montant en centimes USD, cumul entrant et sortant (sous le minimum), régularisations, statut (`to_pay`, `below_minimum`, `frozen`), canal de paiement au moment de la clôture (masqué). Immuable après la clôture.
 - `ControlSample` : analyse de référence avec sa réponse attendue.
 - `DishProposal` : libellé nettoyé, photo, auteur, statut de relecture.
 
@@ -388,7 +389,7 @@ Tout le circuit tourne sans intervention humaine, en dehors des avis eux-mêmes 
 | `annotation.detect_anomalies` | toutes les heures | Réponses trop rapides, toujours identiques, rafales : suspension automatique et alerte |
 | `annotation.propose_dishes` | chaque jour, 03:00 | Regroupe les « plat absent » proches (trigram) ; au-delà de 5 propositions distinctes, crée une `DishProposal` à relire |
 | `annotation.close_payroll_week` | chaque heure le lundi (par fuseau) | Clôt la semaine des annotateurs dont le lundi 00:00 local est passé : compte les retours corrects payables, calcule le montant (0,02 USD par retour correct), le cumul sous le minimum et les régularisations ; crée le `PayrollStatement` ; gèle les comptes suspendus |
-| `annotation.send_payroll_report` | lundi 08:00 (Africa/Douala) | Rapport de paie Telegram : liste complète des comptes, montants, canaux de paiement masqués, sous le minimum, gelés, impayés de la semaine précédente |
+| `annotation.send_payroll_report` | lundi 08:00 (Africa/Douala) | Rapport de paie Telegram : liste complète des comptes, montants, canaux de paiement masqués, sous le minimum, gelés |
 | `annotation.send_warnings` | toutes les heures | Compare palier et signaux aux seuils, crée les `AnnotatorWarning` (au plus un par jour, sauf suspension), notifie l'annotateur (F14) et l'admin (F16) |
 | `annotation.snapshot_reliability` | chaque jour, 00:30 | Fige score et palier du jour pour les courbes |
 | `annotation.daily_report` | chaque jour, 22:00 | Bilan au bot Telegram : avis du jour, file restante, règles activées ou rejetées, annotateurs suspendus |

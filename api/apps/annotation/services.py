@@ -17,7 +17,7 @@ import hashlib
 import io
 import logging
 import secrets
-from collections import Counter
+from collections.abc import Mapping
 from dataclasses import dataclass
 from datetime import timedelta
 from typing import Any, Final
@@ -189,7 +189,7 @@ def enqueue_analysis(*, analysis_id: Any, reason: str) -> AnnotationItem | None:
     if existing is not None:
         if reason == ItemReason.REFUSED and existing.reason != ItemReason.REFUSED:
             existing.reason = ItemReason.REFUSED
-            existing.priority = _priority(existing, Counter())
+            existing.priority = _priority(existing, {})
             existing.save(update_fields=["reason", "priority", "updated_at"])
         return existing
 
@@ -211,7 +211,7 @@ def enqueue_analysis(*, analysis_id: Any, reason: str) -> AnnotationItem | None:
         low_confidence=source.low_confidence,
         alternatives=_clean_alternatives(source.alternatives, predicted_key),
     )
-    item.priority = _priority(item, Counter())
+    item.priority = _priority(item, {})
     item.save()
     transaction.on_commit(lambda: current_app.send_task(PREPARE_MEDIA_TASK, args=[str(item.pk)]))
     return item
@@ -290,7 +290,7 @@ def withdraw_user_items(*, user_id: Any) -> int:
 # ───────────────────────── Avis ─────────────────────────
 
 
-def _priority(item: AnnotationItem, answers: Counter[str]) -> int:
+def _priority(item: AnnotationItem, answers: Mapping[str, float]) -> int:
     """
     Ordre de la file (F9) : analyses peu sûres, puis proches du consensus (poids d'avis manquant),
     puis en désaccord. Un refus de l'usager passe devant à confiance égale. Les photos de contrôle
@@ -319,7 +319,7 @@ def _refresh_item(item: AnnotationItem) -> None:
     """
     answers = quality.answers(item)
     item.reviews_count = sum(answers.raw.values())
-    answer, top = answers.weighted.most_common(1)[0] if answers.weighted else ("", 0.0)
+    answer, top = max(answers.weighted.items(), key=lambda pair: pair[1], default=("", 0.0))
     if top >= verdict_min_agree():
         item.status = ItemStatus.UNUSABLE if answer == UNUSABLE_ANSWER else ItemStatus.VERIFIED
         item.verdict_key = "" if answer == UNUSABLE_ANSWER else answer

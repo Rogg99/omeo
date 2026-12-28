@@ -137,3 +137,55 @@ def annotator_out(annotator: Annotator) -> dict[str, Any]:
             "retrain": retrain,
         },
     }
+
+
+def _percent(value: float | None) -> int | None:
+    return None if value is None else round(value * 100)
+
+
+def disputed_items(*, validator: Annotator, dish: str | None, limit: int) -> list[dict[str, Any]]:
+    """Analyses à trancher du pays, avec les votes regroupés et la fiabilité de chaque votant (anonyme)."""
+    queryset = AnnotationItem.objects.filter(
+        country=validator.country, status=ItemStatus.DISPUTED, media_ready=True
+    ).exclude(owner_id=validator.user_id)
+    if dish:
+        queryset = queryset.filter(predicted_key=dish)
+    items = list(queryset.order_by("decided_at", "created_at")[:limit])
+    rows = list(
+        ScanReview.objects.filter(
+            analysis_id__in=[item.analysis_id for item in items],
+            source=ScanReview.Source.ANNOTATION,
+            is_control=False,
+            user__isnull=False,
+        )
+        .exclude(verdict=ScanReview.Verdict.SKIP)
+        .values_list("analysis_id", "user_id", "verdict", "correct_key", "correct_label")
+    )
+    voters = {
+        a.user_id: {"tier": a.tier, "reliability_percent": _percent(a.reliability)}
+        for a in Annotator.objects.filter(user_id__in={r[1] for r in rows})
+    }
+    by_item: dict[Any, dict[str, dict[str, Any]]] = {}
+    for analysis_id, user_id, verdict, key, label in rows:
+        answer = quality.answer_of(verdict, key)
+        if answer is None:
+            continue
+        unusable = answer == quality.UNUSABLE_ANSWER
+        vote = by_item.setdefault(analysis_id, {}).setdefault(
+            answer,
+            {
+                "dish": None if unusable else {"key": key, "label": label or key},
+                "unusable": unusable,
+                "count": 0,
+                "voters": [],
+            },
+        )
+        vote["count"] += 1
+        vote["voters"].append(voters.get(user_id, {"tier": Tier.CALIBRATING, "reliability_percent": None}))
+    out = []
+    for item in items:
+        votes = sorted(by_item.get(item.analysis_id, {}).values(), key=lambda v: -v["count"])
+        out.append(
+            {**card_out(item), "reviews_count": item.reviews_count, "disputed_at": item.decided_at, "votes": votes}
+        )
+    return out

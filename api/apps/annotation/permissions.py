@@ -39,6 +39,6 @@ class IsValidator(IsActiveAnnotator):
 
     def has_permission(self, request: Request, view: APIView) -> bool:
         super().has_permission(request, view)
-        if not request.annotator.is_validator:  # type: ignore[attr-defined]
+        if not request.annotator.is_validator:
             raise NotValidator()
         return True

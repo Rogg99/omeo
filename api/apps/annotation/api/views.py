@@ -181,7 +181,7 @@ class ArbitrationView(AppAPIView):
     @extend_schema(operation_id="listAnnotationArbitration")
     def get(self, request: Request) -> Response:
         params = validated(ArbitrationQuerySerializer, request.query_params)
-        items = quality.disputed_items(validator=request.annotator, dish=params.get("dish"), limit=50)
+        items = selectors.disputed_items(validator=request.annotator, dish=params.get("dish"), limit=50)
         return Response({"items": items})
 
 
@@ -199,4 +199,6 @@ class ArbitrationDecisionView(AppAPIView):
             dish_key=data.get("dish_key"),
             request=request,
         )
-        return Response({"analysis_id": item.analysis_id, "status": item.status, "verdict_key": item.verdict_key or None})
+        return Response(
+            {"analysis_id": item.analysis_id, "status": item.status, "verdict_key": item.verdict_key or None}
+        )

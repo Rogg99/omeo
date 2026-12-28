@@ -252,7 +252,9 @@ class TestArbitration:
         response = client.get(ARBITRATION)
         assert response.status_code == 403
         assert response.json()["code"] == "not_validator"
-        assert client.post(decision_url(disputed.analysis_id), {"decision": "unusable"}, format="json").status_code == 403
+        assert (
+            client.post(decision_url(disputed.analysis_id), {"decision": "unusable"}, format="json").status_code == 403
+        )
 
     def test_votes_side_by_side_with_reliability(self, disputed: AnnotationItem, make_annotator: MakeAnnotator) -> None:
         _, validator = make_annotator(validator=True)

@@ -80,21 +80,21 @@ def _item_reviews(item: AnnotationItem) -> QuerySet[ScanReview]:
 
 @dataclass(frozen=True, slots=True)
 class Answers:
-    weighted: Counter[str]  # poids cumulé par réponse
+    weighted: dict[str, float]  # poids cumulé par réponse
     raw: Counter[str]  # nombre d'avis par réponse, quel que soit le palier
 
 
 def answers(item: AnnotationItem) -> Answers:
     rows = list(_item_reviews(item).values_list("user_id", "verdict", "correct_key"))
     tiers = dict(Annotator.objects.filter(user_id__in={r[0] for r in rows}).values_list("user_id", "tier"))
-    weighted: Counter[str] = Counter()
+    weighted: dict[str, float] = {}
     raw: Counter[str] = Counter()
     for user_id, verdict, key in rows:
         answer = answer_of(verdict, key)
         if answer is None:
             continue
         raw[answer] += 1
-        weighted[answer] += weight_of(tiers.get(user_id, Tier.CALIBRATING))
+        weighted[answer] = weighted.get(answer, 0.0) + weight_of(tiers.get(user_id, Tier.CALIBRATING))
     return Answers(weighted=weighted, raw=raw)
 
 
@@ -221,10 +221,9 @@ def add_control(item: AnnotationItem, *, expected: str, origin: str) -> None:
     expected_key = "" if expected == UNUSABLE_ANSWER else expected
     label = ""
     if expected_key:
-        label = (
-            _item_reviews(item).filter(correct_key=expected_key).values_list("correct_label", flat=True).first()
-            or (item.predicted_label if expected_key == item.predicted_key else expected_key)
-        )
+        label = _item_reviews(item).filter(correct_key=expected_key).values_list(
+            "correct_label", flat=True
+        ).first() or (item.predicted_label if expected_key == item.predicted_key else expected_key)
     ControlSample.objects.update_or_create(
         item=item,
         defaults={
@@ -294,60 +293,10 @@ def show_feedback(annotator: Annotator) -> bool:
 # ───────────────────────── Arbitrage (F8) ─────────────────────────
 
 
-def _percent(value: float | None) -> int | None:
-    return None if value is None else round(value * 100)
-
-
-def disputed_items(*, validator: Annotator, dish: str | None, limit: int) -> list[dict[str, Any]]:
-    """Analyses à trancher du pays, avec les votes regroupés et la fiabilité de chaque votant (anonyme)."""
-    from apps.annotation.selectors import card_out  # import local : selectors dépend de ce module
-
-    queryset = AnnotationItem.objects.filter(
-        country=validator.country, status=ItemStatus.DISPUTED, media_ready=True
-    ).exclude(owner_id=validator.user_id)
-    if dish:
-        queryset = queryset.filter(predicted_key=dish)
-    items = list(queryset.order_by("decided_at", "created_at")[:limit])
-    rows = list(
-        ScanReview.objects.filter(
-            analysis_id__in=[item.analysis_id for item in items],
-            source=ScanReview.Source.ANNOTATION,
-            is_control=False,
-            user__isnull=False,
-        )
-        .exclude(verdict=ScanReview.Verdict.SKIP)
-        .values_list("analysis_id", "user_id", "verdict", "correct_key", "correct_label")
-    )
-    voters = {
-        a.user_id: {"tier": a.tier, "reliability_percent": _percent(a.reliability)}
-        for a in Annotator.objects.filter(user_id__in={r[1] for r in rows})
-    }
-    by_item: dict[Any, dict[str, dict[str, Any]]] = {}
-    for analysis_id, user_id, verdict, key, label in rows:
-        answer = answer_of(verdict, key)
-        if answer is None:
-            continue
-        unusable = answer == UNUSABLE_ANSWER
-        vote = by_item.setdefault(analysis_id, {}).setdefault(
-            answer,
-            {
-                "dish": None if unusable else {"key": key, "label": label or key},
-                "unusable": unusable,
-                "count": 0,
-                "voters": [],
-            },
-        )
-        vote["count"] += 1
-        vote["voters"].append(voters.get(user_id, {"tier": Tier.CALIBRATING, "reliability_percent": None}))
-    out = []
-    for item in items:
-        votes = sorted(by_item.get(item.analysis_id, {}).values(), key=lambda v: -v["count"])
-        out.append({**card_out(item), "reviews_count": item.reviews_count, "disputed_at": item.decided_at, "votes": votes})
-    return out
-
-
 @transaction.atomic
-def arbitrate(*, validator: Annotator, analysis_id: Any, decision: str, dish_key: str | None, request: Any = None) -> AnnotationItem:
+def arbitrate(
+    *, validator: Annotator, analysis_id: Any, decision: str, dish_key: str | None, request: Any = None
+) -> AnnotationItem:
     """
     Décision d'un validateur sur une analyse en désaccord. Le plat retenu doit être le plat de l'IA ou
     l'un des plats votés. Une correction approuvée crée sa règle tout de suite ; les autres sont rejetées.

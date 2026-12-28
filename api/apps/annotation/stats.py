@@ -57,9 +57,7 @@ def window(*, period: Period, tz: ZoneInfo, now: datetime | None = None) -> Wind
 def _reviews(annotator: Annotator) -> QuerySet[ScanReview]:
     return ScanReview.objects.filter(
         source=ScanReview.Source.ANNOTATION, country=annotator.country, is_control=False
-    ).exclude(
-        predicted_key=""
-    )
+    ).exclude(predicted_key="")
 
 
 def _percent(part: int, whole: int) -> int | None:

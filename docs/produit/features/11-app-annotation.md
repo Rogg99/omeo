@@ -499,6 +499,10 @@ Tout le circuit tourne sans intervention humaine, en dehors des avis eux-mêmes 
 - F11 : onglet Moi, objectif du jour (30 avis), série de jours, avis corrects de la semaine, corrections devenues règles, plats maîtrisés (20 avis jugés et 90 % de justes), plats à revoir, classement du pays de la semaine (avis corrects × fiabilité, prénom et initiale). Le gain de la semaine arrive avec F15.
 - F12 : les avis non envoyés (coupure réseau, app fermée, fenêtre d'annulation) sont gardés dans un fichier privé de l'app et renvoyés à la série suivante ; un bandeau compte les avis en attente. La file n'est pas encore préchargée en entier (photo suivante seulement) : une série commencée hors ligne ne s'affiche pas.
 
+**État du lot 5 (2026-12-29)** : contrat 1.13.0, `POST /me/meals/{id}/apply-verification`, `POST /me/meals/{id}/keep-verification`, `GET /me/contributions` ; `verification` sur le repas, `review_status` et `verified_dish` sur l'analyse ; préférence de notification `meal_verifications`.
+- F13 : l'analyse passe « en cours de vérification » à son entrée dans la file, puis « vérifiée » ou « inexploitable » au verdict (consensus ou validateur). Correction confirmée : « Merci ! Votre correction a été confirmée. » ; autre plat : « c'était plutôt X » et offre Appliquer / Garder ma version dans le détail du repas ; IA confirmée : badge seul, sans notification ; inexploitable : rien. Une notification par repas (pas encore regroupée par jour). « Appliquer » refait les ingrédients sur la fiche du plat vérifié (rapprochée une fois du catalogue ; sans fiche, pas d'offre), à la même portion, et n'est plus proposé après 7 jours (`ANNOTATION_USER_APPLY_DAYS`). Retirer le consentement efface les vérifications en attente.
+- App Omeo : interrupteur `photo_training` dans Confidentialité, avec le nombre de corrections confirmées. Les ingrédients et la portion corrigés par les annotateurs (F6) ne sont pas encore proposés à l'usager.
+
 F14 (avertissements) et F16 (panneau admin) restent à faire. F15 (paie) doit être prêt **avant le premier lundi de campagne rémunérée**.
 
 ## Questions ouvertes

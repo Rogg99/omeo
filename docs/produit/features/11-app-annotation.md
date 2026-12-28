@@ -230,7 +230,7 @@ Total à payer : 48,36 USD · 23 comptes à payer · 4 sous le minimum · 1 gel�
 
 À PAYER
 1. Awa N. (CM) · 412 retours corrects · 8,24 USD
-   📱 Mobile money · MTN MoMo · +237 6•• ••• 412 · titulaire : Awa Ngono
+   📱 Mobile money · MTN MoMo · +237 677 123 412 · titulaire : Awa Ngono
 2. Paul E. (CM) · 250 retours corrects · 5,00 USD
    💳 Carte · Afriland First Bank · •••• 4821 · titulaire : Paul Essomba
 …
@@ -245,7 +245,7 @@ SANS RETOUR CETTE SEMAINE
 Règles :
 - **Un message par lot de 30 comptes** si la liste dépasse la taille maximale d'un message Telegram, numérotés « 1/3, 2/3… ».
 - **Aucun paiement depuis Omeo, ni depuis l'admin.** Pour des raisons de sécurité, ni l'API ni l'admin n'ont de fonction de paiement (payout), ni de lien avec un service de paiement. Les transferts se font uniquement hors Omeo, à partir du rapport. Le rôle `finance` ne fait aucun payout dans l'admin : il y **enregistre** seulement le paiement fait ailleurs (voir ci-dessous).
-- **Données de paiement masquées** dans Telegram : les numéros de téléphone et de carte n'y apparaissent qu'en partie (4 derniers chiffres). Telegram n'est pas un canal chiffré de bout en bout pour les bots.
+- **Numéros mobile money en clair** dans le rapport Telegram (nécessaires pour faire le transfert). Les numéros de carte n'y apparaissent qu'en partie (4 derniers chiffres). Telegram n'est pas chiffré de bout en bout pour les bots : la conversation finance reste limitée à la liste blanche.
 - **Idempotente** : la tâche n'envoie qu'un rapport par semaine ; un renvoi manuel est possible depuis l'admin.
 - Les montants des relevés sont **figés** à la clôture : personne ne peut les modifier. Une erreur se corrige par une régularisation sur le relevé suivant.
 - Le rapport du lundi rappelle les relevés de la semaine précédente **encore non marqués payés**.
@@ -314,7 +314,7 @@ Nouvelle section **Annotation** dans l'admin Next (rôles `moderation` et `finan
 | Rapport de paie du lundi 08:00 (liste complète et canaux de paiement) | `finance` |
 | Relevé au-dessus du plafond, ou relevé gelé | `finance` + `moderation` |
 
-**Paie** : relevés de la semaine (retours corrects, montant, canal de paiement **masqué**), renvoi du rapport Telegram, et **marquage payé** avec référence et preuve en image (voir F15). Aucune action de paiement, aucun numéro en clair, aucun montant modifiable. Filtres *à payer*, *payés*, *sous le minimum*, *gelés*.
+**Paie** : relevés de la semaine (retours corrects, montant, canal de paiement (mobile money en clair, carte masquée)), renvoi du rapport Telegram, et **marquage payé** avec référence et preuve en image (voir F15). Aucune action de paiement, aucun numéro en clair, aucun montant modifiable. Filtres *à payer*, *payés*, *sous le minimum*, *gelés*.
 
 ### F11 — Motivation (onglet Moi)
 - série de jours, objectif quotidien (ex. 30 avis), badges par plat maîtrisé ;
@@ -408,7 +408,7 @@ Tout le circuit tourne sans intervention humaine, en dehors des avis eux-mêmes 
 | `annotation.detect_anomalies` | toutes les heures | Réponses trop rapides, toujours identiques, rafales : suspension automatique et alerte |
 | `annotation.propose_dishes` | chaque jour, 03:00 | Regroupe les « plat absent » proches (trigram) ; au-delà de 5 propositions distinctes, crée une `DishProposal` à relire |
 | `annotation.close_payroll_week` | chaque heure le lundi (par fuseau) | Clôt la semaine des annotateurs dont le lundi 00:00 local est passé : compte les retours corrects payables, calcule le montant (0,02 USD par retour correct), le cumul sous le minimum et les régularisations ; crée le `PayrollStatement` ; gèle les comptes suspendus |
-| `annotation.send_payroll_report` | lundi 08:00 (Africa/Douala) | Rapport de paie Telegram : liste complète des comptes, montants, canaux de paiement masqués, sous le minimum, gelés, relevés de la semaine précédente non marqués payés |
+| `annotation.send_payroll_report` | lundi 08:00 (Africa/Douala) | Rapport de paie Telegram : liste complète des comptes, montants, canaux de paiement (mobile money en clair, carte masquée), sous le minimum, gelés, relevés de la semaine précédente non marqués payés |
 | `annotation.send_warnings` | toutes les heures | Compare palier et signaux aux seuils, crée les `AnnotatorWarning` (au plus un par jour, sauf suspension), notifie l'annotateur (F14) et l'admin (F16) |
 | `annotation.snapshot_reliability` | chaque jour, 00:30 | Fige score et palier du jour pour les courbes |
 | `annotation.daily_report` | chaque jour, 22:00 | Bilan au bot Telegram : avis du jour, file restante, règles activées ou rejetées, annotateurs suspendus |

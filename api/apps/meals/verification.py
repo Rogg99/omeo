@@ -25,9 +25,9 @@ from apps.foodscan.models import ScanReview
 from apps.foodscan.schemas import normalize_key
 from apps.meals import services
 from apps.meals.models import Analysis, Meal, ReviewStatus, VerificationOutcome
-from apps.nutrition import services as nutrition
 from apps.notifications.models import Category
 from apps.notifications.services import notify
+from apps.nutrition import services as nutrition
 
 VERIFIED_BY: Final = ("consensus", "validator")
 
@@ -153,10 +153,14 @@ def verification_of(analysis: Analysis | None, meal: Meal | None = None) -> Veri
 
 
 def _offer(*, user: Any, meal_id: Any) -> tuple[Meal, Analysis]:
-    meal = Meal.objects.select_for_update().select_related("analysis").filter(pk=meal_id, user=user).first()
-    if meal is None or meal.analysis is None:
+    meal = Meal.objects.select_for_update().filter(pk=meal_id, user=user).first()
+    analysis = (
+        Analysis.objects.select_for_update().filter(pk=meal.analysis_id).first()
+        if meal is not None and meal.analysis_id
+        else None
+    )
+    if meal is None or analysis is None:
         raise NotFound()
-    analysis = Analysis.objects.select_for_update().get(pk=meal.analysis_id)
     if not apply_available(analysis, meal):
         raise Conflict(detail="verification not applicable")
     return meal, analysis

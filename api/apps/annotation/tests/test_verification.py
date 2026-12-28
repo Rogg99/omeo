@@ -48,8 +48,15 @@ def logged(
         analysis = make_analysis(owner)
         if corrected:
             Analysis.objects.filter(pk=analysis.pk).update(corrected_dish_label=corrected)
+        rice = nutrition.save_food(
+            food=Food(name={"fr": "Riz"}, kcal=130, protein_g=2.7, status=ContentStatus.PUBLISHED)
+        )
         meal = meals.create_meal(
-            user=owner, source=MealSource.PHOTO, meal_type="lunch", analysis_id=analysis.pk, items=[]
+            user=owner,
+            source=MealSource.PHOTO,
+            meal_type="lunch",
+            analysis_id=analysis.pk,
+            items=[{"food_id": rice.pk, "grams": 200}],
         ).meal
         return owner, meal, AnnotationItem.objects.get(analysis_id=analysis.pk)
 
@@ -86,7 +93,7 @@ class TestVerdict:
         owner, meal, item = logged()
         vote_all(make_annotator, item, ERU)
         notification = Notification.objects.get(user=owner, category="analysis_verified")
-        assert "Eru" in notification.body["fr"]
+        assert "Eru" in notification.body
         assert verification(owner, meal) == {
             "status": "verified",
             "dish": {"key": "eru", "label": "Eru"},
@@ -99,7 +106,7 @@ class TestVerdict:
         owner, meal, item = logged(corrected="Eru")
         vote_all(make_annotator, item, ERU)
         notification = Notification.objects.get(user=owner, category="analysis_verified")
-        assert notification.body["fr"] == "Votre correction a été confirmée."
+        assert notification.body == "Votre correction a été confirmée."
         assert verification(owner, meal)["apply_available"] is False
 
     def test_ai_right_is_silent(self, logged: Callable[..., Any], make_annotator: MakeAnnotator) -> None:

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Installe la config nginx d'Omeo sur le VPS (nginx de l'hôte) et son certificat Let's Encrypt, puis recharge nginx.
-#   sudo LETSENCRYPT_EMAIL=toi@exemple.com ./deploy/nginx/install.sh
+#   sudo ./deploy/nginx/install.sh   (LETSENCRYPT_EMAIL=… seulement si le serveur n'a aucun compte Let's Encrypt)
 # Idempotent. Ne touche pas aux autres sites. Annule tout si `nginx -t` échoue. Voir README.md.
 set -euo pipefail
 
@@ -53,9 +53,16 @@ PROD_MEDIA_SECRET="$(media_secret prod)"
 # Renouvellement : certbot.timer (paquet certbot), puis rechargement de nginx par le hook ci-dessous.
 ensure_certificate() {
   local live="/etc/letsencrypt/live/$DOMAIN"
-  if ! command -v certbot >/dev/null || ! dpkg -s python3-certbot-dns-cloudflare >/dev/null 2>&1; then
-    apt-get update -qq
-    apt-get install -y -qq certbot python3-certbot-dns-cloudflare
+  # certbot en snap (cas du VPS) : extension en snap aussi ; sinon paquets apt
+  if ! grep -q dns-cloudflare <<<"$(certbot plugins 2>/dev/null)"; then
+    if [[ "$(command -v certbot)" == /snap/* ]]; then
+      snap set certbot trust-plugin-with-root=ok
+      snap install certbot-dns-cloudflare
+      snap connect certbot:plugin certbot-dns-cloudflare
+    else
+      apt-get update -qq
+      apt-get install -y -qq certbot python3-certbot-dns-cloudflare
+    fi
   fi
 
   install -d -m 755 /etc/letsencrypt/renewal-hooks/deploy
@@ -71,9 +78,15 @@ HOOK
   [[ -f "$CF_CREDENTIALS" ]] \
     || die "manquant : $CF_CREDENTIALS avec « dns_cloudflare_api_token = ... » (jeton Zone:DNS:Edit sur $DOMAIN)"
   chmod 600 "$CF_CREDENTIALS"
-  [[ -n "${LETSENCRYPT_EMAIL:-}" ]] || die "LETSENCRYPT_EMAIL requis pour le premier certificat"
+  # Compte Let's Encrypt existant sur le serveur : réutilisé, l'email n'est demandé que s'il n'y en a aucun
+  local account=()
+  if [[ -n "${LETSENCRYPT_EMAIL:-}" ]]; then
+    account=(--email "$LETSENCRYPT_EMAIL")
+  elif ! compgen -G "/etc/letsencrypt/accounts/acme-v02.api.letsencrypt.org/directory/*" >/dev/null; then
+    die "aucun compte Let's Encrypt sur ce serveur : LETSENCRYPT_EMAIL requis"
+  fi
 
-  certbot certonly --non-interactive --agree-tos --email "$LETSENCRYPT_EMAIL" \
+  certbot certonly --non-interactive --agree-tos "${account[@]}" \
     --dns-cloudflare --dns-cloudflare-credentials "$CF_CREDENTIALS" --dns-cloudflare-propagation-seconds 30 \
     --cert-name "$DOMAIN" -d "$DOMAIN" -d "*.$DOMAIN" \
     --key-type ecdsa

@@ -52,7 +52,7 @@ Le secret de signature est identique côté API (`MEDIA_URL_SECRET`) et côté n
    ```
 4. **Installation** :
    ```bash
-   sudo LETSENCRYPT_EMAIL=toi@exemple.com ./deploy/nginx/install.sh
+   sudo ./deploy/nginx/install.sh   # LETSENCRYPT_EMAIL=… seulement si le serveur n'a aucun compte Let's Encrypt
    ```
    Le script installe certbot et son extension Cloudflare, obtient le certificat `my-omeo.app` + `*.my-omeo.app`
    (une seule fois, renouvelé ensuite par `certbot.timer` avec rechargement de nginx), vérifie la version de

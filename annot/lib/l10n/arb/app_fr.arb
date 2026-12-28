@@ -523,5 +523,179 @@
   "annotArbitrationDone": "Décision enregistrée",
   "@annotArbitrationDone": {},
   "annotArbitrationVoterCalibrating": "calibrage",
-  "@annotArbitrationVoterCalibrating": {}
+  "@annotArbitrationVoterCalibrating": {},
+  "annotIngredientsOpen": "Ingrédients et portion (facultatif)",
+  "@annotIngredientsOpen": {},
+  "annotIngredientsSummary": "{count, plural, one {{count} ingrédient} other {{count} ingrédients}} · {portion}",
+  "@annotIngredientsSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "portion": {
+        "type": "String"
+      }
+    }
+  },
+  "annotIngredientsTitle": "Ingrédients et portion",
+  "@annotIngredientsTitle": {},
+  "annotIngredientsDetected": "Touche un ingrédient pour le retirer",
+  "@annotIngredientsDetected": {},
+  "annotIngredientsAdd": "Ajouter un ingrédient",
+  "@annotIngredientsAdd": {},
+  "annotIngredientsNone": "Aucun ingrédient pour l'instant.",
+  "@annotIngredientsNone": {},
+  "annotIngredientsGrams": "{grams} g",
+  "@annotIngredientsGrams": {
+    "placeholders": {
+      "grams": {
+        "type": "String"
+      }
+    }
+  },
+  "annotIngredientsSpoon": "cuillère",
+  "@annotIngredientsSpoon": {},
+  "annotIngredientsLadle": "louche",
+  "@annotIngredientsLadle": {},
+  "annotIngredientsPlate": "assiette",
+  "@annotIngredientsPlate": {},
+  "annotIngredientsPortion": "Taille de la portion",
+  "@annotIngredientsPortion": {},
+  "annotIngredientsPortionSmall": "Petite",
+  "@annotIngredientsPortionSmall": {},
+  "annotIngredientsPortionNormal": "Normale",
+  "@annotIngredientsPortionNormal": {},
+  "annotIngredientsPortionLarge": "Grande",
+  "@annotIngredientsPortionLarge": {},
+  "annotIngredientsDone": "Valider",
+  "@annotIngredientsDone": {},
+  "annotIngredientsRemove": "Retirer {food}",
+  "@annotIngredientsRemove": {
+    "placeholders": {
+      "food": {
+        "type": "String"
+      }
+    }
+  },
+  "annotFieldEntryTitle": "Photographier mon repas",
+  "@annotFieldEntryTitle": {},
+  "annotFieldEntryBody": "Tes propres repas sont les photos les plus fiables : tu sais ce que tu manges.",
+  "@annotFieldEntryBody": {},
+  "annotFieldTitle": "Photo de terrain",
+  "@annotFieldTitle": {},
+  "annotFieldTips": "Cadre l'assiette entière, à la lumière du jour, sans flash.",
+  "@annotFieldTips": {},
+  "annotFieldCamera": "Prendre la photo",
+  "@annotFieldCamera": {},
+  "annotFieldGallery": "Choisir dans la galerie",
+  "@annotFieldGallery": {},
+  "annotFieldRetake": "Reprendre",
+  "@annotFieldRetake": {},
+  "annotFieldDish": "Quel plat est-ce ?",
+  "@annotFieldDish": {},
+  "annotFieldDishPick": "Choisis le plat",
+  "@annotFieldDishPick": {},
+  "annotFieldPortion": "Taille de la portion",
+  "@annotFieldPortion": {},
+  "annotFieldSubmit": "Envoyer",
+  "@annotFieldSubmit": {},
+  "annotFieldSending": "Envoi…",
+  "@annotFieldSending": {},
+  "annotFieldSent": "Merci ! La photo est en cours d'analyse.",
+  "@annotFieldSent": {},
+  "annotFieldLimit": "Tu as atteint la limite de photos pour aujourd'hui.",
+  "@annotFieldLimit": {},
+  "annotFieldConsentTitle": "Conserver tes photos ?",
+  "@annotFieldConsentTitle": {},
+  "annotFieldConsentBody": "Tes photos de terrain sont conservées sans métadonnées pour entraîner la reconnaissance des plats. Tu peux retirer ce consentement à tout moment dans l'app Omeo ; tes photos sont alors supprimées.",
+  "@annotFieldConsentBody": {},
+  "annotFieldConsentAccept": "J'accepte",
+  "@annotFieldConsentAccept": {},
+  "annotFieldConsentRefuse": "Non merci",
+  "@annotFieldConsentRefuse": {},
+  "annotStatsTitle": "Ma progression",
+  "@annotStatsTitle": {},
+  "annotStatsToday": "Aujourd'hui : {count} sur {goal} avis",
+  "@annotStatsToday": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "annotStatsStreak": "{count, plural, =0 {Pas de série en cours} one {{count} jour d'affilée} other {{count} jours d'affilée}}",
+  "@annotStatsStreak": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "annotStatsWeekCorrect": "{count, plural, one {{count} avis correct cette semaine} other {{count} avis corrects cette semaine}}",
+  "@annotStatsWeekCorrect": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "annotStatsRules": "{count, plural, =0 {Aucune de tes corrections n'est devenue une règle cette semaine} one {{count} de tes corrections est devenue une règle cette semaine} other {{count} de tes corrections sont devenues des règles cette semaine}}",
+  "@annotStatsRules": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "annotStatsBadges": "Plats maîtrisés",
+  "@annotStatsBadges": {},
+  "annotStatsNoBadges": "Aucun plat maîtrisé pour l'instant.",
+  "@annotStatsNoBadges": {},
+  "annotStatsWeak": "Plats à revoir",
+  "@annotStatsWeak": {},
+  "annotStatsWeakItem": "{dish} · {count, plural, one {{count} erreur} other {{count} erreurs}}",
+  "@annotStatsWeakItem": {
+    "placeholders": {
+      "dish": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "annotStatsLeaderboard": "Classement de la semaine",
+  "@annotStatsLeaderboard": {},
+  "annotStatsRank": "Tu es {rank} sur {total}",
+  "@annotStatsRank": {
+    "placeholders": {
+      "rank": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "annotStatsPoints": "{points} pts",
+  "@annotStatsPoints": {
+    "placeholders": {
+      "points": {
+        "type": "String"
+      }
+    }
+  },
+  "annotStatsMe": "Toi",
+  "@annotStatsMe": {},
+  "annotOfflinePending": "{count, plural, one {{count} avis en attente de réseau} other {{count} avis en attente de réseau}}",
+  "@annotOfflinePending": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

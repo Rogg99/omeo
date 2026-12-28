@@ -5,6 +5,7 @@ import 'package:omeo_annot/features/arbitration/arbitration_screen.dart';
 import 'package:omeo_annot/features/dishes/dish_screen.dart';
 import 'package:omeo_annot/features/dishes/dishes_providers.dart';
 import 'package:omeo_annot/features/dishes/dishes_screen.dart';
+import 'package:omeo_annot/features/field/field_photo_screen.dart';
 import 'package:omeo_annot/features/home/home_shell.dart';
 import 'package:omeo_annot/features/home/me_screen.dart';
 import 'package:omeo_annot/features/review/review_screen.dart';
@@ -22,6 +23,9 @@ abstract final class Paths {
   static const me = '/me';
   static const review = '/review';
   static const suspended = '/suspended';
+
+  /// Photo de terrain de l'annotateur (F7).
+  static const fieldPhoto = '/field-photo';
 
   /// Analyses à trancher (validateurs seulement, F8).
   static const arbitration = '/arbitration';
@@ -75,6 +79,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: Paths.splash, builder: (_, _) => const SplashScreen()),
       GoRoute(path: Paths.login, builder: (_, _) => const LoginScreen()),
       GoRoute(path: Paths.invite, builder: (_, _) => const InviteScreen()),
+      GoRoute(
+        path: Paths.fieldPhoto,
+        builder: (_, _) => const FieldPhotoScreen(),
+      ),
       GoRoute(
         path: Paths.suspended,
         builder: (_, _) => const SuspendedScreen(),

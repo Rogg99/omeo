@@ -3190,6 +3190,62 @@
       "cancel": "Annuler",
       "done": "Décision enregistrée",
       "voter_calibrating": "calibrage"
+    },
+    "ingredients": {
+      "open": "Ingrédients et portion (facultatif)",
+      "summary": "{count, plural, one {# ingrédient} other {# ingrédients}} · {portion}",
+      "title": "Ingrédients et portion",
+      "detected": "Touche un ingrédient pour le retirer",
+      "add": "Ajouter un ingrédient",
+      "none": "Aucun ingrédient pour l'instant.",
+      "grams": "{grams} g",
+      "spoon": "cuillère",
+      "ladle": "louche",
+      "plate": "assiette",
+      "portion": "Taille de la portion",
+      "portion_small": "Petite",
+      "portion_normal": "Normale",
+      "portion_large": "Grande",
+      "done": "Valider",
+      "remove": "Retirer {food}"
+    },
+    "field": {
+      "entry_title": "Photographier mon repas",
+      "entry_body": "Tes propres repas sont les photos les plus fiables : tu sais ce que tu manges.",
+      "title": "Photo de terrain",
+      "tips": "Cadre l'assiette entière, à la lumière du jour, sans flash.",
+      "camera": "Prendre la photo",
+      "gallery": "Choisir dans la galerie",
+      "retake": "Reprendre",
+      "dish": "Quel plat est-ce ?",
+      "dish_pick": "Choisis le plat",
+      "portion": "Taille de la portion",
+      "submit": "Envoyer",
+      "sending": "Envoi…",
+      "sent": "Merci ! La photo est en cours d'analyse.",
+      "limit": "Tu as atteint la limite de photos pour aujourd'hui.",
+      "consent_title": "Conserver tes photos ?",
+      "consent_body": "Tes photos de terrain sont conservées sans métadonnées pour entraîner la reconnaissance des plats. Tu peux retirer ce consentement à tout moment dans l'app Omeo ; tes photos sont alors supprimées.",
+      "consent_accept": "J'accepte",
+      "consent_refuse": "Non merci"
+    },
+    "stats": {
+      "title": "Ma progression",
+      "today": "Aujourd'hui : {count} sur {goal} avis",
+      "streak": "{count, plural, =0 {Pas de série en cours} one {# jour d'affilée} other {# jours d'affilée}}",
+      "week_correct": "{count, plural, one {# avis correct cette semaine} other {# avis corrects cette semaine}}",
+      "rules": "{count, plural, =0 {Aucune de tes corrections n'est devenue une règle cette semaine} one {# de tes corrections est devenue une règle cette semaine} other {# de tes corrections sont devenues des règles cette semaine}}",
+      "badges": "Plats maîtrisés",
+      "no_badges": "Aucun plat maîtrisé pour l'instant.",
+      "weak": "Plats à revoir",
+      "weak_item": "{dish} · {count, plural, one {# erreur} other {# erreurs}}",
+      "leaderboard": "Classement de la semaine",
+      "rank": "Tu es {rank} sur {total}",
+      "points": "{points} pts",
+      "me": "Toi"
+    },
+    "offline": {
+      "pending": "{count, plural, one {# avis en attente de réseau} other {# avis en attente de réseau}}"
     }
   }
 }

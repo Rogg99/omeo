@@ -2233,6 +2233,62 @@
       "cancel": "Cancel",
       "done": "Decision saved",
       "voter_calibrating": "calibrating"
+    },
+    "ingredients": {
+      "open": "Ingredients and portion (optional)",
+      "summary": "{count, plural, one {# ingredient} other {# ingredients}} · {portion}",
+      "title": "Ingredients and portion",
+      "detected": "Tap an ingredient to remove it",
+      "add": "Add an ingredient",
+      "none": "No ingredients yet.",
+      "grams": "{grams} g",
+      "spoon": "spoon",
+      "ladle": "ladle",
+      "plate": "plate",
+      "portion": "Portion size",
+      "portion_small": "Small",
+      "portion_normal": "Normal",
+      "portion_large": "Large",
+      "done": "Done",
+      "remove": "Remove {food}"
+    },
+    "field": {
+      "entry_title": "Photograph my meal",
+      "entry_body": "Your own meals are the most reliable photos: you know what you eat.",
+      "title": "Field photo",
+      "tips": "Frame the whole plate, in daylight, without flash.",
+      "camera": "Take the photo",
+      "gallery": "Choose from gallery",
+      "retake": "Retake",
+      "dish": "Which dish is it?",
+      "dish_pick": "Pick the dish",
+      "portion": "Portion size",
+      "submit": "Send",
+      "sending": "Sending…",
+      "sent": "Thanks! The photo is being analysed.",
+      "limit": "You reached today's photo limit.",
+      "consent_title": "Keep your photos?",
+      "consent_body": "Your field photos are kept without metadata to train dish recognition. You can withdraw this consent at any time in the Omeo app; your photos are then deleted.",
+      "consent_accept": "I agree",
+      "consent_refuse": "No thanks"
+    },
+    "stats": {
+      "title": "My progress",
+      "today": "Today: {count} of {goal} reviews",
+      "streak": "{count, plural, =0 {No current streak} one {# day in a row} other {# days in a row}}",
+      "week_correct": "{count, plural, one {# correct review this week} other {# correct reviews this week}}",
+      "rules": "{count, plural, =0 {None of your corrections became a rule this week} one {# of your corrections became a rule this week} other {# of your corrections became rules this week}}",
+      "badges": "Mastered dishes",
+      "no_badges": "No mastered dish yet.",
+      "weak": "Dishes to review",
+      "weak_item": "{dish} · {count, plural, one {# mistake} other {# mistakes}}",
+      "leaderboard": "This week's ranking",
+      "rank": "You are {rank} of {total}",
+      "points": "{points} pts",
+      "me": "You"
+    },
+    "offline": {
+      "pending": "{count, plural, one {# review waiting for network} other {# reviews waiting for network}}"
     }
   }
 }

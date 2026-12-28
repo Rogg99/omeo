@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
+import 'package:omeo_annot/features/review/offline_store.dart';
 import 'package:omeo_annot/features/session/annot_repository.dart';
 import 'package:omeo_api/omeo_api.dart';
 import 'package:omeo_client/api_failure.dart';
@@ -75,7 +76,7 @@ final class ReviewState {
   );
 }
 
-typedef _Pending = ({String analysisId, AnnotationReviewInput input});
+typedef _Pending = PendingReview;
 
 /// Série de cartes, filtrée sur un plat quand [dish] est donné (F3).
 class ReviewController extends Notifier<ReviewState> {
@@ -84,13 +85,20 @@ class ReviewController extends Notifier<ReviewState> {
   final String? dish;
 
   AnnotRepository get _repo => ref.read(annotRepositoryProvider);
+  // Lu à la construction : il sert encore pendant la fermeture de la série.
+  late OfflineReviewStore _store;
 
   _Pending? _pending;
   Timer? _timer;
   final List<_Pending> _failed = [];
+  bool _restored = false;
+
+  /// Garde sur le téléphone tout ce qui n'est pas encore parti.
+  Future<void> _persist() => _store.save([..._failed, ?_pending]);
 
   @override
   ReviewState build() {
+    _store = ref.read(offlineReviewStoreProvider);
     ref.onDispose(() {
       _timer?.cancel();
       // La série est quittée : l'avis en attente part tout de suite.
@@ -101,6 +109,11 @@ class ReviewController extends Notifier<ReviewState> {
   }
 
   Future<void> load() async {
+    if (!_restored) {
+      _restored = true;
+      // Avis restés sur le téléphone (app fermée, réseau coupé) : renvoyés.
+      _failed.addAll(await _store.load());
+    }
     await flush();
     state = ReviewState(sent: state.sent, unsent: _failed.length);
     try {
@@ -119,6 +132,7 @@ class ReviewController extends Notifier<ReviewState> {
     await _sendPending();
     _pending = (analysisId: card.analysisId, input: input);
     _timer = Timer(undoWindow, () => unawaited(_sendPending()));
+    unawaited(_persist());
     state = state.copyWith(
       index: state.index + 1,
       sent: state.sent + 1,
@@ -131,6 +145,7 @@ class ReviewController extends Notifier<ReviewState> {
     if (_pending == null) return;
     _timer?.cancel();
     _pending = null;
+    unawaited(_persist());
     state = state.copyWith(
       index: state.index - 1,
       sent: state.sent - 1,
@@ -147,6 +162,7 @@ class ReviewController extends Notifier<ReviewState> {
     for (final review in retry) {
       await _send(review);
     }
+    await _persist();
     if (ref.mounted) state = state.copyWith(unsent: _failed.length);
   }
 
@@ -156,6 +172,7 @@ class ReviewController extends Notifier<ReviewState> {
     _pending = null;
     if (ref.mounted) state = state.copyWith(undoable: false);
     await _send(pending);
+    await _persist();
     if (ref.mounted) state = state.copyWith(unsent: _failed.length);
   }
 

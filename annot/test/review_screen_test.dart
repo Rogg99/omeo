@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:omeo_annot/features/review/offline_store.dart';
 import 'package:omeo_annot/features/review/review_controller.dart';
 import 'package:omeo_annot/features/review/review_screen.dart';
 import 'package:omeo_annot/features/session/annot_repository.dart';
@@ -27,6 +28,7 @@ void main() {
         overrides: [
           annotRepositoryProvider.overrideWithValue(repo),
           sessionProvider.overrideWith(FakeSession.new),
+          offlineReviewStoreProvider.overrideWithValue(MemoryOfflineStore()),
         ],
         child: MaterialApp(
           locale: const Locale('fr'),
@@ -73,6 +75,27 @@ void main() {
     await tester.pump(const Duration(seconds: 5));
     await tester.pumpAndSettle();
     expect(find.text("Pas tout à fait : c'était Eru"), findsNothing);
+  });
+
+  testWidgets("ingrédients et portion partent avec l'avis", (tester) async {
+    await pumpScreen(tester);
+    await tapText(tester, "Oui, c'est bien ça");
+    await tapText(tester, 'Ingrédients et portion (facultatif)');
+    expect(find.text('Feuilles'), findsOneWidget); // détecté par le scan
+    await tapText(tester, 'Arachide'); // ajouté depuis la grille
+    await tapText(tester, 'Grande');
+    await tapText(tester, 'Valider');
+    expect(find.text('2 ingrédients · Grande'), findsOneWidget);
+
+    await tapText(tester, 'Valider et suivante');
+    await tester.pump(undoWindow);
+    await tester.pump();
+    final input = repo.reviews.single.$2;
+    expect(input.items?.map((i) => (i.foodId, i.grams)), [
+      ('f-leaves', 180),
+      ('f-peanut', 40),
+    ]);
+    expect(input.portion, AnnotationPortion.large);
   });
 
   testWidgets('remise à niveau : bandeau des cartes guidées', (tester) async {

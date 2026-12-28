@@ -1,3 +1,6 @@
+import 'dart:typed_data';
+
+import 'package:omeo_annot/features/review/offline_store.dart';
 import 'package:omeo_annot/features/session/annot_repository.dart';
 import 'package:omeo_annot/features/session/session.dart';
 import 'package:omeo_api/omeo_api.dart';
@@ -18,6 +21,9 @@ AnnotationCard card(String id, {String label = 'Ndolé'}) => AnnotationCard(
       label: 'Eru',
       probabilityPercent: 30,
     ),
+  ],
+  items: [
+    AnnotationIngredient(foodId: 'f-leaves', label: 'Feuilles', grams: 180),
   ],
 );
 
@@ -58,6 +64,49 @@ class FakeAnnotRepository implements AnnotRepository {
       control: controls[analysisId],
     );
   }
+
+  @override
+  Future<List<AnnotationFoodsItemsInner>> foods(String analysisId) async => [
+    AnnotationFoodsItemsInner(
+      foodId: 'f-peanut',
+      label: 'Arachide',
+      category: 'other',
+      grams: 40,
+    ),
+  ];
+
+  AnnotatorStats statsValue = annotatorStats();
+  final statsTimezones = <String>[];
+
+  @override
+  Future<AnnotatorStats> stats({required String tz}) async {
+    statsTimezones.add(tz);
+    return statsValue;
+  }
+
+  /// Codes d'erreur à lever, dans l'ordre, aux prochaines photos de terrain.
+  final fieldFailures = <ApiFailure>[];
+  final fieldPhotos = <(String, AnnotationPortion?, String)>[];
+  int consentGrants = 0;
+
+  @override
+  Future<AnnotationFieldPhoto> fieldPhoto({
+    required Uint8List jpeg,
+    required String dishKey,
+    required String idempotencyKey,
+    AnnotationPortion? portion,
+  }) async {
+    if (fieldFailures.isNotEmpty) throw fieldFailures.removeAt(0);
+    fieldPhotos.add((dishKey, portion, idempotencyKey));
+    return AnnotationFieldPhoto(
+      analysisId: 'field-1',
+      dishKey: dishKey,
+      dishLabel: dishKey,
+    );
+  }
+
+  @override
+  Future<void> grantPhotoConsent() async => consentGrants++;
 
   List<AnnotationDispute> disputes = [dispute('d1')];
   final decisions = <(String, AnnotationDecisionInput)>[];
@@ -244,6 +293,7 @@ AnnotationDispute dispute(String id) => AnnotationDispute(
     confidencePercent: 40,
   ),
   alternatives: const [],
+  items: const [],
   reviewsCount: 6,
   disputedAt: DateTime.utc(2026, 12, 28),
   votes: [
@@ -281,4 +331,52 @@ class FakeSession extends SessionController {
   @override
   Future<SessionState> build() async =>
       ReadyState(await ref.read(annotRepositoryProvider).annotator());
+}
+
+AnnotatorStats annotatorStats() => AnnotatorStats(
+  todayCount: 12,
+  dailyGoal: 30,
+  streakDays: 4,
+  weekCount: 40,
+  weekCorrect: 31,
+  rulesThisWeek: 2,
+  badges: [
+    AnnotatorStatsBadgesInner(key: 'ndole', label: 'Ndolé', reviews: 25),
+  ],
+  weakDishes: [
+    AnnotatorStatsWeakDishesInner(key: 'eru', label: 'Eru', mistakes: 3),
+  ],
+  leaderboard: AnnotatorStatsLeaderboard(
+    rank: 2,
+    total: 9,
+    points: 28,
+    top: [
+      AnnotatorStatsLeaderboardTopInner(
+        rank: 1,
+        name: 'Paul E.',
+        points: 35,
+        me: false,
+      ),
+      AnnotatorStatsLeaderboardTopInner(
+        rank: 2,
+        name: 'Awa N.',
+        points: 28,
+        me: true,
+      ),
+    ],
+  ),
+);
+
+/// Avis en attente gardés en mémoire (au lieu du fichier).
+class MemoryOfflineStore implements OfflineReviewStore {
+  MemoryOfflineStore([List<PendingReview>? initial]) : saved = initial ?? [];
+
+  List<PendingReview> saved;
+
+  @override
+  Future<List<PendingReview>> load() async => List.of(saved);
+
+  @override
+  Future<void> save(List<PendingReview> reviews) async =>
+      saved = List.of(reviews);
 }

@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
+import 'package:omeo_annot/app/router.dart';
+import 'package:omeo_annot/features/home/stats_card.dart';
 import 'package:omeo_annot/features/reliability/reliability_widgets.dart';
 import 'package:omeo_annot/features/session/session.dart';
 import 'package:omeo_annot/l10n/gen/app_localizations.dart';
@@ -28,7 +31,10 @@ class MeScreen extends ConsumerWidget {
 
     return SafeArea(
       child: RefreshIndicator(
-        onRefresh: ref.read(sessionProvider.notifier).refresh,
+        onRefresh: () async {
+          ref.invalidate(statsProvider);
+          await ref.read(sessionProvider.notifier).refresh();
+        },
         child: ListView(
           padding: const EdgeInsets.fromLTRB(20, 24, 20, 24),
           children: [
@@ -63,6 +69,32 @@ class MeScreen extends ConsumerWidget {
             ),
             const SizedBox(height: 16),
             ReliabilityCard(annotator.reliability),
+            const SizedBox(height: 16),
+            const StatsCard(),
+            const SizedBox(height: 16),
+            OmeoCard(
+              onTap: () => context.push(Paths.fieldPhoto),
+              child: Row(
+                children: [
+                  const BadgeIcon(OmeoIcons.camera),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(l10n.annotFieldEntryTitle, style: text.titleSmall),
+                        const SizedBox(height: 2),
+                        Text(
+                          l10n.annotFieldEntryBody,
+                          style: text.bodySmall?.copyWith(color: t.text2),
+                        ),
+                      ],
+                    ),
+                  ),
+                  OmeoIcon(OmeoIcons.chevR, color: t.text3, mirrorInRtl: true),
+                ],
+              ),
+            ),
             const SizedBox(height: 24),
             OmeoButton(
               label: l10n.annotMeLogout,

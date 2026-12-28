@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:omeo_annot/features/review/offline_store.dart';
 import 'package:omeo_annot/features/review/review_controller.dart';
 import 'package:omeo_annot/features/session/annot_repository.dart';
 import 'package:omeo_api/omeo_api.dart';
@@ -12,11 +13,15 @@ final _confirm = AnnotationReviewInput(verdict: AnnotationVerdict.confirm);
 void main() {
   late FakeAnnotRepository repo;
   late ProviderContainer container;
+  late MemoryOfflineStore store;
 
   // testWidgets : le minuteur d'annulation avance avec tester.pump.
   Future<ReviewController> start(WidgetTester tester) async {
     container = ProviderContainer(
-      overrides: [annotRepositoryProvider.overrideWithValue(repo)],
+      overrides: [
+        annotRepositoryProvider.overrideWithValue(repo),
+        offlineReviewStoreProvider.overrideWithValue(store),
+      ],
     );
     addTearDown(container.dispose);
     container.listen(reviewProvider(null), (_, _) {});
@@ -26,7 +31,29 @@ void main() {
 
   ReviewState state() => container.read(reviewProvider(null));
 
-  setUp(() => repo = FakeAnnotRepository());
+  setUp(() {
+    repo = FakeAnnotRepository();
+    store = MemoryOfflineStore();
+  });
+
+  testWidgets('renvoie les avis restés sur le téléphone', (tester) async {
+    store.saved = [(analysisId: 'old', input: _confirm)];
+    await start(tester);
+    await tester.pump();
+    expect(repo.reviews.map((r) => r.$1), ['old']);
+    expect(store.saved, isEmpty);
+  });
+
+  testWidgets('garde sur le téléphone ce qui ne part pas', (tester) async {
+    final controller = await start(tester);
+    await controller.submit(_confirm);
+    expect(store.saved.map((r) => r.analysisId), ['a1']); // en attente
+    repo.reviewFailures.add(const NetworkFailure());
+    await tester.pump(undoWindow);
+    await tester.pump();
+    expect(store.saved.map((r) => r.analysisId), ['a1']);
+    expect(state().unsent, 1);
+  });
 
   testWidgets('expose le retour sur une photo de contrôle', (tester) async {
     repo.controls['a1'] = AnnotationReviewControl(

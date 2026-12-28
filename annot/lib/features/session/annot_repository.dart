@@ -1,3 +1,6 @@
+import 'dart:typed_data';
+
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:omeo_annot/app/providers.dart';
 import 'package:omeo_api/omeo_api.dart';
@@ -29,6 +32,24 @@ abstract interface class AnnotRepository {
     required String tz,
   });
 
+  /// Aliments fréquents du plat de la carte (F6).
+  Future<List<AnnotationFoodsItemsInner>> foods(String analysisId);
+
+  /// Objectif du jour, série, badges, classement (F11).
+  Future<AnnotatorStats> stats({required String tz});
+
+  /// Photo de terrain (F7) : téléversement JPEG puis plat de l'auteur.
+  /// Lève une [ProblemFailure] `photo_consent_required` sans consentement.
+  Future<AnnotationFieldPhoto> fieldPhoto({
+    required Uint8List jpeg,
+    required String dishKey,
+    required String idempotencyKey,
+    AnnotationPortion? portion,
+  });
+
+  /// Consentement à la conservation des photos (`photo_training`).
+  Future<void> grantPhotoConsent();
+
   /// Analyses en désaccord du pays (validateurs, F8).
   Future<List<AnnotationDispute>> arbitration();
   Future<AnnotationDecision> decide(
@@ -38,9 +59,12 @@ abstract interface class AnnotRepository {
 }
 
 final class AnnotApiRepository implements AnnotRepository {
-  const AnnotApiRepository(this._api);
+  AnnotApiRepository(this._api, {Dio? storage}) : _storage = storage ?? Dio();
 
   final OmeoApi _api;
+
+  /// Client nu pour le PUT présigné : aucun jeton ne part vers le stockage.
+  final Dio _storage;
 
   AuthApi get _auth => _api.getAuthApi();
   AnnotationApi get _annotation => _api.getAnnotationApi();
@@ -113,6 +137,72 @@ final class AnnotApiRepository implements AnnotRepository {
     required String tz,
   }) => guardApi(
     () => _annotation.getAnnotationDish(key: key, period: period, tz: tz),
+  );
+
+  @override
+  Future<List<AnnotationFoodsItemsInner>> foods(String analysisId) async {
+    final result = await guardApi(
+      () => _annotation.listAnnotationFoods(id: analysisId),
+    );
+    return result.items;
+  }
+
+  @override
+  Future<AnnotatorStats> stats({required String tz}) =>
+      guardApi(() => _annotation.getAnnotatorStats(tz: tz));
+
+  @override
+  Future<AnnotationFieldPhoto> fieldPhoto({
+    required Uint8List jpeg,
+    required String dishKey,
+    required String idempotencyKey,
+    AnnotationPortion? portion,
+  }) async {
+    final ticket = await guardApi(
+      () => _api.getAccountApi().createUpload(
+        idempotencyKey: idempotencyKey,
+        createUploadRequest: CreateUploadRequest(
+          kind: CreateUploadRequestKindEnum.mealPhoto,
+          contentType: CreateUploadRequestContentTypeEnum.imageSlashJpeg,
+          size: jpeg.length,
+        ),
+      ),
+    );
+    try {
+      await _storage.request<void>(
+        ticket.uploadUrl,
+        data: Stream.fromIterable([jpeg]),
+        options: Options(
+          method: ticket.method.value,
+          headers: {
+            ...ticket.headers,
+            Headers.contentLengthHeader: jpeg.length,
+          },
+        ),
+      );
+    } on DioException catch (e) {
+      throw failureFromDio(e);
+    }
+    return guardApi(
+      () => _annotation.createAnnotationFieldPhoto(
+        annotationFieldPhotoInput: AnnotationFieldPhotoInput(
+          uploadId: ticket.id,
+          dishKey: dishKey,
+          portion: portion,
+        ),
+      ),
+    );
+  }
+
+  @override
+  Future<void> grantPhotoConsent() => guardApi(
+    () => _api.getAccountApi().updateConsents(
+      updateConsentsRequest: UpdateConsentsRequest(
+        consents: [
+          ConsentInput(kind: ConsentKind.photoTraining, granted: true),
+        ],
+      ),
+    ),
   );
 
   @override

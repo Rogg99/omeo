@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:omeo_annot/app/failures.dart';
 import 'package:omeo_annot/features/reliability/reliability_widgets.dart';
 import 'package:omeo_annot/features/review/correction_sheet.dart';
+import 'package:omeo_annot/features/review/ingredients_sheet.dart';
 import 'package:omeo_annot/features/review/review_controller.dart';
 import 'package:omeo_annot/features/session/session.dart';
 import 'package:omeo_annot/l10n/gen/app_localizations.dart';
@@ -113,6 +114,14 @@ class ReviewScreen extends ConsumerWidget {
                 padding: const EdgeInsets.fromLTRB(20, 4, 20, 8),
                 child: RetrainBanner(retrain),
               ),
+            if (state.unsent > 0)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 4, 20, 8),
+                child: OmeoBanner(
+                  icon: OmeoIcons.wifiOff,
+                  child: Text(l10n.annotOfflinePending(state.unsent)),
+                ),
+              ),
             _ControlFeedbackBar(
               feedback: state.feedback,
               seq: state.feedbackSeq,
@@ -151,6 +160,7 @@ class _CardViewState extends ConsumerState<_CardView> {
   final _watch = Stopwatch()..start();
   _Choice? _choice;
   DishChoice? _correction;
+  IngredientsChoice? _ingredients;
 
   @override
   void didChangeDependencies() {
@@ -171,6 +181,10 @@ class _CardViewState extends ConsumerState<_CardView> {
     String? dishKey,
     AnnotationReviewInputUnusableReasonEnum? reason,
   }) {
+    final names =
+        verdict == AnnotationVerdict.confirm ||
+        verdict == AnnotationVerdict.wrongDish;
+    final ingredients = names ? _ingredients : null;
     unawaited(
       ref
           .read(reviewProvider(widget.dish).notifier)
@@ -180,6 +194,15 @@ class _CardViewState extends ConsumerState<_CardView> {
               correctedDishKey: dishKey,
               unusableReason: reason,
               durationMs: _watch.elapsedMilliseconds,
+              items: ingredients?.items
+                  .map(
+                    (i) => AnnotationReviewInputItemsInner(
+                      foodId: i.foodId,
+                      grams: i.grams < 1 ? 1 : i.grams,
+                    ),
+                  )
+                  .toList(),
+              portion: ingredients?.portion,
             ),
           ),
     );
@@ -279,6 +302,31 @@ class _CardViewState extends ConsumerState<_CardView> {
           selected: _choice == _Choice.no,
           onTap: _pickNo,
         ),
+        if (_choice != null) ...[
+          const SizedBox(height: 10),
+          OmeoButton(
+            label: switch (_ingredients) {
+              final chosen? => l10n.annotIngredientsSummary(
+                chosen.items.length,
+                portionLabel(l10n, chosen.portion),
+              ),
+              null => l10n.annotIngredientsOpen,
+            },
+            variant: OmeoButtonVariant.outline,
+            size: OmeoButtonSize.medium,
+            icon: OmeoIcons.sliders,
+            onPressed: () async {
+              final picked = await showIngredientsSheet(
+                context,
+                card: widget.card,
+                initial: _ingredients,
+              );
+              if (mounted && picked != null) {
+                setState(() => _ingredients = picked);
+              }
+            },
+          ),
+        ],
         const SizedBox(height: 10),
         Row(
           children: [

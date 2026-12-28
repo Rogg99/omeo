@@ -3,6 +3,7 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:omeo_api/src/model/annotation_ingredient.dart';
 import 'package:omeo_api/src/model/annotation_card_predicted.dart';
 import 'package:omeo_api/src/model/annotation_card_alternatives_inner.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
@@ -29,6 +30,8 @@ class AnnotationCard {
     required this.predicted,
 
     required this.alternatives,
+
+    required this.items,
   });
 
   @JsonKey(name: r'analysis_id', required: true, includeIfNull: false)
@@ -48,6 +51,10 @@ class AnnotationCard {
   @JsonKey(name: r'alternatives', required: true, includeIfNull: false)
   final List<AnnotationCardAlternativesInner> alternatives;
 
+  /// Ingrédients reconnus par le scan (F6)
+  @JsonKey(name: r'items', required: true, includeIfNull: false)
+  final List<AnnotationIngredient> items;
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -56,7 +63,8 @@ class AnnotationCard {
           other.photoUrl == photoUrl &&
           other.thumbUrl == thumbUrl &&
           other.predicted == predicted &&
-          other.alternatives == alternatives;
+          other.alternatives == alternatives &&
+          other.items == items;
 
   @override
   int get hashCode =>
@@ -64,7 +72,8 @@ class AnnotationCard {
       photoUrl.hashCode +
       thumbUrl.hashCode +
       predicted.hashCode +
-      alternatives.hashCode;
+      alternatives.hashCode +
+      items.hashCode;
 
   factory AnnotationCard.fromJson(Map<String, dynamic> json) =>
       _$AnnotationCardFromJson(json);

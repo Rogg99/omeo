@@ -3,6 +3,7 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:omeo_api/src/model/annotation_ingredient.dart';
 import 'package:omeo_api/src/model/annotation_card_predicted.dart';
 import 'package:omeo_api/src/model/annotation_vote.dart';
 import 'package:omeo_api/src/model/annotation_card_alternatives_inner.dart';
@@ -31,6 +32,8 @@ class AnnotationDispute {
 
     required this.alternatives,
 
+    required this.items,
+
     required this.reviewsCount,
 
     required this.disputedAt,
@@ -55,6 +58,10 @@ class AnnotationDispute {
   @JsonKey(name: r'alternatives', required: true, includeIfNull: false)
   final List<AnnotationCardAlternativesInner> alternatives;
 
+  /// Ingrédients reconnus par le scan (F6)
+  @JsonKey(name: r'items', required: true, includeIfNull: false)
+  final List<AnnotationIngredient> items;
+
   // minimum: 0
   @JsonKey(name: r'reviews_count', required: true, includeIfNull: false)
   final int reviewsCount;
@@ -74,6 +81,7 @@ class AnnotationDispute {
           other.thumbUrl == thumbUrl &&
           other.predicted == predicted &&
           other.alternatives == alternatives &&
+          other.items == items &&
           other.reviewsCount == reviewsCount &&
           other.disputedAt == disputedAt &&
           other.votes == votes;
@@ -85,6 +93,7 @@ class AnnotationDispute {
       thumbUrl.hashCode +
       predicted.hashCode +
       alternatives.hashCode +
+      items.hashCode +
       reviewsCount.hashCode +
       (disputedAt == null ? 0 : disputedAt.hashCode) +
       votes.hashCode;

@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **thumbUrl** | **String** | Vignette 320 px | 
 **predicted** | [**AnnotationCardPredicted**](AnnotationCardPredicted.md) |  | 
 **alternatives** | [**List&lt;AnnotationCardAlternativesInner&gt;**](AnnotationCardAlternativesInner.md) |  | 
+**items** | [**List&lt;AnnotationIngredient&gt;**](AnnotationIngredient.md) | Ingrédients reconnus par le scan (F6) | 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

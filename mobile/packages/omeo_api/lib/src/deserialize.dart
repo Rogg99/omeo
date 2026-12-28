@@ -126,16 +126,27 @@ import 'package:omeo_api/src/model/annotation_dish_summary.dart';
 import 'package:omeo_api/src/model/annotation_dishes.dart';
 import 'package:omeo_api/src/model/annotation_dishes_confusions_inner.dart';
 import 'package:omeo_api/src/model/annotation_dispute.dart';
+import 'package:omeo_api/src/model/annotation_field_photo.dart';
+import 'package:omeo_api/src/model/annotation_field_photo_input.dart';
+import 'package:omeo_api/src/model/annotation_foods.dart';
+import 'package:omeo_api/src/model/annotation_foods_items_inner.dart';
+import 'package:omeo_api/src/model/annotation_ingredient.dart';
 import 'package:omeo_api/src/model/annotation_review.dart';
 import 'package:omeo_api/src/model/annotation_review_control.dart';
 import 'package:omeo_api/src/model/annotation_review_control_expected.dart';
 import 'package:omeo_api/src/model/annotation_review_input.dart';
+import 'package:omeo_api/src/model/annotation_review_input_items_inner.dart';
 import 'package:omeo_api/src/model/annotation_vote.dart';
 import 'package:omeo_api/src/model/annotation_vote_dish.dart';
 import 'package:omeo_api/src/model/annotation_vote_voters_inner.dart';
 import 'package:omeo_api/src/model/annotator.dart';
 import 'package:omeo_api/src/model/annotator_reliability.dart';
 import 'package:omeo_api/src/model/annotator_reliability_retrain.dart';
+import 'package:omeo_api/src/model/annotator_stats.dart';
+import 'package:omeo_api/src/model/annotator_stats_badges_inner.dart';
+import 'package:omeo_api/src/model/annotator_stats_leaderboard.dart';
+import 'package:omeo_api/src/model/annotator_stats_leaderboard_top_inner.dart';
+import 'package:omeo_api/src/model/annotator_stats_weak_dishes_inner.dart';
 import 'package:omeo_api/src/model/app_config.dart';
 import 'package:omeo_api/src/model/app_config_min_version.dart';
 import 'package:omeo_api/src/model/app_config_store_urls.dart';
@@ -855,6 +866,22 @@ ReturnType deserialize<ReturnType, BaseType>(
     case 'AnnotationDispute':
       return AnnotationDispute.fromJson(value as Map<String, dynamic>)
           as ReturnType;
+    case 'AnnotationFieldPhoto':
+      return AnnotationFieldPhoto.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'AnnotationFieldPhotoInput':
+      return AnnotationFieldPhotoInput.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'AnnotationFoods':
+      return AnnotationFoods.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'AnnotationFoodsItemsInner':
+      return AnnotationFoodsItemsInner.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'AnnotationIngredient':
+      return AnnotationIngredient.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'AnnotationPortion':
     case 'AnnotationReview':
       return AnnotationReview.fromJson(value as Map<String, dynamic>)
           as ReturnType;
@@ -868,6 +895,11 @@ ReturnType deserialize<ReturnType, BaseType>(
           as ReturnType;
     case 'AnnotationReviewInput':
       return AnnotationReviewInput.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'AnnotationReviewInputItemsInner':
+      return AnnotationReviewInputItemsInner.fromJson(
+            value as Map<String, dynamic>,
+          )
           as ReturnType;
     case 'AnnotationVerdict':
     case 'AnnotationVote':
@@ -886,6 +918,25 @@ ReturnType deserialize<ReturnType, BaseType>(
           as ReturnType;
     case 'AnnotatorReliabilityRetrain':
       return AnnotatorReliabilityRetrain.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'AnnotatorStats':
+      return AnnotatorStats.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'AnnotatorStatsBadgesInner':
+      return AnnotatorStatsBadgesInner.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'AnnotatorStatsLeaderboard':
+      return AnnotatorStatsLeaderboard.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'AnnotatorStatsLeaderboardTopInner':
+      return AnnotatorStatsLeaderboardTopInner.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
+    case 'AnnotatorStatsWeakDishesInner':
+      return AnnotatorStatsWeakDishesInner.fromJson(
+            value as Map<String, dynamic>,
+          )
           as ReturnType;
     case 'AnnotatorTier':
     case 'AppConfig':

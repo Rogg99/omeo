@@ -10,13 +10,16 @@ All URIs are relative to *http://api.localhost/api/v1*
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**acceptAnnotatorInvitation**](AnnotationApi.md#acceptannotatorinvitation) | **POST** /annotation/invitations/accept | Devient annotateur avec un code d&#39;invitation (usage unique, rattaché à un pays)
+[**createAnnotationFieldPhoto**](AnnotationApi.md#createannotationfieldphoto) | **POST** /annotation/field-photos | Photo de terrain d&#39;un annotateur, avec le plat qu&#39;il mange (F7)
 [**decideAnnotationArbitration**](AnnotationApi.md#decideannotationarbitration) | **POST** /annotation/arbitration/{id}/decision | Décision d&#39;un validateur sur une analyse en désaccord
 [**getAnnotationDish**](AnnotationApi.md#getannotationdish) | **GET** /annotation/dishes/{key} | Détail d&#39;un plat sur la période (F3) - galerie, répartition des avis, règles actives
 [**getAnnotationQueue**](AnnotationApi.md#getannotationqueue) | **GET** /annotation/queue | Prochaines cartes de la file (F4, F9) dans le pays de l&#39;annotateur
 [**getAnnotator**](AnnotationApi.md#getannotator) | **GET** /annotation/me | Profil d&#39;annotateur du compte connecté (pays, statut, fiabilité)
+[**getAnnotatorStats**](AnnotationApi.md#getannotatorstats) | **GET** /annotation/me/stats | Motivation de l&#39;annotateur (F11), objectif du jour, série, plats maîtrisés, règles, classement
 [**listAnnotationArbitration**](AnnotationApi.md#listannotationarbitration) | **GET** /annotation/arbitration | Analyses en désaccord du pays, à trancher par un validateur (F8)
 [**listAnnotationDishCandidates**](AnnotationApi.md#listannotationdishcandidates) | **GET** /annotation/dishes/{key}/candidates | Plats proches pour corriger une prédiction (F5, étapes 2 et 3), sans texte libre
 [**listAnnotationDishes**](AnnotationApi.md#listannotationdishes) | **GET** /annotation/dishes | Plats ayant reçu des avis d&#39;annotateurs sur la période (F1, F2), dans le pays de l&#39;annotateur
+[**listAnnotationFoods**](AnnotationApi.md#listannotationfoods) | **GET** /annotation/analyses/{id}/foods | Aliments fréquents du plat de la carte, pour ajouter un ingrédient (F6)
 [**putAnnotationReview**](AnnotationApi.md#putannotationreview) | **PUT** /annotation/analyses/{id}/review | Avis d&#39;un annotateur sur une analyse (remplace son avis précédent)
 
 
@@ -51,6 +54,49 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**Annotator**](Annotator.md)
+
+### Authorization
+
+[bearer](../README.md#bearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json, application/problem+json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **createAnnotationFieldPhoto**
+> AnnotationFieldPhoto createAnnotationFieldPhoto(annotationFieldPhotoInput)
+
+Photo de terrain d'un annotateur, avec le plat qu'il mange (F7)
+
+`upload_id` vient de POST /me/uploads (`meal_photo`). Le scan est fait hors quota ; une fois fini, l'analyse entre dans la file et le plat de l'auteur compte comme son avis. 409 `photo_consent_required` sans le consentement `photo_training`, 409 `field_photo_limit` au-delà de la limite quotidienne, 400 `dish_key.invalid` pour un plat inconnu du pays. 
+
+### Example
+```dart
+import 'package:omeo_api/api.dart';
+
+final api = OmeoApi().getAnnotationApi();
+final AnnotationFieldPhotoInput annotationFieldPhotoInput = ; // AnnotationFieldPhotoInput | 
+
+try {
+    final response = api.createAnnotationFieldPhoto(annotationFieldPhotoInput);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling AnnotationApi->createAnnotationFieldPhoto: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **annotationFieldPhotoInput** | [**AnnotationFieldPhotoInput**](AnnotationFieldPhotoInput.md)|  | 
+
+### Return type
+
+[**AnnotationFieldPhoto**](AnnotationFieldPhoto.md)
 
 ### Authorization
 
@@ -239,6 +285,49 @@ This endpoint does not need any parameter.
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **getAnnotatorStats**
+> AnnotatorStats getAnnotatorStats(tz)
+
+Motivation de l'annotateur (F11), objectif du jour, série, plats maîtrisés, règles, classement
+
+Jours et semaine (du lundi) dans le fuseau `tz` du téléphone. Le classement ne montre que prénom et initiale.
+
+### Example
+```dart
+import 'package:omeo_api/api.dart';
+
+final api = OmeoApi().getAnnotationApi();
+final String tz = tz_example; // String | Fuseau IANA
+
+try {
+    final response = api.getAnnotatorStats(tz);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling AnnotationApi->getAnnotatorStats: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **tz** | **String**| Fuseau IANA | [optional] [default to 'UTC']
+
+### Return type
+
+[**AnnotatorStats**](AnnotatorStats.md)
+
+### Authorization
+
+[bearer](../README.md#bearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json, application/problem+json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **listAnnotationArbitration**
 > AnnotationArbitrationList listAnnotationArbitration(dish)
 
@@ -358,6 +447,49 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**AnnotationDishes**](AnnotationDishes.md)
+
+### Authorization
+
+[bearer](../README.md#bearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json, application/problem+json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **listAnnotationFoods**
+> AnnotationFoods listAnnotationFoods(id)
+
+Aliments fréquents du plat de la carte, pour ajouter un ingrédient (F6)
+
+24 au plus, aliments publiés seulement. 404 si la carte n'est plus notable par l'annotateur.
+
+### Example
+```dart
+import 'package:omeo_api/api.dart';
+
+final api = OmeoApi().getAnnotationApi();
+final String id = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | 
+
+try {
+    final response = api.listAnnotationFoods(id);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling AnnotationApi->listAnnotationFoods: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+
+### Return type
+
+[**AnnotationFoods**](AnnotationFoods.md)
 
 ### Authorization
 

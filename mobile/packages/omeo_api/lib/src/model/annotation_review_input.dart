@@ -4,6 +4,8 @@
 
 // ignore_for_file: unused_element
 import 'package:omeo_api/src/model/annotation_verdict.dart';
+import 'package:omeo_api/src/model/annotation_review_input_items_inner.dart';
+import 'package:omeo_api/src/model/annotation_portion.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
 
@@ -26,6 +28,10 @@ class AnnotationReviewInput {
     this.unusableReason,
 
     this.durationMs,
+
+    this.items,
+
+    this.portion,
   });
 
   @JsonKey(name: r'verdict', required: true, includeIfNull: false)
@@ -43,6 +49,13 @@ class AnnotationReviewInput {
   @JsonKey(name: r'duration_ms', required: false, includeIfNull: false)
   final int? durationMs;
 
+  /// Ingrédients corrigés (F6), avec confirm ou wrong_dish ; aliments publiés, sans doublon (400 items.invalid)
+  @JsonKey(name: r'items', required: false, includeIfNull: false)
+  final List<AnnotationReviewInputItemsInner>? items;
+
+  @JsonKey(name: r'portion', required: false, includeIfNull: false)
+  final AnnotationPortion? portion;
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -50,14 +63,18 @@ class AnnotationReviewInput {
           other.verdict == verdict &&
           other.correctedDishKey == correctedDishKey &&
           other.unusableReason == unusableReason &&
-          other.durationMs == durationMs;
+          other.durationMs == durationMs &&
+          other.items == items &&
+          other.portion == portion;
 
   @override
   int get hashCode =>
       verdict.hashCode +
       (correctedDishKey == null ? 0 : correctedDishKey.hashCode) +
       (unusableReason == null ? 0 : unusableReason.hashCode) +
-      (durationMs == null ? 0 : durationMs.hashCode);
+      (durationMs == null ? 0 : durationMs.hashCode) +
+      (items == null ? 0 : items.hashCode) +
+      (portion == null ? 0 : portion.hashCode);
 
   factory AnnotationReviewInput.fromJson(Map<String, dynamic> json) =>
       _$AnnotationReviewInputFromJson(json);

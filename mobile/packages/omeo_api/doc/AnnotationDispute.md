@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **thumbUrl** | **String** | Vignette 320 px | 
 **predicted** | [**AnnotationCardPredicted**](AnnotationCardPredicted.md) |  | 
 **alternatives** | [**List&lt;AnnotationCardAlternativesInner&gt;**](AnnotationCardAlternativesInner.md) |  | 
+**items** | [**List&lt;AnnotationIngredient&gt;**](AnnotationIngredient.md) | Ingrédients reconnus par le scan (F6) | 
 **reviewsCount** | **int** |  | 
 **disputedAt** | [**DateTime**](DateTime.md) |  | 
 **votes** | [**List&lt;AnnotationVote&gt;**](AnnotationVote.md) |  | 

@@ -16,9 +16,13 @@ import 'package:omeo_api/src/model/annotation_decision.dart';
 import 'package:omeo_api/src/model/annotation_decision_input.dart';
 import 'package:omeo_api/src/model/annotation_dish_detail.dart';
 import 'package:omeo_api/src/model/annotation_dishes.dart';
+import 'package:omeo_api/src/model/annotation_field_photo.dart';
+import 'package:omeo_api/src/model/annotation_field_photo_input.dart';
+import 'package:omeo_api/src/model/annotation_foods.dart';
 import 'package:omeo_api/src/model/annotation_review.dart';
 import 'package:omeo_api/src/model/annotation_review_input.dart';
 import 'package:omeo_api/src/model/annotator.dart';
+import 'package:omeo_api/src/model/annotator_stats.dart';
 import 'package:omeo_api/src/model/get_annotation_queue200_response.dart';
 
 class AnnotationApi {
@@ -107,6 +111,98 @@ class AnnotationApi {
     }
 
     return Response<Annotator>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// Photo de terrain d&#39;un annotateur, avec le plat qu&#39;il mange (F7)
+  /// &#x60;upload_id&#x60; vient de POST /me/uploads (&#x60;meal_photo&#x60;). Le scan est fait hors quota ; une fois fini, l&#39;analyse entre dans la file et le plat de l&#39;auteur compte comme son avis. 409 &#x60;photo_consent_required&#x60; sans le consentement &#x60;photo_training&#x60;, 409 &#x60;field_photo_limit&#x60; au-delà de la limite quotidienne, 400 &#x60;dish_key.invalid&#x60; pour un plat inconnu du pays.
+  ///
+  /// Parameters:
+  /// * [annotationFieldPhotoInput]
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [AnnotationFieldPhoto] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<AnnotationFieldPhoto>> createAnnotationFieldPhoto({
+    required AnnotationFieldPhotoInput annotationFieldPhotoInput,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/annotation/field-photos';
+    final _options = Options(
+      method: r'POST',
+      headers: <String, dynamic>{...?headers},
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {'type': 'http', 'scheme': 'bearer', 'name': 'bearer'},
+        ],
+        ...?extra,
+      },
+      contentType: 'application/json',
+      validateStatus: validateStatus,
+    );
+
+    dynamic _bodyData;
+
+    try {
+      _bodyData = jsonEncode(annotationFieldPhotoInput);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _options.compose(_dio.options, _path),
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    final _response = await _dio.request<Object>(
+      _path,
+      data: _bodyData,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    AnnotationFieldPhoto? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<AnnotationFieldPhoto, AnnotationFieldPhoto>(
+              rawData,
+              'AnnotationFieldPhoto',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<AnnotationFieldPhoto>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -468,6 +564,86 @@ class AnnotationApi {
     );
   }
 
+  /// Motivation de l&#39;annotateur (F11), objectif du jour, série, plats maîtrisés, règles, classement
+  /// Jours et semaine (du lundi) dans le fuseau &#x60;tz&#x60; du téléphone. Le classement ne montre que prénom et initiale.
+  ///
+  /// Parameters:
+  /// * [tz] - Fuseau IANA
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [AnnotatorStats] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<AnnotatorStats>> getAnnotatorStats({
+    String? tz = 'UTC',
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/annotation/me/stats';
+    final _options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{...?headers},
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {'type': 'http', 'scheme': 'bearer', 'name': 'bearer'},
+        ],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final _queryParameters = <String, dynamic>{if (tz != null) r'tz': tz};
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      queryParameters: _queryParameters,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    AnnotatorStats? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<AnnotatorStats, AnnotatorStats>(
+              rawData,
+              'AnnotatorStats',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<AnnotatorStats>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
   /// Analyses en désaccord du pays, à trancher par un validateur (F8)
   /// 403 &#x60;not_validator&#x60; si l&#39;annotateur n&#39;est pas validateur. 50 analyses au plus, les plus anciennes d&#39;abord.
   ///
@@ -704,6 +880,88 @@ class AnnotationApi {
     }
 
     return Response<AnnotationDishes>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// Aliments fréquents du plat de la carte, pour ajouter un ingrédient (F6)
+  /// 24 au plus, aliments publiés seulement. 404 si la carte n&#39;est plus notable par l&#39;annotateur.
+  ///
+  /// Parameters:
+  /// * [id]
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [AnnotationFoods] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<AnnotationFoods>> listAnnotationFoods({
+    required String id,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/annotation/analyses/{id}/foods'.replaceAll(
+      '{'
+      r'id'
+      '}',
+      id.toString(),
+    );
+    final _options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{...?headers},
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {'type': 'http', 'scheme': 'bearer', 'name': 'bearer'},
+        ],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    AnnotationFoods? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<AnnotationFoods, AnnotationFoods>(
+              rawData,
+              'AnnotationFoods',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<AnnotationFoods>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

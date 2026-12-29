@@ -49,6 +49,7 @@ SAMPLE_PATH_VALUES: dict[str, str] = {
     "provider": "google",
     "slug": "sample-article",
     "key": "ndole",
+    "country": "CM",
 }
 INTERNAL_ROUTES = {"/api/v1/health", "/api/v1/schema/", "/api/v1/docs/"}
 

@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Omeo API
-  version: 1.16.0
+  version: 1.17.0
   summary: API unique d'Omeo (mobile, admin, site web).
   license:
     name: Propriétaire, tous droits réservés
@@ -58,6 +58,8 @@ tags:
   - { name: annotation, description: "App d'annotation des scans : invitation, file, avis" }
   - { name: admin-annotation, description: "Admin : invitations, annotateurs et paie" }
   - { name: admin-team, description: "Admin : équipe, rôles et journal d'audit" }
+  - { name: marketing, description: "Marketing : attribution, cartes, avant de partir, satisfaction, liens suivis" }
+  - { name: admin-marketing, description: "Admin : moteur marketing (décisions, calendrier, studio, diffusion, partenaires, publicité, écoute)" }
 paths:
   # ───────────────────────────── APP ─────────────────────────────
   /app/config:
@@ -4877,6 +4879,856 @@ paths:
                       results: { type: array, items: { $ref: "#/components/schemas/AuditEntry" } }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
+  /me/attribution:
+    post:
+      tags: [marketing]
+      operationId: recordAttribution
+      summary: Provenance de l'usager (lien suivi, UTM, référent du store), enregistrée une seule fois
+      description: Premier contact seulement ; un second appel ne change rien. À envoyer au premier lancement après l'inscription.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/AttributionInput" }
+      responses:
+        "204": { description: Enregistré (ou déjà connu) }
+        "400": { $ref: "#/components/responses/ValidationError" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+  /me/weekly-card:
+    get:
+      tags: [marketing]
+      operationId: getWeeklyCard
+      summary: Carte de la semaine, partageable (usage seulement, aucun chiffre de santé)
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/WeeklyCard" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+  /me/year-review:
+    get:
+      tags: [marketing]
+      operationId: getYearReview
+      summary: Bilan de l'année (repas, jours suivis, meilleure série, plats préférés)
+      parameters:
+        - { name: year, in: query, schema: { type: integer, minimum: 2025 } }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/YearReview" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+  /me/subscription/cancel-flow:
+    post:
+      tags: [marketing]
+      operationId: startCancelFlow
+      summary: Avant de partir — motif de départ, offre adaptée (une par an) ; la résiliation reste toujours possible
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/CancelFlowInput" }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/CancelFlowResult" }
+        "400": { $ref: "#/components/responses/ValidationError" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+  /me/retention-offer:
+    get:
+      tags: [marketing]
+      operationId: getRetentionOffer
+      summary: Offre de rétention en cours (lien de la notification), ou null
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [offer]
+                properties:
+                  offer:
+                    oneOf:
+                      - { $ref: "#/components/schemas/RetentionOffer" }
+                      - { type: "null" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+  /me/retention-offers/{id}:
+    post:
+      tags: [marketing]
+      operationId: answerRetentionOffer
+      summary: Accepte ou refuse une offre de rétention (jours offerts ajoutés tout de suite)
+      parameters: [{ name: id, in: path, required: true, schema: { type: string, format: uuid } }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [accept]
+              properties:
+                accept: { type: boolean }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/RetentionOffer" }
+        "400": { $ref: "#/components/responses/ValidationError" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /me/survey:
+    get:
+      tags: [marketing]
+      operationId: getSurvey
+      summary: La question de satisfaction est-elle due (J30 puis tous les 3 mois) ?
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [due]
+                properties:
+                  due: { type: boolean }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+    post:
+      tags: [marketing]
+      operationId: answerSurvey
+      summary: Répond à la question de satisfaction (0 à 10, commentaire facultatif)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/SurveyInput" }
+      responses:
+        "204": { description: Enregistré }
+        "400": { $ref: "#/components/responses/ValidationError" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+  /links/{slug}:
+    get:
+      tags: [marketing]
+      operationId: resolveTrackedLink
+      summary: Destination d'un lien suivi (clic compté), avec ses paramètres UTM ; le site redirige
+      security: []
+      parameters: [{ name: slug, in: path, required: true, schema: { type: string, maxLength: 40 } }]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [url]
+                properties:
+                  url: { type: string, format: uri }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+  /partners/unsubscribe:
+    post:
+      tags: [marketing]
+      operationId: unsubscribePartner
+      summary: Un partenaire ne reçoit plus de message (lien signé de l'email)
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [token]
+              properties:
+                token: { type: string, maxLength: 500 }
+      responses:
+        "204": { description: Désinscrit }
+        "400": { $ref: "#/components/responses/ValidationError" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+  /admin/marketing/overview:
+    get:
+      tags: [admin-marketing]
+      operationId: adminMarketingOverview
+      summary: Vue d'ensemble sur 30 jours (entonnoir, provenances, sollicitations, risque, décisions en attente, rétention)
+      x-permission: marketing.view
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/MarketingOverview" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+  /admin/marketing/decisions:
+    get:
+      tags: [admin-marketing]
+      operationId: adminListMarketingDecisions
+      summary: Journal des décisions du moteur (🟢🟡🟠🔴), filtrable par issue et par niveau
+      x-permission: marketing.view
+      parameters:
+        - { name: outcome, in: query, schema: { type: string, enum: [pending, done, approved, refused] } }
+        - { name: level, in: query, schema: { $ref: "#/components/schemas/MarketingLevel" } }
+        - { $ref: "#/components/parameters/Page" }
+        - { $ref: "#/components/parameters/PageSize" }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/PageMeta"
+                  - type: object
+                    properties:
+                      results: { type: array, items: { $ref: "#/components/schemas/MarketingDecision" } }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+  /admin/marketing/decisions/{id}:
+    post:
+      tags: [admin-marketing]
+      operationId: adminResolveMarketingDecision
+      summary: L'opérateur approuve (l'action est exécutée) ou refuse une décision critique ; journalisé
+      x-permission: marketing.manage
+      parameters: [{ name: id, in: path, required: true, schema: { type: string, format: uuid } }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [decision]
+              properties:
+                decision: { type: string, enum: [approve, refuse] }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/MarketingDecision" }
+        "400": { $ref: "#/components/responses/ValidationError" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /admin/marketing/moments:
+    get:
+      tags: [admin-marketing]
+      operationId: adminListMoments
+      summary: Temps forts du calendrier (par année)
+      x-permission: marketing.view
+      parameters:
+        - { name: year, in: query, schema: { type: integer } }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items: { type: array, items: { $ref: "#/components/schemas/MarketingMoment" } }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+    post:
+      tags: [admin-marketing]
+      operationId: adminCreateMoment
+      summary: Ajoute un temps fort (pays vides = tous) ; journalisé
+      x-permission: marketing.manage
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/MarketingMomentInput" }
+      responses:
+        "201":
+          description: Créé
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/MarketingMoment" }
+        "400": { $ref: "#/components/responses/ValidationError" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+  /admin/marketing/moments/seed:
+    post:
+      tags: [admin-marketing]
+      operationId: adminSeedMoments
+      summary: Pose les temps forts d'une année (dates fixes, lunaires indicatives, Black Friday) sans rien écraser
+      x-permission: marketing.manage
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [year]
+              properties:
+                year: { type: integer, minimum: 2026, maximum: 2100 }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [created]
+                properties:
+                  created: { type: integer }
+        "400": { $ref: "#/components/responses/ValidationError" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+  /admin/marketing/moments/{id}:
+    patch:
+      tags: [admin-marketing]
+      operationId: adminUpdateMoment
+      summary: Corrige un temps fort (une date corrigée n'est plus lunaire) ou le suspend ; journalisé
+      x-permission: marketing.manage
+      parameters: [{ name: id, in: path, required: true, schema: { type: string, format: uuid } }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/MarketingMomentPatch" }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/MarketingMoment" }
+        "400": { $ref: "#/components/responses/ValidationError" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /admin/marketing/freezes:
+    get:
+      tags: [admin-marketing]
+      operationId: adminListCountryFreezes
+      summary: Suspensions de pays (crise, deuil national)
+      x-permission: marketing.view
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items: { type: array, items: { $ref: "#/components/schemas/MarketingFreeze" } }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+    post:
+      tags: [admin-marketing]
+      operationId: adminFreezeCountry
+      summary: Suspend immédiatement tout envoi et toute publication d'un pays ; journalisé
+      x-permission: marketing.manage
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [country, reason]
+              properties:
+                country: { type: string, pattern: "^[A-Z]{2}$" }
+                reason: { type: string, maxLength: 200 }
+      responses:
+        "204": { description: Suspendu }
+        "400": { $ref: "#/components/responses/ValidationError" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+  /admin/marketing/freezes/{country}:
+    delete:
+      tags: [admin-marketing]
+      operationId: adminLiftCountryFreeze
+      summary: Lève la suspension d'un pays (décision de l'opérateur) ; journalisé
+      x-permission: marketing.manage
+      parameters: [{ name: country, in: path, required: true, schema: { type: string, pattern: "^[A-Z]{2}$" } }]
+      responses:
+        "204": { description: Levée }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /admin/marketing/announcements:
+    get:
+      tags: [admin-marketing]
+      operationId: adminListAnnouncements
+      summary: Annonces de version
+      x-permission: marketing.view
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items: { type: array, items: { $ref: "#/components/schemas/MarketingAnnouncement" } }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+    post:
+      tags: [admin-marketing]
+      operationId: adminCreateAnnouncement
+      summary: Prépare l'annonce d'une version (notes contrôlées par les garde-fous) ; journalisé
+      x-permission: marketing.manage
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [version, notes]
+              properties:
+                version: { type: string, maxLength: 20 }
+                notes: { $ref: "#/components/schemas/I18nText" }
+                countries: { type: array, items: { type: string, pattern: "^[A-Z]{2}$" } }
+      responses:
+        "201":
+          description: Créée
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/MarketingAnnouncement" }
+        "400": { $ref: "#/components/responses/ValidationError" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+  /admin/marketing/announcements/{id}/send:
+    post:
+      tags: [admin-marketing]
+      operationId: adminSendAnnouncement
+      summary: Envoie « Nouveau dans Omeo » aux usagers des pays concernés (une fois) ; journalisé
+      x-permission: marketing.manage
+      parameters: [{ name: id, in: path, required: true, schema: { type: string, format: uuid } }]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [sent]
+                properties:
+                  sent: { type: integer }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /admin/marketing/templates:
+    get:
+      tags: [admin-marketing]
+      operationId: adminListMarketingTemplates
+      summary: Modèles de marque du studio (validés ou non)
+      x-permission: marketing.view
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items: { type: array, items: { $ref: "#/components/schemas/MarketingTemplate" } }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+  /admin/marketing/assets:
+    get:
+      tags: [admin-marketing]
+      operationId: adminListMarketingAssets
+      summary: Pièces du studio (visuels, vidéos), filtrables par état
+      x-permission: marketing.view
+      parameters:
+        - { name: status, in: query, schema: { $ref: "#/components/schemas/MarketingAssetStatus" } }
+        - { $ref: "#/components/parameters/Page" }
+        - { $ref: "#/components/parameters/PageSize" }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/PageMeta"
+                  - type: object
+                    properties:
+                      results: { type: array, items: { $ref: "#/components/schemas/MarketingAsset" } }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+    post:
+      tags: [admin-marketing]
+      operationId: adminProduceMarketingAsset
+      summary: Produit une pièce hors série à partir d'un modèle (contrôlée ; 🟠 puis 🔴 après deux refus) ; journalisé
+      x-permission: marketing.manage
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/MarketingAssetInput" }
+      responses:
+        "201":
+          description: Créée
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/MarketingAsset" }
+        "400": { $ref: "#/components/responses/ValidationError" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /admin/marketing/assets/{id}:
+    get:
+      tags: [admin-marketing]
+      operationId: adminGetMarketingAssetSvg
+      summary: Aperçu SVG d'un visuel (CSP stricte, sans script)
+      x-permission: marketing.view
+      parameters: [{ name: id, in: path, required: true, schema: { type: string, format: uuid } }]
+      responses:
+        "200":
+          description: OK
+          content:
+            image/svg+xml:
+              schema: { type: string }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    patch:
+      tags: [admin-marketing]
+      operationId: adminReviseMarketingAsset
+      summary: Nouvelle version des textes d'une pièce, recontrôlée ; journalisé
+      x-permission: marketing.manage
+      parameters: [{ name: id, in: path, required: true, schema: { type: string, format: uuid } }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [texts]
+              properties:
+                texts: { type: object, additionalProperties: { type: string, maxLength: 500 } }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/MarketingAsset" }
+        "400": { $ref: "#/components/responses/ValidationError" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /admin/marketing/publications:
+    get:
+      tags: [admin-marketing]
+      operationId: adminListPublications
+      summary: Publications programmées, publiées ou en file manuelle, avec leurs mesures
+      x-permission: marketing.view
+      parameters:
+        - { name: status, in: query, schema: { type: string, enum: [scheduled, published, failed, canceled] } }
+        - { $ref: "#/components/parameters/Page" }
+        - { $ref: "#/components/parameters/PageSize" }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/PageMeta"
+                  - type: object
+                    properties:
+                      results: { type: array, items: { $ref: "#/components/schemas/MarketingPublication" } }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+    post:
+      tags: [admin-marketing]
+      operationId: adminSchedulePublication
+      summary: Programme une pièce approuvée sur un canal (lien suivi créé, variante A ou B) ; journalisé
+      x-permission: marketing.manage
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/MarketingPublicationInput" }
+      responses:
+        "201":
+          description: Programmée
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/MarketingPublication" }
+        "400": { $ref: "#/components/responses/ValidationError" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /admin/marketing/publications/{id}:
+    post:
+      tags: [admin-marketing]
+      operationId: adminPublicationAction
+      summary: Marque publiée à la main, saisit les vues, ou annule ; journalisé
+      x-permission: marketing.manage
+      parameters: [{ name: id, in: path, required: true, schema: { type: string, format: uuid } }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [action]
+              properties:
+                action: { type: string, enum: [published, metrics, cancel] }
+                external_id: { type: string, maxLength: 255 }
+                impressions: { type: integer, minimum: 0 }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/MarketingPublication" }
+        "400": { $ref: "#/components/responses/ValidationError" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /admin/marketing/links:
+    get:
+      tags: [admin-marketing]
+      operationId: adminListTrackedLinks
+      summary: Liens suivis (clics, inscriptions)
+      x-permission: marketing.view
+      parameters:
+        - { $ref: "#/components/parameters/Page" }
+        - { $ref: "#/components/parameters/PageSize" }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/PageMeta"
+                  - type: object
+                    properties:
+                      results: { type: array, items: { $ref: "#/components/schemas/TrackedLink" } }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+    post:
+      tags: [admin-marketing]
+      operationId: adminCreateTrackedLink
+      summary: Crée un lien suivi (affiche, créateur, campagne) ; journalisé
+      x-permission: marketing.manage
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [target_url, utm_source, utm_medium]
+              properties:
+                target_url: { type: string, format: uri, maxLength: 500 }
+                utm_source: { type: string, maxLength: 60 }
+                utm_medium: { type: string, maxLength: 60 }
+                utm_campaign: { type: string, maxLength: 80 }
+      responses:
+        "201":
+          description: Créé
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/TrackedLink" }
+        "400": { $ref: "#/components/responses/ValidationError" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+  /admin/marketing/partners:
+    get:
+      tags: [admin-marketing]
+      operationId: adminListPartners
+      summary: Partenaires et prospects, par score
+      x-permission: marketing.view
+      parameters:
+        - { name: stage, in: query, schema: { $ref: "#/components/schemas/PartnerStage" } }
+        - { name: kind, in: query, schema: { $ref: "#/components/schemas/PartnerKind" } }
+        - { name: country, in: query, schema: { type: string, pattern: "^[A-Z]{2}$" } }
+        - { $ref: "#/components/parameters/Page" }
+        - { $ref: "#/components/parameters/PageSize" }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/PageMeta"
+                  - type: object
+                    properties:
+                      results: { type: array, items: { $ref: "#/components/schemas/Partner" } }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+    post:
+      tags: [admin-marketing]
+      operationId: adminCreatePartner
+      summary: Ajoute un prospect (coordonnées professionnelles publiques seulement) ; journalisé
+      x-permission: marketing.manage
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/PartnerInput" }
+      responses:
+        "201":
+          description: Créé
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Partner" }
+        "400": { $ref: "#/components/responses/ValidationError" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+  /admin/marketing/partners/{id}:
+    get:
+      tags: [admin-marketing]
+      operationId: adminGetPartnerDashboard
+      summary: Fiche et tableau de bord agrégé d'un partenaire
+      x-permission: marketing.view
+      parameters: [{ name: id, in: path, required: true, schema: { type: string, format: uuid } }]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Partner"
+                  - type: object
+                    required: [dashboard]
+                    properties:
+                      dashboard: { $ref: "#/components/schemas/PartnerDashboard" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    patch:
+      tags: [admin-marketing]
+      operationId: adminUpdatePartner
+      summary: Met à jour un partenaire ; passer à `agreed` ouvre une décision de l'opérateur ; journalisé
+      x-permission: marketing.manage
+      parameters: [{ name: id, in: path, required: true, schema: { type: string, format: uuid } }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/PartnerPatch" }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Partner" }
+        "400": { $ref: "#/components/responses/ValidationError" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /admin/marketing/ads:
+    get:
+      tags: [admin-marketing]
+      operationId: adminListAdCampaigns
+      summary: Campagnes publicitaires (budget, dépense, installations, abonnés attribués)
+      x-permission: marketing.view
+      parameters:
+        - { $ref: "#/components/parameters/Page" }
+        - { $ref: "#/components/parameters/PageSize" }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/PageMeta"
+                  - type: object
+                    properties:
+                      results: { type: array, items: { $ref: "#/components/schemas/AdCampaign" } }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+    post:
+      tags: [admin-marketing]
+      operationId: adminCreateAdCampaign
+      summary: Crée une campagne (segment agrégé) ; active dans le plafond et un pays ouvert, sinon décision de l'opérateur ; journalisé
+      x-permission: marketing.manage
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/AdCampaignInput" }
+      responses:
+        "201":
+          description: Créée
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AdCampaign" }
+        "400": { $ref: "#/components/responses/ValidationError" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+  /admin/marketing/ads/{id}:
+    post:
+      tags: [admin-marketing]
+      operationId: adminAdCampaignAction
+      summary: Pause, reprise, fin, ou dépense d'un jour (pause automatique possible) ; journalisé
+      x-permission: marketing.manage
+      parameters: [{ name: id, in: path, required: true, schema: { type: string, format: uuid } }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [action]
+              properties:
+                action: { type: string, enum: [pause, resume, end, spend] }
+                day: { type: string, format: date }
+                spent_cents: { type: integer, minimum: 0 }
+                installs: { type: integer, minimum: 0 }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AdCampaign" }
+        "400": { $ref: "#/components/responses/ValidationError" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /admin/marketing/retention:
+    get:
+      tags: [admin-marketing]
+      operationId: adminListRetentionCases
+      summary: Parcours de rétention (avant de partir, résiliations des stores, alternatives au remboursement)
+      x-permission: marketing.view
+      parameters:
+        - { name: trigger, in: query, schema: { type: string, enum: [cancel_flow, store_cancel, refund_request] } }
+        - { $ref: "#/components/parameters/Page" }
+        - { $ref: "#/components/parameters/PageSize" }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/PageMeta"
+                  - type: object
+                    properties:
+                      results: { type: array, items: { $ref: "#/components/schemas/RetentionCaseRow" } }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+  /admin/marketing/listening:
+    get:
+      tags: [admin-marketing]
+      operationId: adminMarketingListening
+      summary: Écoute des usagers (satisfaction sur 90 jours, rapports mensuels, ambassadeurs, fondateurs)
+      x-permission: marketing.view
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/MarketingListening" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
 components:
   securitySchemes:
     bearer:
@@ -6355,6 +7207,8 @@ components:
             prevention: { type: boolean }
             blog_replies: { type: boolean, description: Réponses à mes commentaires du blog }
             meal_verifications: { type: boolean, description: Repas vérifiés par les annotateurs }
+            app_tips: { type: boolean, description: "Accompagnement : premier scan, bilans, surprises, paliers (moteur marketing)" }
+            religious_greetings: { type: boolean, description: "Vœux des fêtes religieuses" }
             campaigns: { type: boolean, description: Lié au consentement marketing }
             subscription: { type: boolean, readOnly: true, description: "Toujours true : les notifications d'abonnement ne se désactivent pas" }
         meal_reminder_times:
@@ -7752,3 +8606,397 @@ components:
         after: { type: [object, "null"], additionalProperties: true }
         ip: { type: string }
         created_at: { type: string, format: date-time }
+    AttributionInput:
+      type: object
+      properties:
+        utm_source: { type: string, maxLength: 60 }
+        utm_medium: { type: string, maxLength: 60 }
+        utm_campaign: { type: string, maxLength: 80 }
+        link: { type: string, maxLength: 40, description: Identifiant du lien suivi (`omeo_link` du référent Play) }
+        referrer: { type: string, maxLength: 255, description: Référent brut du store }
+    WeeklyCard:
+      type: object
+      required: [week_start, days_tracked, meals, best_day, top_dish, streak, first_name]
+      properties:
+        week_start: { type: string, format: date }
+        days_tracked: { type: integer }
+        meals: { type: integer }
+        best_day: { type: [string, "null"], format: date }
+        top_dish: { type: [string, "null"] }
+        streak: { type: integer }
+        first_name: { type: string }
+    YearReview:
+      type: object
+      required: [year, meals, days_tracked, best_streak, badges, top_dishes, first_name]
+      properties:
+        year: { type: integer }
+        meals: { type: integer }
+        days_tracked: { type: integer }
+        best_streak: { type: integer }
+        badges: { type: integer }
+        top_dishes: { type: array, items: { type: string } }
+        first_name: { type: string }
+    CancelReason: { type: string, enum: [too_expensive, not_used, scan_wrong, goal_reached, other] }
+    CancelFlowInput:
+      type: object
+      required: [reason]
+      properties:
+        reason: { $ref: "#/components/schemas/CancelReason" }
+    RetentionOfferKind: { type: string, enum: [discount, pause, free_days, program, none] }
+    RetentionOffer:
+      type: object
+      required: [id, reason, offer_kind, offer, status, expires_at]
+      properties:
+        id: { type: string, format: uuid }
+        reason: { type: string, description: Motif donné, vide pour une résiliation faite dans le store }
+        offer_kind: { $ref: "#/components/schemas/RetentionOfferKind" }
+        offer:
+          type: object
+          description: "discount : percent, months, code ; free_days et pause : days, months"
+          properties:
+            percent: { type: integer }
+            months: { type: integer }
+            days: { type: integer }
+            code: { type: string }
+        status: { type: string, enum: [offered, accepted, declined, expired] }
+        expires_at: { type: [string, "null"], format: date-time }
+    CancelFlowResult:
+      allOf:
+        - $ref: "#/components/schemas/RetentionOffer"
+        - type: object
+          required: [can_cancel, manage_url]
+          properties:
+            can_cancel: { type: boolean, description: "Toujours vrai : la résiliation n'est jamais bloquée" }
+            manage_url: { type: string, description: "Page de gestion de l'abonnement du store, vide pour le site" }
+    SurveyInput:
+      type: object
+      required: [score]
+      properties:
+        score: { type: integer, minimum: 0, maximum: 10 }
+        comment: { type: string, maxLength: 500 }
+    MarketingLevel: { type: string, enum: [simple, warning, medium, critical] }
+    MarketingDecision:
+      type: object
+      required: [id, level, decider, action, target_type, target_id, detail, outcome, created_at, resolved_at]
+      properties:
+        id: { type: string, format: uuid }
+        level: { $ref: "#/components/schemas/MarketingLevel" }
+        decider: { type: string, enum: [rule, gestionnaire, operator] }
+        action: { type: string }
+        target_type: { type: string }
+        target_id: { type: string }
+        detail: { type: object, additionalProperties: true }
+        outcome: { type: string, enum: [pending, done, approved, refused] }
+        created_at: { type: string, format: date-time }
+        resolved_at: { type: [string, "null"], format: date-time }
+    MarketingOverview:
+      type: object
+      required: [funnel, sources, touches_30d, at_risk, pending_decisions, retention, frozen_countries]
+      properties:
+        funnel:
+          type: object
+          required: [signups, first_scan, subscribers]
+          properties:
+            signups: { type: integer }
+            first_scan: { type: integer }
+            subscribers: { type: integer }
+        sources:
+          type: array
+          items:
+            type: object
+            required: [source, n]
+            properties:
+              source: { type: string }
+              n: { type: integer }
+        touches_30d: { type: object, additionalProperties: { type: integer } }
+        at_risk: { type: integer }
+        pending_decisions: { type: integer }
+        retention:
+          type: object
+          required: [offered, accepted]
+          properties:
+            offered: { type: integer }
+            accepted: { type: integer }
+        frozen_countries: { type: array, items: { type: string } }
+    MarketingMomentKind: { type: string, enum: [religious, health_day, national, sport, season, commercial] }
+    MarketingMoment:
+      type: object
+      required: [id, code, kind, title, message, countries, starts_on, ends_on, is_lunar, religious, weight, deeplink, status, steps_done]
+      properties:
+        id: { type: string, format: uuid }
+        code: { type: string }
+        kind: { $ref: "#/components/schemas/MarketingMomentKind" }
+        title: { $ref: "#/components/schemas/I18nText" }
+        message: { $ref: "#/components/schemas/I18nText" }
+        countries: { type: array, items: { type: string } }
+        starts_on: { type: string, format: date }
+        ends_on: { type: string, format: date }
+        is_lunar: { type: boolean, description: "Date indicative, à confirmer selon l'observation" }
+        religious: { type: boolean }
+        weight: { type: integer }
+        deeplink: { type: string }
+        status: { type: string, enum: [planned, preparing, running, done, suspended] }
+        steps_done: { type: array, items: { type: string, enum: [prepare, partners, announce, eve, day, recap, measure] } }
+    MarketingMomentInput:
+      type: object
+      required: [code, kind, title, message, starts_on, ends_on]
+      properties:
+        code: { type: string, maxLength: 60 }
+        kind: { $ref: "#/components/schemas/MarketingMomentKind" }
+        title: { $ref: "#/components/schemas/I18nText" }
+        message: { $ref: "#/components/schemas/I18nText" }
+        countries: { type: array, items: { type: string, pattern: "^[A-Z]{2}$" } }
+        starts_on: { type: string, format: date }
+        ends_on: { type: string, format: date }
+        is_lunar: { type: boolean }
+        religious: { type: boolean }
+        weight: { type: integer, minimum: 0, maximum: 100 }
+        deeplink: { type: string, maxLength: 200 }
+    MarketingMomentPatch:
+      type: object
+      properties:
+        title: { $ref: "#/components/schemas/I18nText" }
+        message: { $ref: "#/components/schemas/I18nText" }
+        countries: { type: array, items: { type: string, pattern: "^[A-Z]{2}$" } }
+        starts_on: { type: string, format: date }
+        ends_on: { type: string, format: date }
+        weight: { type: integer, minimum: 0, maximum: 100 }
+        deeplink: { type: string, maxLength: 200 }
+        status: { type: string, enum: [planned, suspended] }
+    MarketingFreeze:
+      type: object
+      required: [country, reason, created_at, lifted_at]
+      properties:
+        country: { type: string }
+        reason: { type: string }
+        created_at: { type: string, format: date-time }
+        lifted_at: { type: [string, "null"], format: date-time }
+    MarketingAnnouncement:
+      type: object
+      required: [id, version, notes, countries, status, sent_at]
+      properties:
+        id: { type: string, format: uuid }
+        version: { type: string }
+        notes: { $ref: "#/components/schemas/I18nText" }
+        countries: { type: array, items: { type: string } }
+        status: { type: string, enum: [draft, approved, sent] }
+        sent_at: { type: [string, "null"], format: date-time }
+    MarketingAssetKind: { type: string, enum: [poster, post, story, banner, video] }
+    MarketingAssetStatus: { type: string, enum: [draft, rejected, pending, approved, archived] }
+    MarketingTemplate:
+      type: object
+      required: [id, code, kind, series, spec, approved]
+      properties:
+        id: { type: string, format: uuid }
+        code: { type: string }
+        kind: { $ref: "#/components/schemas/MarketingAssetKind" }
+        series: { type: string }
+        spec: { type: object, additionalProperties: true }
+        approved: { type: boolean }
+    MarketingAsset:
+      type: object
+      required: [id, template, kind, locale, country, moment, texts, status, check_report, has_svg, storyboard, subtitles, file_key, created_at]
+      properties:
+        id: { type: string, format: uuid }
+        template: { type: string }
+        kind: { $ref: "#/components/schemas/MarketingAssetKind" }
+        locale: { $ref: "#/components/schemas/Locale" }
+        country: { type: string }
+        moment: { type: [string, "null"] }
+        texts: { type: object, additionalProperties: { type: string } }
+        status: { $ref: "#/components/schemas/MarketingAssetStatus" }
+        check_report:
+          type: object
+          properties:
+            ok: { type: boolean }
+            problems: { type: array, items: { type: string } }
+            health_topic: { type: boolean }
+        has_svg: { type: boolean }
+        storyboard:
+          type: array
+          items:
+            type: object
+            required: [scene, seconds, text]
+            properties:
+              scene: { type: string }
+              seconds: { type: number }
+              text: { type: string }
+        subtitles: { type: string, description: Sous-titres SRT }
+        file_key: { type: string, description: "Rendu final (PNG, PDF, MP4), vide tant que le worker de rendu n'est pas passé" }
+        created_at: { type: string, format: date-time }
+    MarketingAssetInput:
+      type: object
+      required: [template, locale, texts]
+      properties:
+        template: { type: string, maxLength: 60 }
+        locale: { $ref: "#/components/schemas/Locale" }
+        country: { type: string, pattern: "^[A-Z]{2}$" }
+        texts: { type: object, additionalProperties: { type: string, maxLength: 500 } }
+        qr_url: { type: string, format: uri }
+    PublicationChannel: { type: string, enum: [tiktok, instagram, facebook, youtube, whatsapp, store, blog, in_app] }
+    MarketingPublication:
+      type: object
+      required: [id, asset_id, channel, country, caption, variant, scheduled_at, published_at, status, error, impressions, clicks, signups, ctr]
+      properties:
+        id: { type: string, format: uuid }
+        asset_id: { type: string, format: uuid }
+        channel: { $ref: "#/components/schemas/PublicationChannel" }
+        country: { type: string }
+        caption: { type: string }
+        variant: { type: string, enum: [a, b] }
+        scheduled_at: { type: string, format: date-time }
+        published_at: { type: [string, "null"], format: date-time }
+        status: { type: string, enum: [scheduled, published, failed, canceled] }
+        error: { type: string }
+        impressions: { type: integer }
+        clicks: { type: integer }
+        signups: { type: integer }
+        ctr: { type: [number, "null"] }
+    MarketingPublicationInput:
+      type: object
+      required: [asset_id, channel, scheduled_at]
+      properties:
+        asset_id: { type: string, format: uuid }
+        channel: { $ref: "#/components/schemas/PublicationChannel" }
+        scheduled_at: { type: string, format: date-time }
+        caption: { type: string, maxLength: 2200 }
+        country: { type: string, pattern: "^[A-Z]{2}$" }
+        variant: { type: string, enum: [a, b] }
+    TrackedLink:
+      type: object
+      required: [id, slug, target_url, source, medium, campaign, clicks, signups]
+      properties:
+        id: { type: string, format: uuid }
+        slug: { type: string }
+        target_url: { type: string, format: uri }
+        source: { type: string }
+        medium: { type: string }
+        campaign: { type: string }
+        clicks: { type: integer }
+        signups: { type: integer }
+    PartnerKind: { type: string, enum: [gym, nutritionist, clinic, pharmacy, company, insurer, school, restaurant, creator, ngo, event] }
+    PartnerStage: { type: string, enum: [spotted, contacted, replied, meeting, agreed, declined, unsubscribed] }
+    Partner:
+      type: object
+      required: [id, name, kind, country, city, website, contact_email, audience_size, notes, score, stage, reward, promo_code, last_contact_at, next_followup_at, followups]
+      properties:
+        id: { type: string, format: uuid }
+        name: { type: string }
+        kind: { $ref: "#/components/schemas/PartnerKind" }
+        country: { type: string }
+        city: { type: string }
+        website: { type: string }
+        contact_email: { type: string }
+        audience_size: { type: integer }
+        notes: { type: string }
+        score: { type: integer, minimum: 0, maximum: 100 }
+        stage: { $ref: "#/components/schemas/PartnerStage" }
+        reward: { type: string }
+        promo_code: { type: [string, "null"] }
+        last_contact_at: { type: [string, "null"], format: date-time }
+        next_followup_at: { type: [string, "null"], format: date-time }
+        followups: { type: integer }
+    PartnerInput:
+      type: object
+      required: [name, kind, country]
+      properties:
+        name: { type: string, maxLength: 120 }
+        kind: { $ref: "#/components/schemas/PartnerKind" }
+        country: { type: string, pattern: "^[A-Z]{2}$" }
+        city: { type: string, maxLength: 80 }
+        website: { type: string, format: uri }
+        contact_email: { type: string, format: email }
+        audience_size: { type: integer, minimum: 0 }
+        notes: { type: string, maxLength: 2000 }
+    PartnerPatch:
+      type: object
+      properties:
+        name: { type: string, maxLength: 120 }
+        kind: { $ref: "#/components/schemas/PartnerKind" }
+        city: { type: string, maxLength: 80 }
+        website: { type: string, format: uri }
+        contact_email: { type: string, format: email }
+        audience_size: { type: integer, minimum: 0 }
+        notes: { type: string, maxLength: 2000 }
+        stage: { $ref: "#/components/schemas/PartnerStage" }
+        reward: { type: string, maxLength: 120 }
+    PartnerDashboard:
+      type: object
+      required: [clicks, signups, promo_code, promo_redemptions, by_month]
+      properties:
+        clicks: { type: integer }
+        signups: { type: integer }
+        promo_code: { type: [string, "null"] }
+        promo_redemptions: { type: integer }
+        by_month: { type: array, items: { type: integer } }
+    AdCampaign:
+      type: object
+      required: [id, name, platform, country, segment, daily_budget_cents, total_budget_cents, spent_cents, installs, subscribers, cost_per_subscriber_cents, status, paused_reason, link, starts_on, ends_on]
+      properties:
+        id: { type: string, format: uuid }
+        name: { type: string }
+        platform: { type: string, enum: [meta, tiktok, google] }
+        country: { type: string }
+        segment: { type: object, additionalProperties: true }
+        daily_budget_cents: { type: integer }
+        total_budget_cents: { type: integer }
+        spent_cents: { type: integer }
+        installs: { type: integer }
+        subscribers: { type: integer }
+        cost_per_subscriber_cents: { type: [integer, "null"] }
+        status: { type: string, enum: [pending, active, paused, ended] }
+        paused_reason: { type: string }
+        link: { type: [string, "null"] }
+        starts_on: { type: string, format: date }
+        ends_on: { type: string, format: date }
+    AdCampaignInput:
+      type: object
+      required: [name, platform, country, daily_budget_cents, total_budget_cents, starts_on, ends_on]
+      properties:
+        name: { type: string, maxLength: 120 }
+        platform: { type: string, enum: [meta, tiktok, google] }
+        country: { type: string, pattern: "^[A-Z]{2}$" }
+        segment:
+          type: object
+          description: Segment agrégé seulement (jamais une liste de personnes)
+          properties:
+            locales: { type: array, items: { $ref: "#/components/schemas/Locale" } }
+            goals: { type: array, items: { type: string } }
+            age_min: { type: integer }
+            age_max: { type: integer }
+            sex: { type: string }
+          additionalProperties: false
+        daily_budget_cents: { type: integer, minimum: 100 }
+        total_budget_cents: { type: integer, minimum: 100 }
+        starts_on: { type: string, format: date }
+        ends_on: { type: string, format: date }
+    RetentionCaseRow:
+      allOf:
+        - $ref: "#/components/schemas/RetentionOffer"
+        - type: object
+          required: [trigger, user_id, created_at]
+          properties:
+            trigger: { type: string, enum: [cancel_flow, store_cancel, refund_request] }
+            user_id: { type: string, format: uuid }
+            created_at: { type: string, format: date-time }
+    MarketingListening:
+      type: object
+      required: [survey_90d, reports, ambassadors, founders]
+      properties:
+        survey_90d:
+          type: object
+          properties:
+            total: { type: integer }
+            promoters: { type: integer }
+            detractors: { type: integer }
+            sum: { type: [integer, "null"] }
+        reports:
+          type: array
+          items:
+            type: object
+            required: [month, body]
+            properties:
+              month: { type: string, format: date }
+              body: { type: object, additionalProperties: true }
+        ambassadors: { type: integer }
+        founders: { type: integer }

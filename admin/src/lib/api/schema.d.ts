@@ -3693,6 +3693,547 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/me/attribution": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Provenance de l'usager (lien suivi, UTM, référent du store), enregistrée une seule fois
+         * @description Premier contact seulement ; un second appel ne change rien. À envoyer au premier lancement après l'inscription.
+         */
+        post: operations["recordAttribution"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/me/weekly-card": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Carte de la semaine, partageable (usage seulement, aucun chiffre de santé) */
+        get: operations["getWeeklyCard"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/me/year-review": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Bilan de l'année (repas, jours suivis, meilleure série, plats préférés) */
+        get: operations["getYearReview"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/me/subscription/cancel-flow": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Avant de partir — motif de départ, offre adaptée (une par an) ; la résiliation reste toujours possible */
+        post: operations["startCancelFlow"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/me/retention-offer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Offre de rétention en cours (lien de la notification), ou null */
+        get: operations["getRetentionOffer"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/me/retention-offers/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Accepte ou refuse une offre de rétention (jours offerts ajoutés tout de suite) */
+        post: operations["answerRetentionOffer"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/me/survey": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** La question de satisfaction est-elle due (J30 puis tous les 3 mois) ? */
+        get: operations["getSurvey"];
+        put?: never;
+        /** Répond à la question de satisfaction (0 à 10, commentaire facultatif) */
+        post: operations["answerSurvey"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/links/{slug}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Destination d'un lien suivi (clic compté), avec ses paramètres UTM ; le site redirige */
+        get: operations["resolveTrackedLink"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/partners/unsubscribe": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Un partenaire ne reçoit plus de message (lien signé de l'email) */
+        post: operations["unsubscribePartner"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/marketing/overview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Vue d'ensemble sur 30 jours (entonnoir, provenances, sollicitations, risque, décisions en attente, rétention) */
+        get: operations["adminMarketingOverview"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/marketing/decisions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Journal des décisions du moteur (🟢🟡🟠🔴), filtrable par issue et par niveau */
+        get: operations["adminListMarketingDecisions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/marketing/decisions/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** L'opérateur approuve (l'action est exécutée) ou refuse une décision critique ; journalisé */
+        post: operations["adminResolveMarketingDecision"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/marketing/moments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Temps forts du calendrier (par année) */
+        get: operations["adminListMoments"];
+        put?: never;
+        /** Ajoute un temps fort (pays vides = tous) ; journalisé */
+        post: operations["adminCreateMoment"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/marketing/moments/seed": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Pose les temps forts d'une année (dates fixes, lunaires indicatives, Black Friday) sans rien écraser */
+        post: operations["adminSeedMoments"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/marketing/moments/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Corrige un temps fort (une date corrigée n'est plus lunaire) ou le suspend ; journalisé */
+        patch: operations["adminUpdateMoment"];
+        trace?: never;
+    };
+    "/admin/marketing/freezes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Suspensions de pays (crise, deuil national) */
+        get: operations["adminListCountryFreezes"];
+        put?: never;
+        /** Suspend immédiatement tout envoi et toute publication d'un pays ; journalisé */
+        post: operations["adminFreezeCountry"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/marketing/freezes/{country}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Lève la suspension d'un pays (décision de l'opérateur) ; journalisé */
+        delete: operations["adminLiftCountryFreeze"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/marketing/announcements": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Annonces de version */
+        get: operations["adminListAnnouncements"];
+        put?: never;
+        /** Prépare l'annonce d'une version (notes contrôlées par les garde-fous) ; journalisé */
+        post: operations["adminCreateAnnouncement"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/marketing/announcements/{id}/send": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Envoie « Nouveau dans Omeo » aux usagers des pays concernés (une fois) ; journalisé */
+        post: operations["adminSendAnnouncement"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/marketing/templates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Modèles de marque du studio (validés ou non) */
+        get: operations["adminListMarketingTemplates"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/marketing/assets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Pièces du studio (visuels, vidéos), filtrables par état */
+        get: operations["adminListMarketingAssets"];
+        put?: never;
+        /** Produit une pièce hors série à partir d'un modèle (contrôlée ; 🟠 puis 🔴 après deux refus) ; journalisé */
+        post: operations["adminProduceMarketingAsset"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/marketing/assets/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Aperçu SVG d'un visuel (CSP stricte, sans script) */
+        get: operations["adminGetMarketingAssetSvg"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Nouvelle version des textes d'une pièce, recontrôlée ; journalisé */
+        patch: operations["adminReviseMarketingAsset"];
+        trace?: never;
+    };
+    "/admin/marketing/publications": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Publications programmées, publiées ou en file manuelle, avec leurs mesures */
+        get: operations["adminListPublications"];
+        put?: never;
+        /** Programme une pièce approuvée sur un canal (lien suivi créé, variante A ou B) ; journalisé */
+        post: operations["adminSchedulePublication"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/marketing/publications/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Marque publiée à la main, saisit les vues, ou annule ; journalisé */
+        post: operations["adminPublicationAction"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/marketing/links": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Liens suivis (clics, inscriptions) */
+        get: operations["adminListTrackedLinks"];
+        put?: never;
+        /** Crée un lien suivi (affiche, créateur, campagne) ; journalisé */
+        post: operations["adminCreateTrackedLink"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/marketing/partners": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Partenaires et prospects, par score */
+        get: operations["adminListPartners"];
+        put?: never;
+        /** Ajoute un prospect (coordonnées professionnelles publiques seulement) ; journalisé */
+        post: operations["adminCreatePartner"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/marketing/partners/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Fiche et tableau de bord agrégé d'un partenaire */
+        get: operations["adminGetPartnerDashboard"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Met à jour un partenaire ; passer à `agreed` ouvre une décision de l'opérateur ; journalisé */
+        patch: operations["adminUpdatePartner"];
+        trace?: never;
+    };
+    "/admin/marketing/ads": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Campagnes publicitaires (budget, dépense, installations, abonnés attribués) */
+        get: operations["adminListAdCampaigns"];
+        put?: never;
+        /** Crée une campagne (segment agrégé) ; active dans le plafond et un pays ouvert, sinon décision de l'opérateur ; journalisé */
+        post: operations["adminCreateAdCampaign"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/marketing/ads/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Pause, reprise, fin, ou dépense d'un jour (pause automatique possible) ; journalisé */
+        post: operations["adminAdCampaignAction"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/marketing/retention": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Parcours de rétention (avant de partir, résiliations des stores, alternatives au remboursement) */
+        get: operations["adminListRetentionCases"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/marketing/listening": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Écoute des usagers (satisfaction sur 90 jours, rapports mensuels, ambassadeurs, fondateurs) */
+        get: operations["adminMarketingListening"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -5093,6 +5634,10 @@ export interface components {
                 blog_replies?: boolean;
                 /** @description Repas vérifiés par les annotateurs */
                 meal_verifications?: boolean;
+                /** @description Accompagnement : premier scan, bilans, surprises, paliers (moteur marketing) */
+                app_tips?: boolean;
+                /** @description Vœux des fêtes religieuses */
+                religious_greetings?: boolean;
                 /** @description Lié au consentement marketing */
                 campaigns?: boolean;
                 /** @description Toujours true : les notifications d'abonnement ne se désactivent pas */
@@ -6516,6 +7061,411 @@ export interface components {
             ip?: string;
             /** Format: date-time */
             created_at: string;
+        };
+        AttributionInput: {
+            utm_source?: string;
+            utm_medium?: string;
+            utm_campaign?: string;
+            /** @description Identifiant du lien suivi (`omeo_link` du référent Play) */
+            link?: string;
+            /** @description Référent brut du store */
+            referrer?: string;
+        };
+        WeeklyCard: {
+            /** Format: date */
+            week_start: string;
+            days_tracked: number;
+            meals: number;
+            /** Format: date */
+            best_day: string | null;
+            top_dish: string | null;
+            streak: number;
+            first_name: string;
+        };
+        YearReview: {
+            year: number;
+            meals: number;
+            days_tracked: number;
+            best_streak: number;
+            badges: number;
+            top_dishes: string[];
+            first_name: string;
+        };
+        /** @enum {string} */
+        CancelReason: "too_expensive" | "not_used" | "scan_wrong" | "goal_reached" | "other";
+        CancelFlowInput: {
+            reason: components["schemas"]["CancelReason"];
+        };
+        /** @enum {string} */
+        RetentionOfferKind: "discount" | "pause" | "free_days" | "program" | "none";
+        RetentionOffer: {
+            /** Format: uuid */
+            id: string;
+            /** @description Motif donné */
+            reason: string;
+            offer_kind: components["schemas"]["RetentionOfferKind"];
+            /** @description discount : percent, months, code ; free_days et pause : days, months */
+            offer: {
+                percent?: number;
+                months?: number;
+                days?: number;
+                code?: string;
+            };
+            /** @enum {string} */
+            status: "offered" | "accepted" | "declined" | "expired";
+            /** Format: date-time */
+            expires_at: string | null;
+        };
+        CancelFlowResult: components["schemas"]["RetentionOffer"] & {
+            /** @description Toujours vrai : la résiliation n'est jamais bloquée */
+            can_cancel: boolean;
+            /** @description Page de gestion de l'abonnement du store, vide pour le site */
+            manage_url: string;
+        };
+        SurveyInput: {
+            score: number;
+            comment?: string;
+        };
+        /** @enum {string} */
+        MarketingLevel: "simple" | "warning" | "medium" | "critical";
+        MarketingDecision: {
+            /** Format: uuid */
+            id: string;
+            level: components["schemas"]["MarketingLevel"];
+            /** @enum {string} */
+            decider: "rule" | "gestionnaire" | "operator";
+            action: string;
+            target_type: string;
+            target_id: string;
+            detail: {
+                [key: string]: unknown;
+            };
+            /** @enum {string} */
+            outcome: "pending" | "done" | "approved" | "refused";
+            /** Format: date-time */
+            created_at: string;
+            /** Format: date-time */
+            resolved_at: string | null;
+        };
+        MarketingOverview: {
+            funnel: {
+                signups: number;
+                first_scan: number;
+                subscribers: number;
+            };
+            sources: {
+                source: string;
+                n: number;
+            }[];
+            touches_30d: {
+                [key: string]: number;
+            };
+            at_risk: number;
+            pending_decisions: number;
+            retention: {
+                offered: number;
+                accepted: number;
+            };
+            frozen_countries: string[];
+        };
+        /** @enum {string} */
+        MarketingMomentKind: "religious" | "health_day" | "national" | "sport" | "season" | "commercial";
+        MarketingMoment: {
+            /** Format: uuid */
+            id: string;
+            code: string;
+            kind: components["schemas"]["MarketingMomentKind"];
+            title: components["schemas"]["I18nText"];
+            message: components["schemas"]["I18nText"];
+            countries: string[];
+            /** Format: date */
+            starts_on: string;
+            /** Format: date */
+            ends_on: string;
+            /** @description Date indicative, à confirmer selon l'observation */
+            is_lunar: boolean;
+            religious: boolean;
+            weight: number;
+            deeplink: string;
+            /** @enum {string} */
+            status: "planned" | "preparing" | "running" | "done" | "suspended";
+            steps_done: ("prepare" | "partners" | "announce" | "eve" | "day" | "recap" | "measure")[];
+        };
+        MarketingMomentInput: {
+            code: string;
+            kind: components["schemas"]["MarketingMomentKind"];
+            title: components["schemas"]["I18nText"];
+            message: components["schemas"]["I18nText"];
+            countries?: string[];
+            /** Format: date */
+            starts_on: string;
+            /** Format: date */
+            ends_on: string;
+            is_lunar?: boolean;
+            religious?: boolean;
+            weight?: number;
+            deeplink?: string;
+        };
+        MarketingMomentPatch: {
+            title?: components["schemas"]["I18nText"];
+            message?: components["schemas"]["I18nText"];
+            countries?: string[];
+            /** Format: date */
+            starts_on?: string;
+            /** Format: date */
+            ends_on?: string;
+            weight?: number;
+            deeplink?: string;
+            /** @enum {string} */
+            status?: "planned" | "suspended";
+        };
+        MarketingFreeze: {
+            country: string;
+            reason: string;
+            /** Format: date-time */
+            created_at: string;
+            /** Format: date-time */
+            lifted_at: string | null;
+        };
+        MarketingAnnouncement: {
+            /** Format: uuid */
+            id: string;
+            version: string;
+            notes: components["schemas"]["I18nText"];
+            countries: string[];
+            /** @enum {string} */
+            status: "draft" | "approved" | "sent";
+            /** Format: date-time */
+            sent_at: string | null;
+        };
+        /** @enum {string} */
+        MarketingAssetKind: "poster" | "post" | "story" | "banner" | "video";
+        /** @enum {string} */
+        MarketingAssetStatus: "draft" | "rejected" | "pending" | "approved" | "archived";
+        MarketingTemplate: {
+            /** Format: uuid */
+            id: string;
+            code: string;
+            kind: components["schemas"]["MarketingAssetKind"];
+            series: string;
+            spec: {
+                [key: string]: unknown;
+            };
+            approved: boolean;
+        };
+        MarketingAsset: {
+            /** Format: uuid */
+            id: string;
+            template: string;
+            kind: components["schemas"]["MarketingAssetKind"];
+            locale: components["schemas"]["Locale"];
+            country: string;
+            moment: string | null;
+            texts: {
+                [key: string]: string;
+            };
+            status: components["schemas"]["MarketingAssetStatus"];
+            check_report: {
+                ok?: boolean;
+                problems?: string[];
+                health_topic?: boolean;
+            };
+            has_svg: boolean;
+            storyboard: {
+                scene: string;
+                seconds: number;
+                text: string;
+            }[];
+            /** @description Sous-titres SRT */
+            subtitles: string;
+            /** @description Rendu final (PNG, PDF, MP4), vide tant que le worker de rendu n'est pas passé */
+            file_key: string;
+            /** Format: date-time */
+            created_at: string;
+        };
+        MarketingAssetInput: {
+            template: string;
+            locale: components["schemas"]["Locale"];
+            country?: string;
+            texts: {
+                [key: string]: string;
+            };
+            /** Format: uri */
+            qr_url?: string;
+        };
+        /** @enum {string} */
+        PublicationChannel: "tiktok" | "instagram" | "facebook" | "youtube" | "whatsapp" | "store" | "blog" | "in_app";
+        MarketingPublication: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            asset_id: string;
+            channel: components["schemas"]["PublicationChannel"];
+            country: string;
+            caption: string;
+            /** @enum {string} */
+            variant: "a" | "b";
+            /** Format: date-time */
+            scheduled_at: string;
+            /** Format: date-time */
+            published_at: string | null;
+            /** @enum {string} */
+            status: "scheduled" | "published" | "failed" | "canceled";
+            error: string;
+            impressions: number;
+            clicks: number;
+            signups: number;
+            ctr: number | null;
+        };
+        MarketingPublicationInput: {
+            /** Format: uuid */
+            asset_id: string;
+            channel: components["schemas"]["PublicationChannel"];
+            /** Format: date-time */
+            scheduled_at: string;
+            caption?: string;
+            country?: string;
+            /** @enum {string} */
+            variant?: "a" | "b";
+        };
+        TrackedLink: {
+            /** Format: uuid */
+            id: string;
+            slug: string;
+            /** Format: uri */
+            target_url: string;
+            source: string;
+            medium: string;
+            campaign: string;
+            clicks: number;
+            signups: number;
+        };
+        /** @enum {string} */
+        PartnerKind: "gym" | "nutritionist" | "clinic" | "pharmacy" | "company" | "insurer" | "school" | "restaurant" | "creator" | "ngo" | "event";
+        /** @enum {string} */
+        PartnerStage: "spotted" | "contacted" | "replied" | "meeting" | "agreed" | "declined" | "unsubscribed";
+        Partner: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            kind: components["schemas"]["PartnerKind"];
+            country: string;
+            city: string;
+            website: string;
+            contact_email: string;
+            audience_size: number;
+            notes: string;
+            score: number;
+            stage: components["schemas"]["PartnerStage"];
+            reward: string;
+            promo_code: string | null;
+            /** Format: date-time */
+            last_contact_at: string | null;
+            /** Format: date-time */
+            next_followup_at: string | null;
+            followups: number;
+        };
+        PartnerInput: {
+            name: string;
+            kind: components["schemas"]["PartnerKind"];
+            country: string;
+            city?: string;
+            /** Format: uri */
+            website?: string;
+            /** Format: email */
+            contact_email?: string;
+            audience_size?: number;
+            notes?: string;
+        };
+        PartnerPatch: {
+            name?: string;
+            kind?: components["schemas"]["PartnerKind"];
+            city?: string;
+            /** Format: uri */
+            website?: string;
+            /** Format: email */
+            contact_email?: string;
+            audience_size?: number;
+            notes?: string;
+            stage?: components["schemas"]["PartnerStage"];
+            reward?: string;
+        };
+        PartnerDashboard: {
+            clicks: number;
+            signups: number;
+            promo_code: string | null;
+            promo_redemptions: number;
+            by_month: number[];
+        };
+        AdCampaign: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            /** @enum {string} */
+            platform: "meta" | "tiktok" | "google";
+            country: string;
+            segment: {
+                [key: string]: unknown;
+            };
+            daily_budget_cents: number;
+            total_budget_cents: number;
+            spent_cents: number;
+            installs: number;
+            subscribers: number;
+            cost_per_subscriber_cents: number | null;
+            /** @enum {string} */
+            status: "pending" | "active" | "paused" | "ended";
+            paused_reason: string;
+            link: string | null;
+            /** Format: date */
+            starts_on: string;
+            /** Format: date */
+            ends_on: string;
+        };
+        AdCampaignInput: {
+            name: string;
+            /** @enum {string} */
+            platform: "meta" | "tiktok" | "google";
+            country: string;
+            /** @description Segment agrégé seulement (jamais une liste de personnes) */
+            segment?: {
+                locales?: components["schemas"]["Locale"][];
+                goals?: string[];
+                age_min?: number;
+                age_max?: number;
+                sex?: string;
+            };
+            daily_budget_cents: number;
+            total_budget_cents: number;
+            /** Format: date */
+            starts_on: string;
+            /** Format: date */
+            ends_on: string;
+        };
+        RetentionCaseRow: components["schemas"]["RetentionOffer"] & {
+            /** @enum {string} */
+            trigger: "cancel_flow" | "store_cancel" | "refund_request";
+            /** Format: uuid */
+            user_id: string;
+            /** Format: date-time */
+            created_at: string;
+        };
+        MarketingListening: {
+            survey_90d: {
+                total?: number;
+                promoters?: number;
+                detractors?: number;
+                sum?: number | null;
+            };
+            reports: {
+                /** Format: date */
+                month: string;
+                body: {
+                    [key: string]: unknown;
+                };
+            }[];
+            ambassadors: number;
+            founders: number;
         };
     };
     responses: {
@@ -13301,6 +14251,1154 @@ export interface operations {
                     "application/json": components["schemas"]["PageMeta"] & {
                         results?: components["schemas"]["AuditEntry"][];
                     };
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+        };
+    };
+    recordAttribution: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AttributionInput"];
+            };
+        };
+        responses: {
+            /** @description Enregistré (ou déjà connu) */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: components["responses"]["ValidationError"];
+            401: components["responses"]["Unauthorized"];
+        };
+    };
+    getWeeklyCard: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WeeklyCard"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+        };
+    };
+    getYearReview: {
+        parameters: {
+            query?: {
+                year?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["YearReview"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+        };
+    };
+    startCancelFlow: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CancelFlowInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CancelFlowResult"];
+                };
+            };
+            400: components["responses"]["ValidationError"];
+            401: components["responses"]["Unauthorized"];
+        };
+    };
+    getRetentionOffer: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        offer: components["schemas"]["RetentionOffer"] | null;
+                    };
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+        };
+    };
+    answerRetentionOffer: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    accept: boolean;
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RetentionOffer"];
+                };
+            };
+            400: components["responses"]["ValidationError"];
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    getSurvey: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        due: boolean;
+                    };
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+        };
+    };
+    answerSurvey: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SurveyInput"];
+            };
+        };
+        responses: {
+            /** @description Enregistré */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: components["responses"]["ValidationError"];
+            401: components["responses"]["Unauthorized"];
+        };
+    };
+    resolveTrackedLink: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uri */
+                        url: string;
+                    };
+                };
+            };
+            404: components["responses"]["NotFound"];
+            429: components["responses"]["RateLimited"];
+        };
+    };
+    unsubscribePartner: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    token: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Désinscrit */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: components["responses"]["ValidationError"];
+            429: components["responses"]["RateLimited"];
+        };
+    };
+    adminMarketingOverview: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MarketingOverview"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+        };
+    };
+    adminListMarketingDecisions: {
+        parameters: {
+            query?: {
+                outcome?: "pending" | "done" | "approved" | "refused";
+                level?: components["schemas"]["MarketingLevel"];
+                page?: components["parameters"]["Page"];
+                page_size?: components["parameters"]["PageSize"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PageMeta"] & {
+                        results?: components["schemas"]["MarketingDecision"][];
+                    };
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+        };
+    };
+    adminResolveMarketingDecision: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @enum {string} */
+                    decision: "approve" | "refuse";
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MarketingDecision"];
+                };
+            };
+            400: components["responses"]["ValidationError"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    adminListMoments: {
+        parameters: {
+            query?: {
+                year?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["MarketingMoment"][];
+                    };
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+        };
+    };
+    adminCreateMoment: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MarketingMomentInput"];
+            };
+        };
+        responses: {
+            /** @description Créé */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MarketingMoment"];
+                };
+            };
+            400: components["responses"]["ValidationError"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+        };
+    };
+    adminSeedMoments: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    year: number;
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        created: number;
+                    };
+                };
+            };
+            400: components["responses"]["ValidationError"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+        };
+    };
+    adminUpdateMoment: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MarketingMomentPatch"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MarketingMoment"];
+                };
+            };
+            400: components["responses"]["ValidationError"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    adminListCountryFreezes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["MarketingFreeze"][];
+                    };
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+        };
+    };
+    adminFreezeCountry: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    country: string;
+                    reason: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Suspendu */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: components["responses"]["ValidationError"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+        };
+    };
+    adminLiftCountryFreeze: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                country: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Levée */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    adminListAnnouncements: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["MarketingAnnouncement"][];
+                    };
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+        };
+    };
+    adminCreateAnnouncement: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    version: string;
+                    notes: components["schemas"]["I18nText"];
+                    countries?: string[];
+                };
+            };
+        };
+        responses: {
+            /** @description Créée */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MarketingAnnouncement"];
+                };
+            };
+            400: components["responses"]["ValidationError"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+        };
+    };
+    adminSendAnnouncement: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        sent: number;
+                    };
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    adminListMarketingTemplates: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["MarketingTemplate"][];
+                    };
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+        };
+    };
+    adminListMarketingAssets: {
+        parameters: {
+            query?: {
+                status?: components["schemas"]["MarketingAssetStatus"];
+                page?: components["parameters"]["Page"];
+                page_size?: components["parameters"]["PageSize"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PageMeta"] & {
+                        results?: components["schemas"]["MarketingAsset"][];
+                    };
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+        };
+    };
+    adminProduceMarketingAsset: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MarketingAssetInput"];
+            };
+        };
+        responses: {
+            /** @description Créée */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MarketingAsset"];
+                };
+            };
+            400: components["responses"]["ValidationError"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    adminGetMarketingAssetSvg: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "image/svg+xml": string;
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    adminReviseMarketingAsset: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    texts: {
+                        [key: string]: string;
+                    };
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MarketingAsset"];
+                };
+            };
+            400: components["responses"]["ValidationError"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    adminListPublications: {
+        parameters: {
+            query?: {
+                status?: "scheduled" | "published" | "failed" | "canceled";
+                page?: components["parameters"]["Page"];
+                page_size?: components["parameters"]["PageSize"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PageMeta"] & {
+                        results?: components["schemas"]["MarketingPublication"][];
+                    };
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+        };
+    };
+    adminSchedulePublication: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MarketingPublicationInput"];
+            };
+        };
+        responses: {
+            /** @description Programmée */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MarketingPublication"];
+                };
+            };
+            400: components["responses"]["ValidationError"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    adminPublicationAction: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @enum {string} */
+                    action: "published" | "metrics" | "cancel";
+                    external_id?: string;
+                    impressions?: number;
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MarketingPublication"];
+                };
+            };
+            400: components["responses"]["ValidationError"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    adminListTrackedLinks: {
+        parameters: {
+            query?: {
+                page?: components["parameters"]["Page"];
+                page_size?: components["parameters"]["PageSize"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PageMeta"] & {
+                        results?: components["schemas"]["TrackedLink"][];
+                    };
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+        };
+    };
+    adminCreateTrackedLink: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** Format: uri */
+                    target_url: string;
+                    utm_source: string;
+                    utm_medium: string;
+                    utm_campaign?: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Créé */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TrackedLink"];
+                };
+            };
+            400: components["responses"]["ValidationError"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+        };
+    };
+    adminListPartners: {
+        parameters: {
+            query?: {
+                stage?: components["schemas"]["PartnerStage"];
+                kind?: components["schemas"]["PartnerKind"];
+                country?: string;
+                page?: components["parameters"]["Page"];
+                page_size?: components["parameters"]["PageSize"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PageMeta"] & {
+                        results?: components["schemas"]["Partner"][];
+                    };
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+        };
+    };
+    adminCreatePartner: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PartnerInput"];
+            };
+        };
+        responses: {
+            /** @description Créé */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Partner"];
+                };
+            };
+            400: components["responses"]["ValidationError"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+        };
+    };
+    adminGetPartnerDashboard: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Partner"] & {
+                        dashboard: components["schemas"]["PartnerDashboard"];
+                    };
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    adminUpdatePartner: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PartnerPatch"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Partner"];
+                };
+            };
+            400: components["responses"]["ValidationError"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    adminListAdCampaigns: {
+        parameters: {
+            query?: {
+                page?: components["parameters"]["Page"];
+                page_size?: components["parameters"]["PageSize"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PageMeta"] & {
+                        results?: components["schemas"]["AdCampaign"][];
+                    };
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+        };
+    };
+    adminCreateAdCampaign: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AdCampaignInput"];
+            };
+        };
+        responses: {
+            /** @description Créée */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdCampaign"];
+                };
+            };
+            400: components["responses"]["ValidationError"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+        };
+    };
+    adminAdCampaignAction: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @enum {string} */
+                    action: "pause" | "resume" | "end" | "spend";
+                    /** Format: date */
+                    day?: string;
+                    spent_cents?: number;
+                    installs?: number;
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdCampaign"];
+                };
+            };
+            400: components["responses"]["ValidationError"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    adminListRetentionCases: {
+        parameters: {
+            query?: {
+                trigger?: "cancel_flow" | "store_cancel" | "refund_request";
+                page?: components["parameters"]["Page"];
+                page_size?: components["parameters"]["PageSize"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PageMeta"] & {
+                        results?: components["schemas"]["RetentionCaseRow"][];
+                    };
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+        };
+    };
+    adminMarketingListening: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MarketingListening"];
                 };
             };
             401: components["responses"]["Unauthorized"];

@@ -187,6 +187,9 @@ class RequestLogInterceptor extends Interceptor {
       if (fields != null) 'errors=${_fieldCodes(fields).join(',')}',
       if (id != null) 'request_id=$id',
       if (err.response == null) err.type.name,
+      // Erreur locale (lecture de la réponse, TLS, intercepteur) : sa cause.
+      if (err.type == DioExceptionType.unknown && err.error != null)
+        'cause=${err.error.runtimeType}: ${err.error}',
     ].join(' ');
     _write(err.requestOptions, err.response?.statusCode, detail);
     if (bodies) _body(data);

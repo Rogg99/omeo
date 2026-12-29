@@ -84,6 +84,30 @@ class FakeAnnotRepository implements AnnotRepository {
     return statsValue;
   }
 
+  List<AnnotatorWarning> warningsValue = [];
+  int warningsRead = 0;
+
+  @override
+  Future<AnnotatorWarnings> warnings() async => AnnotatorWarnings(
+    warnings: warningsValue,
+    unreadCount: warningsValue.where((w) => !w.read).length,
+  );
+
+  @override
+  Future<void> markWarningsRead() async {
+    warningsRead++;
+    warningsValue = [
+      for (final w in warningsValue)
+        AnnotatorWarning(
+          id: w.id,
+          kind: w.kind,
+          params: w.params,
+          read: true,
+          createdAt: w.createdAt,
+        ),
+    ];
+  }
+
   /// Codes d'erreur à lever, dans l'ordre, aux prochaines photos de terrain.
   final fieldFailures = <ApiFailure>[];
   final fieldPhotos = <(String, AnnotationPortion?, String)>[];
@@ -269,9 +293,11 @@ Annotator annotatorProfile({
   bool validator = false,
   AnnotatorStatusEnum status = AnnotatorStatusEnum.active,
   AnnotatorReliabilityRetrain? retrain,
+  AnnotatorSuspendedReasonEnum? suspendedReason,
 }) => Annotator(
   country: 'CM',
   status: status,
+  suspendedReason: suspendedReason,
   since: DateTime.utc(2026, 12),
   isValidator: validator,
   reliability: AnnotatorReliability(
@@ -365,6 +391,18 @@ AnnotatorStats annotatorStats() => AnnotatorStats(
       ),
     ],
   ),
+  reliabilityHistory: [
+    AnnotatorStatsReliabilityHistoryInner(
+      day: DateTime(2026, 12, 27),
+      scorePercent: 88,
+      tier: AnnotatorTier.good,
+    ),
+    AnnotatorStatsReliabilityHistoryInner(
+      day: DateTime(2026, 12, 28),
+      scorePercent: 91,
+      tier: AnnotatorTier.good,
+    ),
+  ],
 );
 
 /// Avis en attente gardés en mémoire (au lieu du fichier).

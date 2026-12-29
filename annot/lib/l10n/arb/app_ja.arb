@@ -158,6 +158,10 @@
   "annotSuspendedTitle": "Account suspended",
   "annotSuspendedBody": "Your reliability fell below the threshold, or an anomaly was detected. The team is reviewing your account and will get back to you.",
   "annotSuspendedLogout": "Sign out",
+  "annotSuspendedReasonAnomaly": "Many reviews were given in a very short time. The team is checking your account and will contact you.",
+  "annotSuspendedReasonReliability": "Your reliability fell below the minimum. The team is checking your account and will contact you.",
+  "annotSuspendedReasonTeam": "The team suspended your account and will contact you.",
+  "annotSuspendedContact": "A question? Write to the team from the Omeo app, Help section.",
   "annotArbitrationTitle": "To decide",
   "annotArbitrationSubtitle": "Analyses without agreement. Your decision creates the rule right away.",
   "annotArbitrationEmpty": "Nothing to decide for now.",
@@ -218,5 +222,14 @@
   "annotStatsRank": "You are {rank} of {total}",
   "annotStatsPoints": "{points} pts",
   "annotStatsMe": "You",
-  "annotOfflinePending": "{count, plural, one {{count} review waiting for network} other {{count} reviews waiting for network}}"
+  "annotStatsHistoryTitle": "Reliability over 4 weeks",
+  "annotStatsHistoryEmpty": "The curve appears after your first night of judged reviews.",
+  "annotOfflinePending": "{count, plural, one {{count} review waiting for network} other {{count} reviews waiting for network}}",
+  "annotWarningTierWatch": "Your reliability is dropping ({score}%). Take time to look at each photo.",
+  "annotWarningTooFast": "You are going too fast: {count} reviews in under 2 seconds. Reviews that are too fast are not paid.",
+  "annotWarningSameAnswers": "Your last {count} answers are all the same. Use “I don’t know” when in doubt.",
+  "annotWarningRetrain": "Your reviews no longer count for now ({score}%). Pass the guided cards to resume.",
+  "annotWarningTierUp": "Well done, you are reliable again!",
+  "annotWarningDismiss": "Got it",
+  "annotWarningSeeWeak": "Dishes to review"
 }

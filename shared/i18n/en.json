@@ -2227,7 +2227,11 @@
     "suspended": {
       "title": "Account suspended",
       "body": "Your reliability fell below the threshold, or an anomaly was detected. The team is reviewing your account and will get back to you.",
-      "logout": "Sign out"
+      "logout": "Sign out",
+      "reason_anomaly": "Many reviews were given in a very short time. The team is checking your account and will contact you.",
+      "reason_reliability": "Your reliability fell below the minimum. The team is checking your account and will contact you.",
+      "reason_team": "The team suspended your account and will contact you.",
+      "contact": "A question? Write to the team from the Omeo app, Help section."
     },
     "arbitration": {
       "title": "To decide",
@@ -2295,10 +2299,21 @@
       "leaderboard": "This week's ranking",
       "rank": "You are {rank} of {total}",
       "points": "{points} pts",
-      "me": "You"
+      "me": "You",
+      "history_title": "Reliability over 4 weeks",
+      "history_empty": "The curve appears after your first night of judged reviews."
     },
     "offline": {
       "pending": "{count, plural, one {# review waiting for network} other {# reviews waiting for network}}"
+    },
+    "warning": {
+      "tier_watch": "Your reliability is dropping ({score}%). Take time to look at each photo.",
+      "too_fast": "You are going too fast: {count} reviews in under 2 seconds. Reviews that are too fast are not paid.",
+      "same_answers": "Your last {count} answers are all the same. Use “I don’t know” when in doubt.",
+      "retrain": "Your reviews no longer count for now ({score}%). Pass the guided cards to resume.",
+      "tier_up": "Well done, you are reliable again!",
+      "dismiss": "Got it",
+      "see_weak": "Dishes to review"
     }
   }
 }

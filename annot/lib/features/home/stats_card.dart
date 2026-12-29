@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:omeo_annot/app/providers.dart';
+import 'package:omeo_annot/features/reliability/warning_banner.dart';
 import 'package:omeo_annot/features/session/annot_repository.dart';
 import 'package:omeo_annot/l10n/gen/app_localizations.dart';
 import 'package:omeo_api/omeo_api.dart' hide Image;
@@ -59,6 +60,8 @@ class StatsCard extends ConsumerWidget {
           line(OmeoIcons.flame, l10n.annotStatsStreak(stats.streakDays)),
           line(OmeoIcons.check, l10n.annotStatsWeekCorrect(stats.weekCorrect)),
           line(OmeoIcons.sparkles, l10n.annotStatsRules(stats.rulesThisWeek)),
+          const SizedBox(height: 16),
+          ReliabilityHistory(stats.reliabilityHistory),
           const SizedBox(height: 16),
           Text(l10n.annotStatsBadges, style: text.titleSmall),
           const SizedBox(height: 8),

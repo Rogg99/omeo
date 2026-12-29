@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 import 'package:omeo_annot/app/router.dart';
 import 'package:omeo_annot/features/home/stats_card.dart';
 import 'package:omeo_annot/features/reliability/reliability_widgets.dart';
+import 'package:omeo_annot/features/reliability/warning_banner.dart';
 import 'package:omeo_annot/features/session/session.dart';
 import 'package:omeo_annot/l10n/gen/app_localizations.dart';
 import 'package:omeo_api/omeo_api.dart';
@@ -32,14 +33,18 @@ class MeScreen extends ConsumerWidget {
     return SafeArea(
       child: RefreshIndicator(
         onRefresh: () async {
-          ref.invalidate(statsProvider);
+          ref
+            ..invalidate(statsProvider)
+            ..invalidate(warningsProvider);
           await ref.read(sessionProvider.notifier).refresh();
         },
         child: ListView(
           padding: const EdgeInsets.fromLTRB(20, 24, 20, 24),
           children: [
             Text(l10n.annotMeTitle, style: text.headlineMedium),
-            const SizedBox(height: 20),
+            const SizedBox(height: 12),
+            if (active) const WarningBanner(),
+            const SizedBox(height: 8),
             OmeoCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,

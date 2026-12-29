@@ -50,6 +50,10 @@ final class ReviewState {
   AnnotationCard? get current => index < cards.length ? cards[index] : null;
   AnnotationCard? get next =>
       index + 1 < cards.length ? cards[index + 1] : null;
+
+  /// Cartes après la courante : leurs photos sont préchargées (F12).
+  List<AnnotationCard> get upcoming =>
+      index + 1 < cards.length ? cards.sublist(index + 1) : const [];
   bool get finished => !loading && failure == null && current == null;
 
   ReviewState copyWith({

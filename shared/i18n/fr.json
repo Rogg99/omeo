@@ -3184,7 +3184,11 @@
     "suspended": {
       "title": "Compte suspendu",
       "body": "Ta fiabilité est passée sous le seuil, ou une anomalie a été détectée. L'équipe examine ton compte et te recontactera.",
-      "logout": "Se déconnecter"
+      "logout": "Se déconnecter",
+      "reason_anomaly": "Beaucoup d’avis ont été donnés en très peu de temps. L’équipe examine ton compte et te recontactera.",
+      "reason_reliability": "Ta fiabilité est passée sous le seuil minimum. L’équipe examine ton compte et te recontactera.",
+      "reason_team": "L’équipe a suspendu ton compte et te recontactera.",
+      "contact": "Une question ? Écris à l’équipe depuis l’app Omeo, rubrique Aide."
     },
     "arbitration": {
       "title": "À trancher",
@@ -3252,10 +3256,21 @@
       "leaderboard": "Classement de la semaine",
       "rank": "Tu es {rank} sur {total}",
       "points": "{points} pts",
-      "me": "Toi"
+      "me": "Toi",
+      "history_title": "Fiabilité sur 4 semaines",
+      "history_empty": "La courbe apparaît après ta première nuit d’avis jugés."
     },
     "offline": {
       "pending": "{count, plural, one {# avis en attente de réseau} other {# avis en attente de réseau}}"
+    },
+    "warning": {
+      "tier_watch": "Ta fiabilité baisse ({score} %). Prends le temps de bien regarder chaque photo.",
+      "too_fast": "Tu vas trop vite : {count} avis en moins de 2 secondes. Les avis trop rapides ne sont pas payés.",
+      "same_answers": "Tes {count} dernières réponses sont identiques. Utilise « Je ne sais pas » en cas de doute.",
+      "retrain": "Tes avis ne comptent plus pour l’instant ({score} %). Réussis les cartes guidées pour reprendre.",
+      "tier_up": "Bravo, tu es de nouveau fiable !",
+      "dismiss": "J’ai compris",
+      "see_weak": "Plats à revoir"
     }
   }
 }

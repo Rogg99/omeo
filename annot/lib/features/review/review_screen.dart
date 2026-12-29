@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:omeo_annot/app/failures.dart';
 import 'package:omeo_annot/features/reliability/reliability_widgets.dart';
+import 'package:omeo_annot/features/reliability/warning_banner.dart';
 import 'package:omeo_annot/features/review/correction_sheet.dart';
 import 'package:omeo_annot/features/review/ingredients_sheet.dart';
 import 'package:omeo_annot/features/review/review_controller.dart';
@@ -37,7 +38,9 @@ class ReviewScreen extends ConsumerWidget {
     // en fin de série, le palier et le score ont pu changer.
     ref
       ..listen(reviewProvider(dish).select((s) => s.finished), (_, finished) {
-        if (finished) unawaited(ref.read(sessionProvider.notifier).refresh());
+        if (!finished) return;
+        unawaited(ref.read(sessionProvider.notifier).refresh());
+        ref.invalidate(warningsProvider); // la série a pu en déclencher un
       })
       ..listen(reviewProvider(dish).select((s) => s.undoable), (_, undoable) {
         if (!context.mounted) return;
@@ -70,7 +73,7 @@ class ReviewScreen extends ConsumerWidget {
         dish: dish,
         position: state.index + 1,
         total: state.cards.length,
-        next: state.next,
+        upcoming: state.upcoming,
       );
     } else if (state.sent == 0) {
       body = _Message(
@@ -114,6 +117,7 @@ class ReviewScreen extends ConsumerWidget {
                 padding: const EdgeInsets.fromLTRB(20, 4, 20, 8),
                 child: RetrainBanner(retrain),
               ),
+            const WarningBanner(),
             if (state.unsent > 0)
               Padding(
                 padding: const EdgeInsets.fromLTRB(20, 4, 20, 8),
@@ -142,7 +146,7 @@ class _CardView extends ConsumerStatefulWidget {
     required this.dish,
     required this.position,
     required this.total,
-    this.next,
+    this.upcoming = const [],
     super.key,
   });
 
@@ -150,7 +154,7 @@ class _CardView extends ConsumerStatefulWidget {
   final String? dish;
   final int position;
   final int total;
-  final AnnotationCard? next;
+  final List<AnnotationCard> upcoming;
 
   @override
   ConsumerState<_CardView> createState() => _CardViewState();
@@ -165,11 +169,13 @@ class _CardViewState extends ConsumerState<_CardView> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    // La photo suivante se charge pendant que l'annotateur répond.
-    if (widget.next case final next?) {
+    // Toute la série se charge pendant que l'annotateur répond (F12) : une
+    // coupure réseau en cours de série ne bloque pas les cartes suivantes.
+    // Déjà en mémoire, une photo n'est pas retéléchargée.
+    for (final card in widget.upcoming) {
       // Échec sans gravité : la photo sera retentée à l'affichage.
       precacheImage(
-        NetworkImage(next.photoUrl),
+        NetworkImage(card.photoUrl),
         context,
         onError: (_, _) {},
       ).ignore();

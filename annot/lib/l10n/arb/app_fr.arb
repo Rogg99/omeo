@@ -480,6 +480,14 @@
   "@annotSuspendedBody": {},
   "annotSuspendedLogout": "Se déconnecter",
   "@annotSuspendedLogout": {},
+  "annotSuspendedReasonAnomaly": "Beaucoup d’avis ont été donnés en très peu de temps. L’équipe examine ton compte et te recontactera.",
+  "@annotSuspendedReasonAnomaly": {},
+  "annotSuspendedReasonReliability": "Ta fiabilité est passée sous le seuil minimum. L’équipe examine ton compte et te recontactera.",
+  "@annotSuspendedReasonReliability": {},
+  "annotSuspendedReasonTeam": "L’équipe a suspendu ton compte et te recontactera.",
+  "@annotSuspendedReasonTeam": {},
+  "annotSuspendedContact": "Une question ? Écris à l’équipe depuis l’app Omeo, rubrique Aide.",
+  "@annotSuspendedContact": {},
   "annotArbitrationTitle": "À trancher",
   "@annotArbitrationTitle": {},
   "annotArbitrationSubtitle": "Analyses sans accord. Ta décision crée la règle tout de suite.",
@@ -690,6 +698,10 @@
   },
   "annotStatsMe": "Toi",
   "@annotStatsMe": {},
+  "annotStatsHistoryTitle": "Fiabilité sur 4 semaines",
+  "@annotStatsHistoryTitle": {},
+  "annotStatsHistoryEmpty": "La courbe apparaît après ta première nuit d’avis jugés.",
+  "@annotStatsHistoryEmpty": {},
   "annotOfflinePending": "{count, plural, one {{count} avis en attente de réseau} other {{count} avis en attente de réseau}}",
   "@annotOfflinePending": {
     "placeholders": {
@@ -697,5 +709,43 @@
         "type": "int"
       }
     }
-  }
+  },
+  "annotWarningTierWatch": "Ta fiabilité baisse ({score} %). Prends le temps de bien regarder chaque photo.",
+  "@annotWarningTierWatch": {
+    "placeholders": {
+      "score": {
+        "type": "String"
+      }
+    }
+  },
+  "annotWarningTooFast": "Tu vas trop vite : {count} avis en moins de 2 secondes. Les avis trop rapides ne sont pas payés.",
+  "@annotWarningTooFast": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "annotWarningSameAnswers": "Tes {count} dernières réponses sont identiques. Utilise « Je ne sais pas » en cas de doute.",
+  "@annotWarningSameAnswers": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "annotWarningRetrain": "Tes avis ne comptent plus pour l’instant ({score} %). Réussis les cartes guidées pour reprendre.",
+  "@annotWarningRetrain": {
+    "placeholders": {
+      "score": {
+        "type": "String"
+      }
+    }
+  },
+  "annotWarningTierUp": "Bravo, tu es de nouveau fiable !",
+  "@annotWarningTierUp": {},
+  "annotWarningDismiss": "J’ai compris",
+  "@annotWarningDismiss": {},
+  "annotWarningSeeWeak": "Plats à revoir",
+  "@annotWarningSeeWeak": {}
 }

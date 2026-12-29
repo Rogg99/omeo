@@ -38,6 +38,10 @@ abstract interface class AnnotRepository {
   /// Objectif du jour, série, badges, classement (F11).
   Future<AnnotatorStats> stats({required String tz});
 
+  /// Avertissements reçus, du plus récent au plus ancien (F14).
+  Future<AnnotatorWarnings> warnings();
+  Future<void> markWarningsRead();
+
   /// Photo de terrain (F7) : téléversement JPEG puis plat de l'auteur.
   /// Lève une [ProblemFailure] `photo_consent_required` sans consentement.
   Future<AnnotationFieldPhoto> fieldPhoto({
@@ -150,6 +154,14 @@ final class AnnotApiRepository implements AnnotRepository {
   @override
   Future<AnnotatorStats> stats({required String tz}) =>
       guardApi(() => _annotation.getAnnotatorStats(tz: tz));
+
+  @override
+  Future<AnnotatorWarnings> warnings() =>
+      guardApi(_annotation.listAnnotatorWarnings);
+
+  @override
+  Future<void> markWarningsRead() =>
+      guardApi(_annotation.markAnnotatorWarningsRead);
 
   @override
   Future<AnnotationFieldPhoto> fieldPhoto({

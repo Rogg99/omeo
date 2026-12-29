@@ -725,6 +725,60 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/me/meals/{id}/apply-verification": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Applique au repas le plat vérifié par les annotateurs
+         * @description Refait les ingrédients du repas sur la fiche du plat vérifié, à la même portion. 409 quand l offre n est pas (ou plus) disponible.
+         */
+        post: operations["applyMealVerification"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/me/meals/{id}/keep-verification": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Garde la version de l usager et retire l offre */
+        post: operations["keepMealVerification"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/me/contributions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Corrections de l usager confirmées par les annotateurs */
+        get: operations["getMyContributions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/me/meals/{id}/photo": {
         parameters: {
             query?: never;
@@ -2067,6 +2121,369 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/annotation/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Profil d'annotateur du compte connecté (pays, statut, fiabilité)
+         * @description Renvoyé aussi pour un compte suspendu (`status: suspended`), pour que l'app affiche l'écran de
+         *     suspension ; les autres opérations lui répondent 403 `not_annotator`.
+         */
+        get: operations["getAnnotator"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/annotation/me/stats": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Motivation de l'annotateur (F11), objectif du jour, série, plats maîtrisés, règles, classement
+         * @description Jours et semaine (du lundi) dans le fuseau `tz` du téléphone. Le classement ne montre que prénom et initiale.
+         */
+        get: operations["getAnnotatorStats"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/annotation/me/warnings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Avertissements reçus (F14), du plus récent au plus ancien, 20 au plus */
+        get: operations["listAnnotatorWarnings"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/annotation/me/warnings/read": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Marque tous les avertissements comme lus */
+        post: operations["markAnnotatorWarningsRead"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/annotation/me/payout-method": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Profil de paiement mobile money (F15) */
+        get: operations["getAnnotatorPayoutMethod"];
+        /**
+         * Enregistre le profil ; un nouveau numéro ou opérateur reçoit un code SMS
+         * @description Données chiffrées au repos, jamais journalisées. 503 sms_unavailable sans fournisseur SMS ; 429 too_many_codes au-delà de 5 codes par jour.
+         */
+        put: operations["setAnnotatorPayoutMethod"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/annotation/me/payout-method/verify": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Valide le numéro avec le code SMS (6 chiffres, 10 minutes, 5 essais) */
+        post: operations["verifyAnnotatorPayoutMethod"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/annotation/me/payout-method/resend": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Renvoie un code SMS au numéro en attente */
+        post: operations["resendAnnotatorPayoutCode"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/annotation/me/payroll": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Gain de la semaine en cours, cumul sous le minimum et relevés (F15)
+         * @description 0,02 USD par retour correct, semaine du lundi au dimanche dans le fuseau du compte. Montants en centimes.
+         */
+        get: operations["getAnnotatorPayroll"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/annotation/field-photos": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Photo de terrain d'un annotateur, avec le plat qu'il mange (F7)
+         * @description `upload_id` vient de POST /me/uploads (`meal_photo`). Le scan est fait hors quota ; une fois fini, l'analyse
+         *     entre dans la file et le plat de l'auteur compte comme son avis. 409 `photo_consent_required` sans le
+         *     consentement `photo_training`, 409 `field_photo_limit` au-delà de la limite quotidienne, 400 `dish_key.invalid`
+         *     pour un plat inconnu du pays.
+         */
+        post: operations["createAnnotationFieldPhoto"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/annotation/invitations/accept": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Devient annotateur avec un code d'invitation (usage unique, rattaché à un pays)
+         * @description Même erreur (400 `code.invalid`) que le code soit inconnu, expiré, révoqué ou déjà utilisé.
+         *     409 `already_annotator` si le compte est déjà annotateur. 10 essais par heure.
+         */
+        post: operations["acceptAnnotatorInvitation"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/annotation/queue": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Prochaines cartes de la file (F4, F9) dans le pays de l'annotateur
+         * @description Analyses peu sûres d'abord, puis proches du consensus, puis en désaccord. Jamais une analyse déjà
+         *     notée par l'annotateur, ni l'une de ses propres photos ; les votes des autres ne sont pas exposés.
+         *     Les URL de photo sont signées et de courte durée.
+         */
+        get: operations["getAnnotationQueue"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/annotation/dishes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Plats ayant reçu des avis d'annotateurs sur la période (F1, F2), dans le pays de l'annotateur
+         * @description Les plus discutés d'abord. `day` = depuis minuit local ; `week` = 7 jours glissants, avec avis par jour
+         *     (`daily`), tendance du taux de bonnes reconnaissances de l'IA (points, contre les 7 jours précédents)
+         *     et confusions les plus fréquentes. Vignettes : copies anonymisées, jamais les photos de l'annotateur.
+         */
+        get: operations["listAnnotationDishes"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/annotation/dishes/{key}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Détail d'un plat sur la période (F3) - galerie, répartition des avis, règles actives
+         * @description 404 si le plat n'a reçu aucun avis d'annotateur sur la période dans le pays.
+         */
+        get: operations["getAnnotationDish"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/annotation/dishes/{key}/candidates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Plats proches pour corriger une prédiction (F5, étapes 2 et 3), sans texte libre
+         * @description Fiches du pays puis de sa région, celles de la même famille que le plat prédit en tête.
+         */
+        get: operations["listAnnotationDishCandidates"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/annotation/analyses/{id}/review": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Avis d'un annotateur sur une analyse (remplace son avis précédent)
+         * @description `wrong_dish` exige `corrected_dish_key`, choisi parmi les alternatives de la carte ou les plats proposés
+         *     (400 `corrected_dish_key.invalid` sinon) ; `unusable` exige `unusable_reason`. 404 si l'analyse n'est
+         *     plus dans la file de l'annotateur. 60 avis par minute. Sur une photo de contrôle, `control` donne parfois
+         *     (toujours en remise à niveau) le retour immédiat ; il est null sinon, et rien ne distingue une carte de contrôle.
+         */
+        put: operations["putAnnotationReview"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/annotation/analyses/{id}/foods": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Aliments fréquents du plat de la carte, pour ajouter un ingrédient (F6)
+         * @description 24 au plus, aliments publiés seulement. 404 si la carte n'est plus notable par l'annotateur.
+         */
+        get: operations["listAnnotationFoods"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/annotation/arbitration": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Analyses en désaccord du pays, à trancher par un validateur (F8)
+         * @description 403 `not_validator` si l'annotateur n'est pas validateur. 50 analyses au plus, les plus anciennes d'abord.
+         */
+        get: operations["listAnnotationArbitration"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/annotation/arbitration/{id}/decision": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Décision d'un validateur sur une analyse en désaccord
+         * @description `dish` exige `dish_key`, qui doit être le plat de l'IA ou l'un des plats votés (400 `dish_key.invalid`).
+         *     Une correction approuvée crée sa règle tout de suite, les autres corrections sont rejetées ; les avis sont
+         *     jugés et l'analyse devient photo de contrôle. 404 si l'analyse n'est plus à trancher. Journalisé.
+         */
+        post: operations["decideAnnotationArbitration"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/support/tickets": {
         parameters: {
             query?: never;
@@ -2945,6 +3362,217 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/admin/annotation/invitations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Invitations d'annotateurs (les codes ne sont jamais renvoyés) */
+        get: operations["adminListAnnotatorInvitations"];
+        put?: never;
+        /** Crée une invitation d'annotateur pour un pays ; le code n'est montré qu'ici (journalisé) */
+        post: operations["adminCreateAnnotatorInvitation"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/annotation/invitations/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Révoque une invitation non utilisée (journalisé) ; 409 `invitation_used` si déjà acceptée */
+        delete: operations["adminRevokeAnnotatorInvitation"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/annotation/annotators": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Annotateurs (F16), palier, score, tendance sur 7 jours, avis et gain de la semaine */
+        get: operations["adminListAnnotators"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/annotation/annotators/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Fiche d'un annotateur (courbe, répartition, contrôles, plats ratés, temps médian, avertissements, paie) */
+        get: operations["adminGetAnnotator"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/annotation/annotators/{id}/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Remise à niveau, suspension, réactivation, nomination ou retrait de validateur (motif obligatoire, journalisé)
+         * @description 409 `annotator_suspended` (remise à niveau d'un compte suspendu) ou `annotator_active` (réactivation d'un compte actif).
+         */
+        post: operations["adminSetAnnotatorStatus"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/annotation/annotators/{id}/adjustments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Régularisation (négative pour un avis frauduleux), appliquée au prochain relevé (journalisé) */
+        post: operations["adminCreateAnnotatorAdjustment"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/annotation/payroll": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Relevés d'une semaine (par défaut la dernière close), numéros masqués ; aucune action de paiement */
+        get: operations["adminListAnnotatorPayroll"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/annotation/payroll/proof-uploads": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Ticket d'envoi présigné de la preuve de paiement (JPEG, PNG ou WebP, 5 Mo au plus, bucket privé) */
+        post: operations["adminCreatePaymentProofUpload"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/annotation/payroll/report": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Renvoie le rapport de paie Telegram d'une semaine (journalisé) */
+        post: operations["adminResendPayrollReport"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/annotation/payroll/{id}/mark-paid": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Enregistre un paiement fait hors Omeo (référence unique, date, preuve) ; jamais un transfert
+         * @description Preuve vérifiée (type réel), ré-encodée sans métadonnées, stockée en privé. Montant du relevé non modifiable. 409 `statement_not_payable` ou `payment_reference_used`.
+         */
+        post: operations["adminMarkPayrollPaid"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/annotation/payroll/{id}/cancel-paid": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Annule un enregistrement de paiement (motif obligatoire) ; l'ancien enregistrement et sa preuve restent */
+        post: operations["adminCancelPayrollPaid"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/annotation/payroll/{id}/proof": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** URL signée (2 minutes) de la preuve de paiement (consultation journalisée) */
+        get: operations["adminGetPayrollProof"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/admin/team": {
         parameters: {
             query?: never;
@@ -3252,7 +3880,7 @@ export interface components {
         /** @enum {string} */
         LegalKind: "terms" | "privacy" | "cookies" | "legal_notice";
         /** @enum {string} */
-        ConsentKind: "terms" | "privacy" | "health_data" | "marketing";
+        ConsentKind: "terms" | "privacy" | "health_data" | "marketing" | "photo_training";
         /** @enum {string} */
         ContentStatus: "draft" | "review" | "published" | "archived";
         /** @enum {string} */
@@ -3727,6 +4355,8 @@ export interface components {
             suggested_meal_type?: components["schemas"]["MealType"];
             /** Format: uuid */
             suggested_recipe_id?: string | null;
+            review_status?: components["schemas"]["AnalysisReviewStatus"] | null;
+            verified_dish?: components["schemas"]["VerifiedDish"] | null;
             quota?: components["schemas"]["Quota"];
             /** Format: date-time */
             created_at: string;
@@ -3839,8 +4469,27 @@ export interface components {
             /** Format: uuid */
             analysis_id?: string | null;
             feedback_given?: boolean;
+            verification?: components["schemas"]["MealVerification"] | null;
             /** Format: date-time */
             created_at: string;
+        };
+        /**
+         * @description Vérification humaine par les annotateurs (F13). Absente tant que l analyse n est pas proposée.
+         * @enum {string}
+         */
+        AnalysisReviewStatus: "pending" | "verified" | "unusable";
+        VerifiedDish: {
+            key: string;
+            label: string;
+        };
+        MealVerification: {
+            status: components["schemas"]["AnalysisReviewStatus"];
+            dish: components["schemas"]["VerifiedDish"] | null;
+            /** @description Vrai quand le plat vérifié diffère du repas, a une fiche, et que l offre a moins de 7 jours. */
+            apply_available: boolean;
+        };
+        Contributions: {
+            confirmed_corrections: number;
         };
         MealWriteResult: {
             meal: components["schemas"]["Meal"];
@@ -4442,6 +5091,8 @@ export interface components {
                 prevention?: boolean;
                 /** @description Réponses à mes commentaires du blog */
                 blog_replies?: boolean;
+                /** @description Repas vérifiés par les annotateurs */
+                meal_verifications?: boolean;
                 /** @description Lié au consentement marketing */
                 campaigns?: boolean;
                 /** @description Toujours true : les notifications d'abonnement ne se désactivent pas */
@@ -4477,15 +5128,544 @@ export interface components {
             /** @enum {string} */
             platform: "android" | "ios";
             country?: string;
-            /**
-             * @description Accepte de recevoir les emails du programme bêta
-             * @constant
-             */
-            consent: true;
+            /** @description Accepte de recevoir les emails du programme bêta (toujours true, 400 sinon) */
+            consent: boolean;
             captcha?: string;
         };
         BetaToken: {
             token: string;
+        };
+        Annotator: {
+            /** @description ISO 3166-1 alpha-2 */
+            country: string;
+            /** @enum {string} */
+            status: "active" | "suspended";
+            /** Format: date-time */
+            since: string;
+            /** @description Peut trancher les analyses en désaccord (F8) */
+            is_validator: boolean;
+            /** @description Profil de paiement vérifié ; sans lui, la file répond 403 payout_method_required (F15) */
+            payout_ready: boolean;
+            reliability: components["schemas"]["AnnotatorReliability"];
+            /**
+             * @description Motif montré sur l écran de suspension (F14) ; null pour un compte actif
+             * @enum {string|null}
+             */
+            suspended_reason?: "anomaly" | "reliability" | "team" | null;
+        };
+        /**
+         * @description calibrating (avis à moitié), good 🟢, watch 🟡, retrain 🟠 (avis exclus, cartes guidées), suspended 🔴
+         * @enum {string}
+         */
+        AnnotatorTier: "calibrating" | "good" | "watch" | "retrain" | "suspended";
+        AnnotatorReliability: {
+            tier: components["schemas"]["AnnotatorTier"];
+            /** @description Avis corrects / avis jugés (contrôles comptés double) */
+            score_percent: number | null;
+            judged_count: number;
+            /** @description Avis jugés nécessaires pour sortir du calibrage */
+            calibration_min: number;
+            /** @description Progression des cartes guidées, en remise à niveau seulement */
+            retrain: {
+                passed: number;
+                required: number;
+            } | null;
+        };
+        AnnotationCard: {
+            /** Format: uuid */
+            analysis_id: string;
+            /**
+             * Format: uri
+             * @description Photo anonymisée (1 280 px), URL signée de courte durée
+             */
+            photo_url: string;
+            /**
+             * Format: uri
+             * @description Vignette 320 px, URL signée de courte durée
+             */
+            thumb_url: string;
+            predicted: {
+                key: string;
+                label: string;
+                confidence_percent: number;
+            };
+            alternatives: {
+                key: string;
+                label: string;
+                probability_percent: number | null;
+            }[];
+            /** @description Ingrédients reconnus par le scan (F6) */
+            items: components["schemas"]["AnnotationIngredient"][];
+        };
+        AnnotationIngredient: {
+            /** Format: uuid */
+            food_id: string;
+            label: string;
+            grams: number;
+        };
+        AnnotationFoods: {
+            items: {
+                /** Format: uuid */
+                food_id: string;
+                label: string;
+                category: string;
+                /** @description Masse proposée par défaut */
+                grams: number;
+            }[];
+        };
+        /** @enum {string} */
+        AnnotationPortion: "small" | "normal" | "large";
+        AnnotationFieldPhotoInput: {
+            /** Format: uuid */
+            upload_id: string;
+            dish_key: string;
+            portion?: components["schemas"]["AnnotationPortion"] | null;
+        };
+        AnnotationFieldPhoto: {
+            /** Format: uuid */
+            analysis_id: string;
+            dish_key: string;
+            dish_label: string;
+        };
+        AnnotatorStats: {
+            today_count: number;
+            daily_goal: number;
+            /** @description Jours consécutifs avec au moins un avis */
+            streak_days: number;
+            week_count: number;
+            /** @description Avis jugés corrects cette semaine */
+            week_correct: number;
+            /** @description Corrections de l'annotateur devenues règles cette semaine */
+            rules_this_week: number;
+            /** @description Plats maîtrisés */
+            badges: {
+                key: string;
+                label: string;
+                reviews: number;
+            }[];
+            /** @description Plats où l'annotateur se trompe le plus (3 au plus) */
+            weak_dishes: {
+                key: string;
+                label: string;
+                mistakes: number;
+            }[];
+            leaderboard: {
+                rank: number | null;
+                total: number;
+                points: number;
+                top: {
+                    rank: number;
+                    /** @description Prénom et initiale du nom */
+                    name: string;
+                    points: number;
+                    me: boolean;
+                }[];
+            };
+            /** @description Score et palier figés chaque nuit, sur 28 jours au plus, du plus ancien au plus récent (F14) */
+            reliability_history: {
+                /** Format: date */
+                day: string;
+                score_percent: number | null;
+                tier: components["schemas"]["AnnotatorTier"];
+            }[];
+        };
+        AnnotatorPayoutMethod: {
+            country: string;
+            /** @description Opérateurs mobile money du pays (mtn_momo, orange_money, wave…) */
+            operators: string[];
+            operator: string | null;
+            /** @description Numéro vérifié masqué, jamais en entier */
+            phone_masked: string | null;
+            holder_name: string | null;
+            legal_name: string | null;
+            verified: boolean;
+            /** @description Un code SMS attend d être saisi */
+            pending_verification: boolean;
+        };
+        AnnotatorPayoutMethodInput: {
+            operator: string;
+            /** @description Format international (+237…). Vide pour garder le numéro déjà vérifié */
+            phone: string;
+            /** @description Titulaire du compte mobile money */
+            holder_name: string;
+            legal_name: string;
+            /** @description Le compte appartient à l annotateur ; doit valoir true */
+            owner_confirmed: boolean;
+        };
+        AnnotatorPayoutCode: {
+            code: string;
+        };
+        /** @enum {string} */
+        PayrollStatementStatus: "to_pay" | "below_minimum" | "frozen" | "empty" | "paid";
+        AnnotatorPayrollStatement: {
+            /** Format: date */
+            week_start: string;
+            /** Format: date */
+            week_end: string;
+            correct_count: number;
+            earned_cents: number;
+            /** @description Cumul sous le minimum repris de la semaine précédente */
+            carried_in_cents: number;
+            /** @description Régularisation visible (fraude, erreur) */
+            adjustment_cents: number;
+            total_cents: number;
+            status: components["schemas"]["PayrollStatementStatus"];
+        };
+        AnnotatorPayroll: {
+            /** @enum {string} */
+            currency: "USD";
+            rate_cents: number;
+            min_payout_cents: number;
+            week: {
+                /** Format: date */
+                start: string;
+                /** Format: date */
+                end: string;
+                /** @description Retours corrects payables jugés cette semaine */
+                correct: number;
+                /** @description Avis pas encore jugés, comptés la semaine de leur verdict */
+                pending: number;
+                /** @description Jugés faux, trop rapides ou donnés hors 🟢 🟡 */
+                not_counted: number;
+                earned_cents: number;
+            };
+            carried_cents: number;
+            /** @description 12 derniers relevés, du plus récent au plus ancien */
+            statements: components["schemas"]["AnnotatorPayrollStatement"][];
+        };
+        AdminPayoutSummary: {
+            operator: string | null;
+            /** @description Jamais en clair dans l'admin */
+            phone_masked: string | null;
+            verified: boolean;
+            /** Format: date-time */
+            changed_at: string | null;
+        } | null;
+        AdminAnnotatorRow: {
+            /** Format: uuid */
+            id: string;
+            /** @description Prénom et initiale */
+            name: string;
+            email: string;
+            country: string;
+            /** @enum {string} */
+            status: "active" | "suspended";
+            tier: components["schemas"]["AnnotatorTier"];
+            score_percent: number | null;
+            /** @description Écart de score avec il y a 7 jours, en points */
+            trend_points: number | null;
+            judged_count: number;
+            week_reviews: number;
+            /** @description Retours corrects payables de la semaine en cours */
+            week_correct: number;
+            week_earned_cents: number;
+            is_validator: boolean;
+            suspended_reason: string | null;
+            /** Format: date-time */
+            since: string;
+        };
+        AdminPayrollStatement: components["schemas"]["AnnotatorPayrollStatement"] & {
+            /** Format: uuid */
+            id: string;
+            over_cap: boolean;
+            payout_changed: boolean;
+            payment: {
+                reference: string;
+                /** Format: date */
+                paid_on: string;
+                /** Format: date-time */
+                recorded_at: string;
+                recorded_by: string;
+            } | null;
+            cancelled_payments: number;
+        };
+        AdminAnnotatorDetail: components["schemas"]["AdminAnnotatorRow"] & {
+            history: {
+                /** Format: date */
+                day: string;
+                score_percent: number | null;
+                tier: components["schemas"]["AnnotatorTier"];
+            }[];
+            breakdown: {
+                correct: number;
+                wrong: number;
+                skip: number;
+            };
+            control_rate_percent: number | null;
+            weak_dishes: {
+                label: string;
+                mistakes: number;
+            }[];
+            median_review_ms: number | null;
+            warnings: {
+                kind: components["schemas"]["AnnotatorWarningKind"];
+                params: {
+                    [key: string]: unknown;
+                };
+                read: boolean;
+                /** Format: date-time */
+                created_at: string;
+            }[];
+            /** @description Changements de palier et actions de l'équipe (journal d'audit) */
+            events: {
+                action: string;
+                after: {
+                    [key: string]: unknown;
+                };
+                reason: string;
+                /** Format: date-time */
+                created_at: string;
+            }[];
+            statements: components["schemas"]["AdminPayrollStatement"][];
+            adjustments: {
+                cents: number;
+                reason: string;
+                applied: boolean;
+                /** Format: date-time */
+                created_at: string;
+            }[];
+            payout: components["schemas"]["AdminPayoutSummary"];
+        };
+        AdminAnnotatorStatusInput: {
+            /** @enum {string} */
+            action: "retrain" | "suspend" | "reactivate" | "grant_validator" | "revoke_validator";
+            reason: string;
+        };
+        AdminAnnotatorAdjustmentInput: {
+            /** @description Non nul ; négatif pour un retrait, au plus le plafond hebdomadaire */
+            cents: number;
+            reason: string;
+        };
+        AdminPayrollRow: components["schemas"]["AdminPayrollStatement"] & {
+            annotator: {
+                /** Format: uuid */
+                id: string;
+                name: string;
+                country: string;
+            };
+            payout: components["schemas"]["AdminPayoutSummary"];
+        };
+        AdminPayrollSummary: {
+            /** Format: date */
+            week_start: string;
+            /** Format: date */
+            week_end: string;
+            to_pay_cents: number;
+            paid_cents: number;
+            /** @description Nombre de relevés par statut */
+            counts: {
+                [key: string]: number;
+            };
+            /** Format: date-time */
+            report_sent_at: string | null;
+        };
+        AdminMarkPaidInput: {
+            /** @description Identifiant de la transaction mobile money */
+            reference: string;
+            /** Format: date */
+            paid_on: string;
+            /**
+             * Format: uuid
+             * @description Preuve téléversée par adminCreatePaymentProofUpload
+             */
+            upload_id: string;
+        };
+        /** @enum {string} */
+        AnnotatorWarningKind: "tier_watch" | "too_fast" | "same_answers" | "retrain" | "suspended" | "tier_up";
+        AnnotatorWarning: {
+            /** Format: uuid */
+            id: string;
+            kind: components["schemas"]["AnnotatorWarningKind"];
+            /** @description Chiffres de l explication (score_percent, count, reason) */
+            params: {
+                [key: string]: unknown;
+            };
+            read: boolean;
+            /** Format: date-time */
+            created_at: string;
+        };
+        AnnotatorWarnings: {
+            warnings: components["schemas"]["AnnotatorWarning"][];
+            unread_count: number;
+        };
+        /** @enum {string} */
+        AnnotationDishFamily: "sauce" | "grill" | "starch" | "fritter" | "soup" | "street" | "other";
+        AnnotationCandidates: {
+            items: {
+                key: string;
+                name: string;
+                family: components["schemas"]["AnnotationDishFamily"];
+            }[];
+            families: components["schemas"]["AnnotationDishFamily"][];
+        };
+        /**
+         * @description consensus : toutes les analyses tranchées ; disputed : au moins une à arbitrer ; in_progress sinon
+         * @enum {string}
+         */
+        AnnotationDishState: "consensus" | "in_progress" | "disputed";
+        AnnotationDishSummary: {
+            key: string;
+            label: string;
+            /** Format: uri */
+            thumb_url: string | null;
+            reviews_count: number;
+            confirmed_count: number;
+            corrected_count: number;
+            /** @description Confirmations / (confirmations + corrections) ; null sans l'un ni l'autre */
+            agreement_percent: number | null;
+            state: components["schemas"]["AnnotationDishState"];
+            /** @description Premier avis sur ce plat dans la période */
+            is_new: boolean;
+            /** @description Avis par jour, du plus ancien à aujourd'hui (week) ; vide pour day */
+            daily: number[];
+        };
+        AnnotationDishRef: {
+            key: string;
+            label: string;
+            /** Format: uri */
+            thumb_url: string | null;
+        };
+        AnnotationDishes: {
+            /** @enum {string} */
+            period: "day" | "week";
+            items: components["schemas"]["AnnotationDishSummary"][];
+            /** @description Part des avis qui confirment l'IA */
+            ai_accuracy_percent: number | null;
+            /** @description Écart en points avec la période précédente (week seulement) */
+            ai_accuracy_trend: number | null;
+            /** @description Paires les plus corrigées, au plus 5 (week seulement) */
+            confusions: {
+                predicted: components["schemas"]["AnnotationDishRef"];
+                correct: components["schemas"]["AnnotationDishRef"];
+                count: number;
+            }[];
+        };
+        AnnotationDishDetail: {
+            key: string;
+            label: string;
+            /** Format: uri */
+            thumb_url: string | null;
+            reviews_count: number;
+            confirmed_count: number;
+            corrected_count: number;
+            /** @description Confirmations / (confirmations + corrections) ; null sans l'un ni l'autre */
+            agreement_percent: number | null;
+            state: components["schemas"]["AnnotationDishState"];
+            /** @description Premier avis sur ce plat dans la période */
+            is_new: boolean;
+            /** @description Avis par jour, du plus ancien à aujourd'hui (week) ; vide pour day */
+            daily: number[];
+            /** @description Au plus 20, les plus récentes d'abord */
+            photos: {
+                /** Format: uuid */
+                analysis_id: string;
+                /** Format: uri */
+                thumb_url: string;
+                /** Format: uri */
+                photo_url: string;
+            }[];
+            breakdown: {
+                confirmed: number;
+                unusable: number;
+                skipped: number;
+                corrections: {
+                    key: string;
+                    label: string;
+                    count: number;
+                }[];
+            };
+            /** @description Règles de confusion actives du pays pour ce plat */
+            rules: {
+                correct_key: string;
+                correct_label: string;
+                support: number;
+                agreement_percent: number;
+            }[];
+        };
+        /** @enum {string} */
+        AnnotationVerdict: "confirm" | "wrong_dish" | "unusable" | "skip";
+        AnnotationReviewInput: {
+            verdict: components["schemas"]["AnnotationVerdict"];
+            corrected_dish_key?: string | null;
+            /** @enum {string|null} */
+            unusable_reason?: "blurry" | "no_food" | "ambiguous" | null;
+            /** @description Temps passé sur la carte */
+            duration_ms?: number | null;
+            /** @description Ingrédients corrigés (F6), avec confirm ou wrong_dish ; aliments publiés, sans doublon (400 items.invalid) */
+            items?: {
+                /** Format: uuid */
+                food_id: string;
+                grams: number;
+            }[] | null;
+            portion?: components["schemas"]["AnnotationPortion"] | null;
+        };
+        AnnotationReview: {
+            /** Format: uuid */
+            analysis_id: string;
+            verdict: components["schemas"]["AnnotationVerdict"];
+            corrected_dish_key: string | null;
+            /** @description Retour sur une photo de contrôle (F14), null sinon */
+            control?: {
+                correct: boolean;
+                /** @description Bonne réponse ; null quand c'était « photo inexploitable » */
+                expected: {
+                    key: string;
+                    label: string;
+                } | null;
+            } | null;
+        };
+        AnnotationVote: {
+            dish: {
+                key: string;
+                label: string;
+            } | null;
+            unusable: boolean;
+            count: number;
+            /** @description Fiabilité de chaque votant, sans identité */
+            voters: {
+                tier: components["schemas"]["AnnotatorTier"];
+                reliability_percent: number | null;
+            }[];
+        };
+        AnnotationDispute: components["schemas"]["AnnotationCard"] & {
+            reviews_count: number;
+            /** Format: date-time */
+            disputed_at: string | null;
+            votes: components["schemas"]["AnnotationVote"][];
+        };
+        AnnotationArbitrationList: {
+            items: components["schemas"]["AnnotationDispute"][];
+        };
+        AnnotationDecisionInput: {
+            /** @enum {string} */
+            decision: "dish" | "unusable";
+            /** @description Obligatoire avec `dish` */
+            dish_key?: string;
+        };
+        AnnotationDecision: {
+            /** Format: uuid */
+            analysis_id: string;
+            /** @enum {string} */
+            status: "verified" | "unusable";
+            verdict_key: string | null;
+        };
+        AdminAnnotatorInvitation: {
+            /** Format: uuid */
+            id: string;
+            country: string;
+            note: string;
+            /** @enum {string} */
+            state: "pending" | "accepted" | "revoked" | "expired";
+            /** Format: email */
+            invited_by: string | null;
+            /** Format: email */
+            accepted_by: string | null;
+            /** Format: date-time */
+            expires_at: string;
+            /** Format: date-time */
+            accepted_at: string | null;
+            /** Format: date-time */
+            created_at: string;
         };
         BetaTester: {
             /** Format: uuid */
@@ -5339,6 +6519,24 @@ export interface components {
         };
     };
     responses: {
+        /** @description Requête refusée (code dans `code`, ex. invalid_code ou validation_error) */
+        BadRequest: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                "application/problem+json": components["schemas"]["Problem"];
+            };
+        };
+        /** @description Service tiers indisponible (ex. sms_unavailable) */
+        ServiceUnavailable: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                "application/problem+json": components["schemas"]["Problem"];
+            };
+        };
         /** @description Données invalides (`validation_error`, détail par champ) */
         ValidationError: {
             headers: {
@@ -6694,6 +7892,77 @@ export interface operations {
             401: components["responses"]["Unauthorized"];
             404: components["responses"]["NotFound"];
             422: components["responses"]["ValidationError"];
+        };
+    };
+    applyMealVerification: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Repas mis à jour */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MealWriteResult"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+        };
+    };
+    keepMealVerification: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Repas inchangé */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Meal"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+        };
+    };
+    getMyContributions: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Contributions"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
         };
     };
     deleteMealPhoto: {
@@ -8212,7 +9481,7 @@ export interface operations {
                     };
                 };
             };
-            422: components["responses"]["ValidationError"];
+            400: components["responses"]["ValidationError"];
             429: components["responses"]["RateLimited"];
         };
     };
@@ -8336,6 +9605,7 @@ export interface operations {
                     };
                 };
             };
+            400: components["responses"]["ValidationError"];
             404: components["responses"]["NotFound"];
             429: components["responses"]["RateLimited"];
         };
@@ -9104,6 +10374,504 @@ export interface operations {
                 content?: never;
             };
             400: components["responses"]["ValidationError"];
+            429: components["responses"]["RateLimited"];
+        };
+    };
+    getAnnotator: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Annotator"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+        };
+    };
+    getAnnotatorStats: {
+        parameters: {
+            query?: {
+                /** @description Fuseau IANA */
+                tz?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AnnotatorStats"];
+                };
+            };
+            400: components["responses"]["ValidationError"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+        };
+    };
+    listAnnotatorWarnings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AnnotatorWarnings"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+        };
+    };
+    markAnnotatorWarningsRead: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Lus */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+        };
+    };
+    getAnnotatorPayoutMethod: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AnnotatorPayoutMethod"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+        };
+    };
+    setAnnotatorPayoutMethod: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AnnotatorPayoutMethodInput"];
+            };
+        };
+        responses: {
+            /** @description Enregistré */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AnnotatorPayoutMethod"];
+                };
+            };
+            400: components["responses"]["ValidationError"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            429: components["responses"]["RateLimited"];
+            503: components["responses"]["ServiceUnavailable"];
+        };
+    };
+    verifyAnnotatorPayoutMethod: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AnnotatorPayoutCode"];
+            };
+        };
+        responses: {
+            /** @description Vérifié */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AnnotatorPayoutMethod"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            429: components["responses"]["RateLimited"];
+        };
+    };
+    resendAnnotatorPayoutCode: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Envoyé */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AnnotatorPayoutMethod"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            429: components["responses"]["RateLimited"];
+            503: components["responses"]["ServiceUnavailable"];
+        };
+    };
+    getAnnotatorPayroll: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AnnotatorPayroll"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+        };
+    };
+    createAnnotationFieldPhoto: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AnnotationFieldPhotoInput"];
+            };
+        };
+        responses: {
+            /** @description Photo reçue, scan en cours */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AnnotationFieldPhoto"];
+                };
+            };
+            400: components["responses"]["ValidationError"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            409: components["responses"]["Conflict"];
+            429: components["responses"]["RateLimited"];
+        };
+    };
+    acceptAnnotatorInvitation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    code: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Annotateur créé */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Annotator"];
+                };
+            };
+            400: components["responses"]["ValidationError"];
+            401: components["responses"]["Unauthorized"];
+            409: components["responses"]["Conflict"];
+            429: components["responses"]["RateLimited"];
+        };
+    };
+    getAnnotationQueue: {
+        parameters: {
+            query?: {
+                /** @description Clé du plat prédit (file filtrée) */
+                dish?: string;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["AnnotationCard"][];
+                    };
+                };
+            };
+            400: components["responses"]["ValidationError"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+        };
+    };
+    listAnnotationDishes: {
+        parameters: {
+            query?: {
+                period?: "day" | "week";
+                /** @description Fuseau IANA du téléphone (« aujourd'hui » commence à minuit local) */
+                tz?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AnnotationDishes"];
+                };
+            };
+            400: components["responses"]["ValidationError"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+        };
+    };
+    getAnnotationDish: {
+        parameters: {
+            query?: {
+                period?: "day" | "week";
+                /** @description Fuseau IANA du téléphone (« aujourd'hui » commence à minuit local) */
+                tz?: string;
+            };
+            header?: never;
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AnnotationDishDetail"];
+                };
+            };
+            400: components["responses"]["ValidationError"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    listAnnotationDishCandidates: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AnnotationCandidates"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    putAnnotationReview: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AnnotationReviewInput"];
+            };
+        };
+        responses: {
+            /** @description Avis enregistré */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AnnotationReview"];
+                };
+            };
+            400: components["responses"]["ValidationError"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            429: components["responses"]["RateLimited"];
+        };
+    };
+    listAnnotationFoods: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AnnotationFoods"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    listAnnotationArbitration: {
+        parameters: {
+            query?: {
+                dish?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AnnotationArbitrationList"];
+                };
+            };
+            400: components["responses"]["ValidationError"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+        };
+    };
+    decideAnnotationArbitration: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AnnotationDecisionInput"];
+            };
+        };
+        responses: {
+            /** @description Analyse tranchée */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AnnotationDecision"];
+                };
+            };
+            400: components["responses"]["ValidationError"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             429: components["responses"]["RateLimited"];
         };
     };
@@ -10903,6 +12671,398 @@ export interface operations {
             401: components["responses"]["Unauthorized"];
             403: components["responses"]["Forbidden"];
             409: components["responses"]["Conflict"];
+        };
+    };
+    adminListAnnotatorInvitations: {
+        parameters: {
+            query?: {
+                page?: components["parameters"]["Page"];
+                page_size?: components["parameters"]["PageSize"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PageMeta"] & {
+                        results?: components["schemas"]["AdminAnnotatorInvitation"][];
+                    };
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+        };
+    };
+    adminCreateAnnotatorInvitation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    country: string;
+                    note?: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Invitation créée */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminAnnotatorInvitation"] & {
+                        /** @description Code à usage unique, valable 14 jours */
+                        code: string;
+                    };
+                };
+            };
+            400: components["responses"]["ValidationError"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+        };
+    };
+    adminRevokeAnnotatorInvitation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Révoquée */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+        };
+    };
+    adminListAnnotators: {
+        parameters: {
+            query?: {
+                page?: components["parameters"]["Page"];
+                page_size?: components["parameters"]["PageSize"];
+                country?: string;
+                tier?: components["schemas"]["AnnotatorTier"];
+                status?: "active" | "suspended";
+                /** @description Email, prénom ou nom */
+                q?: string;
+                ordering?: "score" | "volume" | "recent";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PageMeta"] & {
+                        results?: components["schemas"]["AdminAnnotatorRow"][];
+                    };
+                };
+            };
+            400: components["responses"]["ValidationError"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+        };
+    };
+    adminGetAnnotator: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminAnnotatorDetail"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    adminSetAnnotatorStatus: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AdminAnnotatorStatusInput"];
+            };
+        };
+        responses: {
+            /** @description Fiche mise à jour */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminAnnotatorDetail"];
+                };
+            };
+            400: components["responses"]["ValidationError"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+        };
+    };
+    adminCreateAnnotatorAdjustment: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AdminAnnotatorAdjustmentInput"];
+            };
+        };
+        responses: {
+            /** @description Créée */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminAnnotatorDetail"];
+                };
+            };
+            400: components["responses"]["ValidationError"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    adminListAnnotatorPayroll: {
+        parameters: {
+            query?: {
+                page?: components["parameters"]["Page"];
+                page_size?: components["parameters"]["PageSize"];
+                /** @description Un jour de la semaine voulue (ramené au lundi) */
+                week?: string;
+                status?: components["schemas"]["PayrollStatementStatus"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PageMeta"] & {
+                        results: components["schemas"]["AdminPayrollRow"][];
+                        summary: components["schemas"]["AdminPayrollSummary"];
+                    };
+                };
+            };
+            400: components["responses"]["ValidationError"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+        };
+    };
+    adminCreatePaymentProofUpload: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @enum {string} */
+                    content_type: "image/jpeg" | "image/png" | "image/webp";
+                    size: number;
+                };
+            };
+        };
+        responses: {
+            /** @description Ticket */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UploadTicket"];
+                };
+            };
+            400: components["responses"]["ValidationError"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+        };
+    };
+    adminResendPayrollReport: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** Format: date */
+                    week: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Résultat (`sent` faux si Telegram n'est pas configuré) */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        sent: boolean;
+                    };
+                };
+            };
+            400: components["responses"]["ValidationError"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+        };
+    };
+    adminMarkPayrollPaid: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AdminMarkPaidInput"];
+            };
+        };
+        responses: {
+            /** @description Relevé payé */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminPayrollRow"];
+                };
+            };
+            400: components["responses"]["ValidationError"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+        };
+    };
+    adminCancelPayrollPaid: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    reason: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Relevé de nouveau à payer */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminPayrollRow"];
+                };
+            };
+            400: components["responses"]["ValidationError"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+        };
+    };
+    adminGetPayrollProof: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uri */
+                        url: string;
+                        expires_in: number;
+                    };
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     adminListTeam: {

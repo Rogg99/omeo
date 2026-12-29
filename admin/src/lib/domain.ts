@@ -75,3 +75,21 @@ export const APPROVAL_STATUSES = [
   "canceled",
 ] as const satisfies readonly S["ApprovalRequest"]["status"][];
 export const COUNTRIES = ["CM", "SN", "CI", "ML", "GH", "TG", "GA", "BF", "BJ", "FR"] as const;
+export const ANNOTATOR_TIERS = [
+  "calibrating",
+  "good",
+  "watch",
+  "retrain",
+  "suspended",
+] as const satisfies readonly S["AnnotatorTier"][];
+export const ANNOTATOR_STATUSES = [
+  "active",
+  "suspended",
+] as const satisfies readonly S["AdminAnnotatorRow"]["status"][];
+export const PAYROLL_STATUSES = [
+  "to_pay",
+  "paid",
+  "below_minimum",
+  "frozen",
+  "empty",
+] as const satisfies readonly S["PayrollStatementStatus"][];

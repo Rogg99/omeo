@@ -29,6 +29,11 @@
     "action_view": "Voir"
   },
   "errors": {
+    "annotator_suspended": "Ce compte est suspendu : réactive-le d'abord.",
+    "annotator_active": "Ce compte est déjà actif.",
+    "statement_not_payable": "Ce relevé n'est pas à payer.",
+    "statement_not_paid": "Ce relevé n'est pas marqué payé.",
+    "payment_reference_used": "Cette référence de transaction est déjà enregistrée.",
     "validation_error": "Certaines informations sont invalides.",
     "invalid_credentials": "Email ou mot de passe incorrect.",
     "token_expired": "Ta session a expiré. Reconnecte-toi.",

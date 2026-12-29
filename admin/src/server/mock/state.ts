@@ -1,3 +1,4 @@
+import type { AnnotatorDetail, PayrollRow } from "@/server/data/annotation";
 import type { AuditEntry } from "@/server/data/audit";
 import type { BetaTester } from "@/server/data/beta";
 import type { PaymentRow, Plan, PromoCode, QuotaRule, SubscriptionRow } from "@/server/data/billing";
@@ -10,6 +11,7 @@ import type { ReplyTemplate } from "@/server/data/support";
 import type { ApprovalRequest } from "@/server/data/types";
 import type { UserDetail, UserHealth } from "@/server/data/users";
 
+import { ANNOTATORS, PAYROLL } from "./fixtures/annotation";
 import { PAYMENTS, PLANS, PROMO_CODES, QUOTAS, SUBSCRIPTIONS } from "./fixtures/billing";
 import { CONTENT, type ContentSeed } from "./fixtures/content";
 import { FEEDBACK } from "./fixtures/feedback";
@@ -67,6 +69,10 @@ type Store = {
   approvalAuthors: Map<string, string>;
   approvalActions: Map<string, PendingAction>;
   audit: AuditEntry[];
+  annotators: AnnotatorDetail[];
+  payroll: PayrollRow[];
+  /** Téléversements de preuve de paiement en attente (consommés au marquage). */
+  proofUploads: Set<string>;
 };
 
 function seed(): Store {
@@ -106,6 +112,9 @@ function seed(): Store {
     approvalAuthors: new Map(),
     approvalActions: new Map(),
     audit: structuredClone(AUDIT),
+    annotators: structuredClone(ANNOTATORS),
+    payroll: structuredClone(PAYROLL),
+    proofUploads: new Set(),
   };
 }
 

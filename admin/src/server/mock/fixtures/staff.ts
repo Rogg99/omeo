@@ -29,6 +29,10 @@ const ROLE_PERMISSIONS: Record<StaffRole, readonly Permission[]> = {
     "content.translate",
     "feedback.view",
     "feedback.resolve",
+    "annotation.view",
+    "annotation.manage",
+    "annotation.payroll_view",
+    "annotation.payroll_manage",
     "billing.view",
     "billing.plans_edit",
     "billing.quotas_edit",
@@ -89,10 +93,19 @@ const ROLE_PERMISSIONS: Record<StaffRole, readonly Permission[]> = {
     "billing.quotas_edit",
     "billing.refund",
     "billing.promo_manage",
+    "annotation.payroll_view",
+    "annotation.payroll_manage",
     "approvals.decide",
     "settings.view",
   ],
-  moderation: ["dashboard.product", "content.view", "feedback.view", "feedback.resolve"],
+  moderation: [
+    "dashboard.product",
+    "content.view",
+    "feedback.view",
+    "feedback.resolve",
+    "annotation.view",
+    "annotation.manage",
+  ],
 };
 
 /** Domaines des validations à quatre yeux par rôle (approvals.decide « sur son domaine »). */

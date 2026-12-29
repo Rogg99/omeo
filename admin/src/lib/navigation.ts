@@ -53,6 +53,13 @@ export const NAVIGATION: readonly NavGroup[] = [
       { href: "/feedback", icon: "thumbUp", label: "feedback", permissions: ["feedback.view"] },
       { href: "/moderation", icon: "shield", label: "moderation", permissions: ["feedback.view"] },
       { href: "/blog-topics", icon: "lightbulb", label: "blog_topics", permissions: ["content.view"] },
+      { href: "/annotation", icon: "camera", label: "annotation", permissions: ["annotation.view"] },
+      {
+        href: "/annotation/payroll",
+        icon: "dollar",
+        label: "annotation_payroll",
+        permissions: ["annotation.payroll_view"],
+      },
     ],
   },
   {

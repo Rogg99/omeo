@@ -29,6 +29,11 @@
     "action_view": "查看"
   },
   "errors": {
+    "annotator_suspended": "This account is suspended: reactivate it first.",
+    "annotator_active": "This account is already active.",
+    "statement_not_payable": "This statement is not to pay.",
+    "statement_not_paid": "This statement is not marked paid.",
+    "payment_reference_used": "This transaction reference is already recorded.",
     "validation_error": "部分信息无效。",
     "invalid_credentials": "邮箱或密码错误。",
     "token_expired": "登录已过期，请重新登录。",

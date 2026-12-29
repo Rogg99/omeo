@@ -3,6 +3,7 @@
  * DATA_SOURCE (alias `@/server/data/source`, voir next.config.ts) : api.ts (API réelle) et mock.ts
  * (données simulées). Server Components et Server Actions n'appellent que cette interface.
  */
+import type { AnnotationRepository } from "./annotation";
 import type { ApprovalsRepository } from "./approvals";
 import type { AuditRepository } from "./audit";
 import type { AuthRepository } from "./auth";
@@ -41,4 +42,5 @@ export interface DataSource {
   readonly team: TeamRepository;
   readonly approvals: ApprovalsRepository;
   readonly audit: AuditRepository;
+  readonly annotation: AnnotationRepository;
 }

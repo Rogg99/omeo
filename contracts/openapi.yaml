@@ -4422,7 +4422,7 @@ paths:
                   - type: object
                     required: [code]
                     properties:
-                      code: { type: string, description: Code à usage unique, valable 14 jours }
+                      code: { type: string, description: "Code à usage unique, valable 14 jours" }
         "400": { $ref: "#/components/responses/ValidationError" }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
@@ -6402,7 +6402,7 @@ components:
         status: { type: string, enum: [active, suspended] }
         since: { type: string, format: date-time }
         is_validator: { type: boolean, description: Peut trancher les analyses en désaccord (F8) }
-        payout_ready: { type: boolean, description: Profil de paiement vérifié ; sans lui, la file répond 403 payout_method_required (F15) }
+        payout_ready: { type: boolean, description: "Profil de paiement vérifié ; sans lui, la file répond 403 payout_method_required (F15)" }
         reliability: { $ref: "#/components/schemas/AnnotatorReliability" }
         suspended_reason:
           type: [string, "null"]
@@ -6432,8 +6432,8 @@ components:
       required: [analysis_id, photo_url, thumb_url, predicted, alternatives, items]
       properties:
         analysis_id: { type: string, format: uuid }
-        photo_url: { type: string, format: uri, description: Photo anonymisée (1 280 px), URL signée de courte durée }
-        thumb_url: { type: string, format: uri, description: Vignette 320 px, URL signée de courte durée }
+        photo_url: { type: string, format: uri, description: "Photo anonymisée (1 280 px), URL signée de courte durée" }
+        thumb_url: { type: string, format: uri, description: "Vignette 320 px, URL signée de courte durée" }
         predicted:
           type: object
           required: [key, label, confidence_percent]
@@ -6557,7 +6557,7 @@ components:
           description: Opérateurs mobile money du pays (mtn_momo, orange_money, wave…)
           items: { type: string }
         operator: { type: [string, "null"] }
-        phone_masked: { type: [string, "null"], description: Numéro vérifié masqué, jamais en entier }
+        phone_masked: { type: [string, "null"], description: "Numéro vérifié masqué, jamais en entier" }
         holder_name: { type: [string, "null"] }
         legal_name: { type: [string, "null"] }
         verified: { type: boolean }
@@ -6588,7 +6588,7 @@ components:
         correct_count: { type: integer, minimum: 0 }
         earned_cents: { type: integer, minimum: 0 }
         carried_in_cents: { type: integer, minimum: 0, description: Cumul sous le minimum repris de la semaine précédente }
-        adjustment_cents: { type: integer, description: Régularisation visible (fraude, erreur) }
+        adjustment_cents: { type: integer, description: "Régularisation visible (fraude, erreur)" }
         total_cents: { type: integer, minimum: 0 }
         status: { $ref: "#/components/schemas/PayrollStatementStatus" }
     AnnotatorPayroll:
@@ -6605,8 +6605,8 @@ components:
             start: { type: string, format: date }
             end: { type: string, format: date }
             correct: { type: integer, minimum: 0, description: Retours corrects payables jugés cette semaine }
-            pending: { type: integer, minimum: 0, description: Avis pas encore jugés, comptés la semaine de leur verdict }
-            not_counted: { type: integer, minimum: 0, description: Jugés faux, trop rapides ou donnés hors 🟢 🟡 }
+            pending: { type: integer, minimum: 0, description: "Avis pas encore jugés, comptés la semaine de leur verdict" }
+            not_counted: { type: integer, minimum: 0, description: "Jugés faux, trop rapides ou donnés hors 🟢 🟡" }
             earned_cents: { type: integer, minimum: 0 }
         carried_cents: { type: integer, minimum: 0 }
         statements:
@@ -6632,7 +6632,7 @@ components:
         status: { type: string, enum: [active, suspended] }
         tier: { $ref: "#/components/schemas/AnnotatorTier" }
         score_percent: { type: [integer, "null"] }
-        trend_points: { type: [integer, "null"], description: Écart de score avec il y a 7 jours, en points }
+        trend_points: { type: [integer, "null"], description: "Écart de score avec il y a 7 jours, en points" }
         judged_count: { type: integer }
         week_reviews: { type: integer }
         week_correct: { type: integer, description: Retours corrects payables de la semaine en cours }
@@ -6733,7 +6733,7 @@ components:
       type: object
       required: [cents, reason]
       properties:
-        cents: { type: integer, description: Non nul ; négatif pour un retrait, au plus le plafond hebdomadaire }
+        cents: { type: integer, description: "Non nul ; négatif pour un retrait, au plus le plafond hebdomadaire" }
         reason: { type: string, minLength: 3, maxLength: 300 }
     AdminPayrollRow:
       allOf:

@@ -29,6 +29,11 @@
     "action_view": "Ansehen"
   },
   "errors": {
+    "annotator_suspended": "This account is suspended: reactivate it first.",
+    "annotator_active": "This account is already active.",
+    "statement_not_payable": "This statement is not to pay.",
+    "statement_not_paid": "This statement is not marked paid.",
+    "payment_reference_used": "This transaction reference is already recorded.",
     "validation_error": "Einige Angaben sind ungültig.",
     "invalid_credentials": "E-Mail oder Passwort ist falsch.",
     "token_expired": "Deine Sitzung ist abgelaufen. Bitte melde dich erneut an.",

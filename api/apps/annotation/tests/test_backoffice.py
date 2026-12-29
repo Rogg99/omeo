@@ -209,6 +209,7 @@ class TestPayroll:
     def test_resend_report_lists_unpaid_weeks(
         self, settings: Any, monkeypatch: pytest.MonkeyPatch, finance: APIClient, make_annotator: MakeAnnotator
     ) -> None:
+        settings.TELEGRAM_BOT_TOKEN, settings.TELEGRAM_CHAT_IDS = "123:secret", ["-1"]
         settings.TELEGRAM_FINANCE_CHAT_IDS = ["-100"]
         messages: list[str] = []
         monkeypatch.setattr("apps.alerts.telegram.send", lambda text, *, chat_ids=None: messages.append(text))

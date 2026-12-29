@@ -114,6 +114,7 @@ class TestFinanceReport:
         pay(user, 1000, NOW - timedelta(days=7, hours=1))  # J-7 : comparaison
         refunded = pay(user, 999, NOW - timedelta(hours=5), status=PaymentStatus.REFUNDED)
         Refund.objects.create(payment=refunded, amount_cents=999, reason="double", created_by=user)
+        Refund.objects.filter(payment=refunded).update(created_at=NOW - timedelta(hours=4))
         Subscription.objects.create(
             user=user,
             plan=Plan.objects.get(code="plus_monthly"),

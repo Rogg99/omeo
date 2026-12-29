@@ -84,6 +84,87 @@ class FakeAnnotRepository implements AnnotRepository {
     return statsValue;
   }
 
+  AnnotatorPayoutMethod payoutValue = AnnotatorPayoutMethod(
+    country: 'CM',
+    operators: const ['mtn_momo', 'orange_money'],
+    operator_: 'orange_money',
+    phoneMasked: '+237 ••• ••• 821',
+    holderName: 'Awa Ngono',
+    legalName: 'Awa Ngono',
+    verified: true,
+    pendingVerification: false,
+  );
+  final payoutInputs = <AnnotatorPayoutMethodInput>[];
+  final payoutCodes = <String>[];
+
+  @override
+  Future<AnnotatorPayoutMethod> payoutMethod() async => payoutValue;
+
+  @override
+  Future<AnnotatorPayoutMethod> setPayoutMethod(
+    AnnotatorPayoutMethodInput input,
+  ) async {
+    payoutInputs.add(input);
+    return payoutValue = _payout(verified: false, pending: true);
+  }
+
+  @override
+  Future<AnnotatorPayoutMethod> verifyPayout(String code) async {
+    payoutCodes.add(code);
+    if (code != '123456') {
+      throw const ProblemFailure(status: 400, code: 'invalid_code');
+    }
+    profile = annotatorProfile();
+    return payoutValue = _payout(verified: true, pending: false);
+  }
+
+  @override
+  Future<AnnotatorPayoutMethod> resendPayoutCode() async => payoutValue;
+
+  AnnotatorPayoutMethod _payout({
+    required bool verified,
+    required bool pending,
+  }) => AnnotatorPayoutMethod(
+    country: 'CM',
+    operators: const ['mtn_momo', 'orange_money'],
+    operator_: 'orange_money',
+    phoneMasked: verified ? '+237 ••• ••• 821' : null,
+    holderName: 'Awa Ngono',
+    legalName: 'Awa Ngono',
+    verified: verified,
+    pendingVerification: pending,
+  );
+
+  AnnotatorPayroll payrollValue = AnnotatorPayroll(
+    currency: AnnotatorPayrollCurrencyEnum.USD,
+    rateCents: 2,
+    minPayoutCents: 100,
+    week: AnnotatorPayrollWeek(
+      start: DateTime(2026, 12, 28),
+      end: DateTime(2027, 1, 3),
+      correct: 34,
+      pending: 5,
+      notCounted: 3,
+      earnedCents: 68,
+    ),
+    carriedCents: 62,
+    statements: [
+      AnnotatorPayrollStatement(
+        weekStart: DateTime(2026, 12, 21),
+        weekEnd: DateTime(2026, 12, 27),
+        correctCount: 137,
+        earnedCents: 274,
+        carriedInCents: 0,
+        adjustmentCents: 0,
+        totalCents: 274,
+        status: PayrollStatementStatus.toPay,
+      ),
+    ],
+  );
+
+  @override
+  Future<AnnotatorPayroll> payroll() async => payrollValue;
+
   List<AnnotatorWarning> warningsValue = [];
   int warningsRead = 0;
 
@@ -294,7 +375,9 @@ Annotator annotatorProfile({
   AnnotatorStatusEnum status = AnnotatorStatusEnum.active,
   AnnotatorReliabilityRetrain? retrain,
   AnnotatorSuspendedReasonEnum? suspendedReason,
+  bool payoutReady = true,
 }) => Annotator(
+  payoutReady: payoutReady,
   country: 'CM',
   status: status,
   suspendedReason: suspendedReason,

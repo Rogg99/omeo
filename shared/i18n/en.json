@@ -2314,6 +2314,47 @@
       "tier_up": "Well done, you are reliable again!",
       "dismiss": "Got it",
       "see_weak": "Dishes to review"
+    },
+    "payout": {
+      "title": "Mobile money payment",
+      "subtitle": "Your earnings are paid every week to your mobile money account. Complete this profile to start reviewing.",
+      "operator": "Operator",
+      "phone": "Mobile money number",
+      "phone_hint": "International format, e.g. +237 6XX XX XX XX",
+      "holder": "Account holder",
+      "legal": "Your legal name",
+      "owner": "This mobile money account belongs to me",
+      "save": "Get the code",
+      "saved": "Profile saved",
+      "code_title": "Code sent by SMS",
+      "code_subtitle": "Enter the 6-digit code sent to {phone}.",
+      "code_field": "Code",
+      "verify": "Verify",
+      "resend": "Resend the code",
+      "resent": "New code sent",
+      "code_invalid": "Invalid or expired code",
+      "too_many": "Too many codes sent today. Try again tomorrow.",
+      "sms_unavailable": "SMS sending is unavailable right now. Try again later.",
+      "verified": "Number verified",
+      "edit": "Edit",
+      "row": "{operator} · {phone}",
+      "privacy": "Encrypted on our servers, visible only to the team that pays.",
+      "field_invalid": "Check this field"
+    },
+    "payroll": {
+      "title": "My earnings",
+      "week": "This week: {correct} correct reviews = {amount}",
+      "pending": "{count, plural, =0 {No review awaiting a verdict} one {# review awaiting a verdict} other {# reviews awaiting a verdict}}",
+      "not_counted": "{count, plural, =0 {No uncounted review} one {# uncounted review (wrong, too fast or outside tier)} other {# uncounted reviews (wrong, too fast or outside tier)}}",
+      "carried": "Carried below the minimum: {amount} (paid from {minimum})",
+      "rule": "{rate} per correct review, paid every Monday.",
+      "history": "Statements",
+      "empty": "No statement yet.",
+      "statement": "{start} to {end} · {count} reviews · {amount}",
+      "status_to_pay": "To pay",
+      "status_below_minimum": "Carried",
+      "status_frozen": "Frozen",
+      "status_empty": "No reviews"
     }
   }
 }

@@ -3271,6 +3271,47 @@
       "tier_up": "Bravo, tu es de nouveau fiable !",
       "dismiss": "J’ai compris",
       "see_weak": "Plats à revoir"
+    },
+    "payout": {
+      "title": "Paiement mobile money",
+      "subtitle": "Tes gains sont payés chaque semaine sur ton compte mobile money. Complète ce profil pour commencer à annoter.",
+      "operator": "Opérateur",
+      "phone": "Numéro mobile money",
+      "phone_hint": "Format international, ex. +237 6XX XX XX XX",
+      "holder": "Titulaire du compte",
+      "legal": "Ton nom légal",
+      "owner": "Ce compte mobile money m’appartient",
+      "save": "Recevoir le code",
+      "saved": "Profil enregistré",
+      "code_title": "Code reçu par SMS",
+      "code_subtitle": "Saisis le code à 6 chiffres envoyé au {phone}.",
+      "code_field": "Code",
+      "verify": "Vérifier",
+      "resend": "Renvoyer le code",
+      "resent": "Nouveau code envoyé",
+      "code_invalid": "Code invalide ou expiré",
+      "too_many": "Trop de codes envoyés aujourd’hui. Réessaie demain.",
+      "sms_unavailable": "L’envoi de SMS est indisponible pour le moment. Réessaie plus tard.",
+      "verified": "Numéro vérifié",
+      "edit": "Modifier",
+      "row": "{operator} · {phone}",
+      "privacy": "Chiffré sur nos serveurs, visible seulement par l’équipe qui paie.",
+      "field_invalid": "Vérifie ce champ"
+    },
+    "payroll": {
+      "title": "Mes gains",
+      "week": "Cette semaine : {correct} retours corrects = {amount}",
+      "pending": "{count, plural, =0 {Aucun avis en attente de verdict} one {# avis en attente de verdict} other {# avis en attente de verdict}}",
+      "not_counted": "{count, plural, =0 {Aucun avis non compté} one {# avis non compté (faux, trop rapide ou hors palier)} other {# avis non comptés (faux, trop rapides ou hors palier)}}",
+      "carried": "Cumul sous le minimum : {amount} (payé dès {minimum})",
+      "rule": "{rate} par retour correct, payé chaque lundi.",
+      "history": "Relevés",
+      "empty": "Aucun relevé pour l’instant.",
+      "statement": "Du {start} au {end} · {count} retours · {amount}",
+      "status_to_pay": "À payer",
+      "status_below_minimum": "Cumulé",
+      "status_frozen": "Gelé",
+      "status_empty": "Sans retour"
     }
   }
 }

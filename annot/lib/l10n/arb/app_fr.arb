@@ -747,5 +747,145 @@
   "annotWarningDismiss": "J’ai compris",
   "@annotWarningDismiss": {},
   "annotWarningSeeWeak": "Plats à revoir",
-  "@annotWarningSeeWeak": {}
+  "@annotWarningSeeWeak": {},
+  "annotPayoutTitle": "Paiement mobile money",
+  "@annotPayoutTitle": {},
+  "annotPayoutSubtitle": "Tes gains sont payés chaque semaine sur ton compte mobile money. Complète ce profil pour commencer à annoter.",
+  "@annotPayoutSubtitle": {},
+  "annotPayoutOperator": "Opérateur",
+  "@annotPayoutOperator": {},
+  "annotPayoutPhone": "Numéro mobile money",
+  "@annotPayoutPhone": {},
+  "annotPayoutPhoneHint": "Format international, ex. +237 6XX XX XX XX",
+  "@annotPayoutPhoneHint": {},
+  "annotPayoutHolder": "Titulaire du compte",
+  "@annotPayoutHolder": {},
+  "annotPayoutLegal": "Ton nom légal",
+  "@annotPayoutLegal": {},
+  "annotPayoutOwner": "Ce compte mobile money m’appartient",
+  "@annotPayoutOwner": {},
+  "annotPayoutSave": "Recevoir le code",
+  "@annotPayoutSave": {},
+  "annotPayoutSaved": "Profil enregistré",
+  "@annotPayoutSaved": {},
+  "annotPayoutCodeTitle": "Code reçu par SMS",
+  "@annotPayoutCodeTitle": {},
+  "annotPayoutCodeSubtitle": "Saisis le code à 6 chiffres envoyé au {phone}.",
+  "@annotPayoutCodeSubtitle": {
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "annotPayoutCodeField": "Code",
+  "@annotPayoutCodeField": {},
+  "annotPayoutVerify": "Vérifier",
+  "@annotPayoutVerify": {},
+  "annotPayoutResend": "Renvoyer le code",
+  "@annotPayoutResend": {},
+  "annotPayoutResent": "Nouveau code envoyé",
+  "@annotPayoutResent": {},
+  "annotPayoutCodeInvalid": "Code invalide ou expiré",
+  "@annotPayoutCodeInvalid": {},
+  "annotPayoutTooMany": "Trop de codes envoyés aujourd’hui. Réessaie demain.",
+  "@annotPayoutTooMany": {},
+  "annotPayoutSmsUnavailable": "L’envoi de SMS est indisponible pour le moment. Réessaie plus tard.",
+  "@annotPayoutSmsUnavailable": {},
+  "annotPayoutVerified": "Numéro vérifié",
+  "@annotPayoutVerified": {},
+  "annotPayoutEdit": "Modifier",
+  "@annotPayoutEdit": {},
+  "annotPayoutRow": "{operator} · {phone}",
+  "@annotPayoutRow": {
+    "placeholders": {
+      "operator": {
+        "type": "String"
+      },
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "annotPayoutPrivacy": "Chiffré sur nos serveurs, visible seulement par l’équipe qui paie.",
+  "@annotPayoutPrivacy": {},
+  "annotPayoutFieldInvalid": "Vérifie ce champ",
+  "@annotPayoutFieldInvalid": {},
+  "annotPayrollTitle": "Mes gains",
+  "@annotPayrollTitle": {},
+  "annotPayrollWeek": "Cette semaine : {correct} retours corrects = {amount}",
+  "@annotPayrollWeek": {
+    "placeholders": {
+      "correct": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "annotPayrollPending": "{count, plural, =0 {Aucun avis en attente de verdict} one {{count} avis en attente de verdict} other {{count} avis en attente de verdict}}",
+  "@annotPayrollPending": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "annotPayrollNotCounted": "{count, plural, =0 {Aucun avis non compté} one {{count} avis non compté (faux, trop rapide ou hors palier)} other {{count} avis non comptés (faux, trop rapides ou hors palier)}}",
+  "@annotPayrollNotCounted": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "annotPayrollCarried": "Cumul sous le minimum : {amount} (payé dès {minimum})",
+  "@annotPayrollCarried": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "minimum": {
+        "type": "String"
+      }
+    }
+  },
+  "annotPayrollRule": "{rate} par retour correct, payé chaque lundi.",
+  "@annotPayrollRule": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "annotPayrollHistory": "Relevés",
+  "@annotPayrollHistory": {},
+  "annotPayrollEmpty": "Aucun relevé pour l’instant.",
+  "@annotPayrollEmpty": {},
+  "annotPayrollStatement": "Du {start} au {end} · {count} retours · {amount}",
+  "@annotPayrollStatement": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "annotPayrollStatusToPay": "À payer",
+  "@annotPayrollStatusToPay": {},
+  "annotPayrollStatusBelowMinimum": "Cumulé",
+  "@annotPayrollStatusBelowMinimum": {},
+  "annotPayrollStatusFrozen": "Gelé",
+  "@annotPayrollStatusFrozen": {},
+  "annotPayrollStatusEmpty": "Sans retour",
+  "@annotPayrollStatusEmpty": {}
 }

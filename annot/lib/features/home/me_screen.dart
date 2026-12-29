@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:omeo_annot/app/router.dart';
 import 'package:omeo_annot/features/home/stats_card.dart';
+import 'package:omeo_annot/features/payroll/payout_screen.dart';
+import 'package:omeo_annot/features/payroll/payroll_card.dart';
 import 'package:omeo_annot/features/reliability/reliability_widgets.dart';
 import 'package:omeo_annot/features/reliability/warning_banner.dart';
 import 'package:omeo_annot/features/session/session.dart';
@@ -35,6 +37,8 @@ class MeScreen extends ConsumerWidget {
         onRefresh: () async {
           ref
             ..invalidate(statsProvider)
+            ..invalidate(payrollProvider)
+            ..invalidate(payoutMethodProvider)
             ..invalidate(warningsProvider);
           await ref.read(sessionProvider.notifier).refresh();
         },
@@ -76,6 +80,8 @@ class MeScreen extends ConsumerWidget {
             ReliabilityCard(annotator.reliability),
             const SizedBox(height: 16),
             const StatsCard(),
+            const SizedBox(height: 16),
+            const PayrollCard(),
             const SizedBox(height: 16),
             OmeoCard(
               onTap: () => context.push(Paths.fieldPhoto),

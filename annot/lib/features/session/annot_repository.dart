@@ -38,6 +38,18 @@ abstract interface class AnnotRepository {
   /// Objectif du jour, série, badges, classement (F11).
   Future<AnnotatorStats> stats({required String tz});
 
+  /// Profil de paiement mobile money (F15) : un nouveau numéro reçoit un
+  /// code SMS, à valider par [verifyPayout].
+  Future<AnnotatorPayoutMethod> payoutMethod();
+  Future<AnnotatorPayoutMethod> setPayoutMethod(
+    AnnotatorPayoutMethodInput input,
+  );
+  Future<AnnotatorPayoutMethod> verifyPayout(String code);
+  Future<AnnotatorPayoutMethod> resendPayoutCode();
+
+  /// Gain de la semaine, cumul et relevés (F15).
+  Future<AnnotatorPayroll> payroll();
+
   /// Avertissements reçus, du plus récent au plus ancien (F14).
   Future<AnnotatorWarnings> warnings();
   Future<void> markWarningsRead();
@@ -154,6 +166,34 @@ final class AnnotApiRepository implements AnnotRepository {
   @override
   Future<AnnotatorStats> stats({required String tz}) =>
       guardApi(() => _annotation.getAnnotatorStats(tz: tz));
+
+  @override
+  Future<AnnotatorPayoutMethod> payoutMethod() =>
+      guardApi(_annotation.getAnnotatorPayoutMethod);
+
+  @override
+  Future<AnnotatorPayoutMethod> setPayoutMethod(
+    AnnotatorPayoutMethodInput input,
+  ) => guardApi(
+    () => _annotation.setAnnotatorPayoutMethod(
+      annotatorPayoutMethodInput: input,
+    ),
+  );
+
+  @override
+  Future<AnnotatorPayoutMethod> verifyPayout(String code) => guardApi(
+    () => _annotation.verifyAnnotatorPayoutMethod(
+      annotatorPayoutCode: AnnotatorPayoutCode(code: code),
+    ),
+  );
+
+  @override
+  Future<AnnotatorPayoutMethod> resendPayoutCode() =>
+      guardApi(_annotation.resendAnnotatorPayoutCode);
+
+  @override
+  Future<AnnotatorPayroll> payroll() =>
+      guardApi(_annotation.getAnnotatorPayroll);
 
   @override
   Future<AnnotatorWarnings> warnings() =>

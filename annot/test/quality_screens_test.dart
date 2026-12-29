@@ -123,6 +123,7 @@ extension on Annotator {
     status: status,
     since: since,
     isValidator: isValidator,
+    payoutReady: payoutReady,
     reliability: AnnotatorReliability(
       tier: reliability.tier,
       scorePercent: reliability.scorePercent,

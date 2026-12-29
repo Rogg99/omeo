@@ -8,6 +8,7 @@ import 'package:omeo_annot/features/dishes/dishes_screen.dart';
 import 'package:omeo_annot/features/field/field_photo_screen.dart';
 import 'package:omeo_annot/features/home/home_shell.dart';
 import 'package:omeo_annot/features/home/me_screen.dart';
+import 'package:omeo_annot/features/payroll/payout_screen.dart';
 import 'package:omeo_annot/features/review/review_screen.dart';
 import 'package:omeo_annot/features/session/session.dart';
 import 'package:omeo_annot/features/session/session_screens.dart';
@@ -23,6 +24,9 @@ abstract final class Paths {
   static const me = '/me';
   static const review = '/review';
   static const suspended = '/suspended';
+
+  /// Profil de paiement (F15) : obligatoire avant la première série.
+  static const payout = '/payout';
 
   /// Photo de terrain de l'annotateur (F7).
   static const fieldPhoto = '/field-photo';
@@ -62,6 +66,9 @@ final routerProvider = Provider<GoRouter>((ref) {
         AsyncData(value: ReadyState(:final annotator))
             when annotator.status == AnnotatorStatusEnum.suspended =>
           Paths.suspended,
+        AsyncData(value: ReadyState(:final annotator))
+            when !annotator.payoutReady =>
+          Paths.payout,
         AsyncData(value: ReadyState()) => null,
         _ => Paths.splash,
       };
@@ -83,6 +90,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: Paths.fieldPhoto,
         builder: (_, _) => const FieldPhotoScreen(),
       ),
+      GoRoute(path: Paths.payout, builder: (_, _) => const PayoutScreen()),
       GoRoute(
         path: Paths.suspended,
         builder: (_, _) => const SuspendedScreen(),

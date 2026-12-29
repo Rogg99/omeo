@@ -2777,7 +2777,7 @@ paths:
               schema: { $ref: "#/components/schemas/AnnotatorPayoutMethod" }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
-        "422": { $ref: "#/components/responses/ValidationError" }
+        "400": { $ref: "#/components/responses/ValidationError" }
         "429": { $ref: "#/components/responses/RateLimited" }
         "503": { $ref: "#/components/responses/ServiceUnavailable" }
   /annotation/me/payout-method/verify:
@@ -2799,7 +2799,6 @@ paths:
         "400": { $ref: "#/components/responses/BadRequest" }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
-        "422": { $ref: "#/components/responses/ValidationError" }
         "429": { $ref: "#/components/responses/RateLimited" }
   /annotation/me/payout-method/resend:
     post:
@@ -4659,7 +4658,7 @@ components:
 
   responses:
     BadRequest:
-      description: Requête refusée (code dans `code`, ex. invalid_code)
+      description: Requête refusée (code dans `code`, ex. invalid_code ou validation_error)
       content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
     ServiceUnavailable:
       description: Service tiers indisponible (ex. sms_unavailable)

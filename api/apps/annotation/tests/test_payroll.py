@@ -120,7 +120,7 @@ class TestPayoutMethod:
         _, client = make_annotator()
         body = {**BODY, "operator": "wave", "phone": "699456821", "owner_confirmed": False}
         response = client.put(PAYOUT, body, format="json")
-        assert response.status_code == 422
+        assert response.status_code == 400
         assert set(response.json()["errors"]) >= {"operator", "phone", "owner_confirmed"}
         assert sent == []
 
@@ -188,12 +188,14 @@ class TestReport:
     ) -> None:
         settings.TELEGRAM_BOT_TOKEN, settings.TELEGRAM_CHAT_IDS = "token", ["finance"]
         messages: list[tuple[str, list[str] | None]] = []
-        monkeypatch.setattr("apps.alerts.telegram.send", lambda text, *, chat_ids=None: messages.append((text, chat_ids)))
+        monkeypatch.setattr(
+            "apps.alerts.telegram.send", lambda text, *, chat_ids=None: messages.append((text, chat_ids))
+        )
         payer, client = make_annotator()
         PayoutMethod.objects.filter(annotator__user=payer).delete()
         client.put(PAYOUT, BODY, format="json")
         client.post(f"{PAYOUT}/verify", {"code": code_of(sent)}, format="json")
-        idle, _ = make_annotator()
+        make_annotator()  # sans retour cette semaine
         Annotator.objects.update(created_at=datetime(2026, 12, 1, tzinfo=ZoneInfo("UTC")))
         correct(payer, 412, when=in_week())
         monday = datetime(2026, 12, 28, 7, tzinfo=ZoneInfo("UTC"))  # 08:00 à Douala
@@ -202,7 +204,8 @@ class TestReport:
         text, chats = messages[0]
         assert chats == ["finance"]
         assert "Total à payer : 8,24 USD" in text
-        assert "+237699456821" in text and "Awa Ngono" in text
+        assert "+237699456821" in text
+        assert "Awa Ngono" in text
         assert "SANS RETOUR" in text
         assert PayrollReport.objects.get().messages == 1
 

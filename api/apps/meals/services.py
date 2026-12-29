@@ -222,16 +222,20 @@ def _scan(analysis: Analysis) -> foodscan.ScanResult:
     return foodscan.scan_text(text=analysis.input_text, country=profile.country, locale=locale)
 
 
-def _match_items(result: foodscan.ScanResult) -> list[dict[str, Any]]:
+def _match_items(result: foodscan.ScanResult) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """Ingrédients de l'IA retrouvés dans le catalogue, puis ceux qui n'y sont pas (libellé et grammes)."""
     threshold = float(settings_store.get("meals.food_match_threshold", nutrition.MATCH_THRESHOLD))
-    items: list[dict[str, Any]] = []
+    matched: list[dict[str, Any]] = []
+    unmatched: list[dict[str, Any]] = []
     if result.output is None:
-        return items
+        return matched, unmatched
     for scanned in result.output.items:
         food = nutrition.match_food(label=scanned.label, threshold=threshold)
-        if food is not None:
-            items.append(item_payload(food, Decimal(str(scanned.grams)), confidence=scanned.confidence))
-    return items
+        if food is None:
+            unmatched.append({"label": scanned.label, "grams": scanned.grams})
+        else:
+            matched.append(item_payload(food, Decimal(str(scanned.grams)), confidence=scanned.confidence))
+    return matched, unmatched
 
 
 def _match_alternatives(result: foodscan.ScanResult, country: str | None) -> list[dict[str, Any]]:
@@ -289,8 +293,19 @@ def store_result(*, analysis_id: Any, result: foodscan.ScanResult) -> Analysis:
         analysis.dish_label = output.dish_label or ""
         analysis.dish_guess = dish
         analysis.confidence = output.confidence
-        analysis.low_confidence = result.low_confidence
-        analysis.items = _match_items(result)
+        items, unmatched = _match_items(result)
+        if not items and dish is not None:
+            # Aucun ingrédient retrouvé : la composition type du plat reconnu tient lieu d'estimation.
+            items = [item_payload(c.food, c.grams) for c in dish.components.select_related("food")]
+        if unmatched:
+            analysis.context = {**(analysis.context or {}), "unmatched_items": unmatched}
+            logger.warning(
+                "foodscan items not in catalogue",
+                extra={"analysis_id": str(analysis.pk), "labels": [u["label"] for u in unmatched]},
+            )
+        # Sans aucun ingrédient, les totaux valent 0 : l'utilisateur doit être invité à corriger.
+        analysis.low_confidence = result.low_confidence or not items
+        analysis.items = items
         analysis.alternatives = _match_alternatives(result, country)
     else:
         analysis.status = AnalysisStatus.FAILED

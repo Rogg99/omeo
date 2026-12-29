@@ -125,6 +125,29 @@ class TestAnalyses:
         analysis = Analysis.objects.get()
         assert (analysis.model, analysis.tokens_in, analysis.cost_usd_micros) == ("test-model", 900, 1500)
 
+    def test_dish_composition_when_no_item_matches(
+        self, api: APIClient, catalog: dict[str, Any], scan: dict[str, Any]
+    ) -> None:
+        output = scan["result"].output
+        scan["result"].output = output.model_copy(update={"items": [output.items[2]]})  # seul l'inconnu
+        analysis_id = text_analysis(api).json()["id"]
+        services.run_analysis(analysis_id=analysis_id)
+        body = api.get(f"/api/v1/me/analyses/{analysis_id}").json()
+        assert [i["label"] for i in body["items"]] == ["Attiéké", "Poisson braisé"]  # composition du plat
+        assert body["totals"]["kcal"] > 0
+        assert body["low_confidence"] is False
+        unmatched = Analysis.objects.get().context["unmatched_items"]
+        assert unmatched == [{"label": "ingrédient inconnu xyz", "grams": 10.0}]
+
+    def test_empty_catalogue_flags_low_confidence(self, api: APIClient, scan: dict[str, Any]) -> None:
+        analysis_id = text_analysis(api).json()["id"]
+        services.run_analysis(analysis_id=analysis_id)
+        body = api.get(f"/api/v1/me/analyses/{analysis_id}").json()
+        assert body["status"] == "succeeded"
+        assert body["items"] == []
+        assert body["low_confidence"] is True
+        assert len(Analysis.objects.get().context["unmatched_items"]) == 3
+
     def test_run_is_idempotent(self, api: APIClient, scan: dict[str, Any], catalog: dict[str, Any]) -> None:
         analysis_id = text_analysis(api).json()["id"]
         assert services.run_analysis(analysis_id=analysis_id) is not None

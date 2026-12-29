@@ -5,6 +5,7 @@ from __future__ import annotations
 import uuid
 from collections.abc import Callable, Iterator
 from decimal import Decimal
+from io import StringIO
 from typing import Any
 
 import pytest
@@ -203,10 +204,12 @@ class TestSeedReference:
         call_command("seed_reference", "--dry-run", verbosity=0)
         assert not Setting.objects.exists()
 
-    def test_production_refuses_placeholders(self, settings: Any) -> None:
+    def test_production_publishes_placeholders_with_warning(self, settings: Any) -> None:
         settings.IS_PRODUCTION = True
-        with pytest.raises(CommandError, match="placeholders"):
-            call_command("seed_reference", verbosity=0)
+        err = StringIO()
+        call_command("seed_reference", verbosity=0, stderr=err)
+        assert LegalDocument.objects.filter(kind="terms", version=1).exists()
+        assert "mentions à compléter" in err.getvalue()
 
     def test_placeholder_detection(self) -> None:
         text = clean_legal_markdown(

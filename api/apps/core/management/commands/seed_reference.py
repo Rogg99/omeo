@@ -9,6 +9,7 @@ Chaque module ajoute sa section dans `SECTIONS` (offres, quotas, points, niveaux
 
 from __future__ import annotations
 
+import logging
 import re
 from collections.abc import Callable
 from pathlib import Path
@@ -30,6 +31,7 @@ from apps.core.models import Setting
 from apps.gamification.models import Badge, Level, PointRule
 from apps.gamification.services import invalidate_levels
 
+logger = logging.getLogger(__name__)
 SEED_DIR: Final = Path(settings.BASE_DIR) / "seeds" / "reference"
 _HTML_COMMENT: Final = re.compile(r"<!--.*?-->", re.DOTALL)
 # Mention à compléter : [texte] qui n'est pas un lien Markdown [texte](url).
@@ -197,8 +199,11 @@ class Command(BaseCommand):
             if not bodies:
                 raise CommandError(f"Missing legal text for {kind}")
             remaining = sorted({p for text in bodies.values() for p in placeholders_in(text)})
-            if remaining and settings.IS_PRODUCTION:
-                raise CommandError(f"{kind}: placeholders left, refusing to publish in production: {remaining}")
+            if remaining:
+                # Mentions à compléter (forme juridique, capital, RCCM…) : publiées telles quelles, jamais
+                # bloquantes ; une version suivante du document les remplira.
+                logger.warning("legal %s : mentions à compléter %s", kind, remaining)
+                self.stderr.write(self.style.WARNING(f"legal {kind} : mentions à compléter {remaining}"))
             LegalDocument.objects.create(
                 kind=kind,
                 version=1,

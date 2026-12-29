@@ -1,0 +1,2 @@
+# Vidéos MP4 : trop lourdes pour git, régénérées par source/make.py
+*.mp4

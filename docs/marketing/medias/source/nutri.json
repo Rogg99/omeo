@@ -1,0 +1,24 @@
+{
+ "ndole": {
+  "kcal": 788,
+  "protein": 43,
+  "carbs": 66,
+  "fat": 44,
+  "grams": 455,
+  "name_fr": "ndolé",
+  "name_en": "ndolé",
+  "tip_fr": "Les feuilles de ndolé apportent des légumes verts. Le plantain, c'est l'énergie : ajuste la portion à ta journée.",
+  "tip_en": "Ndolé leaves bring greens. Plantain is energy: adjust the portion to your day."
+ },
+ "eru": {
+  "kcal": 691,
+  "protein": 32,
+  "carbs": 67,
+  "fat": 34,
+  "grams": 465,
+  "name_fr": "eru",
+  "name_en": "eru",
+  "tip_fr": "Plein de légumes. Pour un repas plus léger, un peu moins d'huile dans la sauce.",
+  "tip_en": "Packed with greens. For a lighter meal, a little less oil in the sauce."
+ }
+}

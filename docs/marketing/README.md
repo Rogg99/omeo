@@ -13,6 +13,7 @@
 | [05-temps-forts-2027.md](05-temps-forts-2027.md) | Calendrier 2027 du Cameroun et kits de J-30 à J+7 |
 | [06-partenaires.md](06-partenaires.md) | Messages d'approche, relances, fiches par type de partenaire |
 | [07-presse-createurs.md](07-presse-createurs.md) | Dossier de presse, communiqué, brief des micro-créateurs |
+| [medias/](medias/README.md) | **Pièces finies** : posts, stories, bannières, affiches PDF avec QR, vidéos MP4, crédits des photos |
 
 ## Règles de production
 

@@ -15,11 +15,14 @@ from rest_framework.test import APIClient
 from apps.accounts.models import Consent, ConsentKind, User
 from apps.annotation.models import Annotator, PayoutMethod, Tier
 from apps.core import storage
+from apps.core.models import ContentStatus
 from apps.foodscan import services as foodscan
 from apps.foodscan.models import DishKnowledge
 from apps.foodscan.schemas import ScanOutput
 from apps.meals import services as meals
 from apps.meals.models import Analysis, AnalysisKind, AnalysisStatus, Upload, UploadKind, UploadStatus
+from apps.nutrition import services as nutrition
+from apps.nutrition.models import Food
 from conftest import login_client
 
 
@@ -82,13 +85,18 @@ def make_analysis(bucket: dict[str, bytes]) -> Callable[..., Analysis]:
         analysis = Analysis.objects.create(
             user=owner, kind=AnalysisKind.PHOTO, upload=upload, status=AnalysisStatus.PROCESSING
         )
+        # Un ingrédient au catalogue : sans aucun, l'analyse serait low_confidence quelle que soit la confiance.
+        if not Food.objects.exists():
+            nutrition.save_food(
+                food=Food(name={"fr": "Feuilles de ndolé"}, kcal=50, protein_g=4, status=ContentStatus.PUBLISHED)
+            )
         output = ScanOutput.model_validate(
             {
                 "contains_food": True,
                 "dish_label": label,
                 "confidence": confidence,
                 "alternatives": [{"dish_label": "Eru", "confidence": 0.3}, {"dish_label": label, "confidence": 0.1}],
-                "items": [],
+                "items": [{"label": "Feuilles de ndolé", "grams": 150, "confidence": 0.8}],
             }
         )
         result = foodscan.ScanResult(

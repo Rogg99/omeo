@@ -1,6 +1,7 @@
 import "server-only";
 
 import { annotationApi } from "./annotation/api";
+import { marketingApi } from "./marketing/api";
 import { approvalsApi } from "./approvals/api";
 import { auditApi } from "./audit/api";
 import { authApi } from "./auth/api";
@@ -40,6 +41,7 @@ const source: DataSource = {
   approvals: approvalsApi,
   audit: auditApi,
   annotation: annotationApi,
+  marketing: marketingApi,
 };
 
 export default source;

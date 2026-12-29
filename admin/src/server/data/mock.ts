@@ -4,6 +4,7 @@ import { STAFF } from "@/server/mock/fixtures/staff";
 import { MOCK_MARKER } from "@/server/mock/runtime";
 
 import { annotationMock } from "./annotation/mock";
+import { marketingMock } from "./marketing/mock";
 import { approvalsMock } from "./approvals/mock";
 import { auditMock } from "./audit/mock";
 import { authMock } from "./auth/mock";
@@ -48,6 +49,7 @@ const source: DataSource & { readonly marker: string } = {
   approvals: approvalsMock,
   audit: auditMock,
   annotation: annotationMock,
+  marketing: marketingMock,
 };
 
 export default source;

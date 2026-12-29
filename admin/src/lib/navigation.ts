@@ -72,7 +72,10 @@ export const NAVIGATION: readonly NavGroup[] = [
   },
   {
     label: "group_engagement",
-    items: [{ href: "/campaigns", icon: "megaphone", label: "campaigns", permissions: ["campaigns.view"] }],
+    items: [
+      { href: "/campaigns", icon: "megaphone", label: "campaigns", permissions: ["campaigns.view"] },
+      { href: "/marketing", icon: "chart", label: "marketing", permissions: ["marketing.view"] },
+    ],
   },
   {
     label: "group_system",

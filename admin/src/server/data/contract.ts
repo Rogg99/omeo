@@ -4,6 +4,7 @@
  * (données simulées). Server Components et Server Actions n'appellent que cette interface.
  */
 import type { AnnotationRepository } from "./annotation";
+import type { MarketingRepository } from "./marketing";
 import type { ApprovalsRepository } from "./approvals";
 import type { AuditRepository } from "./audit";
 import type { AuthRepository } from "./auth";
@@ -43,4 +44,5 @@ export interface DataSource {
   readonly approvals: ApprovalsRepository;
   readonly audit: AuditRepository;
   readonly annotation: AnnotationRepository;
+  readonly marketing: MarketingRepository;
 }

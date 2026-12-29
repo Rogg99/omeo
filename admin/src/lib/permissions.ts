@@ -42,6 +42,8 @@ export const PERMISSIONS = [
   "annotation.manage",
   "annotation.payroll_view",
   "annotation.payroll_manage",
+  "marketing.view",
+  "marketing.manage",
   "campaigns.view",
   "campaigns.edit",
   "campaigns.schedule",

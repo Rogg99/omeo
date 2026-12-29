@@ -38,6 +38,12 @@ sed -i \
 # Les tests émis sont des squelettes vides : on ne les garde pas.
 rm -rf "$OUT/test"
 
+# dart-dio met une DateTime de chemin en `date.toString()` (« 2026-12-29 00:00:00.000 ») : les dates de
+# chemin du contrat sont toutes au format date, on envoie donc AAAA-MM-JJ.
+perl -0pi -e '
+  1 while s/(required DateTime (\w+),.*?_path = r\x27[^\x27]*\x27.*?)\b\2\.toString\(\)/$1$2.toIso8601String().substring(0, 10)/s
+' "$OUT"/lib/src/api/*.dart
+
 # Fichiers de modèles et de sérialisation (json_serializable)
 (cd "$OUT" && fvm dart pub get && fvm dart run build_runner build --delete-conflicting-outputs && fvm dart fix --apply && fvm dart format lib)
 

@@ -14,6 +14,7 @@ from rest_framework.test import APIClient
 from apps.accounts.models import Consent, User
 from apps.billing.models import GrantedDays, Plan, Subscription
 from apps.core import settings_store
+from apps.core.errors import ValidationFailed
 from apps.marketing import ads, calendar, decisions, diffusion, listening, partners, rules, services, studio
 from apps.marketing.models import (
     AdCampaignStatus,
@@ -31,6 +32,7 @@ from apps.marketing.models import (
     Touch,
 )
 from apps.notifications.models import Notification
+from apps.notifications.services import preferences_for
 from apps.support.models import Ticket
 from conftest import login_client
 
@@ -45,10 +47,9 @@ def _daytime(monkeypatch: pytest.MonkeyPatch) -> None:
 
 def _consent(user: User) -> None:
     Consent.objects.create(user=user, kind="marketing", granted=True)
-    preference = user.notification_preference if hasattr(user, "notification_preference") else None
-    if preference is not None:
-        preference.categories = {**preference.categories, "campaigns": True}
-        preference.save()
+    preference = preferences_for(user)
+    preference.categories = {**preference.categories, "campaigns": True}
+    preference.save()
 
 
 def _subscribe(user: User, *, days: int = 20, channel: str = "web", interval: str = "month") -> Subscription:
@@ -397,7 +398,7 @@ class TestAds:
         assert campaign.paused_reason == "no_installs"
 
     def test_segment_never_a_person(self) -> None:
-        with pytest.raises(Exception, match="unknown keys"):
+        with pytest.raises(ValidationFailed):
             ads.create(data=self._data(segment={"emails": ["a@b.c"]}))
 
 
@@ -432,7 +433,7 @@ class TestAdmin:
         admin = login_client(superadmin[0], mfa_verified=True)
         studio.ensure_templates()
         pending = admin.get("/api/v1/admin/marketing/decisions?outcome=pending").json()
-        decision_id = pending["items"][0]["id"]
+        decision_id = pending["results"][0]["id"]
         response = admin.post(
             f"/api/v1/admin/marketing/decisions/{decision_id}", {"decision": "approve"}, format="json"
         )

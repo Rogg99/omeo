@@ -299,9 +299,7 @@ class TestStudio:
 def fake_storage(monkeypatch: pytest.MonkeyPatch) -> list[str]:
     """Stockage simulé : clés écrites, URL signée factice."""
     keys: list[str] = []
-    monkeypatch.setattr(
-        storage, "put_bytes", lambda *, key, data, content_type, bucket="private": keys.append(key)
-    )
+    monkeypatch.setattr(storage, "put_bytes", lambda *, key, data, content_type, bucket="private": keys.append(key))
     monkeypatch.setattr(storage, "presign_download", lambda *, key, filename=None, ttl=None: f"https://s3/{key}")
     return keys
 

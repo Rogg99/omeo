@@ -163,6 +163,9 @@ def set_payout_method(
 ) -> dict[str, Any]:
     """Noms appliqués tout de suite ; un nouveau numéro ou opérateur attend le code SMS."""
     errors: dict[str, list[dict[str, str]]] = {}
+    current = PayoutMethod.objects.filter(annotator=annotator, verified_at__isnull=False).first()
+    if not phone.strip() and current is not None:
+        phone = _clear(current.phone)  # modification des noms ou de l'opérateur : numéro vérifié gardé
     if operator not in operators_for(annotator.country):
         errors["operator"] = [{"code": "invalid_choice", "message": "operator not available in this country"}]
     phone = re.sub(r"[\s.\-()]", "", phone)

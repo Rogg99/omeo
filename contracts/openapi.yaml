@@ -6322,7 +6322,7 @@ components:
       required: [operator, phone, holder_name, legal_name, owner_confirmed]
       properties:
         operator: { type: string, maxLength: 20 }
-        phone: { type: string, maxLength: 24, description: Format international, +237… }
+        phone: { type: string, maxLength: 24, description: "Format international (+237…). Vide pour garder le numéro déjà vérifié" }
         holder_name: { type: string, minLength: 2, maxLength: 120, description: Titulaire du compte mobile money }
         legal_name: { type: string, minLength: 2, maxLength: 120 }
         owner_confirmed: { type: boolean, description: Le compte appartient à l annotateur ; doit valoir true }

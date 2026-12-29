@@ -99,8 +99,9 @@ class TestPayoutMethod:
         PayoutMethod.objects.filter(annotator__user=user).delete()
         client.put(PAYOUT, BODY, format="json")
         client.post(f"{PAYOUT}/verify", {"code": code_of(sent)}, format="json")
-        client.put(PAYOUT, {**BODY, "holder_name": "Awa N. Ngono"}, format="json")
-        assert len(sent) == 1  # même numéro : pas de code
+        client.put(PAYOUT, {**BODY, "phone": "", "holder_name": "Awa N. Ngono"}, format="json")
+        assert len(sent) == 1  # numéro vérifié gardé : pas de code
+        assert client.get(PAYOUT).json()["holder_name"] == "Awa N. Ngono"
         client.put(PAYOUT, {**BODY, "phone": "+237677123412"}, format="json")
         assert len(sent) == 2
         assert client.get(PAYOUT).json()["phone_masked"] == "+237 ••• ••• 821"  # ancien numéro jusqu'au code

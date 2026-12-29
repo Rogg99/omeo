@@ -69,14 +69,16 @@ function problem(status: number, code: string): NextResponse {
 }
 
 function clearSessionCookies(response: NextResponse): NextResponse {
-  for (const name of SESSION_COOKIE_NAMES) response.cookies.delete({ name, path: "/" });
+  // Mêmes attributs qu'à la pose : un cookie __Host- n'est remplacé que par un Set-Cookie Secure ;
+  // cookies.delete() ne l'envoie pas, le cookie restait et /login se redirigeait vers lui-même.
+  for (const name of SESSION_COOKIE_NAMES) response.cookies.set(name, "", cookieOptions(0));
   return response;
 }
 
 function toLogin(request: NextRequest, reason?: "idle" | "expired"): NextResponse {
   const target = new URL("/login", adminOrigin);
   const next = `${request.nextUrl.pathname}${request.nextUrl.search}`;
-  if (next !== "/") target.searchParams.set("next", next);
+  if (next !== "/" && !PUBLIC.test(request.nextUrl.pathname)) target.searchParams.set("next", next);
   if (reason) target.searchParams.set("reason", reason);
   return NextResponse.redirect(target, 303);
 }
@@ -96,10 +98,13 @@ export default async function proxy(request: NextRequest) {
   const { cookies } = request;
   const hasSession = cookies.has(COOKIES.access) || cookies.has(COOKIES.refresh);
   const meta = hasSession ? await decodeMeta(cookies.get(COOKIES.meta)?.value) : undefined;
+  let stale = false;
 
   if (hasSession) {
     const age = meta ? sessionAge(meta) : "expired";
-    if (age !== "active") {
+    // Déjà sur /login (ou /session/*) : la session est effacée dans la réponse, sans redirection.
+    stale = age !== "active" && PUBLIC.test(pathname) && !isApi;
+    if (age !== "active" && !stale) {
       return clearSessionCookies(
         isApi ? problem(401, "not_authenticated") : toLogin(request, age === "idle" ? "idle" : "expired"),
       );
@@ -133,6 +138,7 @@ export default async function proxy(request: NextRequest) {
   const response = NextResponse.next({ request: { headers: requestHeaders } });
   response.headers.set("Content-Security-Policy", csp);
   if (!cookies.has(COOKIES.csrf)) response.cookies.set(COOKIES.csrf, csrf, cookieOptions());
+  if (stale) return clearSessionCookies(response);
   if (meta && isActivity(request)) {
     response.cookies.set(
       COOKIES.meta,

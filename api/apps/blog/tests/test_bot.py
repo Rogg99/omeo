@@ -4,10 +4,13 @@ from __future__ import annotations
 
 import json
 from datetime import UTC, datetime, timedelta
+from io import StringIO
 from typing import Any
 
 import httpx
 import pytest
+from django.core.management import call_command
+from django.core.management.base import CommandError
 from django.utils import timezone
 
 from apps.blog import indexnow, tasks
@@ -366,3 +369,23 @@ def test_search_sync_without_credentials_is_a_no_op(settings: Any) -> None:
 
     settings.SEARCH_CONSOLE_SERVICE_ACCOUNT_JSON = ""
     assert search.sync() == {"stats": 0, "refreshes": 0, "ideas": 0}
+
+
+def test_blog_covers_command_fills_missing_covers(topic: Topic, monkeypatch: pytest.MonkeyPatch) -> None:
+    sid = str(topic.sources.get().pk)
+    article = _write(topic, _draft(sid), _draft(sid, words=300, slug="walk"))
+    queries: list[str] = []
+    monkeypatch.setattr("apps.blog.management.commands.blog_covers.secret_settings.read", lambda key: "k")
+    monkeypatch.setattr(
+        "apps.blog.management.commands.blog_covers.cover.attach",
+        lambda art, query: queries.append(query) or art.pk == article.pk,
+    )
+    out = StringIO()
+    call_command("blog_covers", stdout=out, stderr=StringIO())
+    assert len(queries) == Article.objects.filter(cover_key="").count()
+    assert "1 couverture(s)" in out.getvalue()
+
+
+def test_blog_covers_command_needs_unsplash_key() -> None:
+    with pytest.raises(CommandError, match="Unsplash"):
+        call_command("blog_covers")

@@ -55,7 +55,7 @@ OmeoApi buildApiClient({
   final log = options.log;
   if (log != null) {
     // Ajouté en dernier : il voit la réponse finale (après renouvellement).
-    refreshDio.interceptors.add(RequestLogInterceptor(log));
+    refreshDio.interceptors.add(RequestLogInterceptor(log, bodies: true));
   }
 
   final refreshApi = AuthApi(refreshDio);
@@ -74,7 +74,7 @@ OmeoApi buildApiClient({
       },
     ),
     GlobalErrorInterceptor(errors),
-    if (log != null) RequestLogInterceptor(log),
+    if (log != null) RequestLogInterceptor(log, bodies: true),
   ]);
   return OmeoApi(dio: dio);
 }

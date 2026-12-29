@@ -119,18 +119,41 @@ void main() {
     },
   );
 
-  test('refresh refusé : déconnexion propre', () async {
+  test('refresh refusé : la session reste ouverte', () async {
     final adapter = _FakeAdapter(
       (_) => _json(401, _problem(401, 'token_expired')),
     );
-    final dio = buildDio(adapter, (_) async => throw StateError('révoqué'));
+    final dio = buildDio(adapter, (_) async {
+      final options = RequestOptions(path: '/auth/token/refresh');
+      throw DioException(
+        requestOptions: options,
+        response: Response(requestOptions: options, statusCode: 401),
+      );
+    });
     await expectLater(dio.get<Object?>('/me'), throwsA(isA<DioException>()));
     await pumpEventQueue();
-    expect(await tokens.read(), isNull);
-    expect(events, [isA<SignedOut>()]);
+    expect(await tokens.read(), (access: 'old', refresh: 'r1'));
+    expect(events.whereType<SignedOut>(), isEmpty);
   });
 
-  test('not_authenticated : déconnexion sans refresh', () async {
+  test('refresh sans réseau : session conservée', () async {
+    final adapter = _FakeAdapter(
+      (_) => _json(401, _problem(401, 'token_expired')),
+    );
+    final dio = buildDio(
+      adapter,
+      (_) async => throw DioException.connectionError(
+        requestOptions: RequestOptions(path: '/auth/token/refresh'),
+        reason: 'offline',
+      ),
+    );
+    await expectLater(dio.get<Object?>('/me'), throwsA(isA<DioException>()));
+    await pumpEventQueue();
+    expect(await tokens.read(), (access: 'old', refresh: 'r1'));
+    expect(events.whereType<SignedOut>(), isEmpty);
+  });
+
+  test('not_authenticated : sans refresh, la session reste ouverte', () async {
     var refreshCalls = 0;
     final adapter = _FakeAdapter(
       (_) => _json(401, _problem(401, 'not_authenticated')),
@@ -142,8 +165,8 @@ void main() {
     await expectLater(dio.get<Object?>('/me'), throwsA(isA<DioException>()));
     await pumpEventQueue();
     expect(refreshCalls, 0);
-    expect(await tokens.read(), isNull);
-    expect(events.whereType<SignedOut>(), hasLength(1));
+    expect(await tokens.read(), (access: 'old', refresh: 'r1'));
+    expect(events.whereType<SignedOut>(), isEmpty);
   });
 
   test(

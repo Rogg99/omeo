@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:dio/dio.dart';
 import 'package:omeo_client/api_failure.dart';
@@ -100,18 +101,8 @@ class AuthInterceptor extends QueuedInterceptor {
       return;
     }
 
-    if (err.response?.statusCode == 401 &&
-        code == ProblemCodes.notAuthenticated) {
-      // La session n'est perdue que si la requête portait le jeton courant.
-      // Une requête partie sans jeton (avant la connexion, ou rejouée) ne
-      // doit pas effacer la session ouverte entre-temps.
-      final sent = err.requestOptions.headers['Authorization'];
-      final current = await tokens.read();
-      if (current != null && sent == 'Bearer ${current.access}') {
-        await tokens.clear();
-        errors.emit(const SignedOut());
-      }
-    }
+    // 401 not_authenticated : la requête échoue, la session reste ouverte.
+    // Seule la déconnexion volontaire (Session.signOut) efface les jetons.
     handler.next(err);
   }
 
@@ -127,9 +118,8 @@ class AuthInterceptor extends QueuedInterceptor {
       await tokens.write(renewed);
       return renewed;
     } on Object {
-      // Refresh rejoué ou révoqué : la session est perdue.
-      await tokens.clear();
-      errors.emit(const SignedOut());
+      // Refresh refusé ou réseau absent : la session reste ouverte, la requête
+      // échoue. Seule la déconnexion volontaire efface les jetons.
       return null;
     }
   }
@@ -159,9 +149,13 @@ class GlobalErrorInterceptor extends Interceptor {
 /// code d'erreur et request_id. Jamais de corps, de paramètres ni d'en-têtes
 /// (jetons, mots de passe, données de santé).
 class RequestLogInterceptor extends Interceptor {
-  RequestLogInterceptor(this.log);
+  RequestLogInterceptor(this.log, {this.bodies = false});
 
   final void Function(String line) log;
+
+  /// Corps des réponses (JSON) en plus de la ligne de résumé : contient des
+  /// données personnelles et de santé, réservé au debug local.
+  final bool bodies;
 
   static const _startKey = 'omeo.log.start';
 
@@ -177,6 +171,7 @@ class RequestLogInterceptor extends Interceptor {
     ResponseInterceptorHandler handler,
   ) {
     _write(response.requestOptions, response.statusCode, null);
+    if (bodies) _body(response.data);
     handler.next(response);
   }
 
@@ -194,6 +189,7 @@ class RequestLogInterceptor extends Interceptor {
       if (err.response == null) err.type.name,
     ].join(' ');
     _write(err.requestOptions, err.response?.statusCode, detail);
+    if (bodies) _body(data);
     handler.next(err);
   }
 
@@ -216,6 +212,35 @@ class RequestLogInterceptor extends Interceptor {
       }
     }
   }
+
+  void _body(Object? data) {
+    if (data == null) return;
+    String text;
+    try {
+      text = data is String ? data : jsonEncode(_redact(data));
+    } on Object {
+      text = data.toString();
+    }
+    log('[API]   ← $text');
+  }
+
+  /// Jamais de secret dans le journal, même en debug.
+  static const _secretKeys = {
+    'access',
+    'refresh',
+    'token',
+    'password',
+    'mfa_token',
+  };
+
+  static Object? _redact(Object? node) => switch (node) {
+    Map<String, dynamic>() => {
+      for (final e in node.entries)
+        e.key: _secretKeys.contains(e.key) ? '***' : _redact(e.value),
+    },
+    List<dynamic>() => [for (final item in node) _redact(item)],
+    _ => node,
+  };
 
   void _write(RequestOptions o, int? status, String? detail) {
     final start = o.extra[_startKey];

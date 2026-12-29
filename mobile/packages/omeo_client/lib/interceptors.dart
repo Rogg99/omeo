@@ -178,13 +178,36 @@ class RequestLogInterceptor extends Interceptor {
     final data = err.response?.data;
     final code = data is Map<String, dynamic> ? data['code'] : null;
     final id = data is Map<String, dynamic> ? data['request_id'] : null;
+    final fields = data is Map<String, dynamic> ? data['errors'] : null;
     final detail = [
       if (code != null) '$code',
+      // Champs refusés et codes de validation : jamais les valeurs.
+      if (fields != null) 'errors=${_fieldCodes(fields).join(',')}',
       if (id != null) 'request_id=$id',
       if (err.response == null) err.type.name,
     ].join(' ');
     _write(err.requestOptions, err.response?.statusCode, detail);
     handler.next(err);
+  }
+
+  /// `{"profile": {"height_cm": [{"code": "min_value"}]}}` devient
+  /// `profile.height_cm:min_value`.
+  static Iterable<String> _fieldCodes(Object? node, [String path = '']) sync* {
+    if (node is Map<String, dynamic>) {
+      final code = node['code'];
+      if (code is String && node.containsKey('message')) {
+        yield '${path.isEmpty ? '-' : path}:$code';
+        return;
+      }
+      for (final e in node.entries) {
+        yield* _fieldCodes(e.value, path.isEmpty ? e.key : '$path.${e.key}');
+      }
+    } else if (node is List) {
+      for (final (i, item) in node.indexed) {
+        final isError = item is Map<String, dynamic> && item['message'] != null;
+        yield* _fieldCodes(item, isError ? path : '$path[$i]');
+      }
+    }
   }
 
   void _write(RequestOptions o, int? status, String? detail) {

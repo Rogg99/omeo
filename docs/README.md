@@ -47,6 +47,7 @@
 - [Conventions de l'API](technique/conventions-api.md) : authentification, erreurs, pagination, idempotence, sécurité
 - [Modèle de données](technique/modele-donnees.md)
 - [Scan des repas](technique/foodscan.md) : moteur IA orienté par le pays et les avis validés (`apps/foodscan`)
+- [Moteur marketing](technique/moteur-marketing.md) : cycle de vie, rétention, temps forts, studio, diffusion, partenaires, publicité (`apps/marketing`)
 - [Contrôle d'accès](technique/controle-acces.md) : permissions, step-up, validation à quatre yeux, droits Plus
 - [Protection contre la force brute](technique/securite-force-brute.md) : limites de débit, blocage, OTP, failles connues et correctifs
 - [Seeders](technique/seeders.md) : données de référence, catalogue d'aliments, données de démo

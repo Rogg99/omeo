@@ -28,7 +28,7 @@ export async function StoreButtons({ raised = false, inviteCode, id }: StoreButt
           </>
         );
         return url ? (
-          <a key={platform} className={className} href={url} data-store={platform} aria-label={t(android ? "play_label" : "apple_label")}>
+          <a key={platform} className={className} href={url} data-store={platform}>
             {content}
           </a>
         ) : (

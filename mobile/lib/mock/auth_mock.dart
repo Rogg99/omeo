@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/misc.dart';
+import 'package:omeo/core/offline/read_cache.dart';
 import 'package:omeo/features/auth/data/auth_repository.dart';
 import 'package:omeo/features/auth/data/local_store.dart';
 import 'package:omeo/features/auth/data/social_sign_in.dart';
@@ -8,6 +9,7 @@ import 'package:omeo/mock/mock_backend.dart';
 import 'package:omeo/mock/mock_backend_provider.dart';
 import 'package:omeo_api/omeo_api.dart';
 import 'package:omeo_client/api_failure.dart';
+import 'package:omeo_client/http_cache.dart';
 
 /// Clé de l'utilisateur courant dans l'état du faux serveur.
 const meStateKey = 'auth.me';
@@ -175,6 +177,9 @@ final class FakeSocialSignIn implements SocialSignIn {
 
 /// Dépôts simulés de l'authentification et de l'onboarding.
 List<Override> authMockOverrides() => [
+  // Pas de cache sur disque en démo ni dans les tests.
+  responseCacheProvider.overrideWithValue(MemoryResponseCache()),
+  localDataCleanerProvider.overrideWithValue(() async {}),
   localStoreProvider.overrideWithValue(MemoryLocalStore()),
   authRepositoryProvider.overrideWith(
     (ref) => AuthMockRepository(ref.watch(mockBackendProvider)),

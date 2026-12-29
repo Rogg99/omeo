@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:omeo/core/api/api_providers.dart';
-import 'package:omeo/core/offline/offline_image.dart';
 import 'package:omeo/core/offline/read_cache.dart';
 import 'package:omeo/features/auth/data/auth_repository.dart';
 import 'package:omeo/features/notifications/application/push_notifications.dart';
@@ -78,8 +77,7 @@ class SessionController extends Notifier<SessionStatus> {
   /// Lectures et images gardées hors ligne : propres à un compte.
   Future<void> _clearLocalData() async {
     try {
-      await ref.read(responseCacheProvider).clear();
-      await clearOfflineImages();
+      await ref.read(localDataCleanerProvider)();
     } on Object {
       // Cache indisponible : il sera réécrit par les prochaines lectures.
     }

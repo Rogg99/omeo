@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:omeo/core/offline/offline_database.dart';
+import 'package:omeo/core/offline/offline_image.dart';
 import 'package:omeo/core/offline/offline_queue.dart';
 import 'package:omeo_client/http_cache.dart';
 
@@ -39,3 +40,12 @@ Future<T> cachedLoad<T>(Ref ref, Future<T> Function() load) {
   ref.onDispose(sub.cancel);
   return collectCacheKeys(keys, load);
 }
+
+/// Efface les lectures et les images gardées hors ligne (propres à un
+/// compte). Remplacé dans le flavor mock, qui n'a pas de cache sur disque.
+final localDataCleanerProvider = Provider<Future<void> Function()>(
+  (ref) => () async {
+    await ref.read(responseCacheProvider).clear();
+    await clearOfflineImages();
+  },
+);

@@ -27,6 +27,8 @@ class Annotator {
 
     required this.isValidator,
 
+    required this.payoutReady,
+
     required this.reliability,
 
     this.suspendedReason,
@@ -46,6 +48,10 @@ class Annotator {
   @JsonKey(name: r'is_validator', required: true, includeIfNull: false)
   final bool isValidator;
 
+  /// Profil de paiement vérifié ; sans lui
+  @JsonKey(name: r'payout_ready', required: true, includeIfNull: false)
+  final bool payoutReady;
+
   @JsonKey(name: r'reliability', required: true, includeIfNull: false)
   final AnnotatorReliability reliability;
 
@@ -61,6 +67,7 @@ class Annotator {
           other.status == status &&
           other.since == since &&
           other.isValidator == isValidator &&
+          other.payoutReady == payoutReady &&
           other.reliability == reliability &&
           other.suspendedReason == suspendedReason;
 
@@ -70,6 +77,7 @@ class Annotator {
       status.hashCode +
       since.hashCode +
       isValidator.hashCode +
+      payoutReady.hashCode +
       reliability.hashCode +
       (suspendedReason == null ? 0 : suspendedReason.hashCode);
 

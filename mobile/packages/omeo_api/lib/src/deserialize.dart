@@ -140,6 +140,12 @@ import 'package:omeo_api/src/model/annotation_vote.dart';
 import 'package:omeo_api/src/model/annotation_vote_dish.dart';
 import 'package:omeo_api/src/model/annotation_vote_voters_inner.dart';
 import 'package:omeo_api/src/model/annotator.dart';
+import 'package:omeo_api/src/model/annotator_payout_code.dart';
+import 'package:omeo_api/src/model/annotator_payout_method.dart';
+import 'package:omeo_api/src/model/annotator_payout_method_input.dart';
+import 'package:omeo_api/src/model/annotator_payroll.dart';
+import 'package:omeo_api/src/model/annotator_payroll_statement.dart';
+import 'package:omeo_api/src/model/annotator_payroll_week.dart';
 import 'package:omeo_api/src/model/annotator_reliability.dart';
 import 'package:omeo_api/src/model/annotator_reliability_retrain.dart';
 import 'package:omeo_api/src/model/annotator_stats.dart';
@@ -920,6 +926,24 @@ ReturnType deserialize<ReturnType, BaseType>(
           as ReturnType;
     case 'Annotator':
       return Annotator.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'AnnotatorPayoutCode':
+      return AnnotatorPayoutCode.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'AnnotatorPayoutMethod':
+      return AnnotatorPayoutMethod.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'AnnotatorPayoutMethodInput':
+      return AnnotatorPayoutMethodInput.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'AnnotatorPayroll':
+      return AnnotatorPayroll.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'AnnotatorPayrollStatement':
+      return AnnotatorPayrollStatement.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'AnnotatorPayrollWeek':
+      return AnnotatorPayrollWeek.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
     case 'AnnotatorReliability':
       return AnnotatorReliability.fromJson(value as Map<String, dynamic>)
           as ReturnType;
@@ -1417,6 +1441,7 @@ ReturnType deserialize<ReturnType, BaseType>(
           as ReturnType;
     case 'Payment':
       return Payment.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'PayrollStatementStatus':
     case 'PhotoAnalysisInput':
       return PhotoAnalysisInput.fromJson(value as Map<String, dynamic>)
           as ReturnType;

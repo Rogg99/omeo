@@ -164,6 +164,12 @@ doc/AnnotationVote.md
 doc/AnnotationVoteDish.md
 doc/AnnotationVoteVotersInner.md
 doc/Annotator.md
+doc/AnnotatorPayoutCode.md
+doc/AnnotatorPayoutMethod.md
+doc/AnnotatorPayoutMethodInput.md
+doc/AnnotatorPayroll.md
+doc/AnnotatorPayrollStatement.md
+doc/AnnotatorPayrollWeek.md
 doc/AnnotatorReliability.md
 doc/AnnotatorReliabilityRetrain.md
 doc/AnnotatorStats.md
@@ -348,6 +354,7 @@ doc/PageMeta.md
 doc/Participation.md
 doc/ParticipationDaysInner.md
 doc/Payment.md
+doc/PayrollStatementStatus.md
 doc/PhotoAnalysisInput.md
 doc/PlanCatalog.md
 doc/PlanCatalogComparisonInner.md
@@ -647,6 +654,12 @@ lib/src/model/annotation_vote.dart
 lib/src/model/annotation_vote_dish.dart
 lib/src/model/annotation_vote_voters_inner.dart
 lib/src/model/annotator.dart
+lib/src/model/annotator_payout_code.dart
+lib/src/model/annotator_payout_method.dart
+lib/src/model/annotator_payout_method_input.dart
+lib/src/model/annotator_payroll.dart
+lib/src/model/annotator_payroll_statement.dart
+lib/src/model/annotator_payroll_week.dart
 lib/src/model/annotator_reliability.dart
 lib/src/model/annotator_reliability_retrain.dart
 lib/src/model/annotator_stats.dart
@@ -820,6 +833,7 @@ lib/src/model/page_meta.dart
 lib/src/model/participation.dart
 lib/src/model/participation_days_inner.dart
 lib/src/model/payment.dart
+lib/src/model/payroll_statement_status.dart
 lib/src/model/photo_analysis_input.dart
 lib/src/model/plan_catalog.dart
 lib/src/model/plan_catalog_comparison_inner.dart
@@ -1088,6 +1102,12 @@ test/annotation_verdict_test.dart
 test/annotation_vote_dish_test.dart
 test/annotation_vote_test.dart
 test/annotation_vote_voters_inner_test.dart
+test/annotator_payout_code_test.dart
+test/annotator_payout_method_input_test.dart
+test/annotator_payout_method_test.dart
+test/annotator_payroll_statement_test.dart
+test/annotator_payroll_test.dart
+test/annotator_payroll_week_test.dart
 test/annotator_reliability_retrain_test.dart
 test/annotator_reliability_test.dart
 test/annotator_stats_badges_inner_test.dart
@@ -1273,6 +1293,7 @@ test/page_meta_test.dart
 test/participation_days_inner_test.dart
 test/participation_test.dart
 test/payment_test.dart
+test/payroll_statement_status_test.dart
 test/photo_analysis_input_test.dart
 test/plan_catalog_comparison_inner_test.dart
 test/plan_catalog_plans_inner_store_product_ids_test.dart

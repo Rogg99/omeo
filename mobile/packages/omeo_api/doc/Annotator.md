@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **status** | **String** |  | 
 **since** | [**DateTime**](DateTime.md) |  | 
 **isValidator** | **bool** | Peut trancher les analyses en désaccord (F8) | 
+**payoutReady** | **bool** | Profil de paiement vérifié ; sans lui | 
 **reliability** | [**AnnotatorReliability**](AnnotatorReliability.md) |  | 
 **suspendedReason** | **String** | Motif montré sur l écran de suspension (F14) ; null pour un compte actif | [optional] 
 

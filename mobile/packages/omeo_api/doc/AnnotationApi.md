@@ -15,6 +15,8 @@ Method | HTTP request | Description
 [**getAnnotationDish**](AnnotationApi.md#getannotationdish) | **GET** /annotation/dishes/{key} | Détail d&#39;un plat sur la période (F3) - galerie, répartition des avis, règles actives
 [**getAnnotationQueue**](AnnotationApi.md#getannotationqueue) | **GET** /annotation/queue | Prochaines cartes de la file (F4, F9) dans le pays de l&#39;annotateur
 [**getAnnotator**](AnnotationApi.md#getannotator) | **GET** /annotation/me | Profil d&#39;annotateur du compte connecté (pays, statut, fiabilité)
+[**getAnnotatorPayoutMethod**](AnnotationApi.md#getannotatorpayoutmethod) | **GET** /annotation/me/payout-method | Profil de paiement mobile money (F15)
+[**getAnnotatorPayroll**](AnnotationApi.md#getannotatorpayroll) | **GET** /annotation/me/payroll | Gain de la semaine en cours, cumul sous le minimum et relevés (F15)
 [**getAnnotatorStats**](AnnotationApi.md#getannotatorstats) | **GET** /annotation/me/stats | Motivation de l&#39;annotateur (F11), objectif du jour, série, plats maîtrisés, règles, classement
 [**listAnnotationArbitration**](AnnotationApi.md#listannotationarbitration) | **GET** /annotation/arbitration | Analyses en désaccord du pays, à trancher par un validateur (F8)
 [**listAnnotationDishCandidates**](AnnotationApi.md#listannotationdishcandidates) | **GET** /annotation/dishes/{key}/candidates | Plats proches pour corriger une prédiction (F5, étapes 2 et 3), sans texte libre
@@ -23,6 +25,9 @@ Method | HTTP request | Description
 [**listAnnotatorWarnings**](AnnotationApi.md#listannotatorwarnings) | **GET** /annotation/me/warnings | Avertissements reçus (F14), du plus récent au plus ancien, 20 au plus
 [**markAnnotatorWarningsRead**](AnnotationApi.md#markannotatorwarningsread) | **POST** /annotation/me/warnings/read | Marque tous les avertissements comme lus
 [**putAnnotationReview**](AnnotationApi.md#putannotationreview) | **PUT** /annotation/analyses/{id}/review | Avis d&#39;un annotateur sur une analyse (remplace son avis précédent)
+[**resendAnnotatorPayoutCode**](AnnotationApi.md#resendannotatorpayoutcode) | **POST** /annotation/me/payout-method/resend | Renvoie un code SMS au numéro en attente
+[**setAnnotatorPayoutMethod**](AnnotationApi.md#setannotatorpayoutmethod) | **PUT** /annotation/me/payout-method | Enregistre le profil ; un nouveau numéro ou opérateur reçoit un code SMS
+[**verifyAnnotatorPayoutMethod**](AnnotationApi.md#verifyannotatorpayoutmethod) | **POST** /annotation/me/payout-method/verify | Valide le numéro avec le code SMS (6 chiffres, 10 minutes, 5 essais)
 
 
 # **acceptAnnotatorInvitation**
@@ -275,6 +280,82 @@ This endpoint does not need any parameter.
 ### Return type
 
 [**Annotator**](Annotator.md)
+
+### Authorization
+
+[bearer](../README.md#bearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json, application/problem+json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **getAnnotatorPayoutMethod**
+> AnnotatorPayoutMethod getAnnotatorPayoutMethod()
+
+Profil de paiement mobile money (F15)
+
+### Example
+```dart
+import 'package:omeo_api/api.dart';
+
+final api = OmeoApi().getAnnotationApi();
+
+try {
+    final response = api.getAnnotatorPayoutMethod();
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling AnnotationApi->getAnnotatorPayoutMethod: $e\n');
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+[**AnnotatorPayoutMethod**](AnnotatorPayoutMethod.md)
+
+### Authorization
+
+[bearer](../README.md#bearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json, application/problem+json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **getAnnotatorPayroll**
+> AnnotatorPayroll getAnnotatorPayroll()
+
+Gain de la semaine en cours, cumul sous le minimum et relevés (F15)
+
+0,02 USD par retour correct, semaine du lundi au dimanche dans le fuseau du compte. Montants en centimes.
+
+### Example
+```dart
+import 'package:omeo_api/api.dart';
+
+final api = OmeoApi().getAnnotationApi();
+
+try {
+    final response = api.getAnnotatorPayroll();
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling AnnotationApi->getAnnotatorPayroll: $e\n');
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+[**AnnotatorPayroll**](AnnotatorPayroll.md)
 
 ### Authorization
 
@@ -610,6 +691,127 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**AnnotationReview**](AnnotationReview.md)
+
+### Authorization
+
+[bearer](../README.md#bearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json, application/problem+json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **resendAnnotatorPayoutCode**
+> AnnotatorPayoutMethod resendAnnotatorPayoutCode()
+
+Renvoie un code SMS au numéro en attente
+
+### Example
+```dart
+import 'package:omeo_api/api.dart';
+
+final api = OmeoApi().getAnnotationApi();
+
+try {
+    final response = api.resendAnnotatorPayoutCode();
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling AnnotationApi->resendAnnotatorPayoutCode: $e\n');
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+[**AnnotatorPayoutMethod**](AnnotatorPayoutMethod.md)
+
+### Authorization
+
+[bearer](../README.md#bearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json, application/problem+json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **setAnnotatorPayoutMethod**
+> AnnotatorPayoutMethod setAnnotatorPayoutMethod(annotatorPayoutMethodInput)
+
+Enregistre le profil ; un nouveau numéro ou opérateur reçoit un code SMS
+
+Données chiffrées au repos, jamais journalisées. 503 sms_unavailable sans fournisseur SMS ; 429 too_many_codes au-delà de 5 codes par jour.
+
+### Example
+```dart
+import 'package:omeo_api/api.dart';
+
+final api = OmeoApi().getAnnotationApi();
+final AnnotatorPayoutMethodInput annotatorPayoutMethodInput = ; // AnnotatorPayoutMethodInput | 
+
+try {
+    final response = api.setAnnotatorPayoutMethod(annotatorPayoutMethodInput);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling AnnotationApi->setAnnotatorPayoutMethod: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **annotatorPayoutMethodInput** | [**AnnotatorPayoutMethodInput**](AnnotatorPayoutMethodInput.md)|  | 
+
+### Return type
+
+[**AnnotatorPayoutMethod**](AnnotatorPayoutMethod.md)
+
+### Authorization
+
+[bearer](../README.md#bearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json, application/problem+json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **verifyAnnotatorPayoutMethod**
+> AnnotatorPayoutMethod verifyAnnotatorPayoutMethod(annotatorPayoutCode)
+
+Valide le numéro avec le code SMS (6 chiffres, 10 minutes, 5 essais)
+
+### Example
+```dart
+import 'package:omeo_api/api.dart';
+
+final api = OmeoApi().getAnnotationApi();
+final AnnotatorPayoutCode annotatorPayoutCode = ; // AnnotatorPayoutCode | 
+
+try {
+    final response = api.verifyAnnotatorPayoutMethod(annotatorPayoutCode);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling AnnotationApi->verifyAnnotatorPayoutMethod: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **annotatorPayoutCode** | [**AnnotatorPayoutCode**](AnnotatorPayoutCode.md)|  | 
+
+### Return type
+
+[**AnnotatorPayoutMethod**](AnnotatorPayoutMethod.md)
 
 ### Authorization
 

@@ -134,3 +134,4 @@ L'API ne fait pas confiance à la sortie du Gestionnaire. Avant d'exécuter, ell
 - les plafonds, recalculés en base dans la transaction ;
 - que `confidence` atteint le seuil, et que `level` n'est pas critique ;
 - que `reply_to_user` ne contient ni lien, ni identifiant interne, ni donnée d'un autre usager.
+- que `reply_to_user` passe le garde-fou santé (filtre déterministe, puis second modèle) ; sinon le texte n'est pas envoyé et le cas passe en critique (voir [§ 4.5](../technique/exploitation-autonome.md#45-garde-fou-santé-côté-api)).

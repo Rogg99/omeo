@@ -2,6 +2,7 @@
 
 from django.conf import settings
 from django.contrib import admin
+from django.http import HttpRequest, JsonResponse
 from django.urls import include, path
 from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
 
@@ -38,7 +39,16 @@ api_v1 = [
     path("", include("apps.blog.admin_api.urls")),
 ]
 
-urlpatterns = [path("api/v1/", include(api_v1))]  # type: ignore[arg-type]
+
+def _liveness(_request: HttpRequest) -> JsonResponse:
+    """/health hors /api/v1 et hors schéma : sonde du conteneur et de deploy.sh, sans authentification."""
+    return JsonResponse({"status": "ok"})
+
+
+urlpatterns = [
+    path("health", _liveness),
+    path("api/v1/", include(api_v1)),  # type: ignore[arg-type]
+]
 
 if settings.ENV != "production":
     api_v1.append(path("docs/", SpectacularSwaggerView.as_view(url_name="schema")))

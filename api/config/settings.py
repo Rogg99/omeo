@@ -458,13 +458,15 @@ SECURE_REFERRER_POLICY = "no-referrer"
 X_FRAME_OPTIONS = "DENY"
 
 if IS_PRODUCTION:
-    SECURE_SSL_REDIRECT = True
+    # Pas de redirection HTTPS côté Django : nginx, seule entrée publique, redirige déjà le port 80 et
+    # transmet X-Forwarded-Proto https. Ici, elle casserait le healthcheck et les appels du site par
+    # le réseau compose (http://api:8000), qui n'ont jamais quitté le serveur.
+    SECURE_SSL_REDIRECT = False
     SECURE_HSTS_SECONDS = 63_072_000  # 2 ans
     SECURE_HSTS_INCLUDE_SUBDOMAINS = True
     SECURE_HSTS_PRELOAD = True
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
-    SECURE_REDIRECT_EXEMPT = [r"^api/v1/health$"]
 
 # ───────────────────────── Journaux ─────────────────────────
 # JSON structuré avec request_id ; aucune donnée personnelle ni de santé (apps/core/logging.py).

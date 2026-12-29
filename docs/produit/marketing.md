@@ -235,18 +235,78 @@ Un contenu refusé par le contrôle des garde-fous deux fois de suite passe en �
 - **Tests** : chaque campagne a deux variantes au moins ; le moteur garde la meilleure et la retire quand elle s'use.
 - **Tableau de bord** dans l'admin, et un résumé hebdomadaire sur Telegram.
 
-## 8. Calendrier type
+## 8. Communications des dates importantes
 
-| Mois | Temps fort | Contenu |
+Le calendrier est une donnée de l'admin, **par pays** : une date nationale du Sénégal ne part pas au Cameroun. Le moteur prépare chaque temps fort à l'avance et le déroule tout seul, selon le modèle du § 8.4.
+
+### 8.1 Fêtes religieuses et culturelles
+
+Les dates lunaires bougent chaque année et dépendent de l'observation de la lune : le moteur les reçoit d'une source de calendrier, l'admin peut les corriger, et les messages s'adaptent à la date annoncée dans chaque pays. Dates 2027 indicatives.
+
+| Temps fort | Date 2027 (indicative) | Communication |
 |---|---|---|
-| Janvier | Reprise, résolutions | Challenge de 21 jours, promo annuelle |
-| Février-mars | Ramadan (selon l'année) | Repas de rupture équilibrés, hydratation, horaires de rappel adaptés |
-| Avril-mai | Tabaski, Pâques (selon l'année) | Repas de fête plus légers |
-| Juin-août | Chaleur, vacances | Hydratation, sport en extérieur |
-| Septembre | Rentrée | Programmes, offre entreprises et universités |
-| Octobre | Octobre rose, prévention | Contenus de prévention, partenariats santé |
-| Novembre | Black Friday, mois du diabète | Promo, prévention du diabète |
-| Décembre | Fêtes, bilan | Bilan de l'année partageable |
+| **Ramadan** | ~8 février au ~9 mars | Thème spécial ; rappels décalés (suhoor avant l'aube, iftar au coucher du soleil) ; hydratation de nuit ; recettes de rupture équilibrées ; défi « 30 iftars équilibrés » ; jamais de rappel de repas pendant le jeûne |
+| **Aïd el-Fitr (Korité)** | ~9-10 mars | Message de vœux ; repas de fête sans culpabiliser ; badge de la fête |
+| **Carême et Pâques** | 10 février au 28 mars | Repas maigres équilibrés ; vœux de Pâques |
+| **Tabaski (Aïd el-Kébir)** | ~16-17 mai | Vœux ; la viande de fête en portions raisonnables ; marche digestive après le repas |
+| **Mawlid (Maouloud)** | ~14 août | Vœux, dans les pays qui la célèbrent |
+| **Magal de Touba** | selon le calendrier (Sénégal) | Vœux, hydratation pour les pèlerins |
+| **Noël et Nouvel An** | 25 décembre, 1er janvier | Vœux ; repas de fête ; bilan de l'année (§ 4.1) ; « nouvelle année, nouvelle série » |
+| **Saint-Valentin** | 14 février | Offre duo ; « prends soin de toi et de l'autre » |
+| **Fête des mères et des pères** | selon le pays | Offrir un abonnement Plus (carte cadeau sur le site) |
+
+### 8.2 Journées mondiales de la santé
+
+Le cœur de la crédibilité d'Omeo : chaque journée donne un article du blog, une vidéo, une affiche, un défi dans l'app et un argument pour approcher un partenaire santé (§ 5.2). Toujours en prévention, jamais en diagnostic (§ 2).
+
+| Date | Journée | Angle Omeo |
+|---|---|---|
+| 4 février | Journée mondiale contre le cancer | Alimentation et prévention |
+| 4 mars | Journée mondiale de l'obésité | Le poids sans honte ; petits changements durables |
+| 8 mars | Journée internationale des femmes | Nutrition des femmes : fer, grossesse, ménopause |
+| 22 mars | Journée mondiale de l'eau | Défi hydratation de 7 jours |
+| 6 avril | Journée internationale du sport | Défi de pas national |
+| 7 avril | Journée mondiale de la santé | Bilan de santé, prévention |
+| 17 mai | Journée mondiale de l'hypertension | Le sel caché dans nos plats ; recettes moins salées |
+| 5 juin | Journée mondiale de l'environnement | Manger local et de saison |
+| 29 septembre | Journée mondiale du cœur | Cardio, zone 2, défi marche |
+| Octobre | Octobre rose | Prévention du cancer du sein, partenariats santé |
+| 16 octobre | Journée mondiale de l'alimentation | Nos plats traditionnels, leurs vraies valeurs |
+| Novembre | Movember | Santé des hommes |
+| 14 novembre | Journée mondiale du diabète | Glycémie et repas ; défi « assiette équilibrée » ; temps fort annuel |
+
+### 8.3 Dates nationales, sport et saisons
+
+| Pays ou thème | Dates | Communication |
+|---|---|---|
+| **Cameroun** | 11 février (jeunesse), 20 mai (fête nationale) | Vœux ; défi de marche du défilé ; plats de fête |
+| **Sénégal** | 4 avril (indépendance) | Vœux ; thiéboudienne revisité |
+| **Côte d'Ivoire** | 7 août (indépendance) | Vœux ; attiéké et alloco sous la loupe |
+| **Togo** | 27 avril (indépendance) | Vœux ; plats nationaux |
+| **CAN et grandes compétitions** | selon le calendrier | Pronostics sans pari ; défi « bouge à chaque but » ; grignotage devant les matchs |
+| **Marathons et courses locales** | selon le pays | Partenariat avec l'organisateur ; programme de préparation |
+| **Rentrée** | septembre | Programmes ; offres étudiants, universités, entreprises |
+| **Saison chaude et saison des pluies** | selon le pays | Hydratation, sport en intérieur, fruits de saison |
+| **Black Friday, Cyber Monday** | fin novembre | La plus forte promo de l'année |
+| **Anniversaire d'Omeo** | date de lancement | Remerciements, offre, chiffres réels de la communauté (agrégés) |
+
+### 8.4 Déroulé d'un temps fort
+
+| Moment | Ce que fait le moteur |
+|---|---|
+| **J-30** | Prépare les pièces (vidéo, affiches, textes dans les langues du pays), le défi et la promo éventuelle ; tout nouveau modèle part en 🔴 chez l'opérateur |
+| **J-14** | Contacte les partenaires concernés (salles, nutritionnistes, entreprises) avec le kit du temps fort |
+| **J-7** | Annonce dans l'app et sur les réseaux ; ouvre le défi aux inscriptions |
+| **J-1** | Rappel court ; pour le Ramadan, active les rappels décalés |
+| **Jour J** | Vœux personnalisés (prénom, langue), à une heure respectueuse ; badge du jour |
+| **Pendant** | Défi suivi, contenus quotidiens, promo active avec date de fin |
+| **J+1 à J+3** | Bilan personnel du défi ; carte à partager ; fin de la promo |
+| **J+7** | Mesure : participation, conversions, désinscriptions ; on garde ce qui a marché pour l'an prochain |
+
+Règles :
+- Les vœux sont des messages de service courtois, mais ils comptent dans les plafonds du § 5.3. Un usager reçoit les fêtes de son pays et de sa langue, et peut couper les vœux religieux dans ses réglages.
+- Pas plus de 2 temps forts actifs en même temps pour un usager. Si deux tombent ensemble, le moteur garde celui qui a le plus de poids dans le pays.
+- Jamais d'humour ni de promo sur un deuil national, une catastrophe ou une crise : le moteur suspend toute campagne du pays et l'opérateur décide de la reprise (🔴).
 
 ## 9. Outils et budget
 
@@ -263,7 +323,7 @@ Un contenu refusé par le contrôle des garde-fous deux fois de suite passe en �
 | **M2 bis** | Moments qui marquent (§ 4.1) : bouclier de série, carte de la semaine, surprises, paliers d'ancienneté ; rétention (§ 4.2) : motif de départ, pause, offres par motif, prix fondateur, reconquête | P1 |
 | **M3** | Studio visuels : modèles d'affiches et de posts, rendu PNG et PDF, QR codes, contrôle automatique | P1 |
 | **M4** | Studio vidéo : modèles animés, voix, sous-titres, séries récurrentes | P1 |
-| **M5** | Annonces de version et calendrier des promos | P1 |
+| **M5** | Annonces de version ; calendrier des temps forts par pays (§ 8), dates lunaires, déroulé de J-30 à J+7, suspension en cas de crise | P1 |
 | **M6** | Diffusion programmée vers les réseaux, publications à valider, mesure par pièce | P1-P2 |
 | **M7** | Partenariats : fiches, score, rédaction et relances, codes et tableau de bord partenaire | P2 |
 | **M8** | Rapprochement : questions de satisfaction, analyse des avis et du support, rapport mensuel, ambassadeurs | P2 |

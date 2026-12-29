@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **since** | [**DateTime**](DateTime.md) |  | 
 **isValidator** | **bool** | Peut trancher les analyses en désaccord (F8) | 
 **reliability** | [**AnnotatorReliability**](AnnotatorReliability.md) |  | 
+**suspendedReason** | **String** | Motif montré sur l écran de suspension (F14) ; null pour un compte actif | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

@@ -28,6 +28,8 @@ class Annotator {
     required this.isValidator,
 
     required this.reliability,
+
+    this.suspendedReason,
   });
 
   /// ISO 3166-1 alpha-2
@@ -47,6 +49,10 @@ class Annotator {
   @JsonKey(name: r'reliability', required: true, includeIfNull: false)
   final AnnotatorReliability reliability;
 
+  /// Motif montré sur l écran de suspension (F14) ; null pour un compte actif
+  @JsonKey(name: r'suspended_reason', required: false, includeIfNull: false)
+  final AnnotatorSuspendedReasonEnum? suspendedReason;
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -55,7 +61,8 @@ class Annotator {
           other.status == status &&
           other.since == since &&
           other.isValidator == isValidator &&
-          other.reliability == reliability;
+          other.reliability == reliability &&
+          other.suspendedReason == suspendedReason;
 
   @override
   int get hashCode =>
@@ -63,7 +70,8 @@ class Annotator {
       status.hashCode +
       since.hashCode +
       isValidator.hashCode +
-      reliability.hashCode;
+      reliability.hashCode +
+      (suspendedReason == null ? 0 : suspendedReason.hashCode);
 
   factory Annotator.fromJson(Map<String, dynamic> json) =>
       _$AnnotatorFromJson(json);
@@ -83,6 +91,23 @@ enum AnnotatorStatusEnum {
   suspended(r'suspended');
 
   const AnnotatorStatusEnum(this.value);
+
+  final String value;
+
+  @override
+  String toString() => value;
+}
+
+/// Motif montré sur l écran de suspension (F14) ; null pour un compte actif
+enum AnnotatorSuspendedReasonEnum {
+  @JsonValue(r'anomaly')
+  anomaly(r'anomaly'),
+  @JsonValue(r'reliability')
+  reliability(r'reliability'),
+  @JsonValue(r'team')
+  team(r'team');
+
+  const AnnotatorSuspendedReasonEnum(this.value);
 
   final String value;
 

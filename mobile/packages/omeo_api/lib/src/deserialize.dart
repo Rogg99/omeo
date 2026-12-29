@@ -146,7 +146,10 @@ import 'package:omeo_api/src/model/annotator_stats.dart';
 import 'package:omeo_api/src/model/annotator_stats_badges_inner.dart';
 import 'package:omeo_api/src/model/annotator_stats_leaderboard.dart';
 import 'package:omeo_api/src/model/annotator_stats_leaderboard_top_inner.dart';
+import 'package:omeo_api/src/model/annotator_stats_reliability_history_inner.dart';
 import 'package:omeo_api/src/model/annotator_stats_weak_dishes_inner.dart';
+import 'package:omeo_api/src/model/annotator_warning.dart';
+import 'package:omeo_api/src/model/annotator_warnings.dart';
 import 'package:omeo_api/src/model/app_config.dart';
 import 'package:omeo_api/src/model/app_config_min_version.dart';
 import 'package:omeo_api/src/model/app_config_store_urls.dart';
@@ -937,12 +940,24 @@ ReturnType deserialize<ReturnType, BaseType>(
             value as Map<String, dynamic>,
           )
           as ReturnType;
+    case 'AnnotatorStatsReliabilityHistoryInner':
+      return AnnotatorStatsReliabilityHistoryInner.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
     case 'AnnotatorStatsWeakDishesInner':
       return AnnotatorStatsWeakDishesInner.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;
     case 'AnnotatorTier':
+    case 'AnnotatorWarning':
+      return AnnotatorWarning.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'AnnotatorWarningKind':
+    case 'AnnotatorWarnings':
+      return AnnotatorWarnings.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
     case 'AppConfig':
       return AppConfig.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'AppConfigMinVersion':

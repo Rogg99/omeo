@@ -4,6 +4,7 @@
 
 // ignore_for_file: unused_element
 import 'package:omeo_api/src/model/annotator_stats_badges_inner.dart';
+import 'package:omeo_api/src/model/annotator_stats_reliability_history_inner.dart';
 import 'package:omeo_api/src/model/annotator_stats_leaderboard.dart';
 import 'package:omeo_api/src/model/annotator_stats_weak_dishes_inner.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
@@ -38,6 +39,8 @@ class AnnotatorStats {
     required this.weakDishes,
 
     required this.leaderboard,
+
+    required this.reliabilityHistory,
   });
 
   // minimum: 0
@@ -78,6 +81,10 @@ class AnnotatorStats {
   @JsonKey(name: r'leaderboard', required: true, includeIfNull: false)
   final AnnotatorStatsLeaderboard leaderboard;
 
+  /// Score et palier figés chaque nuit, sur 28 jours au plus, du plus ancien au plus récent (F14)
+  @JsonKey(name: r'reliability_history', required: true, includeIfNull: false)
+  final List<AnnotatorStatsReliabilityHistoryInner> reliabilityHistory;
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -90,7 +97,8 @@ class AnnotatorStats {
           other.rulesThisWeek == rulesThisWeek &&
           other.badges == badges &&
           other.weakDishes == weakDishes &&
-          other.leaderboard == leaderboard;
+          other.leaderboard == leaderboard &&
+          other.reliabilityHistory == reliabilityHistory;
 
   @override
   int get hashCode =>
@@ -102,7 +110,8 @@ class AnnotatorStats {
       rulesThisWeek.hashCode +
       badges.hashCode +
       weakDishes.hashCode +
-      leaderboard.hashCode;
+      leaderboard.hashCode +
+      reliabilityHistory.hashCode;
 
   factory AnnotatorStats.fromJson(Map<String, dynamic> json) =>
       _$AnnotatorStatsFromJson(json);

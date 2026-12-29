@@ -20,6 +20,8 @@ Method | HTTP request | Description
 [**listAnnotationDishCandidates**](AnnotationApi.md#listannotationdishcandidates) | **GET** /annotation/dishes/{key}/candidates | Plats proches pour corriger une prédiction (F5, étapes 2 et 3), sans texte libre
 [**listAnnotationDishes**](AnnotationApi.md#listannotationdishes) | **GET** /annotation/dishes | Plats ayant reçu des avis d&#39;annotateurs sur la période (F1, F2), dans le pays de l&#39;annotateur
 [**listAnnotationFoods**](AnnotationApi.md#listannotationfoods) | **GET** /annotation/analyses/{id}/foods | Aliments fréquents du plat de la carte, pour ajouter un ingrédient (F6)
+[**listAnnotatorWarnings**](AnnotationApi.md#listannotatorwarnings) | **GET** /annotation/me/warnings | Avertissements reçus (F14), du plus récent au plus ancien, 20 au plus
+[**markAnnotatorWarningsRead**](AnnotationApi.md#markannotatorwarningsread) | **POST** /annotation/me/warnings/read | Marque tous les avertissements comme lus
 [**putAnnotationReview**](AnnotationApi.md#putannotationreview) | **PUT** /annotation/analyses/{id}/review | Avis d&#39;un annotateur sur une analyse (remplace son avis précédent)
 
 
@@ -499,6 +501,79 @@ Name | Type | Description  | Notes
 
  - **Content-Type**: Not defined
  - **Accept**: application/json, application/problem+json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **listAnnotatorWarnings**
+> AnnotatorWarnings listAnnotatorWarnings()
+
+Avertissements reçus (F14), du plus récent au plus ancien, 20 au plus
+
+### Example
+```dart
+import 'package:omeo_api/api.dart';
+
+final api = OmeoApi().getAnnotationApi();
+
+try {
+    final response = api.listAnnotatorWarnings();
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling AnnotationApi->listAnnotatorWarnings: $e\n');
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+[**AnnotatorWarnings**](AnnotatorWarnings.md)
+
+### Authorization
+
+[bearer](../README.md#bearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json, application/problem+json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **markAnnotatorWarningsRead**
+> markAnnotatorWarningsRead()
+
+Marque tous les avertissements comme lus
+
+### Example
+```dart
+import 'package:omeo_api/api.dart';
+
+final api = OmeoApi().getAnnotationApi();
+
+try {
+    api.markAnnotatorWarningsRead();
+} on DioException catch (e) {
+    print('Exception when calling AnnotationApi->markAnnotatorWarningsRead: $e\n');
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[bearer](../README.md#bearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

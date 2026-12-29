@@ -6,6 +6,7 @@ import 'package:intl/intl.dart';
 import 'package:omeo/core/l10n/error_messages.dart';
 import 'package:omeo/core/l10n/formatters.dart';
 import 'package:omeo/core/l10n/gen/app_localizations.dart';
+import 'package:omeo/core/offline/offline_image.dart';
 import 'package:omeo/features/activity/application/activity_controller.dart';
 import 'package:omeo/features/activity/data/health_reader.dart';
 import 'package:omeo/features/activity/presentation/merge_sheet.dart';
@@ -575,11 +576,9 @@ class WorkoutCard extends StatelessWidget {
                     width: double.infinity,
                     child: w.cover == null
                         ? ColoredBox(color: t.infoSoft)
-                        : Image.network(
+                        : OfflineImage(
                             w.cover!.url,
-                            fit: BoxFit.cover,
-                            errorBuilder: (_, _, _) =>
-                                ColoredBox(color: t.infoSoft),
+                            placeholder: ColoredBox(color: t.infoSoft),
                           ),
                   ),
                   if (w.locked)

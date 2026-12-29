@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:omeo/core/api/api_providers.dart';
+import 'package:omeo/core/offline/offline_image.dart';
+import 'package:omeo/core/offline/read_cache.dart';
 import 'package:omeo/features/auth/data/auth_repository.dart';
 import 'package:omeo/features/notifications/application/push_notifications.dart';
 import 'package:omeo_api/omeo_api.dart';
@@ -40,6 +42,8 @@ class SessionController extends Notifier<SessionStatus> {
 
   /// Ouvre la session avec le résultat d'une connexion ou d'une inscription.
   Future<void> signIn(AuthResult result) async {
+    // Nouveau compte possible : rien du précédent ne reste affiché.
+    await _clearLocalData();
     await ref.read(tokenStoreProvider).write((
       access: result.tokens.access,
       refresh: result.tokens.refresh,
@@ -66,8 +70,19 @@ class SessionController extends Notifier<SessionStatus> {
   /// Session perdue (401 not_authenticated, refresh refusé, compte supprimé).
   Future<void> expire() async {
     await ref.read(tokenStoreProvider).clear();
+    await _clearLocalData();
     state = SessionStatus.signedOut;
     ref.invalidate(meProvider);
+  }
+
+  /// Lectures et images gardées hors ligne : propres à un compte.
+  Future<void> _clearLocalData() async {
+    try {
+      await ref.read(responseCacheProvider).clear();
+      await clearOfflineImages();
+    } on Object {
+      // Cache indisponible : il sera réécrit par les prochaines lectures.
+    }
   }
 }
 
@@ -91,7 +106,8 @@ class MeController extends AsyncNotifier<Me> {
       throw const NotSignedIn();
     }
     final seed = ref.read(sessionProvider.notifier).takeSeed();
-    return seed ?? ref.watch(authRepositoryProvider).getMe();
+    return seed ??
+        cachedLoad(ref, () => ref.watch(authRepositoryProvider).getMe());
   }
 
   /// Remplace l'utilisateur par la réponse d'une écriture (profil,

@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
 import 'package:omeo/core/offline/offline_store.dart';
+import 'package:omeo_client/http_cache.dart';
 
 part 'offline_database.g.dart';
 
@@ -20,14 +21,32 @@ class PendingWrites extends Table {
   Set<Column<Object>> get primaryKey => {id};
 }
 
+/// Réponses GET gardées pour la lecture hors ligne (voir HttpCacheInterceptor).
+@DataClassName('CachedResponseRow')
+class CachedResponses extends Table {
+  TextColumn get key => text()();
+  TextColumn get body => text()();
+  DateTimeColumn get storedAt => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {key};
+}
+
 /// Base locale de l'app (cache et file d'attente hors connexion).
-@DriftDatabase(tables: [PendingWrites])
+@DriftDatabase(tables: [PendingWrites, CachedResponses])
 class OfflineDatabase extends _$OfflineDatabase {
   OfflineDatabase([QueryExecutor? executor])
     : super(executor ?? driftDatabase(name: 'omeo_offline'));
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
+
+  @override
+  MigrationStrategy get migration => MigrationStrategy(
+    onUpgrade: (m, from, to) async {
+      if (from < 2) await m.createTable(cachedResponses);
+    },
+  );
 }
 
 /// File d'attente persistée dans SQLite (drift).
@@ -74,4 +93,33 @@ final class DriftOfflineStore implements OfflineStore {
   @override
   Future<void> remove(String id) =>
       (_db.delete(_db.pendingWrites)..where((t) => t.id.equals(id))).go();
+}
+
+/// Cache des lectures persisté dans SQLite (drift).
+final class DriftResponseCache implements ResponseCache {
+  DriftResponseCache(this._db);
+
+  final OfflineDatabase _db;
+
+  @override
+  Future<CachedResponse?> read(String key) async {
+    final row = await (_db.select(
+      _db.cachedResponses,
+    )..where((t) => t.key.equals(key))).getSingleOrNull();
+    return row == null ? null : (body: row.body, storedAt: row.storedAt);
+  }
+
+  @override
+  Future<void> write(String key, String body, DateTime storedAt) => _db
+      .into(_db.cachedResponses)
+      .insertOnConflictUpdate(
+        CachedResponsesCompanion.insert(
+          key: key,
+          body: body,
+          storedAt: storedAt,
+        ),
+      );
+
+  @override
+  Future<void> clear() => _db.delete(_db.cachedResponses).go();
 }

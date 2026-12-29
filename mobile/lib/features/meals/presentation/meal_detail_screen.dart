@@ -8,6 +8,7 @@ import 'package:omeo/core/api/api_providers.dart';
 import 'package:omeo/core/l10n/error_messages.dart';
 import 'package:omeo/core/l10n/formatters.dart';
 import 'package:omeo/core/l10n/gen/app_localizations.dart';
+import 'package:omeo/core/offline/offline_image.dart';
 import 'package:omeo/features/meals/application/meal_controller.dart';
 import 'package:omeo/features/meals/presentation/meal_type_chips.dart';
 import 'package:omeo_api/omeo_api.dart'
@@ -251,11 +252,9 @@ class _MealContent extends ConsumerWidget {
                     : Semantics(
                         image: true,
                         label: l.appMealDetailPhotoLabel(meal.title),
-                        child: Image.network(
+                        child: OfflineImage(
                           meal.photo!.url,
-                          fit: BoxFit.cover,
-                          errorBuilder: (_, _, _) =>
-                              ColoredBox(color: t.surface2),
+                          placeholder: ColoredBox(color: t.surface2),
                         ),
                       ),
               ),

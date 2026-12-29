@@ -6,6 +6,7 @@ import 'package:omeo/core/api/api_providers.dart';
 import 'package:omeo/core/l10n/error_messages.dart';
 import 'package:omeo/core/l10n/formatters.dart';
 import 'package:omeo/core/l10n/gen/app_localizations.dart';
+import 'package:omeo/core/offline/offline_image.dart';
 import 'package:omeo/features/training/application/session_controller.dart';
 import 'package:omeo/features/training/application/training_controller.dart';
 import 'package:omeo_api/omeo_api.dart'
@@ -140,11 +141,9 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen> {
                 width: double.infinity,
                 child: w.cover == null
                     ? ColoredBox(color: t.infoSoft)
-                    : Image.network(
+                    : OfflineImage(
                         w.cover!.url,
-                        fit: BoxFit.cover,
-                        errorBuilder: (_, _, _) =>
-                            ColoredBox(color: t.infoSoft),
+                        placeholder: ColoredBox(color: t.infoSoft),
                       ),
               ),
               PositionedDirectional(

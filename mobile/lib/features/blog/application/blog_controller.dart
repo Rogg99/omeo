@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:omeo/core/api/api_providers.dart';
+import 'package:omeo/core/offline/read_cache.dart';
 import 'package:omeo/features/blog/data/blog_repository.dart';
 import 'package:omeo_api/omeo_api.dart';
 import 'package:omeo_client/api_failure.dart';
@@ -7,13 +8,17 @@ import 'package:omeo_client/api_failure.dart';
 /// Carrousel « À lire » de l'accueil : les 8 derniers articles.
 final FutureProvider<List<BlogArticleSummary>> homeBlogProvider =
     FutureProvider.autoDispose(
-      (ref) => ref.watch(blogRepositoryProvider).homeArticles(),
+      (ref) => cachedLoad(
+        ref,
+        () => ref.watch(blogRepositoryProvider).homeArticles(),
+      ),
     );
 
 /// Rubriques du blog (filtres de la liste).
 final FutureProvider<List<BlogPillar>> blogPillarsProvider =
     FutureProvider.autoDispose(
-      (ref) => ref.watch(blogRepositoryProvider).pillars(),
+      (ref) =>
+          cachedLoad(ref, () => ref.watch(blogRepositoryProvider).pillars()),
     );
 
 /// Article affiché (adresse dans l'une des langues rédigées).
@@ -21,7 +26,10 @@ final FutureProvider<List<BlogPillar>> blogPillarsProvider =
 // ignore: specify_nonobvious_property_types
 final blogArticleProvider = FutureProvider.autoDispose
     .family<BlogArticle, String>(
-      (ref, slug) => ref.watch(blogRepositoryProvider).article(slug),
+      (ref, slug) => cachedLoad(
+        ref,
+        () => ref.watch(blogRepositoryProvider).article(slug),
+      ),
     );
 
 /// Liste des articles d'une rubrique (null : toutes), chargée page par page.

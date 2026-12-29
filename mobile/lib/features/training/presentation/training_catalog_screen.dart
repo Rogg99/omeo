@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:omeo/core/l10n/error_messages.dart';
 import 'package:omeo/core/l10n/gen/app_localizations.dart';
+import 'package:omeo/core/offline/offline_image.dart';
 import 'package:omeo/features/training/application/training_controller.dart';
 import 'package:omeo/features/training/data/training_repository.dart';
 import 'package:omeo_api/omeo_api.dart'
@@ -210,11 +211,9 @@ class WorkoutRow extends StatelessWidget {
                       if (w.cover == null)
                         ColoredBox(color: t.infoSoft)
                       else
-                        Image.network(
+                        OfflineImage(
                           w.cover!.url,
-                          fit: BoxFit.cover,
-                          errorBuilder: (_, _, _) =>
-                              ColoredBox(color: t.infoSoft),
+                          placeholder: ColoredBox(color: t.infoSoft),
                         ),
                       if (w.locked)
                         PositionedDirectional(
@@ -321,10 +320,9 @@ class _ExerciseCard extends StatelessWidget {
                   if (e.thumbnail == null)
                     ColoredBox(color: t.infoSoft)
                   else
-                    Image.network(
+                    OfflineImage(
                       e.thumbnail!.url,
-                      fit: BoxFit.cover,
-                      errorBuilder: (_, _, _) => ColoredBox(color: t.infoSoft),
+                      placeholder: ColoredBox(color: t.infoSoft),
                     ),
                   if (e.locked)
                     PositionedDirectional(

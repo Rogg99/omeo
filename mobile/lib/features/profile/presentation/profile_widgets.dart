@@ -1,9 +1,9 @@
-import 'package:flutter/material.dart' as material show Image;
 import 'package:flutter/material.dart' hide Image;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show ProviderListenable;
 import 'package:omeo/core/l10n/error_messages.dart';
 import 'package:omeo/core/l10n/gen/app_localizations.dart';
+import 'package:omeo/core/offline/offline_image.dart';
 import 'package:omeo_api/omeo_api.dart' show MeProfile;
 import 'package:omeo_ui/theme/omeo_theme.dart';
 import 'package:omeo_ui/theme/tokens.g.dart';
@@ -146,14 +146,13 @@ class ProfileAvatar extends StatelessWidget {
       child: url == null
           ? fallback
           : ClipOval(
-              child: material.Image.network(
+              child: OfflineImage(
                 url,
+                placeholder: fallback,
                 width: size,
                 height: size,
-                fit: BoxFit.cover,
-                cacheWidth: (size * MediaQuery.devicePixelRatioOf(context))
+                memCacheWidth: (size * MediaQuery.devicePixelRatioOf(context))
                     .round(),
-                errorBuilder: (_, _, _) => fallback,
               ),
             ),
     );

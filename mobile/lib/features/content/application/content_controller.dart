@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:omeo/core/api/api_providers.dart';
+import 'package:omeo/core/offline/read_cache.dart';
 import 'package:omeo/features/content/data/content_repository.dart';
 import 'package:omeo/features/meals/application/dish_controller.dart'
     show DishPortion;
@@ -12,32 +13,43 @@ import 'package:omeo_client/api_failure.dart';
 // ignore: specify_nonobvious_property_types
 final recipesProvider = FutureProvider.autoDispose
     .family<List<RecipeSummary>, RecipeFilter>(
-      (ref, filter) => ref.watch(contentRepositoryProvider).listRecipes(filter),
+      (ref, filter) => cachedLoad(
+        ref,
+        () => ref.watch(contentRepositoryProvider).listRecipes(filter),
+      ),
     );
 
 /// Fiche recette (REC-02, REC-03).
 // ignore: specify_nonobvious_property_types
 final recipeProvider = FutureProvider.autoDispose.family<RecipeDetail, String>(
-  (ref, id) => ref.watch(contentRepositoryProvider).getRecipe(id),
+  (ref, id) =>
+      cachedLoad(ref, () => ref.watch(contentRepositoryProvider).getRecipe(id)),
 );
 
 /// Plantes filtrées (PLA-01).
 // ignore: specify_nonobvious_property_types
 final plantsProvider = FutureProvider.autoDispose
     .family<List<PlantSummary>, PlantFilter>(
-      (ref, filter) => ref.watch(contentRepositoryProvider).listPlants(filter),
+      (ref, filter) => cachedLoad(
+        ref,
+        () => ref.watch(contentRepositoryProvider).listPlants(filter),
+      ),
     );
 
 /// Fiche plante (PLA-02).
 // ignore: specify_nonobvious_property_types
 final plantProvider = FutureProvider.autoDispose.family<PlantDetail, String>(
-  (ref, id) => ref.watch(contentRepositoryProvider).getPlant(id),
+  (ref, id) =>
+      cachedLoad(ref, () => ref.watch(contentRepositoryProvider).getPlant(id)),
 );
 
 /// Prévention (PRV-01, PRV-02).
 final FutureProvider<PreventionOverview> preventionProvider =
     FutureProvider.autoDispose(
-      (ref) => ref.watch(contentRepositoryProvider).getPrevention(),
+      (ref) => cachedLoad(
+        ref,
+        () => ref.watch(contentRepositoryProvider).getPrevention(),
+      ),
     );
 
 /// Écritures des contenus : favoris, conseils lus, ajout d'une recette au

@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
+import 'package:omeo/core/offline/read_cache.dart';
 import 'package:omeo/features/auth/application/session.dart';
 import 'package:omeo/features/auth/data/auth_repository.dart';
 import 'package:omeo/features/auth/data/social_sign_in.dart';
@@ -103,7 +104,10 @@ pendingLegalDocumentsProvider = FutureProvider.autoDispose
 /// Lecture d'un document légal.
 final FutureProviderFamily<LegalDocument, LegalKind> legalDocumentProvider =
     FutureProvider.autoDispose.family<LegalDocument, LegalKind>(
-      (ref, kind) => ref.watch(authRepositoryProvider).getLegalDocument(kind),
+      (ref, kind) => cachedLoad(
+        ref,
+        () => ref.watch(authRepositoryProvider).getLegalDocument(kind),
+      ),
     );
 
 /// Acceptation des nouvelles versions (SYS-05), puis relecture de /me.

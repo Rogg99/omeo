@@ -6,6 +6,7 @@ import 'package:intl/intl.dart';
 import 'package:omeo/core/l10n/error_messages.dart';
 import 'package:omeo/core/l10n/formatters.dart';
 import 'package:omeo/core/l10n/gen/app_localizations.dart';
+import 'package:omeo/core/offline/offline_image.dart';
 import 'package:omeo/core/units/units.dart';
 import 'package:omeo/features/auth/application/session.dart';
 import 'package:omeo/features/profile/application/unit_preferences.dart';
@@ -467,11 +468,10 @@ class _MealThumb extends StatelessWidget {
                 color: t.surface2,
                 child: OmeoIcon(OmeoIcons.utensils, size: 18, color: t.text3),
               )
-            : Image.network(
+            : OfflineImage(
                 url,
-                fit: BoxFit.cover,
-                cacheWidth: 132,
-                errorBuilder: (_, _, _) => ColoredBox(color: t.surface2),
+                placeholder: ColoredBox(color: t.surface2),
+                memCacheWidth: 132,
               ),
       ),
     );

@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:omeo/core/api/api_providers.dart';
+import 'package:omeo/core/offline/read_cache.dart';
 import 'package:omeo/features/training/data/training_repository.dart';
 import 'package:omeo_api/omeo_api.dart';
 import 'package:omeo_client/api_failure.dart';
@@ -13,30 +14,40 @@ import 'package:path_provider/path_provider.dart';
 // ignore: specify_nonobvious_property_types
 final workoutsProvider = FutureProvider.autoDispose
     .family<List<WorkoutSummary>, WorkoutFilter>(
-      (ref, filter) =>
-          ref.watch(trainingRepositoryProvider).listWorkouts(filter),
+      (ref, filter) => cachedLoad(
+        ref,
+        () => ref.watch(trainingRepositoryProvider).listWorkouts(filter),
+      ),
     );
 
 /// Exercices filtrés (EXO-01).
 // ignore: specify_nonobvious_property_types
 final exercisesProvider = FutureProvider.autoDispose
     .family<List<ExerciseSummary>, ExerciseFilter>(
-      (ref, filter) =>
-          ref.watch(trainingRepositoryProvider).listExercises(filter),
+      (ref, filter) => cachedLoad(
+        ref,
+        () => ref.watch(trainingRepositoryProvider).listExercises(filter),
+      ),
     );
 
 /// Détail d'une séance (EXO-04).
 // ignore: specify_nonobvious_property_types
 final workoutProvider = FutureProvider.autoDispose
     .family<WorkoutDetail, String>(
-      (ref, id) => ref.watch(trainingRepositoryProvider).getWorkout(id),
+      (ref, id) => cachedLoad(
+        ref,
+        () => ref.watch(trainingRepositoryProvider).getWorkout(id),
+      ),
     );
 
 /// Fiche d'un exercice (EXO-02).
 // ignore: specify_nonobvious_property_types
 final exerciseProvider = FutureProvider.autoDispose
     .family<ExerciseDetail, String>(
-      (ref, id) => ref.watch(trainingRepositoryProvider).getExercise(id),
+      (ref, id) => cachedLoad(
+        ref,
+        () => ref.watch(trainingRepositoryProvider).getExercise(id),
+      ),
     );
 
 /// Vidéos téléchargées pour le hors connexion (Plus), une par exercice.

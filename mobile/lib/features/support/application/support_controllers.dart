@@ -2,6 +2,7 @@ import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
+import 'package:omeo/core/offline/read_cache.dart';
 import 'package:omeo/features/profile/data/photo_picker.dart';
 import 'package:omeo/features/support/data/device_details.dart';
 import 'package:omeo/features/support/data/support_repository.dart';
@@ -11,18 +12,25 @@ import 'package:uuid/uuid.dart';
 SupportRepository _repo(Ref ref) => ref.read(supportRepositoryProvider);
 
 final FutureProvider<List<FaqSection>> faqProvider = FutureProvider.autoDispose(
-  (ref) => ref.watch(supportRepositoryProvider).listFaq(),
+  (ref) =>
+      cachedLoad(ref, () => ref.watch(supportRepositoryProvider).listFaq()),
 );
 
 final FutureProvider<List<TicketSummary>> ticketsProvider =
     FutureProvider.autoDispose(
-      (ref) => ref.watch(supportRepositoryProvider).listTickets(),
+      (ref) => cachedLoad(
+        ref,
+        () => ref.watch(supportRepositoryProvider).listTickets(),
+      ),
     );
 
 final FutureProviderFamily<TicketDetail, String> ticketProvider = FutureProvider
     .autoDispose
     .family(
-      (ref, id) => ref.watch(supportRepositoryProvider).getTicket(id),
+      (ref, id) => cachedLoad(
+        ref,
+        () => ref.watch(supportRepositoryProvider).getTicket(id),
+      ),
     );
 
 /// Recherche et rubrique choisies dans l'aide (SUP-01).

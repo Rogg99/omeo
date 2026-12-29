@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:omeo/core/api/api_providers.dart';
+import 'package:omeo/core/offline/read_cache.dart';
 import 'package:omeo/features/meals/data/meals_repository.dart';
 import 'package:omeo_api/omeo_api.dart';
 import 'package:omeo_client/api_failure.dart';
@@ -14,7 +15,8 @@ const undoDelay = Duration(seconds: 5);
 // Le type d'une famille de providers n'est pas exporté par Riverpod 3.
 // ignore: specify_nonobvious_property_types
 final mealProvider = FutureProvider.autoDispose.family<Meal, String>(
-  (ref, id) => ref.watch(mealsRepositoryProvider).getMeal(id),
+  (ref, id) =>
+      cachedLoad(ref, () => ref.watch(mealsRepositoryProvider).getMeal(id)),
 );
 
 /// Repas dont la suppression attend la fin du délai d'annulation. Le journal
@@ -91,7 +93,10 @@ class MealActions {
 
 /// « N de tes corrections améliorent Omeo » (F13).
 final FutureProvider<int> contributionsProvider = FutureProvider(
-  (ref) => ref.watch(mealsRepositoryProvider).getContributions(),
+  (ref) => cachedLoad(
+    ref,
+    () => ref.watch(mealsRepositoryProvider).getContributions(),
+  ),
 );
 
 final Provider<MealActions> mealActionsProvider = Provider(

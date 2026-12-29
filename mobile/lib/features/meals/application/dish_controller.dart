@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:omeo/core/offline/read_cache.dart';
 import 'package:omeo/features/meals/application/meal_writer.dart';
 import 'package:omeo/features/meals/data/meals_repository.dart';
 import 'package:omeo_api/omeo_api.dart';
@@ -23,7 +24,8 @@ enum DishPortion {
 // Le type d'une famille de providers n'est pas exporté par Riverpod 3.
 // ignore: specify_nonobvious_property_types
 final dishProvider = FutureProvider.autoDispose.family<DishDetail, String>(
-  (ref, id) => ref.watch(mealsRepositoryProvider).getDish(id),
+  (ref, id) =>
+      cachedLoad(ref, () => ref.watch(mealsRepositoryProvider).getDish(id)),
 );
 
 /// Type de repas proposé selon l'heure (modifiable par l'utilisateur).

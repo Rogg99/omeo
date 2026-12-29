@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:omeo/core/offline/offline_image.dart';
 import 'package:omeo_api/omeo_api.dart' as api show Image;
 import 'package:omeo_ui/theme/omeo_theme.dart';
 
@@ -20,13 +21,9 @@ class RemoteImage extends StatelessWidget {
       width: width,
       child: url == null
           ? placeholder
-          : Image.network(
+          : OfflineImage(
               url,
-              fit: BoxFit.cover,
-              excludeFromSemantics: true,
-              errorBuilder: (_, _, _) => placeholder,
-              loadingBuilder: (_, child, progress) =>
-                  progress == null ? child : placeholder,
+              placeholder: placeholder,
             ),
     );
   }

@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:omeo/core/api/api_providers.dart';
+import 'package:omeo/core/offline/read_cache.dart';
 import 'package:omeo/features/subscription/data/store_billing.dart';
 import 'package:omeo/features/subscription/data/subscription_repository.dart';
 import 'package:omeo_api/omeo_api.dart';
@@ -10,7 +11,10 @@ import 'package:uuid/uuid.dart';
 /// État de l'abonnement, tel que calculé par l'API.
 final FutureProvider<SubscriptionState> subscriptionProvider =
     FutureProvider.autoDispose(
-      (ref) => ref.watch(subscriptionRepositoryProvider).getSubscription(),
+      (ref) => cachedLoad(
+        ref,
+        () => ref.watch(subscriptionRepositoryProvider).getSubscription(),
+      ),
     );
 
 /// Offres, avec le prix affiché par le store quand il est connu.
@@ -25,7 +29,10 @@ String? storeProductId(PlanCatalogPlansInner plan) =>
 /// Offres et comparaison Free / Plus (GET /billing/plans).
 final FutureProvider<PlanCatalog> planCatalogProvider =
     FutureProvider.autoDispose(
-      (ref) => ref.watch(subscriptionRepositoryProvider).listPlans(),
+      (ref) => cachedLoad(
+        ref,
+        () => ref.watch(subscriptionRepositoryProvider).listPlans(),
+      ),
     );
 
 final FutureProvider<List<PlanOffer>> planOffersProvider =
@@ -121,7 +128,10 @@ final Provider<PurchaseActions> purchaseActionsProvider = Provider(
 /// Parrainage (GET /me/referral).
 final FutureProvider<ReferralOverview> referralProvider =
     FutureProvider.autoDispose(
-      (ref) => ref.watch(subscriptionRepositoryProvider).getReferral(),
+      (ref) => cachedLoad(
+        ref,
+        () => ref.watch(subscriptionRepositoryProvider).getReferral(),
+      ),
     );
 
 /// Historique des paiements, tous canaux confondus.

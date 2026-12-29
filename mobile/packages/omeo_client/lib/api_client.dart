@@ -5,6 +5,7 @@ import 'package:dio/dio.dart';
 import 'package:dio/io.dart';
 import 'package:omeo_api/omeo_api.dart';
 import 'package:omeo_client/global_errors.dart';
+import 'package:omeo_client/http_cache.dart';
 import 'package:omeo_client/interceptors.dart';
 import 'package:omeo_client/tls_roots.dart';
 import 'package:omeo_client/token_store.dart';
@@ -28,6 +29,9 @@ OmeoApi buildApiClient({
   required ApiClientOptions options,
   required TokenStore tokens,
   required GlobalErrorBus errors,
+
+  /// Cache des lectures (hors ligne d'abord) ; null : toujours le réseau.
+  HttpCacheInterceptor? cache,
 }) {
   BaseOptions base() => BaseOptions(
     baseUrl: options.baseUrl,
@@ -73,9 +77,11 @@ OmeoApi buildApiClient({
         return (access: t.access, refresh: t.refresh);
       },
     ),
+    ?cache,
     GlobalErrorInterceptor(errors),
     if (log != null) RequestLogInterceptor(log, bodies: true),
   ]);
+  cache?.dio = dio;
   return OmeoApi(dio: dio);
 }
 

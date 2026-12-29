@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:omeo/core/api/api_providers.dart';
+import 'package:omeo/core/offline/read_cache.dart';
 import 'package:omeo/features/programs/data/programs_repository.dart';
 import 'package:omeo_api/omeo_api.dart';
 import 'package:omeo_client/api_failure.dart';
@@ -9,23 +10,30 @@ import 'package:omeo_client/api_failure.dart';
 // ignore: specify_nonobvious_property_types
 final programsProvider = FutureProvider.autoDispose
     .family<List<ProgramSummary>, Goal?>(
-      (ref, goal) =>
-          ref.watch(programsRepositoryProvider).listPrograms(goal: goal),
+      (ref, goal) => cachedLoad(
+        ref,
+        () => ref.watch(programsRepositoryProvider).listPrograms(goal: goal),
+      ),
     );
 
 /// Fiche d'un programme (PRG-02).
 // ignore: specify_nonobvious_property_types
 final programProvider = FutureProvider.autoDispose
     .family<ProgramDetail, String>(
-      (ref, id) => ref.watch(programsRepositoryProvider).getProgram(id),
+      (ref, id) => cachedLoad(
+        ref,
+        () => ref.watch(programsRepositoryProvider).getProgram(id),
+      ),
     );
 
 /// Programme actif pour un jour (`null` : aujourd'hui), ou `null` si aucun.
 // ignore: specify_nonobvious_property_types
 final activeProgramProvider = FutureProvider.autoDispose
     .family<Enrollment?, DateTime?>(
-      (ref, date) =>
-          ref.watch(programsRepositoryProvider).getActive(date: date),
+      (ref, date) => cachedLoad(
+        ref,
+        () => ref.watch(programsRepositoryProvider).getActive(date: date),
+      ),
     );
 
 /// Écritures des programmes. Les refus de l'API passent par le bus global,

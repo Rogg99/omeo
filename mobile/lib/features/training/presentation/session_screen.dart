@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:omeo/core/l10n/error_messages.dart';
 import 'package:omeo/core/l10n/gen/app_localizations.dart';
+import 'package:omeo/core/offline/offline_image.dart';
 import 'package:omeo/features/training/application/screen_awake.dart';
 import 'package:omeo/features/training/application/session_controller.dart';
 import 'package:omeo/features/training/application/training_controller.dart';
@@ -535,10 +536,9 @@ class _RestBody extends StatelessWidget {
                     dimension: 64,
                     child: next.step.exercise.video.poster == null
                         ? ColoredBox(color: onRest.withValues(alpha: 0.12))
-                        : Image.network(
+                        : OfflineImage(
                             next.step.exercise.video.poster!.url,
-                            fit: BoxFit.cover,
-                            errorBuilder: (_, _, _) => ColoredBox(
+                            placeholder: ColoredBox(
                               color: onRest.withValues(alpha: 0.12),
                             ),
                           ),

@@ -170,7 +170,12 @@ class RequestLogInterceptor extends Interceptor {
     Response<dynamic> response,
     ResponseInterceptorHandler handler,
   ) {
-    _write(response.requestOptions, response.statusCode, null);
+    final cached = response.headers.value('x-omeo-cache') != null;
+    _write(
+      response.requestOptions,
+      response.statusCode,
+      cached ? 'cache' : null,
+    );
     if (bodies) _body(response.data);
     handler.next(response);
   }

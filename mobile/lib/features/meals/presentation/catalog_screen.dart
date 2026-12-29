@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:omeo/core/l10n/error_messages.dart';
 import 'package:omeo/core/l10n/gen/app_localizations.dart';
+import 'package:omeo/core/offline/offline_image.dart';
 import 'package:omeo/features/meals/application/catalog_controller.dart';
 import 'package:omeo_api/omeo_api.dart' show DishSummary;
 import 'package:omeo_ui/theme/omeo_theme.dart';
@@ -238,10 +239,9 @@ class DishThumb extends StatelessWidget {
         dimension: size,
         child: url == null
             ? placeholder
-            : Image.network(
+            : OfflineImage(
                 url!,
-                fit: BoxFit.cover,
-                errorBuilder: (_, _, _) => placeholder,
+                placeholder: placeholder,
               ),
       ),
     );

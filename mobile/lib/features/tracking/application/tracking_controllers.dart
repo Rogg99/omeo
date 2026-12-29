@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:omeo/core/offline/offline_queue.dart';
 import 'package:omeo/core/offline/offline_store.dart';
+import 'package:omeo/core/offline/read_cache.dart';
 import 'package:omeo/features/auth/application/session.dart';
 import 'package:omeo/features/tracking/application/home_controller.dart';
 import 'package:omeo/features/tracking/data/health.dart';
@@ -33,13 +34,19 @@ final NotifierProvider<JournalDay, DateTime> journalDayProvider =
 /// Journal d'un jour (HIS-01, HIS-04).
 final FutureProviderFamily<DayDetail, DateTime> dayDetailProvider =
     FutureProvider.family(
-      (ref, date) => ref.watch(trackingRepositoryProvider).getDay(date),
+      (ref, date) => cachedLoad(
+        ref,
+        () => ref.watch(trackingRepositoryProvider).getDay(date),
+      ),
     );
 
 /// État des jours d'un mois (HIS-02). Clé : premier jour du mois.
 final FutureProviderFamily<List<GetCalendar200ResponseInner>, DateTime>
 calendarProvider = FutureProvider.autoDispose.family(
-  (ref, month) => ref.watch(trackingRepositoryProvider).getCalendar(month),
+  (ref, month) => cachedLoad(
+    ref,
+    () => ref.watch(trackingRepositoryProvider).getCalendar(month),
+  ),
 );
 
 /// Issue d'une écriture du suivi : réponse de l'API, ou mise en attente du
@@ -153,8 +160,12 @@ final Provider<bool> longRangeAllowedProvider = Provider(
 /// Courbe d'un nutriment sur une période.
 final FutureProviderFamily<Progress, ProgressSelection> progressProvider =
     FutureProvider.family(
-      (ref, s) =>
-          ref.watch(trackingRepositoryProvider).getProgress(s.metric, s.range),
+      (ref, s) => cachedLoad(
+        ref,
+        () => ref
+            .watch(trackingRepositoryProvider)
+            .getProgress(s.metric, s.range),
+      ),
     );
 
 // ───────────────────────────── Poids ─────────────────────────────
@@ -173,7 +184,10 @@ final NotifierProvider<WeightRangeController, WeightRange> weightRangeProvider =
 
 final FutureProviderFamily<WeightOverview, WeightRange> weightsProvider =
     FutureProvider.family(
-      (ref, range) => ref.watch(trackingRepositoryProvider).getWeights(range),
+      (ref, range) => cachedLoad(
+        ref,
+        () => ref.watch(trackingRepositoryProvider).getWeights(range),
+      ),
     );
 
 /// Pesées (PRO-07) : l'API recalcule les objectifs à chaque mesure.

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:omeo/core/api/api_providers.dart';
+import 'package:omeo/core/offline/read_cache.dart';
 import 'package:omeo/features/auth/application/session.dart';
 import 'package:omeo/features/auth/data/auth_repository.dart';
 import 'package:omeo/features/onboarding/data/onboarding_draft.dart';
@@ -53,14 +54,20 @@ final onboardingProvider =
 
 /// Configuration publique de l'app (versions légales, essai).
 final publicConfigProvider = FutureProvider<AppConfig>(
-  (ref) => ref.watch(onboardingRepositoryProvider).getAppConfig(),
+  (ref) => cachedLoad(
+    ref,
+    () => ref.watch(onboardingRepositoryProvider).getAppConfig(),
+  ),
 );
 
 /// Suggestions de villes pour une saisie ; vide : villes populaires.
 final FutureProviderFamily<List<City>, String> citySearchProvider =
     FutureProvider.autoDispose.family<List<City>, String>(
-      (ref, query) =>
-          ref.watch(onboardingRepositoryProvider).searchCities(query: query),
+      (ref, query) => cachedLoad(
+        ref,
+        () =>
+            ref.watch(onboardingRepositoryProvider).searchCities(query: query),
+      ),
     );
 
 /// Vérification d'un code d'invitation avant l'inscription.

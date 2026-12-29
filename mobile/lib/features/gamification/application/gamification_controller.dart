@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:omeo/core/api/api_providers.dart';
+import 'package:omeo/core/offline/read_cache.dart';
 import 'package:omeo/features/gamification/data/gamification_repository.dart';
 import 'package:omeo_api/omeo_api.dart';
 import 'package:omeo_client/api_failure.dart';
@@ -7,13 +8,19 @@ import 'package:omeo_client/api_failure.dart';
 /// Catalogue des challenges (CHA-01).
 final FutureProvider<List<ChallengeSummary>> challengesProvider =
     FutureProvider.autoDispose(
-      (ref) => ref.watch(gamificationRepositoryProvider).listChallenges(),
+      (ref) => cachedLoad(
+        ref,
+        () => ref.watch(gamificationRepositoryProvider).listChallenges(),
+      ),
     );
 
 /// Mes challenges en cours (CHA-01).
 final FutureProvider<List<Participation>> activeChallengesProvider =
     FutureProvider.autoDispose(
-      (ref) => ref.watch(gamificationRepositoryProvider).listActive(),
+      (ref) => cachedLoad(
+        ref,
+        () => ref.watch(gamificationRepositoryProvider).listActive(),
+      ),
     );
 
 /// Un challenge du catalogue.
@@ -21,21 +28,29 @@ final FutureProvider<List<Participation>> activeChallengesProvider =
 // ignore: specify_nonobvious_property_types
 final challengeProvider = FutureProvider.autoDispose
     .family<ChallengeSummary, String>(
-      (ref, id) => ref.watch(gamificationRepositoryProvider).getChallenge(id),
+      (ref, id) => cachedLoad(
+        ref,
+        () => ref.watch(gamificationRepositoryProvider).getChallenge(id),
+      ),
     );
 
 /// Une participation (CHA-02 à CHA-04).
 // ignore: specify_nonobvious_property_types
 final participationProvider = FutureProvider.autoDispose
     .family<Participation, String>(
-      (ref, id) =>
-          ref.watch(gamificationRepositoryProvider).getParticipation(id),
+      (ref, id) => cachedLoad(
+        ref,
+        () => ref.watch(gamificationRepositoryProvider).getParticipation(id),
+      ),
     );
 
 /// Récompenses (REW-01).
 final FutureProvider<RewardsOverview> rewardsProvider =
     FutureProvider.autoDispose(
-      (ref) => ref.watch(gamificationRepositoryProvider).getRewards(),
+      (ref) => cachedLoad(
+        ref,
+        () => ref.watch(gamificationRepositoryProvider).getRewards(),
+      ),
     );
 
 /// Le quota « un challenge à la fois » (Free) est-il atteint ?

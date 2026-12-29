@@ -7,6 +7,7 @@ import 'package:omeo/core/api/api_providers.dart';
 import 'package:omeo/core/l10n/error_messages.dart';
 import 'package:omeo/core/l10n/formatters.dart';
 import 'package:omeo/core/l10n/gen/app_localizations.dart';
+import 'package:omeo/core/offline/offline_image.dart';
 import 'package:omeo/features/meals/application/dish_controller.dart';
 import 'package:omeo/features/meals/application/meal_writer.dart';
 import 'package:omeo/features/meals/presentation/catalog_screen.dart';
@@ -201,11 +202,9 @@ class _DishContent extends StatelessWidget {
                   width: double.infinity,
                   child: dish.image == null
                       ? ColoredBox(color: t.primarySoft)
-                      : Image.network(
+                      : OfflineImage(
                           dish.image!.url,
-                          fit: BoxFit.cover,
-                          errorBuilder: (_, _, _) =>
-                              ColoredBox(color: t.primarySoft),
+                          placeholder: ColoredBox(color: t.primarySoft),
                         ),
                 ),
               ),

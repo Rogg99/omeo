@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:omeo/core/api/api_providers.dart';
+import 'package:omeo/core/offline/read_cache.dart';
 import 'package:omeo/features/activity/data/activity_repository.dart';
 import 'package:omeo/features/activity/data/health_reader.dart';
 import 'package:omeo_api/omeo_api.dart';
@@ -9,13 +10,19 @@ import 'package:uuid/uuid.dart';
 /// Aperçu de l'activité du jour (GET /me/activity).
 final FutureProvider<ActivityOverview> activityOverviewProvider =
     FutureProvider.autoDispose(
-      (ref) => ref.watch(activityRepositoryProvider).getOverview(),
+      (ref) => cachedLoad(
+        ref,
+        () => ref.watch(activityRepositoryProvider).getOverview(),
+      ),
     );
 
 /// Analyses croisées de la semaine (Plus).
 final FutureProvider<List<Insight>> insightsProvider =
     FutureProvider.autoDispose(
-      (ref) => ref.watch(activityRepositoryProvider).listInsights(),
+      (ref) => cachedLoad(
+        ref,
+        () => ref.watch(activityRepositoryProvider).listInsights(),
+      ),
     );
 
 /// Issue d'une connexion à la source santé.

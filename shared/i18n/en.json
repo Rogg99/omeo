@@ -1382,6 +1382,21 @@
       "comment_hint": "A word to help us (optional)",
       "send": "Send",
       "thanks": "Thanks for your feedback!"
+    },
+    "offer": {
+      "title": "Your offer",
+      "decline": "No thanks",
+      "error_title": "Offer unavailable",
+      "none_title": "No current offer",
+      "none_body": "You have no active offer right now."
+    },
+    "year_review": {
+      "title": "Your year",
+      "error_title": "Review unavailable",
+      "headline": "{name}, your {year} with Omeo",
+      "best_streak": "Best streak: {count, plural, one {# day} other {# days}}",
+      "badges": "{count, plural, one {# badge earned} other {# badges earned}}",
+      "top_dishes": "Your favourite dishes"
     }
   },
   "web": {

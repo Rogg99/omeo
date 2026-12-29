@@ -1278,5 +1278,16 @@
   "appSurveyHigh": "Absolutely",
   "appSurveyCommentHint": "A word to help us (optional)",
   "appSurveySend": "Send",
-  "appSurveyThanks": "Thanks for your feedback!"
+  "appSurveyThanks": "Thanks for your feedback!",
+  "appOfferTitle": "Your offer",
+  "appOfferDecline": "No thanks",
+  "appOfferErrorTitle": "Offer unavailable",
+  "appOfferNoneTitle": "No current offer",
+  "appOfferNoneBody": "You have no active offer right now.",
+  "appYearReviewTitle": "Your year",
+  "appYearReviewErrorTitle": "Review unavailable",
+  "appYearReviewHeadline": "{name}, your {year} with Omeo",
+  "appYearReviewBestStreak": "Best streak: {count, plural, one {{count} day} other {{count} days}}",
+  "appYearReviewBadges": "{count, plural, one {{count} badge earned} other {{count} badges earned}}",
+  "appYearReviewTopDishes": "Your favourite dishes"
 }

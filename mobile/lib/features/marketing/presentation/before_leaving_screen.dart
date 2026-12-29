@@ -10,7 +10,8 @@ import 'package:omeo_api/omeo_api.dart'
         CancelFlowResult,
         CancelFlowResultStatusEnum,
         CancelReason,
-        RetentionOfferKind;
+        RetentionOfferKind,
+        RetentionOfferOffer;
 import 'package:omeo_client/api_failure.dart';
 import 'package:omeo_ui/theme/omeo_theme.dart';
 import 'package:omeo_ui/theme/tokens.g.dart';
@@ -103,8 +104,10 @@ class _BeforeLeavingScreenState extends ConsumerState<BeforeLeavingScreen> {
             Expanded(
               child: result == null
                   ? _Reasons(busy: _busy, onChoose: _choose)
-                  : _Offer(
-                      result: result,
+                  : RetentionOfferView(
+                      kind: result.offerKind,
+                      offer: result.offer,
+                      declineLabel: l.appLeavingContinue,
                       busy: _busy,
                       onAccept: () => unawaited(_answer(accept: true)),
                       onDecline: () => unawaited(_answer(accept: false)),
@@ -157,34 +160,41 @@ class _Reasons extends StatelessWidget {
   }
 }
 
-class _Offer extends StatelessWidget {
-  const _Offer({
-    required this.result,
+/// Titre d'une offre de rétention ou de reconquête.
+String retentionOfferHeadline(
+  AppLocalizations l,
+  RetentionOfferKind kind,
+  RetentionOfferOffer offer,
+) => switch (kind) {
+  RetentionOfferKind.discount => l.appLeavingOfferDiscount(
+    '${offer.percent ?? 0}',
+    offer.months ?? 1,
+  ),
+  RetentionOfferKind.pause => l.appLeavingOfferPause(offer.months ?? 1),
+  RetentionOfferKind.freeDays => l.appLeavingOfferFreeDays(offer.days ?? 0),
+  RetentionOfferKind.program => l.appLeavingOfferProgram,
+  RetentionOfferKind.none => '',
+};
+
+/// Offre présentée en carte, avec « J'en profite » et un refus libellé
+/// selon le parcours.
+class RetentionOfferView extends StatelessWidget {
+  const RetentionOfferView({
+    required this.kind,
+    required this.offer,
+    required this.declineLabel,
     required this.busy,
     required this.onAccept,
     required this.onDecline,
+    super.key,
   });
 
-  final CancelFlowResult result;
+  final RetentionOfferKind kind;
+  final RetentionOfferOffer offer;
+  final String declineLabel;
   final bool busy;
   final VoidCallback onAccept;
   final VoidCallback onDecline;
-
-  String _headline(AppLocalizations l) {
-    final offer = result.offer;
-    return switch (result.offerKind) {
-      RetentionOfferKind.discount => l.appLeavingOfferDiscount(
-        '${offer.percent ?? 0}',
-        offer.months ?? 1,
-      ),
-      RetentionOfferKind.pause => l.appLeavingOfferPause(offer.months ?? 1),
-      RetentionOfferKind.freeDays => l.appLeavingOfferFreeDays(
-        offer.days ?? 0,
-      ),
-      RetentionOfferKind.program => l.appLeavingOfferProgram,
-      RetentionOfferKind.none => '',
-    };
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -209,7 +219,7 @@ class _Offer extends StatelessWidget {
               Semantics(
                 header: true,
                 child: Text(
-                  _headline(l),
+                  retentionOfferHeadline(l, kind, offer),
                   style: text.headlineMedium?.copyWith(color: t.onPrimary),
                 ),
               ),
@@ -230,7 +240,7 @@ class _Offer extends StatelessWidget {
         ),
         const SizedBox(height: OmeoTokens.space3),
         OmeoButton(
-          label: l.appLeavingContinue,
+          label: declineLabel,
           variant: OmeoButtonVariant.ghost,
           onPressed: busy ? null : onDecline,
         ),

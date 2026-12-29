@@ -72,6 +72,31 @@ final class MarketingMockRepository implements MarketingRepository {
   );
 
   @override
+  Future<YearReview> yearReview() => _backend.call(
+    () => YearReview(
+      year: DateTime.now().year - 1,
+      meals: 612,
+      daysTracked: 241,
+      bestStreak: 47,
+      badges: 9,
+      topDishes: const ['Ndolé', 'Poulet DG', 'Riz sauté'],
+      firstName: 'Awa',
+    ),
+  );
+
+  @override
+  Future<RetentionOffer?> currentOffer() => _backend.call(
+    () => RetentionOffer(
+      id: '0194f7a0-0000-7000-8000-000000000302',
+      reason: 'winback',
+      offerKind: RetentionOfferKind.discount,
+      offer: RetentionOfferOffer(percent: 40, months: 2),
+      status: RetentionOfferStatusEnum.offered,
+      expiresAt: DateTime.now().add(const Duration(days: 2)),
+    ),
+  );
+
+  @override
   Future<bool> surveyDue() =>
       _backend.call(() => _backend.state[_surveyKey] != true);
 

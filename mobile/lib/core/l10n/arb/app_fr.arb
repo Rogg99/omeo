@@ -4574,5 +4574,48 @@
   "appSurveySend": "Envoyer",
   "@appSurveySend": {},
   "appSurveyThanks": "Merci pour ton avis !",
-  "@appSurveyThanks": {}
+  "@appSurveyThanks": {},
+  "appOfferTitle": "Ton offre",
+  "@appOfferTitle": {},
+  "appOfferDecline": "Non merci",
+  "@appOfferDecline": {},
+  "appOfferErrorTitle": "Offre indisponible",
+  "@appOfferErrorTitle": {},
+  "appOfferNoneTitle": "Aucune offre en cours",
+  "@appOfferNoneTitle": {},
+  "appOfferNoneBody": "Tu n'as pas d'offre active pour le moment.",
+  "@appOfferNoneBody": {},
+  "appYearReviewTitle": "Ton année",
+  "@appYearReviewTitle": {},
+  "appYearReviewErrorTitle": "Bilan indisponible",
+  "@appYearReviewErrorTitle": {},
+  "appYearReviewHeadline": "{name}, ton année {year} avec Omeo",
+  "@appYearReviewHeadline": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "appYearReviewBestStreak": "Meilleure série : {count, plural, one {{count} jour} other {{count} jours}}",
+  "@appYearReviewBestStreak": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "appYearReviewBadges": "{count, plural, one {{count} badge gagné} other {{count} badges gagnés}}",
+  "@appYearReviewBadges": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "appYearReviewTopDishes": "Tes plats préférés",
+  "@appYearReviewTopDishes": {}
 }

@@ -9,6 +9,7 @@ import 'package:omeo/core/l10n/gen/app_localizations.dart';
 import 'package:omeo/features/auth/application/session.dart';
 import 'package:omeo/features/auth/auth_paths.dart';
 import 'package:omeo/features/auth/presentation/consent_screens.dart';
+import 'package:omeo/features/marketing/application/attribution_reporter.dart';
 import 'package:omeo/features/meals/meals_paths.dart';
 import 'package:omeo/features/notifications/presentation/push_listener.dart';
 import 'package:omeo/features/profile/application/app_settings.dart';
@@ -182,6 +183,9 @@ class _GlobalErrorListenerState extends ConsumerState<GlobalErrorListener> {
   Widget build(BuildContext context) {
     // Documents à réaccepter signalés par /me, avant tout refus de l'API.
     ref.listen(meProvider, (_, next) {
+      if (next.hasValue) {
+        unawaited(ref.read(attributionReporterProvider).reportOnce());
+      }
       final pending = next.value?.pendingDocuments ?? const [];
       if (pending.isNotEmpty) {
         unawaited(_showConsent([for (final d in pending) d.kind.value]));

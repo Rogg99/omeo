@@ -8,6 +8,7 @@ import 'package:omeo/core/api/api_providers.dart';
 import 'package:omeo/core/config/app_config.dart';
 import 'package:omeo/core/platform/external_links.dart';
 import 'package:omeo/features/marketing/presentation/before_leaving_screen.dart';
+import 'package:omeo/features/marketing/presentation/offer_screen.dart';
 import 'package:omeo/features/subscription/data/subscription_repository.dart';
 import 'package:omeo/features/subscription/presentation/payments_screen.dart';
 import 'package:omeo/features/subscription/presentation/paywall_screen.dart';
@@ -79,6 +80,10 @@ FeatureRoutes subscriptionRoutes(Ref ref) {
           ),
         ),
         routes: [
+          GoRoute(
+            path: 'offer',
+            builder: (context, state) => OfferScreen(onBack: context.pop),
+          ),
           GoRoute(
             path: 'leave',
             builder: (context, state) {

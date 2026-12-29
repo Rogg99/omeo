@@ -14,6 +14,11 @@ abstract interface class MarketingRepository {
 
   Future<WeeklyCard> weeklyCard();
 
+  Future<YearReview> yearReview();
+
+  /// Offre de rétention ou de reconquête en cours, s'il y en a une.
+  Future<RetentionOffer?> currentOffer();
+
   /// Vrai quand l'API propose le sondage (au plus une fois par trimestre).
   Future<bool> surveyDue();
 
@@ -52,6 +57,13 @@ final class MarketingApiRepository implements MarketingRepository {
   Future<WeeklyCard> weeklyCard() => guardApi(_marketing.getWeeklyCard);
 
   @override
+  Future<YearReview> yearReview() => guardApi(_marketing.getYearReview);
+
+  @override
+  Future<RetentionOffer?> currentOffer() async =>
+      (await guardApi(_marketing.getRetentionOffer)).offer;
+
+  @override
   Future<bool> surveyDue() async => (await guardApi(_marketing.getSurvey)).due;
 
   @override
@@ -88,3 +100,15 @@ final FutureProvider<bool> surveyDueProvider = FutureProvider.autoDispose<bool>(
     }
   },
 );
+
+/// Bilan de l'année écoulée.
+final FutureProvider<YearReview> yearReviewProvider =
+    FutureProvider.autoDispose(
+      (ref) => ref.watch(marketingRepositoryProvider).yearReview(),
+    );
+
+/// Offre en cours (ou aucune).
+final FutureProvider<RetentionOffer?> currentOfferProvider =
+    FutureProvider.autoDispose(
+      (ref) => ref.watch(marketingRepositoryProvider).currentOffer(),
+    );

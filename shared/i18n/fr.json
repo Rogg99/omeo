@@ -1386,6 +1386,21 @@
       "comment_hint": "Un mot pour nous aider (facultatif)",
       "send": "Envoyer",
       "thanks": "Merci pour ton avis !"
+    },
+    "offer": {
+      "title": "Ton offre",
+      "decline": "Non merci",
+      "error_title": "Offre indisponible",
+      "none_title": "Aucune offre en cours",
+      "none_body": "Tu n'as pas d'offre active pour le moment."
+    },
+    "year_review": {
+      "title": "Ton année",
+      "error_title": "Bilan indisponible",
+      "headline": "{name}, ton année {year} avec Omeo",
+      "best_streak": "Meilleure série : {count, plural, one {# jour} other {# jours}}",
+      "badges": "{count, plural, one {# badge gagné} other {# badges gagnés}}",
+      "top_dishes": "Tes plats préférés"
     }
   },
   "web": {

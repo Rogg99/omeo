@@ -15,7 +15,7 @@ Name | Type | Description | Notes
 **status** | **String** |  | 
 **tier** | [**AnnotatorTier**](AnnotatorTier.md) |  | 
 **scorePercent** | **int** |  | 
-**trendPoints** | **int** | Écart de score avec il y a 7 jours | 
+**trendPoints** | **int** | Écart de score avec il y a 7 jours, en points | 
 **judgedCount** | **int** |  | 
 **weekReviews** | **int** |  | 
 **weekCorrect** | **int** | Retours corrects payables de la semaine en cours | 

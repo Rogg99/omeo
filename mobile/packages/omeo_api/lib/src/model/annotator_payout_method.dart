@@ -45,7 +45,7 @@ class AnnotatorPayoutMethod {
   @JsonKey(name: r'operator', required: true, includeIfNull: true)
   final String? operator_;
 
-  /// Numéro vérifié masqué
+  /// Numéro vérifié masqué, jamais en entier
   @JsonKey(name: r'phone_masked', required: true, includeIfNull: true)
   final String? phoneMasked;
 

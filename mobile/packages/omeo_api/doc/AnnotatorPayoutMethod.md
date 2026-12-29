@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 **country** | **String** |  | 
 **operators** | **List&lt;String&gt;** | Opérateurs mobile money du pays (mtn_momo, orange_money, wave…) | 
 **operator_** | **String** |  | 
-**phoneMasked** | **String** | Numéro vérifié masqué | 
+**phoneMasked** | **String** | Numéro vérifié masqué, jamais en entier | 
 **holderName** | **String** |  | 
 **legalName** | **String** |  | 
 **verified** | **bool** |  | 

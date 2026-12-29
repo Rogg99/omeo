@@ -37,11 +37,11 @@ class AnnotationCard {
   @JsonKey(name: r'analysis_id', required: true, includeIfNull: false)
   final String analysisId;
 
-  /// Photo anonymisée (1 280 px)
+  /// Photo anonymisée (1 280 px), URL signée de courte durée
   @JsonKey(name: r'photo_url', required: true, includeIfNull: false)
   final String photoUrl;
 
-  /// Vignette 320 px
+  /// Vignette 320 px, URL signée de courte durée
   @JsonKey(name: r'thumb_url', required: true, includeIfNull: false)
   final String thumbUrl;
 

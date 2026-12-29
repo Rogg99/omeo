@@ -48,7 +48,7 @@ class Annotator {
   @JsonKey(name: r'is_validator', required: true, includeIfNull: false)
   final bool isValidator;
 
-  /// Profil de paiement vérifié ; sans lui
+  /// Profil de paiement vérifié ; sans lui, la file répond 403 payout_method_required (F15)
   @JsonKey(name: r'payout_ready', required: true, includeIfNull: false)
   final bool payoutReady;
 

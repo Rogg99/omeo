@@ -66,7 +66,7 @@ class AdminCreateAnnotatorInvitation201Response {
   @JsonKey(name: r'created_at', required: true, includeIfNull: false)
   final DateTime createdAt;
 
-  /// Code à usage unique
+  /// Code à usage unique, valable 14 jours
   @JsonKey(name: r'code', required: true, includeIfNull: false)
   final String code;
 

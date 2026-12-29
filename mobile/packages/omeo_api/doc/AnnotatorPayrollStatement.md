@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 **correctCount** | **int** |  | 
 **earnedCents** | **int** |  | 
 **carriedInCents** | **int** | Cumul sous le minimum repris de la semaine précédente | 
-**adjustmentCents** | **int** | Régularisation visible (fraude | 
+**adjustmentCents** | **int** | Régularisation visible (fraude, erreur) | 
 **totalCents** | **int** |  | 
 **status** | [**PayrollStatementStatus**](PayrollStatementStatus.md) |  | 
 

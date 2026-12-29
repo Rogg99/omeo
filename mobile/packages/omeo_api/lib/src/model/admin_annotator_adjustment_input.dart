@@ -19,7 +19,7 @@ class AdminAnnotatorAdjustmentInput {
   /// Returns a new [AdminAnnotatorAdjustmentInput] instance.
   AdminAnnotatorAdjustmentInput({required this.cents, required this.reason});
 
-  /// Non nul ; négatif pour un retrait
+  /// Non nul ; négatif pour un retrait, au plus le plafond hebdomadaire
   @JsonKey(name: r'cents', required: true, includeIfNull: false)
   final int cents;
 

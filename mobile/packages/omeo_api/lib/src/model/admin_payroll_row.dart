@@ -72,7 +72,7 @@ class AdminPayrollRow {
   @JsonKey(name: r'carried_in_cents', required: true, includeIfNull: false)
   final int carriedInCents;
 
-  /// Régularisation visible (fraude
+  /// Régularisation visible (fraude, erreur)
   @JsonKey(name: r'adjustment_cents', required: true, includeIfNull: false)
   final int adjustmentCents;
 

@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 **status** | **String** |  | 
 **since** | [**DateTime**](DateTime.md) |  | 
 **isValidator** | **bool** | Peut trancher les analyses en désaccord (F8) | 
-**payoutReady** | **bool** | Profil de paiement vérifié ; sans lui | 
+**payoutReady** | **bool** | Profil de paiement vérifié ; sans lui, la file répond 403 payout_method_required (F15) | 
 **reliability** | [**AnnotatorReliability**](AnnotatorReliability.md) |  | 
 **suspendedReason** | **String** | Motif montré sur l écran de suspension (F14) ; null pour un compte actif | [optional] 
 

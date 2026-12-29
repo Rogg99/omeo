@@ -42,12 +42,12 @@ class AnnotatorPayrollWeek {
   @JsonKey(name: r'correct', required: true, includeIfNull: false)
   final int correct;
 
-  /// Avis pas encore jugés
+  /// Avis pas encore jugés, comptés la semaine de leur verdict
   // minimum: 0
   @JsonKey(name: r'pending', required: true, includeIfNull: false)
   final int pending;
 
-  /// Jugés faux
+  /// Jugés faux, trop rapides ou donnés hors 🟢 🟡
   // minimum: 0
   @JsonKey(name: r'not_counted', required: true, includeIfNull: false)
   final int notCounted;

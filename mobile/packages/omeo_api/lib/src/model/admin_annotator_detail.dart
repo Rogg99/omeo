@@ -100,7 +100,7 @@ class AdminAnnotatorDetail {
   @JsonKey(name: r'score_percent', required: true, includeIfNull: true)
   final int? scorePercent;
 
-  /// Écart de score avec il y a 7 jours
+  /// Écart de score avec il y a 7 jours, en points
   @JsonKey(name: r'trend_points', required: true, includeIfNull: true)
   final int? trendPoints;
 

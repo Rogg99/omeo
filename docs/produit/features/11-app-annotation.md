@@ -522,7 +522,15 @@ Tout le circuit tourne sans intervention humaine, en dehors des avis eux-mêmes 
 - App : écran du profil avant la première série (choix d'opérateur à toucher, code SMS), carte « Mes gains » dans l'onglet Moi (semaine en cours, en attente, non comptés, cumul, 12 derniers relevés, numéro masqué et « Modifier »).
 - Pour le lot 8 : marquage « payé » avec référence et preuve, rappel des relevés non payés dans le rapport, régularisations (fraude), renvoi manuel du rapport.
 
-F16 (panneau admin) reste à faire. F15 (paie) doit être prêt **avant le premier lundi de campagne rémunérée**.
+**État du lot 8 (2026-12-29)** : contrat 1.16.0, `GET /admin/annotation/annotators`, `GET …/annotators/{id}`, `POST …/status`, `POST …/adjustments`, `GET /admin/annotation/payroll`, `POST …/payroll/proof-uploads`, `POST …/payroll/{id}/mark-paid`, `POST …/cancel-paid`, `GET …/proof`, `POST …/payroll/report` ; statut de relevé `paid` ; permissions `annotation.payroll_view` et `annotation.payroll_manage` (rôle finance, step-up pour marquer ou annuler).
+- Admin « Annotateurs » (modération) : liste filtrable par pays, palier, statut et recherche, triée par score, volume ou ancienneté ; fiche avec courbe sur 4 semaines, répartition des avis, accord sur les contrôles, plats les plus ratés, temps médian, avertissements, historique (paliers et actions de l'équipe), relevés et profil de paiement masqué. Remise à niveau, suspension, réactivation, nomination ou retrait de validateur, toujours avec un motif journalisé.
+- Admin « Paie des annotateurs » (finance) : semaine par semaine (par défaut la dernière close), totaux à payer et payés, filtre par statut. « Marquer payé » : référence unique de la transaction, date, capture du reçu envoyée par URL présignée dans le bucket privé ; l'API vérifie le type réel et ré-encode en JPEG sans métadonnées ; montant non modifiable. Annulation motivée : l'ancien enregistrement et sa preuve restent. Preuve consultable 2 minutes, consultation journalisée. Renvoi manuel du rapport. Omeo ne fait aucun transfert.
+- Régularisations (`PayrollAdjustment`, en cents, ± 50 USD) appliquées au prochain relevé ; un total négatif est reporté sur la semaine suivante.
+- Rapport du lundi : section « semaines précédentes non marquées payées ».
+- Alertes (catégorie modération) : chute de score d'au moins 15 points en 7 jours, accord d'un pays sous 80 % sur les contrôles (7 jours, au moins 20 contrôles jugés), en plus des suspensions et du plafond.
+- Numéros toujours masqués dans l'admin ; ils ne sont en clair que dans le rapport Telegram de la finance.
+
+F15 (paie) doit être prêt **avant le premier lundi de campagne rémunérée**.
 
 ## Questions ouvertes
 

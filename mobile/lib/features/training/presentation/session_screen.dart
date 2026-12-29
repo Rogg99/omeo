@@ -515,7 +515,7 @@ class _RestBody extends StatelessWidget {
                 label: l.appTrainingSkip,
                 expand: false,
                 size: OmeoButtonSize.small,
-                variant: OmeoButtonVariant.white,
+                variant: OmeoButtonVariant.onDark,
                 onPressed: controller.next,
               ),
             ],

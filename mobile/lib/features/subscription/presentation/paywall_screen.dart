@@ -288,7 +288,7 @@ class _Hero extends StatelessWidget {
             children: [
               OmeoTag(
                 l.appPlusPaywallTag,
-                tone: OmeoTone.glass,
+                tone: OmeoTone.overlay,
                 icon: OmeoIcons.crown,
               ),
               const Spacer(),

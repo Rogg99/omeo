@@ -329,7 +329,7 @@ class _WelcomeHero extends StatelessWidget {
                 top: 60,
                 child: OmeoTag(
                   l.appAuthWelcomeKcalTag,
-                  tone: OmeoTone.glass,
+                  tone: OmeoTone.overlay,
                   icon: OmeoIcons.flame,
                 ),
               ),
@@ -338,7 +338,7 @@ class _WelcomeHero extends StatelessWidget {
                 top: 210,
                 child: OmeoTag(
                   l.appAuthWelcomeProteinTag,
-                  tone: OmeoTone.glass,
+                  tone: OmeoTone.overlay,
                   icon: OmeoIcons.beef,
                 ),
               ),

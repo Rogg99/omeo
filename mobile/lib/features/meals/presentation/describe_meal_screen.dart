@@ -295,7 +295,7 @@ class _MicControl extends StatelessWidget {
                   child: OmeoIcon(
                     listening ? OmeoIcons.pause : OmeoIcons.mic,
                     size: 32,
-                    color: Colors.white,
+                    color: listening ? Colors.white : t.onPrimary,
                   ),
                 ),
               ),

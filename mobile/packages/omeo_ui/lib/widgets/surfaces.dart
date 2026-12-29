@@ -13,6 +13,7 @@ enum OmeoTone {
   neutral,
   contrast,
   glass,
+  overlay,
 }
 
 /// Couleurs (fond, contenu) d'un ton, résolues depuis les tokens.
@@ -27,7 +28,14 @@ enum OmeoTone {
   OmeoTone.info => (background: t.infoSoft, foreground: t.info),
   OmeoTone.neutral => (background: t.surface2, foreground: t.text2),
   OmeoTone.contrast => (background: t.contrast, foreground: t.onContrast),
+  // Sur une carte contraste : suit onContrast, clair en mode clair, sombre en
+  // mode sombre (la carte s'inverse).
   OmeoTone.glass => (
+    background: t.onContrast.withValues(alpha: 0.16),
+    foreground: t.onContrast,
+  ),
+  // Sur une photo ou le flux caméra : toujours blanc.
+  OmeoTone.overlay => (
     background: Colors.white.withValues(alpha: 0.16),
     foreground: Colors.white,
   ),

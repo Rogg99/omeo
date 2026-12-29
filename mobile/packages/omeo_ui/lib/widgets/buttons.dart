@@ -14,7 +14,12 @@ enum OmeoButtonVariant {
   ghost,
   danger,
   dangerSoft,
+
+  /// Sur une carte contraste ou verte : inverse de la carte, suit le thème.
   white,
+
+  /// Sur un fond sombre fixe (photo, écran plein sombre) : toujours crème.
+  onDark,
   social,
 }
 
@@ -66,7 +71,8 @@ class OmeoButton extends StatelessWidget {
       OmeoButtonVariant.ghost => (Colors.transparent, t.primaryText, null),
       OmeoButtonVariant.danger => (t.danger, t.textInv, null),
       OmeoButtonVariant.dangerSoft => (t.dangerSoft, t.danger, null),
-      OmeoButtonVariant.white => (OmeoTokens.cream50, OmeoTokens.ink950, null),
+      OmeoButtonVariant.white => (t.onContrast, t.contrast, null),
+      OmeoButtonVariant.onDark => (OmeoTokens.cream50, OmeoTokens.ink950, null),
       OmeoButtonVariant.social => (t.surface, t.text, t.lineStrong),
     };
     final enabled = onPressed != null && !loading;

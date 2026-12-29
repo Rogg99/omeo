@@ -67,7 +67,7 @@ class LevelUpScreen extends StatelessWidget {
         minimum: const EdgeInsets.fromLTRB(20, 8, 20, 12),
         child: OmeoButton(
           label: l.appRewardsLevelUpCta,
-          variant: OmeoButtonVariant.white,
+          variant: OmeoButtonVariant.onDark,
           onPressed: onDone,
         ),
       ),

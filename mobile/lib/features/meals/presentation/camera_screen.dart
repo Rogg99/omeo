@@ -404,7 +404,7 @@ class _QuotaTag extends StatelessWidget {
         remaining == null
             ? l.appMealAddUnlimited
             : l.appMealAnalysesLeft(remaining),
-        tone: OmeoTone.glass,
+        tone: OmeoTone.overlay,
         icon: OmeoIcons.camera,
       ),
     );

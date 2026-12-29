@@ -707,7 +707,7 @@ class ShortcutsGrid extends StatelessWidget {
                 children: [
                   BadgeIcon(
                     x.icon,
-                    tone: OmeoTone.glass,
+                    tone: OmeoTone.overlay,
                     size: BadgeSize.small,
                   ),
                   const SizedBox(height: OmeoTokens.space6),

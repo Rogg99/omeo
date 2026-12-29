@@ -306,6 +306,7 @@ class _PlanCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
+    final onCard = context.omeo.onContrast;
     final text = Theme.of(context).textTheme;
     final quotas = ref.watch(quotasProvider).value ?? const <Quota>[];
     final tier = entitlements.tier;
@@ -315,7 +316,7 @@ class _PlanCard extends ConsumerWidget {
       PlanTier.free => null,
     };
     final muted = text.bodySmall?.copyWith(
-      color: Colors.white.withValues(alpha: 0.7),
+      color: onCard.withValues(alpha: 0.7),
     );
 
     Widget quota(String label, QuotaFeatureEnum feature) {
@@ -332,7 +333,7 @@ class _PlanCard extends ConsumerWidget {
                   : limit == null
                   ? l.appProfileQuotaUnlimited
                   : l.appProfileQuotaValue(q.used, limit),
-              style: text.titleMedium?.copyWith(color: Colors.white),
+              style: text.titleMedium?.copyWith(color: onCard),
             ),
           ],
         ),

@@ -33,6 +33,7 @@ from apps.annotation.models import (
     Annotator,
     AnnotatorStatus,
     PayoutMethod,
+    PayrollAdjustment,
     PayrollReport,
     PayrollStatement,
     StatementStatus,
@@ -309,7 +310,11 @@ def close_week(annotator: Annotator, week_start: date) -> PayrollStatement:
     correct = payable(_judged(annotator, start, end)).count()
     earned = correct * rate_cents()
     carried = previous.carry_out_cents if previous is not None else 0
-    total = earned + carried
+    pending = list(PayrollAdjustment.objects.select_for_update().filter(annotator=annotator, statement__isnull=True))
+    adjustment = sum(a.cents for a in pending)
+    total = earned + carried + adjustment
+    remainder = min(total, 0)  # retrait plus grand que le gain : le reste passe au relevé suivant
+    total = max(total, 0)
     status, carry_out = _status(annotator, total)
     method = PayoutMethod.objects.filter(annotator=annotator).first()
     statement = PayrollStatement.objects.create(
@@ -318,12 +323,21 @@ def close_week(annotator: Annotator, week_start: date) -> PayrollStatement:
         correct_count=correct,
         earned_cents=earned,
         carried_in_cents=carried,
+        adjustment_cents=adjustment,
         total_cents=total,
         carry_out_cents=carry_out,
         status=status,
         over_cap=total > cap_cents(),
         payout_changed=bool(method and method.changed_at and start <= method.changed_at < end),
     )
+    PayrollAdjustment.objects.filter(pk__in=[a.pk for a in pending]).update(statement=statement)
+    if remainder and pending:
+        PayrollAdjustment.objects.create(
+            annotator=annotator,
+            cents=remainder,
+            reason=f"Report de la régularisation du relevé du {week_start:%d/%m/%Y}",
+            created_by=pending[-1].created_by,
+        )
     if statement.over_cap or (status == StatementStatus.FROZEN and total):
         reason = "au-dessus du plafond" if statement.over_cap else "gelé (compte suspendu)"
         alert_admins(
@@ -427,6 +441,21 @@ def _account_line(statement: PayrollStatement, index: int | None = None) -> str:
     return line
 
 
+def _unpaid_before(week_start: date) -> list[PayrollStatement]:
+    return list(
+        PayrollStatement.objects.filter(week_start__lt=week_start, status=StatementStatus.TO_PAY)
+        .select_related("annotator__user__profile")
+        .order_by("week_start")
+    )
+
+
+def _unpaid_line(statement: PayrollStatement) -> str:
+    return (
+        f"- {telegram.esc(display_name(statement.annotator))} ({statement.annotator.country}) · "
+        f"semaine du {statement.week_start:%d/%m} · {_usd(statement.total_cents)}"
+    )
+
+
 def build_report(week_start: date) -> list[str]:
     """Messages du rapport, en lots de ANNOTATION_PAYROLL_REPORT_CHUNK comptes, numérotés."""
     rows = list(
@@ -448,6 +477,7 @@ def build_report(week_start: date) -> list[str]:
         ("SOUS LE MINIMUM (cumulé sur la semaine suivante)", [_account_line(r) for r in groups["below_minimum"]]),
         ("GELÉS (ne pas payer)", [_account_line(r) for r in groups[StatementStatus.FROZEN]]),
         ("SANS RETOUR CETTE SEMAINE", [_account_line(r) for r in groups[StatementStatus.EMPTY]]),
+        ("SEMAINES PRÉCÉDENTES NON MARQUÉES PAYÉES", [_unpaid_line(r) for r in _unpaid_before(week_start)]),
     ]
     chunk = int(_setting("ANNOTATION_PAYROLL_REPORT_CHUNK", 30))
     blocks: list[list[str]] = [[]]
@@ -469,15 +499,22 @@ def build_report(week_start: date) -> list[str]:
     ]
 
 
-def send_payroll_report(now: datetime | None = None) -> bool:
-    """Lundi 08:00 à Douala : rapport de la semaine écoulée. Un seul par semaine ; Telegram absent, rien."""
+def last_closed_week(now: datetime | None = None) -> date:
+    today = (now or timezone.now()).astimezone(ZoneInfo(DOUALA)).date()
+    return today - timedelta(days=today.weekday() + 7)
+
+
+def send_payroll_report(now: datetime | None = None, *, week_start: date | None = None, force: bool = False) -> bool:
+    """
+    Lundi 08:00 à Douala : rapport de la semaine écoulée, un seul par semaine. `force` : renvoi manuel
+    depuis l'admin (F16). Telegram absent : rien n'est envoyé.
+    """
     now = now or timezone.now()
-    today = now.astimezone(ZoneInfo(DOUALA)).date()
-    week_start = today - timedelta(days=today.weekday() + 7)
+    week_start = week_start or last_closed_week(now)
     close_payroll_week(now)
     with transaction.atomic():
         report, _ = PayrollReport.objects.select_for_update().get_or_create(week_start=week_start)
-        if report.sent_at is not None or not telegram.is_configured():
+        if (report.sent_at is not None and not force) or not telegram.is_configured():
             return False
         messages = build_report(week_start)
         # Les numéros partent en clair vers la conversation finance (nécessaires au transfert) ;

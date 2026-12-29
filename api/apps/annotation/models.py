@@ -241,6 +241,7 @@ class StatementStatus(models.TextChoices):
     BELOW_MINIMUM = "below_minimum"  # cumulé sur le relevé suivant
     FROZEN = "frozen"  # compte suspendu : ne pas payer
     EMPTY = "empty"  # aucun retour correct ni cumul
+    PAID = "paid"  # paiement fait hors Omeo, enregistré avec référence et preuve (F16)
 
 
 class PayrollStatement(BaseModel):
@@ -274,3 +275,43 @@ class PayrollReport(BaseModel):
     week_start = models.DateField(unique=True)
     sent_at = models.DateTimeField(null=True, blank=True)
     messages = models.PositiveSmallIntegerField(default=0)
+
+
+class PayrollPayment(BaseModel):
+    """
+    Enregistrement d'un paiement fait hors Omeo (F16) : jamais un transfert. Irréversible dans l'admin ;
+    une erreur se corrige par une annulation motivée qui garde la ligne et sa preuve.
+    """
+
+    statement = models.ForeignKey(PayrollStatement, on_delete=models.PROTECT, related_name="payments")
+    reference = models.CharField(max_length=80)
+    paid_on = models.DateField()
+    proof_key = models.CharField(max_length=255)  # bucket privé, image ré-encodée sans métadonnées
+    recorded_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="+")
+    cancelled_at = models.DateTimeField(null=True, blank=True)
+    cancelled_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.PROTECT, related_name="+"
+    )
+    cancel_reason = models.CharField(max_length=300, blank=True)
+
+    class Meta:
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            # Une même référence opérateur ne sert qu'à un seul paiement en cours.
+            models.UniqueConstraint(
+                fields=["reference"],
+                condition=models.Q(cancelled_at__isnull=True),
+                name="annotation_payment_ref_unique",
+            )
+        ]
+
+
+class PayrollAdjustment(BaseModel):
+    """Régularisation visible (avis frauduleux, erreur), appliquée au relevé suivant de l'annotateur."""
+
+    annotator = models.ForeignKey(Annotator, on_delete=models.PROTECT, related_name="adjustments")
+    cents = models.IntegerField()  # négatif : retrait
+    reason = models.CharField(max_length=300)
+    created_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="+")
+    statement = models.ForeignKey(
+        PayrollStatement, null=True, blank=True, on_delete=models.PROTECT, related_name="adjustments"
+    )

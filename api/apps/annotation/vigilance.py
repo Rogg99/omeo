@@ -19,7 +19,7 @@ from typing import Any, Final
 
 from django.conf import settings
 from django.db import transaction
-from django.db.models import Count
+from django.db.models import Count, Q
 from django.utils import timezone
 
 from apps.alerts.models import AlertCategory, Severity
@@ -87,12 +87,12 @@ def on_tier_change(annotator: Annotator, before: str) -> None:
         issue(annotator, WarningKind.TIER_UP, score_percent=score)
 
 
-def _alert_moderation(annotator: Annotator, text: str) -> None:
+def _alert_moderation(annotator: Annotator, text: str, *, key: str = "") -> None:
     alert_admins(
         category=AlertCategory.MODERATION,
         severity=Severity.MEDIUM,
         text=f"{text} · pays {annotator.country} · id {annotator.pk}",
-        dedup_key=f"annotation-tier:{annotator.pk}:{annotator.tier}",
+        dedup_key=key or f"annotation-tier:{annotator.pk}:{annotator.tier}",
     )
 
 
@@ -198,7 +198,53 @@ def snapshot_reliability(day: date | None = None) -> int:
             },
         )
         count += 1
+    alert_score_drops(day)
+    alert_country_agreement(day)
     return count
+
+
+def alert_score_drops(day: date) -> int:
+    """Chute brutale : au moins ANNOTATION_SCORE_DROP_POINTS de moins qu'il y a 7 jours (F16)."""
+    drop = float(_setting("ANNOTATION_SCORE_DROP_POINTS", 15)) / 100
+    past = {
+        s.annotator_id: s.reliability
+        for s in ReliabilitySnapshot.objects.filter(day=day - timedelta(days=7), reliability__isnull=False)
+    }
+    alerted = 0
+    for snap in ReliabilitySnapshot.objects.filter(day=day, reliability__isnull=False).select_related("annotator"):
+        before = past.get(snap.annotator_id)
+        if before is not None and snap.reliability is not None and before - snap.reliability >= drop:
+            _alert_moderation(
+                snap.annotator,
+                f"📉 Score en chute ({_percent(before)} % → {_percent(snap.reliability)} % en 7 jours)",
+                key=f"annotation-drop:{snap.annotator_id}:{day.isoformat()}",
+            )
+            alerted += 1
+    return alerted
+
+
+def alert_country_agreement(day: date) -> list[str]:
+    """Accord d'un pays sur les photos de contrôle sous 80 % sur 7 jours (au moins 20 contrôles jugés)."""
+    since = timezone.now() - timedelta(days=7)
+    rows = (
+        ScanReview.objects.filter(
+            source=ScanReview.Source.ANNOTATION, is_control=True, is_correct__isnull=False, judged_at__gte=since
+        )
+        .values("country")
+        .annotate(total=Count("id"), good=Count("id", filter=Q(is_correct=True)))
+    )
+    low = []
+    for row in rows:
+        rate = row["good"] / row["total"]
+        if row["total"] >= 20 and rate < float(_setting("ANNOTATION_COUNTRY_AGREEMENT_MIN", 0.8)):
+            low.append(row["country"])
+            alert_admins(
+                category=AlertCategory.MODERATION,
+                severity=Severity.MEDIUM,
+                text=f"🌍 Accord des annotateurs {row['country']} sur les contrôles : {round(rate * 100)} % (7 jours)",
+                dedup_key=f"annotation-country:{row['country']}:{day.isoformat()}",
+            )
+    return low
 
 
 def history(annotator: Annotator, *, days: int = 28) -> list[dict[str, Any]]:

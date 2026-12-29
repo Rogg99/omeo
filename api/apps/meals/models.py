@@ -15,6 +15,7 @@ class UploadKind(models.TextChoices):
     SUPPORT_ATTACHMENT = "support_attachment"
     AVATAR = "avatar"
     MEDIA = "media"  # médias éditoriaux téléversés depuis l'admin (bucket public)
+    PAYMENT_PROOF = "payment_proof"  # preuve de paiement d'un annotateur (admin finance, bucket privé)
 
 
 class UploadStatus(models.TextChoices):

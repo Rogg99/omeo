@@ -40,6 +40,8 @@ export const PERMISSIONS = [
   "beta.manage",
   "annotation.view",
   "annotation.manage",
+  "annotation.payroll_view",
+  "annotation.payroll_manage",
   "campaigns.view",
   "campaigns.edit",
   "campaigns.schedule",

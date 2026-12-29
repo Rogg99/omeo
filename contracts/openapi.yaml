@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Omeo API
-  version: 1.15.0
+  version: 1.16.0
   summary: API unique d'Omeo (mobile, admin, site web).
   license:
     name: Propriétaire, tous droits réservés
@@ -56,7 +56,7 @@ tags:
   - { name: beta, description: "Programme bêta : inscription des testeurs depuis le site" }
   - { name: admin-beta, description: "Admin : testeurs bêta et envoi des versions" }
   - { name: annotation, description: "App d'annotation des scans : invitation, file, avis" }
-  - { name: admin-annotation, description: "Admin : invitations des annotateurs" }
+  - { name: admin-annotation, description: "Admin : invitations, annotateurs et paie" }
   - { name: admin-team, description: "Admin : équipe, rôles et journal d'audit" }
 paths:
   # ───────────────────────────── APP ─────────────────────────────
@@ -4440,6 +4440,251 @@ paths:
         "404": { $ref: "#/components/responses/NotFound" }
         "409": { $ref: "#/components/responses/Conflict" }
 
+  /admin/annotation/annotators:
+    get:
+      tags: [admin-annotation]
+      operationId: adminListAnnotators
+      summary: Annotateurs (F16), palier, score, tendance sur 7 jours, avis et gain de la semaine
+      x-permission: annotation.view
+      parameters:
+        - { $ref: "#/components/parameters/Page" }
+        - { $ref: "#/components/parameters/PageSize" }
+        - { name: country, in: query, schema: { type: string, pattern: "^[A-Za-z]{2}$" } }
+        - { name: tier, in: query, schema: { $ref: "#/components/schemas/AnnotatorTier" } }
+        - { name: status, in: query, schema: { type: string, enum: [active, suspended] } }
+        - { name: q, in: query, schema: { type: string, maxLength: 80 }, description: Email, prénom ou nom }
+        - { name: ordering, in: query, schema: { type: string, enum: [score, volume, recent], default: score } }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/PageMeta"
+                  - type: object
+                    properties:
+                      results: { type: array, items: { $ref: "#/components/schemas/AdminAnnotatorRow" } }
+        "400": { $ref: "#/components/responses/ValidationError" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+  /admin/annotation/annotators/{id}:
+    get:
+      tags: [admin-annotation]
+      operationId: adminGetAnnotator
+      summary: Fiche d'un annotateur (courbe, répartition, contrôles, plats ratés, temps médian, avertissements, paie)
+      x-permission: annotation.view
+      parameters: [{ $ref: "#/components/parameters/Id" }]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AdminAnnotatorDetail" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /admin/annotation/annotators/{id}/status:
+    post:
+      tags: [admin-annotation]
+      operationId: adminSetAnnotatorStatus
+      summary: Remise à niveau, suspension, réactivation, nomination ou retrait de validateur (motif obligatoire, journalisé)
+      description: 409 `annotator_suspended` (remise à niveau d'un compte suspendu) ou `annotator_active` (réactivation d'un compte actif).
+      x-permission: annotation.manage
+      parameters: [{ $ref: "#/components/parameters/Id" }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/AdminAnnotatorStatusInput" }
+      responses:
+        "200":
+          description: Fiche mise à jour
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AdminAnnotatorDetail" }
+        "400": { $ref: "#/components/responses/ValidationError" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+  /admin/annotation/annotators/{id}/adjustments:
+    post:
+      tags: [admin-annotation]
+      operationId: adminCreateAnnotatorAdjustment
+      summary: Régularisation (négative pour un avis frauduleux), appliquée au prochain relevé (journalisé)
+      x-permission: annotation.payroll_manage
+      parameters: [{ $ref: "#/components/parameters/Id" }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/AdminAnnotatorAdjustmentInput" }
+      responses:
+        "201":
+          description: Créée
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AdminAnnotatorDetail" }
+        "400": { $ref: "#/components/responses/ValidationError" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /admin/annotation/payroll:
+    get:
+      tags: [admin-annotation]
+      operationId: adminListAnnotatorPayroll
+      summary: Relevés d'une semaine (par défaut la dernière close), numéros masqués ; aucune action de paiement
+      x-permission: annotation.payroll_view
+      parameters:
+        - { $ref: "#/components/parameters/Page" }
+        - { $ref: "#/components/parameters/PageSize" }
+        - { name: week, in: query, schema: { type: string, format: date }, description: Un jour de la semaine voulue (ramené au lundi) }
+        - { name: status, in: query, schema: { $ref: "#/components/schemas/PayrollStatementStatus" } }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/PageMeta"
+                  - type: object
+                    required: [results, summary]
+                    properties:
+                      results: { type: array, items: { $ref: "#/components/schemas/AdminPayrollRow" } }
+                      summary: { $ref: "#/components/schemas/AdminPayrollSummary" }
+        "400": { $ref: "#/components/responses/ValidationError" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+  /admin/annotation/payroll/proof-uploads:
+    post:
+      tags: [admin-annotation]
+      operationId: adminCreatePaymentProofUpload
+      summary: Ticket d'envoi présigné de la preuve de paiement (JPEG, PNG ou WebP, 5 Mo au plus, bucket privé)
+      x-permission: annotation.payroll_manage
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [content_type, size]
+              properties:
+                content_type: { type: string, enum: [image/jpeg, image/png, image/webp] }
+                size: { type: integer, minimum: 1, maximum: 5242880 }
+      responses:
+        "201":
+          description: Ticket
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/UploadTicket" }
+        "400": { $ref: "#/components/responses/ValidationError" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+  /admin/annotation/payroll/report:
+    post:
+      tags: [admin-annotation]
+      operationId: adminResendPayrollReport
+      summary: Renvoie le rapport de paie Telegram d'une semaine (journalisé)
+      x-permission: annotation.payroll_manage
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [week]
+              properties:
+                week: { type: string, format: date }
+      responses:
+        "200":
+          description: Résultat (`sent` faux si Telegram n'est pas configuré)
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [sent]
+                properties:
+                  sent: { type: boolean }
+        "400": { $ref: "#/components/responses/ValidationError" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+  /admin/annotation/payroll/{id}/mark-paid:
+    post:
+      tags: [admin-annotation]
+      operationId: adminMarkPayrollPaid
+      summary: Enregistre un paiement fait hors Omeo (référence unique, date, preuve) ; jamais un transfert
+      description: Preuve vérifiée (type réel), ré-encodée sans métadonnées, stockée en privé. Montant du relevé non modifiable. 409 `statement_not_payable` ou `payment_reference_used`.
+      x-permission: annotation.payroll_manage
+      x-step-up: true
+      parameters: [{ $ref: "#/components/parameters/Id" }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/AdminMarkPaidInput" }
+      responses:
+        "200":
+          description: Relevé payé
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AdminPayrollRow" }
+        "400": { $ref: "#/components/responses/ValidationError" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+  /admin/annotation/payroll/{id}/cancel-paid:
+    post:
+      tags: [admin-annotation]
+      operationId: adminCancelPayrollPaid
+      summary: Annule un enregistrement de paiement (motif obligatoire) ; l'ancien enregistrement et sa preuve restent
+      x-permission: annotation.payroll_manage
+      x-step-up: true
+      parameters: [{ $ref: "#/components/parameters/Id" }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [reason]
+              properties:
+                reason: { type: string, minLength: 3, maxLength: 300 }
+      responses:
+        "200":
+          description: Relevé de nouveau à payer
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AdminPayrollRow" }
+        "400": { $ref: "#/components/responses/ValidationError" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+  /admin/annotation/payroll/{id}/proof:
+    get:
+      tags: [admin-annotation]
+      operationId: adminGetPayrollProof
+      summary: URL signée (2 minutes) de la preuve de paiement (consultation journalisée)
+      x-permission: annotation.payroll_manage
+      parameters: [{ $ref: "#/components/parameters/Id" }]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [url, expires_in]
+                properties:
+                  url: { type: string, format: uri }
+                  expires_in: { type: integer }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
   # ── Équipe et audit
   /admin/team:
     get:
@@ -6333,7 +6578,7 @@ components:
         code: { type: string, pattern: "^[0-9]{6}$" }
     PayrollStatementStatus:
       type: string
-      enum: [to_pay, below_minimum, frozen, empty]
+      enum: [to_pay, below_minimum, frozen, empty, paid]
     AnnotatorPayrollStatement:
       type: object
       required: [week_start, week_end, correct_count, earned_cents, carried_in_cents, adjustment_cents, total_cents, status]
@@ -6368,6 +6613,159 @@ components:
           type: array
           description: 12 derniers relevés, du plus récent au plus ancien
           items: { $ref: "#/components/schemas/AnnotatorPayrollStatement" }
+    AdminPayoutSummary:
+      type: [object, "null"]
+      required: [operator, phone_masked, verified, changed_at]
+      properties:
+        operator: { type: [string, "null"] }
+        phone_masked: { type: [string, "null"], description: Jamais en clair dans l'admin }
+        verified: { type: boolean }
+        changed_at: { type: [string, "null"], format: date-time }
+    AdminAnnotatorRow:
+      type: object
+      required: [id, name, email, country, status, tier, score_percent, trend_points, judged_count, week_reviews, week_correct, week_earned_cents, is_validator, suspended_reason, since]
+      properties:
+        id: { type: string, format: uuid }
+        name: { type: string, description: Prénom et initiale }
+        email: { type: string }
+        country: { type: string }
+        status: { type: string, enum: [active, suspended] }
+        tier: { $ref: "#/components/schemas/AnnotatorTier" }
+        score_percent: { type: [integer, "null"] }
+        trend_points: { type: [integer, "null"], description: Écart de score avec il y a 7 jours, en points }
+        judged_count: { type: integer }
+        week_reviews: { type: integer }
+        week_correct: { type: integer, description: Retours corrects payables de la semaine en cours }
+        week_earned_cents: { type: integer }
+        is_validator: { type: boolean }
+        suspended_reason: { type: [string, "null"] }
+        since: { type: string, format: date-time }
+    AdminPayrollStatement:
+      allOf:
+        - $ref: "#/components/schemas/AnnotatorPayrollStatement"
+        - type: object
+          required: [id, over_cap, payout_changed, payment, cancelled_payments]
+          properties:
+            id: { type: string, format: uuid }
+            over_cap: { type: boolean }
+            payout_changed: { type: boolean }
+            payment:
+              type: [object, "null"]
+              required: [reference, paid_on, recorded_at, recorded_by]
+              properties:
+                reference: { type: string }
+                paid_on: { type: string, format: date }
+                recorded_at: { type: string, format: date-time }
+                recorded_by: { type: string }
+            cancelled_payments: { type: integer }
+    AdminAnnotatorDetail:
+      allOf:
+        - $ref: "#/components/schemas/AdminAnnotatorRow"
+        - type: object
+          required: [history, breakdown, control_rate_percent, weak_dishes, median_review_ms, warnings, events, statements, adjustments, payout]
+          properties:
+            history:
+              type: array
+              items:
+                type: object
+                required: [day, score_percent, tier]
+                properties:
+                  day: { type: string, format: date }
+                  score_percent: { type: [integer, "null"] }
+                  tier: { $ref: "#/components/schemas/AnnotatorTier" }
+            breakdown:
+              type: object
+              required: [correct, wrong, skip]
+              properties:
+                correct: { type: integer }
+                wrong: { type: integer }
+                skip: { type: integer }
+            control_rate_percent: { type: [integer, "null"] }
+            weak_dishes:
+              type: array
+              items:
+                type: object
+                required: [label, mistakes]
+                properties:
+                  label: { type: string }
+                  mistakes: { type: integer }
+            median_review_ms: { type: [integer, "null"] }
+            warnings:
+              type: array
+              items:
+                type: object
+                required: [kind, params, read, created_at]
+                properties:
+                  kind: { $ref: "#/components/schemas/AnnotatorWarningKind" }
+                  params: { type: object, additionalProperties: true }
+                  read: { type: boolean }
+                  created_at: { type: string, format: date-time }
+            events:
+              type: array
+              description: Changements de palier et actions de l'équipe (journal d'audit)
+              items:
+                type: object
+                required: [action, after, reason, created_at]
+                properties:
+                  action: { type: string }
+                  after: { type: object, additionalProperties: true }
+                  reason: { type: string }
+                  created_at: { type: string, format: date-time }
+            statements: { type: array, items: { $ref: "#/components/schemas/AdminPayrollStatement" } }
+            adjustments:
+              type: array
+              items:
+                type: object
+                required: [cents, reason, applied, created_at]
+                properties:
+                  cents: { type: integer }
+                  reason: { type: string }
+                  applied: { type: boolean }
+                  created_at: { type: string, format: date-time }
+            payout: { $ref: "#/components/schemas/AdminPayoutSummary" }
+    AdminAnnotatorStatusInput:
+      type: object
+      required: [action, reason]
+      properties:
+        action: { type: string, enum: [retrain, suspend, reactivate, grant_validator, revoke_validator] }
+        reason: { type: string, minLength: 3, maxLength: 500 }
+    AdminAnnotatorAdjustmentInput:
+      type: object
+      required: [cents, reason]
+      properties:
+        cents: { type: integer, description: Non nul ; négatif pour un retrait, au plus le plafond hebdomadaire }
+        reason: { type: string, minLength: 3, maxLength: 300 }
+    AdminPayrollRow:
+      allOf:
+        - $ref: "#/components/schemas/AdminPayrollStatement"
+        - type: object
+          required: [annotator, payout]
+          properties:
+            annotator:
+              type: object
+              required: [id, name, country]
+              properties:
+                id: { type: string, format: uuid }
+                name: { type: string }
+                country: { type: string }
+            payout: { $ref: "#/components/schemas/AdminPayoutSummary" }
+    AdminPayrollSummary:
+      type: object
+      required: [week_start, week_end, to_pay_cents, paid_cents, counts, report_sent_at]
+      properties:
+        week_start: { type: string, format: date }
+        week_end: { type: string, format: date }
+        to_pay_cents: { type: integer }
+        paid_cents: { type: integer }
+        counts: { type: object, additionalProperties: { type: integer }, description: Nombre de relevés par statut }
+        report_sent_at: { type: [string, "null"], format: date-time }
+    AdminMarkPaidInput:
+      type: object
+      required: [reference, paid_on, upload_id]
+      properties:
+        reference: { type: string, pattern: "^[A-Za-z0-9._/-]{4,80}$", description: Identifiant de la transaction mobile money }
+        paid_on: { type: string, format: date }
+        upload_id: { type: string, format: uuid, description: Preuve téléversée par adminCreatePaymentProofUpload }
     AnnotatorWarningKind:
       type: string
       enum: [tier_watch, too_fast, same_answers, retrain, suspended, tier_up]

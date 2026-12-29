@@ -86,7 +86,9 @@ def proof(bucket: dict[str, bytes], monkeypatch: pytest.MonkeyPatch, finance: AP
     monkeypatch.setattr(storage, "presign_upload", _ticket)
 
     def _upload(data: bytes | None = None) -> str:
-        response = finance.post(f"{ADMIN}/payroll/proof-uploads", {"content_type": "image/png", "size": 1000})
+        response = finance.post(
+            f"{ADMIN}/payroll/proof-uploads", {"content_type": "image/png", "size": 1000}, format="json"
+        )
         assert response.status_code == 201, response.content
         upload = Upload.objects.get(pk=response.json()["id"])
         bucket[upload.storage_key] = png() if data is None else data
@@ -222,7 +224,9 @@ class TestAlerts:
         user, _ = make_annotator()
         annotator = Annotator.objects.get(user=user)
         day = date(2026, 12, 28)
-        ReliabilitySnapshot.objects.create(annotator=annotator, day=day - timedelta(days=7), reliability=0.9, tier="good")
+        ReliabilitySnapshot.objects.create(
+            annotator=annotator, day=day - timedelta(days=7), reliability=0.9, tier="good"
+        )
         ReliabilitySnapshot.objects.create(annotator=annotator, day=day, reliability=0.7, tier="watch")
         assert vigilance.alert_score_drops(day) == 1
         assert AdminAlert.objects.filter(text__contains="Score en chute").exists()

@@ -25,6 +25,24 @@ Future<void> bootstrap({
   List<Override> overrides = const [],
 }) async {
   WidgetsFlutterBinding.ensureInitialized();
+  try {
+    await _start(
+      builder: builder,
+      dataSource: dataSource,
+      overrides: overrides,
+    );
+  } on Object catch (error) {
+    // Sans runApp, l'app resterait figée sur l'écran de lancement : on
+    // affiche la cause (son type seul en release, jamais de données).
+    runApp(_StartupFailure(error: error));
+  }
+}
+
+Future<void> _start({
+  required Widget Function() builder,
+  required DataSource dataSource,
+  required List<Override> overrides,
+}) async {
   useRenderableGroupSeparators();
   final config = AppConfig.fromEnvironment()..validate();
   // Chaque point d'entrée ne sait servir qu'une source de données : les
@@ -35,9 +53,15 @@ Future<void> bootstrap({
       "d'entrée (${dataSource.name}).",
     );
   }
-  final device = await _readDevice();
-  // Push : API réelle uniquement (la démo n'a pas de Firebase).
-  final push = dataSource == DataSource.api && await initPushNotifications();
+  final device = await _readDevice().timeout(const Duration(seconds: 10));
+  // Push : API réelle uniquement (la démo n'a pas de Firebase). Un Firebase
+  // qui ne répond pas ne bloque jamais le démarrage.
+  final push =
+      dataSource == DataSource.api &&
+      await initPushNotifications().timeout(
+        const Duration(seconds: 10),
+        onTimeout: () => false,
+      );
 
   // Les erreurs non gérées ne sortent jamais avec des données utilisateur :
   // seul le type et la pile sont journalisés, et uniquement hors production.
@@ -82,4 +106,33 @@ Future<({String timezone, String clientId})> _readDevice() async {
     timezone: timezone.identifier,
     clientId: 'mobile/${package.version} ($os)',
   );
+}
+
+/// Écran minimal, sans thème ni localisation (qui peuvent être en cause),
+/// affiché si le démarrage échoue.
+class _StartupFailure extends StatelessWidget {
+  const _StartupFailure({required this.error});
+
+  final Object error;
+
+  @override
+  Widget build(BuildContext context) {
+    final detail = kReleaseMode ? '${error.runtimeType}' : '$error';
+    return Directionality(
+      textDirection: TextDirection.ltr,
+      child: ColoredBox(
+        color: const Color(0xFFFFFFFF),
+        child: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Text(
+              "Omeo n'a pas pu démarrer.\n$detail",
+              textAlign: TextAlign.center,
+              style: const TextStyle(color: Color(0xFF000000), fontSize: 16),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }

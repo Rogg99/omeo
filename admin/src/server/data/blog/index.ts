@@ -15,7 +15,10 @@ export type TopicActionInput = BodyOf<"adminBlogTopicAction">;
 
 export interface BlogModerationRepository {
   /** File demandée (en attente par défaut) et effectif de chaque file. */
-  comments(query: BlogCommentsQuery, ctx: StaffContext): Promise<Result<Page<BlogCommentRow> & { counts: ModerationCounts }>>;
+  comments(
+    query: BlogCommentsQuery,
+    ctx: StaffContext,
+  ): Promise<Result<Page<BlogCommentRow> & { counts: ModerationCounts }>>;
   /** null : commentaire supprimé. */
   moderate(id: string, input: ModerateInput, ctx: StaffContext): Promise<Result<BlogCommentRow | null>>;
   /** Idées de sujets du bot, suggestions de mise à jour, sujets en cours ; rubriques pour le formulaire. */

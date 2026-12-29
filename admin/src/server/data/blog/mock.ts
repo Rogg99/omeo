@@ -8,7 +8,11 @@ import type { BlogCommentRow, BlogModerationRepository, BlogTopic, BlogTopicPill
 
 const now = Date.now();
 const ago = (hours: number) => new Date(now - hours * 3_600_000).toISOString();
-const article = { id: "0193b000-0000-7000-8000-000000000001", title: "10 000 pas par jour : mythe ou repère utile ?", slug: "10000-pas-par-jour-mythe-ou-repere" };
+const article = {
+  id: "0193b000-0000-7000-8000-000000000001",
+  title: "10 000 pas par jour : mythe ou repère utile ?",
+  slug: "10000-pas-par-jour-mythe-ou-repere",
+};
 
 /** Commentaires de démonstration : un en attente (lien), un signalé deux fois, un masqué au 3e signalement. */
 const comments: BlogCommentRow[] = [
@@ -73,8 +77,19 @@ const topic = (over: Partial<BlogTopic> & Pick<BlogTopic, "id" | "title" | "pill
 
 /** Sujets de démonstration : une idée de l'équipe, une idée Search Console, une mise à jour, un brouillon, un rejet. */
 const topics: BlogTopic[] = [
-  topic({ id: "0193d000-0000-7000-8000-0000000000b1", title: "Le sel caché dans les cubes de bouillon", pillar: nutrition, created_at: ago(72) }),
-  topic({ id: "0193d000-0000-7000-8000-0000000000b2", title: "Tension artérielle et café", keyword: "tension artérielle et café", pillar: cardio, created_at: ago(30) }),
+  topic({
+    id: "0193d000-0000-7000-8000-0000000000b1",
+    title: "Le sel caché dans les cubes de bouillon",
+    pillar: nutrition,
+    created_at: ago(72),
+  }),
+  topic({
+    id: "0193d000-0000-7000-8000-0000000000b2",
+    title: "Tension artérielle et café",
+    keyword: "tension artérielle et café",
+    pillar: cardio,
+    created_at: ago(30),
+  }),
   topic({
     id: "0193d000-0000-7000-8000-0000000000b3",
     title: `Mettre à jour : ${article.title}`,
@@ -91,13 +106,28 @@ const topics: BlogTopic[] = [
     status: "review",
     attempts: 1,
     sources_count: 4,
-    article: { id: "0193b000-0000-7000-8000-000000000009", title: "Marcher 10 minutes après le repas", slug: "marcher-apres-le-repas" },
+    article: {
+      id: "0193b000-0000-7000-8000-000000000009",
+      title: "Marcher 10 minutes après le repas",
+      slug: "marcher-apres-le-repas",
+    },
   }),
-  topic({ id: "0193d000-0000-7000-8000-0000000000b5", title: "Détox au citron", pillar: nutrition, status: "rejected", note: "banned:détox", attempts: 3 }),
+  topic({
+    id: "0193d000-0000-7000-8000-0000000000b5",
+    title: "Détox au citron",
+    pillar: nutrition,
+    status: "rejected",
+    note: "banned:détox",
+    attempts: 3,
+  }),
 ];
 
 const inView = (t: BlogTopic, view: string) =>
-  view === "ideas" ? t.status === "idea" && !t.refresh_of : view === "refresh" ? t.status === "idea" && !!t.refresh_of : t.status === view;
+  view === "ideas"
+    ? t.status === "idea" && !t.refresh_of
+    : view === "refresh"
+      ? t.status === "idea" && !!t.refresh_of
+      : t.status === view;
 
 const inQueue = (c: BlogCommentRow, queue: string) =>
   queue === "reported" ? c.status === "visible" && c.reports_count > 0 : c.status === queue;
@@ -127,7 +157,9 @@ export const blogMock: BlogModerationRepository = {
       const c = comments[index];
       if (!c) return problem(404, "not_found");
       const before = { status: c.status, reports_count: c.reports_count };
-      audit(staff, `blog.comment_${input.action}`, { type: "blog_comment", id }, before, { reason: input.reason ?? "" });
+      audit(staff, `blog.comment_${input.action}`, { type: "blog_comment", id }, before, {
+        reason: input.reason ?? "",
+      });
       if (input.action === "delete") {
         comments.splice(index, 1);
         return null;
@@ -145,7 +177,9 @@ export const blogMock: BlogModerationRepository = {
       const view = query.view ?? "ideas";
       const rows = topics
         .filter((t) => inView(t, view) && matches(query.q, t.title, t.keyword))
-        .sort((a, b) => (view === "ideas" ? a.created_at.localeCompare(b.created_at) : b.created_at.localeCompare(a.created_at)));
+        .sort((a, b) =>
+          view === "ideas" ? a.created_at.localeCompare(b.created_at) : b.created_at.localeCompare(a.created_at),
+        );
       return {
         ...paginate(rows, query),
         counts: {
@@ -160,7 +194,10 @@ export const blogMock: BlogModerationRepository = {
   createTopic: (input, ctx) =>
     run(ctx, { permission: "content.edit" }, ({ staff }) => {
       const pillar = pillars.find((p) => p.id === input.pillar_id);
-      if (!pillar) return problem(400, "validation_error", { errors: { pillar_id: [{ code: "not_found", message: "Rubrique introuvable" }] } });
+      if (!pillar)
+        return problem(400, "validation_error", {
+          errors: { pillar_id: [{ code: "not_found", message: "Rubrique introuvable" }] },
+        });
       const created = topic({
         id: randomUUID(),
         title: input.title,
@@ -184,14 +221,27 @@ export const blogMock: BlogModerationRepository = {
         done: t.status === "idea" && !!t.refresh_of,
         delete: (t.status === "idea" || t.status === "rejected") && !t.article,
       }[input.action];
-      if (!allowed) return problem(400, "validation_error", { errors: { action: [{ code: "invalid_state", message: "Action impossible" }] } });
-      audit(staff, `blog.topic_${input.action}`, { type: "blog_topic", id }, { status: t.status }, { reason: input.reason ?? "" });
+      if (!allowed)
+        return problem(400, "validation_error", {
+          errors: { action: [{ code: "invalid_state", message: "Action impossible" }] },
+        });
+      audit(
+        staff,
+        `blog.topic_${input.action}`,
+        { type: "blog_topic", id },
+        { status: t.status },
+        { reason: input.reason ?? "" },
+      );
       if (input.action === "delete") {
         topics.splice(index, 1);
         return null;
       }
       const status = ({ reject: "rejected", restore: "idea", done: "published" } as const)[input.action];
-      Object.assign(t, { status, note: input.reason || (input.action === "restore" ? "" : t.note), ...(input.action === "restore" ? { attempts: 0 } : {}) });
+      Object.assign(t, {
+        status,
+        note: input.reason || (input.action === "restore" ? "" : t.note),
+        ...(input.action === "restore" ? { attempts: 0 } : {}),
+      });
       return { ...t };
     }),
 };

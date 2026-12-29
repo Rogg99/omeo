@@ -39,7 +39,8 @@ function mockSecret(current: Settings["ai"], next: Settings["ai"] | undefined): 
     delete merged[name];
     if (key === null) Object.assign(merged, { [`${name}_set`]: false, [`${name}_hint`]: null });
     else if (key) Object.assign(merged, { [`${name}_set`]: true, [`${name}_hint`]: `…${key.slice(-4)}` });
-    else Object.assign(merged, { [`${name}_set`]: current?.[`${name}_set`], [`${name}_hint`]: current?.[`${name}_hint`] });
+    else
+      Object.assign(merged, { [`${name}_set`]: current?.[`${name}_set`], [`${name}_hint`]: current?.[`${name}_hint`] });
   }
   return merged as Settings["ai"];
 }

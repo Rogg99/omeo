@@ -53,7 +53,10 @@ export function TopicsTable({
       if (action === "delete" && !window.confirm(t("delete_confirm"))) return;
       const reason = action === "reject" ? (window.prompt(t("reject_reason")) ?? undefined) : undefined;
       if (action === "reject" && reason === undefined) return;
-      const result = await run({ id: topic.id, action, ...(reason ? { reason } : {}) }, { success: t(`done_${action}`) });
+      const result = await run(
+        { id: topic.id, action, ...(reason ? { reason } : {}) },
+        { success: t(`done_${action}`) },
+      );
       if (result.ok) router.refresh();
     }
 
@@ -70,7 +73,12 @@ export function TopicsTable({
               {topic.keyword ? <span className="faint small">{t("keyword", { keyword: topic.keyword })}</span> : null}
               {linked ? (
                 topic.status === "published" || topic.refresh_of ? (
-                  <a className="small" href={`${SITE}/fr/blog/article/${linked.slug}`} target="_blank" rel="noopener noreferrer">
+                  <a
+                    className="small"
+                    href={`${SITE}/fr/blog/article/${linked.slug}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
                     {linked.title}
                   </a>
                 ) : (
@@ -90,10 +98,14 @@ export function TopicsTable({
         cell: ({ row }) => (
           <div className="stack" style={{ gap: 4 }}>
             <Tag tone={STATUS_TONE[row.original.status]}>
-              {row.original.refresh_of && row.original.status === "idea" ? t("status_refresh") : t(`status_${row.original.status}`)}
+              {row.original.refresh_of && row.original.status === "idea"
+                ? t("status_refresh")
+                : t(`status_${row.original.status}`)}
             </Tag>
             {row.original.note ? <span className="faint small">{row.original.note}</span> : null}
-            {row.original.attempts ? <span className="faint small">{t("attempts", { count: row.original.attempts })}</span> : null}
+            {row.original.attempts ? (
+              <span className="faint small">{t("attempts", { count: row.original.attempts })}</span>
+            ) : null}
           </div>
         ),
       },
@@ -114,7 +126,9 @@ export function TopicsTable({
                     <button
                       key={action}
                       type="button"
-                      className={action === "delete" ? "btn sm danger" : action === "reject" ? "btn sm ghost" : "btn sm"}
+                      className={
+                        action === "delete" ? "btn sm danger" : action === "reject" ? "btn sm ghost" : "btn sm"
+                      }
                       disabled={busy}
                       onClick={() => act(row.original, action)}
                     >
@@ -198,7 +212,13 @@ export function NewTopicDialog({ pillars }: { pillars: BlogTopicPillar[] }) {
     >
       <div className="f">
         <label htmlFor="topic-title">{t("field_title")}</label>
-        <input id="topic-title" value={title} minLength={5} maxLength={200} onChange={(e) => setTitle(e.target.value)} />
+        <input
+          id="topic-title"
+          value={title}
+          minLength={5}
+          maxLength={200}
+          onChange={(e) => setTitle(e.target.value)}
+        />
       </div>
       <div className="row">
         <div className="f">

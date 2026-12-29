@@ -106,7 +106,9 @@ export function ModerationQueue({
           const reasons = Object.entries(row.original.report_reasons);
           return reasons.length ? (
             <span className="small">
-              {reasons.map(([reason, n]) => `${t.has(`report_${reason}`) ? t(`report_${reason}`) : reason} × ${n}`).join(", ")}
+              {reasons
+                .map(([reason, n]) => `${t.has(`report_${reason}`) ? t(`report_${reason}`) : reason} × ${n}`)
+                .join(", ")}
             </span>
           ) : (
             <span className="faint">0</span>
@@ -122,16 +124,31 @@ export function ModerationQueue({
               cell: ({ row }: { row: { original: BlogCommentRow } }) => (
                 <div className="row" style={{ gap: 6, flexWrap: "wrap" }}>
                   {row.original.status !== "visible" || row.original.reports_count > 0 ? (
-                    <button type="button" className="btn sm" disabled={busy} onClick={() => moderate(row.original, "approve")}>
+                    <button
+                      type="button"
+                      className="btn sm"
+                      disabled={busy}
+                      onClick={() => moderate(row.original, "approve")}
+                    >
                       {t("approve")}
                     </button>
                   ) : null}
                   {row.original.status !== "hidden" ? (
-                    <button type="button" className="btn sm ghost" disabled={busy} onClick={() => moderate(row.original, "hide")}>
+                    <button
+                      type="button"
+                      className="btn sm ghost"
+                      disabled={busy}
+                      onClick={() => moderate(row.original, "hide")}
+                    >
                       {t("hide")}
                     </button>
                   ) : null}
-                  <button type="button" className="btn sm danger" disabled={busy} onClick={() => moderate(row.original, "delete")}>
+                  <button
+                    type="button"
+                    className="btn sm danger"
+                    disabled={busy}
+                    onClick={() => moderate(row.original, "delete")}
+                  >
                     {t("delete")}
                   </button>
                 </div>

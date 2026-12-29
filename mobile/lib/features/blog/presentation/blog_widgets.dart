@@ -188,37 +188,46 @@ class BlogCarousel extends ConsumerWidget {
           actionLabel: l.appBlogSeeAll,
           onAction: onSeeAll,
         ),
-        SizedBox(
-          height: _height,
-          child: list == null
-              ? ListView.separated(
-                  scrollDirection: Axis.horizontal,
-                  padding: const EdgeInsets.symmetric(horizontal: 20),
-                  itemCount: 2,
-                  separatorBuilder: (_, _) => const SizedBox(width: 12),
-                  itemBuilder: (_, _) => const SizedBox(
-                    width: _cardWidth,
-                    child: Skeleton(height: _height, radius: OmeoTokens.rLg),
-                  ),
-                )
-              : ListView.separated(
-                  scrollDirection: Axis.horizontal,
-                  padding: const EdgeInsets.symmetric(horizontal: 20),
-                  itemCount: list.length,
-                  separatorBuilder: (_, _) => const SizedBox(width: 12),
-                  itemBuilder: (context, i) => SizedBox(
-                    width: _cardWidth,
-                    child: Align(
-                      alignment: AlignmentDirectional.topStart,
+        if (list == null)
+          SizedBox(
+            height: _height,
+            child: ListView.separated(
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              itemCount: 2,
+              separatorBuilder: (_, _) => const SizedBox(width: 12),
+              itemBuilder: (_, _) => const SizedBox(
+                width: _cardWidth,
+                child: Skeleton(height: _height, radius: OmeoTokens.rLg),
+              ),
+            ),
+          )
+        else
+          // Hauteur prise sur la carte la plus haute (titre sur 3 lignes,
+          // texte agrandi) au lieu d'une hauteur fixe qui débordait. Peu
+          // d'articles à l'accueil : une rangée suffit.
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            child: IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  for (final (i, article) in list.indexed) ...[
+                    if (i > 0) const SizedBox(width: 12),
+                    SizedBox(
+                      width: _cardWidth,
                       child: BlogArticleCard(
-                        article: list[i],
+                        article: article,
                         compact: true,
-                        onTap: () => onArticle(list[i]),
+                        onTap: () => onArticle(article),
                       ),
                     ),
-                  ),
-                ),
-        ),
+                  ],
+                ],
+              ),
+            ),
+          ),
       ],
     );
   }

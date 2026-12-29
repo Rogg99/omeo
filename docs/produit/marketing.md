@@ -61,6 +61,76 @@ Le marketing ne s'arrête pas à l'installation. Chaque étape du cycle de vie a
 
 **Score de risque de départ** : l'API calcule chaque jour un score par usager (fréquence de scan qui baisse, série cassée, quota jamais utilisé, erreurs de scan, support ouvert). Il oriente le choix du message, jamais une sanction.
 
+### 4.1 Marquer les esprits : des mécanismes simples
+
+On cherche peu de mécanismes, mais des moments dont l'usager se souvient et qu'il a envie de raconter. Chacun est calculé par l'API à partir de données qui existent déjà.
+
+| Mécanisme | Ce que vit l'usager | Pourquoi ça marque |
+|---|---|---|
+| **Le premier « waouh »** | Au premier scan, Omeo reconnaît son plat local par son nom (« Ndolé aux crevettes, environ 650 kcal ») | La preuve immédiate que l'app est faite pour lui |
+| **« Ton repas a été vérifié »** | Une analyse douteuse revient corrigée par un humain ([11](features/11-app-annotation.md)) | On s'est occupé de lui personnellement |
+| **La série et son bouclier** | Une série de jours suivis ; 1 bouclier par semaine (2 en Plus) sauve un jour oublié | La peur de perdre sa série fait revenir, et le bouclier évite la frustration qui fait abandonner |
+| **Le compteur de victoires** | « Ce mois-ci : 12 jours dans ton objectif, 4,2 L d'eau de plus que le mois dernier » | Des progrès concrets, même quand le poids stagne |
+| **La carte de la semaine** | Chaque dimanche, une belle carte (plat le plus mangé, meilleure journée, série) à partager sur WhatsApp, sans données de santé détaillées | Fierté, et publicité gratuite par le partage |
+| **Le bilan de l'année** | En décembre, un récit animé de l'année : repas, plats préférés, kilomètres, badges | Moment fort, très partagé |
+| **Les surprises** | Sans prévenir, après un vrai effort : un badge rare, 3 jours de Plus offerts, une recette débloquée | La surprise marque plus qu'une récompense attendue. Au plus 1 par mois et par usager |
+| **Les fêtes locales** | Thème et défis de Ramadan, Tabaski, Noël, CAN, avec un badge à durée limitée | L'app vit au rythme de sa culture |
+| **Le prénom et la langue** | Messages au prénom, dans sa langue, avec les plats de son pays | On se sent connu, pas ciblé |
+| **Le palier d'ancienneté** | 3 mois, 6 mois, 1 an d'abonnement : badge, message de remerciement, avantage (accès anticipé, mois offert à 1 an) | L'ancienneté a une valeur qu'on n'a pas envie de perdre |
+
+### 4.2 Garder l'abonné : résiliation et remboursement
+
+Principe : **on propose mieux, on ne bloque jamais.** Résilier reste possible en quelques gestes partout, et un remboursement demandé reste traité par l'opérateur (règle 7 de l'[exploitation autonome](../technique/exploitation-autonome.md)). Les offres de rétention viennent avant la décision, pas à la place du droit.
+
+#### Prévenir, avant toute envie de partir
+
+- **Score de risque élevé chez un abonné** : le moteur réagit avant la résiliation par un rappel de la valeur (« Ce mois-ci, Plus t'a servi 46 analyses »), une aide (tutoriel, programme adapté), ou une surprise (§ 4.1).
+- **Rappel avant le renouvellement annuel**, 7 jours avant, avec le bilan de l'année. Un renouvellement attendu ne surprend pas, et une surprise sur la carte bancaire est la première cause de demande de remboursement.
+- **Paiement en échec** : période de grâce, puis messages simples pour mettre à jour le moyen de paiement. Beaucoup de « départs » sont seulement des cartes expirées.
+
+#### Au moment de la résiliation : le parcours « avant de partir »
+
+Sur le site, on contrôle le parcours. Dans les stores, on ne peut pas intercepter la résiliation, mais on la connaît par les notifications serveur de Google et d'Apple (« ne se renouvellera pas »), et on peut utiliser leurs offres natives : offres promotionnelles et offres de reconquête chez Apple, pause et offres de retour chez Google.
+
+1. **Une question, un geste** : « Pourquoi pars-tu ? » Trop cher / je ne l'utilise pas assez / le scan se trompe / j'ai atteint mon objectif / autre.
+2. **Une offre adaptée au motif**, une seule, avec le bouton « Résilier quand même » toujours visible :
+
+| Motif | Offre proposée |
+|---|---|
+| Trop cher | −50 % pendant 3 mois, ou passage du mensuel à l'annuel au prix réduit |
+| Je ne l'utilise pas assez | **Pause** de 1 à 3 mois, sans perdre la série ni les données |
+| Le scan se trompe | Ticket prioritaire, plats corrigés en priorité par Omeo Annot, 1 mois offert |
+| Objectif atteint | Passage à un programme « maintien », ou pause |
+| Autre | Aucune offre, merci et au revoir |
+
+3. **Une confirmation honnête** : la date jusqu'à laquelle Plus reste actif, et ce qui est gardé (données, badges, série).
+
+#### Devant une demande de remboursement
+
+- Le Gestionnaire prépare le dossier pour l'opérateur, avec une **alternative à proposer**, que l'usager est libre de refuser : mois offerts, réduction sur la période suivante, ou passage à une offre moins chère.
+- L'alternative n'est jamais présentée comme une condition, et la demande de remboursement suit son cours tant que l'usager ne l'a pas retirée lui-même.
+- Dans les stores, le remboursement est décidé par Google ou Apple. On ne peut qu'informer l'usager, et réagir après coup par une offre de retour.
+
+#### Après le départ : reconquête
+
+- À J+7 : rien. Respecter la décision.
+- À J+30 : une offre de retour (1er mois à −50 % ou 1 mois offert sur l'annuel), avec ce qui a changé depuis.
+- À J+90 : une nouveauté majeure seulement, s'il y en a une. Puis silence.
+- **Une offre de rétention par abonné et par an au plus**, sinon tout le monde apprend à résilier pour obtenir la réduction.
+
+#### Promotions spéciales
+
+| Promotion | Pour qui | Quand |
+|---|---|---|
+| **Prix fondateur** | Les 1 000 premiers abonnés du pays pilote | Prix bloqué à vie tant que l'abonnement reste actif ; un argument fort pour ne pas résilier |
+| **Prix fidélité** | Abonnés depuis 1 an | Renouvellement annuel à −20 % |
+| **Offre de fête** | Tous | Ramadan, Tabaski, Black Friday, anniversaire d'Omeo, 1 semaine au plus |
+| **Offre duo** | Un abonné et un proche | 2 abonnements annuels au prix réduit (si les stores le permettent, sinon sur le site) |
+| **Offre partenaire** | Salariés, membres d'une salle | Code dédié, à vie ou sur 12 mois |
+| **Offre de retour** | Anciens abonnés | Voir la reconquête, ci-dessus |
+
+Règles communes : chaque offre est réglée dans l'admin (montant, durée, plafond d'utilisation, budget), a une date de fin, et son coût est suivi. Une offre qui fait passer le prix sous le seuil réglé dans l'admin, ou qui dépasse son budget, est 🔴.
+
 ## 5. Le moteur marketing
 
 ### 5.1 Circuit
@@ -147,6 +217,9 @@ Les messages de service (sécurité, paiement, support) ne comptent pas dans ces
 | Nouveau texte ou nouveau visuel hors modèle | 🟠 | Gestionnaire, après contrôle des garde-fous |
 | Premier contact et relances d'un prospect partenaire | 🟠 | Gestionnaire, dans un plafond de 20 envois par jour |
 | Promo dans les limites réglées dans l'admin | 🟠 | Gestionnaire |
+| Offre de rétention ou de retour du § 4.2, dans les limites de l'admin et une fois par an | 🟢 | Règle |
+| Surprise du § 4.1 (jours de Plus offerts), dans le plafond mensuel | 🟢 | Règle |
+| Alternative proposée à une demande de remboursement | 🔴 | Opérateur, sur dossier du Gestionnaire |
 | Nouveau modèle ou nouvelle série | 🔴 | Opérateur (une fois, puis 🟢) |
 | Dépense publicitaire au-delà du plafond, ouverture d'un pays | 🔴 | Opérateur |
 | Contrat, commission, accord de partenariat | 🔴 | Opérateur |
@@ -187,6 +260,7 @@ Un contenu refusé par le contrôle des garde-fous deux fois de suite passe en �
 |---|---|---|
 | **M1** | Consentement marketing séparé, plafonds de sollicitation, liens suivis et attribution | P0 |
 | **M2** | Cycle de vie : déclencheurs du § 4, score de risque, modèles de messages dans les 8 langues | P0-P1 |
+| **M2 bis** | Moments qui marquent (§ 4.1) : bouclier de série, carte de la semaine, surprises, paliers d'ancienneté ; rétention (§ 4.2) : motif de départ, pause, offres par motif, prix fondateur, reconquête | P1 |
 | **M3** | Studio visuels : modèles d'affiches et de posts, rendu PNG et PDF, QR codes, contrôle automatique | P1 |
 | **M4** | Studio vidéo : modèles animés, voix, sous-titres, séries récurrentes | P1 |
 | **M5** | Annonces de version et calendrier des promos | P1 |
@@ -202,5 +276,7 @@ Chaque lot ajoute ses types d'événements à la table de politique du § 6 et s
 - Pays pilote : le Cameroun est proposé, à confirmer.
 - Ouvre-t-on WhatsApp Business dès P1 (coût par message, modèles à faire valider par Meta) ?
 - Rémunération des créateurs et des partenaires : mois de Plus, forfait ou commission ?
-- Offre « pause d'abonnement » à la résiliation : à ajouter aux règles de [08](features/08-abonnement-paiement.md) ?
+- Pause d'abonnement et offres de rétention : à reporter dans les règles de [08](features/08-abonnement-paiement.md).
+- Montants des offres de rétention (−50 % pendant 3 mois, −20 % fidélité) et prix plancher : à confirmer.
+- La pause d'abonnement est native chez Google Play ; sur l'App Store et sur le site, la remplace-t-on par des mois offerts ?
 - Seuil de qualité du scan qui autorise l'ouverture d'un pays : à chiffrer avec `foodscan`.

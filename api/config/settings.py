@@ -334,6 +334,13 @@ CELERY_BEAT_SCHEDULE = {
         "schedule": crontab(hour=0, minute=30),
     },
     "annotation-expiry": {"task": "apps.annotation.tasks.expire_items", "schedule": crontab(hour=1, minute=30)},
+    # Chaque heure : chaque annotateur est clos dès que son lundi 00:00 local est passé (idempotent).
+    "annotation-payroll-close": {"task": "apps.annotation.tasks.close_payroll_week", "schedule": crontab(minute=3)},
+    # Lundi 08:00 à Douala (UTC+1, sans heure d'été) = 07:00 UTC.
+    "annotation-payroll-report": {
+        "task": "apps.annotation.tasks.send_payroll_report",
+        "schedule": crontab(day_of_week=1, hour=7, minute=0),
+    },
     "blog-search": {"task": "apps.blog.tasks.search_sync", "schedule": crontab(day_of_week=0, hour=5, minute=0)},
     "finance-report": {"task": "apps.alerts.tasks.daily_finance_report", "schedule": crontab(hour=23, minute=0)},
 }
@@ -388,6 +395,23 @@ ANNOTATION_TOO_FAST_COUNT = env.int("ANNOTATION_TOO_FAST_COUNT", default=5)  # p
 ANNOTATION_SAME_ANSWERS_STREAK = env.int("ANNOTATION_SAME_ANSWERS_STREAK", default=30)
 ANNOTATION_BURST_MAX = env.int("ANNOTATION_BURST_MAX", default=150)  # avis en 10 min : suspension automatique
 ANNOTATION_EXPIRE_DAYS = env.int("ANNOTATION_EXPIRE_DAYS", default=14)
+# Paie (F15) : centimes de dollar, jamais de flottant.
+ANNOTATION_PAYROLL_RATE_CENTS = env.int("ANNOTATION_PAYROLL_RATE_CENTS", default=2)  # par retour correct
+ANNOTATION_PAYROLL_MIN_PAYOUT_CENTS = env.int("ANNOTATION_PAYROLL_MIN_PAYOUT_CENTS", default=100)
+ANNOTATION_PAYROLL_WEEKLY_CAP_CENTS = env.int("ANNOTATION_PAYROLL_WEEKLY_CAP_CENTS", default=5000)
+ANNOTATION_PAYOUT_OPERATORS = {
+    "CM": ["mtn_momo", "orange_money"],
+    "CI": ["mtn_momo", "orange_money", "moov_money", "wave"],
+    "SN": ["orange_money", "wave", "free_money"],
+    "BJ": ["mtn_momo", "moov_money"],
+    "TG": ["moov_money", "tmoney"],
+    "GA": ["airtel_money", "moov_money"],
+    "CG": ["mtn_momo", "airtel_money"],
+    "CD": ["orange_money", "airtel_money", "mpesa"],
+}
+ANNOTATION_PAYROLL_REPORT_CHUNK = 30  # comptes par message Telegram
+SMS_BACKEND = env("SMS_BACKEND", default="disabled" if IS_PRODUCTION else "console")  # console | disabled
+TELEGRAM_FINANCE_CHAT_IDS = env.list("TELEGRAM_FINANCE_CHAT_IDS", default=[])  # vide : TELEGRAM_CHAT_IDS
 ANNOTATION_USER_APPLY_DAYS = env.int("ANNOTATION_USER_APPLY_DAYS", default=7)  # offre « Appliquer » (F13)
 
 # ───────────────────────── Proxy et sécurité ─────────────────────────

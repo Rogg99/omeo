@@ -8,7 +8,7 @@ from typing import Any
 from django.db.models import Exists, OuterRef, Q, QuerySet
 
 from apps.annotation import quality
-from apps.annotation.models import AnnotationItem, Annotator, AnnotatorStatus, ItemStatus, Tier
+from apps.annotation.models import AnnotationItem, Annotator, AnnotatorStatus, ItemStatus, PayoutMethod, Tier
 from apps.core import storage
 from apps.core.i18n import resolve
 from apps.core.models import ContentStatus
@@ -185,6 +185,7 @@ def annotator_out(annotator: Annotator) -> dict[str, Any]:
         "status": annotator.status,
         "since": annotator.created_at,
         "is_validator": annotator.is_validator,
+        "payout_ready": PayoutMethod.objects.filter(annotator=annotator, verified_at__isnull=False).exists(),
         "suspended_reason": (annotator.suspended_reason or "team") if suspended else None,
         "reliability": {
             "tier": annotator.tier,

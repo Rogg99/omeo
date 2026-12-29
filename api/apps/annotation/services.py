@@ -246,6 +246,7 @@ def _record_author_label(item: AnnotationItem) -> None:
         portion=field.portion,
         rebuild=False,
     )
+    # Le plat de l'auteur n'a pas de palier : il n'est jamais payé (F15).
     field.enqueued_at = timezone.now()
     field.save(update_fields=["enqueued_at", "updated_at"])
     _refresh_item(item)
@@ -495,6 +496,9 @@ def record_review(
         portion=(portion or "") if names_dish else "",
         rebuild=False,
     )
+    # Palier au moment de l'avis : la paie ne compte que les avis donnés en 🟢 ou 🟡 (F15).
+    review.reviewer_tier = annotator.tier
+    ScanReview.objects.filter(pk=review.pk).update(reviewer_tier=annotator.tier)
     if control is not None:
         quality.judge_control(review, control)
         feedback = None

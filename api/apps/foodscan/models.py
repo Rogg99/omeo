@@ -114,6 +114,8 @@ class ScanReview(models.Model):
     # `is_correct` reste vide pour « je ne sais pas », qui n'est ni juste ni faux.
     judged_at = models.DateTimeField(null=True, blank=True)
     is_correct = models.BooleanField(null=True, blank=True)
+    # Palier de l'annotateur au moment de l'avis (F15) : seuls les avis donnés en 🟢 ou 🟡 sont payés.
+    reviewer_tier = models.CharField(max_length=12, blank=True)
     # Ingrédients et portion corrigés par l'annotateur (F6), facultatifs :
     # [{food_id, grams}] parmi les aliments publiés ; portion small | normal | large.
     items = models.JSONField(default=list, blank=True)

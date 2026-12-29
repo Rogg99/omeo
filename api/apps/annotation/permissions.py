@@ -7,6 +7,7 @@ from rest_framework.permissions import BasePermission
 from rest_framework.request import Request
 from rest_framework.views import APIView
 
+from apps.annotation import payroll
 from apps.annotation.selectors import active_annotator
 from apps.core.errors import Forbidden, NotAuthenticated
 
@@ -41,4 +42,13 @@ class IsValidator(IsActiveAnnotator):
         super().has_permission(request, view)
         if not request.annotator.is_validator:
             raise NotValidator()
+        return True
+
+
+class HasPayoutMethod(IsActiveAnnotator):
+    """Annotateur actif au profil de paiement vérifié (F15) : sans lui, pas d'avis à payer."""
+
+    def has_permission(self, request: Request, view: APIView) -> bool:
+        super().has_permission(request, view)
+        payroll.require_payout(request.annotator)
         return True

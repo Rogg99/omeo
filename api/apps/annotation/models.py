@@ -208,3 +208,69 @@ class ReliabilitySnapshot(models.Model):
 
     def __str__(self) -> str:
         return f"{self.annotator_id} {self.day} {self.tier}"
+
+
+class PayoutMethod(BaseModel):
+    """
+    Profil de paiement mobile money de l'annotateur (F15), obligatoire avant d'annoter. Numéro et noms
+    chiffrés au repos (Fernet, apps.core.crypto), jamais journalisés. Un nouveau numéro ou opérateur
+    attend en `pending_*` jusqu'à la saisie du code SMS.
+    """
+
+    annotator = models.OneToOneField(Annotator, on_delete=models.CASCADE, related_name="payout_method")
+    operator = models.CharField(max_length=20, blank=True)
+    phone = models.TextField(blank=True)  # chiffré, format E.164
+    phone_last4 = models.CharField(max_length=4, blank=True)
+    holder_name = models.TextField(blank=True)  # chiffré
+    legal_name = models.TextField(blank=True)  # chiffré
+    owner_confirmed = models.BooleanField(default=False)
+    verified_at = models.DateTimeField(null=True, blank=True)
+    # Coordonnées vérifiées modifiées : signalé dans le rapport de paie de la semaine.
+    changed_at = models.DateTimeField(null=True, blank=True)
+    pending_operator = models.CharField(max_length=20, blank=True)
+    pending_phone = models.TextField(blank=True)  # chiffré
+    code_hash = models.CharField(max_length=64, blank=True)
+    code_expires_at = models.DateTimeField(null=True, blank=True)
+    code_attempts = models.PositiveSmallIntegerField(default=0)
+    codes_sent_on = models.DateField(null=True, blank=True)
+    codes_sent = models.PositiveSmallIntegerField(default=0)
+
+
+class StatementStatus(models.TextChoices):
+    TO_PAY = "to_pay"
+    BELOW_MINIMUM = "below_minimum"  # cumulé sur le relevé suivant
+    FROZEN = "frozen"  # compte suspendu : ne pas payer
+    EMPTY = "empty"  # aucun retour correct ni cumul
+
+
+class PayrollStatement(BaseModel):
+    """
+    Relevé hebdomadaire figé à la clôture (F15). Montants en centimes de dollar, jamais modifiés ensuite :
+    une erreur se corrige par une régularisation sur le relevé suivant.
+    """
+
+    annotator = models.ForeignKey(Annotator, on_delete=models.PROTECT, related_name="statements")
+    week_start = models.DateField()  # lundi, heure locale de l'annotateur
+    correct_count = models.PositiveIntegerField(default=0)
+    earned_cents = models.PositiveIntegerField(default=0)
+    carried_in_cents = models.PositiveIntegerField(default=0)
+    adjustment_cents = models.IntegerField(default=0)  # régularisation (fraude, erreur), visible
+    total_cents = models.PositiveIntegerField(default=0)
+    carry_out_cents = models.PositiveIntegerField(default=0)  # reporté sur le relevé suivant
+    status = models.CharField(max_length=14, choices=StatementStatus.choices)
+    over_cap = models.BooleanField(default=False)  # au-dessus du plafond : examen manuel avant paiement
+    payout_changed = models.BooleanField(default=False)  # coordonnées modifiées pendant la semaine
+
+    class Meta:
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(fields=["annotator", "week_start"], name="annotation_statement_unique_week")
+        ]
+        indexes: ClassVar[list[models.Index]] = [models.Index(fields=["week_start", "status"])]
+
+
+class PayrollReport(BaseModel):
+    """Rapport Telegram du lundi : un seul par semaine (l'admin pourra le renvoyer, lot 8)."""
+
+    week_start = models.DateField(unique=True)
+    sent_at = models.DateTimeField(null=True, blank=True)
+    messages = models.PositiveSmallIntegerField(default=0)

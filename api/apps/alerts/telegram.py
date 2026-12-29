@@ -31,10 +31,10 @@ def truncate(text: str) -> str:
     return text[: MAX_LENGTH - 2] + " …"
 
 
-def send(text: str) -> None:
+def send(text: str, *, chat_ids: list[str] | None = None) -> None:
     """Envoie à chaque conversation autorisée. Lève httpx.HTTPError si à réessayer, TelegramError sinon."""
     url = API_URL.format(token=settings.TELEGRAM_BOT_TOKEN)
-    for chat_id in settings.TELEGRAM_CHAT_IDS:
+    for chat_id in chat_ids or settings.TELEGRAM_CHAT_IDS:
         response = httpx.post(
             url,
             json={

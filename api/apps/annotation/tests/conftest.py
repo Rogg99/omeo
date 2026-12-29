@@ -13,7 +13,7 @@ from PIL import Image
 from rest_framework.test import APIClient
 
 from apps.accounts.models import Consent, ConsentKind, User
-from apps.annotation.models import Annotator, Tier
+from apps.annotation.models import Annotator, PayoutMethod, Tier
 from apps.core import storage
 from apps.foodscan import services as foodscan
 from apps.foodscan.models import DishKnowledge
@@ -111,7 +111,9 @@ def make_annotator(make_user: Callable[..., User]) -> Callable[..., tuple[User, 
         member = make_user()
         member.profile.country = country
         member.profile.save(update_fields=["country"])
-        Annotator.objects.create(user=member, country=country, tier=tier, is_validator=validator)
+        annotator = Annotator.objects.create(user=member, country=country, tier=tier, is_validator=validator)
+        # Profil de paiement vérifié par défaut : la file l'exige (F15), testé à part.
+        PayoutMethod.objects.create(annotator=annotator, operator="mtn_momo", verified_at=timezone.now())
         return member, login_client(member)
 
     return _make

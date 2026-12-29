@@ -11,8 +11,8 @@ from rest_framework import serializers, status
 from rest_framework.request import Request
 from rest_framework.response import Response
 
-from apps.annotation import motivation, quality, selectors, services, stats, vigilance
-from apps.annotation.permissions import IsActiveAnnotator, IsValidator, NotAnnotator
+from apps.annotation import motivation, payroll, quality, selectors, services, stats, vigilance
+from apps.annotation.permissions import HasPayoutMethod, IsActiveAnnotator, IsValidator, NotAnnotator
 from apps.core.errors import NotFound
 from apps.core.throttles import AnnotationInviteThrottle, AnnotationReviewThrottle, UserThrottle
 from apps.core.views import AppAPIView, authenticated_user, validated
@@ -118,7 +118,7 @@ class AcceptInvitationView(AppAPIView):
 
 
 class QueueView(AppAPIView):
-    permission_classes = (*AppAPIView.permission_classes, IsActiveAnnotator)
+    permission_classes = (*AppAPIView.permission_classes, HasPayoutMethod)
 
     @extend_schema(operation_id="getAnnotationQueue")
     def get(self, request: Request) -> Response:
@@ -167,7 +167,7 @@ class DishDetailView(AppAPIView):
 
 
 class ReviewView(AppAPIView):
-    permission_classes = (*AppAPIView.permission_classes, IsActiveAnnotator)
+    permission_classes = (*AppAPIView.permission_classes, HasPayoutMethod)
     throttle_classes = (UserThrottle, AnnotationReviewThrottle)
 
     @extend_schema(operation_id="putAnnotationReview", request=ReviewSerializer)
@@ -282,8 +282,60 @@ class WarningsReadView(AppAPIView):
         return Response(status=status.HTTP_204_NO_CONTENT)
 
 
-class FieldPhotosView(AppAPIView):
+class PayoutMethodSerializer(serializers.Serializer[Any]):
+    operator = serializers.CharField(max_length=20)
+    phone = serializers.CharField(max_length=24)
+    holder_name = serializers.CharField(max_length=120)
+    legal_name = serializers.CharField(max_length=120)
+    owner_confirmed = serializers.BooleanField()
+
+
+class PayoutCodeSerializer(serializers.Serializer[Any]):
+    code = serializers.RegexField(r"^\d{6}$")
+
+
+class PayoutMethodView(AppAPIView):
     permission_classes = (*AppAPIView.permission_classes, IsActiveAnnotator)
+
+    @extend_schema(operation_id="getAnnotatorPayoutMethod")
+    def get(self, request: Request) -> Response:
+        return Response(payroll.payout_out(request.annotator))
+
+    @extend_schema(operation_id="setAnnotatorPayoutMethod", request=PayoutMethodSerializer)
+    def put(self, request: Request) -> Response:
+        data = validated(PayoutMethodSerializer, request.data)
+        return Response(payroll.set_payout_method(annotator=request.annotator, **data))
+
+
+class PayoutVerifyView(AppAPIView):
+    permission_classes = (*AppAPIView.permission_classes, IsActiveAnnotator)
+    throttle_classes = (UserThrottle, AnnotationInviteThrottle)
+
+    @extend_schema(operation_id="verifyAnnotatorPayoutMethod", request=PayoutCodeSerializer)
+    def post(self, request: Request) -> Response:
+        data = validated(PayoutCodeSerializer, request.data)
+        return Response(payroll.verify_code(annotator=request.annotator, code=data["code"]))
+
+
+class PayoutResendView(AppAPIView):
+    permission_classes = (*AppAPIView.permission_classes, IsActiveAnnotator)
+    throttle_classes = (UserThrottle, AnnotationInviteThrottle)
+
+    @extend_schema(operation_id="resendAnnotatorPayoutCode", request=None)
+    def post(self, request: Request) -> Response:
+        return Response(payroll.resend_code(annotator=request.annotator))
+
+
+class PayrollView(AppAPIView):
+    permission_classes = (*AppAPIView.permission_classes, IsActiveAnnotator)
+
+    @extend_schema(operation_id="getAnnotatorPayroll")
+    def get(self, request: Request) -> Response:
+        return Response(payroll.payroll_out(request.annotator))
+
+
+class FieldPhotosView(AppAPIView):
+    permission_classes = (*AppAPIView.permission_classes, HasPayoutMethod)
     throttle_classes = (UserThrottle, AnnotationReviewThrottle)
 
     @extend_schema(operation_id="createAnnotationFieldPhoto", request=FieldPhotoSerializer)

@@ -1,0 +1,11 @@
+1
+00:00:00,000 --> 00:00:03,500
+« Le plantain fait grossir. » Vrai ou faux ?
+
+2
+00:00:03,500 --> 00:00:10,000
+Faux. Tout dépend de la portion et de la cuisson.
+
+3
+00:00:10,000 --> 00:00:14,000
+Teste tes connaissances dans Omeo.

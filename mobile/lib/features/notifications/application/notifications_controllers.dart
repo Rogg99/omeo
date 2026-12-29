@@ -164,6 +164,8 @@ enum NotificationCategory {
   rewards,
   prevention,
   campaigns,
+  appTips,
+  religiousGreetings,
 }
 
 extension NotificationCategoriesRead on NotificationPreferencesCategories {
@@ -176,6 +178,8 @@ extension NotificationCategoriesRead on NotificationPreferencesCategories {
         NotificationCategory.rewards => rewards,
         NotificationCategory.prevention => prevention,
         NotificationCategory.campaigns => campaigns,
+        NotificationCategory.appTips => appTips,
+        NotificationCategory.religiousGreetings => religiousGreetings,
       } ??
       false;
 }
@@ -200,6 +204,8 @@ NotificationPreferences _copy(
       rewards: value(NotificationCategory.rewards),
       prevention: value(NotificationCategory.prevention),
       campaigns: value(NotificationCategory.campaigns),
+      appTips: value(NotificationCategory.appTips),
+      religiousGreetings: value(NotificationCategory.religiousGreetings),
       // En lecture seule : jamais renvoyé.
     ),
     mealReminderTimes: times ?? p.mealReminderTimes,

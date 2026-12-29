@@ -3528,6 +3528,14 @@
   "@appNotificationsFooter": {},
   "appNotificationsSaved": "Réglages enregistrés",
   "@appNotificationsSaved": {},
+  "appNotificationsCatAppTips": "Astuces de l'app",
+  "@appNotificationsCatAppTips": {},
+  "appNotificationsCatAppTipsSub": "Conseils pour bien démarrer et nouveautés utiles",
+  "@appNotificationsCatAppTipsSub": {},
+  "appNotificationsCatReligious": "Fêtes religieuses",
+  "@appNotificationsCatReligious": {},
+  "appNotificationsCatReligiousSub": "Vœux pour le Ramadan, Noël, Pâques et les autres fêtes",
+  "@appNotificationsCatReligiousSub": {},
   "appSupportHelpTitle": "Aide",
   "@appSupportHelpTitle": {},
   "appSupportSearch": "Rechercher dans l'aide",
@@ -4455,5 +4463,116 @@
         "type": "String"
       }
     }
-  }
+  },
+  "appLeavingTitle": "Avant de partir",
+  "@appLeavingTitle": {},
+  "appLeavingQuestion": "Qu'est-ce qui ne va pas ?",
+  "@appLeavingQuestion": {},
+  "appLeavingQuestionHint": "Une réponse suffit. Tu pourras toujours résilier ensuite.",
+  "@appLeavingQuestionHint": {},
+  "appLeavingReasonPrice": "C'est trop cher",
+  "@appLeavingReasonPrice": {},
+  "appLeavingReasonNotUsed": "Je ne l'utilise pas assez",
+  "@appLeavingReasonNotUsed": {},
+  "appLeavingReasonScan": "Les scans ne sont pas assez justes",
+  "@appLeavingReasonScan": {},
+  "appLeavingReasonGoal": "J'ai atteint mon objectif",
+  "@appLeavingReasonGoal": {},
+  "appLeavingReasonOther": "Autre raison",
+  "@appLeavingReasonOther": {},
+  "appLeavingOfferDiscount": "{percent} % de réduction pendant {months, plural, one {{months} mois} other {{months} mois}}",
+  "@appLeavingOfferDiscount": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      },
+      "months": {
+        "type": "int"
+      }
+    }
+  },
+  "appLeavingOfferPause": "Mets ton abonnement en pause {months, plural, one {{months} mois} other {{months} mois}}",
+  "@appLeavingOfferPause": {
+    "placeholders": {
+      "months": {
+        "type": "int"
+      }
+    }
+  },
+  "appLeavingOfferFreeDays": "{days, plural, one {{days} jour offert} other {{days} jours offerts}}",
+  "@appLeavingOfferFreeDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "appLeavingOfferProgram": "Un programme d'entretien pour garder tes acquis",
+  "@appLeavingOfferProgram": {},
+  "appLeavingOfferBody": "Une offre rien que pour toi, valable 48 heures. Sans engagement.",
+  "@appLeavingOfferBody": {},
+  "appLeavingAccept": "J'en profite",
+  "@appLeavingAccept": {},
+  "appLeavingContinue": "Continuer la résiliation",
+  "@appLeavingContinue": {},
+  "appLeavingAccepted": "C'est noté, merci de rester avec nous !",
+  "@appLeavingAccepted": {},
+  "appWeeklyTitle": "Ta semaine",
+  "@appWeeklyTitle": {},
+  "appWeeklyErrorTitle": "Carte indisponible",
+  "@appWeeklyErrorTitle": {},
+  "appWeeklyHeadline": "Bravo {name} !",
+  "@appWeeklyHeadline": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "appWeeklyDays": "{count, plural, one {{count} jour suivi} other {{count} jours suivis}}",
+  "@appWeeklyDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "appWeeklyMeals": "{count, plural, one {{count} repas enregistré} other {{count} repas enregistrés}}",
+  "@appWeeklyMeals": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "appWeeklyStreak": "Série : {count, plural, one {{count} jour} other {{count} jours}}",
+  "@appWeeklyStreak": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "appWeeklyTopDish": "Ton plat de la semaine : {dish}",
+  "@appWeeklyTopDish": {
+    "placeholders": {
+      "dish": {
+        "type": "String"
+      }
+    }
+  },
+  "appSurveyTitle": "Ton avis",
+  "@appSurveyTitle": {},
+  "appSurveyQuestion": "Recommanderais-tu Omeo à un proche ?",
+  "@appSurveyQuestion": {},
+  "appSurveyLow": "Pas du tout",
+  "@appSurveyLow": {},
+  "appSurveyHigh": "Absolument",
+  "@appSurveyHigh": {},
+  "appSurveyCommentHint": "Un mot pour nous aider (facultatif)",
+  "@appSurveyCommentHint": {},
+  "appSurveySend": "Envoyer",
+  "@appSurveySend": {},
+  "appSurveyThanks": "Merci pour ton avis !",
+  "@appSurveyThanks": {}
 }

@@ -8,6 +8,7 @@ import 'package:omeo/features/auth/auth_routes.dart';
 import 'package:omeo/features/blog/blog_routes.dart';
 import 'package:omeo/features/content/content_routes.dart';
 import 'package:omeo/features/gamification/gamification_routes.dart';
+import 'package:omeo/features/marketing/marketing_routes.dart';
 import 'package:omeo/features/meals/meals_routes.dart';
 import 'package:omeo/features/notifications/notifications_routes.dart';
 import 'package:omeo/features/onboarding/onboarding_routes.dart';
@@ -35,6 +36,7 @@ final List<FeatureRoutesBuilder> _modules = [
   gamificationRoutes,
   contentRoutes,
   blogRoutes,
+  marketingRoutes,
 ];
 
 final routerProvider = Provider<GoRouter>((ref) {

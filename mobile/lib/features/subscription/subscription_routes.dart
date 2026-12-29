@@ -7,6 +7,7 @@ import 'package:omeo/app/navigation/feature_routes.dart';
 import 'package:omeo/core/api/api_providers.dart';
 import 'package:omeo/core/config/app_config.dart';
 import 'package:omeo/core/platform/external_links.dart';
+import 'package:omeo/features/marketing/presentation/before_leaving_screen.dart';
 import 'package:omeo/features/subscription/data/subscription_repository.dart';
 import 'package:omeo/features/subscription/presentation/payments_screen.dart';
 import 'package:omeo/features/subscription/presentation/paywall_screen.dart';
@@ -67,12 +68,36 @@ FeatureRoutes subscriptionRoutes(Ref ref) {
                 unawaited(context.push(SubscriptionPaths.plus)),
             onReferral: () =>
                 unawaited(context.push(SubscriptionPaths.referral)),
-            onManageStore: () =>
-                unawaited(openExternal(_storeSubscriptionsUri())),
-            onManageWeb: () => unawaited(manageOnWeb()),
+            // « Avant de partir » d'abord : motif, offre éventuelle, puis
+            // la gestion du store ou du site.
+            onManageStore: () => unawaited(
+              context.push('${SubscriptionPaths.leave}?channel=store'),
+            ),
+            onManageWeb: () => unawaited(
+              context.push('${SubscriptionPaths.leave}?channel=web'),
+            ),
           ),
         ),
         routes: [
+          GoRoute(
+            path: 'leave',
+            builder: (context, state) {
+              final web = state.uri.queryParameters['channel'] == 'web';
+              return BeforeLeavingScreen(
+                navigation: (
+                  onBack: context.pop,
+                  onProceed: () {
+                    context.pop();
+                    unawaited(
+                      web
+                          ? manageOnWeb()
+                          : openExternal(_storeSubscriptionsUri()),
+                    );
+                  },
+                ),
+              );
+            },
+          ),
           GoRoute(
             path: 'payments',
             builder: (context, state) => PaymentsScreen(

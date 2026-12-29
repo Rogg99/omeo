@@ -1073,7 +1073,11 @@
       "reminder_time": "Heure du rappel : {meal}",
       "weigh_in_title": "Jour de pesée",
       "footer": "Jamais de rappel pour un repas déjà enregistré. Les notifications d'abonnement ne se désactivent pas.",
-      "saved": "Réglages enregistrés"
+      "saved": "Réglages enregistrés",
+      "cat_app_tips": "Astuces de l'app",
+      "cat_app_tips_sub": "Conseils pour bien démarrer et nouveautés utiles",
+      "cat_religious": "Fêtes religieuses",
+      "cat_religious_sub": "Vœux pour le Ramadan, Noël, Pâques et les autres fêtes"
     },
     "support": {
       "help_title": "Aide",
@@ -1346,6 +1350,42 @@
       "comments_empty": "Sois la première personne à commenter.",
       "comments_title": "Commentaires",
       "photo_credit": "Photo : {name} sur Unsplash"
+    },
+    "leaving": {
+      "title": "Avant de partir",
+      "question": "Qu'est-ce qui ne va pas ?",
+      "question_hint": "Une réponse suffit. Tu pourras toujours résilier ensuite.",
+      "reason_price": "C'est trop cher",
+      "reason_not_used": "Je ne l'utilise pas assez",
+      "reason_scan": "Les scans ne sont pas assez justes",
+      "reason_goal": "J'ai atteint mon objectif",
+      "reason_other": "Autre raison",
+      "offer_discount": "{percent} % de réduction pendant {months, plural, one {# mois} other {# mois}}",
+      "offer_pause": "Mets ton abonnement en pause {months, plural, one {# mois} other {# mois}}",
+      "offer_free_days": "{days, plural, one {# jour offert} other {# jours offerts}}",
+      "offer_program": "Un programme d'entretien pour garder tes acquis",
+      "offer_body": "Une offre rien que pour toi, valable 48 heures. Sans engagement.",
+      "accept": "J'en profite",
+      "continue": "Continuer la résiliation",
+      "accepted": "C'est noté, merci de rester avec nous !"
+    },
+    "weekly": {
+      "title": "Ta semaine",
+      "error_title": "Carte indisponible",
+      "headline": "Bravo {name} !",
+      "days": "{count, plural, one {# jour suivi} other {# jours suivis}}",
+      "meals": "{count, plural, one {# repas enregistré} other {# repas enregistrés}}",
+      "streak": "Série : {count, plural, one {# jour} other {# jours}}",
+      "top_dish": "Ton plat de la semaine : {dish}"
+    },
+    "survey": {
+      "title": "Ton avis",
+      "question": "Recommanderais-tu Omeo à un proche ?",
+      "low": "Pas du tout",
+      "high": "Absolument",
+      "comment_hint": "Un mot pour nous aider (facultatif)",
+      "send": "Envoyer",
+      "thanks": "Merci pour ton avis !"
     }
   },
   "web": {

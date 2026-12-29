@@ -92,6 +92,8 @@ NotificationPreferences notificationPreferencesFixture() =>
         'rewards': true,
         'prevention': false,
         'campaigns': false,
+        'app_tips': true,
+        'religious_greetings': true,
         'subscription': true,
       },
       'meal_reminder_times': {

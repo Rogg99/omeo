@@ -1069,7 +1069,11 @@
       "reminder_time": "Reminder time: {meal}",
       "weigh_in_title": "Weigh-in day",
       "footer": "Never a reminder for a meal you've already logged. Subscription notifications can't be turned off.",
-      "saved": "Settings saved"
+      "saved": "Settings saved",
+      "cat_app_tips": "App tips",
+      "cat_app_tips_sub": "Advice to get started and useful news",
+      "cat_religious": "Religious holidays",
+      "cat_religious_sub": "Wishes for Ramadan, Christmas, Easter and other holidays"
     },
     "support": {
       "help_title": "Help",
@@ -1342,6 +1346,42 @@
       "comments_empty": "Be the first to comment.",
       "comments_title": "Comments",
       "photo_credit": "Photo: {name} on Unsplash"
+    },
+    "leaving": {
+      "title": "Before you go",
+      "question": "What's wrong?",
+      "question_hint": "One answer is enough. You can still cancel afterwards.",
+      "reason_price": "It's too expensive",
+      "reason_not_used": "I don't use it enough",
+      "reason_scan": "Scans aren't accurate enough",
+      "reason_goal": "I reached my goal",
+      "reason_other": "Another reason",
+      "offer_discount": "{percent}% off for {months, plural, one {# month} other {# months}}",
+      "offer_pause": "Pause your subscription for {months, plural, one {# month} other {# months}}",
+      "offer_free_days": "{days, plural, one {# free day} other {# free days}}",
+      "offer_program": "A maintenance program to keep your progress",
+      "offer_body": "An offer just for you, valid for 48 hours. No commitment.",
+      "accept": "I'll take it",
+      "continue": "Continue cancelling",
+      "accepted": "Got it, thanks for staying with us!"
+    },
+    "weekly": {
+      "title": "Your week",
+      "error_title": "Card unavailable",
+      "headline": "Well done {name}!",
+      "days": "{count, plural, one {# day tracked} other {# days tracked}}",
+      "meals": "{count, plural, one {# meal logged} other {# meals logged}}",
+      "streak": "Streak: {count, plural, one {# day} other {# days}}",
+      "top_dish": "Your dish of the week: {dish}"
+    },
+    "survey": {
+      "title": "Your opinion",
+      "question": "Would you recommend Omeo to someone close?",
+      "low": "Not at all",
+      "high": "Absolutely",
+      "comment_hint": "A word to help us (optional)",
+      "send": "Send",
+      "thanks": "Thanks for your feedback!"
     }
   },
   "web": {

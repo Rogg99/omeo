@@ -171,6 +171,20 @@ class _Settings extends ConsumerWidget {
               l.appNotificationsCatCampaigns,
               subtitle: l.appNotificationsCatCampaignsSub,
             ),
+            toggle(
+              NotificationCategory.appTips,
+              OmeoIcons.lightbulb,
+              OmeoTone.primary,
+              l.appNotificationsCatAppTips,
+              subtitle: l.appNotificationsCatAppTipsSub,
+            ),
+            toggle(
+              NotificationCategory.religiousGreetings,
+              OmeoIcons.sparkles,
+              OmeoTone.accent,
+              l.appNotificationsCatReligious,
+              subtitle: l.appNotificationsCatReligiousSub,
+            ),
             OmeoListTile(
               icon: OmeoIcons.crown,
               iconTone: OmeoTone.neutral,

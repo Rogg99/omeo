@@ -6,5 +6,8 @@ abstract final class SubscriptionPaths {
   /// « Mon abonnement », ouvert depuis le profil.
   static const subscription = '/subscription';
   static const payments = '/subscription/payments';
+
+  /// « Avant de partir », avant la résiliation.
+  static const leave = '/subscription/leave';
   static const referral = '/referral';
 }

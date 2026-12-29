@@ -56,11 +56,13 @@ test.describe("invitation", () => {
     expect(new URL(href!).searchParams.get("referrer")).toContain("invite_code=AWA2026");
     await context.close();
   });
-  test("iPhone : App Store et copie du code @mobile", async ({ browser }) => {
+  test("iPhone : App Store « Bientôt disponible » et copie du code @mobile", async ({ browser }) => {
     const context = await browser.newContext({ userAgent: "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148", permissions: ["clipboard-read", "clipboard-write"] });
     const page = await context.newPage();
     await page.goto("/fr/i/AWA2026", { waitUntil: "networkidle" });
-    await expect(page.locator("a[data-store='ios']").first()).toHaveAttribute("href", /apps\.apple\.com/);
+    // Le mock n'a pas d'URL App Store : bouton « Bientôt disponible » sans lien, le code reste copiable.
+    await expect(page.locator(".soon[data-store='ios']").first()).toBeVisible();
+    await expect(page.locator("a[data-store='ios']")).toHaveCount(0);
     await page.getByRole("button", { name: "Copier" }).click();
     await expect(page.getByRole("button", { name: "Code copié" })).toBeVisible();
     await context.close();

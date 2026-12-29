@@ -35,6 +35,7 @@ class SessionController extends Notifier<SessionStatus> {
   Future<void> _restore() async {
     final tokens = await ref.read(tokenStoreProvider).read();
     state = tokens == null ? SessionStatus.signedOut : SessionStatus.signedIn;
+    ref.invalidate(meProvider);
   }
 
   /// Ouvre la session avec le résultat d'une connexion ou d'une inscription.
@@ -44,8 +45,8 @@ class SessionController extends Notifier<SessionStatus> {
       refresh: result.tokens.refresh,
     ));
     _seed = result.me;
-    ref.invalidate(meProvider);
     state = SessionStatus.signedIn;
+    ref.invalidate(meProvider);
   }
 
   /// Déconnexion volontaire (PRF-10). La session locale est fermée même si
@@ -65,8 +66,8 @@ class SessionController extends Notifier<SessionStatus> {
   /// Session perdue (401 not_authenticated, refresh refusé, compte supprimé).
   Future<void> expire() async {
     await ref.read(tokenStoreProvider).clear();
-    ref.invalidate(meProvider);
     state = SessionStatus.signedOut;
+    ref.invalidate(meProvider);
   }
 }
 
@@ -84,8 +85,9 @@ class MeController extends AsyncNotifier<Me> {
   @override
   Future<Me> build() async {
     // Sans session, aucun appel : sinon le 401 ferme la session, qui
-    // invalide ce provider, qui rappelle /me… en boucle.
-    if (ref.watch(sessionProvider) != SessionStatus.signedIn) {
+    // invalide ce provider, qui rappelle /me… en boucle. Lu sans être
+    // surveillé : la session invalide déjà ce provider à chaque changement.
+    if (ref.read(sessionProvider) != SessionStatus.signedIn) {
       throw const NotSignedIn();
     }
     final seed = ref.read(sessionProvider.notifier).takeSeed();

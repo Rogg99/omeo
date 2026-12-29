@@ -3311,7 +3311,8 @@
       "status_to_pay": "À payer",
       "status_below_minimum": "Cumulé",
       "status_frozen": "Gelé",
-      "status_empty": "Sans retour"
+      "status_empty": "Sans retour",
+      "status_paid": "Payé"
     }
   }
 }

@@ -887,5 +887,7 @@
   "annotPayrollStatusFrozen": "Gelé",
   "@annotPayrollStatusFrozen": {},
   "annotPayrollStatusEmpty": "Sans retour",
-  "@annotPayrollStatusEmpty": {}
+  "@annotPayrollStatusEmpty": {},
+  "annotPayrollStatusPaid": "Payé",
+  "@annotPayrollStatusPaid": {}
 }

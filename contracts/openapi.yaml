@@ -4452,7 +4452,7 @@ paths:
         - { name: country, in: query, schema: { type: string, pattern: "^[A-Za-z]{2}$" } }
         - { name: tier, in: query, schema: { $ref: "#/components/schemas/AnnotatorTier" } }
         - { name: status, in: query, schema: { type: string, enum: [active, suspended] } }
-        - { name: q, in: query, schema: { type: string, maxLength: 80 }, description: Email, prénom ou nom }
+        - { name: q, in: query, schema: { type: string, maxLength: 80 }, description: "Email, prénom ou nom" }
         - { name: ordering, in: query, schema: { type: string, enum: [score, volume, recent], default: score } }
       responses:
         "200":

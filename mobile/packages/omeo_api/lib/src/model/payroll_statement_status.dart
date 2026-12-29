@@ -13,7 +13,9 @@ enum PayrollStatementStatus {
   @JsonValue(r'frozen')
   frozen(r'frozen'),
   @JsonValue(r'empty')
-  empty(r'empty');
+  empty(r'empty'),
+  @JsonValue(r'paid')
+  paid(r'paid');
 
   const PayrollStatementStatus(this.value);
 

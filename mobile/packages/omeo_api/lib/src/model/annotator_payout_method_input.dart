@@ -32,7 +32,7 @@ class AnnotatorPayoutMethodInput {
   @JsonKey(name: r'operator', required: true, includeIfNull: false)
   final String operator_;
 
-  /// Format international
+  /// Format international (+237…). Vide pour garder le numéro déjà vérifié
   @JsonKey(name: r'phone', required: true, includeIfNull: false)
   final String phone;
 

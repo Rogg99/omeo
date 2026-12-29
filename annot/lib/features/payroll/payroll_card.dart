@@ -31,6 +31,7 @@ String statementStatus(AppLocalizations l10n, PayrollStatementStatus status) =>
         l10n.annotPayrollStatusBelowMinimum,
       PayrollStatementStatus.frozen => l10n.annotPayrollStatusFrozen,
       PayrollStatementStatus.empty => l10n.annotPayrollStatusEmpty,
+      PayrollStatementStatus.paid => l10n.annotPayrollStatusPaid,
     };
 
 /// Gains (F15) : semaine en cours, avis en attente et non comptés, cumul
@@ -130,6 +131,7 @@ class PayrollCard extends ConsumerWidget {
                       tone: switch (statement.status) {
                         PayrollStatementStatus.toPay => OmeoTone.primary,
                         PayrollStatementStatus.frozen => OmeoTone.danger,
+                        PayrollStatementStatus.paid => OmeoTone.info,
                         _ => OmeoTone.neutral,
                       },
                     ),

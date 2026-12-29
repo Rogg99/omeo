@@ -9,7 +9,17 @@ import 'package:omeo_api/src/model/add_water201_response.dart';
 import 'package:omeo_api/src/model/add_water_request.dart';
 import 'package:omeo_api/src/model/add_weight201_response.dart';
 import 'package:omeo_api/src/model/add_weight_request.dart';
+import 'package:omeo_api/src/model/admin_annotator_adjustment_input.dart';
+import 'package:omeo_api/src/model/admin_annotator_detail.dart';
+import 'package:omeo_api/src/model/admin_annotator_detail_all_of_adjustments.dart';
+import 'package:omeo_api/src/model/admin_annotator_detail_all_of_breakdown.dart';
+import 'package:omeo_api/src/model/admin_annotator_detail_all_of_events.dart';
+import 'package:omeo_api/src/model/admin_annotator_detail_all_of_history.dart';
+import 'package:omeo_api/src/model/admin_annotator_detail_all_of_warnings.dart';
+import 'package:omeo_api/src/model/admin_annotator_detail_all_of_weak_dishes.dart';
 import 'package:omeo_api/src/model/admin_annotator_invitation.dart';
+import 'package:omeo_api/src/model/admin_annotator_row.dart';
+import 'package:omeo_api/src/model/admin_annotator_status_input.dart';
 import 'package:omeo_api/src/model/admin_badge.dart';
 import 'package:omeo_api/src/model/admin_blog_article.dart';
 import 'package:omeo_api/src/model/admin_blog_article_faq_inner.dart';
@@ -23,6 +33,7 @@ import 'package:omeo_api/src/model/admin_blog_topic.dart';
 import 'package:omeo_api/src/model/admin_blog_topic_action_request.dart';
 import 'package:omeo_api/src/model/admin_blog_topic_article.dart';
 import 'package:omeo_api/src/model/admin_blog_topic_pillar.dart';
+import 'package:omeo_api/src/model/admin_cancel_payroll_paid_request.dart';
 import 'package:omeo_api/src/model/admin_challenge.dart';
 import 'package:omeo_api/src/model/admin_city.dart';
 import 'package:omeo_api/src/model/admin_content_item.dart';
@@ -33,6 +44,7 @@ import 'package:omeo_api/src/model/admin_create_annotator_invitation201_response
 import 'package:omeo_api/src/model/admin_create_annotator_invitation_request.dart';
 import 'package:omeo_api/src/model/admin_create_blog_topic_request.dart';
 import 'package:omeo_api/src/model/admin_create_media_upload_request.dart';
+import 'package:omeo_api/src/model/admin_create_payment_proof_upload_request.dart';
 import 'package:omeo_api/src/model/admin_dashboard.dart';
 import 'package:omeo_api/src/model/admin_dashboard_active_users.dart';
 import 'package:omeo_api/src/model/admin_dashboard_retention.dart';
@@ -50,10 +62,13 @@ import 'package:omeo_api/src/model/admin_feedback_stats_by_country_inner.dart';
 import 'package:omeo_api/src/model/admin_feedback_stats_by_dish_inner.dart';
 import 'package:omeo_api/src/model/admin_feedback_stats_top_contested_inner.dart';
 import 'package:omeo_api/src/model/admin_food.dart';
+import 'package:omeo_api/src/model/admin_get_payroll_proof200_response.dart';
 import 'package:omeo_api/src/model/admin_invite_staff_request.dart';
 import 'package:omeo_api/src/model/admin_legal.dart';
 import 'package:omeo_api/src/model/admin_level.dart';
 import 'package:omeo_api/src/model/admin_list_annotator_invitations200_response.dart';
+import 'package:omeo_api/src/model/admin_list_annotator_payroll200_response.dart';
+import 'package:omeo_api/src/model/admin_list_annotators200_response.dart';
 import 'package:omeo_api/src/model/admin_list_approvals200_response.dart';
 import 'package:omeo_api/src/model/admin_list_audit200_response.dart';
 import 'package:omeo_api/src/model/admin_list_beta_testers200_response.dart';
@@ -72,8 +87,15 @@ import 'package:omeo_api/src/model/admin_list_subscriptions200_response.dart';
 import 'package:omeo_api/src/model/admin_list_tickets200_response.dart';
 import 'package:omeo_api/src/model/admin_list_users200_response.dart';
 import 'package:omeo_api/src/model/admin_machine_translate_request.dart';
+import 'package:omeo_api/src/model/admin_mark_paid_input.dart';
 import 'package:omeo_api/src/model/admin_moderate_blog_comment_request.dart';
 import 'package:omeo_api/src/model/admin_payment_row.dart';
+import 'package:omeo_api/src/model/admin_payout_summary.dart';
+import 'package:omeo_api/src/model/admin_payroll_row.dart';
+import 'package:omeo_api/src/model/admin_payroll_row_all_of_annotator.dart';
+import 'package:omeo_api/src/model/admin_payroll_statement.dart';
+import 'package:omeo_api/src/model/admin_payroll_statement_all_of_payment.dart';
+import 'package:omeo_api/src/model/admin_payroll_summary.dart';
 import 'package:omeo_api/src/model/admin_plan.dart';
 import 'package:omeo_api/src/model/admin_plan_web_product_ids.dart';
 import 'package:omeo_api/src/model/admin_plant.dart';
@@ -87,6 +109,8 @@ import 'package:omeo_api/src/model/admin_recipe_ingredients_inner.dart';
 import 'package:omeo_api/src/model/admin_recipe_steps_inner.dart';
 import 'package:omeo_api/src/model/admin_refund_payment_request.dart';
 import 'package:omeo_api/src/model/admin_reply_ticket_request.dart';
+import 'package:omeo_api/src/model/admin_resend_payroll_report200_response.dart';
+import 'package:omeo_api/src/model/admin_resend_payroll_report_request.dart';
 import 'package:omeo_api/src/model/admin_resolve_feedback200_response.dart';
 import 'package:omeo_api/src/model/admin_resolve_feedback_request.dart';
 import 'package:omeo_api/src/model/admin_send_beta_release200_response.dart';
@@ -466,8 +490,52 @@ ReturnType deserialize<ReturnType, BaseType>(
     case 'AddWeightRequest':
       return AddWeightRequest.fromJson(value as Map<String, dynamic>)
           as ReturnType;
+    case 'AdminAnnotatorAdjustmentInput':
+      return AdminAnnotatorAdjustmentInput.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
+    case 'AdminAnnotatorDetail':
+      return AdminAnnotatorDetail.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'AdminAnnotatorDetailAllOfAdjustments':
+      return AdminAnnotatorDetailAllOfAdjustments.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
+    case 'AdminAnnotatorDetailAllOfBreakdown':
+      return AdminAnnotatorDetailAllOfBreakdown.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
+    case 'AdminAnnotatorDetailAllOfEvents':
+      return AdminAnnotatorDetailAllOfEvents.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
+    case 'AdminAnnotatorDetailAllOfHistory':
+      return AdminAnnotatorDetailAllOfHistory.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
+    case 'AdminAnnotatorDetailAllOfWarnings':
+      return AdminAnnotatorDetailAllOfWarnings.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
+    case 'AdminAnnotatorDetailAllOfWeakDishes':
+      return AdminAnnotatorDetailAllOfWeakDishes.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
     case 'AdminAnnotatorInvitation':
       return AdminAnnotatorInvitation.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'AdminAnnotatorRow':
+      return AdminAnnotatorRow.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'AdminAnnotatorStatusInput':
+      return AdminAnnotatorStatusInput.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'AdminBadge':
       return AdminBadge.fromJson(value as Map<String, dynamic>) as ReturnType;
@@ -507,6 +575,11 @@ ReturnType deserialize<ReturnType, BaseType>(
     case 'AdminBlogTopicPillar':
       return AdminBlogTopicPillar.fromJson(value as Map<String, dynamic>)
           as ReturnType;
+    case 'AdminCancelPayrollPaidRequest':
+      return AdminCancelPayrollPaidRequest.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
     case 'AdminChallenge':
       return AdminChallenge.fromJson(value as Map<String, dynamic>)
           as ReturnType;
@@ -539,6 +612,11 @@ ReturnType deserialize<ReturnType, BaseType>(
           as ReturnType;
     case 'AdminCreateMediaUploadRequest':
       return AdminCreateMediaUploadRequest.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
+    case 'AdminCreatePaymentProofUploadRequest':
+      return AdminCreatePaymentProofUploadRequest.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;
@@ -602,6 +680,11 @@ ReturnType deserialize<ReturnType, BaseType>(
           as ReturnType;
     case 'AdminFood':
       return AdminFood.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'AdminGetPayrollProof200Response':
+      return AdminGetPayrollProof200Response.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
     case 'AdminInviteStaffRequest':
       return AdminInviteStaffRequest.fromJson(value as Map<String, dynamic>)
           as ReturnType;
@@ -611,6 +694,16 @@ ReturnType deserialize<ReturnType, BaseType>(
       return AdminLevel.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'AdminListAnnotatorInvitations200Response':
       return AdminListAnnotatorInvitations200Response.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
+    case 'AdminListAnnotatorPayroll200Response':
+      return AdminListAnnotatorPayroll200Response.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
+    case 'AdminListAnnotators200Response':
+      return AdminListAnnotators200Response.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;
@@ -696,6 +789,9 @@ ReturnType deserialize<ReturnType, BaseType>(
             value as Map<String, dynamic>,
           )
           as ReturnType;
+    case 'AdminMarkPaidInput':
+      return AdminMarkPaidInput.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
     case 'AdminModerateBlogCommentRequest':
       return AdminModerateBlogCommentRequest.fromJson(
             value as Map<String, dynamic>,
@@ -703,6 +799,28 @@ ReturnType deserialize<ReturnType, BaseType>(
           as ReturnType;
     case 'AdminPaymentRow':
       return AdminPaymentRow.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'AdminPayoutSummary':
+      return AdminPayoutSummary.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'AdminPayrollRow':
+      return AdminPayrollRow.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'AdminPayrollRowAllOfAnnotator':
+      return AdminPayrollRowAllOfAnnotator.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
+    case 'AdminPayrollStatement':
+      return AdminPayrollStatement.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'AdminPayrollStatementAllOfPayment':
+      return AdminPayrollStatementAllOfPayment.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
+    case 'AdminPayrollSummary':
+      return AdminPayrollSummary.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'AdminPlan':
       return AdminPlan.fromJson(value as Map<String, dynamic>) as ReturnType;
@@ -740,6 +858,16 @@ ReturnType deserialize<ReturnType, BaseType>(
           as ReturnType;
     case 'AdminReplyTicketRequest':
       return AdminReplyTicketRequest.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'AdminResendPayrollReport200Response':
+      return AdminResendPayrollReport200Response.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
+    case 'AdminResendPayrollReportRequest':
+      return AdminResendPayrollReportRequest.fromJson(
+            value as Map<String, dynamic>,
+          )
           as ReturnType;
     case 'AdminResolveFeedback200Response':
       return AdminResolveFeedback200Response.fromJson(

@@ -9,7 +9,7 @@ import 'package:omeo_api/api.dart';
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **operator_** | **String** |  | 
-**phone** | **String** | Format international | 
+**phone** | **String** | Format international (+237…). Vide pour garder le numéro déjà vérifié | 
 **holderName** | **String** | Titulaire du compte mobile money | 
 **legalName** | **String** |  | 
 **ownerConfirmed** | **bool** | Le compte appartient à l annotateur ; doit valoir true | 

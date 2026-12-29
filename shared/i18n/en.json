@@ -2354,7 +2354,8 @@
       "status_to_pay": "To pay",
       "status_below_minimum": "Carried",
       "status_frozen": "Frozen",
-      "status_empty": "No reviews"
+      "status_empty": "No reviews",
+      "status_paid": "Paid"
     }
   }
 }

@@ -268,5 +268,6 @@
   "annotPayrollStatusToPay": "To pay",
   "annotPayrollStatusBelowMinimum": "Carried",
   "annotPayrollStatusFrozen": "Frozen",
-  "annotPayrollStatusEmpty": "No reviews"
+  "annotPayrollStatusEmpty": "No reviews",
+  "annotPayrollStatusPaid": "Paid"
 }

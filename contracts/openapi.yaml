@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Omeo API
-  version: 1.14.0
+  version: 1.15.0
   summary: API unique d'Omeo (mobile, admin, site web).
   license:
     name: Propriétaire, tous droits réservés
@@ -2746,6 +2746,91 @@ paths:
         "204": { description: Lus }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
+  /annotation/me/payout-method:
+    get:
+      tags: [annotation]
+      operationId: getAnnotatorPayoutMethod
+      summary: Profil de paiement mobile money (F15)
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AnnotatorPayoutMethod" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+    put:
+      tags: [annotation]
+      operationId: setAnnotatorPayoutMethod
+      summary: Enregistre le profil ; un nouveau numéro ou opérateur reçoit un code SMS
+      description: Données chiffrées au repos, jamais journalisées. 503 sms_unavailable sans fournisseur SMS ; 429 too_many_codes au-delà de 5 codes par jour.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/AnnotatorPayoutMethodInput" }
+      responses:
+        "200":
+          description: Enregistré
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AnnotatorPayoutMethod" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "422": { $ref: "#/components/responses/ValidationError" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+        "503": { $ref: "#/components/responses/ServiceUnavailable" }
+  /annotation/me/payout-method/verify:
+    post:
+      tags: [annotation]
+      operationId: verifyAnnotatorPayoutMethod
+      summary: Valide le numéro avec le code SMS (6 chiffres, 10 minutes, 5 essais)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/AnnotatorPayoutCode" }
+      responses:
+        "200":
+          description: Vérifié
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AnnotatorPayoutMethod" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "422": { $ref: "#/components/responses/ValidationError" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+  /annotation/me/payout-method/resend:
+    post:
+      tags: [annotation]
+      operationId: resendAnnotatorPayoutCode
+      summary: Renvoie un code SMS au numéro en attente
+      responses:
+        "200":
+          description: Envoyé
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AnnotatorPayoutMethod" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+        "503": { $ref: "#/components/responses/ServiceUnavailable" }
+  /annotation/me/payroll:
+    get:
+      tags: [annotation]
+      operationId: getAnnotatorPayroll
+      summary: Gain de la semaine en cours, cumul sous le minimum et relevés (F15)
+      description: 0,02 USD par retour correct, semaine du lundi au dimanche dans le fuseau du compte. Montants en centimes.
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AnnotatorPayroll" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
   /annotation/field-photos:
     post:
       tags: [annotation]
@@ -4573,6 +4658,12 @@ components:
     ContentType: { name: type, in: path, required: true, schema: { $ref: "#/components/schemas/ContentTypeName" } }
 
   responses:
+    BadRequest:
+      description: Requête refusée (code dans `code`, ex. invalid_code)
+      content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
+    ServiceUnavailable:
+      description: Service tiers indisponible (ex. sms_unavailable)
+      content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
     ValidationError:
       description: Données invalides (`validation_error`, détail par champ)
       content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
@@ -6061,12 +6152,13 @@ components:
         token: { type: string, minLength: 1, maxLength: 500 }
     Annotator:
       type: object
-      required: [country, status, since, is_validator, reliability]
+      required: [country, status, since, is_validator, payout_ready, reliability]
       properties:
         country: { type: string, description: ISO 3166-1 alpha-2 }
         status: { type: string, enum: [active, suspended] }
         since: { type: string, format: date-time }
         is_validator: { type: boolean, description: Peut trancher les analyses en désaccord (F8) }
+        payout_ready: { type: boolean, description: Profil de paiement vérifié ; sans lui, la file répond 403 payout_method_required (F15) }
         reliability: { $ref: "#/components/schemas/AnnotatorReliability" }
         suspended_reason:
           type: [string, "null"]
@@ -6211,6 +6303,72 @@ components:
               day: { type: string, format: date }
               score_percent: { type: [integer, "null"], minimum: 0, maximum: 100 }
               tier: { $ref: "#/components/schemas/AnnotatorTier" }
+    AnnotatorPayoutMethod:
+      type: object
+      required: [country, operators, operator, phone_masked, holder_name, legal_name, verified, pending_verification]
+      properties:
+        country: { type: string }
+        operators:
+          type: array
+          description: Opérateurs mobile money du pays (mtn_momo, orange_money, wave…)
+          items: { type: string }
+        operator: { type: [string, "null"] }
+        phone_masked: { type: [string, "null"], description: Numéro vérifié masqué, jamais en entier }
+        holder_name: { type: [string, "null"] }
+        legal_name: { type: [string, "null"] }
+        verified: { type: boolean }
+        pending_verification: { type: boolean, description: Un code SMS attend d être saisi }
+    AnnotatorPayoutMethodInput:
+      type: object
+      required: [operator, phone, holder_name, legal_name, owner_confirmed]
+      properties:
+        operator: { type: string, maxLength: 20 }
+        phone: { type: string, maxLength: 24, description: Format international, +237… }
+        holder_name: { type: string, minLength: 2, maxLength: 120, description: Titulaire du compte mobile money }
+        legal_name: { type: string, minLength: 2, maxLength: 120 }
+        owner_confirmed: { type: boolean, description: Le compte appartient à l annotateur ; doit valoir true }
+    AnnotatorPayoutCode:
+      type: object
+      required: [code]
+      properties:
+        code: { type: string, pattern: "^[0-9]{6}$" }
+    PayrollStatementStatus:
+      type: string
+      enum: [to_pay, below_minimum, frozen, empty]
+    AnnotatorPayrollStatement:
+      type: object
+      required: [week_start, week_end, correct_count, earned_cents, carried_in_cents, adjustment_cents, total_cents, status]
+      properties:
+        week_start: { type: string, format: date }
+        week_end: { type: string, format: date }
+        correct_count: { type: integer, minimum: 0 }
+        earned_cents: { type: integer, minimum: 0 }
+        carried_in_cents: { type: integer, minimum: 0, description: Cumul sous le minimum repris de la semaine précédente }
+        adjustment_cents: { type: integer, description: Régularisation visible (fraude, erreur) }
+        total_cents: { type: integer, minimum: 0 }
+        status: { $ref: "#/components/schemas/PayrollStatementStatus" }
+    AnnotatorPayroll:
+      type: object
+      required: [currency, rate_cents, min_payout_cents, week, carried_cents, statements]
+      properties:
+        currency: { type: string, enum: [USD] }
+        rate_cents: { type: integer, minimum: 0 }
+        min_payout_cents: { type: integer, minimum: 0 }
+        week:
+          type: object
+          required: [start, end, correct, pending, not_counted, earned_cents]
+          properties:
+            start: { type: string, format: date }
+            end: { type: string, format: date }
+            correct: { type: integer, minimum: 0, description: Retours corrects payables jugés cette semaine }
+            pending: { type: integer, minimum: 0, description: Avis pas encore jugés, comptés la semaine de leur verdict }
+            not_counted: { type: integer, minimum: 0, description: Jugés faux, trop rapides ou donnés hors 🟢 🟡 }
+            earned_cents: { type: integer, minimum: 0 }
+        carried_cents: { type: integer, minimum: 0 }
+        statements:
+          type: array
+          description: 12 derniers relevés, du plus récent au plus ancien
+          items: { $ref: "#/components/schemas/AnnotatorPayrollStatement" }
     AnnotatorWarningKind:
       type: string
       enum: [tier_watch, too_fast, same_answers, retrain, suspended, tier_up]

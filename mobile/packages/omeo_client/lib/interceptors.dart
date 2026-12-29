@@ -102,8 +102,15 @@ class AuthInterceptor extends QueuedInterceptor {
 
     if (err.response?.statusCode == 401 &&
         code == ProblemCodes.notAuthenticated) {
-      await tokens.clear();
-      errors.emit(const SignedOut());
+      // La session n'est perdue que si la requête portait le jeton courant.
+      // Une requête partie sans jeton (avant la connexion, ou rejouée) ne
+      // doit pas effacer la session ouverte entre-temps.
+      final sent = err.requestOptions.headers['Authorization'];
+      final current = await tokens.read();
+      if (current != null && sent == 'Bearer ${current.access}') {
+        await tokens.clear();
+        errors.emit(const SignedOut());
+      }
     }
     handler.next(err);
   }
@@ -217,7 +224,9 @@ class RequestLogInterceptor extends Interceptor {
         : null;
     final path = o.uri.path;
     final suffix = detail == null || detail.isEmpty ? '' : ' $detail';
-    log('[API] ${o.method} $path → ${status ?? '-'}'
-        '${ms == null ? '' : ' ${ms}ms'}$suffix');
+    log(
+      '[API] ${o.method} $path → ${status ?? '-'}'
+      '${ms == null ? '' : ' ${ms}ms'}$suffix',
+    );
   }
 }

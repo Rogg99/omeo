@@ -146,6 +146,27 @@ void main() {
     expect(events.whereType<SignedOut>(), hasLength(1));
   });
 
+  test(
+    'not_authenticated sur une requête partie sans le jeton courant : '
+    'session conservée',
+    () async {
+      final adapter = _FakeAdapter((_) {
+        // La connexion aboutit pendant que la requête est en vol (écriture
+        // en mémoire immédiate).
+        unawaited(tokens.write((access: 'new', refresh: 'r2')));
+        return _json(401, _problem(401, 'not_authenticated'));
+      });
+      final dio = buildDio(adapter, (_) async => (access: 'x', refresh: 'y'));
+      await expectLater(
+        dio.get<Object?>('/me/attribution'),
+        throwsA(isA<DioException>()),
+      );
+      await pumpEventQueue();
+      expect(await tokens.read(), (access: 'new', refresh: 'r2'));
+      expect(events.whereType<SignedOut>(), isEmpty);
+    },
+  );
+
   test('codes globaux publiés sur le bus', () async {
     final responses = [
       _json(426, _problem(426, 'upgrade_required')),

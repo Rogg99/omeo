@@ -76,7 +76,7 @@ La notification part ensuite par `notifications.notify`, avec la catégorie `lif
 - Les modèles de départ (`studio.DEFAULT_TEMPLATES`) sont créés non validés, avec une décision 🔴 chacun. Un modèle validé produit ensuite ses pièces sans intervention.
 - Toute pièce passe le contrôle des garde-fous (`rules.check_texts`) : promesses médicales, longueur des textes, contraste WCAG AA. Un refus remet la pièce à revoir ; au deuxième refus, la décision revient à l'opérateur (🔴). Un sujet de santé (diabète, hypertension…) va lui aussi chez l'opérateur.
 - Les **visuels** sont des SVG : texte échappé, arabe de droite à gauche, emplacement du QR code (`data-url`). Les **vidéos** sont des storyboards accompagnés de sous-titres SRT.
-- Le rendu final (PNG, PDF, MP4 avec voix et musique) revient à un worker de rendu qui renseigne `Asset.file_key`. **Ce worker reste à brancher** (§ 9).
+- **Worker de rendu** (`render.py`, tâche `render_assets` toutes les 10 minutes) : chaque pièce approuvée sans fichier est rendue avec la même mise en page que le SVG. Les posts, stories et bannières deviennent des PNG ; les affiches deviennent des PDF (A3, QR code réel vers le lien suivi). Les vidéos sont montées par ffmpeg (une image par scène avec son texte incrusté, H.264 9:16) ; les sous-titres SRT y sont joints en piste et une musique libre de droits peut s'ajouter par `render_music_key`. Le fichier va dans le stockage privé (`Asset.file_key`) et le webhook reçoit une URL signée valable 24 h (`asset.file_url`). Une publication dont le fichier n'est pas encore rendu attend (`error = awaiting_render`) ; `in_app` et `blog` n'ont pas besoin de fichier. L'image Docker embarque ffmpeg, DejaVu et libraqm (mise en forme de l'arabe). Sans ffmpeg, les vidéos attendent sans bloquer le reste.
 - **Diffusion** : `marketing.publish_webhooks` associe chaque canal à l'URL de l'outil de publication (Make, Zapier, Buffer…). Cet outil détient les accès aux comptes de marque ; Omeo n'en stocke aucun. Le corps du webhook est signé (`X-Omeo-Signature`, HMAC-SHA256 avec `marketing.webhook_secret`). Sans webhook, la publication reste dans la file manuelle, comptée dans le résumé du lundi.
 - Chaque publication a son lien suivi `/l/{slug}`. Une variante dont le taux de clic est sous 0,2 % après 1 000 vues voit ses publications programmées annulées (🟡).
 
@@ -106,17 +106,22 @@ La notification part ensuite par `notifications.notify`, avec la catégorie `lif
 | `partner_free_days` | 14 | Jours offerts du code partenaire |
 | `ads_monthly_cap_cents` | 0 | Plafond publicitaire mensuel (0 : tout passe par l'opérateur) |
 | `subscriber_value_cents` | 0 | Valeur d'un abonné sur 12 mois |
+| `render_font` | DejaVu | Chemin d'une police TTF pour le rendu (Nunito conseillée) |
+| `render_music_key` | — | Clé d'une musique libre de droits dans le stockage privé, ajoutée aux vidéos |
 
 ## 9. État et reste à faire
 
-**Fait** : contrat 1.17.0 et clients régénérés (TypeScript, Dart) ; liens courts `/l/{slug}` et désinscription partenaire sur le site ; module Marketing de l'admin (indicateurs, décisions à approuver ou refuser, moments à venir avec suspension, gels pays, partenaires) ; app mobile : « Avant de partir » avant la gestion de l'abonnement (motif, offre, résiliation toujours possible), carte de la semaine (`omeo://weekly-card`), sondage (`omeo://survey`), préférences « Astuces de l'app » et « Fêtes religieuses ».
+**Fait** :
+
+- **Contrat et clients** : contrat 1.17.0, clients TypeScript et Dart régénérés.
+- **Site** : liens courts `/l/{slug}` et désinscription des partenaires.
+- **Admin** : module Marketing avec la vue d'ensemble (décisions, moments, gels, partenaires), le studio, la diffusion (publication manuelle, annulation), la publicité (pause, reprise, fin), la rétention et l'écoute.
+- **App mobile** : « Avant de partir », offre en cours (`omeo://subscription/offer`), carte de la semaine, bilan de l'année, sondage, préférences « Astuces » et « Fêtes religieuses », attribution par le référent Google Play au premier lancement après connexion.
+- **Worker de rendu** : PNG, PDF et MP4 (§ 6).
 
 **Reste à faire** :
 
-- **App mobile** :
-  - attribution au premier lancement : demande un paquet de référent Play (natif), non ajouté sans build ;
-  - bilan de l'année (`omeo://year-review`) ;
-  - route `omeo://subscription/offer` (offre de reconquête).
-- **Admin** : pages détaillées du studio, de la diffusion, de la publicité, de la rétention et de l'écoute. Les routes et la couche de données existent déjà.
-- **Worker de rendu** : SVG vers PNG et PDF avec QR code, storyboard vers MP4 (voix de synthèse, musique libre de droits).
-- **Comptes de marque et outil de publication** : à créer par l'opérateur, puis renseigner `publish_webhooks`.
+- **Comptes de marque et outil de publication** : à créer par l'opérateur, puis renseigner `publish_webhooks` et `webhook_secret`.
+- **Voix de synthèse** : non générée ; les vidéos sont sous-titrées, avec une musique facultative.
+- **Image Docker** : la reconstruire (`docker compose build`) pour embarquer ffmpeg et les polices.
+- **iOS** : attribution non lue (pas de référent équivalent côté App Store).

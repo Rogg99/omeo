@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:omeo_annot/app/config.dart';
@@ -34,6 +35,7 @@ final apiProvider = Provider<OmeoApi>((ref) {
           WidgetsBinding.instance.platformDispatcher.locale.toLanguageTag(),
       timezone: () => ref.read(deviceTimezoneProvider),
       pinTls: config.pinTls,
+      log: kDebugMode ? debugPrint : null,
     ),
     tokens: ref.watch(tokenStoreProvider),
     errors: ref.watch(globalErrorsProvider),

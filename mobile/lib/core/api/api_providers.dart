@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:omeo/app/bootstrap.dart';
@@ -38,6 +39,9 @@ final omeoApiProvider = Provider<OmeoApi>((ref) {
           WidgetsBinding.instance.platformDispatcher.locale.toLanguageTag(),
       timezone: () => timezone,
       pinTls: config.pinTls,
+      // Journal des requêtes en debug seulement, quel que soit le flavor ;
+      // jamais dans un build release.
+      log: kDebugMode ? debugPrint : null,
     ),
     tokens: ref.watch(tokenStoreProvider),
     errors: ref.watch(globalErrorBusProvider),

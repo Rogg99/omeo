@@ -18,6 +18,9 @@ typedef ApiClientOptions = ({
 
   /// Épinglage TLS sur les autorités racines de l'API (staging, prod).
   bool pinTls,
+
+  /// Journal des requêtes (debug uniquement) ; null : aucun journal.
+  void Function(String line)? log,
 });
 
 /// Construit le client généré avec les intercepteurs de l'app.
@@ -49,6 +52,12 @@ OmeoApi buildApiClient({
     _pin(dio);
   }
 
+  final log = options.log;
+  if (log != null) {
+    // Ajouté en dernier : il voit la réponse finale (après renouvellement).
+    refreshDio.interceptors.add(RequestLogInterceptor(log));
+  }
+
   final refreshApi = AuthApi(refreshDio);
   dio.interceptors.addAll([
     headers,
@@ -65,6 +74,7 @@ OmeoApi buildApiClient({
       },
     ),
     GlobalErrorInterceptor(errors),
+    if (log != null) RequestLogInterceptor(log),
   ]);
   return OmeoApi(dio: dio);
 }

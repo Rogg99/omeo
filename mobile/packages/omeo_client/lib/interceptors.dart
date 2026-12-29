@@ -147,3 +147,54 @@ class GlobalErrorInterceptor extends Interceptor {
     handler.next(err);
   }
 }
+
+/// Journal des requêtes, réservé au debug : méthode, chemin, statut, durée,
+/// code d'erreur et request_id. Jamais de corps, de paramètres ni d'en-têtes
+/// (jetons, mots de passe, données de santé).
+class RequestLogInterceptor extends Interceptor {
+  RequestLogInterceptor(this.log);
+
+  final void Function(String line) log;
+
+  static const _startKey = 'omeo.log.start';
+
+  @override
+  void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
+    options.extra[_startKey] = DateTime.now();
+    handler.next(options);
+  }
+
+  @override
+  void onResponse(
+    Response<dynamic> response,
+    ResponseInterceptorHandler handler,
+  ) {
+    _write(response.requestOptions, response.statusCode, null);
+    handler.next(response);
+  }
+
+  @override
+  void onError(DioException err, ErrorInterceptorHandler handler) {
+    final data = err.response?.data;
+    final code = data is Map<String, dynamic> ? data['code'] : null;
+    final id = data is Map<String, dynamic> ? data['request_id'] : null;
+    final detail = [
+      if (code != null) '$code',
+      if (id != null) 'request_id=$id',
+      if (err.response == null) err.type.name,
+    ].join(' ');
+    _write(err.requestOptions, err.response?.statusCode, detail);
+    handler.next(err);
+  }
+
+  void _write(RequestOptions o, int? status, String? detail) {
+    final start = o.extra[_startKey];
+    final ms = start is DateTime
+        ? DateTime.now().difference(start).inMilliseconds
+        : null;
+    final path = o.uri.path;
+    final suffix = detail == null || detail.isEmpty ? '' : ' $detail';
+    log('[API] ${o.method} $path → ${status ?? '-'}'
+        '${ms == null ? '' : ' ${ms}ms'}$suffix');
+  }
+}

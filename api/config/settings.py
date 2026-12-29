@@ -54,6 +54,7 @@ LOCAL_APPS = [
     "apps.beta",  # programme bêta : inscriptions des testeurs, validation, envoi de la version
     "apps.alerts",  # bot Telegram d'administration : alertes de modération, de sécurité, rapport financier
     "apps.annotation",  # app d'annotation des scans : invitations, file, avis humains (foodscan)
+    "apps.marketing",  # moteur marketing : cycle de vie, rétention, temps forts, studio, partenaires, publicité
 ]
 INSTALLED_APPS = DJANGO_APPS + THIRD_PARTY_APPS + LOCAL_APPS
 
@@ -343,6 +344,36 @@ CELERY_BEAT_SCHEDULE = {
     },
     "blog-search": {"task": "apps.blog.tasks.search_sync", "schedule": crontab(day_of_week=0, hour=5, minute=0)},
     "finance-report": {"task": "apps.alerts.tasks.daily_finance_report", "schedule": crontab(hour=23, minute=0)},
+    "marketing-lifecycle": {"task": "apps.marketing.tasks.lifecycle_tick", "schedule": crontab(minute=12)},
+    "marketing-store-cancellations": {
+        "task": "apps.marketing.tasks.store_cancellations",
+        "schedule": crontab(minute=40),
+    },
+    "marketing-moments": {"task": "apps.marketing.tasks.moments_advance", "schedule": crontab(hour=6, minute=15)},
+    "marketing-calendar-seed": {
+        "task": "apps.marketing.tasks.calendar_seed",
+        "schedule": crontab(day_of_month=1, month_of_year=12, hour=4, minute=0),
+    },
+    "marketing-publications": {"task": "apps.marketing.tasks.publications_due", "schedule": crontab(minute="*/10")},
+    "marketing-variants": {"task": "apps.marketing.tasks.variants_rotate", "schedule": crontab(hour=5, minute=40)},
+    "marketing-partners": {
+        "task": "apps.marketing.tasks.partners_outreach",
+        "schedule": crontab(day_of_week="1-5", hour=9, minute=30),
+    },
+    "marketing-ads": {"task": "apps.marketing.tasks.ads_check", "schedule": crontab(minute=25)},
+    "marketing-listening": {
+        "task": "apps.marketing.tasks.listening_report",
+        "schedule": crontab(day_of_month=1, hour=7, minute=30),
+    },
+    "marketing-ambassadors": {
+        "task": "apps.marketing.tasks.ambassadors_refresh",
+        "schedule": crontab(hour=3, minute=50),
+    },
+    "marketing-templates": {"task": "apps.marketing.tasks.templates_ensure", "schedule": crontab(hour=4, minute=5)},
+    "marketing-weekly": {
+        "task": "apps.marketing.tasks.weekly_digest",
+        "schedule": crontab(day_of_week=1, hour=7, minute=15),
+    },
 }
 
 # Blog : adresse publique du site (liens envoyés à IndexNow) et clé IndexNow, la même que celle du site

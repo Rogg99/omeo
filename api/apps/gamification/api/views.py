@@ -8,7 +8,6 @@ from drf_spectacular.utils import extend_schema
 from rest_framework.request import Request
 from rest_framework.response import Response
 
-from apps.billing.services import entitlement_for
 from apps.core.pagination import cursor_body, cursor_paginate
 from apps.core.views import AppAPIView
 from apps.gamification import selectors, services
@@ -28,7 +27,7 @@ class RewardsView(AppAPIView):
         badges = [s.user_badge_out(b, owned.get(b.pk), metrics) for b in selectors.published_badges()]
         earned = sorted((b for b in badges if b["state"] == "earned"), key=lambda b: b["earned_at"], reverse=True)
         upcoming = sorted((b for b in badges if b["state"] != "earned"), key=lambda b: -b["progress_percent"])
-        freeze_allowed = entitlement_for(user).allows("streak_freeze")
+        freezes_allowed = services.freezes_per_week(user)
         return Response(
             {
                 "level": services.level_info(level),
@@ -39,7 +38,7 @@ class RewardsView(AppAPIView):
                 "week_points": services.week_points(user=user),
                 "streak": stats.current_streak,
                 "best_streak": stats.best_streak,
-                "streak_freeze_available": freeze_allowed and stats.streak_freezes_used_week == 0,
+                "streak_freeze_available": stats.streak_freezes_used_week < freezes_allowed,
                 "badges_earned": earned,
                 "badges_next": upcoming[:NEXT_BADGES],
             }

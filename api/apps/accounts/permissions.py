@@ -47,6 +47,8 @@ Permission = Literal[
     "campaigns.view",
     "campaigns.edit",
     "campaigns.schedule",
+    "marketing.view",
+    "marketing.manage",
     "approvals.decide",
     "settings.view",
     "settings.edit",
@@ -72,6 +74,7 @@ ROLE_PERMISSIONS: Final[dict[RoleName, frozenset[Permission]]] = {
             "campaigns.view",
             "campaigns.edit",
             "campaigns.schedule",
+            "marketing.view",
             "approvals.decide",
             "settings.view",
         }

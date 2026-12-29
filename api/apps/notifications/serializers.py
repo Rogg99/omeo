@@ -27,6 +27,8 @@ class CategoriesSerializer(serializers.Serializer[Any]):
     prevention = serializers.BooleanField(required=False)
     blog_replies = serializers.BooleanField(required=False)
     meal_verifications = serializers.BooleanField(required=False)
+    app_tips = serializers.BooleanField(required=False)
+    religious_greetings = serializers.BooleanField(required=False)
     campaigns = serializers.BooleanField(required=False)
     subscription = serializers.BooleanField(required=False)
 

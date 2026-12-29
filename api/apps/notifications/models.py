@@ -37,6 +37,8 @@ DEFAULT_CATEGORIES: dict[str, bool] = {
     "prevention": True,
     "blog_replies": True,
     "meal_verifications": True,
+    "app_tips": True,  # accompagnement : premier scan, bilans, surprises, paliers (moteur marketing)
+    "religious_greetings": True,  # vœux des fêtes religieuses (temps forts du calendrier)
     "campaigns": False,
 }
 DEFAULT_MEAL_TIMES: dict[str, str] = {"breakfast": "08:00", "lunch": "12:30", "dinner": "19:30"}
@@ -77,6 +79,7 @@ class Category(models.TextChoices):
     SUPPORT = "support"
     BLOG_REPLY = "blog_reply"
     ANALYSIS_VERIFIED = "analysis_verified"  # verdict des annotateurs sur un repas (F13)
+    LIFECYCLE = "lifecycle"  # accompagnement du moteur marketing (docs/produit/marketing.md § 4)
 
 
 class Notification(BaseModel):

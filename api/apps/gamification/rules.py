@@ -69,24 +69,31 @@ class Streak:
     freezes_used: tuple[date, ...]
 
 
-def streak(*, logged_days: set[date], today: date, freeze_allowed: bool, max_days: int = 400) -> Streak:
+def streak(
+    *, logged_days: set[date], today: date, freeze_allowed: bool, max_days: int = 400, freezes_per_week: int = 1
+) -> Streak:
     """
     Jours consécutifs avec au moins un repas, en remontant depuis aujourd'hui (ou hier si rien n'est encore
-    enregistré aujourd'hui : la journée n'est pas finie). En Plus, un jour manqué par semaine (lundi à dimanche)
-    est couvert, sauf s'il s'agit du jour le plus récent de la série.
+    enregistré aujourd'hui : la journée n'est pas finie). Un bouclier couvre un jour manqué, `freezes_per_week`
+    fois par semaine au plus (lundi à dimanche : 1 en Free, 2 en Plus), sauf le jour le plus récent de la série.
     """
     cursor = today if today in logged_days else today - timedelta(days=1)
     count = 0
     freezes: list[date] = []
-    weeks_frozen: set[date] = set()
+    weeks_frozen: dict[date, int] = {}
     for _ in range(max_days):
         if cursor in logged_days:
             count += 1
         else:
             week = cursor - timedelta(days=cursor.weekday())
             previous = cursor - timedelta(days=1)
-            if freeze_allowed and count > 0 and week not in weeks_frozen and previous in logged_days:
-                weeks_frozen.add(week)
+            if (
+                freeze_allowed
+                and count > 0
+                and weeks_frozen.get(week, 0) < freezes_per_week
+                and previous in logged_days
+            ):
+                weeks_frozen[week] = weeks_frozen.get(week, 0) + 1
                 freezes.append(cursor)
             else:
                 break

@@ -67,6 +67,13 @@ class TestRules:
         assert result.current == 3  # le 2e trou de la même semaine casse la série
         assert result.freezes_used == (today - timedelta(days=2),)
 
+    def test_plus_has_two_shields_per_week(self) -> None:
+        today = date(2026, 11, 13)  # vendredi
+        logged = {today, today - timedelta(days=1), today - timedelta(days=3), today - timedelta(days=5)}
+        result = rules.streak(logged_days=logged, today=today, freeze_allowed=True, freezes_per_week=2)
+        assert result.current == 4
+        assert len(result.freezes_used) == 2
+
 
 @pytest.mark.django_db
 class TestAward:

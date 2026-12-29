@@ -175,6 +175,12 @@ def evaluate_badges(*, user: Any, stats: UserStats | None = None) -> list[Badge]
     return earned
 
 
+def freezes_per_week(user: Any) -> int:
+    """Boucliers de série par semaine selon l'offre (réglage `gamification.streak_freezes_per_week`)."""
+    allowance = settings_store.get("gamification.streak_freezes_per_week", None) or {"trial": 1, "free": 1, "plus": 2}
+    return int(allowance.get(entitlement_for(user).tier, 0))
+
+
 @transaction.atomic
 def refresh_streak(*, user: Any) -> int:
     today = local_today(user)
@@ -183,7 +189,8 @@ def refresh_streak(*, user: Any) -> int:
             user=user, meals_count__gt=0, date__gte=today - timedelta(days=STREAK_LOOKBACK_DAYS)
         ).values_list("date", flat=True)
     )
-    result = rules.streak(logged_days=logged, today=today, freeze_allowed=entitlement_for(user).allows("streak_freeze"))
+    per_week = freezes_per_week(user)
+    result = rules.streak(logged_days=logged, today=today, freeze_allowed=per_week > 0, freezes_per_week=per_week)
     stats = stats_for(user, for_update=True)
     week_start = today - timedelta(days=today.weekday())
     stats.current_streak = result.current

@@ -376,10 +376,12 @@ def test_blog_covers_command_fills_missing_covers(topic: Topic, monkeypatch: pyt
     article = _write(topic, _draft(sid), _draft(sid, words=300, slug="walk"))
     queries: list[str] = []
     monkeypatch.setattr("apps.blog.management.commands.blog_covers.secret_settings.read", lambda key: "k")
-    monkeypatch.setattr(
-        "apps.blog.management.commands.blog_covers.cover.attach",
-        lambda art, query: queries.append(query) or art.pk == article.pk,
-    )
+
+    def attach(art: Article, query: str) -> bool:
+        queries.append(query)
+        return art.pk == article.pk
+
+    monkeypatch.setattr("apps.blog.management.commands.blog_covers.cover.attach", attach)
     out = StringIO()
     call_command("blog_covers", stdout=out, stderr=StringIO())
     assert len(queries) == Article.objects.filter(cover_key="").count()

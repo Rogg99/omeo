@@ -284,7 +284,7 @@ class WarningsReadView(AppAPIView):
 
 class PayoutMethodSerializer(serializers.Serializer[Any]):
     operator = serializers.CharField(max_length=20)
-    phone = serializers.CharField(max_length=24)
+    phone = serializers.CharField(max_length=24, allow_blank=True)  # vide : numéro vérifié gardé
     holder_name = serializers.CharField(max_length=120)
     legal_name = serializers.CharField(max_length=120)
     owner_confirmed = serializers.BooleanField()

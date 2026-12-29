@@ -370,6 +370,7 @@ CELERY_BEAT_SCHEDULE = {
         "schedule": crontab(hour=3, minute=50),
     },
     "marketing-templates": {"task": "apps.marketing.tasks.templates_ensure", "schedule": crontab(hour=4, minute=5)},
+    "marketing-render": {"task": "apps.marketing.tasks.render_assets", "schedule": crontab(minute="*/10")},
     "marketing-weekly": {
         "task": "apps.marketing.tasks.weekly_digest",
         "schedule": crontab(day_of_week=1, hour=7, minute=15),

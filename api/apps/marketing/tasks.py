@@ -12,7 +12,7 @@ from django.utils import timezone
 from apps.accounts.models import User
 from apps.alerts import services as alerts
 from apps.core.localtime import local_now, local_today
-from apps.marketing import ads, calendar, diffusion, listening, partners, services, studio
+from apps.marketing import ads, calendar, diffusion, listening, partners, render, services, studio
 from apps.marketing.models import Decision, Publication, PublicationStatus
 
 logger = logging.getLogger(__name__)
@@ -125,3 +125,9 @@ def weekly_digest() -> None:
         ),
         dedup_key=f"marketing-weekly:{timezone.localdate().isocalendar().week}",
     )
+
+
+@shared_task(acks_late=True, ignore_result=True)
+def render_assets() -> int:
+    """Worker de rendu : PNG, PDF et MP4 des pièces approuvées, par lots."""
+    return render.render_pending()

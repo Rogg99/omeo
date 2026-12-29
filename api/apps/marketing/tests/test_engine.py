@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from datetime import date, timedelta
+from pathlib import Path
 from typing import Any
 
 import httpx
@@ -15,9 +16,21 @@ from apps.accounts.models import Consent, User
 from apps.billing.models import GrantedDays, Plan, Subscription
 from apps.core import settings_store
 from apps.core.errors import ValidationFailed
-from apps.marketing import ads, calendar, decisions, diffusion, listening, partners, rules, services, studio
+from apps.marketing import (
+    ads,
+    calendar,
+    decisions,
+    diffusion,
+    listening,
+    partners,
+    render,
+    rules,
+    services,
+    studio,
+)
 from apps.marketing.models import (
     AdCampaignStatus,
+    Asset,
     AssetStatus,
     Attribution,
     Decision,
@@ -280,8 +293,69 @@ class TestStudio:
         assert "00:00:00,000 --> 00:00:03,000" in asset.subtitles
 
 
+@pytest.fixture
+def fake_storage(monkeypatch: pytest.MonkeyPatch) -> list[str]:
+    """Stockage simulé : clés écrites, URL signée factice."""
+    keys: list[str] = []
+    monkeypatch.setattr(
+        render.storage, "put_bytes", lambda *, key, data, content_type, bucket="private": keys.append(key)
+    )
+    monkeypatch.setattr(render.storage, "presign_download", lambda *, key, filename=None, ttl=None: f"https://s3/{key}")
+    return keys
+
+
+class TestRender:
+    def _asset(self, code: str, **texts: str) -> Asset:
+        studio.ensure_templates()
+        Template.objects.update(approved_at=timezone.now())
+        return studio.produce(template_code=code, texts=texts, locale="fr", qr_url="https://my-omeo.app/l/abc")
+
+    def test_post_png_and_poster_pdf_with_qr(self) -> None:
+        post = self._asset("post-true-false", headline="Vrai ou faux ?", body="Le sel")
+        data, content_type, extension = render.render_still(post)
+        assert (content_type, extension) == ("image/png", "png")
+        assert data.startswith(b"\x89PNG")
+        poster = self._asset("poster-partner-qr", headline="Scanne ton plat", body="Chez ton partenaire", cta="Scanne")
+        assert render.qr_url_of(poster) == "https://my-omeo.app/l/abc"
+        data, content_type, _ = render.render_still(poster)
+        assert content_type == "application/pdf"
+        assert data.startswith(b"%PDF")
+
+    def test_arabic_layout_renders(self) -> None:
+        studio.ensure_templates()
+        Template.objects.update(approved_at=timezone.now())
+        asset = studio.produce(template_code="story-moment", texts={"headline": "رمضان كريم"}, locale="ar")
+        assert render.render_still(asset)[0].startswith(b"\x89PNG")
+
+    def test_pending_batch_and_video_without_ffmpeg(
+        self, fake_storage: list[str], monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        self._asset("post-true-false", headline="Vrai ou faux ?", body="Le sel")
+        video = self._asset("story-recipe-30s", headline="Ndolé en 30 s", cta="Scanne-le")
+        monkeypatch.setattr(render.shutil, "which", lambda _name: None)
+        assert render.render_pending() == 1  # la vidéo attend ffmpeg
+        assert len(fake_storage) == 1
+        video.refresh_from_db()
+        assert video.file_key == ""
+
+    def test_video_assembled_by_ffmpeg(self, fake_storage: list[str], monkeypatch: pytest.MonkeyPatch) -> None:
+        video = self._asset("story-recipe-30s", headline="Ndolé en 30 s", cta="Scanne-le")
+        calls: list[list[str]] = []
+
+        def fake_run(command: list[str], *, cwd: Any, **_: Any) -> None:
+            calls.append(command)
+            assert "scene-00.png" in (Path(cwd) / "scenes.txt").read_text(encoding="utf-8")
+            (Path(cwd) / "out.mp4").write_bytes(b"mp4")
+
+        monkeypatch.setattr(render.shutil, "which", lambda _name: "/usr/bin/ffmpeg")
+        monkeypatch.setattr(render.subprocess, "run", fake_run)
+        assert render.render(video)
+        assert "mov_text" in calls[0]
+        assert fake_storage[0].endswith(".mp4")
+
+
 class TestDiffusion:
-    def test_schedule_publish_by_webhook(self) -> None:
+    def test_schedule_publish_by_webhook(self, fake_storage: list[str]) -> None:
         studio.ensure_templates()
         Template.objects.update(approved_at=timezone.now())
         asset = studio.produce(
@@ -300,6 +374,11 @@ class TestDiffusion:
             seen.append(request)
             return httpx.Response(200, json={"id": "tt-1"})
 
+        with httpx.Client(transport=httpx.MockTransport(handler)) as client:
+            assert diffusion.publish_due(http=client) == 0  # fichier pas encore rendu
+        publication.refresh_from_db()
+        assert publication.error == "awaiting_render"
+        assert render.render_pending() == 1
         with httpx.Client(transport=httpx.MockTransport(handler)) as client:
             assert diffusion.publish_due(http=client) == 1
         publication.refresh_from_db()

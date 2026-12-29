@@ -23,11 +23,12 @@ from django.utils import timezone
 
 from apps.core import settings_store
 from apps.core.errors import NotFound, ValidationFailed
-from apps.marketing import services
+from apps.marketing import render, services
 from apps.marketing.models import Asset, AssetStatus, Publication, PublicationChannel, PublicationStatus
 
 logger = logging.getLogger(__name__)
 WEBHOOK_TIMEOUT_S: Final = 15.0
+WITHOUT_FILE: Final = frozenset({PublicationChannel.IN_APP, PublicationChannel.BLOG})
 MAX_ATTEMPTS_AGE: Final = timedelta(hours=6)
 UNDERPERFORM_MIN_IMPRESSIONS: Final = 1000
 UNDERPERFORM_CTR: Final = 0.002
@@ -82,6 +83,7 @@ def _payload(publication: Publication) -> dict[str, Any]:
             "kind": asset.kind,
             "locale": asset.locale,
             "file_key": asset.file_key,
+            "file_url": render.download_url(asset),
             "svg": bool(asset.svg),
             "subtitles": asset.subtitles,
         },
@@ -102,6 +104,10 @@ def publish(publication: Publication, *, http: httpx.Client | None = None) -> st
     url = str((settings_store.get("marketing.publish_webhooks", None) or {}).get(publication.channel, "") or "")
     if not url:
         return PublicationStatus.SCHEDULED  # file manuelle : visible dans l'admin et au résumé de l'opérateur
+    if not publication.asset.file_key and publication.channel not in WITHOUT_FILE:
+        publication.error = "awaiting_render"  # le worker de rendu n'a pas encore produit le fichier
+        publication.save(update_fields=["error", "updated_at"])
+        return PublicationStatus.SCHEDULED
     body = json.dumps(_payload(publication)).encode()
     client = http or httpx.Client(timeout=WEBHOOK_TIMEOUT_S)
     try:

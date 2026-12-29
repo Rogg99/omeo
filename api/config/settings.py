@@ -210,6 +210,17 @@ FIELD_ENCRYPTION_KEYS = env.list("FIELD_ENCRYPTION_KEYS")
 TRUSTED_PROXY_COUNT = env.int("TRUSTED_PROXY_COUNT", default=1)
 
 REST_FRAMEWORK = {
+    # Champs `format: date` : AAAA-MM-JJ, et aussi une date-heure ISO dont seule la date est gardée. Le client
+    # Dart généré (json_serializable) envoie toujours les dates en `1995-06-15T00:00:00.000`.
+    "DATE_INPUT_FORMATS": [
+        "iso-8601",
+        "%Y-%m-%dT%H:%M:%S.%f",
+        "%Y-%m-%dT%H:%M:%S",
+        "%Y-%m-%dT%H:%M:%S.%fZ",
+        "%Y-%m-%dT%H:%M:%SZ",
+        "%Y-%m-%dT%H:%M:%S.%f%z",
+        "%Y-%m-%dT%H:%M:%S%z",
+    ],
     "DEFAULT_AUTHENTICATION_CLASSES": ["apps.accounts.authentication.SessionJWTAuthentication"],
     # Refus par défaut : chaque vue hérite d'AppAPIView, AdminAPIView ou PublicAPIView (apps/core/views.py).
     "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.IsAuthenticated"],

@@ -8,7 +8,7 @@
 |---|---|
 | [visuels/](visuels/) | Posts 1080 × 1350 : « Ce que contient ton plat » (ndolé, eru, en FR et EN), liste d'attente (FR, EN), « Vrai ou faux » plantain (2 images, carrousel), parrainage. Stories 1080 × 1920 : liste d'attente (FR, EN), Nouvel An, 20 mai, Black Friday. Bannières Google Play 1024 × 500 et 1500 × 500 |
 | [affiches/](affiches/) | PDF A4 à 300 dpi (agrandissables en A3) avec QR code vers my-omeo.app : liste d'attente, salle de sport, pharmacie. Un aperçu JPG pour chacune |
-| `videos/` | MP4 H.264, 30 i/s, sans son, texte incrusté et sous-titres `.srt` : « Ce que contient ton plat » ndolé et eru (9:16, FR et EN, 18,5 s), « Vrai ou faux » plantain (9:16, FR, 14 s), lancement (9:16 et 16:9, FR et EN, 25,5 s). **Hors git** (environ 75 Mo) : régénérer avec `source/make.py` |
+| `videos/` | MP4 H.264, 30 i/s, musique originale et voix off (EN), texte incrusté et sous-titres `.srt` : « Ce que contient ton plat » ndolé et eru (9:16, FR et EN, 18,5 s), « Vrai ou faux » plantain (9:16, FR, 14 s), lancement (9:16 et 16:9, FR et EN, 25,5 s). **Hors git** (environ 75 Mo) : régénérer avec `source/make.py` |
 
 ## Avant diffusion
 
@@ -16,7 +16,39 @@
 2. **QR codes** : ils mènent à `my-omeo.app` avec des paramètres UTM. Une fois les liens suivis créés dans l'admin, remplace-les par `/l/{slug}` dans `make.py`.
 3. **Crédits** : les photos CC BY et CC BY-SA demandent de **citer l'auteur** dans la légende ou la description de la publication. Les visuels qui en dérivent sont sous la même licence (CC BY-SA). Pour la **publicité payante**, utilise de préférence les pièces tirées de la photo CC0 (`ndole_3`) ou de photos qu'Omeo possède.
 4. Chaque pièce passe la validation de l'opérateur dans le studio, comme tout nouveau modèle.
-5. Vidéos sans musique ni voix : ajouter une musique libre de droits avec `render_music_key` ou au montage.
+5. **Voix anglaise de synthèse** : elle passe par `edge-tts`, un accès non officiel aux voix Microsoft. Pour une diffusion commerciale, régénère la même voix (`en-NG-EzinneNeural`) avec une clé **Azure Speech** (licence commerciale) ou remplace-la par un enregistrement.
+
+## Son
+
+- **Musique** : `source/music.py`, un groove afro-pop original à 104 BPM (kalimba, basse, congas, shaker), **synthétisé de zéro sans aucun échantillon**. Il appartient à Omeo et ne demande aucune licence. Une autre graine donne une variante : `python music.py groove.wav 32 12`.
+- **Voix** :
+  - **Anglais** : voix nigériane `en-NG-EzinneNeural`, la plus proche de l'anglais camerounais disponible en synthèse.
+  - **Français** : aucune voix de synthèse à accent camerounais ou africain n'existe chez Microsoft. Les vidéos françaises ont donc **la musique seule** en attendant un enregistrement.
+- **Mixage** : `source/sound.py`. La musique baisse automatiquement sous la voix, et le son est normalisé à −16 LUFS. Un fichier présent dans `voix/<langue>/<vidéo>/<n>.wav` (ou `.mp3`) **remplace** la voix de synthèse pour la phrase n.
+
+### Texte à enregistrer par une voix camerounaise (français)
+
+Ton chaleureux, souriant, rythme posé. Une phrase par fichier, sans blanc au début ni à la fin. Chaque durée est le maximum que la phrase peut occuper.
+
+| Vidéo (dossier) | n | Texte | Durée max |
+|---|---|---|---|
+| `video-dish-truth_ndole_fr` | 1 | Ton ndolé, en vrai ? | 3 s |
+| | 2 | Une photo. Omeo le reconnaît. | 3,8 s |
+| | 3 | Sept cent quatre-vingt-huit calories. Quarante-trois grammes de protéines. | 7,3 s |
+| | 4 | Scanne ton plat sur Omeo. Bientôt sur Android. | 3,8 s |
+| `video-dish-truth_eru_fr` | 1 à 4 | Mêmes phrases, avec « eru », « six cent quatre-vingt-onze calories » et « trente-deux grammes de protéines » | idem |
+| `video-launch_9x16_fr` et `_16x9_fr` (mêmes fichiers) | 1 | Ton ndolé, les autres applis ne le connaissent pas. | 3,4 s |
+| | 2 | Omeo le reconnaît en une photo. | 3,4 s |
+| | 3 | Tu vois ce que tu manges vraiment. | 3,4 s |
+| | 4 | Sept cent quatre-vingt-huit calories. Quarante-trois grammes de protéines. | 4,4 s |
+| | 5 | Pensée ici, pour nos plats. | 2,9 s |
+| | 6 | Ndolé, eru, sauce d'arachide… | 2,9 s |
+| | 7 | Omeo. Scanne. Comprends. Mange mieux. | 4,4 s |
+| `video-true-false_plantain_fr` | 1 | Le plantain fait grossir. Vrai ou faux ? | 3,4 s |
+| | 2 | Faux. Tout dépend de la portion et de la cuisson. | 6,4 s |
+| | 3 | Teste tes connaissances dans Omeo. | 3,9 s |
+
+Pistes pour la voix : un comédien ou une comédienne de Douala ou de Yaoundé (studio local ou plateforme de voix off), un micro-créateur partenaire, ou une voix clonée **avec l'accord écrit** de la personne (ElevenLabs, par exemple). Jamais de voix imitant une personne réelle sans accord.
 
 ## Crédits des photos
 
@@ -35,9 +67,11 @@ Mention type pour une légende : « Photo : Étienne Talla, CC BY-SA 4.0, via Wi
 ## Régénérer
 
 ```sh
-python -m venv .venv && .venv/Scripts/pip install pillow segno
+python -m venv .venv && .venv/Scripts/pip install pillow segno numpy edge-tts
 .venv/Scripts/python docs/marketing/medias/source/make.py docs/marketing/medias          # tout (ffmpeg requis pour les vidéos)
 .venv/Scripts/python docs/marketing/medias/source/make.py docs/marketing/medias poster   # une famille seulement
+.venv/Scripts/python docs/marketing/medias/source/music.py groove.wav 32                  # musique
+.venv/Scripts/python docs/marketing/medias/source/sound.py docs/marketing/medias/videos groove.wav docs/marketing/medias/voix  # son
 ```
 
 `source/fetch_commons.py` cherche d'autres photos libres (licences CC0, domaine public, CC BY, CC BY-SA) et écrit leurs crédits. Vérifie chaque photo à l'œil : la recherche « Poulet DG » a renvoyé des photos de guêpes, et les photos où l'on voit un visage sont écartées.

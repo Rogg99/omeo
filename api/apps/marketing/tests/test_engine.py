@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import shutil
+import subprocess
 from collections.abc import Callable
 from datetime import date, timedelta
 from pathlib import Path
@@ -14,7 +16,7 @@ from rest_framework.test import APIClient
 
 from apps.accounts.models import Consent, User
 from apps.billing.models import GrantedDays, Plan, Subscription
-from apps.core import settings_store
+from apps.core import settings_store, storage
 from apps.core.errors import ValidationFailed
 from apps.marketing import (
     ads,
@@ -298,9 +300,9 @@ def fake_storage(monkeypatch: pytest.MonkeyPatch) -> list[str]:
     """Stockage simulé : clés écrites, URL signée factice."""
     keys: list[str] = []
     monkeypatch.setattr(
-        render.storage, "put_bytes", lambda *, key, data, content_type, bucket="private": keys.append(key)
+        storage, "put_bytes", lambda *, key, data, content_type, bucket="private": keys.append(key)
     )
-    monkeypatch.setattr(render.storage, "presign_download", lambda *, key, filename=None, ttl=None: f"https://s3/{key}")
+    monkeypatch.setattr(storage, "presign_download", lambda *, key, filename=None, ttl=None: f"https://s3/{key}")
     return keys
 
 
@@ -332,7 +334,7 @@ class TestRender:
     ) -> None:
         self._asset("post-true-false", headline="Vrai ou faux ?", body="Le sel")
         video = self._asset("story-recipe-30s", headline="Ndolé en 30 s", cta="Scanne-le")
-        monkeypatch.setattr(render.shutil, "which", lambda _name: None)
+        monkeypatch.setattr(shutil, "which", lambda _name: None)
         assert render.render_pending() == 1  # la vidéo attend ffmpeg
         assert len(fake_storage) == 1
         video.refresh_from_db()
@@ -347,8 +349,8 @@ class TestRender:
             assert "scene-00.png" in (Path(cwd) / "scenes.txt").read_text(encoding="utf-8")
             (Path(cwd) / "out.mp4").write_bytes(b"mp4")
 
-        monkeypatch.setattr(render.shutil, "which", lambda _name: "/usr/bin/ffmpeg")
-        monkeypatch.setattr(render.subprocess, "run", fake_run)
+        monkeypatch.setattr(shutil, "which", lambda _name: "/usr/bin/ffmpeg")
+        monkeypatch.setattr(subprocess, "run", fake_run)
         assert render.render(video)
         assert "mov_text" in calls[0]
         assert fake_storage[0].endswith(".mp4")

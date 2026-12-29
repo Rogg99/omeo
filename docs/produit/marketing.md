@@ -2,6 +2,8 @@
 
 > Plan marketing d'Omeo et conception du **moteur marketing** : production des vidéos, affiches, promos et annonces, recherche de partenaires, rapprochement client. Le moteur suit les règles de l'[exploitation autonome](../technique/exploitation-autonome.md) : un seul humain, l'opérateur, ne tranche que les décisions critiques.
 >
+> Contenus prêts à produire (Cameroun) : [docs/marketing](../marketing/README.md).
+>
 > Statut (2026-12-29) : lots M1 à M9 livrés de bout en bout (API, contrat 1.17.0, site, admin, app, worker de rendu). Restent la création des comptes de marque et le branchement de l'outil de publication. Détail technique : [moteur-marketing.md](../technique/moteur-marketing.md).
 
 ## 1. Positionnement

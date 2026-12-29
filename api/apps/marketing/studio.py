@@ -84,6 +84,55 @@ DEFAULT_TEMPLATES: Final[tuple[dict[str, Any], ...]] = (
         "series": "temps_fort",
         "spec": {"background": "brown", "headline": "cream", "body": "cream", "accent": "orange"},
     },
+    # Contenus de lancement : docs/marketing/02-videos.md et 03-visuels.md.
+    {
+        "code": "story-dish-truth",
+        "kind": AssetKind.VIDEO,
+        "series": "ce_que_contient_ton_plat",
+        "spec": {"scenes": [["hook", 3], ["scan", 5], ["facts", 8], ["cta", 4]]},
+    },
+    {
+        "code": "story-true-false",
+        "kind": AssetKind.VIDEO,
+        "series": "vrai_ou_faux",
+        "spec": {"scenes": [["hook", 3], ["answer", 8], ["cta", 4]]},
+    },
+    {
+        "code": "post-waitlist",
+        "kind": AssetKind.POST,
+        "series": "liste_attente",
+        "spec": {"background": "ink", "headline": "cream", "body": "cream", "accent": "orange"},
+    },
+    {
+        "code": "story-waitlist",
+        "kind": AssetKind.STORY,
+        "series": "liste_attente",
+        "spec": {"background": "ink", "headline": "cream", "body": "cream", "accent": "orange"},
+    },
+    {
+        "code": "poster-waitlist-qr",
+        "kind": AssetKind.POSTER,
+        "series": "liste_attente",
+        "spec": {"background": "ink", "headline": "cream", "body": "cream", "accent": "orange", "qr": True},
+    },
+    {
+        "code": "post-referral",
+        "kind": AssetKind.POST,
+        "series": "parrainage",
+        "spec": {"background": "cream", "headline": "brown", "body": "ink", "accent": "sage"},
+    },
+    {
+        "code": "story-promo",
+        "kind": AssetKind.STORY,
+        "series": "promo",
+        "spec": {"background": "brown", "headline": "cream", "body": "cream", "accent": "orange"},
+    },
+    {
+        "code": "banner-store",
+        "kind": AssetKind.BANNER,
+        "series": "store",
+        "spec": {"background": "cream", "headline": "brown", "body": "ink", "accent": "orange"},
+    },
 )
 
 

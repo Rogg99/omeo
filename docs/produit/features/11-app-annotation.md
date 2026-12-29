@@ -507,7 +507,14 @@ Tout le circuit tourne sans intervention humaine, en dehors des avis eux-mêmes 
 - F13 : l'analyse passe « en cours de vérification » à son entrée dans la file, puis « vérifiée » ou « inexploitable » au verdict (consensus ou validateur). Correction confirmée : « Merci ! Votre correction a été confirmée. » ; autre plat : « c'était plutôt X » et offre Appliquer / Garder ma version dans le détail du repas ; IA confirmée : badge seul, sans notification ; inexploitable : rien. Une notification par repas (pas encore regroupée par jour). « Appliquer » refait les ingrédients sur la fiche du plat vérifié (rapprochée une fois du catalogue ; sans fiche, pas d'offre), à la même portion, et n'est plus proposé après 7 jours (`ANNOTATION_USER_APPLY_DAYS`). Retirer le consentement efface les vérifications en attente.
 - App Omeo : interrupteur `photo_training` dans Confidentialité, avec le nombre de corrections confirmées. Les ingrédients et la portion corrigés par les annotateurs (F6) ne sont pas encore proposés à l'usager.
 
-F14 (avertissements) et F16 (panneau admin) restent à faire. F15 (paie) doit être prêt **avant le premier lundi de campagne rémunérée**.
+**État du lot 6 (2026-12-29)** : contrat 1.14.0, `GET /annotation/me/warnings`, `POST /annotation/me/warnings/read` ; `suspended_reason` sur l'annotateur, `reliability_history` dans les statistiques.
+- F14 : avertissements `AnnotatorWarning` créés au changement de palier (🟡, 🟠, 🔴, remontée) et par `detect_anomalies` (chaque heure) : 5 avis sous `ANNOTATION_MIN_REVIEW_MS` (2 s, « je ne sais pas » exclus) dans l'heure, 30 réponses identiques d'affilée. Au plus un par 24 h, sauf suspension. Une rafale (`ANNOTATION_BURST_MAX`, 150 avis en 10 min) suspend le compte (motif `anomaly`, journal d'audit). Passage en 🟠 ou 🔴 et rafale : alerte modération au bot. Pas de tâche `send_warnings` séparée : l'avertissement part au moment où le palier change.
+- App : bandeau du dernier avertissement non lu (file et onglet Moi), expliqué par ses chiffres, « J'ai compris » le marque lu ; pas de push (l'app d'annotation n'a pas encore de jetons). Écran de suspension avec son motif et le contact de l'équipe. Courbe du score sur 28 jours (`snapshot_reliability`, chaque nuit à 00:30, fige la veille).
+- `expire_items` (chaque jour, 01:30) : analyses sans verdict après 14 jours (`ANNOTATION_EXPIRE_DAYS`) fermées en `expired`, copies de photo supprimées, vérification annoncée à l'usager retirée.
+- F12 : toutes les photos de la série sont préchargées à son ouverture (en mémoire) ; une coupure en cours de série ne bloque plus les cartes suivantes. Une série ouverte hors ligne, ou après redémarrage de l'app, ne s'affiche toujours pas (les URL de photo sont signées et expirent).
+- Les avis trop rapides sont repérés (`duration_ms`) ; leur exclusion de la paie se fait au lot 7.
+
+F16 (panneau admin) reste à faire. F15 (paie) doit être prêt **avant le premier lundi de campagne rémunérée**.
 
 ## Questions ouvertes
 

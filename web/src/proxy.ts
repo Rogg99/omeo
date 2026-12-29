@@ -18,7 +18,7 @@ const intl = createIntlMiddleware(routing);
 const SAFE_METHODS = new Set(["GET", "HEAD", "OPTIONS"]);
 
 /** Routes techniques, hors langue. */
-const TECHNICAL = /^\/(api|session|hooks|download|stats|auth)(\/|$)|^\/(sitemap\.xml|robots\.txt|manifest\.webmanifest)$/;
+const TECHNICAL = /^\/(api|session|hooks|download|stats|auth|l|partners)(\/|$)|^\/(sitemap\.xml|robots\.txt|manifest\.webmanifest)$/;
 
 /**
  * Mutations venues d'ailleurs par conception : le webhook de revalidation (signé HMAC) et le retour

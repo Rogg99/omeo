@@ -206,7 +206,7 @@ def draft(partner: Partner, *, step: int, client: Any = None) -> Outreach:
 
 
 def _send_email(partner: Partner, outreach: Outreach) -> None:
-    link = f"{settings.WEB_BASE_URL.rstrip('/')}/fr/partners/unsubscribe?token={unsubscribe_token(partner)}"
+    link = f"{settings.WEB_BASE_URL.rstrip('/')}/partners/unsubscribe?token={unsubscribe_token(partner)}"
     body = f"{outreach.body}\n\n—\nPour ne plus recevoir nos messages : {link}"
     current_app.send_task(
         SEND_ACCOUNT_EMAIL_TASK, kwargs={"to": partner.contact_email, "subject": outreach.subject, "body": body}

@@ -14,6 +14,7 @@ import type { Applied, ApprovalRequest, Page, Problem, RequestContext, Result, S
 export const api = createClient<paths>({
   baseUrl: `${env.API_URL_INTERNAL ?? ""}${env.API_BASE_PATH}`,
   headers: { Accept: "application/json" },
+  fetch: withContentLength,
 });
 
 /** Délai maximal d'un appel à l'API. */
@@ -101,4 +102,21 @@ export async function callApplied<T>(request: () => Promise<Outcome<unknown>>): 
     return { ok: true, data: { status: "pending", approval: outcome.data as ApprovalRequest } };
   }
   return { ok: true, data: { status: "applied", data: outcome.data as T } };
+}
+
+/**
+ * openapi-fetch passe un objet Request, dont Node envoie le corps en flux (chunked, sans Content-Length).
+ * Django, joint en direct sur le réseau interne (gunicorn, sans nginx), lit alors un corps vide. Le corps
+ * est relu en entier pour partir avec sa longueur.
+ */
+async function withContentLength(request: Request): Promise<Response> {
+  if (request.method === "GET" || request.method === "HEAD") return fetch(request);
+  const body = await request.arrayBuffer();
+  return fetch(request.url, {
+    method: request.method,
+    headers: request.headers,
+    body: body.byteLength > 0 ? body : undefined,
+    signal: request.signal,
+    redirect: request.redirect,
+  });
 }

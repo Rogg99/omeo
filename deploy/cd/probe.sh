@@ -25,8 +25,20 @@ reject() {
   exit 1
 }
 
-git -C "$REPO" -c gpg.format=ssh -c "gpg.ssh.allowedSignersFile=$OMEO_SECRETS/allowed_signers" \
-  verify-tag "$latest" >/dev/null 2>&1 || reject "signature absente ou non autorisée"
+# Signature SSH vérifiée par ssh-keygen : le git d'Ubuntu 20.04 (2.25) ne connaît pas gpg.format=ssh.
+# Le contenu signé est l'objet tag sans son bloc de signature ; le signataire doit être le tagger.
+verify_tag_signature() {
+  local raw payload signature principal
+  raw="$(git -C "$REPO" cat-file tag "$1")" || return 1
+  [[ "$raw" == *"-----BEGIN SSH SIGNATURE-----"* ]] || return 1
+  payload="${raw%%-----BEGIN SSH SIGNATURE-----*}"
+  signature="-----BEGIN SSH SIGNATURE-----${raw#*-----BEGIN SSH SIGNATURE-----}"
+  principal="$(sed -n 's/^tagger .*<\([^>]*\)>.*/\1/p;/^$/q' <<<"$raw")"
+  [[ -n "$principal" ]] || return 1
+  ssh-keygen -Y verify -f "$OMEO_SECRETS/allowed_signers" -I "$principal" -n git \
+    -s <(printf '%s\n' "$signature") < <(printf '%s' "$payload") >/dev/null 2>&1
+}
+verify_tag_signature "$latest" || reject "signature absente ou non autorisée"
 
 sha="$(git -C "$REPO" rev-parse "$latest^{commit}")"
 git -C "$REPO" merge-base --is-ancestor "$sha" main || reject "commit absent de main"

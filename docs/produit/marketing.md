@@ -2,7 +2,7 @@
 
 > Plan marketing d'Omeo et conception du **moteur marketing** : production des vidéos, affiches, promos et annonces, recherche de partenaires, rapprochement client. Le moteur suit les règles de l'[exploitation autonome](../technique/exploitation-autonome.md) : un seul humain, l'opérateur, ne tranche que les décisions critiques.
 >
-> Statut (2026-12-29) : API des lots M1 à M9 livrée, site (liens suivis) aussi ; contrat, admin, app et worker de rendu restent à faire. Détail technique : [moteur-marketing.md](../technique/moteur-marketing.md).
+> Statut (2026-12-29) : lots M1 à M9 livrés côté API, contrat 1.17.0, site, admin (vue d'ensemble) et app (parcours de résiliation, carte de la semaine, sondage). Restent le worker de rendu, le bilan de l'année, l'attribution Play et les pages détaillées de l'admin. Détail technique : [moteur-marketing.md](../technique/moteur-marketing.md).
 
 ## 1. Positionnement
 

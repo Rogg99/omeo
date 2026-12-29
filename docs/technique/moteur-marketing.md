@@ -107,13 +107,16 @@ La notification part ensuite par `notifications.notify`, avec la catégorie `lif
 | `ads_monthly_cap_cents` | 0 | Plafond publicitaire mensuel (0 : tout passe par l'opérateur) |
 | `subscriber_value_cents` | 0 | Valeur d'un abonné sur 12 mois |
 
-## 9. Reste à faire
+## 9. État et reste à faire
 
-- **Contrat OpenAPI et clients** : les routes `/me/attribution`, `/me/weekly-card`, `/me/year-review`, `/me/subscription/cancel-flow`, `/me/retention-offer(s)`, `/me/survey`, `/links/{slug}`, `/partners/unsubscribe` et `/admin/marketing/*`, ainsi que `NotificationPreferences.categories` (`app_tips`, `religious_greetings`).
+**Fait** : contrat 1.17.0 et clients régénérés (TypeScript, Dart) ; liens courts `/l/{slug}` et désinscription partenaire sur le site ; module Marketing de l'admin (indicateurs, décisions à approuver ou refuser, moments à venir avec suspension, gels pays, partenaires) ; app mobile : « Avant de partir » avant la gestion de l'abonnement (motif, offre, résiliation toujours possible), carte de la semaine (`omeo://weekly-card`), sondage (`omeo://survey`), préférences « Astuces de l'app » et « Fêtes religieuses ».
+
+**Reste à faire** :
+
 - **App mobile** :
-  - envoyer l'attribution au premier lancement (référent Play) ;
-  - écrans « Avant de partir », offre de rétention, carte de la semaine, bilan de l'année, question de satisfaction ;
-  - les deux nouvelles préférences.
-- **Admin** : un module Marketing (vue d'ensemble, décisions, calendrier, studio, diffusion, partenaires, publicité, écoute).
+  - attribution au premier lancement : demande un paquet de référent Play (natif), non ajouté sans build ;
+  - bilan de l'année (`omeo://year-review`) ;
+  - route `omeo://subscription/offer` (offre de reconquête).
+- **Admin** : pages détaillées du studio, de la diffusion, de la publicité, de la rétention et de l'écoute. Les routes et la couche de données existent déjà.
 - **Worker de rendu** : SVG vers PNG et PDF avec QR code, storyboard vers MP4 (voix de synthèse, musique libre de droits).
 - **Comptes de marque et outil de publication** : à créer par l'opérateur, puis renseigner `publish_webhooks`.

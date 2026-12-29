@@ -75,7 +75,7 @@ final sessionProvider = NotifierProvider<SessionController, SessionStatus>(
   SessionController.new,
 );
 
-/// Aucune session ouverte : /me n'est pas demandé.
+/// Session fermée : /me n'est pas demandé.
 final class NotSignedIn implements Exception {
   const NotSignedIn();
 }
@@ -84,10 +84,10 @@ final class NotSignedIn implements Exception {
 class MeController extends AsyncNotifier<Me> {
   @override
   Future<Me> build() async {
-    // Sans session, aucun appel : sinon le 401 ferme la session, qui
+    // Session fermée, aucun appel : sinon le 401 ferme la session, qui
     // invalide ce provider, qui rappelle /me… en boucle. Lu sans être
     // surveillé : la session invalide déjà ce provider à chaque changement.
-    if (ref.read(sessionProvider) != SessionStatus.signedIn) {
+    if (ref.read(sessionProvider) == SessionStatus.signedOut) {
       throw const NotSignedIn();
     }
     final seed = ref.read(sessionProvider.notifier).takeSeed();

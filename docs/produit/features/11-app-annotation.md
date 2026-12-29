@@ -514,6 +514,14 @@ Tout le circuit tourne sans intervention humaine, en dehors des avis eux-mêmes 
 - F12 : toutes les photos de la série sont préchargées à son ouverture (en mémoire) ; une coupure en cours de série ne bloque plus les cartes suivantes. Une série ouverte hors ligne, ou après redémarrage de l'app, ne s'affiche toujours pas (les URL de photo sont signées et expirent).
 - Les avis trop rapides sont repérés (`duration_ms`) ; leur exclusion de la paie se fait au lot 7.
 
+**État du lot 7 (2026-12-29)** : contrat 1.15.0, `GET/PUT /annotation/me/payout-method`, `POST …/verify`, `POST …/resend`, `GET /annotation/me/payroll` ; `payout_ready` sur l'annotateur ; file, avis et photos de terrain répondent 403 `payout_method_required` sans profil vérifié.
+- Profil : opérateur parmi ceux du pays (`ANNOTATION_PAYOUT_OPERATORS`), numéro E.164, titulaire, nom légal, case « le compte m'appartient ». Numéro et noms chiffrés (Fernet), seul un numéro masqué revient à l'app. Code SMS à 6 chiffres, 10 min, 5 essais, 5 codes par jour ; un nouveau numéro ou opérateur attend son code, l'ancien reste valable jusque-là, et le changement est signalé dans le rapport de la semaine.
+- **SMS** : aucun fournisseur n'est branché. `SMS_BACKEND=console` (développement : le code part dans le journal), `disabled` en production (503 `sms_unavailable`). À brancher avant la campagne : sans SMS, aucun annotateur ne peut compléter son profil.
+- Relevés `PayrollStatement` figés par `close_payroll_week` (chaque heure, idempotente) dès que le lundi 00:00 du fuseau du compte est passé : retours corrects jugés dans la semaine, donnés en 🟢 ou 🟡 (palier gardé sur l'avis, `reviewer_tier`) et pas trop rapides, × 2 centimes ; cumul sous 1 USD reporté, plafond (`ANNOTATION_PAYROLL_WEEKLY_CAP_CENTS`, 50 USD) signalé à la finance, relevés gelés pour les comptes suspendus. Les avis en calibrage et le plat de l'auteur d'une photo de terrain ne sont pas payés.
+- Rapport Telegram du lundi 08:00 (Douala) vers `TELEGRAM_FINANCE_CHAT_IDS` (à défaut `TELEGRAM_CHAT_IDS`) : à payer avec opérateur, numéro et titulaire en clair, sous le minimum, gelés, sans retour ; lots de 30 comptes ; un seul par semaine (`PayrollReport`). Les numéros ne sont écrits ni dans les alertes ni dans les journaux.
+- App : écran du profil avant la première série (choix d'opérateur à toucher, code SMS), carte « Mes gains » dans l'onglet Moi (semaine en cours, en attente, non comptés, cumul, 12 derniers relevés, numéro masqué et « Modifier »).
+- Pour le lot 8 : marquage « payé » avec référence et preuve, rappel des relevés non payés dans le rapport, régularisations (fraude), renvoi manuel du rapport.
+
 F16 (panneau admin) reste à faire. F15 (paie) doit être prêt **avant le premier lundi de campagne rémunérée**.
 
 ## Questions ouvertes

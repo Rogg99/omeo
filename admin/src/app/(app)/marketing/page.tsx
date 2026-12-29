@@ -8,6 +8,7 @@ import { formatNumber } from "@/lib/format";
 import { load, requirePermission } from "@/server/auth";
 import source from "@/server/data/source";
 
+import { MarketingTabs } from "./MarketingTabs";
 import { DecisionButtons, FreezeForm, LiftFreezeButton, MomentToggle } from "./MarketingActions";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -39,6 +40,7 @@ export default async function MarketingPage() {
   return (
     <div className="page">
       <PageHeader title={t("title")} subtitle={t("subtitle")} />
+      <MarketingTabs current="" />
 
       <div className="g4 grid">
         <Kpi icon="users" label={t("signups")} value={formatNumber(overview.funnel.signups)} />

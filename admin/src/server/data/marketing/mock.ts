@@ -2,7 +2,15 @@ import "server-only";
 
 import { audit, paginate, problem, run } from "@/server/mock/runtime";
 
-import type { AdCampaign, MarketingDecision, MarketingFreeze, MarketingMoment, MarketingRepository, Partner } from ".";
+import type {
+  AdCampaign,
+  MarketingDecision,
+  MarketingPublication,
+  MarketingFreeze,
+  MarketingMoment,
+  MarketingRepository,
+  Partner,
+} from ".";
 
 /** État simulé propre au marketing (données de démonstration, remises à zéro au redémarrage). */
 const now = () => new Date().toISOString();
@@ -222,6 +230,8 @@ export const marketingMock: MarketingRepository = {
       return partner;
     }),
 
+  publicationAction: (_id, _input, ctx) =>
+    run<MarketingPublication>(ctx, { permission: "marketing.manage" }, () => problem(404, "not_found")),
   ads: (query, ctx) => run(ctx, { permission: "marketing.view" }, () => paginate([], query)),
   adAction: (_id, _action, ctx) =>
     run<AdCampaign>(ctx, { permission: "marketing.manage" }, () => problem(404, "not_found")),

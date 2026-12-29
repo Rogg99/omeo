@@ -21,6 +21,7 @@ export type RetentionQuery = QueryOf<"adminListRetentionCases">;
 export type FreezeInput = BodyOf<"adminFreezeCountry">;
 export type MomentPatch = Schemas["MarketingMomentPatch"];
 export type SeedResult = ResponseOf<"adminSeedMoments", 200>;
+export type PublicationActionInput = BodyOf<"adminPublicationAction">;
 
 /** Moteur marketing (docs/technique/moteur-marketing.md) : l'admin affiche, l'API décide et exécute. */
 export interface MarketingRepository {
@@ -39,6 +40,12 @@ export interface MarketingRepository {
   partners(query: PartnerQuery, ctx: StaffContext): Promise<Result<Page<Partner>>>;
   createPartner(input: PartnerInput, ctx: StaffContext): Promise<Result<Partner>>;
   updatePartner(id: string, patch: PartnerPatch, ctx: StaffContext): Promise<Result<Partner>>;
+  /** Publication faite à la main, vues saisies, ou annulation. */
+  publicationAction(
+    id: string,
+    input: PublicationActionInput,
+    ctx: StaffContext,
+  ): Promise<Result<MarketingPublication>>;
   ads(query: PageQuery, ctx: StaffContext): Promise<Result<Page<AdCampaign>>>;
   adAction(id: string, action: "pause" | "resume" | "end", ctx: StaffContext): Promise<Result<AdCampaign>>;
   retention(query: RetentionQuery, ctx: StaffContext): Promise<Result<Page<RetentionCaseRow>>>;

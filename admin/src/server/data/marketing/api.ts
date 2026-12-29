@@ -28,6 +28,10 @@ export const marketingApi: MarketingRepository = {
   createPartner: (input, ctx) => call(() => api.POST("/admin/marketing/partners", { body: input, ...authed(ctx) })),
   updatePartner: (id, patch, ctx) =>
     call(() => api.PATCH("/admin/marketing/partners/{id}", { params: { path: { id } }, body: patch, ...authed(ctx) })),
+  publicationAction: (id, input, ctx) =>
+    call(() =>
+      api.POST("/admin/marketing/publications/{id}", { params: { path: { id } }, body: input, ...authed(ctx) }),
+    ),
   ads: (query, ctx) => paged(() => api.GET("/admin/marketing/ads", { params: { query }, ...authed(ctx) })),
   adAction: (id, action, ctx) =>
     call(() => api.POST("/admin/marketing/ads/{id}", { params: { path: { id } }, body: { action }, ...authed(ctx) })),

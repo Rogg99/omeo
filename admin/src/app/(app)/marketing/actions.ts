@@ -58,3 +58,23 @@ export async function seedMoments(raw: unknown): Promise<ActionResult<SeedResult
     source.marketing.seedMoments(input.year, ctx),
   );
 }
+
+export async function publicationAction(raw: unknown): Promise<ActionResult<S["MarketingPublication"]>> {
+  return staffAction(
+    raw,
+    z.object({
+      id: z.uuid(),
+      action: z.enum(["published", "metrics", "cancel"]),
+      external_id: z.string().trim().max(255).optional(),
+      impressions: z.number().int().min(0).optional(),
+    }),
+    ({ id, ...input }, ctx) => source.marketing.publicationAction(id, input, ctx),
+  );
+}
+
+/** Pause, reprise ou fin d'une campagne publicitaire. */
+export async function adAction(raw: unknown): Promise<ActionResult<S["AdCampaign"]>> {
+  return staffAction(raw, z.object({ id: z.uuid(), action: z.enum(["pause", "resume", "end"]) }), (input, ctx) =>
+    source.marketing.adAction(input.id, input.action, ctx),
+  );
+}

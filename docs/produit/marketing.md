@@ -1,0 +1,206 @@
+# Marketing et moteur marketing automatisé
+
+> Plan marketing d'Omeo et conception du **moteur marketing** : production des vidéos, affiches, promos et annonces, recherche de partenaires, rapprochement client. Le moteur suit les règles de l'[exploitation autonome](../technique/exploitation-autonome.md) : un seul humain, l'opérateur, ne tranche que les décisions critiques.
+>
+> Statut : plan, rien n'est construit (2026-12-29). Les lots de mise en œuvre sont au § 10.
+
+## 1. Positionnement
+
+- **Promesse** : « Scanne. Comprends. Mange mieux. » Tu photographies ton assiette de ndolé, de thiéboudienne ou d'attiéké, et Omeo te dit ce que tu manges vraiment.
+- **Différence** : les plats africains d'abord. Les applis concurrentes connaissent mal ces plats et demandent une saisie manuelle qu'on évite.
+- **Cible de départ** : adultes urbains d'Afrique francophone (Cameroun, Sénégal, Côte d'Ivoire, Togo), avec un smartphone Android dans la grande majorité des cas, souvent sur WhatsApp, TikTok et Facebook.
+- **Ton** : chaleureux, local, concret, jamais culpabilisant. Coach bienveillant, pas médecin.
+
+## 2. Garde-fous, valables pour tout contenu, humain ou automatique
+
+1. **Aucune promesse médicale.** Pas de « guérit », « fait baisser la tension », « soigne le diabète », ni de chiffres de perte de poids garantis. Prévention et habitudes seulement, avec la mention de prudence quand le sujet touche une maladie.
+2. **Rien d'inventé.** Pas de faux avis, de faux témoignages, de fausses statistiques ni de faux compteurs d'utilisateurs. Un témoignage n'est utilisé qu'avec l'accord écrit de son auteur, enregistré.
+3. **Pas d'usurpation.** Aucun logo, nom ou visage d'une marque, d'un média ou d'une personne réelle sans accord écrit.
+4. **Données personnelles.** Aucune donnée de santé ni de repas d'un usager dans une publicité. Le ciblage se fait par segments agrégés, jamais en exportant des emails ou des numéros vers une régie publicitaire sans consentement marketing explicite.
+5. **Consentement marketing séparé** des consentements de service, révocable en un geste, respecté par tous les canaux (push, email, WhatsApp).
+6. **Règles des stores.** Pas de lien de paiement externe dans l'app là où c'est interdit ([08](features/08-abonnement-paiement.md)). Les promos dans l'app passent par les offres des stores ou par les codes promo existants.
+7. **Pression limitée.** Plafonds de sollicitation par usager (§ 5.3), heures calmes, et arrêt immédiat des messages marketing pendant une demande de support ouverte.
+8. **Aucun prix ni remboursement promis hors des offres réglées dans l'admin.** Une promo qui fait sortir de l'argent au-delà du plafond est 🔴.
+
+## 3. Phases, alignées sur l'évolution de l'app
+
+On ne passe à la phase suivante que quand le **critère de sortie** est atteint. Le marketing n'accélère jamais avant que le produit retienne : faire venir des gens dans une app qui ne les garde pas brûle le budget et la réputation.
+
+| Phase | État de l'app | Objectif marketing | Canaux principaux | Critère de sortie |
+|---|---|---|---|---|
+| **P0 Pré-lancement** | Mise en prod en cours, Omeo Annot actif | Liste d'attente, premiers testeurs, base de plats annotés | Site (liste d'attente), WhatsApp, cercle proche, annotateurs | 500 inscrits sur la liste, 50 testeurs actifs |
+| **P1 Lancement pilote** | Android, un pays (Cameroun) | Prouver la rétention | Parrainage, WhatsApp, TikTok organique, 2 ou 3 micro-créateurs locaux | Rétention J30 ≥ 20 %, note store ≥ 4,3, scan réussi ≥ 85 % |
+| **P2 Croissance locale** | Android + iOS, santé connectée (A-01 levé) | Acquisition rentable dans le pays pilote | Publicité payante (Meta, TikTok), partenariats salles et nutritionnistes, blog SEO | Coût d'acquisition < 40 % de la valeur d'un abonné sur 12 mois |
+| **P3 Afrique francophone** | Plats du Sénégal, de Côte d'Ivoire, du Togo bien reconnus | Ouvrir pays par pays | Même recette, adaptée à chaque pays ; partenaires entreprises | Chaque pays ouvert atteint les critères de P1 |
+| **P4 International** | Cuisines du monde, 8 langues | Diaspora puis grand public | Diaspora (France, Belgique, Canada), App Store Optimization, SEO multilingue | — |
+
+**Règle d'ouverture d'un pays** : un pays n'est promu que si le scan y atteint le seuil de qualité (taux d'avis validés, alimenté par Omeo Annot). Le moteur lit cette donnée dans `foodscan` et refuse de lancer une campagne d'acquisition dans un pays sous le seuil.
+
+## 4. Accompagnement de l'utilisateur dans le temps
+
+Le marketing ne s'arrête pas à l'installation. Chaque étape du cycle de vie a un objectif, un déclencheur calculé par l'API et un message. Les messages vivent dans l'app d'abord (push et centre de notifications), puis par email ; WhatsApp seulement avec un accord explicite.
+
+| Moment | Déclencheur (API) | Objectif | Message type |
+|---|---|---|---|
+| **J0** inscription | compte créé | Premier scan dans les 10 minutes | « Photographie ton prochain repas, on s'occupe du reste » |
+| **J0 + 4 h** sans scan | aucun repas | Débloquer | Vidéo de 15 s : un scan de bout en bout |
+| **J1** | premier scan fait | Créer l'habitude | Résultat du jour, objectif d'hydratation |
+| **J2** | fin d'essai demain | Montrer la valeur avant le choix | Bilan des 2 jours : repas, apports, série |
+| **J3** fin d'essai | passage en Free | Conversion sans pression | Offre Plus, l'annuelle mise en avant ; Free reste utilisable |
+| **J7** | 7 jours d'usage | Ancrer | Premier résumé de la semaine, premier badge |
+| **J8** | progression bloquée à 7 jours (Free) | Conversion par la valeur | « Ta courbe sur 30 jours t'attend dans Plus » |
+| **J14** | usage régulier | Activer le parrainage | « Invite 1 ami, gagne 7 jours de Plus » |
+| **J30** | 1 mois | Fidéliser | Bilan du mois, programme ou challenge suggéré |
+| **Quota épuisé** | quota Free atteint | Conversion au bon moment | Déjà prévu ([02](02-offres-quotas.md)) |
+| **Inactif 5 jours** | aucun repas depuis 5 j | Réactiver | Recette locale de saison, défi facile |
+| **Inactif 21 jours** | aucun repas depuis 21 j | Reconquérir | Nouveauté de l'app, ou essai Plus de 3 jours offert |
+| **Résiliation** | abonnement résilié | Comprendre, retenir | Question courte sur le motif ; offre de pause si prévue |
+| **Expiré + 30 j** | abonné perdu | Reconquête | Promo de retour, une fois par an au plus |
+| **Anniversaire** | 1 an de compte | Gratitude | Bilan de l'année, partageable (sans données de santé détaillées) |
+| **Avis store** | après un moment positif (badge, objectif tenu), jamais après une erreur | Note | Demande d'avis native du store |
+
+**Score de risque de départ** : l'API calcule chaque jour un score par usager (fréquence de scan qui baisse, série cassée, quota jamais utilisé, erreurs de scan, support ouvert). Il oriente le choix du message, jamais une sanction.
+
+## 5. Le moteur marketing
+
+### 5.1 Circuit
+
+```
+ Événements (inscription, scan, quota, abonnement, inactivité, nouveauté)
+ Calendrier (saisons, fêtes, sport)          Données agrégées (pays, segments)
+                │                                       │
+                ▼                                       ▼
+        1. Planificateur ─── table de politique marketing (§ 6)
+                │
+                ▼
+        2. Studio : génère la pièce (vidéo, affiche, texte, promo)
+           à partir des modèles de marque et des contenus de l'app
+                │
+                ▼
+        3. Contrôle : garde-fous du § 2 (règles + relecture par le Gestionnaire),
+           plafonds, consentement, langue, RTL
+                │
+        🟢/🟡/🟠 ──► 4. Diffusion (push, email, réseaux, store, blog)
+        🔴      ──► Opérateur (dossier + aperçu + recommandation)
+                │
+                ▼
+        5. Mesure (UTM, deep links, codes) ──► 6. Apprentissage : on garde ce qui marche
+```
+
+Le moteur est une app Django `apps/marketing`, avec des tâches Celery beat, comme le blog. Il réutilise : `AdminAlert`, `ApprovalService`, le Gestionnaire, les campagnes de notifications, les codes promo, les codes d'invitation, la clé OpenRouter et le bot Telegram.
+
+### 5.2 Les modules
+
+#### Vidéos
+- **Sources** : contenus déjà dans l'app (recettes, plats, exercices, plantes, conseils) et captures réelles de l'app.
+- **Formats** : 9:16 de 15 à 30 s (TikTok, Reels, Statuts WhatsApp), 16:9 pour YouTube et la fiche store.
+- **Fabrication** : modèles animés versionnés (HTML et CSS rendus en vidéo, ou Remotion), voix de synthèse par langue, sous-titres incrustés obligatoires (la plupart des vidéos se regardent sans le son), musique libre de droits.
+- **Séries récurrentes** : « Ce que contient vraiment ton plat » (un plat local, ses apports), « Recette en 30 s », « Exercice du jour », « Vrai ou faux », « Nouveau dans Omeo ».
+- **Jamais** de visage généré présenté comme un vrai usager, ni de résultats corporels « avant / après ».
+
+#### Affiches et visuels
+- Modèles SVG ou HTML aux couleurs du [design system](../technique/design-tokens.md), rendus en PNG et PDF : carré, story, bannière, affiche A3 imprimable (salles de sport, pharmacies, entreprises partenaires), avec un QR code vers un lien suivi.
+- Déclinés automatiquement dans les 8 langues, arabe en RTL, textes tirés de `shared/i18n`.
+- Un contrôle automatique vérifie le contraste, la lisibilité et la taille du texte avant toute diffusion.
+
+#### Promos
+- Calendrier : janvier (reprise), Ramadan, Tabaski, fête du travail, été et chaleur, rentrée, Black Friday, grands événements sportifs (CAN), anniversaire d'Omeo.
+- Mécanismes existants : codes promo, essai prolongé, parrainage. Offres d'introduction des stores pour l'achat dans l'app.
+- Chaque promo a une date de fin, un plafond d'utilisation et un coût estimé. Le moteur arrête une promo qui dépasse son budget.
+
+#### Annonces
+- À chaque version : le moteur lit les notes de version et en tire la note du store, le message « Nouveau dans Omeo » dans l'app, une vidéo courte et un post. Un pays qui reçoit une nouvelle cuisine reconnue a sa propre annonce.
+- Les annonces ne parlent que de ce qui est livré et activé pour l'usager qui les reçoit.
+
+#### Recherche de partenaires
+- **Cibles** : salles de sport et coachs, nutritionnistes et diététiciens, cliniques de prévention, pharmacies, entreprises (bien-être des salariés), mutuelles et assureurs, écoles et universités, restaurants « healthy », créateurs de contenu cuisine et sport, ONG de santé publique.
+- **Pipeline** : repérage (sources publiques, annuaires, Google Maps) → fiche partenaire avec score d'adéquation → premier message personnalisé rédigé par le Gestionnaire → relances → rendez-vous → accord.
+- **Offres partenaires** : code promo dédié avec suivi, affiche imprimable avec QR, tableau de bord des inscrits apportés (chiffres agrégés seulement), commission ou mois offerts.
+- Ne collecter que des coordonnées professionnelles publiques, respecter les désinscriptions, et ne jamais écrire en se faisant passer pour une personne réelle.
+
+#### Rapprochement client
+- **Segments** calculés par l'API : pays, langue, objectif (perte de poids, masse, équilibre, prévention), offre, ancienneté, usage, score de risque.
+- **Écoute** : question de satisfaction courte à J30 puis tous les 3 mois, analyse des avis store et des demandes de support (thèmes, irritants), remontée des plats mal reconnus vers Omeo Annot.
+- **Ambassadeurs** : les usagers fidèles qui parrainent beaucoup reçoivent des avantages (jours de Plus, accès anticipé aux nouveautés), sans réseau social dans l'app.
+- **Boucle produit** : chaque mois, le moteur produit un rapport « ce que disent les usagers » pour l'opérateur. Le marketing nourrit la feuille de route, et pas seulement l'inverse.
+
+### 5.3 Plafonds de sollicitation, par usager
+
+| Canal | Plafond |
+|---|---|
+| Push marketing | 3 par semaine, jamais entre 21 h et 8 h, heure locale |
+| Email marketing | 1 par semaine |
+| WhatsApp | 2 par mois, seulement avec accord explicite |
+| Promo | 1 active à la fois |
+| Reconquête | 3 tentatives au plus, puis silence |
+
+Les messages de service (sécurité, paiement, support) ne comptent pas dans ces plafonds.
+
+## 6. Qui décide : table de politique marketing
+
+| Action | Niveau | Décideur |
+|---|---|---|
+| Message du cycle de vie à partir d'un modèle validé | 🟢 | Règle |
+| Visuel ou vidéo d'une série validée, sur un contenu déjà publié | 🟢 | Règle, après contrôle automatique |
+| Post réseau programmé à partir d'une pièce validée | 🟢 | Règle |
+| Baisse de performance d'une campagne, plafond approché | 🟡 | Règle (pause ou rotation) |
+| Nouveau texte ou nouveau visuel hors modèle | 🟠 | Gestionnaire, après contrôle des garde-fous |
+| Premier contact et relances d'un prospect partenaire | 🟠 | Gestionnaire, dans un plafond de 20 envois par jour |
+| Promo dans les limites réglées dans l'admin | 🟠 | Gestionnaire |
+| Nouveau modèle ou nouvelle série | 🔴 | Opérateur (une fois, puis 🟢) |
+| Dépense publicitaire au-delà du plafond, ouverture d'un pays | 🔴 | Opérateur |
+| Contrat, commission, accord de partenariat | 🔴 | Opérateur |
+| Témoignage, contenu qui touche une maladie, réponse publique à une crise | 🔴 | Opérateur |
+
+Un contenu refusé par le contrôle des garde-fous deux fois de suite passe en 🔴.
+
+## 7. Mesure
+
+- **Entonnoir** : visite → installation → inscription → premier scan → J7 actif → abonné → abonné renouvelé → parrain.
+- **Indicateurs clés** : rétention J1, J7, J30 ; taux de conversion vers Plus ; coût d'acquisition par canal ; valeur d'un abonné sur 12 mois ; part des inscriptions par parrainage ; note store ; taux de désinscription par canal.
+- **Attribution** : liens suivis (UTM) et liens profonds, code d'invitation, code promo partenaire, référent du store. Pas de pisteur tiers dans l'app sans consentement.
+- **Tests** : chaque campagne a deux variantes au moins ; le moteur garde la meilleure et la retire quand elle s'use.
+- **Tableau de bord** dans l'admin, et un résumé hebdomadaire sur Telegram.
+
+## 8. Calendrier type
+
+| Mois | Temps fort | Contenu |
+|---|---|---|
+| Janvier | Reprise, résolutions | Challenge de 21 jours, promo annuelle |
+| Février-mars | Ramadan (selon l'année) | Repas de rupture équilibrés, hydratation, horaires de rappel adaptés |
+| Avril-mai | Tabaski, Pâques (selon l'année) | Repas de fête plus légers |
+| Juin-août | Chaleur, vacances | Hydratation, sport en extérieur |
+| Septembre | Rentrée | Programmes, offre entreprises et universités |
+| Octobre | Octobre rose, prévention | Contenus de prévention, partenariats santé |
+| Novembre | Black Friday, mois du diabète | Promo, prévention du diabète |
+| Décembre | Fêtes, bilan | Bilan de l'année partageable |
+
+## 9. Outils et budget
+
+- **Interne d'abord** : génération par le moteur, rendu sur nos serveurs, IA par OpenRouter. Pas d'abonnement à une suite marketing tant que P1 n'est pas validée.
+- **Externes nécessaires** : comptes de marque (TikTok, Instagram, Facebook, YouTube, WhatsApp Business), gestionnaire publicitaire Meta et TikTok à partir de P2, service d'envoi d'emails déjà en place.
+- **Budget** : P0 et P1 à quasi zéro (organique, parrainage, micro-créateurs payés en mois de Plus ou petits forfaits). Publicité payante seulement en P2, avec un plafond mensuel réglé dans l'admin.
+
+## 10. Lots de mise en œuvre
+
+| Lot | Contenu | Phase visée |
+|---|---|---|
+| **M1** | Consentement marketing séparé, plafonds de sollicitation, liens suivis et attribution | P0 |
+| **M2** | Cycle de vie : déclencheurs du § 4, score de risque, modèles de messages dans les 8 langues | P0-P1 |
+| **M3** | Studio visuels : modèles d'affiches et de posts, rendu PNG et PDF, QR codes, contrôle automatique | P1 |
+| **M4** | Studio vidéo : modèles animés, voix, sous-titres, séries récurrentes | P1 |
+| **M5** | Annonces de version et calendrier des promos | P1 |
+| **M6** | Diffusion programmée vers les réseaux, publications à valider, mesure par pièce | P1-P2 |
+| **M7** | Partenariats : fiches, score, rédaction et relances, codes et tableau de bord partenaire | P2 |
+| **M8** | Rapprochement : questions de satisfaction, analyse des avis et du support, rapport mensuel, ambassadeurs | P2 |
+| **M9** | Publicité payante : audiences par segment, plafonds, pause automatique | P2-P3 |
+
+Chaque lot ajoute ses types d'événements à la table de politique du § 6 et ses lignes d'audit, comme les autres domaines de l'exploitation autonome.
+
+## 11. Questions ouvertes
+
+- Pays pilote : le Cameroun est proposé, à confirmer.
+- Ouvre-t-on WhatsApp Business dès P1 (coût par message, modèles à faire valider par Meta) ?
+- Rémunération des créateurs et des partenaires : mois de Plus, forfait ou commission ?
+- Offre « pause d'abonnement » à la résiliation : à ajouter aux règles de [08](features/08-abonnement-paiement.md) ?
+- Seuil de qualité du scan qui autorise l'ouverture d'un pays : à chiffrer avec `foodscan`.

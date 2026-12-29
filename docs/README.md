@@ -36,6 +36,7 @@
 ### Plateformes
 - [Admin](produit/admin.md)
 - [Site web](produit/site-vitrine.md)
+- [Marketing et moteur marketing](produit/marketing.md)
 
 ### Design
 - Captures de référence : [Captures/](Captures/)

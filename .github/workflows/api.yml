@@ -74,12 +74,13 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - uses: actions/download-artifact@v5
-        with: { name: generated-schema, path: /tmp }
+        # Dans l'espace de travail : l'action oasdiff tourne en conteneur et ne voit pas le /tmp du runner.
+        with: { name: generated-schema, path: generated }
       - name: oasdiff (changements incompatibles avec le contrat)
         uses: oasdiff/oasdiff-action/breaking@v0.0.21
         with:
           base: contracts/openapi.yaml
-          revision: /tmp/generated.yaml
+          revision: generated/generated.yaml
           fail-on: ERR
 
   docker:

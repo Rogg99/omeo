@@ -21,7 +21,10 @@ IS_PRODUCTION = ENV == "production"
 
 SECRET_KEY = env("SECRET_KEY")
 DEBUG = env("DEBUG") and not IS_PRODUCTION
-ALLOWED_HOSTS = env.list("ALLOWED_HOSTS", default=["localhost", "127.0.0.1"])
+# Noms internes toujours admis : healthcheck du conteneur (127.0.0.1) et appels du site par le réseau
+# compose (api). Depuis internet, nginx transmet le domaine public, seul listé dans ALLOWED_HOSTS.
+_INTERNAL_HOSTS = ["localhost", "127.0.0.1", "api"]
+ALLOWED_HOSTS = [*env.list("ALLOWED_HOSTS", default=[]), *_INTERNAL_HOSTS]
 
 DJANGO_APPS = [
     "django.contrib.admin",

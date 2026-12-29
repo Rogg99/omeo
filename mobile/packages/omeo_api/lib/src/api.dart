@@ -16,6 +16,7 @@ import 'package:omeo_api/src/api/admin_campaigns_api.dart';
 import 'package:omeo_api/src/api/admin_content_api.dart';
 import 'package:omeo_api/src/api/admin_dashboard_api.dart';
 import 'package:omeo_api/src/api/admin_feedback_api.dart';
+import 'package:omeo_api/src/api/admin_marketing_api.dart';
 import 'package:omeo_api/src/api/admin_settings_api.dart';
 import 'package:omeo_api/src/api/admin_support_api.dart';
 import 'package:omeo_api/src/api/admin_team_api.dart';
@@ -30,6 +31,7 @@ import 'package:omeo_api/src/api/catalog_api.dart';
 import 'package:omeo_api/src/api/challenges_api.dart';
 import 'package:omeo_api/src/api/content_api.dart';
 import 'package:omeo_api/src/api/home_api.dart';
+import 'package:omeo_api/src/api/marketing_api.dart';
 import 'package:omeo_api/src/api/meals_api.dart';
 import 'package:omeo_api/src/api/notifications_api.dart';
 import 'package:omeo_api/src/api/programs_api.dart';
@@ -213,6 +215,12 @@ class OmeoApi {
     return AdminFeedbackApi(dio);
   }
 
+  /// Get AdminMarketingApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  AdminMarketingApi getAdminMarketingApi() {
+    return AdminMarketingApi(dio);
+  }
+
   /// Get AdminSettingsApi instance, base route and serializer can be overridden by a given but be careful,
   /// by doing that all interceptors will not be executed
   AdminSettingsApi getAdminSettingsApi() {
@@ -295,6 +303,12 @@ class OmeoApi {
   /// by doing that all interceptors will not be executed
   HomeApi getHomeApi() {
     return HomeApi(dio);
+  }
+
+  /// Get MarketingApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  MarketingApi getMarketingApi() {
+    return MarketingApi(dio);
   }
 
   /// Get MealsApi instance, base route and serializer can be overridden by a given but be careful,

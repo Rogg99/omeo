@@ -16,6 +16,8 @@ Name | Type | Description | Notes
 **prevention** | **bool** |  | [optional] 
 **blogReplies** | **bool** | Réponses à mes commentaires du blog | [optional] 
 **mealVerifications** | **bool** | Repas vérifiés par les annotateurs | [optional] 
+**appTips** | **bool** | Accompagnement : premier scan, bilans, surprises, paliers (moteur marketing) | [optional] 
+**religiousGreetings** | **bool** | Vœux des fêtes religieuses | [optional] 
 **campaigns** | **bool** | Lié au consentement marketing | [optional] 
 **subscription** | **bool** | Toujours true : les notifications d'abonnement ne se désactivent pas | [optional] 
 

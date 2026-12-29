@@ -34,6 +34,10 @@ class NotificationPreferencesCategories {
 
     this.mealVerifications,
 
+    this.appTips,
+
+    this.religiousGreetings,
+
     this.campaigns,
 
     this.subscription,
@@ -65,6 +69,14 @@ class NotificationPreferencesCategories {
   @JsonKey(name: r'meal_verifications', required: false, includeIfNull: false)
   final bool? mealVerifications;
 
+  /// Accompagnement : premier scan, bilans, surprises, paliers (moteur marketing)
+  @JsonKey(name: r'app_tips', required: false, includeIfNull: false)
+  final bool? appTips;
+
+  /// Vœux des fêtes religieuses
+  @JsonKey(name: r'religious_greetings', required: false, includeIfNull: false)
+  final bool? religiousGreetings;
+
   /// Lié au consentement marketing
   @JsonKey(name: r'campaigns', required: false, includeIfNull: false)
   final bool? campaigns;
@@ -85,6 +97,8 @@ class NotificationPreferencesCategories {
           other.prevention == prevention &&
           other.blogReplies == blogReplies &&
           other.mealVerifications == mealVerifications &&
+          other.appTips == appTips &&
+          other.religiousGreetings == religiousGreetings &&
           other.campaigns == campaigns &&
           other.subscription == subscription;
 
@@ -98,6 +112,8 @@ class NotificationPreferencesCategories {
       prevention.hashCode +
       blogReplies.hashCode +
       mealVerifications.hashCode +
+      appTips.hashCode +
+      religiousGreetings.hashCode +
       campaigns.hashCode +
       subscription.hashCode;
 

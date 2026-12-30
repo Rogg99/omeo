@@ -1,0 +1,862 @@
+# Algérie – plats générés par docs/meals_db/enrichissement-ouest/seeds_regions.py, NE PAS éditer à la
+# main : corriger dishes_*.py / vocab_*.py puis regénérer. Noms anglais traduits par règle : à relire.
+# Import publié directement (décision du 2026-12-30) : manage.py import_dishes seeds/catalog/dishes/DZ.yaml --publish
+country: DZ
+dishes:
+  couscous_algerien:
+    name:
+      fr: Couscous algérien
+      en: Couscous algérien
+    aliases:
+    - couscous
+    - kesksou
+    portion_g: 550
+    components:
+      wafct2019:01_043: 100
+      wafct2019:07_004: 100
+      wafct2019:04_006: 50
+      wafct2019:04_068: 40
+      wafct2019:04_051: 40
+      wafct2019:03_030: 25
+      wafct2019:04_021: 40
+      wafct2019:04_018: 30
+      wafct2019:11_015: 8
+      wafct2019:11_010: 8
+      fctcb2023:11016: 3
+      wafct2019:12_019: 106
+    sources:
+    - 'confiance C ; priorité Q ; ligne #51 de docs/meals_db/Plats-Afrique-nord.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : WP'
+  chorba_frik:
+    name:
+      fr: Chorba frik
+      en: Chorba frik
+    aliases:
+    - jari
+    portion_g: 400
+    components:
+      wafct2019:01_074: 35
+      wafct2019:07_004: 60
+      wafct2019:04_021: 60
+      wafct2019:03_030: 20
+      wafct2019:04_018: 25
+      wafct2019:04_045: 8
+      wafct2019:11_010: 8
+      fctcb2023:11016: 2
+      wafct2019:12_019: 182
+    sources:
+    - 'confiance C ; priorité Q ; ligne #52 de docs/meals_db/Plats-Afrique-nord.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : WP'
+  rechta:
+    name:
+      fr: Rechta
+      en: Rechta
+    aliases: []
+    portion_g: 450
+    components:
+      wafct2019:01_052: 100
+      wafct2019:07_030: 120
+      wafct2019:04_068: 60
+      wafct2019:03_030: 20
+      wafct2019:04_018: 30
+      wafct2019:11_015: 10
+      fctcb2023:11016: 2
+      wafct2019:12_019: 108
+    sources:
+    - 'confiance C ; priorité F ; ligne #53 de docs/meals_db/Plats-Afrique-nord.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : WP'
+  chakhchoukha:
+    name:
+      fr: Chakhchoukha
+      en: Chakhchoukha
+    aliases:
+    - chekhchoukha
+    portion_g: 500
+    components:
+      wafct2019:01_043: 100
+      wafct2019:07_004: 100
+      wafct2019:04_021: 60
+      wafct2019:03_030: 20
+      wafct2019:04_018: 30
+      wafct2019:11_010: 15
+      fctcb2023:11016: 2
+      wafct2019:12_019: 173
+    sources:
+    - 'confiance C ; priorité F ; ligne #54 de docs/meals_db/Plats-Afrique-nord.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : WP'
+  tajine_zitoune:
+    name:
+      fr: Tajine zitoune
+      en: Tajine zitoune
+    aliases:
+    - tajine zitoun
+    portion_g: 400
+    components:
+      wafct2019:07_030: 200
+      wafct2019:04_006: 60
+      wafct2019:04_018: 30
+      wafct2019:11_010: 15
+      fctcb2023:11016: 2
+      wafct2019:12_019: 93
+    sources:
+    - 'confiance C ; priorité C ; ligne #55 de docs/meals_db/Plats-Afrique-nord.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : WP'
+  mhadjeb:
+    name:
+      fr: Mhadjeb
+      en: Mhadjeb
+    aliases:
+    - mahjouba
+    portion_g: 150
+    components:
+      wafct2019:01_043: 70
+      wafct2019:04_021: 40
+      wafct2019:04_018: 30
+      wafct2019:11_010: 15
+      wafct2019:04_046: 2
+      fctcb2023:11016: 1
+    sources:
+    - 'confiance C ; priorité Q ; ligne #56 de docs/meals_db/Plats-Afrique-nord.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : WP'
+  kesra:
+    name:
+      fr: Kesra
+      en: Kesra
+    aliases:
+    - galette
+    portion_g: 120
+    components:
+      wafct2019:01_043: 85
+      wafct2019:11_010: 8
+      fctcb2023:11016: 1
+      wafct2019:12_019: 26
+    sources:
+    - 'confiance C ; priorité Q ; ligne #57 de docs/meals_db/Plats-Afrique-nord.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : WP'
+  dolma:
+    name:
+      fr: Dolma
+      en: Dolma
+    aliases: []
+    portion_g: 350
+    components:
+      wafct2019:04_051: 150
+      wafct2019:07_002: 70
+      wafct2019:01_037: 20
+      wafct2019:04_021: 40
+      wafct2019:04_018: 20
+      wafct2019:11_010: 15
+      fctcb2023:11016: 2
+      wafct2019:12_019: 33
+    sources:
+    - 'confiance C ; priorité C ; ligne #58 de docs/meals_db/Plats-Afrique-nord.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : WP'
+  berkoukes:
+    name:
+      fr: Berkoukes
+      en: Berkoukes
+    aliases: []
+    portion_g: 450
+    components:
+      wafct2019:01_043: 90
+      wafct2019:07_004: 60
+      wafct2019:04_021: 50
+      wafct2019:04_051: 40
+      wafct2019:04_006: 30
+      wafct2019:11_010: 15
+      fctcb2023:11016: 2
+      wafct2019:12_019: 163
+    sources:
+    - 'confiance C ; priorité C ; ligne #59 de docs/meals_db/Plats-Afrique-nord.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : WP'
+  chtitha_lham:
+    name:
+      fr: Chtitha lham
+      en: Chtitha lham
+    aliases:
+    - chtitha
+    portion_g: 380
+    components:
+      wafct2019:07_004: 150
+      wafct2019:03_030: 30
+      wafct2019:04_021: 60
+      wafct2019:04_015: 5
+      wafct2019:13_006: 2
+      wafct2019:11_010: 15
+      fctcb2023:11016: 2
+      wafct2019:12_019: 116
+    sources:
+    - 'confiance C ; priorité C ; ligne #60 de docs/meals_db/Plats-Afrique-nord.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  mtewem:
+    name:
+      fr: Mtewem
+      en: Mtewem
+    aliases: []
+    portion_g: 380
+    components:
+      wafct2019:07_002: 150
+      wafct2019:03_030: 30
+      wafct2019:04_015: 10
+      wafct2019:04_018: 20
+      wafct2019:11_010: 15
+      fctcb2023:11016: 2
+      wafct2019:12_019: 153
+    sources:
+    - 'confiance C ; priorité F ; ligne #61 de docs/meals_db/Plats-Afrique-nord.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : WP'
+  lham_lahlou:
+    name:
+      fr: Lham lahlou
+      en: Lham lahlou
+    aliases: []
+    portion_g: 300
+    components:
+      wafct2019:07_004: 120
+      wafct2019:05_033: 50
+      wafct2019:06_005: 15
+      wafct2019:13_002: 20
+      wafct2019:11_001: 8
+      wafct2019:12_019: 87
+    sources:
+    - 'confiance C ; priorité F ; ligne #62 de docs/meals_db/Plats-Afrique-nord.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : WP'
+  bourek:
+    name:
+      fr: Bourek
+      en: Bourek
+    aliases: []
+    portion_g: 120
+    components:
+      wafct2019:01_043: 30
+      wafct2019:07_002: 40
+      wafct2019:08_001: 20
+      wafct2019:04_018: 10
+      wafct2019:11_010: 15
+      wafct2019:04_045: 3
+    sources:
+    - 'confiance C ; priorité F ; ligne #63 de docs/meals_db/Plats-Afrique-nord.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : WP'
+  garantita:
+    name:
+      fr: Garantita
+      en: Garantita
+    aliases:
+    - calentica
+    - karantika
+    portion_g: 200
+    components:
+      wafct2019:03_030: 50
+      wafct2019:11_010: 15
+      wafct2019:08_001: 15
+      fctcb2023:11016: 1
+      wafct2019:12_019: 119
+    sources:
+    - 'confiance C ; priorité Q ; ligne #64 de docs/meals_db/Plats-Afrique-nord.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : WP'
+  loubia:
+    name:
+      fr: Loubia
+      en: Loubia
+    aliases: []
+    portion_g: 350
+    components:
+      wafct2019:03_022: 80
+      wafct2019:04_021: 80
+      wafct2019:11_010: 15
+      wafct2019:04_015: 5
+      fctcb2023:11016: 2
+      wafct2019:12_019: 168
+    sources:
+    - 'confiance C ; priorité Q ; ligne #65 de docs/meals_db/Plats-Afrique-nord.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  doubara:
+    name:
+      fr: Doubara
+      en: Doubara
+    aliases: []
+    portion_g: 300
+    components:
+      wafct2019:03_030: 90
+      wafct2019:04_021: 40
+      wafct2019:11_014: 15
+      wafct2019:04_046: 10
+      wafct2019:04_015: 5
+      fctcb2023:11016: 2
+      wafct2019:12_019: 138
+    sources:
+    - 'confiance C ; priorité C ; ligne #66 de docs/meals_db/Plats-Afrique-nord.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : WP'
+  hmiss:
+    name:
+      fr: Hmiss
+      en: Hmiss
+    aliases:
+    - felfla
+    portion_g: 200
+    components:
+      wafct2019:04_049: 120
+      wafct2019:04_021: 100
+      wafct2019:11_014: 15
+      wafct2019:04_015: 5
+      fctcb2023:11016: 1
+    sources:
+    - 'confiance C ; priorité C ; ligne #67 de docs/meals_db/Plats-Afrique-nord.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  chakchouka:
+    name:
+      fr: Chakchouka
+      en: Chakchouka
+    aliases: []
+    portion_g: 300
+    components:
+      wafct2019:04_049: 100
+      wafct2019:04_021: 120
+      wafct2019:08_001: 100
+      wafct2019:11_014: 15
+      wafct2019:04_018: 20
+      fctcb2023:11016: 1
+    sources:
+    - 'confiance C ; priorité Q ; ligne #68 de docs/meals_db/Plats-Afrique-nord.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : WP'
+  tlitli:
+    name:
+      fr: Tlitli
+      en: Tlitli
+    aliases: []
+    portion_g: 450
+    components:
+      wafct2019:01_052: 90
+      wafct2019:07_030: 120
+      wafct2019:03_030: 20
+      wafct2019:04_021: 50
+      wafct2019:04_018: 25
+      wafct2019:11_010: 15
+      fctcb2023:11016: 2
+      wafct2019:12_019: 128
+    sources:
+    - 'confiance C ; priorité F ; ligne #69 de docs/meals_db/Plats-Afrique-nord.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : WP'
+  mesfouf:
+    name:
+      fr: Mesfouf
+      en: Mesfouf
+    aliases: []
+    portion_g: 350
+    components:
+      wafct2019:01_043: 90
+      fctcb2023:8009: 50
+      wafct2019:11_001: 15
+      fctcb2023:11016: 1
+      wafct2019:12_019: 194
+    sources:
+    - 'confiance C ; priorité C ; ligne #70 de docs/meals_db/Plats-Afrique-nord.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  couscous_au_poisson:
+    name:
+      fr: Couscous au poisson
+      en: Couscous with fish
+    aliases:
+    - couscous hout
+    portion_g: 500
+    components:
+      wafct2019:01_043: 100
+      fctcb2023:12001: 150
+      wafct2019:04_021: 50
+      wafct2019:04_051: 40
+      wafct2019:11_010: 15
+      fctcb2023:11016: 2
+      wafct2019:12_019: 143
+    sources:
+    - 'confiance C ; priorité C ; ligne #71 de docs/meals_db/Plats-Afrique-nord.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  sardines_grillees:
+    name:
+      fr: Sardines grillées
+      en: Sardines grilled
+    aliases:
+    - sardines
+    portion_g: 220
+    components:
+      wafct2019:09_004: 220
+      wafct2019:05_014: 10
+      fctcb2023:11016: 2
+    sources:
+    - 'confiance C ; priorité C ; ligne #72 de docs/meals_db/Plats-Afrique-nord.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  kefta_grillee:
+    name:
+      fr: Kefta grillée
+      en: Kefta grilled
+    aliases:
+    - kebda
+    - kefta
+    portion_g: 180
+    components:
+      wafct2019:07_002: 160
+      wafct2019:04_018: 15
+      fctcb2023:11016: 2
+    sources:
+    - 'confiance C ; priorité C ; ligne #73 de docs/meals_db/Plats-Afrique-nord.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  chorba_beida:
+    name:
+      fr: Chorba beida
+      en: Chorba beida
+    aliases: []
+    portion_g: 400
+    components:
+      wafct2019:07_030: 80
+      wafct2019:01_052: 20
+      wafct2019:03_030: 20
+      wafct2019:08_001: 20
+      wafct2019:05_014: 5
+      wafct2019:04_018: 20
+      fctcb2023:11016: 2
+      wafct2019:12_019: 233
+    sources:
+    - 'confiance C ; priorité C ; ligne #74 de docs/meals_db/Plats-Afrique-nord.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  djari:
+    name:
+      fr: Djari
+      en: Djari
+    aliases: []
+    portion_g: 400
+    components:
+      wafct2019:01_074: 35
+      wafct2019:07_004: 60
+      wafct2019:04_021: 50
+      wafct2019:04_018: 25
+      fctcb2023:11016: 2
+      wafct2019:12_019: 228
+    sources:
+    - 'confiance C ; priorité C ; ligne #75 de docs/meals_db/Plats-Afrique-nord.xlsx'
+    - 'remarque : doublon proche de la chorba frik'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  kalb_el_louz:
+    name:
+      fr: Kalb el louz
+      en: Kalb el louz
+    aliases:
+    - chamia
+    - qalb el louz
+    portion_g: 80
+    components:
+      wafct2019:01_043: 30
+      wafct2019:06_005: 10
+      wafct2019:13_002: 25
+      wafct2019:11_001: 8
+      wafct2019:12_019: 7
+    sources:
+    - 'confiance C ; priorité F ; ligne #76 de docs/meals_db/Plats-Afrique-nord.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : WP'
+  makrout:
+    name:
+      fr: Makrout
+      en: Makrout
+    aliases:
+    - makroud
+    portion_g: 60
+    components:
+      wafct2019:01_043: 25
+      wafct2019:05_031: 15
+      wafct2019:11_001: 6
+      wafct2019:13_001: 12
+    sources:
+    - 'confiance C ; priorité F ; ligne #77 de docs/meals_db/Plats-Afrique-nord.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : WP'
+  zlabia:
+    name:
+      fr: Zlabia
+      en: Zlabia
+    aliases: []
+    portion_g: 60
+    components:
+      wafct2019:01_043: 20
+      wafct2019:13_002: 25
+      wafct2019:11_010: 10
+      wafct2019:12_019: 5
+    sources:
+    - 'confiance C ; priorité F ; ligne #78 de docs/meals_db/Plats-Afrique-nord.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : WP'
+  baghrir:
+    name:
+      fr: Baghrir
+      en: Baghrir
+    aliases: []
+    portion_g: 120
+    components:
+      wafct2019:01_043: 50
+      fctcb2023:11008: 2
+      wafct2019:11_001: 8
+      wafct2019:13_001: 15
+      wafct2019:12_019: 45
+    sources:
+    - 'confiance C ; priorité C ; ligne #79 de docs/meals_db/Plats-Afrique-nord.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  msemen:
+    name:
+      fr: Msemen
+      en: Msemen
+    aliases: []
+    portion_g: 100
+    components:
+      wafct2019:01_043: 75
+      wafct2019:11_010: 10
+      wafct2019:11_001: 5
+      wafct2019:12_019: 10
+    sources:
+    - 'confiance C ; priorité Q ; ligne #80 de docs/meals_db/Plats-Afrique-nord.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  cafe_au_lait:
+    name:
+      fr: Café au lait
+      en: Coffee with lait
+    aliases:
+    - cafe
+    portion_g: 200
+    components:
+      fctcb2023:100110: 5
+      wafct2019:10_001: 120
+      wafct2019:13_002: 10
+      wafct2019:12_019: 65
+    sources:
+    - 'confiance C ; priorité B ; ligne #81 de docs/meals_db/Plats-Afrique-nord.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  the_a_la_menthe:
+    name:
+      fr: Thé à la menthe
+      en: Tea with menthe
+    aliases:
+    - the
+    portion_g: 200
+    components:
+      wafct2019:12_008: 200
+      wafct2019:04_085: 3
+      wafct2019:13_002: 20
+    sources:
+    - 'confiance C ; priorité B ; ligne #82 de docs/meals_db/Plats-Afrique-nord.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  lben:
+    name:
+      fr: Lben
+      en: Lben
+    aliases: []
+    portion_g: 250
+    components:
+      wafct2019:10_022: 250
+    sources:
+    - 'confiance C ; priorité B ; ligne #83 de docs/meals_db/Plats-Afrique-nord.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  dattes_deglet_nour:
+    name:
+      fr: Dattes deglet nour
+      en: Dattes deglet nour
+    aliases:
+    - dattes
+    portion_g: 60
+    components:
+      wafct2019:05_031: 60
+    sources:
+    - 'confiance C ; priorité X ; ligne #84 de docs/meals_db/Plats-Afrique-nord.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  mloukhia:
+    name:
+      fr: Mloukhia
+      en: Mloukhia
+    aliases: []
+    portion_g: 350
+    components:
+      wafct2019:04_038: 60
+      wafct2019:07_004: 120
+      wafct2019:11_014: 20
+      wafct2019:04_015: 5
+      fctcb2023:11016: 2
+      wafct2019:12_019: 143
+    sources:
+    - 'confiance C ; priorité C ; ligne #85 de docs/meals_db/Plats-Afrique-nord.xlsx'
+    - 'remarque : feuilles séchées en poudre'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  tajine_el_bey:
+    name:
+      fr: Tajine el bey
+      en: Tajine el bey
+    aliases:
+    - tajine bey
+    portion_g: 350
+    components:
+      wafct2019:07_030: 180
+      fctcb2023:4015: 60
+      wafct2019:08_001: 30
+      wafct2019:04_018: 20
+      wafct2019:11_001: 10
+      fctcb2023:11016: 2
+      wafct2019:12_019: 48
+    sources:
+    - 'confiance C ; priorité F ; ligne #86 de docs/meals_db/Plats-Afrique-nord.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  batata_kbab:
+    name:
+      fr: Batata kbab
+      en: Batata kbab
+    aliases: []
+    portion_g: 400
+    components:
+      wafct2019:02_009: 200
+      wafct2019:07_004: 100
+      wafct2019:04_018: 30
+      wafct2019:11_010: 15
+      fctcb2023:11016: 2
+      wafct2019:12_019: 53
+    sources:
+    - 'confiance C ; priorité C ; ligne #87 de docs/meals_db/Plats-Afrique-nord.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  couscous_au_lben:
+    name:
+      fr: Couscous au lben
+      en: Couscous with lben
+    aliases:
+    - couscous lben
+    portion_g: 350
+    components:
+      wafct2019:01_043: 80
+      wafct2019:10_022: 200
+      wafct2019:11_001: 5
+      wafct2019:12_019: 65
+    sources:
+    - 'confiance C ; priorité C ; ligne #88 de docs/meals_db/Plats-Afrique-nord.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  mahjouba_frite:
+    name:
+      fr: Mahjouba frite
+      en: Mahjouba frite
+    aliases:
+    - mahjouba
+    portion_g: 150
+    components:
+      wafct2019:01_043: 70
+      wafct2019:04_021: 40
+      wafct2019:04_018: 30
+      wafct2019:11_010: 25
+      fctcb2023:11016: 1
+    sources:
+    - 'confiance C ; priorité C ; ligne #89 de docs/meals_db/Plats-Afrique-nord.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  sandwich_merguez:
+    name:
+      fr: Sandwich merguez
+      en: Sandwich merguez
+    aliases:
+    - merguez
+    portion_g: 250
+    components:
+      wafct2019:01_045: 120
+      wafct2019:07_004: 100
+      wafct2019:04_046: 5
+      wafct2019:12_019: 25
+    sources:
+    - 'confiance C ; priorité C ; ligne #90 de docs/meals_db/Plats-Afrique-nord.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  salade_mechouia:
+    name:
+      fr: Salade méchouia
+      en: Salad méchouia
+    aliases:
+    - mechouia
+    portion_g: 250
+    components:
+      wafct2019:04_049: 100
+      wafct2019:04_021: 80
+      wafct2019:09_111: 30
+      wafct2019:08_001: 30
+      wafct2019:11_014: 15
+      fctcb2023:11016: 1
+    sources:
+    - 'confiance C ; priorité C ; ligne #91 de docs/meals_db/Plats-Afrique-nord.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  hrira_oranaise:
+    name:
+      fr: Hrira oranaise
+      en: Hrira oranaise
+    aliases:
+    - hrira
+    portion_g: 400
+    components:
+      wafct2019:01_043: 20
+      wafct2019:03_030: 50
+      wafct2019:04_021: 60
+      wafct2019:07_004: 40
+      fctcb2023:11016: 2
+      wafct2019:12_019: 228
+    sources:
+    - 'confiance C ; priorité C ; ligne #92 de docs/meals_db/Plats-Afrique-nord.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  tajine_d_agneau_aux_coings:
+    name:
+      fr: Tajine d'agneau aux coings
+      en: Tajine d'agneau with coings
+    aliases:
+    - tajine sfarjel
+    portion_g: 380
+    components:
+      wafct2019:07_004: 160
+      wafct2019:05_026: 120
+      wafct2019:04_018: 30
+      wafct2019:13_002: 10
+      wafct2019:11_001: 8
+      wafct2019:12_019: 52
+    sources:
+    - 'confiance C ; priorité F ; ligne #93 de docs/meals_db/Plats-Afrique-nord.xlsx'
+    - 'remarque : coings ≈ pomme'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  chorba_aux_vermicelles:
+    name:
+      fr: Chorba aux vermicelles
+      en: Chorba with vermicelles
+    aliases:
+    - chorba
+    portion_g: 400
+    components:
+      wafct2019:01_052: 25
+      wafct2019:07_004: 50
+      wafct2019:04_021: 70
+      wafct2019:04_018: 25
+      fctcb2023:11016: 2
+      wafct2019:12_019: 228
+    sources:
+    - 'confiance C ; priorité C ; ligne #94 de docs/meals_db/Plats-Afrique-nord.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  lentilles:
+    name:
+      fr: Lentilles
+      en: Lentilles
+    aliases:
+    - adès
+    portion_g: 350
+    components:
+      wafct2019:03_030: 80
+      wafct2019:04_021: 50
+      wafct2019:04_018: 25
+      wafct2019:11_010: 15
+      fctcb2023:11016: 2
+      wafct2019:12_019: 178
+    sources:
+    - 'confiance C ; priorité Q ; ligne #95 de docs/meals_db/Plats-Afrique-nord.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  kesra_au_beurre_et_miel:
+    name:
+      fr: Kesra au beurre et miel
+      en: Kesra with beurre and miel
+    aliases:
+    - kesra
+    portion_g: 150
+    components:
+      wafct2019:01_043: 80
+      wafct2019:11_001: 10
+      wafct2019:13_001: 20
+      wafct2019:12_019: 40
+    sources:
+    - 'confiance C ; priorité C ; ligne #96 de docs/meals_db/Plats-Afrique-nord.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  mouton_de_l_aid:
+    name:
+      fr: Mouton de l'Aïd
+      en: Mutton of l'Aïd
+    aliases:
+    - bouzellouf
+    portion_g: 300
+    components:
+      wafct2019:07_004: 280
+      fctcb2023:11016: 2
+      wafct2019:12_019: 18
+    sources:
+    - 'confiance C ; priorité F ; ligne #97 de docs/meals_db/Plats-Afrique-nord.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  brochettes_de_foie:
+    name:
+      fr: Brochettes de foie
+      en: Brochettes of liver
+    aliases:
+    - kebda
+    portion_g: 160
+    components:
+      wafct2019:07_053: 150
+      fctcb2023:11016: 1
+      wafct2019:12_019: 9
+    sources:
+    - 'confiance C ; priorité C ; ligne #98 de docs/meals_db/Plats-Afrique-nord.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  orange:
+    name:
+      fr: Orange
+      en: Orange
+    aliases: []
+    portion_g: 150
+    components:
+      wafct2019:05_016: 150
+    sources:
+    - 'confiance C ; priorité X ; ligne #99 de docs/meals_db/Plats-Afrique-nord.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  figues_seches:
+    name:
+      fr: Figues sèches
+      en: Figues sèches
+    aliases:
+    - karmous
+    portion_g: 50
+    components:
+      wafct2019:05_033: 50
+    sources:
+    - 'confiance C ; priorité X ; ligne #100 de docs/meals_db/Plats-Afrique-nord.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'

@@ -116,20 +116,26 @@ class TestRefreshDish:
 
 
 class TestFullImport:
-    def test_seeds_import_published_with_expected_nutrients(self) -> None:
-        for source in ("wafct2019", "fctcb2023"):
-            call_command(
-                "import_foods", str(FOODS / f"{source}.csv"), "--source", source, "--publish", stdout=StringIO()
-            )
+    def test_seed_catalog_publishes_everything_once(self) -> None:
         out = StringIO()
-        call_command("import_dishes", str(CATALOG / "dishes"), "--publish", stdout=out)
+        call_command("seed_catalog", stdout=out)
         expected = sum(len(parse_file(p)[1]) for p in DISH_FILES)
         assert Dish.objects.filter(status=ContentStatus.PUBLISHED).count() == expected
+        assert not Food.objects.exclude(status=ContentStatus.PUBLISHED).exists()
         # Contrôle externe : Koki mesuré à 135,2 kcal/100 g (Ponka et al., 2016).
         koki = Dish.objects.get(country="CM", name__fr="Koki")
         assert 120 <= koki.nutrients_per_100g["kcal"] <= 150
-        # Rejouer ne crée rien.
-        call_command("import_dishes", str(CATALOG / "dishes"), "--publish", stdout=out)
+        # Ordres de grandeur des recettes types des autres régions.
+        for country, name, low, high in (
+            ("SN", "Thiéboudienne", 150, 230),
+            ("MA", "Couscous aux sept légumes", 90, 200),
+        ):
+            dish = Dish.objects.get(country=country, name__fr=name)
+            assert low <= dish.nutrients_per_100g["kcal"] <= high, (name, dish.nutrients_per_100g["kcal"])
+        # Seeds inchangés : le démarrage suivant ne refait rien ; forcé, il ne crée rien de plus.
+        call_command("seed_catalog", stdout=out)
+        assert out.getvalue().rstrip().endswith("Catalogue à jour.")
+        call_command("seed_catalog", "--force", stdout=StringIO())
         assert Dish.objects.count() == expected
 
 

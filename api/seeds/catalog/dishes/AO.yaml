@@ -1,0 +1,751 @@
+# Angola – plats générés par docs/meals_db/enrichissement-ouest/seeds_regions.py, NE PAS éditer à la
+# main : corriger dishes_*.py / vocab_*.py puis regénérer. Noms anglais traduits par règle : à relire.
+# Import publié directement (décision du 2026-12-30) : manage.py import_dishes seeds/catalog/dishes/AO.yaml --publish
+country: AO
+dishes:
+  muamba_de_galinha:
+    name:
+      fr: Muamba de galinha
+      en: Muamba of galinha
+    aliases:
+    - moamba
+    - muamba
+    portion_g: 400
+    components:
+      wafct2019:07_030: 180
+      wafct2019:11_004: 30
+      wafct2019:04_017: 60
+      wafct2019:04_051: 50
+      wafct2019:04_018: 20
+      wafct2019:04_015: 4
+      fctcb2023:11016: 2
+      wafct2019:12_019: 54
+    sources:
+    - 'confiance C ; priorité Q ; ligne #451 de docs/meals_db/Plats-Afrique-australe.xlsx'
+    - 'remarque : funge à part'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : WP'
+  funge:
+    name:
+      fr: Funge
+      en: Funge
+    aliases:
+    - funji
+    portion_g: 350
+    components:
+      wafct2019:02_004: 110
+      wafct2019:12_019: 240
+    sources:
+    - 'confiance C ; priorité Q ; ligne #452 de docs/meals_db/Plats-Afrique-australe.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : WP'
+  calulu:
+    name:
+      fr: Calulu
+      en: Calulu
+    aliases: []
+    portion_g: 400
+    components:
+      wafct2019:09_053: 40
+      fctcb2023:12001: 80
+      wafct2019:11_004: 25
+      wafct2019:04_017: 40
+      wafct2019:04_021: 40
+      wafct2019:04_131: 60
+      fctcb2023:11016: 2
+      wafct2019:12_019: 113
+    sources:
+    - 'confiance C ; priorité Q ; ligne #453 de docs/meals_db/Plats-Afrique-australe.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : WP'
+  mufete:
+    name:
+      fr: Mufete
+      en: Mufete
+    aliases: []
+    portion_g: 550
+    components:
+      fctcb2023:12001: 200
+      wafct2019:03_022: 50
+      wafct2019:11_004: 20
+      wafct2019:02_049: 80
+      wafct2019:02_001: 60
+      wafct2019:02_044: 60
+      fctcb2023:11016: 2
+      wafct2019:12_019: 78
+    sources:
+    - 'confiance C ; priorité F ; ligne #454 de docs/meals_db/Plats-Afrique-australe.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : WP'
+  feijao_de_oleo_de_palma:
+    name:
+      fr: Feijão de óleo de palma
+      en: Feijão of óleo of palma
+    aliases:
+    - feijao de oleo
+    portion_g: 350
+    components:
+      wafct2019:03_022: 90
+      wafct2019:11_004: 25
+      wafct2019:04_018: 20
+      fctcb2023:11016: 2
+      wafct2019:12_019: 213
+    sources:
+    - 'confiance C ; priorité Q ; ligne #455 de docs/meals_db/Plats-Afrique-australe.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : WP'
+  kizaka:
+    name:
+      fr: Kizaka
+      en: Kizaka
+    aliases:
+    - saka saka
+    portion_g: 350
+    components:
+      wafct2019:04_008: 150
+      wafct2019:11_004: 20
+      wafct2019:06_026: 20
+      fctcb2023:11016: 2
+      wafct2019:12_019: 158
+    sources:
+    - 'confiance C ; priorité Q ; ligne #456 de docs/meals_db/Plats-Afrique-australe.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : WP'
+  caldeirada_de_cabrito:
+    name:
+      fr: Caldeirada de cabrito
+      en: Caldeirada of cabrito
+    aliases:
+    - caldeirada
+    portion_g: 400
+    components:
+      wafct2019:07_046: 170
+      wafct2019:02_009: 80
+      wafct2019:04_021: 40
+      wafct2019:04_018: 25
+      fctcb2023:11016: 2
+      wafct2019:12_019: 83
+    sources:
+    - 'confiance C ; priorité F ; ligne #457 de docs/meals_db/Plats-Afrique-australe.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : WP'
+  galinha_a_cabidela:
+    name:
+      fr: Galinha à cabidela
+      en: Galinha à cabidela
+    aliases:
+    - cabidela
+    portion_g: 400
+    components:
+      wafct2019:07_030: 180
+      wafct2019:01_037: 50
+      wafct2019:13_003: 10
+      wafct2019:04_018: 20
+      fctcb2023:11016: 2
+      wafct2019:12_019: 138
+    sources:
+    - 'confiance C ; priorité F ; ligne #458 de docs/meals_db/Plats-Afrique-australe.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  mukua:
+    name:
+      fr: Mukua
+      en: Mukua
+    aliases: []
+    portion_g: 50
+    components:
+      wafct2019:05_004: 50
+    sources:
+    - 'confiance C ; priorité X ; ligne #459 de docs/meals_db/Plats-Afrique-australe.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : WP'
+  cocada_amarela:
+    name:
+      fr: Cocada amarela
+      en: Cocada amarela
+    aliases:
+    - cocada
+    portion_g: 100
+    components:
+      fctcb2023:60100: 30
+      wafct2019:08_001: 30
+      wafct2019:13_002: 30
+      wafct2019:12_019: 10
+    sources:
+    - 'confiance C ; priorité F ; ligne #460 de docs/meals_db/Plats-Afrique-australe.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : WP'
+  doce_de_ginguba:
+    name:
+      fr: Doce de ginguba
+      en: Doce of ginguba
+    aliases:
+    - ginguba
+    portion_g: 40
+    components:
+      wafct2019:06_010: 25
+      wafct2019:13_002: 15
+    sources:
+    - 'confiance C ; priorité X ; ligne #461 de docs/meals_db/Plats-Afrique-australe.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  kitaba:
+    name:
+      fr: Kitaba
+      en: Kitaba
+    aliases: []
+    portion_g: 40
+    components:
+      fctcb2023:80021: 35
+      wafct2019:04_046: 2
+    sources:
+    - 'confiance C ; priorité X ; ligne #462 de docs/meals_db/Plats-Afrique-australe.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : WP'
+  banana_pao:
+    name:
+      fr: Banana pão
+      en: Banana pão
+    aliases:
+    - banana pao
+    portion_g: 200
+    components:
+      wafct2019:02_044: 220
+    sources:
+    - 'confiance C ; priorité C ; ligne #463 de docs/meals_db/Plats-Afrique-australe.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  mandioca:
+    name:
+      fr: Mandioca
+      en: Mandioca
+    aliases: []
+    portion_g: 250
+    components:
+      wafct2019:02_001: 280
+    sources:
+    - 'confiance C ; priorité Q ; ligne #464 de docs/meals_db/Plats-Afrique-australe.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  batata_doce:
+    name:
+      fr: Batata doce
+      en: Batata doce
+    aliases: []
+    portion_g: 250
+    components:
+      wafct2019:02_049: 280
+    sources:
+    - 'confiance C ; priorité C ; ligne #465 de docs/meals_db/Plats-Afrique-australe.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  arroz:
+    name:
+      fr: Arroz
+      en: Arroz
+    aliases: []
+    portion_g: 250
+    components:
+      wafct2019:01_037: 90
+      wafct2019:12_019: 160
+    sources:
+    - 'confiance C ; priorité Q ; ligne #466 de docs/meals_db/Plats-Afrique-australe.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  peixe_grelhado:
+    name:
+      fr: Peixe grelhado
+      en: Peixe grelhado
+    aliases:
+    - peixe
+    portion_g: 280
+    components:
+      fctcb2023:12001: 260
+      wafct2019:05_014: 10
+      fctcb2023:11016: 2
+      wafct2019:12_019: 8
+    sources:
+    - 'confiance C ; priorité C ; ligne #467 de docs/meals_db/Plats-Afrique-australe.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  cacusso:
+    name:
+      fr: Cacusso
+      en: Cacusso
+    aliases: []
+    portion_g: 280
+    components:
+      wafct2019:09_041: 260
+      fctcb2023:11016: 2
+      wafct2019:12_019: 18
+    sources:
+    - 'confiance C ; priorité C ; ligne #468 de docs/meals_db/Plats-Afrique-australe.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : WP'
+  gindungo:
+    name:
+      fr: Gindungo
+      en: Gindungo
+    aliases: []
+    portion_g: 15
+    components:
+      wafct2019:04_046: 10
+      wafct2019:11_010: 3
+      wafct2019:04_015: 2
+    sources:
+    - 'confiance C ; priorité X ; ligne #469 de docs/meals_db/Plats-Afrique-australe.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : WP'
+  kissangua:
+    name:
+      fr: Kissângua
+      en: Kissângua
+    aliases:
+    - kissangua
+    portion_g: 300
+    components:
+      wafct2019:01_100: 250
+      wafct2019:13_002: 15
+      wafct2019:12_019: 35
+    sources:
+    - 'confiance C ; priorité B ; ligne #470 de docs/meals_db/Plats-Afrique-australe.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : WP'
+  cuca:
+    name:
+      fr: Cuca
+      en: Cuca
+    aliases: []
+    portion_g: 340
+    components:
+      wafct2019:12_001: 340
+    sources:
+    - 'confiance C ; priorité B ; ligne #471 de docs/meals_db/Plats-Afrique-australe.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  maruvo:
+    name:
+      fr: Maruvo
+      en: Maruvo
+    aliases: []
+    portion_g: 250
+    components:
+      wafct2019:12_006: 250
+    sources:
+    - 'confiance C ; priorité B ; ligne #472 de docs/meals_db/Plats-Afrique-australe.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  caporroto:
+    name:
+      fr: Caporroto
+      en: Caporroto
+    aliases: []
+    portion_g: 40
+    components:
+      fctcb2023:10007: 40
+    sources:
+    - 'confiance C ; priorité B ; ligne #473 de docs/meals_db/Plats-Afrique-australe.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  cafe:
+    name:
+      fr: Café
+      en: Coffee
+    aliases:
+    - cafe
+    portion_g: 100
+    components:
+      wafct2019:12_005: 5
+      wafct2019:13_002: 10
+      wafct2019:12_019: 85
+    sources:
+    - 'confiance C ; priorité B ; ligne #474 de docs/meals_db/Plats-Afrique-australe.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  muzongue:
+    name:
+      fr: Muzongué
+      en: Muzongué
+    aliases:
+    - muzongue
+    portion_g: 400
+    components:
+      wafct2019:09_053: 40
+      fctcb2023:12001: 80
+      wafct2019:11_004: 15
+      wafct2019:02_049: 60
+      wafct2019:04_021: 30
+      fctcb2023:11016: 2
+      wafct2019:12_019: 173
+    sources:
+    - 'confiance C ; priorité C ; ligne #475 de docs/meals_db/Plats-Afrique-australe.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : WP'
+  quiabos:
+    name:
+      fr: Quiabos
+      en: Quiabos
+    aliases: []
+    portion_g: 250
+    components:
+      wafct2019:04_017: 150
+      wafct2019:11_004: 10
+      fctcb2023:11016: 1
+      wafct2019:12_019: 89
+    sources:
+    - 'confiance C ; priorité C ; ligne #476 de docs/meals_db/Plats-Afrique-australe.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  gimboa:
+    name:
+      fr: Gimboa
+      en: Gimboa
+    aliases: []
+    portion_g: 250
+    components:
+      wafct2019:04_023: 180
+      wafct2019:11_004: 10
+      fctcb2023:11016: 1
+      wafct2019:12_019: 59
+    sources:
+    - 'confiance C ; priorité C ; ligne #477 de docs/meals_db/Plats-Afrique-australe.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  mufete_de_carne:
+    name:
+      fr: Mufete de carne
+      en: Mufete of carne
+    aliases:
+    - mufete carne
+    portion_g: 500
+    components:
+      wafct2019:07_002: 180
+      wafct2019:03_022: 40
+      wafct2019:11_004: 15
+      wafct2019:02_049: 80
+      wafct2019:02_001: 60
+      fctcb2023:11016: 2
+      wafct2019:12_019: 123
+    sources:
+    - 'confiance C ; priorité F ; ligne #478 de docs/meals_db/Plats-Afrique-australe.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  frango_grelhado:
+    name:
+      fr: Frango grelhado
+      en: Frango grelhado
+    aliases:
+    - frango
+    portion_g: 300
+    components:
+      wafct2019:07_030: 280
+      wafct2019:04_046: 3
+      wafct2019:05_014: 5
+      fctcb2023:11016: 2
+      wafct2019:12_019: 10
+    sources:
+    - 'confiance C ; priorité C ; ligne #479 de docs/meals_db/Plats-Afrique-australe.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  bife_com_batata:
+    name:
+      fr: Bife com batata
+      en: Bife com batata
+    aliases:
+    - bife
+    portion_g: 400
+    components:
+      wafct2019:07_002: 180
+      wafct2019:02_009: 180
+      wafct2019:11_010: 20
+      fctcb2023:11016: 2
+      wafct2019:12_019: 18
+    sources:
+    - 'confiance C ; priorité C ; ligne #480 de docs/meals_db/Plats-Afrique-australe.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  feijoada:
+    name:
+      fr: Feijoada
+      en: Feijoada
+    aliases: []
+    portion_g: 450
+    components:
+      wafct2019:03_022: 90
+      fctcb2023:7012: 60
+      wafct2019:07_063: 40
+      fctcb2023:11016: 2
+      wafct2019:12_019: 258
+    sources:
+    - 'confiance C ; priorité C ; ligne #481 de docs/meals_db/Plats-Afrique-australe.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  caldo_de_peixe:
+    name:
+      fr: Caldo de peixe
+      en: Caldo of peixe
+    aliases:
+    - caldo
+    portion_g: 400
+    components:
+      fctcb2023:12001: 150
+      wafct2019:04_021: 40
+      wafct2019:02_009: 60
+      fctcb2023:11016: 2
+      wafct2019:12_019: 148
+    sources:
+    - 'confiance C ; priorité C ; ligne #482 de docs/meals_db/Plats-Afrique-australe.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  ovos:
+    name:
+      fr: Ovos
+      en: Ovos
+    aliases: []
+    portion_g: 150
+    components:
+      wafct2019:08_001: 120
+      wafct2019:11_010: 10
+      wafct2019:12_019: 20
+    sources:
+    - 'confiance C ; priorité C ; ligne #483 de docs/meals_db/Plats-Afrique-australe.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  pao:
+    name:
+      fr: Pão
+      en: Pão
+    aliases:
+    - pao
+    portion_g: 100
+    components:
+      wafct2019:01_045: 100
+    sources:
+    - 'confiance C ; priorité Q ; ligne #484 de docs/meals_db/Plats-Afrique-australe.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  bolinhos_de_bacalhau:
+    name:
+      fr: Bolinhos de bacalhau
+      en: Bolinhos of bacalhau
+    aliases:
+    - bolinhos
+    portion_g: 120
+    components:
+      wafct2019:09_053: 40
+      wafct2019:02_009: 40
+      wafct2019:08_001: 15
+      wafct2019:11_010: 15
+      wafct2019:12_019: 10
+    sources:
+    - 'confiance C ; priorité F ; ligne #485 de docs/meals_db/Plats-Afrique-australe.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  esparguete:
+    name:
+      fr: Esparguete
+      en: Esparguete
+    aliases: []
+    portion_g: 400
+    components:
+      wafct2019:01_052: 100
+      wafct2019:04_021: 40
+      fctcb2023:11016: 2
+      wafct2019:12_019: 258
+    sources:
+    - 'confiance C ; priorité C ; ligne #486 de docs/meals_db/Plats-Afrique-australe.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  manga:
+    name:
+      fr: Manga
+      en: Manga
+    aliases: []
+    portion_g: 200
+    components:
+      wafct2019:05_015: 200
+    sources:
+    - 'confiance C ; priorité X ; ligne #487 de docs/meals_db/Plats-Afrique-australe.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  banana:
+    name:
+      fr: Banana
+      en: Banana
+    aliases: []
+    portion_g: 120
+    components:
+      fctcb2023:20710: 120
+    sources:
+    - 'confiance C ; priorité X ; ligne #488 de docs/meals_db/Plats-Afrique-australe.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  papaia:
+    name:
+      fr: Papaia
+      en: Papaia
+    aliases:
+    - mamao
+    portion_g: 200
+    components:
+      wafct2019:05_017: 200
+    sources:
+    - 'confiance C ; priorité X ; ligne #489 de docs/meals_db/Plats-Afrique-australe.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  ananas:
+    name:
+      fr: Ananás
+      en: Ananás
+    aliases:
+    - ananas
+    portion_g: 200
+    components:
+      wafct2019:05_018: 200
+    sources:
+    - 'confiance C ; priorité X ; ligne #490 de docs/meals_db/Plats-Afrique-australe.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  mucua_juice:
+    name:
+      fr: Múcua juice
+      en: Múcua juice
+    aliases:
+    - sumo mucua
+    portion_g: 250
+    components:
+      wafct2019:05_004: 40
+      wafct2019:13_002: 25
+      wafct2019:10_001: 60
+      wafct2019:12_019: 125
+    sources:
+    - 'confiance C ; priorité B ; ligne #491 de docs/meals_db/Plats-Afrique-australe.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  gafanhotos:
+    name:
+      fr: Gafanhotos
+      en: Gafanhotos
+    aliases: []
+    portion_g: 80
+    components:
+      fctcb2023:7016: 70
+      wafct2019:11_010: 8
+    sources:
+    - 'confiance C ; priorité F ; ligne #492 de docs/meals_db/Plats-Afrique-australe.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  catatos:
+    name:
+      fr: Catatos
+      en: Catatos
+    aliases:
+    - catato
+    portion_g: 100
+    components:
+      wafct2019:07_026: 80
+      wafct2019:11_010: 10
+      wafct2019:04_046: 2
+      wafct2019:12_019: 8
+    sources:
+    - 'confiance C ; priorité F ; ligne #493 de docs/meals_db/Plats-Afrique-australe.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : WP'
+  funge_de_milho:
+    name:
+      fr: Funge de milho
+      en: Funge of milho
+    aliases:
+    - pirão
+    portion_g: 350
+    components:
+      wafct2019:01_080: 110
+      wafct2019:12_019: 240
+    sources:
+    - 'confiance C ; priorité Q ; ligne #494 de docs/meals_db/Plats-Afrique-australe.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  ginguba_torrada:
+    name:
+      fr: Ginguba torrada
+      en: Ginguba torrada
+    aliases:
+    - ginguba
+    portion_g: 50
+    components:
+      fctcb2023:80021: 50
+    sources:
+    - 'confiance C ; priorité X ; ligne #495 de docs/meals_db/Plats-Afrique-australe.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  coco:
+    name:
+      fr: Coco
+      en: Coco
+    aliases: []
+    portion_g: 60
+    components:
+      fctcb2023:60100: 60
+    sources:
+    - 'confiance C ; priorité X ; ligne #496 de docs/meals_db/Plats-Afrique-australe.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  tilapia_em_molho:
+    name:
+      fr: Tilápia em molho
+      en: Tilápia em molho
+    aliases:
+    - tilapia molho
+    portion_g: 350
+    components:
+      wafct2019:09_041: 180
+      wafct2019:04_021: 50
+      wafct2019:11_004: 15
+      fctcb2023:11016: 2
+      wafct2019:12_019: 103
+    sources:
+    - 'confiance C ; priorité C ; ligne #497 de docs/meals_db/Plats-Afrique-australe.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  lagosta:
+    name:
+      fr: Lagosta
+      en: Lagosta
+    aliases: []
+    portion_g: 250
+    components:
+      fctcb2023:12006: 220
+      wafct2019:11_001: 10
+      wafct2019:12_019: 20
+    sources:
+    - 'confiance C ; priorité F ; ligne #498 de docs/meals_db/Plats-Afrique-australe.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  camarao:
+    name:
+      fr: Camarão
+      en: Camarão
+    aliases:
+    - camarao
+    portion_g: 250
+    components:
+      wafct2019:09_059: 220
+      wafct2019:04_015: 5
+      wafct2019:11_010: 10
+      wafct2019:12_019: 15
+    sources:
+    - 'confiance C ; priorité F ; ligne #499 de docs/meals_db/Plats-Afrique-australe.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  leite:
+    name:
+      fr: Leite
+      en: Leite
+    aliases: []
+    portion_g: 250
+    components:
+      wafct2019:10_001: 250
+    sources:
+    - 'confiance C ; priorité B ; ligne #500 de docs/meals_db/Plats-Afrique-australe.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'

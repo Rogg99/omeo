@@ -1,0 +1,919 @@
+# Côte d'Ivoire – plats générés par docs/meals_db/enrichissement-ouest/seeds_regions.py, NE PAS éditer à la
+# main : corriger dishes_*.py / vocab_*.py puis regénérer. Noms anglais traduits par règle : à relire.
+# Import publié directement (décision du 2026-12-30) : manage.py import_dishes seeds/catalog/dishes/CI.yaml --publish
+country: CI
+dishes:
+  attieke_poisson:
+    name:
+      fr: Attiéké poisson
+      en: Attiéké fish
+    aliases:
+    - attieke poisson
+    - attiéké
+    - garba
+    portion_g: 400
+    components:
+      wafct2019:02_041: 250
+      wafct2019:09_041: 150
+      wafct2019:11_010: 15
+      wafct2019:04_018: 20
+      wafct2019:04_021: 20
+      wafct2019:04_046: 2
+      fctcb2023:11016: 1
+    sources:
+    - 'confiance C ; priorité Q ; ligne #201 de docs/meals_db/Plats-Afrique-ouest.xlsx'
+    - 'remarque : poisson frit ; huile de friture comptée'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : WP'
+  garba:
+    name:
+      fr: Garba
+      en: Garba
+    aliases:
+    - garbadrome
+    portion_g: 400
+    components:
+      wafct2019:02_041: 250
+      wafct2019:09_005: 120
+      wafct2019:11_010: 25
+      wafct2019:04_018: 15
+      wafct2019:04_046: 3
+      wafct2019:13_008: 2
+      fctcb2023:11016: 1
+    sources:
+    - 'confiance C ; priorité Q ; ligne #202 de docs/meals_db/Plats-Afrique-ouest.xlsx'
+    - 'remarque : thon frit'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : WP'
+  foutou_banane_sauce_graine:
+    name:
+      fr: Foutou banane sauce graine
+      en: Foutou banana sauce graine
+    aliases:
+    - foutou banane
+    - fufu
+    - sauce graine
+    portion_g: 600
+    components:
+      wafct2019:02_047: 280
+      wafct2019:05_040: 120
+      wafct2019:07_002: 60
+      wafct2019:09_053: 30
+      wafct2019:04_074: 30
+      wafct2019:04_018: 20
+      wafct2019:04_046: 3
+      wafct2019:13_008: 4
+      fctcb2023:11016: 2
+      wafct2019:12_019: 51
+    sources:
+    - 'confiance C ; priorité Q ; ligne #203 de docs/meals_db/Plats-Afrique-ouest.xlsx'
+    - 'remarque : foutou inclus'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : WP'
+  foutou_igname_sauce_claire:
+    name:
+      fr: Foutou igname sauce claire
+      en: Foutou yam sauce claire
+    aliases:
+    - foutou igname
+    - sauce claire
+    - sauce legere
+    portion_g: 600
+    components:
+      wafct2019:02_050: 300
+      wafct2019:04_021: 60
+      wafct2019:04_074: 40
+      wafct2019:09_053: 40
+      wafct2019:07_002: 40
+      wafct2019:04_018: 20
+      wafct2019:04_046: 3
+      wafct2019:13_008: 4
+      fctcb2023:11016: 2
+      wafct2019:12_019: 91
+    sources:
+    - 'confiance C ; priorité Q ; ligne #204 de docs/meals_db/Plats-Afrique-ouest.xlsx'
+    - 'remarque : foutou inclus'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  placali_sauce_kope:
+    name:
+      fr: Placali sauce kopè
+      en: Placali sauce kopè
+    aliases:
+    - placali
+    - plakali
+    - sauce kope
+    portion_g: 550
+    components:
+      wafct2019:02_041: 300
+      wafct2019:04_017: 120
+      wafct2019:11_004: 20
+      wafct2019:09_053: 30
+      wafct2019:09_055: 20
+      wafct2019:04_046: 3
+      wafct2019:13_008: 3
+      fctcb2023:11016: 2
+      wafct2019:12_019: 52
+    sources:
+    - 'confiance C ; priorité Q ; ligne #205 de docs/meals_db/Plats-Afrique-ouest.xlsx'
+    - 'remarque : placali inclus'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : WP'
+  kedjenou_de_poulet:
+    name:
+      fr: Kedjenou de poulet
+      en: Kedjenou of chicken
+    aliases:
+    - kedjenou
+    - kédjénou
+    - poulet kedjenou
+    portion_g: 420
+    components:
+      wafct2019:07_030: 220
+      wafct2019:04_021: 60
+      wafct2019:04_018: 40
+      wafct2019:04_074: 40
+      wafct2019:04_082: 5
+      wafct2019:04_015: 4
+      wafct2019:04_046: 3
+      wafct2019:13_008: 3
+      fctcb2023:11016: 2
+      wafct2019:12_019: 43
+    sources:
+    - 'confiance C ; priorité C ; ligne #206 de docs/meals_db/Plats-Afrique-ouest.xlsx'
+    - 'remarque : sans huile'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : WP'
+  alloco:
+    name:
+      fr: Alloco
+      en: Alloco
+    aliases:
+    - aloco
+    portion_g: 200
+    components:
+      wafct2019:02_044: 220
+      wafct2019:11_010: 25
+      fctcb2023:11016: 1
+    sources:
+    - 'confiance C ; priorité Q ; ligne #207 de docs/meals_db/Plats-Afrique-ouest.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : WP'
+  alloco_poisson:
+    name:
+      fr: Alloco poisson
+      en: Alloco fish
+    aliases: []
+    portion_g: 350
+    components:
+      wafct2019:02_044: 200
+      wafct2019:09_041: 120
+      wafct2019:11_010: 30
+      wafct2019:04_018: 15
+      wafct2019:04_046: 3
+      fctcb2023:11016: 1
+    sources:
+    - 'confiance C ; priorité Q ; ligne #208 de docs/meals_db/Plats-Afrique-ouest.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  sauce_arachide:
+    name:
+      fr: Sauce arachide
+      en: Sauce peanut
+    aliases:
+    - mafe ivoirien
+    - sauce d'arachide
+    portion_g: 380
+    components:
+      wafct2019:06_026: 60
+      wafct2019:07_030: 100
+      wafct2019:04_021: 40
+      wafct2019:04_018: 25
+      wafct2019:04_046: 3
+      wafct2019:13_008: 4
+      fctcb2023:11016: 2
+      wafct2019:12_019: 146
+    sources:
+    - 'confiance C ; priorité Q ; ligne #209 de docs/meals_db/Plats-Afrique-ouest.xlsx'
+    - 'remarque : riz à part'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  sauce_feuilles_sauce_feuille_de_patate:
+    name:
+      fr: Sauce feuilles (sauce feuille de patate)
+      en: Sauce leaves (sauce leaf of patate)
+    aliases:
+    - sauce feuille de patate
+    - Sauce feuilles
+    - sauce feuilles
+    portion_g: 320
+    components:
+      wafct2019:04_059: 150
+      wafct2019:11_004: 25
+      wafct2019:09_053: 40
+      wafct2019:04_018: 20
+      wafct2019:04_046: 3
+      wafct2019:13_008: 3
+      fctcb2023:11016: 2
+      wafct2019:12_019: 77
+    sources:
+    - 'confiance C ; priorité C ; ligne #210 de docs/meals_db/Plats-Afrique-ouest.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  sauce_djoumgble:
+    name:
+      fr: Sauce djoumgblé
+      en: Sauce djoumgblé
+    aliases:
+    - djoumblé
+    - djoumgble
+    portion_g: 320
+    components:
+      wafct2019:04_077: 20
+      wafct2019:11_004: 20
+      wafct2019:09_053: 40
+      wafct2019:07_002: 40
+      wafct2019:04_046: 3
+      wafct2019:13_008: 3
+      fctcb2023:11016: 2
+      wafct2019:12_019: 192
+    sources:
+    - 'confiance C ; priorité C ; ligne #211 de docs/meals_db/Plats-Afrique-ouest.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  sauce_aubergine:
+    name:
+      fr: Sauce aubergine
+      en: Sauce aubergine
+    aliases:
+    - sauce n'gbô
+    portion_g: 320
+    components:
+      wafct2019:04_074: 150
+      wafct2019:09_053: 40
+      wafct2019:11_004: 15
+      wafct2019:04_018: 20
+      wafct2019:04_046: 3
+      wafct2019:13_008: 3
+      fctcb2023:11016: 2
+      wafct2019:12_019: 87
+    sources:
+    - 'confiance C ; priorité C ; ligne #212 de docs/meals_db/Plats-Afrique-ouest.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  sauce_gouagouassou:
+    name:
+      fr: Sauce gouagouassou
+      en: Sauce gouagouassou
+    aliases:
+    - gouagouassou
+    portion_g: 320
+    components:
+      wafct2019:04_021: 80
+      wafct2019:04_017: 60
+      wafct2019:04_074: 40
+      wafct2019:09_053: 40
+      wafct2019:11_004: 15
+      wafct2019:04_046: 3
+      fctcb2023:11016: 2
+      wafct2019:12_019: 80
+    sources:
+    - 'confiance C ; priorité C ; ligne #213 de docs/meals_db/Plats-Afrique-ouest.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  kabato_sauce_feuilles:
+    name:
+      fr: Kabato sauce feuilles
+      en: Kabato sauce leaves
+    aliases:
+    - kabato
+    portion_g: 550
+    components:
+      wafct2019:01_080: 110
+      wafct2019:04_008: 100
+      wafct2019:11_004: 20
+      wafct2019:09_053: 30
+      fctcb2023:11016: 2
+      wafct2019:12_019: 288
+    sources:
+    - 'confiance C ; priorité C ; ligne #214 de docs/meals_db/Plats-Afrique-ouest.xlsx'
+    - 'remarque : kabato inclus'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  foufou_de_banane:
+    name:
+      fr: Foufou de banane
+      en: Foufou of banana
+    aliases:
+    - foufou
+    portion_g: 300
+    components:
+      wafct2019:02_047: 300
+    sources:
+    - 'confiance C ; priorité Q ; ligne #215 de docs/meals_db/Plats-Afrique-ouest.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  riz_sauce_graine:
+    name:
+      fr: Riz sauce graine
+      en: Rice sauce graine
+    aliases: []
+    portion_g: 550
+    components:
+      wafct2019:01_037: 100
+      wafct2019:05_040: 110
+      wafct2019:09_053: 30
+      wafct2019:07_002: 40
+      wafct2019:04_018: 20
+      wafct2019:04_046: 3
+      wafct2019:13_008: 4
+      fctcb2023:11016: 2
+      wafct2019:12_019: 241
+    sources:
+    - 'confiance C ; priorité Q ; ligne #216 de docs/meals_db/Plats-Afrique-ouest.xlsx'
+    - 'remarque : riz inclus'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  riz_gras:
+    name:
+      fr: Riz gras
+      en: Rice gras
+    aliases:
+    - riz au gras
+    portion_g: 500
+    components:
+      wafct2019:01_037: 110
+      wafct2019:07_002: 80
+      wafct2019:04_066: 20
+      wafct2019:04_018: 30
+      wafct2019:04_006: 30
+      wafct2019:11_010: 30
+      wafct2019:13_008: 4
+      fctcb2023:11016: 3
+      wafct2019:12_019: 193
+    sources:
+    - 'confiance C ; priorité C ; ligne #217 de docs/meals_db/Plats-Afrique-ouest.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  poulet_braise:
+    name:
+      fr: Poulet braisé
+      en: Chicken grilled
+    aliases:
+    - poulet braise
+    portion_g: 300
+    components:
+      wafct2019:07_030: 280
+      wafct2019:04_018: 20
+      wafct2019:11_010: 8
+      wafct2019:04_015: 4
+      wafct2019:04_046: 3
+      fctcb2023:11016: 2
+    sources:
+    - 'confiance C ; priorité C ; ligne #218 de docs/meals_db/Plats-Afrique-ouest.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  poisson_braise:
+    name:
+      fr: Poisson braisé
+      en: Fish grilled
+    aliases:
+    - carpe braisee
+    - poisson braise
+    portion_g: 300
+    components:
+      fctcb2023:12001: 280
+      wafct2019:04_018: 20
+      wafct2019:04_021: 30
+      wafct2019:11_010: 8
+      wafct2019:04_046: 3
+      fctcb2023:11016: 2
+    sources:
+    - 'confiance C ; priorité Q ; ligne #219 de docs/meals_db/Plats-Afrique-ouest.xlsx'
+    - 'remarque : chair comestible'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  choukouya:
+    name:
+      fr: Choukouya
+      en: Choukouya
+    aliases:
+    - choucouya
+    portion_g: 250
+    components:
+      wafct2019:07_072: 220
+      wafct2019:04_018: 30
+      wafct2019:13_006: 2
+      fctcb2023:11016: 2
+    sources:
+    - 'confiance C ; priorité C ; ligne #220 de docs/meals_db/Plats-Afrique-ouest.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  garba_au_poulet:
+    name:
+      fr: Garba au poulet
+      en: Garba with chicken
+    aliases:
+    - attieke poulet
+    portion_g: 400
+    components:
+      wafct2019:02_041: 250
+      wafct2019:07_030: 120
+      wafct2019:11_010: 20
+      wafct2019:04_018: 15
+      wafct2019:04_046: 3
+      fctcb2023:11016: 1
+    sources:
+    - 'confiance C ; priorité C ; ligne #221 de docs/meals_db/Plats-Afrique-ouest.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  akpessi:
+    name:
+      fr: Akpessi
+      en: Akpessi
+    aliases:
+    - ragout banane
+    portion_g: 400
+    components:
+      wafct2019:02_047: 250
+      wafct2019:04_021: 60
+      wafct2019:11_004: 20
+      wafct2019:09_053: 30
+      wafct2019:04_018: 20
+      wafct2019:04_046: 3
+      fctcb2023:11016: 2
+      wafct2019:12_019: 15
+    sources:
+    - 'confiance C ; priorité C ; ligne #222 de docs/meals_db/Plats-Afrique-ouest.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  aitiu:
+    name:
+      fr: Aitiu
+      en: Aitiu
+    aliases: []
+    portion_g: 400
+    components:
+      wafct2019:01_080: 60
+      wafct2019:05_040: 80
+      wafct2019:09_053: 30
+      wafct2019:04_046: 3
+      fctcb2023:11016: 2
+      wafct2019:12_019: 225
+    sources:
+    - 'confiance C ; priorité C ; ligne #223 de docs/meals_db/Plats-Afrique-ouest.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  gombo_frais:
+    name:
+      fr: Gombo frais
+      en: Okra frais
+    aliases:
+    - sauce gombo
+    portion_g: 320
+    components:
+      wafct2019:04_017: 150
+      wafct2019:11_004: 20
+      wafct2019:09_055: 40
+      wafct2019:09_053: 20
+      wafct2019:04_046: 3
+      fctcb2023:11016: 2
+      wafct2019:12_019: 85
+    sources:
+    - 'confiance C ; priorité C ; ligne #224 de docs/meals_db/Plats-Afrique-ouest.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  sauce_pistache:
+    name:
+      fr: Sauce pistache
+      en: Sauce pistache
+    aliases:
+    - egusi
+    portion_g: 320
+    components:
+      wafct2019:06_035: 80
+      wafct2019:07_002: 60
+      wafct2019:04_021: 40
+      wafct2019:04_018: 20
+      wafct2019:04_046: 3
+      wafct2019:13_008: 3
+      fctcb2023:11016: 2
+      wafct2019:12_019: 112
+    sources:
+    - 'confiance C ; priorité C ; ligne #225 de docs/meals_db/Plats-Afrique-ouest.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  sauce_kplala:
+    name:
+      fr: Sauce kplala
+      en: Sauce kplala
+    aliases:
+    - kplala
+    portion_g: 300
+    components:
+      wafct2019:04_038: 150
+      wafct2019:11_004: 15
+      wafct2019:09_053: 30
+      wafct2019:04_046: 3
+      fctcb2023:11016: 2
+      wafct2019:12_019: 100
+    sources:
+    - 'confiance C ; priorité C ; ligne #226 de docs/meals_db/Plats-Afrique-ouest.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  escargots_en_sauce:
+    name:
+      fr: Escargots en sauce
+      en: Snails in sauce
+    aliases:
+    - escargots
+    portion_g: 300
+    components:
+      wafct2019:07_083: 150
+      wafct2019:04_021: 60
+      wafct2019:04_018: 25
+      wafct2019:11_004: 15
+      wafct2019:04_046: 3
+      fctcb2023:11016: 2
+      wafct2019:12_019: 45
+    sources:
+    - 'confiance C ; priorité F ; ligne #227 de docs/meals_db/Plats-Afrique-ouest.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  agouti_en_sauce:
+    name:
+      fr: Agouti en sauce
+      en: Agouti in sauce
+    aliases:
+    - agouti
+    - biche
+    portion_g: 350
+    components:
+      fctcb2023:7025: 170
+      wafct2019:05_040: 100
+      wafct2019:04_018: 20
+      wafct2019:04_046: 3
+      fctcb2023:11016: 2
+      wafct2019:12_019: 55
+    sources:
+    - 'confiance C ; priorité F ; ligne #228 de docs/meals_db/Plats-Afrique-ouest.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  bangui:
+    name:
+      fr: Bangui
+      en: Bangui
+    aliases:
+    - koutoukou
+    portion_g: 250
+    components:
+      wafct2019:12_006: 250
+    sources:
+    - 'confiance C ; priorité B ; ligne #229 de docs/meals_db/Plats-Afrique-ouest.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  gnamakoudji:
+    name:
+      fr: Gnamakoudji
+      en: Gnamakoudji
+    aliases:
+    - gnamankoudji
+    portion_g: 250
+    components:
+      wafct2019:04_082: 30
+      wafct2019:05_014: 10
+      wafct2019:13_002: 30
+      wafct2019:05_018: 20
+      wafct2019:12_019: 160
+    sources:
+    - 'confiance C ; priorité B ; ligne #230 de docs/meals_db/Plats-Afrique-ouest.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : WP'
+  bissap:
+    name:
+      fr: Bissap
+      en: Bissap
+    aliases: []
+    portion_g: 250
+    components:
+      wafct2019:13_002: 30
+      wafct2019:12_019: 220
+    sources:
+    - 'confiance C ; priorité B ; ligne #231 de docs/meals_db/Plats-Afrique-ouest.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  degue:
+    name:
+      fr: Dêguê
+      en: Dêguê
+    aliases:
+    - degue
+    portion_g: 300
+    components:
+      wafct2019:01_097: 100
+      wafct2019:10_022: 180
+      wafct2019:13_002: 20
+    sources:
+    - 'confiance C ; priorité C ; ligne #232 de docs/meals_db/Plats-Afrique-ouest.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  claclo:
+    name:
+      fr: Claclo
+      en: Claclo
+    aliases:
+    - klaklo
+    portion_g: 120
+    components:
+      fctcb2023:20710: 100
+      wafct2019:01_043: 15
+      wafct2019:11_010: 15
+      wafct2019:13_002: 5
+    sources:
+    - 'confiance C ; priorité C ; ligne #233 de docs/meals_db/Plats-Afrique-ouest.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  gbofloto:
+    name:
+      fr: Gbofloto
+      en: Gbofloto
+    aliases:
+    - beignets
+    portion_g: 120
+    components:
+      wafct2019:01_043: 60
+      wafct2019:13_002: 12
+      wafct2019:11_010: 18
+      fctcb2023:11008: 2
+      wafct2019:12_019: 28
+    sources:
+    - 'confiance C ; priorité C ; ligne #234 de docs/meals_db/Plats-Afrique-ouest.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  bouillie_de_mil:
+    name:
+      fr: Bouillie de mil
+      en: Porridge of millet
+    aliases:
+    - bouillie
+    portion_g: 350
+    components:
+      wafct2019:01_063: 40
+      wafct2019:13_002: 20
+      wafct2019:05_014: 5
+      wafct2019:12_019: 285
+    sources:
+    - 'confiance C ; priorité C ; ligne #235 de docs/meals_db/Plats-Afrique-ouest.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  attoukpou:
+    name:
+      fr: Attoukpou
+      en: Attoukpou
+    aliases:
+    - attoukpou sauce
+    portion_g: 300
+    components:
+      wafct2019:02_041: 300
+    sources:
+    - 'confiance C ; priorité C ; ligne #236 de docs/meals_db/Plats-Afrique-ouest.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  igname_frite:
+    name:
+      fr: Igname frite
+      en: Yam frite
+    aliases: []
+    portion_g: 220
+    components:
+      wafct2019:02_050: 250
+      wafct2019:11_010: 25
+      fctcb2023:11016: 1
+    sources:
+    - 'confiance C ; priorité C ; ligne #237 de docs/meals_db/Plats-Afrique-ouest.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  igname_bouillie_sauce_tomate:
+    name:
+      fr: Igname bouillie sauce tomate
+      en: Yam porridge sauce tomato
+    aliases:
+    - igname bouillie
+    portion_g: 400
+    components:
+      wafct2019:02_050: 250
+      wafct2019:04_021: 60
+      wafct2019:08_001: 50
+      wafct2019:04_018: 20
+      wafct2019:11_010: 15
+      fctcb2023:11016: 2
+    sources:
+    - 'confiance C ; priorité C ; ligne #238 de docs/meals_db/Plats-Afrique-ouest.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  spaghetti_sauce_tomate:
+    name:
+      fr: Spaghetti sauce tomate
+      en: Spaghetti sauce tomato
+    aliases:
+    - spaghetti
+    portion_g: 400
+    components:
+      wafct2019:01_052: 100
+      wafct2019:07_002: 60
+      wafct2019:04_066: 15
+      wafct2019:04_018: 20
+      wafct2019:11_010: 15
+      fctcb2023:11016: 2
+      wafct2019:12_019: 188
+    sources:
+    - 'confiance C ; priorité C ; ligne #239 de docs/meals_db/Plats-Afrique-ouest.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  omelette_au_pain:
+    name:
+      fr: Omelette au pain
+      en: Omelette with pain
+    aliases:
+    - pain omelette
+    portion_g: 250
+    components:
+      wafct2019:01_045: 100
+      wafct2019:08_001: 100
+      wafct2019:04_018: 15
+      wafct2019:04_021: 20
+      wafct2019:11_010: 10
+      fctcb2023:11016: 1
+    sources:
+    - 'confiance C ; priorité Q ; ligne #240 de docs/meals_db/Plats-Afrique-ouest.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  sauce_tomate_au_poisson:
+    name:
+      fr: Sauce tomate au poisson
+      en: Sauce tomato with fish
+    aliases:
+    - sauce tomate
+    portion_g: 350
+    components:
+      fctcb2023:12001: 180
+      wafct2019:04_021: 80
+      wafct2019:04_018: 30
+      wafct2019:11_010: 15
+      wafct2019:04_046: 3
+      wafct2019:13_008: 3
+      fctcb2023:11016: 2
+      wafct2019:12_019: 37
+    sources:
+    - 'confiance C ; priorité C ; ligne #241 de docs/meals_db/Plats-Afrique-ouest.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  soupe_de_poisson_pepper_soup:
+    name:
+      fr: Soupe de poisson (pepper soup)
+      en: Soupe of fish (pepper soup)
+    aliases:
+    - pepper soup
+    - Soupe de poisson
+    - soupe de poisson
+    portion_g: 400
+    components:
+      fctcb2023:12001: 200
+      wafct2019:04_021: 40
+      wafct2019:04_018: 20
+      wafct2019:04_046: 3
+      wafct2019:13_008: 3
+      fctcb2023:11016: 2
+      wafct2019:12_019: 132
+    sources:
+    - 'confiance C ; priorité C ; ligne #242 de docs/meals_db/Plats-Afrique-ouest.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  kedjenou_de_pintade:
+    name:
+      fr: Kedjenou de pintade
+      en: Kedjenou of pintade
+    aliases:
+    - kedjenou pintade
+    portion_g: 420
+    components:
+      wafct2019:07_070: 200
+      wafct2019:04_021: 60
+      wafct2019:04_018: 40
+      wafct2019:04_074: 40
+      wafct2019:04_082: 5
+      wafct2019:04_046: 3
+      fctcb2023:11016: 2
+      wafct2019:12_019: 70
+    sources:
+    - 'confiance C ; priorité F ; ligne #243 de docs/meals_db/Plats-Afrique-ouest.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  foutou_manioc_banane:
+    name:
+      fr: Foutou manioc banane
+      en: Foutou cassava banana
+    aliases:
+    - foutou mixte
+    portion_g: 300
+    components:
+      wafct2019:02_001: 150
+      wafct2019:02_047: 150
+    sources:
+    - 'confiance C ; priorité Q ; ligne #244 de docs/meals_db/Plats-Afrique-ouest.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  riz_sauce_arachide:
+    name:
+      fr: Riz sauce arachide
+      en: Rice sauce peanut
+    aliases:
+    - riz arachide
+    portion_g: 500
+    components:
+      wafct2019:01_037: 100
+      wafct2019:06_026: 50
+      wafct2019:07_030: 80
+      wafct2019:04_021: 30
+      wafct2019:04_018: 20
+      wafct2019:13_008: 4
+      fctcb2023:11016: 2
+      wafct2019:12_019: 214
+    sources:
+    - 'confiance C ; priorité Q ; ligne #245 de docs/meals_db/Plats-Afrique-ouest.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  sauce_gombo_sec:
+    name:
+      fr: Sauce gombo sec
+      en: Sauce okra sec
+    aliases:
+    - gombo sec
+    portion_g: 300
+    components:
+      wafct2019:04_077: 20
+      wafct2019:11_004: 15
+      wafct2019:09_053: 40
+      wafct2019:04_046: 3
+      fctcb2023:11016: 2
+      wafct2019:12_019: 220
+    sources:
+    - 'confiance C ; priorité C ; ligne #246 de docs/meals_db/Plats-Afrique-ouest.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  salade_de_crudites:
+    name:
+      fr: Salade de crudités
+      en: Salad of crudités
+    aliases:
+    - crudites
+    portion_g: 200
+    components:
+      wafct2019:04_040: 60
+      wafct2019:04_021: 50
+      wafct2019:04_032: 40
+      wafct2019:04_006: 30
+      wafct2019:11_010: 10
+      wafct2019:13_003: 5
+      fctcb2023:11016: 1
+    sources:
+    - 'confiance C ; priorité C ; ligne #247 de docs/meals_db/Plats-Afrique-ouest.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  akassa:
+    name:
+      fr: Akassa
+      en: Akassa
+    aliases: []
+    portion_g: 300
+    components:
+      wafct2019:01_098: 300
+    sources:
+    - 'confiance B ; priorité C ; ligne #248 de docs/meals_db/Plats-Afrique-ouest.xlsx'
+    - 'remarque : approché par le tô de maïs WAFCT'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : WA'
+  mangue:
+    name:
+      fr: Mangue
+      en: Mangue
+    aliases: []
+    portion_g: 200
+    components:
+      wafct2019:05_015: 200
+    sources:
+    - 'confiance C ; priorité X ; ligne #249 de docs/meals_db/Plats-Afrique-ouest.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  ananas:
+    name:
+      fr: Ananas
+      en: Ananas
+    aliases: []
+    portion_g: 200
+    components:
+      wafct2019:05_018: 200
+    sources:
+    - 'confiance C ; priorité X ; ligne #250 de docs/meals_db/Plats-Afrique-ouest.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'

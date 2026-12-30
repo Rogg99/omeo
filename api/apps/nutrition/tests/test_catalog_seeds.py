@@ -12,9 +12,9 @@ from django.conf import settings
 from django.core.management import call_command
 
 from apps.core.models import ContentStatus
+from apps.nutrition import services as nutrition
 from apps.nutrition.management.commands.import_dishes import parse_file
 from apps.nutrition.management.commands.import_foods import aliases_from
-from apps.nutrition import services as nutrition
 from apps.nutrition.models import Dish, DishComponent, Food, FoodCategory
 
 pytestmark = pytest.mark.django_db
@@ -48,7 +48,7 @@ class TestImportFoodsFctcb:
         path.write_text(
             "Code,Nom du produit en Français,Nom local,Food name in English,Group,ENERC(kcal),PROCNT(g),FAT(g),"
             "CHOAVLDF(g),FIBTG(g),NA(mg),FASAT(g),SUGAR(g)\n"
-            "30090,\"Manioc, feuilles, fraîches, crues\",Nkwem/Kwemp/kwem,\"Cassava, leaves\",03,93,6.1,[1.5],10.4,"
+            '30090,"Manioc, feuilles, fraîches, crues",Nkwem/Kwemp/kwem,"Cassava, leaves",03,93,6.1,[1.5],10.4,'
             "4.0,12,,\n",
             encoding="utf-8",
         )
@@ -58,10 +58,10 @@ class TestImportFoodsFctcb:
         assert food.category == FoodCategory.VEGETABLES
         assert food.aliases == ["Nkwem", "Kwemp", "kwem"]
         assert (food.kcal, food.fat_g, food.salt_g, food.sugars_g) == (
-            Decimal("93"),
+            Decimal(93),
             Decimal("1.5"),
             Decimal("0.03"),  # 12 mg de sodium × 2,5
-            Decimal("0"),
+            Decimal(0),
         )
 
     def test_reimport_keeps_admin_names_and_aliases(self, tmp_path: Path) -> None:
@@ -91,7 +91,8 @@ class TestSeedFiles:
     @pytest.mark.parametrize("path", DISH_FILES, ids=lambda p: p.stem)
     def test_dish_file_is_valid_and_references_seeded_foods(self, path: Path) -> None:
         country, rows = parse_file(path)
-        assert country == path.stem and rows
+        assert country == path.stem
+        assert rows
         missing = {ref for row in rows for ref in row.components} - seed_refs()
         assert not missing
 
@@ -99,7 +100,9 @@ class TestSeedFiles:
 class TestRefreshDish:
     def test_per_100g_is_relative_to_the_served_portion(self) -> None:
         food = Food.objects.create(name={"fr": "Plantain"}, kcal=Decimal(150), status=ContentStatus.PUBLISHED)
-        dish = Dish.objects.create(name={"fr": "Plantain frit"}, country="CM", standard_portion_g=50, status="published")
+        dish = Dish.objects.create(
+            name={"fr": "Plantain frit"}, country="CM", standard_portion_g=50, status="published"
+        )
         DishComponent.objects.create(dish=dish, food=food, grams=100)  # 100 g crus → 50 g servis (perte à la friture)
         nutrition.refresh_dish(dish=dish)
         assert dish.nutrients_per_100g["kcal"] == pytest.approx(300)
@@ -115,7 +118,9 @@ class TestRefreshDish:
 class TestFullImport:
     def test_seeds_import_published_with_expected_nutrients(self) -> None:
         for source in ("wafct2019", "fctcb2023"):
-            call_command("import_foods", str(FOODS / f"{source}.csv"), "--source", source, "--publish", stdout=StringIO())
+            call_command(
+                "import_foods", str(FOODS / f"{source}.csv"), "--source", source, "--publish", stdout=StringIO()
+            )
         out = StringIO()
         call_command("import_dishes", str(CATALOG / "dishes"), "--publish", stdout=out)
         expected = sum(len(parse_file(p)[1]) for p in DISH_FILES)
@@ -145,6 +150,9 @@ class TestGenericLabelsMatchBaseFoods:
     )
     def test_label(self, label: str, ref: str) -> None:
         for source in ("wafct2019", "fctcb2023"):
-            call_command("import_foods", str(FOODS / f"{source}.csv"), "--source", source, "--publish", stdout=StringIO())
+            call_command(
+                "import_foods", str(FOODS / f"{source}.csv"), "--source", source, "--publish", stdout=StringIO()
+            )
         food = nutrition.match_food(label=label)
-        assert food is not None and food.source_ref in ref.split("|"), (label, food and food.name)
+        assert food is not None, label
+        assert food.source_ref in ref.split("|"), (label, food.name)

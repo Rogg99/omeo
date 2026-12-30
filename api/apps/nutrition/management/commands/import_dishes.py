@@ -154,9 +154,7 @@ class Command(BaseCommand):
             )
         )
 
-    def _import(
-        self, country: str, row: DishRow, foods: dict[str, Food], *, update_drafts: bool, publish: bool
-    ) -> str:
+    def _import(self, country: str, row: DishRow, foods: dict[str, Food], *, update_drafts: bool, publish: bool) -> str:
         dish = Dish.objects.filter(country=country, name__fr=row.name["fr"]).first()
         if dish is not None and not (update_drafts and dish.status == ContentStatus.DRAFT):
             # Plat déjà relu : seules les langues qui manquent à son nom sont ajoutées.

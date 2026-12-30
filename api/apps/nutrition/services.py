@@ -15,7 +15,7 @@ from typing import Any, Final
 
 from django.contrib.postgres.search import TrigramSimilarity, TrigramWordSimilarity
 from django.db import transaction
-from django.db.models import Sum
+from django.db.models import Case, IntegerField, Q, Sum, Value, When
 
 from apps.core import events
 from apps.core.errors import NotFound, ValidationFailed
@@ -224,11 +224,23 @@ def match_food(*, label: str, threshold: float = MATCH_THRESHOLD) -> Food | None
     term = search.normalize(label)
     if not term:
         return None
+    # Un nom ou autre nom identique au libellé passe devant (« poulet » : l'aliment courant, pas le cœur de poulet),
+    # puis la similarité de mot, puis celle du nom entier pour départager les variantes.
+    exact = (
+        Q(search_text=term)
+        | Q(search_text__startswith=f"{term} | ")
+        | Q(search_text__endswith=f" | {term}")
+        | Q(search_text__contains=f" | {term} | ")
+    )
     return (
         Food.objects.filter(status=ContentStatus.PUBLISHED)
-        .annotate(similarity=TrigramWordSimilarity(term, "search_text"), whole=TrigramSimilarity(term, "search_text"))
+        .annotate(
+            similarity=TrigramWordSimilarity(term, "search_text"),
+            whole=TrigramSimilarity("search_text", term),
+            exact=Case(When(exact, then=Value(1)), default=Value(0), output_field=IntegerField()),
+        )
         .filter(similarity__gte=threshold)
-        .order_by("-similarity", "-whole", "id")
+        .order_by("-exact", "-similarity", "-whole", "id")
         .first()
     )
 

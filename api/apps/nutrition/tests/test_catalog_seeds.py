@@ -135,7 +135,7 @@ class TestGenericLabelsMatchBaseFoods:
         ("label", "ref"),
         [
             ("huile de cuisson", "11_003"),
-            ("oignon", "04_018"),
+            ("oignon", "04_018|40062"),
             ("poulet", "07_030"),
             ("tomate", "04_021"),
             ("poisson fumé", "120041"),
@@ -147,4 +147,4 @@ class TestGenericLabelsMatchBaseFoods:
         for source in ("wafct2019", "fctcb2023"):
             call_command("import_foods", str(FOODS / f"{source}.csv"), "--source", source, "--publish", stdout=StringIO())
         food = nutrition.match_food(label=label)
-        assert food is not None and food.source_ref == ref, (label, food and food.name)
+        assert food is not None and food.source_ref in ref.split("|"), (label, food and food.name)

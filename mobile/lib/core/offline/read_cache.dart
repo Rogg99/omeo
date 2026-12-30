@@ -11,11 +11,20 @@ final responseCacheProvider = Provider<ResponseCache>(
   (ref) => DriftResponseCache(ref.watch(offlineDatabaseProvider)),
 );
 
+/// Clés de cache dont la réponse a changé (relecture d'arrière-plan). Séparé
+/// de l'intercepteur : écouter n'ouvre pas la base locale.
+final cacheUpdatesProvider = Provider<StreamController<String>>((ref) {
+  final controller = StreamController<String>.broadcast();
+  ref.onDispose(controller.close);
+  return controller;
+});
+
 /// Cache des lectures du client API : hors ligne d'abord, puis cache, puis
 /// réseau (voir [HttpCacheInterceptor]).
 final httpCacheProvider = Provider<HttpCacheInterceptor>((ref) {
   final interceptor = HttpCacheInterceptor(
     cache: ref.watch(responseCacheProvider),
+    updates: ref.watch(cacheUpdatesProvider),
     isOnline: () async {
       try {
         return await ref.read(connectivityProvider.future);
@@ -24,7 +33,6 @@ final httpCacheProvider = Provider<HttpCacheInterceptor>((ref) {
       }
     },
   );
-  ref.onDispose(interceptor.dispose);
   return interceptor;
 });
 
@@ -34,7 +42,7 @@ final httpCacheProvider = Provider<HttpCacheInterceptor>((ref) {
 /// garde la valeur précédente pendant le rechargement).
 Future<T> cachedLoad<T>(Ref ref, Future<T> Function() load) {
   final keys = <String>{};
-  final sub = ref.read(httpCacheProvider).updates.listen((key) {
+  final sub = ref.read(cacheUpdatesProvider).stream.listen((key) {
     if (keys.contains(key)) ref.invalidateSelf();
   });
   ref.onDispose(sub.cancel);

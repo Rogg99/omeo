@@ -86,7 +86,8 @@ class HttpCacheInterceptor extends Interceptor {
     required this.cache,
     required this.isOnline,
     this.freshFor = cacheFreshness,
-  });
+    StreamController<String>? updates,
+  }) : _updates = updates ?? StreamController<String>.broadcast();
 
   final ResponseCache cache;
   final Future<bool> Function() isOnline;
@@ -97,7 +98,7 @@ class HttpCacheInterceptor extends Interceptor {
   /// Client qui relit en arrière-plan (celui qui porte cet intercepteur).
   late Dio dio;
 
-  final _updates = StreamController<String>.broadcast();
+  final StreamController<String> _updates;
   final _revalidating = <String>{};
   DateTime _lastWriteAt = DateTime.fromMillisecondsSinceEpoch(0);
 

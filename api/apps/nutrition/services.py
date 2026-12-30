@@ -200,14 +200,20 @@ def save_food(*, food: Food) -> Food:
 
 @transaction.atomic
 def refresh_dish(*, dish: Dish) -> Dish:
-    """Texte de recherche et nutriments pour 100 g, recalculés depuis la composition."""
+    """
+    Texte de recherche et nutriments pour 100 g SERVIS, recalculés depuis la composition.
+
+    La composition est celle d'UNE portion standard : ses nutriments rapportés au poids servi
+    (`standard_portion_g`). Une recette en grammes crus perd du poids à la cuisson (eau évaporée,
+    friture) : diviser par la somme des ingrédients sous-estimerait le plat. Sans portion, la somme.
+    """
     components = list(dish.components.select_related("food"))
     parts = [
         calculations.scale_nutrients({k: getattr(c.food, k) for k in calculations.NUTRIENT_KEYS}, c.grams)
         for c in components
     ]
-    total_grams = float(sum((c.grams for c in components), Decimal(0)))
-    dish.nutrients_per_100g = calculations.per_100g(calculations.sum_nutrients(parts), total_grams)
+    served = float(dish.standard_portion_g or 0) or float(sum((c.grams for c in components), Decimal(0)))
+    dish.nutrients_per_100g = calculations.per_100g(calculations.sum_nutrients(parts), served)
     dish.search_text = search.search_text(dish.name, dish.aliases)
     dish.save(update_fields=["nutrients_per_100g", "search_text", "updated_at"])
     return dish

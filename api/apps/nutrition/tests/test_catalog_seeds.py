@@ -14,7 +14,8 @@ from django.core.management import call_command
 from apps.core.models import ContentStatus
 from apps.nutrition.management.commands.import_dishes import parse_file
 from apps.nutrition.management.commands.import_foods import aliases_from
-from apps.nutrition.models import Dish, Food, FoodCategory
+from apps.nutrition import services as nutrition
+from apps.nutrition.models import Dish, DishComponent, Food, FoodCategory
 
 pytestmark = pytest.mark.django_db
 
@@ -93,6 +94,22 @@ class TestSeedFiles:
         assert country == path.stem and rows
         missing = {ref for row in rows for ref in row.components} - seed_refs()
         assert not missing
+
+
+class TestRefreshDish:
+    def test_per_100g_is_relative_to_the_served_portion(self) -> None:
+        food = Food.objects.create(name={"fr": "Plantain"}, kcal=Decimal(150), status=ContentStatus.PUBLISHED)
+        dish = Dish.objects.create(name={"fr": "Plantain frit"}, country="CM", standard_portion_g=50, status="published")
+        DishComponent.objects.create(dish=dish, food=food, grams=100)  # 100 g crus → 50 g servis (perte à la friture)
+        nutrition.refresh_dish(dish=dish)
+        assert dish.nutrients_per_100g["kcal"] == pytest.approx(300)
+
+    def test_without_portion_falls_back_to_the_sum_of_components(self) -> None:
+        food = Food.objects.create(name={"fr": "Riz"}, kcal=Decimal(120), status=ContentStatus.PUBLISHED)
+        dish = Dish.objects.create(name={"fr": "Riz"}, country="CM", standard_portion_g=0, status="published")
+        DishComponent.objects.create(dish=dish, food=food, grams=200)
+        nutrition.refresh_dish(dish=dish)
+        assert dish.nutrients_per_100g["kcal"] == pytest.approx(120)
 
 
 class TestFullImport:

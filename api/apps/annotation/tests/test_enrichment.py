@@ -100,9 +100,7 @@ class TestIngredients:
 class TestFieldPhotos:
     @pytest.fixture
     def scan(self, monkeypatch: pytest.MonkeyPatch) -> None:
-        output = ScanOutput.model_validate(
-            {"contains_food": True, "dish_label": "Ndolé", "confidence": 0.9, "alternatives": [], "items": []}
-        )
+        output = ScanOutput.model_validate({"contains_food": True, "dishes": [{"label": "Ndolé", "confidence": 0.9}]})
         result = foodscan.ScanResult(
             succeeded=True, failure_reason=None, output=output, low_confidence=False, model="t", prompt_version="t"
         )

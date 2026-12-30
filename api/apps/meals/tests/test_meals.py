@@ -155,13 +155,15 @@ class TestAnalyses:
         )
         assert [i["grams"] for i in body["items"]] == [150.0, 90.0, 240.0]
 
-    def test_visible_component_missing_from_the_recipe_is_added(
+    def test_a_found_recipe_is_authoritative(
         self, api: APIClient, catalog: dict[str, Any], scan: dict[str, Any]
     ) -> None:
         dish = Dish.objects.create(
-            name={"fr": "Attiéké nature"}, country="CI", standard_portion_g=250, status="published"
+            name={"fr": "Attiéké nature"}, country="CI", standard_portion_g=300, status="published"
         )
+        water = nutrition.save_food(food=Food(name={"fr": "Eau du robinet"}, status=ContentStatus.PUBLISHED))
         DishComponent.objects.create(dish=dish, food=catalog["attieke"], grams=250)
+        DishComponent.objects.create(dish=dish, food=water, grams=50)
         nutrition.refresh_dish(dish=dish)
         nutrition.save_food(food=Food(name={"fr": "Oignon"}, kcal=40, status=ContentStatus.PUBLISHED))
         body = self._run_with(
@@ -169,10 +171,8 @@ class TestAnalyses:
             scan,
             {"dishes": [{"label": "Attiéké nature", "confidence": 0.9, "visible_components": ["oignon"]}]},
         )
-        assert [(i["label"], i["grams"], i.get("estimated")) for i in body["items"]] == [
-            ("Attiéké", 250.0, None),
-            ("Oignon", 30.0, True),
-        ]
+        # Ni l'ingrédient vu hors fiche, ni l'eau de cuisson (aucun nutriment) : la fiche seule.
+        assert [(i["label"], i["grams"]) for i in body["items"]] == [("Attiéké", 250.0)]
 
     def test_visible_components_choose_the_variant(
         self, api: APIClient, catalog: dict[str, Any], scan: dict[str, Any]

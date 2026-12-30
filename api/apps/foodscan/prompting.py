@@ -23,7 +23,7 @@ from typing import Any
 from apps.foodscan.regions import normalize_country, region_label, region_of
 from apps.foodscan.schemas import ConfusionHint, DishHint, clean_label
 
-PROMPT_VERSION = "foodscan-v2.0"
+PROMPT_VERSION = "foodscan-v2.1"
 
 LANGUAGE_NAMES = {
     "fr": "français",
@@ -62,11 +62,20 @@ RULES = """RÈGLES :
   par une description. S'il correspond à une fiche connue, recopie exactement
   sa clé dans key ; sinon key = null. Ne cherche PAS à deviner d'où vient le
   plat : nomme seulement ce que tu vois.
-- visible_components : les ingrédients que tu VOIS dans ce plat (viande,
-  poisson, légumes, féculent, sauce), en mots simples. Pas de quantités.
-- extras : les aliments servis À PART des plats (pain, fruit, boisson, œuf,
-  plantain frit, beignet…), un par aliment. N'y répète pas un ingrédient déjà
-  compris dans un plat.
+- Un plat est une préparation (riz gras, ndolé, thiéboudienne, salade). Un
+  morceau de viande, de poisson ou de saucisse posé SUR ou À CÔTÉ d'un
+  féculent n'est PAS un plat : c'est un aliment à part (extras), avec sa
+  propre portion. Une assiette de riz avec une cuisse de poulet = 1 plat
+  (le riz) + 1 extra (la cuisse de poulet).
+- visible_components : les ALIMENTS identifiables mélangés DANS ce plat
+  (« poulet », « carotte », « crevettes », « arachide »), en mots simples. Jamais
+  une partie ou un aspect (« peau », « chair », « partie frite », « grains »),
+  ni un assaisonnement invisible (« épices », « sel », « huile »). Pas de
+  quantités. Liste vide si rien n'est distinct.
+- extras : les aliments servis À PART des plats (morceau de viande ou de
+  poisson, saucisse, œuf, pain, fruit, boisson, plantain frit, beignet…), un
+  par aliment, nommé simplement et précisément (« cuisse de poulet rôtie »,
+  « saucisse grillée »). N'y répète pas un ingrédient déjà compris dans un plat.
 - portion : la taille de CHAQUE plat ou aliment servi, comparée à une portion
   habituelle d'adulte. Sers-toi de l'assiette, des couverts ou de la main
   comme échelle. Valeurs permises : "petite", "normale", "grande",

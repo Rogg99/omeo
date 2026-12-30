@@ -72,7 +72,7 @@ class ScanTests(TestCase):
         self.assertFalse(result.low_confidence)
         self.assertEqual(result.output.dish_key, "ndole")  # type: ignore[union-attr]
         self.assertEqual(result.cost_usd_micros, 900)
-        self.assertEqual(result.prompt_version, "foodscan-v2.0")
+        self.assertEqual(result.prompt_version, "foodscan-v2.1")
 
     def test_low_confidence(self) -> None:
         result = services.scan_photo(

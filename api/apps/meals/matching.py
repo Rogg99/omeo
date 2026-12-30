@@ -10,8 +10,9 @@ part) ; ce module calcule. À scan identique, résultat identique :
    fiche, jamais une supposition de l'IA.
 2. Variante : parmi les fiches presque aussi proches que la meilleure, celle
    dont la composition recouvre le plus d'ingrédients vus.
-3. Grammes : composition de la fiche × facteur de portion. Un ingrédient bien
-   visible absent de la fiche s'ajoute pour une quantité forfaitaire.
+3. Grammes : composition de la fiche × facteur de portion (sans l'eau de
+   cuisson, inerte). La fiche fait foi : rien ne s'y ajoute. Un plat introuvable
+   garde ses ingrédients vus, au forfait.
 4. Aliment à part : portion par défaut de l'aliment × facteur de portion.
 
 Ce qui ne se retrouve pas part dans `unmatched`, pour que l'utilisateur corrige.
@@ -27,12 +28,13 @@ from apps.core import settings_store
 from apps.core.i18n import resolve
 from apps.foodscan.schemas import ScanDish, ScanExtra, ScanOutput
 from apps.nutrition import services as nutrition
+from apps.nutrition.calculations import NUTRIENT_KEYS
 from apps.nutrition.models import Dish, Food
 
 PORTION_FACTORS: Final = {"petite": 0.6, "normale": 1.0, "grande": 1.5, "tres_grande": 2.0}
 # Deux fiches à moins de cet écart de similarité sont des variantes : la composition départage.
 VARIANT_MARGIN: Final = 0.1
-# Ingrédient vu mais absent de la fiche, pour une portion normale.
+# Ingrédient vu d'un plat introuvable, pour une portion normale.
 ADDED_COMPONENT_G: Final = 30
 # Aliment sans portion par défaut renseignée.
 FALLBACK_PORTION_G: Final = 100
@@ -53,6 +55,10 @@ def portion_factor(portion: str) -> Decimal:
 
 def _grams(value: Decimal) -> Decimal:
     return value.quantize(Decimal("0.1"))
+
+
+def _is_inert(food: Food) -> bool:
+    return all(not getattr(food, key) for key in NUTRIENT_KEYS)
 
 
 def _payload(food: Food, grams: Decimal, confidence: float | None, *, estimated: bool = False) -> dict[str, Any]:
@@ -107,20 +113,18 @@ class _Matcher:
                 result.items.append(_payload(food, ADDED_COMPONENT_G * factor, scanned.confidence, estimated=True))
             result.dishes.append({**trace, "dish_id": None})
             return None
-        components = list(dish.components.select_related("food"))
-        for component in components:
+        # Fiche retrouvée : elle fait foi. Les ingrédients vus ont servi à choisir la variante, rien n'est ajouté
+        # (un « vu » imprécis, comme « peau » ou « épices », tomberait sur un aliment au hasard).
+        for component in dish.components.select_related("food"):
+            if _is_inert(component.food):
+                continue  # eau de cuisson : aucun nutriment, une ligne inutile pour l'utilisateur
             result.items.append(_payload(component.food, component.grams * factor, scanned.confidence))
-        known = {c.food_id for c in components}
-        added = [f for f in seen_foods if f.pk not in known]
-        for food in added:
-            result.items.append(_payload(food, ADDED_COMPONENT_G * factor, scanned.confidence, estimated=True))
         result.dishes.append(
             {
                 **trace,
                 "dish_id": str(dish.pk),
                 "country": dish.country,
                 "foreign": bool(self.country and dish.country and dish.country != self.country),
-                "added": [str(f.pk) for f in added],
             }
         )
         return dish

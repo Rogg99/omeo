@@ -3,13 +3,14 @@
 # Import publié directement (décision du 2026-12-30) : manage.py import_dishes seeds/catalog/dishes/MR.yaml --publish
 country: MR
 dishes:
-  thieboudienne_mauritanien:
+  thieboudienne:
     name:
-      fr: Thieboudienne mauritanien
-      en: Thieboudienne mauritanien
+      fr: Thieboudienne
+      en: Thieboudienne
     aliases:
     - ceebu jen
     - thieb
+    - Thieboudienne mauritanien
     portion_g: 550
     components:
       wafct2019:01_037: 110
@@ -406,12 +407,12 @@ dishes:
     - 'confiance C ; priorité C ; ligne #774 de docs/meals_db/Plats-Afrique-ouest.xlsx'
     - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
     - 'référence : estimation à partir de recettes types'
-  salade_mauritanienne:
+  salade:
     name:
-      fr: Salade mauritanienne
-      en: Salad mauritanienne
+      fr: Salade
+      en: Salad
     aliases:
-    - salade
+    - Salade mauritanienne
     portion_g: 200
     components:
       wafct2019:04_040: 80

@@ -3,12 +3,12 @@
 # Import publié directement (décision du 2026-12-30) : manage.py import_dishes seeds/catalog/dishes/DZ.yaml --publish
 country: DZ
 dishes:
-  couscous_algerien:
+  couscous:
     name:
-      fr: Couscous algérien
-      en: Couscous algérien
+      fr: Couscous
+      en: Couscous
     aliases:
-    - couscous
+    - Couscous algérien
     - kesksou
     portion_g: 550
     components:

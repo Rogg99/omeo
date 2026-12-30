@@ -22,7 +22,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(1, os.path.join(HERE, "..", "enrichissement"))
 from build_region import REGIONS  # noqa: E402
-from seeds import NON_NUTRITIVE, SOURCE, WATER, english, slug  # noqa: E402
+from seeds import NON_NUTRITIVE, SOURCE, WATER, english, slug, strip_country  # noqa: E402
 from vocab_afrique import V  # noqa: E402
 
 ISO = {
@@ -46,7 +46,8 @@ def csv_codes(foods: Path) -> dict[str, set[str]]:
 
 
 def dish_entry(n: int, row: tuple, region: str, codes: dict[str, set[str]]) -> dict | None:
-    _, name, _, prio, conf, portion, ingr, note, aliases, srcs = row
+    _, original, _, prio, conf, portion, ingr, note, aliases, srcs = row
+    name = strip_country(original)
     components: dict[str, Decimal] = {}
     nutritive = Decimal(0)
     for token in ingr.split():
@@ -68,6 +69,8 @@ def dish_entry(n: int, row: tuple, region: str, codes: dict[str, set[str]]) -> d
     if water >= 5:
         components[WATER] = components.get(WATER, Decimal(0)) + water
     alias_list = [a.strip() for a in aliases.split(",") if a.strip()]
+    if original != name:
+        alias_list.append(original)
     for part in re.split(r"[()/]", name):  # « Kumu (Okok) » → kumu, okok
         if part.strip() and part.strip().casefold() != name.casefold():
             alias_list.append(part.strip())
@@ -110,10 +113,10 @@ def main(catalog: str) -> None:
             skipped = []
             for n in sorted(k for k, r in rows.items() if r[0] == country):
                 entry = dish_entry(n, rows[n], region, codes)
-                name = rows[n][1]
                 if entry is None:
-                    skipped.append(f"{name} (aucun ingrédient nutritif dans les tables)")
+                    skipped.append(f"{rows[n][1]} (aucun ingrédient nutritif dans les tables)")
                     continue
+                name = entry["name"]["fr"]
                 if name.casefold() in names:  # même nom : une seule fiche, autres noms fusionnés
                     target = dishes[names[name.casefold()]]
                     target["aliases"] = sorted(set(target["aliases"]) | set(entry["aliases"]), key=lambda a: (a.casefold(), a))

@@ -61,11 +61,12 @@ dishes:
     - 'remarque : riz à part'
     - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
     - 'référence : WP'
-  biryani_mauricien:
+  biryani:
     name:
-      fr: Biryani mauricien
-      en: Biryani mauricien
+      fr: Biryani
+      en: Biryani
     aliases:
+    - Biryani mauricien
     - briani
     portion_g: 500
     components:

@@ -212,12 +212,12 @@ dishes:
     - 'confiance C ; priorité Q ; ligne #62 de docs/meals_db/Plats-Afrique-est.xlsx'
     - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
     - 'référence : WP'
-  lasagna_erythreenne:
+  lasagna:
     name:
-      fr: Lasagna érythréenne
-      en: Lasagna érythréenne
+      fr: Lasagna
+      en: Lasagna
     aliases:
-    - lasagna
+    - Lasagna érythréenne
     portion_g: 300
     components:
       wafct2019:01_052: 70
@@ -716,11 +716,12 @@ dishes:
     - 'confiance C ; priorité B ; ligne #94 de docs/meals_db/Plats-Afrique-est.xlsx'
     - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
     - 'référence : estimation à partir de recettes types'
-  cappuccino_erythreen:
+  cappuccino:
     name:
-      fr: Cappuccino érythréen
-      en: Cappuccino érythréen
+      fr: Cappuccino
+      en: Cappuccino
     aliases:
+    - Cappuccino érythréen
     - macchiato
     portion_g: 150
     components:

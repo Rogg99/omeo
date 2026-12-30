@@ -463,11 +463,12 @@ dishes:
     - 'confiance C ; priorité B ; ligne #529 de docs/meals_db/Plats-Afrique-est.xlsx'
     - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
     - 'référence : estimation à partir de recettes types'
-  cafe_malgache:
+  cafe:
     name:
-      fr: Café malgache
-      en: Coffee malgache
+      fr: Café
+      en: Coffee
     aliases:
+    - Café malgache
     - kafe
     portion_g: 100
     components:

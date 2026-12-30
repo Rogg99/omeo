@@ -4,11 +4,12 @@
 # Non générés : Olives (aucun ingrédient nutritif dans les tables)
 country: TN
 dishes:
-  couscous_tunisien:
+  couscous:
     name:
-      fr: Couscous tunisien
-      en: Couscous tunisien
+      fr: Couscous
+      en: Couscous
     aliases:
+    - Couscous tunisien
     - kousksi
     portion_g: 550
     components:
@@ -84,12 +85,12 @@ dishes:
     - 'confiance C ; priorité Q ; ligne #104 de docs/meals_db/Plats-Afrique-nord.xlsx'
     - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
     - 'référence : WP'
-  chakchouka_tunisienne:
+  chakchouka:
     name:
-      fr: Chakchouka tunisienne
-      en: Chakchouka tunisienne
+      fr: Chakchouka
+      en: Chakchouka
     aliases:
-    - chakchouka
+    - Chakchouka tunisienne
     portion_g: 300
     components:
       wafct2019:04_049: 100
@@ -192,12 +193,13 @@ dishes:
     - 'confiance C ; priorité C ; ligne #110 de docs/meals_db/Plats-Afrique-nord.xlsx'
     - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
     - 'référence : WP'
-  tajine_tunisien:
+  tajine:
     name:
-      fr: Tajine tunisien
-      en: Tajine tunisien
+      fr: Tajine
+      en: Tajine
     aliases:
     - tajine malsouka
+    - Tajine tunisien
     portion_g: 200
     components:
       wafct2019:08_001: 100
@@ -330,12 +332,14 @@ dishes:
     - 'confiance C ; priorité Q ; ligne #118 de docs/meals_db/Plats-Afrique-nord.xlsx'
     - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
     - 'référence : WP'
-  sandwich_tunisien:
+  sandwich:
     name:
-      fr: Sandwich tunisien
-      en: Sandwich tunisien
+      fr: Sandwich
+      en: Sandwich
     aliases:
     - casse-croute
+    - Sandwich tunisien
+    - sandwich tunisien
     portion_g: 350
     components:
       wafct2019:01_045: 150
@@ -505,11 +509,12 @@ dishes:
     - 'confiance C ; priorité C ; ligne #128 de docs/meals_db/Plats-Afrique-nord.xlsx'
     - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
     - 'référence : estimation à partir de recettes types'
-  salade_tunisienne:
+  salade:
     name:
-      fr: Salade tunisienne
-      en: Salad tunisienne
+      fr: Salade
+      en: Salad
     aliases:
+    - Salade tunisienne
     - salata
     portion_g: 250
     components:

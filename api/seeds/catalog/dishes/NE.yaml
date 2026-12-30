@@ -581,12 +581,12 @@ dishes:
     - 'confiance C ; priorité C ; ligne #183 de docs/meals_db/Plats-Afrique-ouest.xlsx'
     - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
     - 'référence : estimation à partir de recettes types'
-  salade_nigerienne:
+  salade:
     name:
-      fr: Salade nigérienne
-      en: Salad nigérienne
+      fr: Salade
+      en: Salad
     aliases:
-    - salade
+    - Salade nigérienne
     portion_g: 200
     components:
       wafct2019:04_040: 80

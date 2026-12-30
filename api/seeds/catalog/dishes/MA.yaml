@@ -451,12 +451,13 @@ dishes:
     - 'confiance C ; priorité Q ; ligne #24 de docs/meals_db/Plats-Afrique-nord.xlsx'
     - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
     - 'référence : estimation à partir de recettes types'
-  lentilles_a_la_marocaine:
+  lentilles:
     name:
-      fr: Lentilles à la marocaine
-      en: Lentilles with marocaine
+      fr: Lentilles
+      en: Lentilles
     aliases:
     - adas
+    - Lentilles à la marocaine
     portion_g: 350
     components:
       wafct2019:03_030: 80
@@ -576,11 +577,13 @@ dishes:
     - 'confiance C ; priorité F ; ligne #31 de docs/meals_db/Plats-Afrique-nord.xlsx'
     - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
     - 'référence : WP'
-  salade_marocaine:
+  salade:
     name:
-      fr: Salade marocaine
-      en: Salad marocaine
-    aliases: []
+      fr: Salade
+      en: Salad
+    aliases:
+    - Salade marocaine
+    - salade marocaine
     portion_g: 200
     components:
       wafct2019:04_021: 120

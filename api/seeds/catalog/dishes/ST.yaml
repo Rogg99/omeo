@@ -61,12 +61,12 @@ dishes:
     - 'confiance C ; priorité C ; ligne #353 de docs/meals_db/Plats-Afrique-centrale.xlsx'
     - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
     - 'référence : estimation à partir de recettes types'
-  cachupa_santomeenne:
+  cachupa:
     name:
-      fr: Cachupa santoméenne
-      en: Cachupa São Tomé
+      fr: Cachupa
+      en: Cachupa
     aliases:
-    - cachupa
+    - Cachupa santoméenne
     portion_g: 400
     components:
       fctcb2023:1016: 50

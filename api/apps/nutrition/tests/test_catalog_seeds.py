@@ -162,3 +162,30 @@ class TestGenericLabelsMatchBaseFoods:
         food = nutrition.match_food(label=label)
         assert food is not None, label
         assert food.source_ref in ref.split("|"), (label, food.name)
+
+
+class TestDishNamesWithoutCountry:
+    def test_renames_imported_names_only(self) -> None:
+        from importlib import import_module
+
+        from django.apps import apps as django_apps
+
+        migration = import_module("apps.nutrition.migrations.0002_dish_names_without_country")
+        imported = Dish.objects.create(
+            name={"fr": "Riz au gras congolais", "en": "Riz au gras Congolese"},
+            aliases=["riz gras"],
+            country="CG",
+            standard_portion_g=350,
+            status=ContentStatus.PUBLISHED,
+        )
+        edited = Dish.objects.create(
+            name={"fr": "Couscous du chef"}, country="DZ", standard_portion_g=400, status=ContentStatus.PUBLISHED
+        )
+        migration.rename(django_apps, None)
+        imported.refresh_from_db()
+        edited.refresh_from_db()
+        assert imported.name == {"fr": "Riz au gras", "en": "Riz au gras"}
+        assert imported.aliases == ["riz gras", "Riz au gras congolais"]
+        assert "riz au gras congolais" in imported.search_text
+        assert edited.name == {"fr": "Couscous du chef"}
+        assert nutrition.match_dish(label="riz au gras congolais", country="CG") == imported

@@ -702,15 +702,16 @@ dishes:
     - 'confiance C ; priorité Q ; ligne #189 de docs/meals_db/Plats-Afrique-centrale.xlsx'
     - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
     - 'référence : estimation à partir de recettes types'
-  kitfo_steak_tartare_congolais:
+  kitfo_steak_tartare:
     name:
-      fr: Kitfo / Steak tartare congolais
-      en: Kitfo / Steak tartare Congolese
+      fr: Kitfo / Steak tartare
+      en: Kitfo / Steak tartare
     aliases:
     - Kitfo
     - kitfo
+    - Kitfo / Steak tartare congolais
+    - Steak tartare
     - steak tartare
-    - Steak tartare congolais
     portion_g: 150
     components:
       fctcb2023:70040: 150

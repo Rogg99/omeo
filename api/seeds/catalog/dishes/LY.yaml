@@ -23,11 +23,12 @@ dishes:
     - 'confiance C ; priorité F ; ligne #151 de docs/meals_db/Plats-Afrique-nord.xlsx'
     - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
     - 'référence : WP'
-  couscous_libyen:
+  couscous:
     name:
-      fr: Couscous libyen
-      en: Couscous libyen
+      fr: Couscous
+      en: Couscous
     aliases:
+    - Couscous libyen
     - kuskus
     portion_g: 550
     components:
@@ -284,12 +285,13 @@ dishes:
     - 'confiance C ; priorité F ; ligne #166 de docs/meals_db/Plats-Afrique-nord.xlsx'
     - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
     - 'référence : estimation à partir de recettes types'
-  the_rouge_libyen:
+  the_rouge:
     name:
-      fr: Thé rouge libyen
-      en: Tea rouge libyen
+      fr: Thé rouge
+      en: Tea rouge
     aliases:
     - shahi
+    - Thé rouge libyen
     portion_g: 100
     components:
       wafct2019:12_008: 100
@@ -392,11 +394,12 @@ dishes:
     - 'confiance C ; priorité C ; ligne #173 de docs/meals_db/Plats-Afrique-nord.xlsx'
     - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
     - 'référence : estimation à partir de recettes types'
-  shakshouka_libyenne:
+  shakshouka:
     name:
-      fr: Shakshouka libyenne
-      en: Shakshouka libyenne
+      fr: Shakshouka
+      en: Shakshouka
     aliases:
+    - Shakshouka libyenne
     - shakshuka
     portion_g: 300
     components:

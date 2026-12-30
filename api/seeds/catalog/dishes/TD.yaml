@@ -263,12 +263,12 @@ dishes:
     - 'confiance C ; priorité C ; ligne #263 de docs/meals_db/Plats-Afrique-centrale.xlsx'
     - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
     - 'référence : estimation à partir de recettes types'
-  kilichi_tchadien:
+  kilichi:
     name:
-      fr: Kilichi tchadien
-      en: Kilichi Chadian
+      fr: Kilichi
+      en: Kilichi
     aliases:
-    - kilichi
+    - Kilichi tchadien
     portion_g: 60
     components:
       fctcb2023:7006: 50
@@ -465,15 +465,16 @@ dishes:
     - 'remarque : huile de sésame ≈ huile'
     - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
     - 'référence : estimation à partir de recettes types'
-  tamia_falafels_tchadiens:
+  tamia_falafels:
     name:
-      fr: Tamia (Falafels tchadiens)
-      en: Tamia (Falafels Chadian)
+      fr: Tamia (Falafels)
+      en: Tamia (Falafels)
     aliases:
     - falafel
-    - Falafels tchadiens
+    - Falafels
     - Tamia
     - tamia
+    - Tamia (Falafels tchadiens)
     portion_g: 120
     components:
       wafct2019:03_024: 50
@@ -644,15 +645,16 @@ dishes:
     - 'remarque : sauce à part'
     - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
     - 'référence : estimation à partir de recettes types'
-  riz_au_gras_riz_wolof_tchadien:
+  riz_au_gras_riz_wolof:
     name:
-      fr: Riz au gras (Riz wolof tchadien)
-      en: Rice with gras (rice wolof Chadian)
+      fr: Riz au gras (Riz wolof)
+      en: Rice with gras (rice wolof)
     aliases:
     - Riz au gras
     - riz au gras
+    - Riz au gras (Riz wolof tchadien)
+    - Riz wolof
     - riz wolof
-    - Riz wolof tchadien
     portion_g: 350
     components:
       fctcb2023:10181: 90
@@ -803,15 +805,16 @@ dishes:
     - 'confiance C ; priorité F ; ligne #291 de docs/meals_db/Plats-Afrique-centrale.xlsx'
     - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
     - 'référence : estimation à partir de recettes types'
-  chai_the_tchadien:
+  chai_the:
     name:
-      fr: Chai (Thé tchadien)
-      en: Chai (tea Chadian)
+      fr: Chai (Thé)
+      en: Chai (tea)
     aliases:
     - Chai
     - chai
+    - Chai (Thé tchadien)
     - the
-    - Thé tchadien
+    - Thé
     portion_g: 200
     components:
       fctcb2023:10012: 200

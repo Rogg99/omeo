@@ -735,14 +735,15 @@ dishes:
     - 'confiance C ; priorité Q ; ligne #43 de docs/meals_db/Plats-Afrique-est.xlsx'
     - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
     - 'référence : estimation à partir de recettes types'
-  pasta_spaghetti_a_l_ethiopienne:
+  pasta_spaghetti:
     name:
-      fr: Pasta (spaghetti à l'éthiopienne)
-      en: Pasta (spaghetti à l'éthiopienne)
+      fr: Pasta (spaghetti)
+      en: Pasta (spaghetti)
     aliases:
     - Pasta
     - pasta
-    - spaghetti à l'éthiopienne
+    - Pasta (spaghetti à l'éthiopienne)
+    - spaghetti
     portion_g: 400
     components:
       wafct2019:01_052: 100
@@ -785,12 +786,13 @@ dishes:
     - 'confiance C ; priorité F ; ligne #46 de docs/meals_db/Plats-Afrique-est.xlsx'
     - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
     - 'référence : estimation à partir de recettes types'
-  mandazi_ethiopien:
+  mandazi:
     name:
-      fr: Mandazi éthiopien
-      en: Mandazi éthiopien
+      fr: Mandazi
+      en: Mandazi
     aliases:
     - bombolino
+    - Mandazi éthiopien
     portion_g: 100
     components:
       wafct2019:01_043: 45

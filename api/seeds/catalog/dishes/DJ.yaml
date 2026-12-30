@@ -175,12 +175,13 @@ dishes:
     - 'confiance C ; priorité Q ; ligne #110 de docs/meals_db/Plats-Afrique-est.xlsx'
     - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
     - 'référence : estimation à partir de recettes types'
-  spaghetti_djiboutien:
+  spaghetti:
     name:
-      fr: Spaghetti djiboutien
-      en: Spaghetti djiboutien
+      fr: Spaghetti
+      en: Spaghetti
     aliases:
     - baasto
+    - Spaghetti djiboutien
     portion_g: 400
     components:
       wafct2019:01_052: 100

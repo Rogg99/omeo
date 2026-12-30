@@ -62,6 +62,30 @@ EN = [  # traduction par mots des noms descriptifs ; les noms propres de plats r
 ]
 
 
+# Gentilés retirés des noms de plats (« Riz au gras congolais » → « Riz au gras ») : le pays est déjà celui de
+# la fiche. Le nom complet reste en autre nom, pour la recherche.
+NATIONALITIES = (
+    "congolais", "gabonais", "camerounais", "ivoirien", "sénégalais", "malien", "burkinabè", "nigérian", "ghanéen",
+    "togolais", "béninois", "équato-guinéen", "bissau-guinéen", "guinéen", "tchadien", "centrafricain", "santoméen",
+    "marocain", "algérien", "tunisien", "libyen", "égyptien", "sud-soudanais", "soudanais", "éthiopien", "érythréen",
+    "djiboutien", "somalien", "kényan", "ougandais", "tanzanien", "rwandais", "burundais", "malgache", "mauricien",
+    "seychellois", "comorien", "sud-africain", "namibien", "botswanais", "zimbabwéen", "zambien", "malawite",
+    "mozambicain", "angolais", "nigérien", "mauritanien", "cap-verdien", "capverdien", "gambien", "libérien",
+    "sierra-léonais", "swazi", "lesothan",
+)
+_GENTILE = "(?:" + "|".join(re.escape(n) for n in NATIONALITIES) + ")(?:ne|nes|e|es|s)?"
+_COUNTRY_WORDS = re.compile(rf"\s*(?:à la |à l'|à l’)?(?<![\w-]){_GENTILE}(?![\w-])", re.IGNORECASE)
+
+
+def strip_country(name: str) -> str:
+    """Nom du plat sans gentilé ; inchangé s'il ne resterait rien d'utile."""
+    out = _COUNTRY_WORDS.sub("", name)
+    out = re.sub(r"\(\s*\)", "", out)
+    out = re.sub(r"\s+([),])", r"\1", out)
+    out = re.sub(r"\s{2,}", " ", out).strip(" /-–,")
+    return out if len(out) >= 3 else name
+
+
 def slug(text: str) -> str:
     ascii_ = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
     return re.sub(r"[^a-z0-9]+", "_", ascii_.lower()).strip("_")[:60]
@@ -107,7 +131,7 @@ def foods_csv(raws: Path, out: Path) -> dict[str, set[str]]:
     ws = openpyxl.load_workbook(raws / "WAFCT_2019.xlsx", read_only=True, data_only=True)["05 NV_sum_57 (per 100g EP)"]
     skipped = 0
     with (out / "wafct2019.csv").open("w", encoding="utf-8", newline="") as f:
-        w = csv.writer(f)
+        w = csv.writer(f, lineterminator="\n")
         w.writerow(HEADER)
         for r in ws.iter_rows(min_row=4, values_only=True):
             code = cell(r[0])
@@ -124,7 +148,7 @@ def foods_csv(raws: Path, out: Path) -> dict[str, set[str]]:
     ws = openpyxl.load_workbook(raws / "FCT_CBC_database.xlsx", read_only=True, data_only=True)["UserDB_Abbrev"]
     seen: Counter = Counter()
     with (out / "fctcb2023.csv").open("w", encoding="utf-8", newline="") as f:
-        w = csv.writer(f)
+        w = csv.writer(f, lineterminator="\n")
         w.writerow(HEADER)
         for r in list(ws.iter_rows(values_only=True))[2:]:
             if not (cell(r[0]).isdigit() and cell(r[1]).isdigit() and cell(r[3])):
@@ -153,7 +177,8 @@ def dishes_yaml(names: dict[int, str], codes: dict[str, set[str]], out: Path) ->
         skipped = []
         for n in range(first, last + 1):
             prio, conf, portion, ingr, note, aliases, srcs = D[n]
-            name = names[n]
+            original = names[n]
+            name = strip_country(original)
             components: dict[str, Decimal] = {}
             nutritive = Decimal(0)
             for token in ingr.split():
@@ -180,6 +205,8 @@ def dishes_yaml(names: dict[int, str], codes: dict[str, set[str]], out: Path) ->
             for part in re.split(r"[()/]", name):  # « Kumu (Okok gabonais) » → kumu, okok gabonais
                 if part.strip() and part.strip().casefold() != name.casefold():
                     alias_list.append(part.strip())
+            if original != name:
+                alias_list.append(original)
             fold = name.casefold()
             if fold in by_name:  # même nom dans le pays : un seul plat, autres noms fusionnés
                 target = dishes[by_name[fold]]
@@ -209,7 +236,7 @@ def dishes_yaml(names: dict[int, str], codes: dict[str, set[str]], out: Path) ->
         if skipped:
             header += "# Non générés : " + " ; ".join(skipped) + "\n"
         body = yaml.safe_dump({"country": iso, "dishes": dishes}, allow_unicode=True, sort_keys=False, width=120)
-        (out / f"{iso}.yaml").write_text(header + body, encoding="utf-8")
+        (out / f"{iso}.yaml").write_text(header + body, encoding="utf-8", newline="\n")
         print(f"{iso}.yaml : {len(dishes)} plats ({len(skipped)} non générés)")
 
 
@@ -295,7 +322,7 @@ def west_africa_yaml(raws: Path, codes: dict[str, set[str]], out: Path) -> None:
         "# Import publié directement (décision du 2026-12-30) : manage.py import_dishes seeds/catalog/dishes/BF.yaml --publish\n"
     )
     body = yaml.safe_dump({"country": "BF", "dishes": dishes}, allow_unicode=True, sort_keys=False, width=120)
-    (out / "BF.yaml").write_text(header + body, encoding="utf-8")
+    (out / "BF.yaml").write_text(header + body, encoding="utf-8", newline="\n")
     print(f"BF.yaml : {len(dishes)} plats (recettes pesées WAFCT)")
 
 

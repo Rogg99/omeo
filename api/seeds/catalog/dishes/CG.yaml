@@ -881,12 +881,12 @@ dishes:
     - 'confiance C ; priorité C ; ligne #146 de docs/meals_db/Plats-Afrique-centrale.xlsx'
     - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
     - 'référence : estimation à partir de recettes types'
-  riz_au_gras_congolais:
+  riz_au_gras:
     name:
-      fr: Riz au gras congolais
-      en: Rice with gras Congolese
+      fr: Riz au gras
+      en: Rice with gras
     aliases:
-    - riz au gras
+    - Riz au gras congolais
     - riz gras
     portion_g: 350
     components:

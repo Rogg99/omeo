@@ -273,11 +273,12 @@ dishes:
     - 'confiance C ; priorité C ; ligne #266 de docs/meals_db/Plats-Afrique-nord.xlsx'
     - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
     - 'référence : estimation à partir de recettes types'
-  riz_soudanais:
+  riz:
     name:
-      fr: Riz soudanais
-      en: Rice soudanais
+      fr: Riz
+      en: Rice
     aliases:
+    - Riz soudanais
     - ruz
     portion_g: 400
     components:
@@ -677,12 +678,12 @@ dishes:
     - 'confiance C ; priorité C ; ligne #292 de docs/meals_db/Plats-Afrique-nord.xlsx'
     - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
     - 'référence : estimation à partir de recettes types'
-  akara_soudanaise:
+  akara:
     name:
-      fr: Akara soudanaise
-      en: Akara soudanaise
+      fr: Akara
+      en: Akara
     aliases:
-    - akara
+    - Akara soudanaise
     portion_g: 150
     components:
       wafct2019:03_004: 60

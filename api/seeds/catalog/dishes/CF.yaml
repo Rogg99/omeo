@@ -193,12 +193,12 @@ dishes:
     - 'remarque : doublon de 131'
     - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
     - 'référence : estimation à partir de recettes types'
-  chikwangue_centrafricaine:
+  chikwangue:
     name:
-      fr: Chikwangue centrafricaine
-      en: Chikwangue Central African
+      fr: Chikwangue
+      en: Chikwangue
     aliases:
-    - chikwangue
+    - Chikwangue centrafricaine
     portion_g: 250
     components:
       fctcb2023:20030: 250
@@ -282,12 +282,12 @@ dishes:
     - 'confiance C ; priorité F ; ligne #215 de docs/meals_db/Plats-Afrique-centrale.xlsx'
     - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
     - 'référence : estimation à partir de recettes types'
-  bongo_o_centrafricain:
+  bongo_o:
     name:
-      fr: Bongo'o centrafricain
-      en: Bongo'o Central African
+      fr: Bongo'o
+      en: Bongo'o
     aliases:
-    - bongo'o
+    - Bongo'o centrafricain
     portion_g: 300
     components:
       fctcb2023:12030: 120
@@ -710,12 +710,12 @@ dishes:
     - 'confiance C ; priorité C ; ligne #238 de docs/meals_db/Plats-Afrique-centrale.xlsx'
     - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
     - 'référence : estimation à partir de recettes types'
-  riz_au_gras_centrafricain:
+  riz_au_gras:
     name:
-      fr: Riz au gras centrafricain
-      en: Rice with gras Central African
+      fr: Riz au gras
+      en: Rice with gras
     aliases:
-    - riz au gras
+    - Riz au gras centrafricain
     portion_g: 350
     components:
       fctcb2023:10181: 90

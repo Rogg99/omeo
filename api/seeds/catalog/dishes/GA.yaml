@@ -200,15 +200,16 @@ dishes:
     - 'remarque : huile de palme retenue'
     - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
     - 'référence : estimation à partir de recettes types'
-  kumu_okok_gabonais:
+  kumu_okok:
     name:
-      fr: Kumu (Okok gabonais)
-      en: Kumu (Okok Gabonese)
+      fr: Kumu (Okok)
+      en: Kumu (Okok)
     aliases:
     - Kumu
     - kumu
+    - Kumu (Okok gabonais)
     - nkumu
-    - Okok gabonais
+    - Okok
     - okok gabonais
     portion_g: 280
     components:
@@ -588,13 +589,13 @@ dishes:
     - 'confiance C ; priorité C ; ligne #29 de docs/meals_db/Plats-Afrique-centrale.xlsx'
     - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
     - 'référence : estimation à partir de recettes types'
-  folon_gabonais:
+  folon:
     name:
-      fr: Folon gabonais
-      en: Folon Gabonese
+      fr: Folon
+      en: Folon
     aliases:
     - amarante sautee
-    - folon
+    - Folon gabonais
     - folong
     portion_g: 250
     components:
@@ -870,13 +871,13 @@ dishes:
     - 'remarque : chair comestible'
     - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
     - 'référence : estimation à partir de recettes types'
-  riz_au_gras_gabonais:
+  riz_au_gras:
     name:
-      fr: Riz au gras gabonais
-      en: Rice with gras Gabonese
+      fr: Riz au gras
+      en: Rice with gras
     aliases:
     - jollof
-    - riz au gras
+    - Riz au gras gabonais
     - riz gras
     portion_g: 350
     components:

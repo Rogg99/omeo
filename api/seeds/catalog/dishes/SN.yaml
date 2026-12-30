@@ -589,11 +589,12 @@ dishes:
     - 'remarque : riz à part'
     - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
     - 'référence : estimation à partir de recettes types'
-  chakchouka_senegalaise:
+  chakchouka:
     name:
-      fr: Chakchouka sénégalaise
-      en: Chakchouka sénégalaise
+      fr: Chakchouka
+      en: Chakchouka
     aliases:
+    - Chakchouka sénégalaise
     - oeufs sauce tomate
     portion_g: 300
     components:

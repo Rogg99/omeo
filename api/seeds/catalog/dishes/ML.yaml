@@ -567,13 +567,14 @@ dishes:
     - 'confiance C ; priorité C ; ligne #79 de docs/meals_db/Plats-Afrique-ouest.xlsx'
     - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
     - 'référence : estimation à partir de recettes types'
-  the_malien:
+  the:
     name:
-      fr: Thé malien
-      en: Tea malien
+      fr: Thé
+      en: Tea
     aliases:
     - ataya malien
     - the
+    - Thé malien
     portion_g: 150
     components:
       wafct2019:12_008: 150

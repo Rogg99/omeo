@@ -45,6 +45,7 @@ Le cœur de la valeur produit : sans aliments, l'analyse IA ne peut rapprocher a
 
 **Règles :**
 - `import_foods <fichier.csv> --source wafct2019` : correspondance des colonnes vers nos champs (`kcal`, `protein_g`, `carbs_g`, `sugars_g`, `fat_g`, `saturated_fat_g`, `fiber_g`, `salt_g`). Le sel vient du sodium, avec sel = sodium × 2,5.
+- `--source fctcb2023` : table CIFOR 2023 du bassin du Congo ; les noms locaux deviennent des autres noms. Seeds versionnés dans `api/seeds/catalog/foods/` (`wafct2019.csv` : 929 aliments, plats calculés par recette écartés ; `fctcb2023.csv` : 408), générés par `docs/meals_db/enrichissement/seeds.py`, qui ajoute aussi les autres noms usuels des aliments de base (« huile », « poulet », « tomate ») pour que les libellés de l'analyse photo tombent sur l'aliment courant.
   - Chaque aliment garde sa source et son identifiant d'origine.
   - Réimporter met à jour les valeurs nutritionnelles, mais jamais les noms ni les autres noms édités dans l'admin.
 - Les noms locaux (ndolé, gombo, attiéké, fonio, bissap…) sont ajoutés comme autres noms. Ce sont eux qui font fonctionner le rapprochement trigram.

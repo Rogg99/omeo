@@ -8,6 +8,8 @@ Comment constituer, pays par pays, le catalogue de plats qui permet à l'analyse
 2. **Aliments d'abord.** Un plat ne référence que des aliments déjà importés depuis une table de composition (`import_foods`). L'ordre de priorité est WAFCT 2019, puis CIQUAL, puis USDA. Une référence manquante bloque tout le fichier.
 3. **Un fichier par pays** : `api/seeds/catalog/dishes/<ISO>.yaml`, versionné et relu en PR. Le modèle est `_TEMPLATE.yaml`.
 4. **Brouillon, puis quatre yeux.** L'import crée des brouillons. Une autre personne (rôle `content`) relit et publie dans l'admin, avec une vraie photo sous licence (règle D27).
+   Exception : le seed initial (9 pays, 491 plats, `api/seeds/catalog/dishes/`) est importé avec `--publish`, publié directement sur décision produit. Les plats estimés (confiance C) restent à relire dans l'admin.
+5. **Nutriments rapportés à la portion servie.** Les valeurs pour 100 g d'un plat = somme des ingrédients crus ÷ `portion_g` (poids servi après cuisson : eau ajoutée, évaporation, friture). Sans portion, on divise par la somme des ingrédients.
 5. **Les noms locaux font la reconnaissance.** Le rapprochement trigram et l'IA s'appuient sur `aliases` : orthographes, langues locales, noms de rue (garba, tiep, ceebu jen…).
 
 ## Déroulé pour un pays
@@ -46,6 +48,7 @@ dishes:
 manage.py import_dishes seeds/catalog/dishes/CI.yaml --dry-run   # valide tout, n'écrit rien
 manage.py import_dishes seeds/catalog/dishes/                     # tous les pays
 manage.py import_dishes seeds/catalog/dishes/CI.yaml --update-drafts
+manage.py import_dishes seeds/catalog/dishes/ --publish           # plats créés directement publiés
 ```
 
 - Le fichier entier est validé avant toute écriture : code pays, nom du fichier, langues `fr` et `en`, bornes des grammes, aliments existants. Un import échoué n'écrit rien.

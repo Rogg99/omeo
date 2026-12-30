@@ -184,7 +184,8 @@ class TestDishNamesWithoutCountry:
         migration.rename(django_apps, None)
         imported.refresh_from_db()
         edited.refresh_from_db()
-        assert imported.name == {"fr": "Riz au gras", "en": "Riz au gras"}
+        english = next(e for c, o, _, e in migration.RENAMES if (c, o) == ("CG", "Riz au gras congolais"))
+        assert imported.name == {"fr": "Riz au gras", "en": english}
         assert imported.aliases == ["riz gras", "Riz au gras congolais"]
         assert "riz au gras congolais" in imported.search_text
         assert edited.name == {"fr": "Couscous du chef"}

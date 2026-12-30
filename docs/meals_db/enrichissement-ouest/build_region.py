@@ -1,9 +1,10 @@
-"""Écrit Plats-Afrique-ouest.xlsx : 800 plats (50 par pays, 16 pays), compositions en grammes et croisement
-avec les tables officielles, sur le modèle de Plats-Afrique-centrale.xlsx (../enrichissement/build.py).
+"""Écrit un classeur de plats par région (50 plats par pays), compositions en grammes et croisement avec les
+tables officielles, sur le modèle de Plats-Afrique-centrale.xlsx (../enrichissement/build.py).
 
-Usage : python -I build_ouest.py <wafct2019.csv> <fctcb2023.csv> <xlsx sortie>
+Usage : python -I build_region.py <ouest|nord|est|australe> <wafct2019.csv> <fctcb2023.csv> <xlsx sortie>
 """
 
+import importlib
 import os
 import sys
 from collections import Counter, defaultdict
@@ -17,27 +18,49 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, "..", "enrichissement"))
 from build import CONF, PRIO, load, num  # noqa: E402
-from dishes_atlantique import D as D3  # noqa: E402
-from dishes_cotes import D as D4  # noqa: E402
-from dishes_golfe import D as D2  # noqa: E402
-from dishes_sahel import D as D1  # noqa: E402
-from vocab_ouest import V  # noqa: E402
+from vocab_afrique import V  # noqa: E402
 
-D = {**D1, **D2, **D3, **D4}
-
-SOURCES = {
-    "WA": "FAO/INFOODS (2019) West African Food Composition Table, feuille « 09 Mixed dishes » (recettes pesées du Burkina Faso, facteurs de rendement) — https://www.fao.org/infoods/infoods/tables-and-databases/africa/en/",
-    "WP": "Wikipédia, articles des cuisines nationales (sénégalaise, malienne, burkinabè, nigérienne, ivoirienne, ghanéenne, togolaise, béninoise, nigériane, guinéenne, sierra-léonaise, libérienne, gambienne, bissau-guinéenne, cap-verdienne, mauritanienne) et des plats cités — https://fr.wikipedia.org/wiki/Cuisine_ouest-africaine",
-    "C": "Estimation : recettes types croisées, portion adulte standard (méthode docs/technique/seeding-plats.md)",
+WP = "Wikipédia, articles des cuisines nationales et des plats cités — "
+REGIONS = {
+    "ouest": ("l'Afrique de l'Ouest", ["dishes_sahel", "dishes_golfe", "dishes_atlantique", "dishes_cotes"],
+              ["Sénégal", "Mali", "Burkina Faso", "Niger", "Côte d'Ivoire", "Ghana", "Togo", "Bénin", "Nigeria",
+               "Guinée", "Sierra Leone", "Libéria", "Gambie", "Guinée-Bissau", "Cap-Vert", "Mauritanie"],
+              "https://fr.wikipedia.org/wiki/Cuisine_ouest-africaine"),
+    "nord": ("l'Afrique du Nord", ["dishes_nord"],
+             ["Maroc", "Algérie", "Tunisie", "Libye", "Égypte", "Soudan"],
+             "https://fr.wikipedia.org/wiki/Cuisine_maghr%C3%A9bine"),
+    "est": ("l'Afrique de l'Est", ["dishes_est_corne", "dishes_est_grands_lacs", "dishes_est_iles"],
+            ["Éthiopie", "Érythrée", "Djibouti", "Somalie", "Soudan du Sud", "Kenya", "Ouganda", "Tanzanie",
+             "Rwanda", "Burundi", "Madagascar", "Maurice", "Seychelles", "Comores"],
+            "https://en.wikipedia.org/wiki/East_African_cuisine"),
+    "australe": ("l'Afrique australe", ["dishes_australe_sud", "dishes_australe_nord"],
+                 ["Afrique du Sud", "Namibie", "Botswana", "Lesotho", "Eswatini", "Zimbabwe", "Zambie", "Malawi",
+                  "Mozambique", "Angola"],
+                 "https://en.wikipedia.org/wiki/Southern_African_cuisine"),
 }
-COUNTRIES = ["Sénégal", "Mali", "Burkina Faso", "Niger", "Côte d'Ivoire", "Ghana", "Togo", "Bénin", "Nigeria",
-             "Guinée", "Sierra Leone", "Libéria", "Gambie", "Guinée-Bissau", "Cap-Vert", "Mauritanie"]
-TABLE = {"w": ("FAO WAFCT 2019", "FAO WAFCT 2019 (Afrique de l'Ouest)"), "c": ("CIFOR 2023", "CIFOR 2023 (repli)")}
+D: dict = {}
+COUNTRIES: list[str] = []
+LABEL = ""
+SOURCES: dict[str, str] = {}
+TABLE = {"w": ("FAO WAFCT 2019", "FAO WAFCT 2019"), "c": ("CIFOR 2023", "CIFOR 2023 (repli)")}
+
+
+def select(region: str) -> None:
+    global D, COUNTRIES, LABEL, SOURCES
+    LABEL, modules, COUNTRIES, wp = REGIONS[region]
+    D = {}
+    for m in modules:
+        D.update(importlib.import_module(m).D)
+    SOURCES = {
+        "WA": "FAO/INFOODS (2019) West African Food Composition Table, feuille « 09 Mixed dishes » (recettes pesées du Burkina Faso, facteurs de rendement) — https://www.fao.org/infoods/infoods/tables-and-databases/africa/en/",
+        "WP": WP + wp,
+        "C": "Estimation : recettes types croisées, portion adulte standard (méthode docs/technique/seeding-plats.md)",
+    }
 
 
 def check() -> None:
     per = Counter(d[0] for d in D.values())
-    assert sorted(D) == list(range(1, 801)), "numérotation 1–800 attendue"
+    assert sorted(D) == list(range(1, 50 * len(COUNTRIES) + 1)), "numérotation continue attendue"
     assert set(per) == set(COUNTRIES) and set(per.values()) == {50}, per
     missing = sorted({t.split(":")[0] for d in D.values() for t in d[6].split()} - set(V))
     assert not missing, f"ingrédients absents du vocabulaire : {missing}"
@@ -46,7 +69,8 @@ def check() -> None:
     assert not dup, f"plats en double : {dup}"
 
 
-def main(wafct: str, fctcb: str, out: str) -> None:
+def main(region: str, wafct: str, fctcb: str, out: str) -> None:
+    select(region)
     check()
     foods = {**load(fctcb, "c"), **load(wafct, "w")}
     wb = openpyxl.Workbook()
@@ -152,24 +176,25 @@ def main(wafct: str, fctcb: str, out: str) -> None:
     lines = cross.max_row - 1
     readme = wb.create_sheet("Lisez-moi", 0)
     for line in [
-        "Plats d'Afrique de l'Ouest – compositions enrichies (version du 2026-12-30)",
+        f"Plats de {LABEL} – compositions enrichies (version du 2026-12-30)",
         "",
-        f"Feuille « Plats » : 800 plats, 50 par pays pour 16 pays ({', '.join(COUNTRIES)}). Colonnes A–D : identification ; colonnes jaunes : enrichissement, comme pour l'Afrique centrale.",
+        f"Feuille « Plats » : {len(D)} plats, 50 par pays pour {len(COUNTRIES)} pays ({', '.join(COUNTRIES)}). Colonnes A–D : identification ; colonnes jaunes : enrichissement, comme pour l'Afrique centrale.",
         "• Ingrédients : grammes CRUS et comestibles pour UNE portion adulte (méthode FAO/INFOODS des recettes) ; l'accompagnement (riz, foufou, tô…) est un plat à part, sauf mention « inclus ».",
         "• Exception : tô, kenkey, ogi, fura, foufou humide et attiéké sont comptés au poids CUIT, car la WAFCT 2019 les décrit cuits.",
+        "• Tables : seules la FAO WAFCT 2019 et la CIFOR 2023 sont dans le dépôt. Hors Afrique de l'Ouest et centrale, beaucoup d'aliments sont donc « approchés » ; une table régionale (Kenya KFCT 2018, Tanzanie TFCT, Afrique du Sud SAFOODS, Maroc…) affinerait les valeurs.",
         "• Huile, bouillon cube et sel sont comptés à part : ce sont les premières sources d'erreur sur les kcal et le sel.",
         "• kcal, macronutriments et sel sont CALCULÉS depuis les tables officielles (feuille « Croisement tables »), jamais saisis.",
         "• Sucres et graisses saturées : non calculés, comme pour l'Afrique centrale.",
         "• Confiance : B = recette pesée publiée (WAFCT 2019, feuille 09, plats du Burkina Faso), C = estimation à partir de recettes types. Tout est à valider par un nutritionniste ou un référent pays avant publication (règle des quatre yeux).",
         "",
         "Feuille « Croisement tables » : une ligne par ingrédient, avec le code de l'aliment officiel.",
-        "• Table prioritaire : FAO WAFCT 2019 (Afrique de l'Ouest, docs/meals_db/wafct2019.csv). Repli : CIFOR 2023 (fctcb2023.csv) pour les aliments que la WAFCT n'a pas.",
-        f"• {lines} lignes : {approx} approchées (aliment voisin, à confirmer), {absent} absentes des tables (calices d'hibiscus, yeet, lanhouin, ogiri, uziza, kinkéliba, épices locales…) ; les absents ne comptent pas dans les kcal.",
+        "• Table prioritaire : FAO WAFCT 2019 (docs/meals_db/wafct2019.csv). Repli : CIFOR 2023 (fctcb2023.csv) pour les aliments que la WAFCT n'a pas.",
+        f"• {lines} lignes : {approx} approchées (aliment voisin, à confirmer), {absent} absentes des tables (épices, aromates et produits locaux sans équivalent) ; les absents ne comptent pas dans les kcal.",
         "",
         "Feuille « Ingrédients » : couverture de chaque ingrédient par les tables, du plus utilisé au moins utilisé.",
         "Feuille « Sources » : références consultées.",
         "",
-        "Régénérer : python -I docs/meals_db/enrichissement-ouest/build_ouest.py docs/meals_db/wafct2019.csv docs/meals_db/fctcb2023.csv docs/meals_db/Plats-Afrique-ouest.xlsx",
+        f"Régénérer : python -I docs/meals_db/enrichissement-ouest/build_region.py {sys.argv[1]} docs/meals_db/wafct2019.csv docs/meals_db/fctcb2023.csv docs/meals_db/{os.path.basename(out)}",
     ]:
         readme.append([line])
     readme["A1"].font = Font(bold=True, size=14)
@@ -183,4 +208,4 @@ def main(wafct: str, fctcb: str, out: str) -> None:
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:4])
+    main(*sys.argv[1:5])

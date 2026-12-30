@@ -10,7 +10,7 @@ Comment constituer, pays par pays, le catalogue de plats qui permet à l'analyse
 4. **Brouillon, puis quatre yeux.** L'import crée des brouillons. Une autre personne (rôle `content`) relit et publie dans l'admin, avec une vraie photo sous licence (règle D27).
    Exception : le seed initial (9 pays, 491 plats, `api/seeds/catalog/dishes/`) est importé avec `--publish`, publié directement sur décision produit. Les plats estimés (confiance C) restent à relire dans l'admin.
 5. **Nutriments rapportés à la portion servie.** Les valeurs pour 100 g d'un plat = somme des ingrédients crus ÷ `portion_g` (poids servi après cuisson : eau ajoutée, évaporation, friture). Sans portion, on divise par la somme des ingrédients.
-5. **Les noms locaux font la reconnaissance.** Le rapprochement trigram et l'IA s'appuient sur `aliases` : orthographes, langues locales, noms de rue (garba, tiep, ceebu jen…).
+6. **Les noms locaux font la reconnaissance.** Le rapprochement trigram et l'IA s'appuient sur `aliases` : orthographes, langues locales, noms de rue (garba, tiep, ceebu jen…).
 
 ## Déroulé pour un pays
 

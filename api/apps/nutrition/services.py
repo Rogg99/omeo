@@ -247,7 +247,7 @@ def match_food(*, label: str, threshold: float = MATCH_THRESHOLD) -> Food | None
 
 def dish_candidates(
     *, label: str, country: str | None, threshold: float = MATCH_THRESHOLD, limit: int = 5
-) -> list[Dish]:
+) -> list[Any]:
     """
     Plats publiés proches d'un libellé, le meilleur en tête (attribut `similarity`).
 
@@ -258,7 +258,7 @@ def dish_candidates(
     term = search.normalize(label)
     if not term:
         return []
-    rows = list(
+    rows: list[Any] = list(
         Dish.objects.filter(status=ContentStatus.PUBLISHED)
         .annotate(similarity=TrigramWordSimilarity(term, "search_text"))
         .filter(similarity__gte=threshold)

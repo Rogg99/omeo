@@ -80,8 +80,8 @@ class _Matcher:
         candidates = nutrition.dish_candidates(label=scanned.label, country=self.country)
         if not candidates:
             return None
-        best = candidates[0]
-        near = [d for d in candidates if d.similarity >= best.similarity - VARIANT_MARGIN]
+        best: Dish = candidates[0]
+        near: list[Dish] = [d for d in candidates if d.similarity >= best.similarity - VARIANT_MARGIN]  # type: ignore[attr-defined]
         if len(near) == 1 or not seen:
             return best
         # Tri stable : à recouvrement égal, l'ordre de `dish_candidates` (pays d'abord) tient.

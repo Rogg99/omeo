@@ -35,7 +35,8 @@ def _predicted_keys(result: services.ScanResult) -> list[str]:
         return []
     out = result.output
     keys = [out.dish_key or normalize_key(out.dish_label)]
-    keys += [alt.dish_key or normalize_key(alt.dish_label) for alt in out.alternatives]
+    alternatives = out.primary.alternatives if out.primary else []
+    keys += [alt.key or normalize_key(alt.label) for alt in alternatives]
     return [k for k in keys if k]
 
 

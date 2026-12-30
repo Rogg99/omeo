@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:omeo/core/api/api_providers.dart';
 import 'package:omeo/core/offline/read_cache.dart';
+import 'package:omeo/features/meals/application/day_refresh.dart';
 import 'package:omeo/features/meals/data/meals_repository.dart';
 import 'package:omeo_api/omeo_api.dart';
 import 'package:omeo_client/api_failure.dart';
@@ -41,6 +42,7 @@ class PendingMealDeletions extends Notifier<Set<String>> {
       _timers.remove(mealId);
       try {
         final day = await ref.read(mealsRepositoryProvider).deleteMeal(mealId);
+        refreshDayViews(ref);
         onDeleted?.call(day);
       } on ApiFailure catch (e) {
         ref.read(globalErrorBusProvider).report(e);
@@ -62,31 +64,43 @@ pendingMealDeletionsProvider = NotifierProvider(PendingMealDeletions.new);
 
 /// Gestion d'un repas du journal.
 class MealActions {
-  MealActions(this._repo);
+  MealActions(this._repo, this._onWritten);
 
   final MealsRepository _repo;
+  final void Function() _onWritten;
+
+  Future<T> _write<T>(Future<T> call) async {
+    final result = await call;
+    _onWritten();
+    return result;
+  }
+
   static const _uuid = Uuid();
 
   Future<MealWriteResult> move(
     String id, {
     required MealType mealType,
     required DateTime date,
-  }) => _repo.updateMeal(id, MealUpdate(mealType: mealType, date: date));
+  }) => _write(
+    _repo.updateMeal(id, MealUpdate(mealType: mealType, date: date)),
+  );
 
   Future<MealWriteResult> duplicate(
     String id, {
     required MealType mealType,
     required DateTime date,
-  }) => _repo.duplicateMeal(
-    id,
-    target: DuplicateMealRequest(date: date, mealType: mealType),
-    idempotencyKey: _uuid.v4(),
+  }) => _write(
+    _repo.duplicateMeal(
+      id,
+      target: DuplicateMealRequest(date: date, mealType: mealType),
+      idempotencyKey: _uuid.v4(),
+    ),
   );
 
   Future<void> deletePhoto(String id) => _repo.deleteMealPhoto(id);
 
   Future<MealWriteResult> applyVerification(String id) =>
-      _repo.applyMealVerification(id);
+      _write(_repo.applyMealVerification(id));
 
   Future<Meal> keepVerification(String id) => _repo.keepMealVerification(id);
 }
@@ -100,5 +114,8 @@ final FutureProvider<int> contributionsProvider = FutureProvider(
 );
 
 final Provider<MealActions> mealActionsProvider = Provider(
-  (ref) => MealActions(ref.watch(mealsRepositoryProvider)),
+  (ref) => MealActions(
+    ref.watch(mealsRepositoryProvider),
+    () => refreshDayViews(ref),
+  ),
 );

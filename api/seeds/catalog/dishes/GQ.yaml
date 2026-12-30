@@ -66,8 +66,8 @@ dishes:
       fr: Modica (Odika)
       en: Modica (Odika)
     aliases:
-    - modica
     - Modica
+    - modica
     - Odika
     - odika
     portion_g: 300
@@ -520,8 +520,8 @@ dishes:
       fr: Salsa de palma (Moambe)
       en: Salsa of palma (Moambe)
     aliases:
-    - moambe
     - Moambe
+    - moambe
     - Salsa de palma
     - salsa de palma
     portion_g: 330
@@ -728,8 +728,8 @@ dishes:
       fr: Buñuelos de harina (Akara)
       en: Buñuelos of harina (Akara)
     aliases:
-    - akara
     - Akara
+    - akara
     - bunuelos
     - Buñuelos de harina
     portion_g: 120
@@ -829,8 +829,8 @@ dishes:
     aliases:
     - Picante
     - picante
-    - salsa de chile
     - Salsa de chile
+    - salsa de chile
     portion_g: 15
     components:
       fctcb2023:11004: 8
@@ -850,8 +850,8 @@ dishes:
     aliases:
     - tope
     - Topé
-    - vino de palma
     - Vino de palma
+    - vino de palma
     portion_g: 250
     components:
       wafct2019:12_006: 250

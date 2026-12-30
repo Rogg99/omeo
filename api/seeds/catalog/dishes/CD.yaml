@@ -93,8 +93,8 @@ dishes:
       fr: Chikwangue (Kwanga)
       en: Chikwangue (Kwanga)
     aliases:
-    - chikwangue
     - Chikwangue
+    - chikwangue
     - Kwanga
     - kwanga
     portion_g: 250
@@ -185,8 +185,8 @@ dishes:
     aliases:
     - isombe
     - Pondu de l'Est
-    - sombe
     - Sombe
+    - sombe
     portion_g: 320
     components:
       fctcb2023:30090: 180
@@ -205,8 +205,8 @@ dishes:
       fr: Ugali / Bugali
       en: Ugali / Bugali
     aliases:
-    - bugali
     - Bugali
+    - bugali
     - fufu
     - Ugali
     - ugali
@@ -351,8 +351,8 @@ dishes:
     aliases:
     - Chenilles
     - chenilles
-    - mbinzo
     - Mbinzo
+    - mbinzo
     portion_g: 250
     components:
       wafct2019:07_026: 50
@@ -373,10 +373,10 @@ dishes:
       en: Makelele (grasshoppers)
     aliases:
     - criquets
-    - makelele
     - Makelele
-    - sauterelles
+    - makelele
     - Sauterelles
+    - sauterelles
     portion_g: 80
     components:
       fctcb2023:7016: 80
@@ -614,8 +614,8 @@ dishes:
     aliases:
     - Aubergines locales
     - aubergines locales
-    - solo
     - Solo
+    - solo
     portion_g: 280
     components:
       fctcb2023:40016: 180
@@ -707,8 +707,8 @@ dishes:
       fr: Kitfo / Steak tartare congolais
       en: Kitfo / Steak tartare Congolese
     aliases:
-    - kitfo
     - Kitfo
+    - kitfo
     - steak tartare
     - Steak tartare congolais
     portion_g: 150
@@ -858,8 +858,8 @@ dishes:
       fr: Malemba (Manioc bouilli)
       en: Malemba (cassava boiled)
     aliases:
-    - malemba
     - Malemba
+    - malemba
     - Manioc bouilli
     portion_g: 250
     components:

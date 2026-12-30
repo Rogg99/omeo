@@ -208,8 +208,8 @@ dishes:
     - Kumu
     - kumu
     - nkumu
-    - okok gabonais
     - Okok gabonais
+    - okok gabonais
     portion_g: 280
     components:
       fctcb2023:30040: 120
@@ -434,8 +434,8 @@ dishes:
     - alloco
     - Aloko
     - aloko
-    - frites de plantain
     - Frites de plantain
+    - frites de plantain
     - plantain frit
     portion_g: 200
     components:
@@ -488,8 +488,8 @@ dishes:
     aliases:
     - Farine de manioc
     - farine de manioc
-    - gari
     - Gari
+    - gari
     - tapioca
     portion_g: 250
     components:
@@ -571,8 +571,8 @@ dishes:
       fr: Aubergines locales (Ndogho)
       en: Eggplants local (Ndogho)
     aliases:
-    - aubergines locales
     - Aubergines locales
+    - aubergines locales
     - garden egg
     - Ndogho
     - ndogho
@@ -966,11 +966,11 @@ dishes:
       fr: Vin de palme / Malamba
       en: Palm wine / Malamba
     aliases:
-    - malamba
     - Malamba
+    - malamba
     - toutou
-    - vin de palme
     - Vin de palme
+    - vin de palme
     portion_g: 250
     components:
       wafct2019:12_006: 250

@@ -96,10 +96,10 @@ dishes:
       en: Ntsamba (palm wine)
     aliases:
     - malafu
-    - ntsamba
     - Ntsamba
-    - vin de palme
+    - ntsamba
     - Vin de palme
+    - vin de palme
     portion_g: 250
     components:
       wafct2019:12_006: 250
@@ -162,8 +162,8 @@ dishes:
       en: Ntori (paste d'arachide)
     aliases:
     - mwambe nguba
-    - ntori
     - Ntori
+    - ntori
     - Pâte d'arachide
     - sauce pate d'arachide
     portion_g: 330
@@ -223,10 +223,10 @@ dishes:
       fr: Ndunda (Gombo)
       en: Ndunda (okra)
     aliases:
-    - gombo
     - Gombo
-    - ndunda
+    - gombo
     - Ndunda
+    - ndunda
     - ngai ngai gombo
     portion_g: 300
     components:
@@ -247,10 +247,10 @@ dishes:
       fr: Madesu (Haricots)
       en: Madesu (beans)
     aliases:
-    - haricots
     - Haricots
-    - madesu
+    - haricots
     - Madesu
+    - madesu
     portion_g: 300
     components:
       fctcb2023:8003: 90
@@ -290,8 +290,8 @@ dishes:
     aliases:
     - chevre braisee
     - Chèvre grillée
-    - ntaba
     - Ntaba
+    - ntaba
     portion_g: 200
     components:
       fctcb2023:7007: 200
@@ -395,8 +395,8 @@ dishes:
     - Bouillon de poisson
     - bouillon de poisson
     - mbisi
-    - mbouata
     - Mbouata
+    - mbouata
     portion_g: 400
     components:
       fctcb2023:12022: 200
@@ -472,8 +472,8 @@ dishes:
       en: Makemba (plantains frits)
     aliases:
     - aloko
-    - makemba
     - Makemba
+    - makemba
     - Plantains frits
     - plantains frits
     portion_g: 200
@@ -622,8 +622,8 @@ dishes:
     aliases:
     - Igname bouillie
     - igname bouillie
-    - mbala
     - Mbala
+    - mbala
     portion_g: 250
     components:
       fctcb2023:20060: 280
@@ -670,8 +670,8 @@ dishes:
       fr: Kani (Sauce pimentée)
       en: Kani (sauce pimentée)
     aliases:
-    - kani
     - Kani
+    - kani
     - pili-pili
     - Sauce pimentée
     portion_g: 15
@@ -795,8 +795,8 @@ dishes:
       fr: Nsombo (Sanglier fumé)
       en: Nsombo (Sanglier smoked)
     aliases:
-    - nsombo
     - Nsombo
+    - nsombo
     - sanglier fume
     - Sanglier fumé
     portion_g: 320

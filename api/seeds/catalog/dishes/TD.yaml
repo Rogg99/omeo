@@ -106,10 +106,10 @@ dishes:
       fr: Mouloukhiya (Sauce longue)
       en: Mouloukhiya (sauce longue)
     aliases:
-    - mouloukhiya
     - Mouloukhiya
-    - sauce longue
+    - mouloukhiya
     - Sauce longue
+    - sauce longue
     portion_g: 300
     components:
       fctcb2023:30120: 150
@@ -350,8 +350,8 @@ dishes:
       fr: Sauce Arachide (Foul)
       en: Sauce peanut (Foul)
     aliases:
-    - foul
     - Foul
+    - foul
     - Sauce Arachide
     - sauce arachide
     portion_g: 330
@@ -410,8 +410,8 @@ dishes:
     aliases:
     - aish de riz
     - Aïsh
-    - boule de riz
     - Boule de riz
+    - boule de riz
     portion_g: 300
     components:
       fctcb2023:10181: 110
@@ -425,8 +425,8 @@ dishes:
       fr: Makarona (Pâtes sautées)
       en: Makarona (Pâtes sautéed)
     aliases:
-    - makarona
     - Makarona
+    - makarona
     - pates sautees
     - Pâtes sautées
     portion_g: 350
@@ -472,8 +472,8 @@ dishes:
     aliases:
     - falafel
     - Falafels tchadiens
-    - tamia
     - Tamia
+    - tamia
     portion_g: 120
     components:
       wafct2019:03_024: 50
@@ -549,10 +549,10 @@ dishes:
       fr: Jus de Tamarin (Aradib)
       en: Juice of Tamarin (Aradib)
     aliases:
-    - aradib
     - Aradib
-    - jus de tamarin
+    - aradib
     - Jus de Tamarin
+    - jus de tamarin
     portion_g: 250
     components:
       fctcb2023:6016: 30
@@ -567,10 +567,10 @@ dishes:
       fr: Jus de Baobab (Gougou)
       en: Juice of Baobab (Gougou)
     aliases:
-    - gougou
     - Gougou
-    - jus de baobab
+    - gougou
     - Jus de Baobab
+    - jus de baobab
     portion_g: 250
     components:
       wafct2019:05_004: 40
@@ -588,8 +588,8 @@ dishes:
     aliases:
     - lait caille
     - Lait caillé
-    - roub
     - Roub
+    - roub
     portion_g: 250
     components:
       fctcb2023:7020: 250
@@ -602,8 +602,8 @@ dishes:
       fr: Beignets de mil (Makarou)
       en: Fritters of millet (Makarou)
     aliases:
-    - beignets de mil
     - Beignets de mil
+    - beignets de mil
     - Makarou
     - makarou
     portion_g: 120
@@ -649,8 +649,8 @@ dishes:
       fr: Riz au gras (Riz wolof tchadien)
       en: Rice with gras (rice wolof Chadian)
     aliases:
-    - riz au gras
     - Riz au gras
+    - riz au gras
     - riz wolof
     - Riz wolof tchadien
     portion_g: 350
@@ -909,10 +909,10 @@ dishes:
       fr: Salade de pourpier (Rigla)
       en: Salad of pourpier (Rigla)
     aliases:
-    - rigla
     - Rigla
-    - salade de pourpier
+    - rigla
     - Salade de pourpier
+    - salade de pourpier
     portion_g: 150
     components:
       fctcb2023:40082: 40

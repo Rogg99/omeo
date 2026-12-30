@@ -64,6 +64,7 @@ PROFILES: Final[dict[str, SourceProfile]] = {
         category="Group",
         nutrients=_NUTRIENTS,
         sodium_mg="NA(mg)",
+        aliases="Nom local",
         categories={
             "01": FoodCategory.CEREALS,
             "02": FoodCategory.TUBERS,

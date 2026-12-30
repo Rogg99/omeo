@@ -126,3 +126,25 @@ class TestFullImport:
         # Rejouer ne crée rien.
         call_command("import_dishes", str(CATALOG / "dishes"), "--publish", stdout=out)
         assert Dish.objects.count() == expected
+
+
+class TestGenericLabelsMatchBaseFoods:
+    """Les libellés courts de l'analyse photo doivent tomber sur l'aliment de base, pas sur une variante."""
+
+    @pytest.mark.parametrize(
+        ("label", "ref"),
+        [
+            ("huile de cuisson", "11_003"),
+            ("oignon", "04_018"),
+            ("poulet", "07_030"),
+            ("tomate", "04_021"),
+            ("poisson fumé", "120041"),
+            ("morceaux de poisson", "120040"),
+            ("sauce aux arachides", "06_026"),
+        ],
+    )
+    def test_label(self, label: str, ref: str) -> None:
+        for source in ("wafct2019", "fctcb2023"):
+            call_command("import_foods", str(FOODS / f"{source}.csv"), "--source", source, "--publish", stdout=StringIO())
+        food = nutrition.match_food(label=label)
+        assert food is not None and food.source_ref == ref, (label, food and food.name)

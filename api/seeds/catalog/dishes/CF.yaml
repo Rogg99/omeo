@@ -213,8 +213,8 @@ dishes:
     aliases:
     - alloco
     - Frites de plantain
-    - ngbagba
     - Ngbagba
+    - ngbagba
     portion_g: 200
     components:
       fctcb2023:20070: 220
@@ -250,8 +250,8 @@ dishes:
     aliases:
     - Chenilles
     - chenilles
-    - kungu
     - Kungu
+    - kungu
     portion_g: 250
     components:
       wafct2019:07_026: 50
@@ -325,8 +325,8 @@ dishes:
       fr: Kembé (Amarante)
       en: Kembé (amaranth)
     aliases:
-    - amarante
     - Amarante
+    - amarante
     - kembe
     - Kembé
     portion_g: 250
@@ -463,8 +463,8 @@ dishes:
     aliases:
     - brochettes
     - Brochettes de bœuf
-    - soya
     - Soya
+    - soya
     portion_g: 150
     components:
       fctcb2023:70043: 150
@@ -541,8 +541,8 @@ dishes:
     aliases:
     - bouillie de mais
     - Bouillie de maïs
-    - poto-poto
     - Poto-Poto
+    - poto-poto
     portion_g: 300
     components:
       fctcb2023:10130: 40
@@ -658,8 +658,8 @@ dishes:
     aliases:
     - champignons
     - Champignons de forêt
-    - gougou
     - Gougou
+    - gougou
     portion_g: 220
     components:
       fctcb2023:4015: 200
@@ -773,8 +773,8 @@ dishes:
     aliases:
     - baton de manioc
     - Bâton de manioc
-    - miondo
     - Miondo
+    - miondo
     portion_g: 250
     components:
       fctcb2023:20030: 250
@@ -805,8 +805,8 @@ dishes:
       en: Laro (sauce leaf of baobab)
     aliases:
     - lalo
-    - laro
     - Laro
+    - laro
     - Sauce feuille de baobab
     portion_g: 300
     components:
@@ -828,8 +828,8 @@ dishes:
       en: Mboum (leaves of moringa)
     aliases:
     - Feuilles de moringa
-    - mboum
     - Mboum
+    - mboum
     portion_g: 280
     components:
       wafct2019:04_011: 120
@@ -862,8 +862,8 @@ dishes:
       fr: Viande boucanée (Nyama)
       en: Meat boucanée (Nyama)
     aliases:
-    - nyama
     - Nyama
+    - nyama
     - viande boucanee
     - Viande boucanée
     portion_g: 100
@@ -878,8 +878,8 @@ dishes:
       fr: Kani (Purée de piment)
       en: Kani (Purée of piment)
     aliases:
-    - kani
     - Kani
+    - kani
     - Purée de piment
     portion_g: 15
     components:
@@ -898,8 +898,8 @@ dishes:
       fr: Kangoya (Vin de palme)
       en: Kangoya (palm wine)
     aliases:
-    - kangoya
     - Kangoya
+    - kangoya
     - Vin de palme
     - vin de palme
     portion_g: 250

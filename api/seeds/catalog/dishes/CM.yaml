@@ -261,10 +261,10 @@ dishes:
       en: Bobolo / Miondo
     aliases:
     - baton de manioc
-    - bobolo
     - Bobolo
-    - miondo
+    - bobolo
     - Miondo
+    - miondo
     portion_g: 250
     components:
       fctcb2023:20030: 250
@@ -360,10 +360,10 @@ dishes:
       en: Sauce Pistache (Ngon)
     aliases:
     - egusi
-    - ngon
     - Ngon
-    - sauce pistache
+    - ngon
     - Sauce Pistache
+    - sauce pistache
     portion_g: 280
     components:
       fctcb2023:8010: 80
@@ -608,10 +608,10 @@ dishes:
       fr: Pepper Soup (Nfiang)
       en: Pepper Soup (Nfiang)
     aliases:
-    - nfiang
     - Nfiang
-    - pepper soup
+    - nfiang
     - Pepper Soup
+    - pepper soup
     - soupe pimentee
     portion_g: 450
     components:
@@ -670,8 +670,8 @@ dishes:
       fr: Ekoki (Gâteau de maïs)
       en: Ekoki (cake of maize)
     aliases:
-    - ekoki
     - Ekoki
+    - ekoki
     - gateau de mais
     - Gâteau de maïs
     portion_g: 200
@@ -751,8 +751,8 @@ dishes:
     aliases:
     - Beignets Haricots
     - beignets haricots
-    - bh
     - BH
+    - bh
     - bhb
     portion_g: 450
     components:
@@ -848,8 +848,8 @@ dishes:
       en: Laro (sauce Baobab)
     aliases:
     - lalo
-    - laro
     - Laro
+    - laro
     - Sauce Baobab
     - sauce baobab
     portion_g: 300
@@ -872,8 +872,8 @@ dishes:
       fr: Tasba (Sauce Feuilles)
       en: Tasba (sauce leaves)
     aliases:
-    - sauce feuilles
     - Sauce Feuilles
+    - sauce feuilles
     - Tasba
     - tasba
     portion_g: 300

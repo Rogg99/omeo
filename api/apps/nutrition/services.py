@@ -13,7 +13,7 @@ from datetime import date
 from decimal import Decimal
 from typing import Any, Final
 
-from django.contrib.postgres.search import TrigramWordSimilarity
+from django.contrib.postgres.search import TrigramSimilarity, TrigramWordSimilarity
 from django.db import transaction
 from django.db.models import Sum
 
@@ -226,9 +226,9 @@ def match_food(*, label: str, threshold: float = MATCH_THRESHOLD) -> Food | None
         return None
     return (
         Food.objects.filter(status=ContentStatus.PUBLISHED)
-        .annotate(similarity=TrigramWordSimilarity(term, "search_text"))
+        .annotate(similarity=TrigramWordSimilarity(term, "search_text"), whole=TrigramSimilarity(term, "search_text"))
         .filter(similarity__gte=threshold)
-        .order_by("-similarity", "id")
+        .order_by("-similarity", "-whole", "id")
         .first()
     )
 

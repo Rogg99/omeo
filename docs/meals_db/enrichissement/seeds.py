@@ -78,6 +78,27 @@ def cell(v) -> str:
     return "" if v is None else str(v).strip()
 
 
+# Autres noms usuels des aliments de base : les libellés courts que renvoie l'analyse photo
+# (« huile », « poulet ») doivent tomber sur l'aliment brut courant, pas sur une variante.
+EXTRA_ALIASES: dict[str, str] = {
+    "11_003": "huile; huile de cuisson; huile de friture; huile végétale",
+    "11_004": "huile rouge",
+    "04_018": "oignon; oignons",
+    "04_021": "tomate; tomates; tomate fraîche",
+    "07_030": "poulet; viande de poulet; morceaux de poulet",
+    "07_014": "boeuf; bœuf; viande de boeuf; viande",
+    "120040": "poisson; poisson frais; morceaux de poisson",
+    "120041": "poisson fumé",
+    "06_026": "pâte d'arachide; sauce aux arachides; beurre de cacahuète",
+    "01_036": "riz; riz blanc",
+    "02_042": "plantain; banane plantain",
+    "02_021": "manioc",
+    "13_015": "sel",
+    "04_015": "ail",
+    "04_046": "piment",
+}
+
+
 def foods_csv(raws: Path, out: Path) -> dict[str, set[str]]:
     """Écrit les deux CSV ; renvoie les codes importables par source."""
     out.mkdir(parents=True, exist_ok=True)
@@ -95,7 +116,7 @@ def foods_csv(raws: Path, out: Path) -> dict[str, set[str]]:
             if "recipe" in cell(r[4]).lower():
                 skipped += 1
                 continue
-            w.writerow([code, cell(r[2]), "", cell(r[1]), code[:2], cell(r[9]), cell(r[11]), cell(r[12]), cell(r[13]),
+            w.writerow([code, cell(r[2]), EXTRA_ALIASES.get(code, ""), cell(r[1]), code[:2], cell(r[9]), cell(r[11]), cell(r[12]), cell(r[13]),
                         cell(r[14]), cell(r[22]), cell(r[52]), ""])
             codes["wafct2019"].add(code)
     print(f"wafct2019.csv : {len(codes['wafct2019'])} aliments, {skipped} plats calculés par recette écartés")
@@ -112,7 +133,7 @@ def foods_csv(raws: Path, out: Path) -> dict[str, set[str]]:
             seen[code] += 1
             if seen[code] > 1:
                 code = f"{code}-{'abcdefgh'[seen[code] - 1]}"
-            w.writerow([code, cell(r[3]), cell(r[4]), cell(r[5]), cell(r[8]).zfill(2), cell(r[13]), cell(r[15]),
+            w.writerow([code, cell(r[3]), "; ".join(filter(None, (cell(r[4]), EXTRA_ALIASES.get(code, "")))), cell(r[5]), cell(r[8]).zfill(2), cell(r[13]), cell(r[15]),
                         cell(r[16]), cell(r[17]), cell(r[18]), cell(r[26]), "", ""])
             codes["fctcb2023"].add(code)
     print(f"fctcb2023.csv : {len(codes['fctcb2023'])} aliments, {sum(v - 1 for v in seen.values())} codes en double suffixés")
@@ -162,7 +183,7 @@ def dishes_yaml(names: dict[int, str], codes: dict[str, set[str]], out: Path) ->
             fold = name.casefold()
             if fold in by_name:  # même nom dans le pays : un seul plat, autres noms fusionnés
                 target = dishes[by_name[fold]]
-                target["aliases"] = sorted(set(target["aliases"]) | set(alias_list), key=str.casefold)
+                target["aliases"] = sorted(set(target["aliases"]) | set(alias_list), key=lambda a: (a.casefold(), a))
                 continue
             key = slug(name)
             while key in dishes:
@@ -175,7 +196,7 @@ def dishes_yaml(names: dict[int, str], codes: dict[str, set[str]], out: Path) ->
             src_lines += [f"référence : {s}" for s in srcs.split() if s != "C"] or ["référence : estimation à partir de recettes types"]
             dishes[key] = {
                 "name": {"fr": name, "en": english(name)},
-                "aliases": sorted({a for a in alias_list if a.casefold() != fold}, key=str.casefold),
+                "aliases": sorted({a for a in alias_list if a.casefold() != fold}, key=lambda a: (a.casefold(), a)),
                 "portion_g": portion,
                 "components": {k: float(v) if v % 1 else int(v) for k, v in components.items()},
                 "sources": src_lines,
@@ -247,7 +268,7 @@ def west_africa_yaml(raws: Path, codes: dict[str, set[str]], out: Path) -> None:
         en_name, en_desc = _wa_name(en_text)
         generic = "Burkina" not in fr_text
         aliases = sorted({a for a in (desc[:80], slug(name).replace("_", " ")) if a and a.casefold() != name.casefold()},
-                         key=str.casefold)
+                         key=lambda a: (a.casefold(), a))
         name = name or desc
         if name.casefold() in {d["name"]["fr"].casefold() for d in dishes.values()}:
             name = f"{name} – {desc}"[:120]  # deux recettes au même nom local : le descriptif les distingue

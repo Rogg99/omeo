@@ -46,16 +46,20 @@ class FakeClient:
         return self.messages[0]["content"]  # type: ignore[no-any-return]
 
 
+DISH_FIELDS = {"label", "key", "confidence", "portion", "visible_components", "alternatives"}
+
+
 def answer(**overrides: Any) -> str:
-    data = {
-        "contains_food": True,
-        "image_quality": "ok",
-        "dish_label": "Ndolé",
-        "dish_key": "ndole",
+    """Réponse type ; `confidence=…` ou `label=None` visent le plat, le reste la réponse."""
+    dish: dict[str, Any] = {
+        "label": "Ndolé",
+        "key": "ndole",
         "confidence": 0.9,
-        "items": [{"label": "Feuilles de ndolé", "grams": 150, "confidence": 0.8}],
+        "visible_components": ["Feuilles de ndolé"],
     }
-    data.update(overrides)
+    dish.update({k: v for k, v in overrides.items() if k in DISH_FIELDS})
+    data: dict[str, Any] = {"contains_food": True, "image_quality": "ok", "dishes": [dish] if dish["label"] else []}
+    data.update({k: v for k, v in overrides.items() if k not in DISH_FIELDS})
     return json.dumps(data)
 
 
@@ -68,7 +72,7 @@ class ScanTests(TestCase):
         self.assertFalse(result.low_confidence)
         self.assertEqual(result.output.dish_key, "ndole")  # type: ignore[union-attr]
         self.assertEqual(result.cost_usd_micros, 900)
-        self.assertEqual(result.prompt_version, "foodscan-v1.0")
+        self.assertEqual(result.prompt_version, "foodscan-v2.0")
 
     def test_low_confidence(self) -> None:
         result = services.scan_photo(
@@ -79,7 +83,7 @@ class ScanTests(TestCase):
 
     def test_no_food_and_blurry_are_not_counted(self) -> None:
         for content, reason in [
-            (answer(contains_food=False, dish_label=None), "no_food"),
+            (answer(contains_food=False, label=None), "no_food"),
             (answer(image_quality="blurry"), "blurry"),
         ]:
             result = services.scan_photo(image_bytes=photo(), country="CM", locale="fr", client=FakeClient(content))

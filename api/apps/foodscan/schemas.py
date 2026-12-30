@@ -6,8 +6,9 @@ Formats échangés par le moteur de scan (module pur, sans Django).
 - `DishHint` / `ConfusionHint` : ce que la base des avis validés injecte dans
   le prompt.
 
-L'IA ne renvoie AUCUN nutriment : les valeurs viennent toujours de la base
-d'aliments (`nutrition.Food`), après rapprochement des ingrédients.
+L'IA ne renvoie AUCUN nutriment ni AUCUNE masse : elle nomme les plats, leur
+taille de portion et ce qu'elle y voit. Les grammes et les valeurs viennent
+toujours des fiches (`nutrition.Dish`, `nutrition.Food`).
 """
 
 from __future__ import annotations
@@ -44,41 +45,90 @@ class _Strict(BaseModel):
     model_config = ConfigDict(extra="ignore", str_strip_whitespace=True)
 
 
-class ScanItem(_Strict):
-    label: str = Field(min_length=1, max_length=MAX_LABEL_LENGTH)
-    grams: float = Field(gt=0, le=3000)
-    confidence: float = Field(default=0.5, ge=0, le=1)
+Portion = Literal["petite", "normale", "grande", "tres_grande"]
+MAX_DISHES = 4
+MAX_EXTRAS = 10
+MAX_COMPONENTS = 15
 
 
 class ScanAlternative(_Strict):
-    dish_label: str = Field(min_length=1, max_length=MAX_LABEL_LENGTH)
-    dish_key: str | None = None
+    label: str = Field(min_length=1, max_length=MAX_LABEL_LENGTH)
+    key: str | None = None
     confidence: float = Field(default=0.0, ge=0, le=1)
+
+    @field_validator("key")
+    @classmethod
+    def _normalize_key(cls, value: str | None) -> str | None:
+        return normalize_key(value) or None
+
+
+class ScanDish(_Strict):
+    """Un plat reconnu : son nom, sa taille de portion et ce qu'on y voit, jamais de grammes."""
+
+    label: str = Field(min_length=1, max_length=MAX_LABEL_LENGTH)
+    # Clé d'une fiche connue quand le plat en fait partie, sinon null.
+    key: str | None = Field(default=None, max_length=MAX_LABEL_LENGTH)
+    portion: Portion = "normale"
+    confidence: float = Field(default=0.0, ge=0, le=1)
+    # Ingrédients visibles : servent à choisir la bonne variante, pas à peser.
+    visible_components: list[str] = Field(default_factory=list, max_length=MAX_COMPONENTS)
+    alternatives: list[ScanAlternative] = Field(default_factory=list, max_length=3)
+
+    @field_validator("key")
+    @classmethod
+    def _normalize_key(cls, value: str | None) -> str | None:
+        return normalize_key(value) or None
+
+    @field_validator("visible_components")
+    @classmethod
+    def _clean_components(cls, value: list[str]) -> list[str]:
+        return [c for c in (clean_label(v) for v in value) if c]
+
+
+class ScanExtra(_Strict):
+    """Un aliment à part du plat (pain, boisson, fruit), avec sa taille de portion."""
+
+    label: str = Field(min_length=1, max_length=MAX_LABEL_LENGTH)
+    portion: Portion = "normale"
+    confidence: float = Field(default=0.5, ge=0, le=1)
 
 
 class ScanOutput(_Strict):
+    """
+    Ce que l'IA reconnaît, sans aucune masse ni origine : les grammes sont
+    calculés de façon déterministe à partir des fiches (`meals.matching`).
+    """
+
     contains_food: bool
     image_quality: Literal["ok", "blurry"] = "ok"
-    dish_label: str | None = Field(default=None, max_length=MAX_LABEL_LENGTH)
-    # Clé d'une fiche connue quand le plat en fait partie, sinon null.
-    dish_key: str | None = Field(default=None, max_length=MAX_LABEL_LENGTH)
-    confidence: float = Field(default=0.0, ge=0, le=1)
-    alternatives: list[ScanAlternative] = Field(default_factory=list, max_length=3)
-    items: list[ScanItem] = Field(default_factory=list, max_length=20)
+    # Du plus présent au moins présent : le premier domine l'assiette.
+    dishes: list[ScanDish] = Field(default_factory=list, max_length=MAX_DISHES)
+    extras: list[ScanExtra] = Field(default_factory=list, max_length=MAX_EXTRAS)
     # Une règle de confusion apprise a-t-elle fait changer d'avis ? (traçabilité)
     applied_rules: list[str] = Field(default_factory=list, max_length=20)
 
-    @field_validator("dish_key")
-    @classmethod
-    def _normalize_dish_key(cls, value: str | None) -> str | None:
-        return normalize_key(value) or None
+    @property
+    def primary(self) -> ScanDish | None:
+        return self.dishes[0] if self.dishes else None
 
-    @field_validator("alternatives")
-    @classmethod
-    def _normalize_alternatives(cls, value: list[ScanAlternative]) -> list[ScanAlternative]:
-        for alt in value:
-            alt.dish_key = normalize_key(alt.dish_key) or None
-        return value
+    @property
+    def dish_label(self) -> str | None:
+        return self.primary.label if self.primary else None
+
+    @property
+    def dish_key(self) -> str | None:
+        return self.primary.key if self.primary else None
+
+    @property
+    def confidence(self) -> float:
+        """Certitude sur le plat principal ; sans plat, sur l'aliment le plus sûr."""
+        if self.primary:
+            return self.primary.confidence
+        return max((e.confidence for e in self.extras), default=0.0)
+
+    @property
+    def is_empty(self) -> bool:
+        return not self.dishes and not self.extras
 
 
 @dataclass(frozen=True, slots=True)

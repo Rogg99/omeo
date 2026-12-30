@@ -93,10 +93,14 @@ def make_analysis(bucket: dict[str, bytes]) -> Callable[..., Analysis]:
         output = ScanOutput.model_validate(
             {
                 "contains_food": True,
-                "dish_label": label,
-                "confidence": confidence,
-                "alternatives": [{"dish_label": "Eru", "confidence": 0.3}, {"dish_label": label, "confidence": 0.1}],
-                "items": [{"label": "Feuilles de ndolé", "grams": 150, "confidence": 0.8}],
+                "dishes": [
+                    {
+                        "label": label,
+                        "confidence": confidence,
+                        "alternatives": [{"label": "Eru", "confidence": 0.3}, {"label": label, "confidence": 0.1}],
+                        "visible_components": ["Feuilles de ndolé"],
+                    }
+                ],
             }
         )
         result = foodscan.ScanResult(

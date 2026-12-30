@@ -23,7 +23,7 @@ from typing import Any
 from apps.foodscan.regions import normalize_country, region_label, region_of
 from apps.foodscan.schemas import ConfusionHint, DishHint, clean_label
 
-PROMPT_VERSION = "foodscan-v1.0"
+PROMPT_VERSION = "foodscan-v2.0"
 
 LANGUAGE_NAMES = {
     "fr": "français",
@@ -39,30 +39,43 @@ LANGUAGE_NAMES = {
 OUTPUT_FORMAT = """{
   "contains_food": true,
   "image_quality": "ok",
-  "dish_label": "nom usuel du plat principal",
-  "dish_key": "clé d'une fiche connue ou null",
-  "confidence": 0.0,
-  "alternatives": [{"dish_label": "...", "dish_key": null, "confidence": 0.0}],
-  "items": [{"label": "ingrédient", "grams": 0, "confidence": 0.0}],
+  "dishes": [
+    {
+      "label": "nom usuel du plat",
+      "key": "clé d'une fiche connue ou null",
+      "portion": "normale",
+      "confidence": 0.0,
+      "visible_components": ["ingrédient visible"],
+      "alternatives": [{"label": "...", "key": null, "confidence": 0.0}]
+    }
+  ],
+  "extras": [{"label": "aliment à part", "portion": "normale", "confidence": 0.0}],
   "applied_rules": ["predicted_key>correct_key"]
 }"""
 
 RULES = """RÈGLES :
-- Identifie le plat qui DOMINE l'assiette (le plus grand volume), puis juge-le
-  sur SON propre aspect : couleur, texture, ce qui est mélangé dedans. Ce qui
-  est posé à côté (poisson frit, plantain, beignet) accompagne presque tous les
-  plats et ne doit jamais départager deux hypothèses.
-- Nomme le plat par son NOM USUEL (celui sous lequel on le commande), pas par
-  une description. Si le plat correspond à une fiche connue, recopie
-  exactement sa clé dans dish_key ; sinon dish_key = null.
-- items : chaque ingrédient visible ou certain (sauce, huile de cuisson
-  comprises), avec sa masse estimée en grammes pour la portion RÉELLEMENT
-  servie. Sers-toi de l'assiette, des couverts ou de la main comme échelle.
+- dishes : chaque PLAT préparé présent (4 au plus), du plus grand volume au
+  plus petit. Le premier est celui qui DOMINE l'assiette. Juge chaque plat sur
+  SON propre aspect : couleur, texture, ce qui est mélangé dedans. Ce qui est
+  posé à côté ne doit jamais départager deux hypothèses.
+- Nomme chaque plat par son NOM USUEL (celui sous lequel on le commande), pas
+  par une description. S'il correspond à une fiche connue, recopie exactement
+  sa clé dans key ; sinon key = null. Ne cherche PAS à deviner d'où vient le
+  plat : nomme seulement ce que tu vois.
+- visible_components : les ingrédients que tu VOIS dans ce plat (viande,
+  poisson, légumes, féculent, sauce), en mots simples. Pas de quantités.
+- extras : les aliments servis À PART des plats (pain, fruit, boisson, œuf,
+  plantain frit, beignet…), un par aliment. N'y répète pas un ingrédient déjà
+  compris dans un plat.
+- portion : la taille de CHAQUE plat ou aliment servi, comparée à une portion
+  habituelle d'adulte. Sers-toi de l'assiette, des couverts ou de la main
+  comme échelle. Valeurs permises : "petite", "normale", "grande",
+  "tres_grande". Ne donne JAMAIS de grammes.
 - Ne donne AUCUNE valeur nutritionnelle : elles sont calculées ailleurs.
-- confidence : ta certitude réelle sur dish_label, entre 0 et 1. Si tu hésites
-  entre deux plats, baisse-la et mets l'autre dans alternatives (3 au plus).
+- confidence : ta certitude réelle, entre 0 et 1. Si tu hésites entre deux
+  plats, baisse-la et mets l'autre dans alternatives (3 au plus).
 - Photo floue ou trop sombre pour juger : image_quality = "blurry".
-- Pas d'aliment sur la photo : contains_food = false et dish_label = null.
+- Pas d'aliment sur la photo : contains_food = false, dishes et extras vides.
 - applied_rules : les confusions connues (format « a>b ») qui t'ont fait
   changer d'avis, sinon une liste vide.
 - Réponds uniquement par le JSON, sans texte autour."""
@@ -135,7 +148,7 @@ def build_instructions(
         _knowledge_section(dishes),
         _confusion_section(rules),
         RULES,
-        f"Écris dish_label, alternatives et items en {language_name(locale)}.",
+        f"Écris les libellés (label, visible_components) en {language_name(locale)}.",
         f"FORMAT DE RÉPONSE (JSON strict) :\n{OUTPUT_FORMAT}",
     ]
     return "\n\n".join(s for s in sections if s)

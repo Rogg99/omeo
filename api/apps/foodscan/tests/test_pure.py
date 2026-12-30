@@ -36,13 +36,23 @@ class LabelTests(SimpleTestCase):
         out = ScanOutput.model_validate(
             {
                 "contains_food": True,
-                "dish_label": "Ndolé",
-                "dish_key": "Ndolé",
-                "alternatives": [{"dish_label": "Eru", "dish_key": "ERU"}],
+                "dishes": [
+                    {
+                        "label": "Ndolé",
+                        "key": "Ndolé",
+                        "visible_components": ["feuilles\nde ndolé", "  "],
+                        "alternatives": [{"label": "Eru", "key": "ERU"}],
+                    }
+                ],
             }
         )
         self.assertEqual(out.dish_key, "ndole")
-        self.assertEqual(out.alternatives[0].dish_key, "eru")
+        self.assertEqual(out.dishes[0].alternatives[0].key, "eru")
+        self.assertEqual(out.dishes[0].visible_components, ["feuilles de ndolé"])
+
+    def test_portion_is_a_size_never_grams(self) -> None:
+        with self.assertRaises(ValueError):
+            ScanOutput.model_validate({"contains_food": True, "dishes": [{"label": "Riz", "portion": "250 g"}]})
 
 
 class RegionTests(SimpleTestCase):

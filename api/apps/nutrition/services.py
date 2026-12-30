@@ -245,22 +245,32 @@ def match_food(*, label: str, threshold: float = MATCH_THRESHOLD) -> Food | None
     )
 
 
-def match_dish(*, label: str, country: str | None, threshold: float = MATCH_THRESHOLD) -> Dish | None:
+def dish_candidates(
+    *, label: str, country: str | None, threshold: float = MATCH_THRESHOLD, limit: int = 5
+) -> list[Dish]:
+    """
+    Plats publiés proches d'un libellé, le meilleur en tête (attribut `similarity`).
+
+    Un plat du pays de l'utilisateur passe devant s'il est presque aussi proche que le meilleur
+    (marge fixe) : un plat étranger ne l'emporte que s'il est nettement plus proche, jamais parce
+    que l'IA aurait deviné son origine.
+    """
     term = search.normalize(label)
     if not term:
-        return None
-    queryset = (
+        return []
+    rows = list(
         Dish.objects.filter(status=ContentStatus.PUBLISHED)
         .annotate(similarity=TrigramWordSimilarity(term, "search_text"))
         .filter(similarity__gte=threshold)
+        .order_by("-similarity", "id")[:limit]
     )
-    rows = list(queryset.order_by("-similarity", "id")[:5])
-    if not rows:
-        return None
-    if country:
-        local = [
-            d for d in rows if d.country == country and d.similarity >= rows[0].similarity - LOCAL_PREFERENCE_MARGIN
-        ]
-        if local:
-            return local[0]
-    return rows[0]
+    if country and rows:
+        floor = rows[0].similarity - LOCAL_PREFERENCE_MARGIN
+        local = [d for d in rows if d.country == country and d.similarity >= floor]
+        rows = local + [d for d in rows if d not in local]
+    return rows
+
+
+def match_dish(*, label: str, country: str | None, threshold: float = MATCH_THRESHOLD) -> Dish | None:
+    rows = dish_candidates(label=label, country=country, threshold=threshold)
+    return rows[0] if rows else None

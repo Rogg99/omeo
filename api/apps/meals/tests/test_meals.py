@@ -65,13 +65,14 @@ def scan(monkeypatch: pytest.MonkeyPatch) -> Iterator[dict[str, Any]]:
             output=ScanOutput.model_validate(
                 {
                     "contains_food": True,
-                    "dish_label": "Attiéké poisson",
-                    "confidence": 0.82,
-                    "alternatives": [{"dish_label": "Garba", "confidence": 0.114}],
-                    "items": [
-                        {"label": "attiéké", "grams": 250, "confidence": 0.9},
-                        {"label": "poisson grillé", "grams": 140, "confidence": 0.8},
-                        {"label": "ingrédient inconnu xyz", "grams": 10, "confidence": 0.2},
+                    "dishes": [
+                        {
+                            "label": "Attiéké poisson",
+                            "confidence": 0.82,
+                            "portion": "normale",
+                            "visible_components": ["attiéké", "poisson grillé", "ingrédient inconnu xyz"],
+                            "alternatives": [{"label": "Garba", "confidence": 0.114}],
+                        }
                     ],
                 }
             ),
@@ -119,25 +120,95 @@ class TestAnalyses:
         body = api.get(f"/api/v1/me/analyses/{response.json()['id']}").json()
         assert body["status"] == "succeeded"
         assert body["dish"]["id"] == str(catalog["dish"].pk)
-        assert [i["label"] for i in body["items"]] == ["Attiéké", "Poisson braisé"]  # l'inconnu est écarté
-        assert body["totals"]["kcal"] == 651  # 412,5 + 238 = 650,5, arrondi ROUND_HALF_UP
+        assert [(i["label"], i["grams"]) for i in body["items"]] == [("Attiéké", 250.0), ("Poisson braisé", 150.0)]
+        assert body["totals"]["kcal"] == 668  # 412,5 + 255 = 667,5, arrondi ROUND_HALF_UP
         assert body["alternatives"] == [{"label": "Garba", "dish": None, "probability_percent": 11}]
         analysis = Analysis.objects.get()
         assert (analysis.model, analysis.tokens_in, analysis.cost_usd_micros) == ("test-model", 900, 1500)
+        assert analysis.context["unmatched_items"] == [{"label": "ingrédient inconnu xyz", "dish": "Attiéké poisson"}]
 
-    def test_dish_composition_when_no_item_matches(
-        self, api: APIClient, catalog: dict[str, Any], scan: dict[str, Any]
-    ) -> None:
-        output = scan["result"].output
-        scan["result"].output = output.model_copy(update={"items": [output.items[2]]})  # seul l'inconnu
+    def _run_with(self, api: APIClient, scan: dict[str, Any], output: dict[str, Any]) -> dict[str, Any]:
+        scan["result"].output = ScanOutput.model_validate({"contains_food": True, **output})
         analysis_id = text_analysis(api).json()["id"]
         services.run_analysis(analysis_id=analysis_id)
-        body = api.get(f"/api/v1/me/analyses/{analysis_id}").json()
-        assert [i["label"] for i in body["items"]] == ["Attiéké", "Poisson braisé"]  # composition du plat
-        assert body["totals"]["kcal"] > 0
-        assert body["low_confidence"] is False
-        unmatched = Analysis.objects.get().context["unmatched_items"]
-        assert unmatched == [{"label": "ingrédient inconnu xyz", "grams": 10.0}]
+        return api.get(f"/api/v1/me/analyses/{analysis_id}").json()  # type: ignore[no-any-return]
+
+    def test_portion_scales_the_dish_composition(
+        self, api: APIClient, catalog: dict[str, Any], scan: dict[str, Any]
+    ) -> None:
+        body = self._run_with(
+            api, scan, {"dishes": [{"label": "Attiéké poisson", "portion": "grande", "confidence": 0.9}]}
+        )
+        assert [i["grams"] for i in body["items"]] == [375.0, 225.0]
+
+    def test_extras_use_the_food_default_portion(
+        self, api: APIClient, catalog: dict[str, Any], scan: dict[str, Any]
+    ) -> None:
+        Food.objects.filter(pk=catalog["fish"].pk).update(default_portion_g=120)
+        body = self._run_with(
+            api,
+            scan,
+            {
+                "dishes": [{"label": "Attiéké poisson", "portion": "petite", "confidence": 0.9}],
+                "extras": [{"label": "poisson grillé", "portion": "tres_grande", "confidence": 0.8}],
+            },
+        )
+        assert [i["grams"] for i in body["items"]] == [150.0, 90.0, 240.0]
+
+    def test_visible_component_missing_from_the_recipe_is_added(
+        self, api: APIClient, catalog: dict[str, Any], scan: dict[str, Any]
+    ) -> None:
+        dish = Dish.objects.create(
+            name={"fr": "Attiéké nature"}, country="CI", standard_portion_g=250, status="published"
+        )
+        DishComponent.objects.create(dish=dish, food=catalog["attieke"], grams=250)
+        nutrition.refresh_dish(dish=dish)
+        nutrition.save_food(food=Food(name={"fr": "Oignon"}, kcal=40, status=ContentStatus.PUBLISHED))
+        body = self._run_with(
+            api,
+            scan,
+            {"dishes": [{"label": "Attiéké nature", "confidence": 0.9, "visible_components": ["oignon"]}]},
+        )
+        assert [(i["label"], i["grams"], i.get("estimated")) for i in body["items"]] == [
+            ("Attiéké", 250.0, None),
+            ("Oignon", 30.0, True),
+        ]
+
+    def test_visible_components_choose_the_variant(
+        self, api: APIClient, catalog: dict[str, Any], scan: dict[str, Any]
+    ) -> None:
+        plain = Dish.objects.create(
+            name={"fr": "Attiéké nature"}, country="CI", standard_portion_g=250, status="published"
+        )
+        DishComponent.objects.create(dish=plain, food=catalog["attieke"], grams=250)
+        nutrition.refresh_dish(dish=plain)
+        body = self._run_with(
+            api,
+            scan,
+            {"dishes": [{"label": "Attiéké", "confidence": 0.9, "visible_components": ["attiéké", "poisson grillé"]}]},
+        )
+        assert body["dish"]["id"] == str(catalog["dish"].pk)
+
+    def test_foreign_dish_is_found_and_flagged(
+        self, api: APIClient, user: User, catalog: dict[str, Any], scan: dict[str, Any]
+    ) -> None:
+        user.profile.country = "SN"
+        user.profile.save(update_fields=["country"])
+        body = self._run_with(api, scan, {"dishes": [{"label": "Attiéké poisson", "confidence": 0.9}]})
+        assert body["dish"]["id"] == str(catalog["dish"].pk)
+        assert Analysis.objects.get().context["dishes"][0]["foreign"] is True
+
+    def test_unknown_dish_keeps_its_visible_components(
+        self, api: APIClient, catalog: dict[str, Any], scan: dict[str, Any]
+    ) -> None:
+        body = self._run_with(
+            api,
+            scan,
+            {"dishes": [{"label": "Plat zzz inconnu", "portion": "grande", "visible_components": ["attiéké"]}]},
+        )
+        assert [(i["label"], i["grams"], i["estimated"]) for i in body["items"]] == [("Attiéké", 45.0, True)]
+        assert body["dish"] is None
+        assert Analysis.objects.get().context["unmatched_items"] == [{"label": "Plat zzz inconnu", "portion": "grande"}]
 
     def test_empty_catalogue_flags_low_confidence(self, api: APIClient, scan: dict[str, Any]) -> None:
         analysis_id = text_analysis(api).json()["id"]
@@ -146,7 +217,7 @@ class TestAnalyses:
         assert body["status"] == "succeeded"
         assert body["items"] == []
         assert body["low_confidence"] is True
-        assert len(Analysis.objects.get().context["unmatched_items"]) == 3
+        assert len(Analysis.objects.get().context["unmatched_items"]) == 4  # 3 ingrédients vus, puis le plat
 
     def test_run_is_idempotent(self, api: APIClient, scan: dict[str, Any], catalog: dict[str, Any]) -> None:
         analysis_id = text_analysis(api).json()["id"]

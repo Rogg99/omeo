@@ -1,0 +1,147 @@
+"""
+Arrimage déterministe d'un scan aux fiches du catalogue.
+
+L'IA reconnaît (plats, taille de portion, ingrédients visibles, aliments à
+part) ; ce module calcule. À scan identique, résultat identique :
+
+1. Plat : les fiches proches du libellé, celles du pays de l'utilisateur en
+   tête sauf si une fiche d'ailleurs est nettement plus proche
+   (`nutrition.dish_candidates`). L'origine d'un plat étranger est celle de sa
+   fiche, jamais une supposition de l'IA.
+2. Variante : parmi les fiches presque aussi proches que la meilleure, celle
+   dont la composition recouvre le plus d'ingrédients vus.
+3. Grammes : composition de la fiche × facteur de portion. Un ingrédient bien
+   visible absent de la fiche s'ajoute pour une quantité forfaitaire.
+4. Aliment à part : portion par défaut de l'aliment × facteur de portion.
+
+Ce qui ne se retrouve pas part dans `unmatched`, pour que l'utilisateur corrige.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from decimal import Decimal
+from typing import Any, Final
+
+from apps.core import settings_store
+from apps.core.i18n import resolve
+from apps.foodscan.schemas import ScanDish, ScanExtra, ScanOutput
+from apps.nutrition import services as nutrition
+from apps.nutrition.models import Dish, Food
+
+PORTION_FACTORS: Final = {"petite": 0.6, "normale": 1.0, "grande": 1.5, "tres_grande": 2.0}
+# Deux fiches à moins de cet écart de similarité sont des variantes : la composition départage.
+VARIANT_MARGIN: Final = 0.1
+# Ingrédient vu mais absent de la fiche, pour une portion normale.
+ADDED_COMPONENT_G: Final = 30
+# Aliment sans portion par défaut renseignée.
+FALLBACK_PORTION_G: Final = 100
+
+
+@dataclass(slots=True)
+class Matched:
+    items: list[dict[str, Any]] = field(default_factory=list)
+    unmatched: list[dict[str, Any]] = field(default_factory=list)
+    dishes: list[dict[str, Any]] = field(default_factory=list)  # détail par plat, pour la traçabilité
+    primary: Dish | None = None
+
+
+def portion_factor(portion: str) -> Decimal:
+    factors = {**PORTION_FACTORS, **(settings_store.get("meals.portion_factors", {}) or {})}
+    return Decimal(str(factors.get(portion, 1.0)))
+
+
+def _grams(value: Decimal) -> Decimal:
+    return value.quantize(Decimal("0.1"))
+
+
+def _payload(food: Food, grams: Decimal, confidence: float | None, *, estimated: bool = False) -> dict[str, Any]:
+    payload: dict[str, Any] = {"food_id": str(food.pk), "label": resolve(food.name), "grams": float(_grams(grams))}
+    if confidence is not None:
+        payload["confidence"] = round(confidence, 2)
+    if estimated:
+        payload["estimated"] = True
+    return payload
+
+
+class _Matcher:
+    def __init__(self, *, country: str | None, food_threshold: float) -> None:
+        self.country = country
+        self.food_threshold = food_threshold
+        self._foods: dict[str, Food | None] = {}
+
+    def food(self, label: str) -> Food | None:
+        key = label.casefold()
+        if key not in self._foods:
+            self._foods[key] = nutrition.match_food(label=label, threshold=self.food_threshold)
+        return self._foods[key]
+
+    def pick_dish(self, scanned: ScanDish, seen: set[Any]) -> Dish | None:
+        candidates = nutrition.dish_candidates(label=scanned.label, country=self.country)
+        if not candidates:
+            return None
+        best = candidates[0]
+        near = [d for d in candidates if d.similarity >= best.similarity - VARIANT_MARGIN]
+        if len(near) == 1 or not seen:
+            return best
+        # Tri stable : à recouvrement égal, l'ordre de `dish_candidates` (pays d'abord) tient.
+        overlap = {d.pk: len(seen & {c.food_id for c in d.components.all()}) for d in near}
+        return sorted(near, key=lambda d: -overlap[d.pk])[0]
+
+    def dish(self, scanned: ScanDish, result: Matched) -> Dish | None:
+        factor = portion_factor(scanned.portion)
+        seen_foods: list[Food] = []
+        for label in scanned.visible_components:
+            found = self.food(label)
+            if found is None:
+                result.unmatched.append({"label": label, "dish": scanned.label})
+            elif found not in seen_foods:
+                seen_foods.append(found)
+        seen_ids = {f.pk for f in seen_foods}
+        dish = self.pick_dish(scanned, seen_ids)
+        trace: dict[str, Any] = {"label": scanned.label, "portion": scanned.portion, "factor": float(factor)}
+        if dish is None:
+            # Plat inconnu : ses ingrédients vus, au forfait, valent mieux qu'un repas à 0.
+            result.unmatched.append({"label": scanned.label, "portion": scanned.portion})
+            for food in seen_foods:
+                result.items.append(_payload(food, ADDED_COMPONENT_G * factor, scanned.confidence, estimated=True))
+            result.dishes.append({**trace, "dish_id": None})
+            return None
+        components = list(dish.components.select_related("food"))
+        for component in components:
+            result.items.append(_payload(component.food, component.grams * factor, scanned.confidence))
+        known = {c.food_id for c in components}
+        added = [f for f in seen_foods if f.pk not in known]
+        for food in added:
+            result.items.append(_payload(food, ADDED_COMPONENT_G * factor, scanned.confidence, estimated=True))
+        result.dishes.append(
+            {
+                **trace,
+                "dish_id": str(dish.pk),
+                "country": dish.country,
+                "foreign": bool(self.country and dish.country and dish.country != self.country),
+                "added": [str(f.pk) for f in added],
+            }
+        )
+        return dish
+
+    def side_food(self, scanned: ScanExtra, result: Matched) -> None:
+        food = self.food(scanned.label)
+        if food is None:
+            result.unmatched.append({"label": scanned.label, "portion": scanned.portion})
+            return
+        base = Decimal(str(food.default_portion_g or FALLBACK_PORTION_G))
+        result.items.append(_payload(food, base * portion_factor(scanned.portion), scanned.confidence))
+
+
+def match_scan(output: ScanOutput, *, country: str | None, food_threshold: float) -> Matched:
+    """Items en grammes, plats retrouvés et libellés introuvables pour un scan."""
+    matcher = _Matcher(country=country, food_threshold=food_threshold)
+    result = Matched()
+    for index, scanned in enumerate(output.dishes):
+        dish = matcher.dish(scanned, result)
+        if index == 0:
+            result.primary = dish  # la fiche du plat qui domine l'assiette, s'il est retrouvé
+    for side in output.extras:
+        matcher.side_food(side, result)
+    return result

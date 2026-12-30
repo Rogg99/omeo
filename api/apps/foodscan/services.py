@@ -174,7 +174,7 @@ def _run(
         failure = "no_food"
     elif check_image_quality and output.image_quality == "blurry":
         failure = "blurry"
-    elif not output.dish_label and not output.items:
+    elif output.is_empty:
         failure = "no_food"
 
     threshold = float(_setting("FOODSCAN_LOW_CONFIDENCE", 0.6))

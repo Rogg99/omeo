@@ -536,7 +536,7 @@ class Command(BaseCommand):
                     succeeded=True,
                     failure_reason=None,
                     output=ScanOutput.model_validate(
-                        {"contains_food": True, "dish_label": label, "confidence": 0.72, "items": []}
+                        {"contains_food": True, "dishes": [{"label": label, "confidence": 0.72}]}
                     ),
                     low_confidence=False,
                     model="demo",

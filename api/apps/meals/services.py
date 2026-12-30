@@ -33,7 +33,7 @@ from apps.core.localtime import local_date_of, local_now
 from apps.core.models import ContentStatus
 from apps.core.permissions import require_feature
 from apps.foodscan import services as foodscan
-from apps.meals import images, providers, rules
+from apps.meals import images, matching, providers, rules
 from apps.meals.models import (
     Analysis,
     AnalysisFeedback,
@@ -222,31 +222,16 @@ def _scan(analysis: Analysis) -> foodscan.ScanResult:
     return foodscan.scan_text(text=analysis.input_text, country=profile.country, locale=locale)
 
 
-def _match_items(result: foodscan.ScanResult) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
-    """Ingrédients de l'IA retrouvés dans le catalogue, puis ceux qui n'y sont pas (libellé et grammes)."""
-    threshold = float(settings_store.get("meals.food_match_threshold", nutrition.MATCH_THRESHOLD))
-    matched: list[dict[str, Any]] = []
-    unmatched: list[dict[str, Any]] = []
-    if result.output is None:
-        return matched, unmatched
-    for scanned in result.output.items:
-        food = nutrition.match_food(label=scanned.label, threshold=threshold)
-        if food is None:
-            unmatched.append({"label": scanned.label, "grams": scanned.grams})
-        else:
-            matched.append(item_payload(food, Decimal(str(scanned.grams)), confidence=scanned.confidence))
-    return matched, unmatched
-
-
 def _match_alternatives(result: foodscan.ScanResult, country: str | None) -> list[dict[str, Any]]:
     if result.output is None:
         return []
     alternatives = []
-    for alternative in result.output.alternatives:
-        dish = nutrition.match_dish(label=alternative.dish_label, country=country)
+    primary = result.output.primary
+    for alternative in primary.alternatives if primary else []:
+        dish = nutrition.match_dish(label=alternative.label, country=country)
         alternatives.append(
             {
-                "label": alternative.dish_label,
+                "label": alternative.label,
                 "dish_id": str(dish.pk) if dish else None,
                 "probability_percent": rules.probability_percent(alternative.confidence),
             }
@@ -288,17 +273,16 @@ def store_result(*, analysis_id: Any, result: foodscan.ScanResult) -> Analysis:
     analysis.completed_at = timezone.now()
     if result.succeeded and result.output is not None:
         output = result.output
-        dish = nutrition.match_dish(label=output.dish_label or "", country=country) if output.dish_label else None
+        threshold = float(settings_store.get("meals.food_match_threshold", nutrition.MATCH_THRESHOLD))
+        matched = matching.match_scan(output, country=country, food_threshold=threshold)
         analysis.status = AnalysisStatus.SUCCEEDED
         analysis.dish_label = output.dish_label or ""
-        analysis.dish_guess = dish
+        analysis.dish_guess = matched.primary
         analysis.confidence = output.confidence
-        items, unmatched = _match_items(result)
-        if not items and dish is not None:
-            # Aucun ingrédient retrouvé : la composition type du plat reconnu tient lieu d'estimation.
-            items = [item_payload(c.food, c.grams) for c in dish.components.select_related("food")]
+        items, unmatched = matched.items, matched.unmatched
+        analysis.context = {**(analysis.context or {}), "dishes": matched.dishes}
         if unmatched:
-            analysis.context = {**(analysis.context or {}), "unmatched_items": unmatched}
+            analysis.context = {**analysis.context, "unmatched_items": unmatched}
             logger.warning(
                 "foodscan items not in catalogue",
                 extra={"analysis_id": str(analysis.pk), "labels": [u["label"] for u in unmatched]},

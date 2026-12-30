@@ -1,0 +1,1955 @@
+# Burkina Faso (et fritures génériques d'Afrique de l'Ouest) – généré par docs/meals_db/enrichissement/seeds.py,
+# NE PAS éditer à la main. Source : recettes pesées de la FAO/INFOODS WAFCT 2019 (feuille 09).
+# Import publié directement (décision du 2026-12-30) : manage.py import_dishes seeds/catalog/dishes/BF.yaml --publish
+country: BF
+dishes:
+  baling_beinre:
+    name:
+      fr: Baling béinré
+      en: Baling béinré
+    aliases:
+    - baling beinre
+    - bouillie de sorgho avec pain de singe, tamarin, eau, lait et sucre
+    portion_g: 300
+    components:
+      wafct2019:01_072: 30
+      wafct2019:05_021: 10
+      wafct2019:05_004: 3
+      wafct2019:10_017: 14
+      wafct2019:13_002: 19
+      wafct2019:12_019: 224
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 01_172 (2 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  baling_ni_ziem_beinre:
+    name:
+      fr: Baling ni zièm béinré
+      en: Baling ni zièm béinré
+    aliases:
+    - baling ni ziem beinre
+    - bouillie de sorgho dégermé avec potasse, eau et sucre
+    portion_g: 300
+    components:
+      wafct2019:01_072: 24
+      wafct2019:05_021: 7
+      wafct2019:13_024: 1
+      wafct2019:13_002: 23
+      wafct2019:12_019: 246
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 01_173 (2 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  beenkida:
+    name:
+      fr: Beenkida
+      en: Beenkida
+    aliases:
+    - bouillie de maïs avec grumaux de maïs
+    portion_g: 300
+    components:
+      wafct2019:01_081: 71
+      wafct2019:13_002: 12
+      wafct2019:12_019: 217
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 01_168 (2 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  boalboal:
+    name:
+      fr: Boalboal
+      en: Boalboal
+    aliases:
+    - boulettes de mil avec poisson frit et légumes
+    portion_g: 300
+    components:
+      wafct2019:01_017: 77
+      wafct2019:04_066: 11
+      wafct2019:13_015: 1
+      wafct2019:04_021: 28
+      wafct2019:04_049: 8
+      wafct2019:12_019: 78
+      wafct2019:13_008: 2
+      wafct2019:09_003: 41
+      wafct2019:11_010: 44
+      wafct2019:04_018: 11
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 01_177 (2 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  riz_cantonnais_avec_poisson_et_vermicelles:
+    name:
+      fr: Riz cantonnais avec poisson et vermicelles
+      en: Cantonese rice with fish and noodles
+    aliases: []
+    portion_g: 300
+    components:
+      wafct2019:13_015: 1
+      wafct2019:04_046: 2
+      wafct2019:12_019: 34
+      wafct2019:13_008: 2
+      wafct2019:01_052: 33
+      wafct2019:04_021: 29
+      wafct2019:04_066: 20
+      wafct2019:01_036: 81
+      wafct2019:04_006: 12
+      wafct2019:09_003: 26
+      wafct2019:04_015: 3
+      wafct2019:11_010: 33
+      wafct2019:04_018: 24
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 01_160 (2 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  fura_saamdin:
+    name:
+      fr: Fura saamdin
+      en: Fura saamdin
+    aliases:
+    - bouillie de mil à chandelle fermentée avec lait, eau et sucre
+    portion_g: 300
+    components:
+      wafct2019:01_097: 112
+      wafct2019:13_002: 13
+      wafct2019:10_001: 97
+      wafct2019:12_019: 78
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 01_176 (2 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  gappal:
+    name:
+      fr: Gappal
+      en: Gappal
+    aliases:
+    - bouillie de mil à chandelle avec lait et sucre
+    portion_g: 300
+    components:
+      wafct2019:01_017: 41
+      wafct2019:10_001: 197
+      wafct2019:13_002: 28
+      wafct2019:13_015: 3
+      wafct2019:12_019: 32
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 01_174 (2 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  gnon:
+    name:
+      fr: Gnon
+      en: Gnon
+    aliases:
+    - 'boules de feuilles de niébé cuites à la vapeur, avec farine d’arachide, potasse '
+    portion_g: 300
+    components:
+      wafct2019:13_015: 3
+      wafct2019:01_063: 91
+      wafct2019:04_010: 117
+      wafct2019:06_027: 31
+      wafct2019:13_024: 4
+      wafct2019:11_010: 27
+      wafct2019:12_019: 28
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 01_180 (2 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  fonio_jollof:
+    name:
+      fr: Fonio Jollof
+      en: Jollof fonio
+    aliases:
+    - fonio avec poisson et légumes
+    portion_g: 300
+    components:
+      wafct2019:04_066: 5
+      wafct2019:13_015: 1
+      wafct2019:12_019: 132
+      wafct2019:13_008: 2
+      wafct2019:01_050: 67
+      wafct2019:09_003: 20
+      wafct2019:04_006: 14
+      wafct2019:04_015: 2
+      wafct2019:04_049: 7
+      wafct2019:04_021: 21
+      wafct2019:11_010: 16
+      wafct2019:04_018: 14
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 01_164 (2 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  macaroni_jollof:
+    name:
+      fr: Macaroni Jollof
+      en: Jollof macaroni
+    aliases:
+    - macaroni sauce tomate avec mouton
+    portion_g: 300
+    components:
+      wafct2019:01_052: 75
+      wafct2019:11_010: 25
+      wafct2019:13_015: 1
+      wafct2019:04_066: 17
+      wafct2019:04_018: 23
+      wafct2019:13_008: 3
+      wafct2019:04_021: 25
+      wafct2019:04_049: 21
+      wafct2019:04_045: 2
+      wafct2019:07_004: 25
+      wafct2019:04_015: 2
+      wafct2019:12_019: 82
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 01_156 (3 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  spaghetti_jollof:
+    name:
+      fr: Spaghetti Jollof
+      en: Jollof spaghetti
+    aliases:
+    - spaghetti sauce légumes
+    portion_g: 300
+    components:
+      wafct2019:01_052: 89
+      wafct2019:11_010: 30
+      wafct2019:13_015: 2
+      wafct2019:04_066: 12
+      wafct2019:04_018: 28
+      wafct2019:13_008: 3
+      wafct2019:04_021: 30
+      wafct2019:04_049: 26
+      wafct2019:04_045: 2
+      wafct2019:04_015: 2
+      wafct2019:12_019: 76
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 01_157 (3 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  kaman_peeleg_sagabo:
+    name:
+      fr: Kaman péêlég sagabo
+      en: Kaman péêlég sagabo
+    aliases:
+    - bouillie épaisse de farine de maïs blanc dégermé
+    - kaman peeleg sagabo
+    portion_g: 300
+    components:
+      wafct2019:12_019: 241
+      wafct2019:01_081: 59
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 01_165 (2 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  ki_beinre:
+    name:
+      fr: Ki béinré
+      en: Ki béinré
+    aliases:
+    - bouillie de mil à chandelle avec eau et sucre
+    - ki beinre
+    portion_g: 300
+    components:
+      wafct2019:01_063: 9
+      wafct2019:01_095: 35
+      wafct2019:13_002: 7
+      wafct2019:12_019: 250
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 01_167 (2 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  ki_saagbo_ne_ziem:
+    name:
+      fr: Ki saagbo né zièm
+      en: Ki saagbo né zièm
+    aliases:
+    - ki saagbo ne ziem
+    - tô (bouillie) de mil à chandelle et potasse
+    portion_g: 300
+    components:
+      wafct2019:01_063: 45
+      wafct2019:13_024: 2
+      wafct2019:12_019: 253
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 01_171 (2 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  kiou_gonre:
+    name:
+      fr: Kiou gonré
+      en: Kiou gonré
+    aliases:
+    - boules de fornio cuites à la vapeur, feuilles de niébé, farine d´arachide et pot
+    - kiou gonre
+    portion_g: 300
+    components:
+      wafct2019:13_015: 3
+      wafct2019:01_050: 100
+      wafct2019:04_010: 111
+      wafct2019:13_024: 3
+      wafct2019:12_019: 84
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 01_181 (2 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  kiou_saagbo_ne_ziem:
+    name:
+      fr: Kiou saagbo né zièm
+      en: Kiou saagbo né zièm
+    aliases:
+    - kiou saagbo ne ziem
+    - tô (bouillie) de fonio avec potasse et farine de maïs
+    portion_g: 300
+    components:
+      wafct2019:01_050: 28
+      wafct2019:13_024: 3
+      wafct2019:01_081: 32
+      wafct2019:12_019: 238
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 01_170 (2 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  korokoro_doro:
+    name:
+      fr: Kôrôkôrô-dôrô
+      en: Kôrôkôrô-dôrô
+    aliases:
+    - korokoro doro
+    - tô (bouillie) de sorgho blanc et farine de maïs
+    portion_g: 300
+    components:
+      wafct2019:01_040: 39
+      wafct2019:01_081: 30
+      wafct2019:12_019: 231
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 01_178 (2 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  moui_beinre:
+    name:
+      fr: Moui béinré
+      en: Moui béinré
+    aliases:
+    - bouillie de riz avec eau, lait et sucre
+    - moui beinre
+    portion_g: 300
+    components:
+      wafct2019:10_001: 16
+      wafct2019:13_002: 15
+      wafct2019:05_014: 1
+      wafct2019:12_019: 224
+      wafct2019:01_036: 44
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 01_161 (2 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  moui_naagdme:
+    name:
+      fr: Moui naagdme
+      en: Moui naagdme
+    aliases:
+    - riz avec poisson et légumes
+    portion_g: 300
+    components:
+      wafct2019:04_066: 7
+      wafct2019:13_015: 1
+      wafct2019:12_019: 112
+      wafct2019:13_008: 1
+      wafct2019:09_003: 19
+      wafct2019:04_012: 29
+      wafct2019:04_005: 20
+      wafct2019:04_046: 1
+      wafct2019:11_010: 15
+      wafct2019:01_036: 78
+      wafct2019:04_018: 13
+      wafct2019:03_042: 4
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 01_158 (3 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  moui_nin_kalogo:
+    name:
+      fr: Moui nin kalogo
+      en: Moui nin kalogo
+    aliases:
+    - riz avec poisson, oignon et néré fermenté
+    portion_g: 300
+    components:
+      wafct2019:01_036: 88
+      wafct2019:13_015: 1
+      wafct2019:12_019: 143
+      wafct2019:13_008: 1
+      wafct2019:09_003: 22
+      wafct2019:11_010: 18
+      wafct2019:04_018: 21
+      wafct2019:03_042: 6
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 01_159 (3 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  pigri:
+    name:
+      fr: Pigri
+      en: Pigri
+    aliases:
+    - boules de mil à chandelle cuites à la vapeur
+    portion_g: 300
+    components:
+      wafct2019:01_017: 155
+      wafct2019:13_024: 2
+      wafct2019:12_019: 143
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 01_175 (2 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  bouillie_to_de_farine_de_mais_et_de_manioc:
+    name:
+      fr: Bouillie, tô, de farine de maïs et de manioc
+      en: Porridge, tô, from maize and cassava flour
+    aliases:
+    - bouillie to de farine de mais et de manioc
+    portion_g: 300
+    components:
+      wafct2019:12_019: 224
+      wafct2019:02_004: 27
+      wafct2019:01_081: 49
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 01_166 (2 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  galettes_de_riz_frites_dans_lhuile_vegetale_non_enrichie:
+    name:
+      fr: Galettes de riz, frites dans l’huile végétale non enrichie
+      en: Rice cakes, fried in unfortified vegetable oil
+    aliases:
+    - galettes de riz frites dans lhuile vegetale non enrichie
+    portion_g: 300
+    components:
+      wafct2019:01_079: 153
+      wafct2019:13_002: 40
+      wafct2019:11_010: 21
+      wafct2019:12_019: 87
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 01_163 (2 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+    - 'remarque : plat générique, sans pays dans la source (classé au Burkina Faso)'
+  riz_au_curry_avec_poisson_et_legumes:
+    name:
+      fr: Riz au curry avec poisson et légumes
+      en: Rice with fish and vegetable curry
+    aliases:
+    - riz au curry avec poisson et legumes
+    portion_g: 300
+    components:
+      wafct2019:13_015: 2
+      wafct2019:13_008: 1
+      wafct2019:04_003: 10
+      wafct2019:13_022: 2
+      wafct2019:11_010: 16
+      wafct2019:12_019: 120
+      wafct2019:09_003: 22
+      wafct2019:01_036: 91
+      wafct2019:04_068: 13
+      wafct2019:04_006: 13
+      wafct2019:04_018: 10
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 01_162 (2 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  wesln_ne_souma:
+    name:
+      fr: Wèsln né souma
+      en: Wèsln né souma
+    aliases:
+    - couscous de maïs jaune avec pois bambara
+    - wesln ne souma
+    portion_g: 300
+    components:
+      wafct2019:03_001: 63
+      wafct2019:01_055: 41
+      wafct2019:13_015: 1
+      wafct2019:12_019: 195
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 01_169 (2 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  banakou_ne_baraand_kanss_saagbo:
+    name:
+      fr: Banakou né barâand kanss saagbo
+      en: Banakou né barâand kanss saagbo
+    aliases:
+    - banakou ne baraand kanss saagbo
+    - foutou de manioc et banane plantain verte
+    portion_g: 250
+    components:
+      wafct2019:02_045: 72
+      wafct2019:02_001: 125
+      wafct2019:12_019: 54
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 02_093 (2 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  banakou_ne_baraand_moomd_saagbo:
+    name:
+      fr: Banakou né barâand moomd saagbo
+      en: Banakou né barâand moomd saagbo
+    aliases:
+    - banakou ne baraand moomd saagbo
+    - foutou de manioc et banane plantain mûre
+    portion_g: 250
+    components:
+      wafct2019:02_042: 38
+      wafct2019:02_001: 165
+      wafct2019:12_019: 47
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 02_091 (1 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  banakou_ne_kou_saagbo:
+    name:
+      fr: Banakou né kou saagbo
+      en: Banakou né kou saagbo
+    aliases:
+    - banakou ne kou saagbo
+    - foutou d’igname et manioc
+    portion_g: 250
+    components:
+      wafct2019:02_019: 132
+      wafct2019:02_001: 63
+      wafct2019:12_019: 55
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 02_092 (2 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  cou_nin_zindo:
+    name:
+      fr: Cou nin zindo
+      en: Cou nin zindo
+    aliases:
+    - ragoût d’igname et légumes
+    portion_g: 250
+    components:
+      wafct2019:04_066: 10
+      wafct2019:13_015: 1
+      wafct2019:04_015: 1
+      wafct2019:02_019: 144
+      wafct2019:12_019: 35
+      wafct2019:13_008: 2
+      wafct2019:11_010: 18
+      wafct2019:04_049: 9
+      wafct2019:04_006: 14
+      wafct2019:04_018: 16
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 02_086 (2 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  pommes_de_terre_frites_dans_lhuile_vegetale_non_enrichie:
+    name:
+      fr: Pommes de terre, frites dans l’huile végétale non enrichie
+      en: French fries, deep fried in unfortified vegetable oil
+    aliases:
+    - pommes de terre frites dans lhuile vegetale non enrichie
+    portion_g: 250
+    components:
+      wafct2019:02_009: 436
+      wafct2019:11_010: 29
+      wafct2019:13_015: 1
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 02_081 (6 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+    - 'remarque : plat générique, sans pays dans la source (classé au Burkina Faso)'
+  foufou_de_bananes_plantain_mures_et_vertes_avec_huile_de_pal:
+    name:
+      fr: Foufou de bananes plantain mûres et vertes avec huile de palme rouge
+      en: Fufu of ripe and unripe plantain with red palm oil
+    aliases:
+    - foufou de bananes plantain mures et vertes avec huile de pal
+    portion_g: 250
+    components:
+      wafct2019:11_004: 56
+      wafct2019:02_042: 105
+      wafct2019:02_045: 95
+      wafct2019:13_015: 2
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 02_089 (2 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  foufou_de_bananes_plantain_mures_avec_huile_de_palme_rouge:
+    name:
+      fr: Foufou de bananes plantain mûres avec huile de palme rouge
+      en: Fufu of ripe plantain with red palm oil
+    aliases:
+    - foufou de bananes plantain mures avec huile de palme rouge
+    portion_g: 250
+    components:
+      wafct2019:11_004: 16
+      wafct2019:02_042: 217
+      wafct2019:13_015: 3
+      wafct2019:12_019: 14
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 02_088 (1 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  foufou_de_bananes_plantain_vertes_avec_huile_de_palme_rouge:
+    name:
+      fr: Foufou de bananes plantain vertes avec huile de palme rouge
+      en: Fufu of unripe plantain with red palm oil
+    aliases: []
+    portion_g: 250
+    components:
+      wafct2019:11_004: 17
+      wafct2019:02_045: 198
+      wafct2019:13_015: 3
+      wafct2019:12_019: 33
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 02_096 (2 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  foufou_de_bananes_plantain_vertes_avec_beurre_de_karite:
+    name:
+      fr: Foufou de bananes plantain vertes avec beurre de karité
+      en: Fufu of unripe plantain with shea butter
+    aliases:
+    - foufou de bananes plantain vertes avec beurre de karite
+    portion_g: 250
+    components:
+      wafct2019:11_008: 21
+      wafct2019:02_045: 176
+      wafct2019:13_015: 3
+      wafct2019:12_019: 50
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 02_099 (2 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  kou_ne_baraand_kanss_saagbo:
+    name:
+      fr: Kou né barâand kanss saagbo
+      en: Kou né barâand kanss saagbo
+    aliases:
+    - foutou d´igname et banane plantain verte
+    - kou ne baraand kanss saagbo
+    portion_g: 250
+    components:
+      wafct2019:02_045: 56
+      wafct2019:02_019: 132
+      wafct2019:12_019: 63
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 02_094 (2 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  kou_ne_baraand_moomd_saagbo:
+    name:
+      fr: Kou né barâand moomd saagbo
+      en: Kou né barâand moomd saagbo
+    aliases:
+    - foutou d´igname avec banane plantain mûre
+    - kou ne baraand moomd saagbo
+    portion_g: 250
+    components:
+      wafct2019:02_019: 189
+      wafct2019:02_042: 35
+      wafct2019:12_019: 26
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 02_098 (1 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  kou_ne_kamoag_foufou:
+    name:
+      fr: Kou né kamoag foufou
+      en: Kou né kamoag fufu
+    aliases:
+    - foufou d´igname au beurre de karité
+    - kou ne kamoag foufou
+    portion_g: 250
+    components:
+      wafct2019:02_019: 176
+      wafct2019:11_008: 18
+      wafct2019:13_015: 1
+      wafct2019:12_019: 56
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 02_090 (2 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  kou_ne_tehi_kaam_foufou:
+    name:
+      fr: Kou né téhi kaam foufou
+      en: Kou né téhi kaam fufu
+    aliases:
+    - foufou d´igname avec huile de palme rouge
+    - kou ne tehi kaam foufou
+    portion_g: 250
+    components:
+      wafct2019:02_019: 213
+      wafct2019:11_004: 22
+      wafct2019:13_015: 1
+      wafct2019:12_019: 14
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 02_087 (2 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  kou_saagbo:
+    name:
+      fr: Kou saagbo
+      en: Kou saagbo
+    aliases:
+    - foutou d’igname
+    portion_g: 250
+    components:
+      wafct2019:02_019: 192
+      wafct2019:13_015: 1
+      wafct2019:12_019: 57
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 02_097 (2 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  banane_plantain_frite_dans_lhuile_vegetale_non_enrichie:
+    name:
+      fr: Banane plantain, frite dans l’huile végétale non enrichie
+      en: Plantain, deep fried in unfortified vegetable oil
+    aliases:
+    - banane plantain frite dans lhuile vegetale non enrichie
+    portion_g: 250
+    components:
+      wafct2019:02_042: 393
+      wafct2019:11_010: 41
+      wafct2019:13_015: 2
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 02_084 (2 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+    - 'remarque : plat générique, sans pays dans la source (classé au Burkina Faso)'
+  bouillie_to_de_gari_et_concentre_de_tomate:
+    name:
+      fr: Bouillie, tô, de gari et concentré de tomate
+      en: Porridge, tô, from gari and tomato paste
+    aliases:
+    - bouillie to de gari et concentre de tomate
+    portion_g: 250
+    components:
+      wafct2019:02_039: 88
+      wafct2019:04_066: 17
+      wafct2019:13_015: 1
+      wafct2019:12_019: 144
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 02_095 (2 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  pomme_de_terre_nin_zindo:
+    name:
+      fr: Pomme de terre nin zindo
+      en: Potato nin zindo
+    aliases:
+    - ragoût de pommes de terre et légumes
+    portion_g: 250
+    components:
+      wafct2019:04_066: 13
+      wafct2019:13_015: 1
+      wafct2019:04_015: 1
+      wafct2019:02_009: 167
+      wafct2019:12_019: 4
+      wafct2019:13_008: 3
+      wafct2019:11_010: 34
+      wafct2019:04_018: 26
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 02_085 (2 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  patate_douce_frite_dans_de_lhuile_vegetale_non_enrichie:
+    name:
+      fr: Patate douce, frite dans de l’huile végétale non enrichie
+      en: Sweet potato, deep fried in unfortified vegetable oil
+    aliases:
+    - patate douce frite dans de lhuile vegetale non enrichie
+    portion_g: 250
+    components:
+      wafct2019:02_013: 516
+      wafct2019:11_010: 24
+      wafct2019:13_015: 2
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 02_083 (2 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+    - 'remarque : plat générique, sans pays dans la source (classé au Burkina Faso)'
+  igname_tubercule_frit_dans_lhuile_vegetale_non_enrichie:
+    name:
+      fr: Igname, tubercule, frit dans l’huile végétale non enrichie
+      en: Yam, tuber, deep fried in unfortified vegetable oil
+    aliases:
+    - igname tubercule frit dans lhuile vegetale non enrichie
+    portion_g: 250
+    components:
+      wafct2019:02_019: 389
+      wafct2019:11_010: 18
+      wafct2019:13_015: 1
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 02_082 (3 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+    - 'remarque : plat générique, sans pays dans la source (classé au Burkina Faso)'
+  beng_rougougdga:
+    name:
+      fr: Beng rougougdga
+      en: Beng rougougdga
+    aliases:
+    - niébé et légumes, bouilli
+    portion_g: 250
+    components:
+      wafct2019:13_015: 1
+      wafct2019:13_024: 1
+      wafct2019:04_066: 7
+      wafct2019:11_010: 19
+      wafct2019:12_019: 106
+      wafct2019:04_018: 40
+      wafct2019:03_006: 76
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 03_144 (2 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  beng_rougougdga_ne_ki_wesla:
+    name:
+      fr: Beng rougougdga né ki wesla
+      en: Beng rougougdga né ki wesla
+    aliases:
+    - beng rougougdga ne ki wesla
+    - niébé avec couscous de mil à chandelle
+    portion_g: 250
+    components:
+      wafct2019:13_015: 1
+      wafct2019:01_063: 52
+      wafct2019:13_024: 1
+      wafct2019:11_010: 5
+      wafct2019:12_019: 128
+      wafct2019:03_006: 63
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 03_148 (2 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  beng_rougougdga_ne_kmaan:
+    name:
+      fr: Beng rougougdga né kmaan
+      en: Beng rougougdga né kmaan
+    aliases:
+    - beng rougougdga ne kmaan
+    - niébé et maïs blanc dégermé, bouilli
+    portion_g: 250
+    components:
+      wafct2019:03_006: 54
+      wafct2019:01_060: 49
+      wafct2019:13_015: 1
+      wafct2019:12_019: 146
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 03_149 (2 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  beng_rougougdga_ne_kui_wesla:
+    name:
+      fr: Beng rougougdga né kui wesla
+      en: Beng rougougdga né kui wesla
+    aliases:
+    - beng rougougdga ne kui wesla
+    - niébé et fonio, bouilli
+    portion_g: 250
+    components:
+      wafct2019:13_015: 2
+      wafct2019:13_024: 2
+      wafct2019:01_050: 43
+      wafct2019:11_010: 12
+      wafct2019:12_019: 114
+      wafct2019:03_006: 77
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 03_150 (2 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  beng_saagbo:
+    name:
+      fr: Beng saagbo
+      en: Beng saagbo
+    aliases:
+    - tô (bouillie) de niébé avec farine de maïs et potasse
+    portion_g: 250
+    components:
+      wafct2019:13_015: 1
+      wafct2019:13_024: 2
+      wafct2019:01_081: 16
+      wafct2019:11_010: 14
+      wafct2019:12_019: 150
+      wafct2019:03_006: 68
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 03_151 (2 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  boussan_touba:
+    name:
+      fr: Boussan touba
+      en: Boussan touba
+    aliases:
+    - crêpes de niébé frites
+    portion_g: 250
+    components:
+      wafct2019:03_006: 137
+      wafct2019:13_015: 3
+      wafct2019:13_024: 3
+      wafct2019:11_010: 20
+      wafct2019:12_019: 87
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 03_154 (2 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  niebe_et_riz_bouillis:
+    name:
+      fr: Niébé et riz, bouillis
+      en: Cowpeas and rice, boiled
+    aliases:
+    - niebe et riz bouillis
+    portion_g: 250
+    components:
+      wafct2019:13_015: 1
+      wafct2019:13_024: 1
+      wafct2019:12_019: 156
+      wafct2019:03_006: 58
+      wafct2019:01_036: 35
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 03_143 (2 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  faro_avec_ufs_niebe_potasse_et_legumes:
+    name:
+      fr: Faro avec œufs, niébé, potasse et légumes
+      en: Faro with eggs, cowpea, potash and vegetables
+    aliases:
+    - faro avec ufs niebe potasse et legumes
+    portion_g: 250
+    components:
+      wafct2019:13_015: 1
+      wafct2019:12_019: 94
+      wafct2019:03_004: 68
+      wafct2019:13_024: 1
+      wafct2019:04_017: 14
+      wafct2019:08_001: 38
+      wafct2019:04_045: 1
+      wafct2019:11_010: 9
+      wafct2019:04_131: 23
+      wafct2019:04_015: 1
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 03_146 (2 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  gonre_1:
+    name:
+      fr: Gonré-1
+      en: Gonré-1
+    aliases:
+    - gonre 1
+    - pâte de niebé décortiqué et potasse, cuite à la vapeur
+    portion_g: 250
+    components:
+      wafct2019:03_006: 109
+      wafct2019:13_024: 1
+      wafct2019:12_019: 140
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 03_152 (2 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  gonre_2:
+    name:
+      fr: Gonré-2
+      en: Gonré-2
+    aliases:
+    - gonre 2
+    - pâte de niebé non décortiqué et potasse, cuite à la vapeur
+    portion_g: 250
+    components:
+      wafct2019:03_006: 77
+      wafct2019:04_010: 30
+      wafct2019:13_024: 4
+      wafct2019:12_019: 139
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 03_153 (2 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  haricot_bambara:
+    name:
+      fr: Haricot bambara
+      en: Haricot bambara
+    aliases:
+    - pâte frite de niébé et gombo en poudre, avec œuf et oignon
+    portion_g: 250
+    components:
+      wafct2019:13_015: 1
+      wafct2019:12_019: 83
+      wafct2019:13_024: 3
+      wafct2019:03_045: 75
+      wafct2019:13_008: 3
+      wafct2019:04_077: 3
+      wafct2019:08_001: 52
+      wafct2019:11_010: 13
+      wafct2019:04_018: 17
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 03_147 (2 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  bouillie_de_niebe_igname_et_potasse:
+    name:
+      fr: Bouillie de niébé, igname et potasse
+      en: Porridge of cowpeas, yam and potash
+    aliases:
+    - bouillie de niebe igname et potasse
+    portion_g: 250
+    components:
+      wafct2019:03_006: 63
+      wafct2019:13_024: 5
+      wafct2019:02_019: 73
+      wafct2019:12_019: 109
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 03_142 (2 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  soumma:
+    name:
+      fr: Soumma
+      en: Soumma
+    aliases:
+    - pois bambara bouilli avec potasse
+    portion_g: 250
+    components:
+      wafct2019:03_001: 125
+      wafct2019:13_015: 1
+      wafct2019:13_024: 1
+      wafct2019:12_019: 123
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 03_145 (2 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  pate_de_baobab_sucree:
+    name:
+      fr: Pâte de baobab sucrée
+      en: Sweet baobab paste
+    aliases:
+    - pate de baobab sucree
+    portion_g: 100
+    components:
+      wafct2019:05_004: 21
+      wafct2019:13_002: 8
+      wafct2019:12_019: 71
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 05_056 (2 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  chenille_du_mopane_frite_avec_legumes:
+    name:
+      fr: Chenille du mopane frite avec légumes
+      en: Fried mopane worms with vegetables
+    aliases:
+    - chenille du mopane frite avec legumes
+    portion_g: 250
+    components:
+      wafct2019:13_015: 3
+      wafct2019:04_066: 35
+      wafct2019:11_010: 26
+      wafct2019:04_018: 48
+      wafct2019:04_046: 10
+      wafct2019:07_056: 147
+      wafct2019:13_008: 3
+      wafct2019:04_015: 2
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 07_136 (2 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  kedjenou:
+    name:
+      fr: Kédjénou
+      en: Kédjénou
+    aliases:
+    - kedjenou
+    - poulet mijoté avec légumes
+    portion_g: 250
+    components:
+      wafct2019:13_015: 2
+      wafct2019:13_008: 1
+      wafct2019:04_046: 5
+      wafct2019:04_021: 33
+      wafct2019:12_019: 121
+      wafct2019:07_036: 55
+      wafct2019:04_015: 4
+      wafct2019:04_018: 29
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 07_135 (2 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  babenda_1:
+    name:
+      fr: Babenda-1
+      en: Babenda-1
+    aliases:
+    - babenda 1
+    - sauce de feuilles vertes (amaranthe, tchénébdo et oseille de Guinée), poudre d’a
+    portion_g: 200
+    components:
+      wafct2019:04_016: 28
+      wafct2019:06_027: 12
+      wafct2019:13_008: 1
+      wafct2019:01_036: 11
+      wafct2019:12_019: 102
+      wafct2019:04_023: 36
+      wafct2019:04_018: 10
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 14_021 (2 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  babenda_2:
+    name:
+      fr: Babenda-2
+      en: Babenda-2
+    aliases:
+    - babenda 2
+    - 'sauce de feuilles vertes (amaranthe, oseille de Guinée et plante-araignée), riz '
+    portion_g: 200
+    components:
+      wafct2019:04_023: 27
+      wafct2019:04_072: 17
+      wafct2019:01_036: 13
+      wafct2019:06_027: 10
+      wafct2019:04_073: 17
+      wafct2019:12_019: 116
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 14_030 (2 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  banakou_vand_zeedo:
+    name:
+      fr: Banakou vand zéédo
+      en: Banakou vand zéédo
+    aliases:
+    - banakou vand zeedo
+    - sauce de feuilles de manioc avec poisson, légumes et huile de palme rouge
+    portion_g: 200
+    components:
+      wafct2019:13_015: 2
+      wafct2019:13_008: 1
+      wafct2019:04_046: 2
+      wafct2019:11_004: 45
+      wafct2019:04_008: 82
+      wafct2019:12_019: 23
+      wafct2019:09_003: 31
+      wafct2019:04_015: 3
+      wafct2019:04_018: 12
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 14_025 (2 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  bengedo:
+    name:
+      fr: Bengedo
+      en: Bengedo
+    aliases:
+    - sauce de feuilles de niébé avec poisson, légumes, pâte d’arachide et néré fermen
+    portion_g: 200
+    components:
+      wafct2019:04_066: 11
+      wafct2019:04_010: 17
+      wafct2019:13_015: 1
+      wafct2019:04_017: 12
+      wafct2019:12_019: 74
+      wafct2019:13_008: 1
+      wafct2019:09_003: 42
+      wafct2019:06_026: 20
+      wafct2019:03_042: 2
+      wafct2019:13_006: 1
+      wafct2019:11_010: 12
+      wafct2019:04_018: 8
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 14_029 (2 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  bite_zindo:
+    name:
+      fr: Bite zindo
+      en: Bite zindo
+    aliases:
+    - 'sauce de feuilles d’oseille de Guinée avec poisson, néré fermenté (soumbala) et '
+    portion_g: 200
+    components:
+      wafct2019:13_015: 1
+      wafct2019:04_021: 24
+      wafct2019:04_046: 2
+      wafct2019:12_019: 46
+      wafct2019:04_016: 62
+      wafct2019:04_045: 1
+      wafct2019:13_008: 2
+      wafct2019:04_049: 4
+      wafct2019:09_003: 14
+      wafct2019:03_042: 5
+      wafct2019:11_010: 14
+      wafct2019:04_018: 25
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 14_014 (2 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  blouvank_koeeg_zeedo:
+    name:
+      fr: Blouvank koèég zéédo
+      en: Blouvank koèég zéédo
+    aliases:
+    - blouvank koeeg zeedo
+    - sauce de feuilles de corète potagère avec agneau, légumes, néré fermenté et huil
+    portion_g: 200
+    components:
+      wafct2019:13_015: 1
+      wafct2019:13_008: 2
+      wafct2019:04_046: 3
+      wafct2019:04_131: 13
+      wafct2019:12_019: 120
+      wafct2019:03_042: 4
+      wafct2019:04_038: 8
+      wafct2019:13_024: 1
+      wafct2019:07_004: 26
+      wafct2019:11_010: 8
+      wafct2019:04_018: 14
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 14_015 (2 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  blouvank_zeedo:
+    name:
+      fr: Blouvank zéédo
+      en: Blouvank zéédo
+    aliases:
+    - blouvank zeedo
+    - sauce de feuilles de corète potagère avec poisson, légumes et huile de palme rou
+    portion_g: 200
+    components:
+      wafct2019:13_015: 1
+      wafct2019:13_008: 1
+      wafct2019:04_046: 4
+      wafct2019:12_019: 76
+      wafct2019:04_004: 41
+      wafct2019:09_003: 23
+      wafct2019:13_024: 1
+      wafct2019:04_021: 25
+      wafct2019:11_004: 10
+      wafct2019:04_018: 18
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 14_016 (2 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  sauce_claire_avec_poisson_huile_de_palme_rouge_et_legumes:
+    name:
+      fr: Sauce claire avec poisson, huile de palme rouge et légumes
+      en: Clear sauce with fish, red palm oil and vegetables
+    aliases:
+    - sauce claire avec poisson huile de palme rouge et legumes
+    portion_g: 200
+    components:
+      wafct2019:13_015: 1
+      wafct2019:13_008: 3
+      wafct2019:09_003: 47
+      wafct2019:13_006: 1
+      wafct2019:12_019: 73
+      wafct2019:04_012: 40
+      wafct2019:11_004: 8
+      wafct2019:04_017: 12
+      wafct2019:04_018: 14
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 14_012 (2 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  sauce_au_curry_avec_viande_de_buf_et_legumes:
+    name:
+      fr: Sauce au curry avec viande de bœuf et légumes
+      en: Curry sauce with beef meat and vegetables
+    aliases:
+    - sauce au curry avec viande de buf et legumes
+    portion_g: 200
+    components:
+      wafct2019:13_015: 1
+      wafct2019:13_008: 1
+      wafct2019:04_046: 2
+      wafct2019:04_021: 24
+      wafct2019:01_043: 7
+      wafct2019:07_002: 37
+      wafct2019:13_022: 3
+      wafct2019:11_010: 9
+      wafct2019:12_019: 104
+      wafct2019:04_018: 12
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 14_027 (2 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  eindo_tomate_ne_ziim_zeindo:
+    name:
+      fr: Éindo tomate ne ziim zéindo
+      en: Éindo tomate ne ziim zéindo
+    aliases:
+    - eindo tomate ne ziim zeindo
+    - sauce avec poisson, tomate et néré fermenté (soumbala)
+    portion_g: 200
+    components:
+      wafct2019:04_066: 20
+      wafct2019:13_015: 1
+      wafct2019:09_021: 60
+      wafct2019:04_021: 40
+      wafct2019:04_046: 3
+      wafct2019:04_015: 1
+      wafct2019:12_019: 13
+      wafct2019:13_008: 2
+      wafct2019:03_042: 6
+      wafct2019:11_010: 28
+      wafct2019:04_018: 24
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 14_003 (3 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  epinard_zeedo:
+    name:
+      fr: Epinard zéédo
+      en: Epinard zéédo
+    aliases:
+    - epinard zeedo
+    - sauce épinards avec poisson et légumes
+    portion_g: 200
+    components:
+      wafct2019:13_015: 3
+      wafct2019:13_008: 1
+      wafct2019:09_003: 47
+      wafct2019:11_010: 24
+      wafct2019:04_046: 3
+      wafct2019:04_015: 3
+      wafct2019:04_066: 11
+      wafct2019:04_021: 25
+      wafct2019:04_057: 95
+      wafct2019:04_018: 36
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 14_004 (3 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  soupe_de_poisson_aux_legumes_pour_enfants:
+    name:
+      fr: Soupe de poisson aux légumes pour enfants
+      en: Fish and vegetable soup for children
+    aliases:
+    - soupe de poisson aux legumes pour enfants
+    portion_g: 200
+    components:
+      wafct2019:09_003: 60
+      wafct2019:13_015: 1
+      wafct2019:04_021: 21
+      wafct2019:04_006: 17
+      wafct2019:02_009: 56
+      wafct2019:12_019: 45
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 14_001 (3 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  sauce_darachide_aux_legumes_et_poisson:
+    name:
+      fr: Sauce d’arachide aux légumes et poisson
+      en: Groundnut sauce with fish and vegetables
+    aliases:
+    - sauce darachide aux legumes et poisson
+    portion_g: 200
+    components:
+      wafct2019:04_066: 9
+      wafct2019:13_015: 1
+      wafct2019:06_010: 28
+      wafct2019:09_003: 26
+      wafct2019:04_046: 2
+      wafct2019:04_015: 2
+      wafct2019:12_019: 39
+      wafct2019:13_008: 2
+      wafct2019:04_012: 30
+      wafct2019:04_005: 36
+      wafct2019:11_010: 11
+      wafct2019:04_018: 15
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 14_008 (2 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  sauce_intro_avec_poisson_et_legumes:
+    name:
+      fr: Sauce intro avec poisson et légumes
+      en: Intro sauce with fish and vegetables
+    aliases:
+    - sauce intro avec poisson et legumes
+    portion_g: 200
+    components:
+      wafct2019:13_015: 2
+      wafct2019:04_021: 6
+      wafct2019:09_003: 16
+      wafct2019:13_006: 1
+      wafct2019:04_038: 20
+      wafct2019:04_077: 6
+      wafct2019:12_019: 99
+      wafct2019:04_012: 30
+      wafct2019:13_008: 1
+      wafct2019:11_004: 8
+      wafct2019:04_018: 10
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 14_026 (2 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  katre_nagouri_vand_koeng_zeindo:
+    name:
+      fr: Katre nagouri vând koèng zéindo
+      en: Katre nagouri vând koèng zéindo
+    aliases:
+    - katre nagouri vand koeng zeindo
+    - sauce de feuilles sèches de casse fétide avec légumes, beurre de karité, pâte d’
+    portion_g: 200
+    components:
+      wafct2019:04_071: 9
+      wafct2019:13_024: 1
+      wafct2019:13_015: 1
+      wafct2019:04_049: 13
+      wafct2019:12_019: 80
+      wafct2019:04_021: 22
+      wafct2019:11_008: 15
+      wafct2019:06_026: 19
+      wafct2019:13_008: 3
+      wafct2019:03_042: 5
+      wafct2019:13_006: 1
+      wafct2019:11_010: 15
+      wafct2019:04_018: 17
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 14_031 (2 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  katre_nagouri_vand_maasse_zeindo:
+    name:
+      fr: Katre nagouri vând maasse zéindo
+      en: Katre nagouri vând maasse zéindo
+    aliases:
+    - katre nagouri vand maasse zeindo
+    - 'sauce de feuilles de casse fétide fraîches avec légumes, beurre de karité, pâte '
+    portion_g: 200
+    components:
+      wafct2019:04_084: 64
+      wafct2019:13_015: 1
+      wafct2019:04_049: 5
+      wafct2019:12_019: 72
+      wafct2019:04_021: 11
+      wafct2019:11_008: 7
+      wafct2019:06_026: 13
+      wafct2019:13_008: 1
+      wafct2019:03_042: 2
+      wafct2019:13_006: 1
+      wafct2019:11_010: 9
+      wafct2019:04_018: 16
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 14_032 (2 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  koum_peeleg_zindo:
+    name:
+      fr: Koum péèleg zindo
+      en: Koum péèleg zindo
+    aliases:
+    - koum peeleg zindo
+    - sauce aubergine blanche avec agneau et légumes
+    portion_g: 200
+    components:
+      wafct2019:04_066: 11
+      wafct2019:13_015: 1
+      wafct2019:04_021: 18
+      wafct2019:07_004: 38
+      wafct2019:04_046: 3
+      wafct2019:12_019: 21
+      wafct2019:13_008: 2
+      wafct2019:04_049: 9
+      wafct2019:04_012: 60
+      wafct2019:11_010: 14
+      wafct2019:04_018: 26
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 14_013 (2 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  koum_vand_zeedo:
+    name:
+      fr: Koum vând zéédo
+      en: Koum vând zéédo
+    aliases:
+    - koum vand zeedo
+    - sauce de feuilles d’aubergine sauvage avec poisson et légumes
+    portion_g: 200
+    components:
+      wafct2019:13_015: 1
+      wafct2019:13_008: 2
+      wafct2019:09_003: 18
+      wafct2019:04_046: 2
+      wafct2019:04_015: 3
+      wafct2019:04_023: 34
+      wafct2019:04_013: 31
+      wafct2019:04_021: 39
+      wafct2019:11_010: 36
+      wafct2019:04_018: 66
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 14_011 (2 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  koum_zindo:
+    name:
+      fr: Koum zindo
+      en: Koum zindo
+    aliases:
+    - sauce aubergine avec poisson et légumes
+    portion_g: 200
+    components:
+      wafct2019:04_066: 9
+      wafct2019:13_015: 1
+      wafct2019:09_003: 29
+      wafct2019:04_021: 25
+      wafct2019:04_046: 2
+      wafct2019:04_015: 2
+      wafct2019:13_008: 2
+      wafct2019:04_049: 8
+      wafct2019:04_012: 55
+      wafct2019:04_005: 27
+      wafct2019:04_045: 2
+      wafct2019:11_010: 25
+      wafct2019:04_006: 10
+      wafct2019:04_018: 30
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 14_007 (2 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  maan_koeg_zeindo_1:
+    name:
+      fr: Maân koèg zéindo-1
+      en: Maân koèg zéindo-1
+    aliases:
+    - maan koeg zeindo 1
+    - sauce djoumblé (gombo séché) avec bœuf, légumes et huile de palme rouge
+    portion_g: 200
+    components:
+      wafct2019:13_015: 1
+      wafct2019:13_008: 2
+      wafct2019:04_046: 4
+      wafct2019:12_019: 79
+      wafct2019:04_077: 10
+      wafct2019:11_004: 13
+      wafct2019:07_002: 54
+      wafct2019:04_021: 22
+      wafct2019:04_018: 16
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 14_018 (2 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  maan_koeg_zeindo_2:
+    name:
+      fr: Maân koèg zéindo-2
+      en: Maân koèg zéindo-2
+    aliases:
+    - maan koeg zeindo 2
+    - sauce gombo séché avec agneau, légumes et néré fermenté (soumbala)
+    portion_g: 200
+    components:
+      wafct2019:13_015: 1
+      wafct2019:13_008: 2
+      wafct2019:13_006: 1
+      wafct2019:12_019: 76
+      wafct2019:04_077: 11
+      wafct2019:03_042: 3
+      wafct2019:11_010: 16
+      wafct2019:07_004: 37
+      wafct2019:04_021: 28
+      wafct2019:04_018: 25
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 14_017 (1 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  maan_maass_zeindo:
+    name:
+      fr: Maân mâass zéindo
+      en: Maân mâass zéindo
+    aliases:
+    - maan maass zeindo
+    - sauce gombo frais avec poisson, légumes, huile de palme rouge et néré fermenté (
+    portion_g: 200
+    components:
+      wafct2019:13_015: 1
+      wafct2019:13_008: 2
+      wafct2019:13_006: 1
+      wafct2019:12_019: 81
+      wafct2019:04_017: 33
+      wafct2019:04_004: 19
+      wafct2019:04_015: 2
+      wafct2019:13_024: 1
+      wafct2019:03_042: 2
+      wafct2019:11_004: 9
+      wafct2019:09_003: 23
+      wafct2019:04_021: 13
+      wafct2019:04_018: 14
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 14_019 (2 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  nayoungn_vand_zindo:
+    name:
+      fr: Nayoungn vand zindo
+      en: Nayoungn vand zindo
+    aliases:
+    - sauce de feuilles de patate douce avec poisson, huile de palme rouge et légumes
+    portion_g: 200
+    components:
+      wafct2019:13_015: 1
+      wafct2019:04_021: 58
+      wafct2019:04_059: 70
+      wafct2019:09_003: 27
+      wafct2019:04_046: 2
+      wafct2019:04_015: 3
+      wafct2019:13_008: 2
+      wafct2019:11_004: 23
+      wafct2019:04_018: 27
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 14_009 (2 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  pesgo_ne_tomate_zeindo:
+    name:
+      fr: Pésgo né tomate zéindo
+      en: Pésgo né tomate zéindo
+    aliases:
+    - pesgo ne tomate zeindo
+    - sauce avec agneau, tomate et légumes
+    portion_g: 200
+    components:
+      wafct2019:04_066: 9
+      wafct2019:13_015: 1
+      wafct2019:07_004: 59
+      wafct2019:04_021: 33
+      wafct2019:04_051: 58
+      wafct2019:04_046: 2
+      wafct2019:04_015: 2
+      wafct2019:04_045: 2
+      wafct2019:13_008: 2
+      wafct2019:11_010: 19
+      wafct2019:04_018: 27
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 14_002 (3 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  siikam_zeedo:
+    name:
+      fr: Siikam zéédo
+      en: Siikam zéédo
+    aliases:
+    - sauce d’arachide avec poisson, légumes et néré fermenté (soumbala)
+    - siikam zeedo
+    portion_g: 200
+    components:
+      wafct2019:13_015: 1
+      wafct2019:11_004: 9
+      wafct2019:04_005: 19
+      wafct2019:09_003: 16
+      wafct2019:04_046: 2
+      wafct2019:04_015: 2
+      wafct2019:04_057: 28
+      wafct2019:03_042: 2
+      wafct2019:04_131: 10
+      wafct2019:12_019: 60
+      wafct2019:04_066: 6
+      wafct2019:04_012: 15
+      wafct2019:06_026: 23
+      wafct2019:04_018: 10
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 14_006 (2 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  sine_zindo:
+    name:
+      fr: Siné zindo
+      en: Siné zindo
+    aliases:
+    - sauce sésame avec poisson et légumes
+    - sine zindo
+    portion_g: 200
+    components:
+      wafct2019:04_066: 9
+      wafct2019:13_015: 1
+      wafct2019:13_014: 1
+      wafct2019:12_019: 75
+      wafct2019:13_008: 2
+      wafct2019:06_015: 37
+      wafct2019:09_003: 28
+      wafct2019:04_046: 3
+      wafct2019:04_015: 2
+      wafct2019:04_021: 15
+      wafct2019:11_010: 14
+      wafct2019:04_018: 15
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 14_028 (2 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  soupe_de_poulet_levure_de_biere_legumes_et_nere_fermente:
+    name:
+      fr: Soupe de poulet, levure de bière, légumes et néré fermenté
+      en: Soup from chicken, beer yeast, vegetables and fermented African locust beans
+    aliases:
+    - soupe de poulet levure de biere legumes et nere fermente
+    portion_g: 200
+    components:
+      wafct2019:13_015: 1
+      wafct2019:13_008: 2
+      wafct2019:04_046: 4
+      wafct2019:04_021: 17
+      wafct2019:11_010: 7
+      wafct2019:12_019: 109
+      wafct2019:07_036: 35
+      wafct2019:13_017: 6
+      wafct2019:03_042: 2
+      wafct2019:04_018: 18
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 14_033 (1 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  soupe_aux_choux_et_legumes:
+    name:
+      fr: Soupe aux choux et légumes
+      en: Soup with cabbage and vegetables
+    aliases:
+    - soupe aux choux et legumes
+    portion_g: 200
+    components:
+      wafct2019:13_015: 2
+      wafct2019:13_008: 1
+      wafct2019:04_066: 9
+      wafct2019:04_021: 28
+      wafct2019:04_005: 76
+      wafct2019:12_019: 71
+      wafct2019:04_018: 13
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 14_034 (2 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  tei_kam_zeedo:
+    name:
+      fr: Téi kam zéédo
+      en: Téi kam zéédo
+    aliases:
+    - sauce à l’huile de palme rouge avec poisson et légumes
+    - tei kam zeedo
+    portion_g: 200
+    components:
+      wafct2019:13_015: 1
+      wafct2019:13_008: 2
+      wafct2019:11_004: 6
+      wafct2019:04_005: 27
+      wafct2019:09_003: 23
+      wafct2019:04_046: 2
+      wafct2019:04_015: 1
+      wafct2019:12_019: 66
+      wafct2019:04_066: 6
+      wafct2019:04_012: 26
+      wafct2019:06_026: 22
+      wafct2019:04_018: 17
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 14_005 (2 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  tei_ne_maane_zeindo:
+    name:
+      fr: Téi né maane zéindo
+      en: Téi né maane zéindo
+    aliases:
+    - noix de palme en sauce avec poudre de gombo, poisson et légumes
+    - tei ne maane zeindo
+    portion_g: 200
+    components:
+      wafct2019:13_015: 1
+      wafct2019:13_008: 1
+      wafct2019:04_046: 3
+      wafct2019:12_019: 133
+      wafct2019:09_003: 21
+      wafct2019:05_040: 28
+      wafct2019:04_077: 3
+      wafct2019:04_021: 4
+      wafct2019:04_015: 1
+      wafct2019:04_018: 5
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 14_024 (2 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  tei_zeindo:
+    name:
+      fr: Téi zéindo
+      en: Téi zéindo
+    aliases:
+    - sauce simple de noix de palme avec poisson et légumes
+    - tei zeindo
+    portion_g: 200
+    components:
+      wafct2019:13_015: 1
+      wafct2019:13_008: 1
+      wafct2019:04_046: 2
+      wafct2019:12_019: 107
+      wafct2019:09_003: 9
+      wafct2019:05_040: 71
+      wafct2019:04_021: 5
+      wafct2019:04_015: 1
+      wafct2019:04_018: 5
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 14_023 (2 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  toeg_koing_zeedo:
+    name:
+      fr: Toeg koing zéédo
+      en: Toeg koing zéédo
+    aliases:
+    - sauce de feuilles de baobab séchées avec poisson, légumes et néré fermenté (soum
+    - toeg koing zeedo
+    portion_g: 200
+    components:
+      wafct2019:13_015: 1
+      wafct2019:13_008: 1
+      wafct2019:04_046: 2
+      wafct2019:04_131: 7
+      wafct2019:12_019: 139
+      wafct2019:03_042: 2
+      wafct2019:09_003: 18
+      wafct2019:04_021: 10
+      wafct2019:13_024: 1
+      wafct2019:04_002: 6
+      wafct2019:11_010: 4
+      wafct2019:04_018: 9
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 14_020 (2 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  toeg_maas_zeedo:
+    name:
+      fr: Toeg maas zéédo
+      en: Toeg maas zéédo
+    aliases:
+    - sauce de feuilles de baobab fraîches avec poisson, légumes et néré fermenté (sou
+    - toeg maas zeedo
+    portion_g: 200
+    components:
+      wafct2019:13_015: 1
+      wafct2019:13_008: 1
+      wafct2019:04_046: 2
+      wafct2019:04_131: 9
+      wafct2019:12_019: 107
+      wafct2019:03_042: 1
+      wafct2019:09_003: 21
+      wafct2019:04_001: 26
+      wafct2019:04_021: 14
+      wafct2019:04_015: 1
+      wafct2019:11_010: 7
+      wafct2019:04_018: 9
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 14_022 (2 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée
+  sauce_yassa_avec_agneau_oignon_et_moutarde:
+    name:
+      fr: Sauce yassa avec agneau, oignon et moutarde
+      en: Yassa sauce with lamb, onion and mustard
+    aliases:
+    - sauce yassa avec agneau oignon et moutarde
+    portion_g: 200
+    components:
+      wafct2019:13_015: 1
+      wafct2019:13_008: 3
+      wafct2019:04_015: 3
+      wafct2019:07_004: 33
+      wafct2019:11_010: 33
+      wafct2019:13_013: 33
+      wafct2019:04_018: 115
+    sources:
+    - 'référence : FAO/INFOODS WAFCT 2019, feuille « 09 Mixed dishes », plat 14_010 (1 relevé(s) pesé(s))'
+    - 'composition : moyenne des relevés ramenée à une portion standard par le facteur de rendement ; perte à la cuisson retirée
+      de l''eau'
+    - confiance A (recettes pesées publiées) ; portion standard estimée

@@ -1,0 +1,948 @@
+# République du Congo – plats générés par docs/meals_db/enrichissement/seeds.py, NE PAS éditer à la main :
+# corriger dishes.py / vocab.py puis regénérer. Noms anglais traduits par règle : à relire.
+# Import publié directement (décision du 2026-12-30) : manage.py import_dishes seeds/catalog/dishes/CG.yaml --publish
+country: CG
+dishes:
+  saka_saka:
+    name:
+      fr: Saka-Saka
+      en: Saka-Saka
+    aliases:
+    - pondu
+    - saka saka
+    portion_g: 320
+    components:
+      fctcb2023:30090: 180
+      fctcb2023:90052: 25
+      fctcb2023:80023: 30
+      fctcb2023:40016: 30
+      fctcb2023:12029: 40
+      fctcb2023:3003: 5
+      fctcb2023:11002: 4
+      fctcb2023:11016: 2
+      fctcb2023:11006: 3
+    sources:
+    - 'confiance B ; priorité Q ; ligne #101 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : CA'
+    - 'référence : SK'
+    - 'référence : AF4'
+  maboke:
+    name:
+      fr: Maboké
+      en: Maboké
+    aliases:
+    - liboke
+    - maboke
+    portion_g: 260
+    components:
+      fctcb2023:12022: 220
+      fctcb2023:40082: 40
+      fctcb2023:40060: 25
+      fctcb2023:3003: 5
+      fctcb2023:11004: 3
+      fctcb2023:11016: 2
+      fctcb2023:11006: 3
+    sources:
+    - 'confiance C ; priorité C ; ligne #102 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : CA'
+  poulet_moambe:
+    name:
+      fr: Poulet Moambe
+      en: Chicken Moambe
+    aliases:
+    - moambe
+    - mwambe
+    portion_g: 330
+    components:
+      fctcb2023:701010: 180
+      wafct2019:05_040: 110
+      fctcb2023:40060: 25
+      fctcb2023:11002: 4
+      fctcb2023:110071: 3
+      fctcb2023:11004: 3
+      fctcb2023:11016: 2
+      fctcb2023:11006: 4
+    sources:
+    - 'confiance C ; priorité C ; ligne #103 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'remarque : plantain à part'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : WP'
+    - 'référence : CC'
+  moukalou:
+    name:
+      fr: Moukalou
+      en: Moukalou
+    aliases:
+    - mukalu
+    portion_g: 320
+    components:
+      fctcb2023:12029: 60
+      wafct2019:05_040: 70
+      fctcb2023:80023: 30
+      fctcb2023:40016: 40
+      fctcb2023:40050: 40
+      fctcb2023:11016: 2
+      fctcb2023:11006: 3
+      wafct2019:12_019: 75
+    sources:
+    - 'confiance C ; priorité C ; ligne #104 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  ntsamba_vin_de_palme:
+    name:
+      fr: Ntsamba (Vin de palme)
+      en: Ntsamba (palm wine)
+    aliases:
+    - malafu
+    - ntsamba
+    - Ntsamba
+    - vin de palme
+    - Vin de palme
+    portion_g: 250
+    components:
+      wafct2019:12_006: 250
+    sources:
+    - 'confiance C ; priorité B ; ligne #105 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  mfumbwa:
+    name:
+      fr: Mfumbwa
+      en: Mfumbwa
+    aliases:
+    - fumbwa
+    - koko
+    portion_g: 300
+    components:
+      fctcb2023:30040: 120
+      fctcb2023:80023: 50
+      fctcb2023:90052: 15
+      fctcb2023:12029: 40
+      fctcb2023:40060: 20
+      fctcb2023:11016: 2
+      wafct2019:12_019: 53
+    sources:
+    - 'confiance C ; priorité C ; ligne #106 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  chikwangue:
+    name:
+      fr: Chikwangue
+      en: Chikwangue
+    aliases:
+    - chikwange
+    - kwanga
+    portion_g: 250
+    components:
+      fctcb2023:20030: 250
+    sources:
+    - 'confiance C ; priorité Q ; ligne #107 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  foufou_de_manioc:
+    name:
+      fr: Foufou de manioc
+      en: Foufou of cassava
+    aliases:
+    - foufou
+    - fufu
+    portion_g: 300
+    components:
+      fctcb2023:20034: 110
+      wafct2019:12_019: 190
+    sources:
+    - 'confiance C ; priorité Q ; ligne #108 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  ntori_pate_d_arachide:
+    name:
+      fr: Ntori (Pâte d'arachide)
+      en: Ntori (paste d'arachide)
+    aliases:
+    - mwambe nguba
+    - ntori
+    - Ntori
+    - Pâte d'arachide
+    - sauce pate d'arachide
+    portion_g: 330
+    components:
+      fctcb2023:80023: 70
+      fctcb2023:701010: 150
+      fctcb2023:40082: 50
+      fctcb2023:40060: 25
+      fctcb2023:11002: 4
+      fctcb2023:11016: 2
+      fctcb2023:11006: 4
+      wafct2019:12_019: 25
+    sources:
+    - 'confiance C ; priorité C ; ligne #109 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'remarque : poulet retenu'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  ngulu_ya_ko_tumba:
+    name:
+      fr: Ngulu ya ko tumba
+      en: Ngulu ya ko tumba
+    aliases:
+    - porc braise
+    portion_g: 220
+    components:
+      fctcb2023:7012: 220
+      fctcb2023:11002: 4
+      fctcb2023:11004: 3
+      fctcb2023:11016: 2
+    sources:
+    - 'confiance C ; priorité C ; ligne #110 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  mbika_pate_de_courge:
+    name:
+      fr: Mbika (Pâte de courge)
+      en: Mbika (paste of squash)
+    aliases:
+    - Mbika
+    - mbika
+    - pate de courge
+    - Pâte de courge
+    portion_g: 230
+    components:
+      fctcb2023:8010: 90
+      fctcb2023:12029: 50
+      fctcb2023:40060: 20
+      fctcb2023:11004: 3
+      fctcb2023:11016: 2
+      wafct2019:12_019: 65
+    sources:
+    - 'confiance C ; priorité C ; ligne #111 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  ndunda_gombo:
+    name:
+      fr: Ndunda (Gombo)
+      en: Ndunda (okra)
+    aliases:
+    - gombo
+    - Gombo
+    - ndunda
+    - Ndunda
+    - ngai ngai gombo
+    portion_g: 300
+    components:
+      fctcb2023:40050: 150
+      fctcb2023:90052: 20
+      fctcb2023:12029: 40
+      fctcb2023:120072: 10
+      fctcb2023:40060: 20
+      fctcb2023:11004: 3
+      fctcb2023:11016: 2
+      wafct2019:12_019: 55
+    sources:
+    - 'confiance C ; priorité Q ; ligne #112 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  madesu_haricots:
+    name:
+      fr: Madesu (Haricots)
+      en: Madesu (beans)
+    aliases:
+    - haricots
+    - Haricots
+    - madesu
+    - Madesu
+    portion_g: 300
+    components:
+      fctcb2023:8003: 90
+      fctcb2023:90052: 20
+      fctcb2023:40082: 50
+      fctcb2023:40060: 25
+      fctcb2023:11002: 4
+      fctcb2023:120191: 20
+      fctcb2023:11016: 1
+      wafct2019:12_019: 90
+    sources:
+    - 'confiance C ; priorité Q ; ligne #113 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  makayabu:
+    name:
+      fr: Makayabu
+      en: Makayabu
+    aliases:
+    - morue
+    portion_g: 250
+    components:
+      fctcb2023:120191: 100
+      fctcb2023:40060: 40
+      fctcb2023:40082: 60
+      fctcb2023:40070: 25
+      fctcb2023:9006: 15
+      wafct2019:12_019: 10
+    sources:
+    - 'confiance C ; priorité C ; ligne #114 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  ntaba_chevre_grillee:
+    name:
+      fr: Ntaba (Chèvre grillée)
+      en: Ntaba (goat grilled)
+    aliases:
+    - chevre braisee
+    - Chèvre grillée
+    - ntaba
+    - Ntaba
+    portion_g: 200
+    components:
+      fctcb2023:7007: 200
+      fctcb2023:11002: 4
+      fctcb2023:110071: 4
+      fctcb2023:11004: 3
+      fctcb2023:11006: 3
+      fctcb2023:11016: 2
+    sources:
+    - 'confiance C ; priorité C ; ligne #115 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  bikedi_chenilles:
+    name:
+      fr: Bikedi (Chenilles)
+      en: Bikedi (caterpillars)
+    aliases:
+    - Bikedi
+    - bikedi
+    - Chenilles
+    - chenilles
+    - makoso
+    portion_g: 250
+    components:
+      wafct2019:07_026: 50
+      fctcb2023:40082: 60
+      fctcb2023:40060: 20
+      fctcb2023:11004: 3
+      fctcb2023:80023: 25
+      fctcb2023:9006: 10
+      fctcb2023:11016: 2
+      wafct2019:12_019: 80
+    sources:
+    - 'confiance C ; priorité F ; ligne #116 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'remarque : poids sec des chenilles'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  ngulu_mako_pieds_de_porc:
+    name:
+      fr: Ngulu mako (Pieds de porc)
+      en: Ngulu mako (feet of pork)
+    aliases:
+    - Ngulu mako
+    - ngulu mako
+    - Pieds de porc
+    - pieds de porc
+    portion_g: 300
+    components:
+      fctcb2023:70182: 200
+      fctcb2023:40082: 70
+      fctcb2023:40060: 25
+      fctcb2023:11002: 4
+      fctcb2023:11004: 3
+      fctcb2023:11016: 2
+    sources:
+    - 'confiance C ; priorité F ; ligne #117 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  koko_aux_arachides:
+    name:
+      fr: Koko aux arachides
+      en: Koko with peanuts
+    aliases:
+    - koko
+    portion_g: 300
+    components:
+      fctcb2023:30040: 120
+      fctcb2023:80023: 60
+      fctcb2023:12029: 40
+      fctcb2023:40060: 20
+      fctcb2023:11016: 2
+      wafct2019:12_019: 58
+    sources:
+    - 'confiance C ; priorité C ; ligne #118 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  bitoto_safous:
+    name:
+      fr: Bitoto (Safous)
+      en: Bitoto (Safous)
+    aliases:
+    - Bitoto
+    - bitoto
+    - safou
+    - Safous
+    portion_g: 200
+    components:
+      fctcb2023:6015: 150
+      fctcb2023:20035: 150
+      fctcb2023:11016: 1
+    sources:
+    - 'confiance C ; priorité C ; ligne #119 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'remarque : doublon de 11'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  mbouata_bouillon_de_poisson:
+    name:
+      fr: Mbouata (Bouillon de poisson)
+      en: Mbouata (broth of fish)
+    aliases:
+    - Bouillon de poisson
+    - bouillon de poisson
+    - mbisi
+    - mbouata
+    - Mbouata
+    portion_g: 400
+    components:
+      fctcb2023:12022: 200
+      fctcb2023:11003: 3
+      fctcb2023:11004: 3
+      fctcb2023:40060: 25
+      fctcb2023:60041: 10
+      fctcb2023:11016: 2
+      fctcb2023:11006: 3
+      wafct2019:12_019: 154
+    sources:
+    - 'confiance C ; priorité C ; ligne #120 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  sosso_ya_ko_tumba:
+    name:
+      fr: Sosso ya ko tumba
+      en: Sosso ya ko tumba
+    aliases:
+    - poulet braise
+    - soso
+    portion_g: 250
+    components:
+      fctcb2023:701010: 280
+      fctcb2023:11002: 5
+      fctcb2023:60041: 10
+      fctcb2023:11004: 3
+      fctcb2023:11016: 2
+    sources:
+    - 'confiance C ; priorité C ; ligne #121 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'remarque : poids avec os ≈ 350 g'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  maboke_de_gibier:
+    name:
+      fr: Maboké de gibier
+      en: Maboké of gibier
+    aliases:
+    - liboke de viande de brousse
+    - maboke de gibier
+    portion_g: 260
+    components:
+      fctcb2023:7025: 220
+      fctcb2023:40060: 25
+      fctcb2023:11002: 5
+      fctcb2023:11016: 2
+      wafct2019:12_019: 8
+    sources:
+    - 'confiance C ; priorité F ; ligne #122 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  mikate:
+    name:
+      fr: Mikate
+      en: Mikate
+    aliases:
+    - beignets
+    portion_g: 120
+    components:
+      fctcb2023:1011: 70
+      fctcb2023:11008: 2
+      fctcb2023:10008: 12
+      fctcb2023:9006: 15
+      wafct2019:12_019: 21
+    sources:
+    - 'confiance C ; priorité Q ; ligne #123 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'remarque : 5 beignets'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  makemba_plantains_frits:
+    name:
+      fr: Makemba (Plantains frits)
+      en: Makemba (plantains frits)
+    aliases:
+    - aloko
+    - makemba
+    - Makemba
+    - Plantains frits
+    - plantains frits
+    portion_g: 200
+    components:
+      fctcb2023:20070: 220
+      fctcb2023:9006: 25
+      fctcb2023:11016: 1
+    sources:
+    - 'confiance C ; priorité Q ; ligne #124 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  lituma:
+    name:
+      fr: Lituma
+      en: Lituma
+    aliases: []
+    portion_g: 300
+    components:
+      fctcb2023:20076: 280
+      fctcb2023:90052: 15
+      wafct2019:12_019: 5
+    sources:
+    - 'confiance C ; priorité C ; ligne #125 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  dongo_dongo_au_poisson:
+    name:
+      fr: Dongo-Dongo au poisson
+      en: Dongo-Dongo with fish
+    aliases:
+    - dongo dongo au poisson
+    portion_g: 300
+    components:
+      fctcb2023:40050: 160
+      fctcb2023:12029: 60
+      fctcb2023:40060: 20
+      fctcb2023:11002: 4
+      fctcb2023:11004: 4
+      fctcb2023:11016: 2
+      wafct2019:12_019: 50
+    sources:
+    - 'confiance C ; priorité C ; ligne #126 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  loso_na_madesu:
+    name:
+      fr: Loso na madesu
+      en: Loso na madesu
+    aliases:
+    - riz haricots
+    portion_g: 450
+    components:
+      fctcb2023:10181: 90
+      fctcb2023:8003: 70
+      fctcb2023:90052: 15
+      fctcb2023:40082: 40
+      fctcb2023:40060: 20
+      fctcb2023:11016: 2
+      wafct2019:12_019: 213
+    sources:
+    - 'confiance C ; priorité Q ; ligne #127 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'remarque : riz inclus'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  saka_saka_au_lait_de_coco:
+    name:
+      fr: Saka-Saka au lait de coco
+      en: Saka-Saka with lait of coco
+    aliases:
+    - saka-saka coco
+    portion_g: 320
+    components:
+      fctcb2023:30090: 180
+      wafct2019:06_006: 80
+      fctcb2023:12029: 40
+      fctcb2023:11016: 2
+      fctcb2023:11006: 3
+      wafct2019:12_019: 15
+    sources:
+    - 'confiance C ; priorité C ; ligne #128 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  mboyo_poisson_chat:
+    name:
+      fr: Mboyo (Poisson chat)
+      en: Mboyo (fish chat)
+    aliases:
+    - Mboyo
+    - mboyo
+    - Poisson chat
+    - poisson chat sauce
+    portion_g: 320
+    components:
+      fctcb2023:12010: 200
+      fctcb2023:40082: 80
+      fctcb2023:40060: 25
+      fctcb2023:3003: 5
+      fctcb2023:11004: 3
+      fctcb2023:9006: 12
+      fctcb2023:11016: 2
+    sources:
+    - 'confiance C ; priorité C ; ligne #129 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  ngombe_buf_en_sauce:
+    name:
+      fr: Ngombe (Bœuf en sauce)
+      en: Ngombe (beef in sauce)
+    aliases:
+    - boeuf en sauce
+    - Bœuf en sauce
+    - Ngombe
+    - ngombe
+    portion_g: 320
+    components:
+      fctcb2023:70040: 170
+      fctcb2023:40060: 25
+      fctcb2023:40082: 70
+      fctcb2023:11002: 4
+      fctcb2023:40070: 20
+      fctcb2023:9006: 12
+      fctcb2023:11006: 4
+      fctcb2023:11016: 2
+      wafct2019:12_019: 13
+    sources:
+    - 'confiance C ; priorité C ; ligne #130 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  kimpuka:
+    name:
+      fr: Kimpuka
+      en: Kimpuka
+    aliases: []
+    portion_g: 300
+    components:
+      fctcb2023:20035: 150
+      fctcb2023:20076: 150
+    sources:
+    - 'confiance C ; priorité C ; ligne #131 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  mbala_igname_bouillie:
+    name:
+      fr: Mbala (Igname bouillie)
+      en: Mbala (yam porridge)
+    aliases:
+    - Igname bouillie
+    - igname bouillie
+    - mbala
+    - Mbala
+    portion_g: 250
+    components:
+      fctcb2023:20060: 280
+      fctcb2023:11016: 2
+    sources:
+    - 'confiance C ; priorité C ; ligne #132 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'remarque : doublon de 25'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  biscuits_de_manioc:
+    name:
+      fr: Biscuits de manioc
+      en: Biscuits of cassava
+    aliases: []
+    portion_g: 60
+    components:
+      fctcb2023:20034: 40
+      fctcb2023:10008: 12
+      fctcb2023:60100: 12
+    sources:
+    - 'confiance C ; priorité F ; ligne #133 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  salade_de_chikwangue:
+    name:
+      fr: Salade de chikwangue
+      en: Salad of chikwangue
+    aliases: []
+    portion_g: 250
+    components:
+      fctcb2023:20030: 120
+      fctcb2023:40060: 20
+      fctcb2023:40082: 50
+      fctcb2023:60020: 50
+      fctcb2023:12029: 20
+      fctcb2023:9006: 8
+      fctcb2023:60041: 5
+    sources:
+    - 'confiance C ; priorité F ; ligne #134 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  kani_sauce_pimentee:
+    name:
+      fr: Kani (Sauce pimentée)
+      en: Kani (sauce pimentée)
+    aliases:
+    - kani
+    - Kani
+    - pili-pili
+    - Sauce pimentée
+    portion_g: 15
+    components:
+      fctcb2023:11004: 8
+      fctcb2023:11002: 2
+      fctcb2023:40060: 3
+      fctcb2023:110071: 2
+      fctcb2023:9006: 5
+    sources:
+    - 'confiance C ; priorité X ; ligne #135 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'remarque : une cuillère'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  maboke_de_champignons:
+    name:
+      fr: Maboké de champignons
+      en: Maboké of mushrooms
+    aliases:
+    - maboke de champignons
+    portion_g: 220
+    components:
+      fctcb2023:4015: 200
+      fctcb2023:11002: 4
+      fctcb2023:3003: 5
+      fctcb2023:90052: 10
+      fctcb2023:11016: 2
+    sources:
+    - 'confiance C ; priorité C ; ligne #136 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  sardines_braisees:
+    name:
+      fr: Sardines braisées
+      en: Sardines grilled
+    aliases:
+    - sardines braisees
+    portion_g: 200
+    components:
+      fctcb2023:120171: 220
+      fctcb2023:60041: 10
+      fctcb2023:11004: 3
+      fctcb2023:11016: 2
+    sources:
+    - 'confiance C ; priorité C ; ligne #137 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'remarque : doublon de 49'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  langouste_de_loango:
+    name:
+      fr: Langouste de Loango
+      en: Lobster of Loango
+    aliases: []
+    portion_g: 220
+    components:
+      fctcb2023:12006: 250
+      fctcb2023:11002: 5
+      fctcb2023:11009: 3
+      fctcb2023:60041: 10
+      fctcb2023:9001: 10
+    sources:
+    - 'confiance C ; priorité F ; ligne #138 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  bouillie_de_mais:
+    name:
+      fr: Bouillie de maïs
+      en: Porridge of maize
+    aliases:
+    - bouillie de mais
+    - poto-poto
+    portion_g: 300
+    components:
+      fctcb2023:10130: 40
+      fctcb2023:10008: 20
+      wafct2019:12_019: 240
+    sources:
+    - 'confiance C ; priorité Q ; ligne #139 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  taro_a_l_huile_rouge:
+    name:
+      fr: Taro à l'huile rouge
+      en: Taro à l'huile rouge
+    aliases:
+    - taro huile rouge
+    portion_g: 320
+    components:
+      fctcb2023:20021: 250
+      fctcb2023:90052: 20
+      fctcb2023:40060: 20
+      fctcb2023:12029: 30
+      fctcb2023:11016: 2
+    sources:
+    - 'confiance C ; priorité C ; ligne #140 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  minke_oseille:
+    name:
+      fr: Minké (Oseille)
+      en: Minké (sorrel)
+    aliases:
+    - minke
+    - Minké
+    - Oseille
+    - oseille
+    portion_g: 280
+    components:
+      fctcb2023:30050: 150
+      fctcb2023:80023: 40
+      fctcb2023:12029: 40
+      fctcb2023:40016: 30
+      fctcb2023:11016: 2
+      wafct2019:12_019: 18
+    sources:
+    - 'confiance C ; priorité C ; ligne #141 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  nsombo_sanglier_fume:
+    name:
+      fr: Nsombo (Sanglier fumé)
+      en: Nsombo (Sanglier smoked)
+    aliases:
+    - nsombo
+    - Nsombo
+    - sanglier fume
+    - Sanglier fumé
+    portion_g: 320
+    components:
+      fctcb2023:70150: 180
+      fctcb2023:40082: 70
+      fctcb2023:40060: 25
+      fctcb2023:9006: 12
+      fctcb2023:11016: 2
+      fctcb2023:11006: 4
+      wafct2019:12_019: 27
+    sources:
+    - 'confiance C ; priorité F ; ligne #142 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'remarque : sauce tomate retenue'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  crabes_a_la_sauce_tomate:
+    name:
+      fr: Crabes à la sauce tomate
+      en: Crabs with sauce tomato
+    aliases:
+    - crabes sauce tomate
+    portion_g: 300
+    components:
+      fctcb2023:12006: 200
+      fctcb2023:40082: 80
+      fctcb2023:11002: 4
+      fctcb2023:3003: 5
+      fctcb2023:11004: 3
+      fctcb2023:9006: 12
+      fctcb2023:11016: 2
+    sources:
+    - 'confiance C ; priorité C ; ligne #143 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'remarque : chair comestible'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  patates_douces_frites:
+    name:
+      fr: Patates douces frites
+      en: Sweet potatoes fries
+    aliases: []
+    portion_g: 200
+    components:
+      fctcb2023:20080: 200
+      fctcb2023:9006: 22
+      fctcb2023:11016: 1
+    sources:
+    - 'confiance C ; priorité C ; ligne #144 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  maboke_d_aubergines:
+    name:
+      fr: Maboké d'aubergines
+      en: Maboké d'aubergines
+    aliases:
+    - maboke d'aubergines
+    portion_g: 250
+    components:
+      fctcb2023:40016: 180
+      fctcb2023:12029: 40
+      fctcb2023:90052: 15
+      fctcb2023:11016: 2
+      wafct2019:12_019: 13
+    sources:
+    - 'confiance C ; priorité C ; ligne #145 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  boulettes_de_poisson:
+    name:
+      fr: Boulettes de poisson
+      en: Balls of fish
+    aliases: []
+    portion_g: 150
+    components:
+      fctcb2023:12022: 110
+      fctcb2023:1017: 20
+      fctcb2023:11002: 3
+      fctcb2023:11009: 3
+      fctcb2023:9006: 15
+      fctcb2023:11016: 1
+    sources:
+    - 'confiance C ; priorité C ; ligne #146 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  riz_au_gras_congolais:
+    name:
+      fr: Riz au gras congolais
+      en: Rice with gras Congolese
+    aliases:
+    - riz au gras
+    - riz gras
+    portion_g: 350
+    components:
+      fctcb2023:10181: 90
+      fctcb2023:701010: 70
+      wafct2019:04_066: 15
+      fctcb2023:50010: 30
+      fctcb2023:40060: 25
+      fctcb2023:9006: 15
+      fctcb2023:11006: 4
+      fctcb2023:11016: 2
+      wafct2019:12_019: 99
+    sources:
+    - 'confiance C ; priorité C ; ligne #147 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  mais_grille:
+    name:
+      fr: Maïs grillé
+      en: Maize grilled
+    aliases:
+    - mais braise
+    - mais grille
+    portion_g: 180
+    components:
+      fctcb2023:10150: 250
+    sources:
+    - 'confiance C ; priorité C ; ligne #148 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'remarque : un épi (≈ 180 g de grains)'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  manioc_doux_a_la_vapeur:
+    name:
+      fr: Manioc doux à la vapeur
+      en: Cassava doux with vapeur
+    aliases:
+    - manioc vapeur
+    portion_g: 250
+    components:
+      fctcb2023:20035: 280
+    sources:
+    - 'confiance C ; priorité Q ; ligne #149 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  gateau_de_banane:
+    name:
+      fr: Gâteau de banane
+      en: Cake of banana
+    aliases:
+    - gateau de banane
+    portion_g: 120
+    components:
+      fctcb2023:20710: 80
+      fctcb2023:20034: 30
+      fctcb2023:10008: 15
+    sources:
+    - 'confiance C ; priorité F ; ligne #150 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'

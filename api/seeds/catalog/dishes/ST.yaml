@@ -1,0 +1,824 @@
+# São Tomé-et-Príncipe – plats générés par docs/meals_db/enrichissement/seeds.py, NE PAS éditer à la main :
+# corriger dishes.py / vocab.py puis regénérer. Noms anglais traduits par règle : à relire.
+# Import publié directement (décision du 2026-12-30) : manage.py import_dishes seeds/catalog/dishes/ST.yaml --publish
+# Non générés : Chá de capim-limão (aucun ingrédient nutritif dans les tables)
+country: ST
+dishes:
+  calulu:
+    name:
+      fr: Calulu
+      en: Calulu
+    aliases: []
+    portion_g: 400
+    components:
+      fctcb2023:12001: 120
+      fctcb2023:120191: 30
+      fctcb2023:40050: 60
+      fctcb2023:40010: 60
+      fctcb2023:30100: 60
+      fctcb2023:90052: 15
+      fctcb2023:40082: 40
+      fctcb2023:40060: 20
+      fctcb2023:11016: 1
+    sources:
+    - 'confiance B ; priorité C ; ligne #351 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'remarque : proportions de la recette du Portal São Francisco ; herbes absentes'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : PSF'
+    - 'référence : WP'
+  angu:
+    name:
+      fr: Angu
+      en: Angu
+    aliases: []
+    portion_g: 300
+    components:
+      fctcb2023:20076: 280
+      fctcb2023:90052: 15
+      wafct2019:12_019: 5
+    sources:
+    - 'confiance C ; priorité C ; ligne #352 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  blabla:
+    name:
+      fr: Blablá
+      en: Blablá
+    aliases:
+    - blabla
+    portion_g: 300
+    components:
+      fctcb2023:12001: 180
+      fctcb2023:90052: 25
+      fctcb2023:40060: 25
+      fctcb2023:40082: 50
+      fctcb2023:11002: 4
+      fctcb2023:11004: 3
+      fctcb2023:60041: 5
+      fctcb2023:11016: 2
+      wafct2019:12_019: 6
+    sources:
+    - 'confiance C ; priorité C ; ligne #353 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  cachupa_santomeenne:
+    name:
+      fr: Cachupa santoméenne
+      en: Cachupa São Tomé
+    aliases:
+    - cachupa
+    portion_g: 400
+    components:
+      fctcb2023:1016: 50
+      fctcb2023:8003: 40
+      fctcb2023:20035: 60
+      fctcb2023:20080: 50
+      fctcb2023:120191: 30
+      fctcb2023:11016: 1
+      wafct2019:12_019: 169
+    sources:
+    - 'confiance C ; priorité C ; ligne #354 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  feijoada_a_santomense:
+    name:
+      fr: Feijoada à santomense
+      en: Feijoada à santomense
+    aliases:
+    - feijoada
+    portion_g: 400
+    components:
+      fctcb2023:8006: 80
+      fctcb2023:7012: 80
+      fctcb2023:90052: 15
+      fctcb2023:40082: 40
+      fctcb2023:40060: 20
+      fctcb2023:11002: 4
+      fctcb2023:11016: 2
+      wafct2019:12_019: 159
+    sources:
+    - 'confiance C ; priorité F ; ligne #355 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  jojo_escargots:
+    name:
+      fr: Jojó (Escargots)
+      en: Jojó (snails)
+    aliases:
+    - buzio do mato
+    - Escargots
+    - jojo
+    - Jojó
+    portion_g: 250
+    components:
+      fctcb2023:7026: 150
+      fctcb2023:90052: 20
+      fctcb2023:11002: 4
+      fctcb2023:11004: 3
+      fctcb2023:11016: 2
+      wafct2019:12_019: 71
+    sources:
+    - 'confiance C ; priorité F ; ligne #356 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  buzio_do_mar_guisado:
+    name:
+      fr: Búzio do mar guisado
+      en: Búzio do mar guisado
+    aliases:
+    - buzio do mar
+    portion_g: 250
+    components:
+      wafct2019:09_056: 150
+      fctcb2023:40082: 60
+      fctcb2023:40060: 20
+      fctcb2023:11002: 4
+      fctcb2023:11004: 3
+      fctcb2023:9006: 10
+      fctcb2023:11016: 2
+    sources:
+    - 'confiance C ; priorité C ; ligne #357 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  molho_no_fogo:
+    name:
+      fr: Molho no fogo
+      en: Molho no fogo
+    aliases: []
+    portion_g: 400
+    components:
+      fctcb2023:12029: 80
+      fctcb2023:20076: 150
+      fctcb2023:90052: 20
+      fctcb2023:40060: 20
+      fctcb2023:40082: 40
+      fctcb2023:11016: 1
+      wafct2019:12_019: 89
+    sources:
+    - 'confiance C ; priorité C ; ligne #358 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  izaquente_cozido:
+    name:
+      fr: Izaquente cozido
+      en: Izaquente cozido
+    aliases:
+    - izaquente
+    portion_g: 250
+    components:
+      wafct2019:06_031: 80
+      fctcb2023:12029: 40
+      fctcb2023:11016: 2
+      wafct2019:12_019: 128
+    sources:
+    - 'confiance C ; priorité C ; ligne #359 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'remarque : graines ≈ arbre à pain africain (approché)'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  izaquente_torrado:
+    name:
+      fr: Izaquente torrado
+      en: Izaquente torrado
+    aliases: []
+    portion_g: 50
+    components:
+      wafct2019:06_031: 50
+      fctcb2023:11016: 1
+    sources:
+    - 'confiance C ; priorité C ; ligne #360 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  fruta_pao_frita:
+    name:
+      fr: Fruta-pão frita
+      en: Fruta-pão frita
+    aliases:
+    - fruta-pao frita
+    portion_g: 180
+    components:
+      wafct2019:05_005: 200
+      fctcb2023:9006: 20
+      fctcb2023:11016: 1
+    sources:
+    - 'confiance C ; priorité C ; ligne #361 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  fruta_pao_cozida:
+    name:
+      fr: Fruta-pão cozida
+      en: Fruta-pão cozida
+    aliases:
+    - fruta-pao cozida
+    portion_g: 250
+    components:
+      wafct2019:05_005: 280
+      fctcb2023:11016: 2
+    sources:
+    - 'confiance C ; priorité C ; ligne #362 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  matabala_cozida:
+    name:
+      fr: Matabala cozida
+      en: Matabala cozida
+    aliases:
+    - matabala
+    portion_g: 250
+    components:
+      fctcb2023:20051: 280
+      fctcb2023:11016: 2
+    sources:
+    - 'confiance C ; priorité C ; ligne #363 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  mandioca_cozida:
+    name:
+      fr: Mandioca cozida
+      en: Mandioca cozida
+    aliases: []
+    portion_g: 250
+    components:
+      fctcb2023:20035: 280
+      fctcb2023:11016: 2
+    sources:
+    - 'confiance C ; priorité Q ; ligne #364 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  banana_pao_assada:
+    name:
+      fr: Banana-pão assada
+      en: Banana-pão assada
+    aliases:
+    - banana-pao assada
+    portion_g: 250
+    components:
+      fctcb2023:20076: 300
+    sources:
+    - 'confiance C ; priorité C ; ligne #365 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  banana_pao_frita:
+    name:
+      fr: Banana-pão frita
+      en: Banana-pão frita
+    aliases:
+    - banana-pao frita
+    portion_g: 200
+    components:
+      fctcb2023:20070: 220
+      fctcb2023:9006: 25
+    sources:
+    - 'confiance C ; priorité Q ; ligne #366 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  peixe_voador_frito:
+    name:
+      fr: Peixe voador frito
+      en: Peixe voador frito
+    aliases:
+    - peixe voador
+    portion_g: 200
+    components:
+      fctcb2023:12001: 220
+      fctcb2023:11002: 4
+      fctcb2023:60041: 5
+      fctcb2023:9006: 20
+      fctcb2023:11016: 2
+    sources:
+    - 'confiance C ; priorité C ; ligne #367 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'remarque : poisson volant ≈ poisson de mer'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  peixe_grelhado_na_brasa:
+    name:
+      fr: Peixe grelhado na brasa
+      en: Peixe grelhado na brasa
+    aliases:
+    - peixe grelhado
+    portion_g: 280
+    components:
+      fctcb2023:12021: 300
+      fctcb2023:11002: 5
+      fctcb2023:60041: 10
+      fctcb2023:11004: 3
+      fctcb2023:9006: 8
+      fctcb2023:11016: 2
+    sources:
+    - 'confiance C ; priorité C ; ligne #368 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'remarque : thon retenu'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  peixe_fumado_com_oleo_de_palma:
+    name:
+      fr: Peixe fumado com óleo de palma
+      en: Peixe fumado com óleo of palma
+    aliases:
+    - peixe fumado
+    portion_g: 300
+    components:
+      fctcb2023:12029: 100
+      fctcb2023:90052: 20
+      fctcb2023:40060: 25
+      fctcb2023:40082: 50
+      fctcb2023:11004: 3
+      fctcb2023:11016: 2
+      wafct2019:12_019: 100
+    sources:
+    - 'confiance C ; priorité C ; ligne #369 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  calulu_de_galinha:
+    name:
+      fr: Calulu de galinha
+      en: Calulu of galinha
+    aliases: []
+    portion_g: 400
+    components:
+      fctcb2023:70108: 120
+      fctcb2023:40050: 60
+      fctcb2023:40010: 60
+      fctcb2023:30100: 60
+      fctcb2023:90052: 15
+      fctcb2023:40060: 20
+      fctcb2023:11016: 1
+      wafct2019:12_019: 64
+    sources:
+    - 'confiance C ; priorité C ; ligne #370 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  galinha_cafrial:
+    name:
+      fr: Galinha cafrial
+      en: Galinha cafrial
+    aliases: []
+    portion_g: 250
+    components:
+      fctcb2023:701010: 280
+      fctcb2023:11004: 5
+      fctcb2023:11002: 5
+      fctcb2023:60041: 10
+      fctcb2023:9006: 10
+      fctcb2023:11016: 2
+    sources:
+    - 'confiance C ; priorité C ; ligne #371 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  arroz_doce_santomense:
+    name:
+      fr: Arroz doce santomense
+      en: Arroz doce santomense
+    aliases:
+    - arroz doce
+    portion_g: 200
+    components:
+      fctcb2023:10181: 40
+      wafct2019:06_006: 80
+      fctcb2023:10008: 25
+      wafct2019:12_019: 55
+    sources:
+    - 'confiance C ; priorité F ; ligne #372 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  arroz_de_peixe:
+    name:
+      fr: Arroz de peixe
+      en: Arroz of peixe
+    aliases: []
+    portion_g: 380
+    components:
+      fctcb2023:10181: 90
+      fctcb2023:12001: 100
+      fctcb2023:40082: 50
+      fctcb2023:40060: 25
+      fctcb2023:11002: 4
+      fctcb2023:40070: 20
+      fctcb2023:90052: 12
+      fctcb2023:11016: 2
+      wafct2019:12_019: 77
+    sources:
+    - 'confiance C ; priorité C ; ligne #373 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  arroz_de_feijao:
+    name:
+      fr: Arroz de feijão
+      en: Arroz of feijão
+    aliases:
+    - arroz de feijao
+    portion_g: 400
+    components:
+      fctcb2023:10181: 80
+      fctcb2023:8003: 50
+      fctcb2023:40060: 20
+      fctcb2023:11002: 3
+      fctcb2023:9006: 8
+      fctcb2023:11016: 2
+      wafct2019:12_019: 237
+    sources:
+    - 'confiance C ; priorité C ; ligne #374 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  sopa_de_quiabo:
+    name:
+      fr: Sopa de quiabo
+      en: Sopa of quiabo
+    aliases: []
+    portion_g: 400
+    components:
+      fctcb2023:40050: 150
+      fctcb2023:12029: 60
+      fctcb2023:40082: 50
+      fctcb2023:40060: 20
+      fctcb2023:11016: 2
+      wafct2019:12_019: 118
+    sources:
+    - 'confiance C ; priorité C ; ligne #375 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  sopa_de_matabala:
+    name:
+      fr: Sopa de matabala
+      en: Sopa of matabala
+    aliases: []
+    portion_g: 400
+    components:
+      fctcb2023:20051: 200
+      fctcb2023:40060: 20
+      fctcb2023:11002: 3
+      fctcb2023:12029: 40
+      fctcb2023:11016: 2
+      wafct2019:12_019: 135
+    sources:
+    - 'confiance C ; priorité C ; ligne #376 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  polvo_guisado:
+    name:
+      fr: Polvo guisado
+      en: Polvo guisado
+    aliases: []
+    portion_g: 300
+    components:
+      wafct2019:09_056: 200
+      fctcb2023:40082: 70
+      fctcb2023:40060: 25
+      fctcb2023:11002: 4
+      fctcb2023:40070: 20
+      fctcb2023:9006: 12
+      fctcb2023:11016: 2
+    sources:
+    - 'confiance C ; priorité F ; ligne #377 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  lulas_recheadas:
+    name:
+      fr: Lulas recheadas
+      en: Lulas recheadas
+    aliases: []
+    portion_g: 250
+    components:
+      wafct2019:09_056: 150
+      fctcb2023:12001: 50
+      fctcb2023:1017: 15
+      fctcb2023:11002: 3
+      fctcb2023:11009: 3
+      fctcb2023:40082: 50
+      fctcb2023:9006: 10
+      fctcb2023:11016: 1
+    sources:
+    - 'confiance C ; priorité F ; ligne #378 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  lagosta_grelhada:
+    name:
+      fr: Lagosta grelhada
+      en: Lagosta grelhada
+    aliases: []
+    portion_g: 220
+    components:
+      fctcb2023:12006: 250
+      fctcb2023:9001: 15
+      fctcb2023:11002: 5
+      fctcb2023:60041: 10
+      fctcb2023:11009: 3
+    sources:
+    - 'confiance C ; priorité F ; ligne #379 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  caranguejo_em_molho_picante:
+    name:
+      fr: Caranguejo em molho picante
+      en: Caranguejo em molho picante
+    aliases:
+    - caranguejo
+    portion_g: 300
+    components:
+      fctcb2023:12006: 200
+      fctcb2023:40082: 80
+      fctcb2023:11002: 4
+      fctcb2023:40060: 20
+      fctcb2023:11004: 3
+      fctcb2023:9006: 12
+      fctcb2023:11016: 2
+    sources:
+    - 'confiance C ; priorité C ; ligne #380 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  camarao_com_quiabo:
+    name:
+      fr: Camarão com quiabo
+      en: Camarão com quiabo
+    aliases:
+    - camarao com quiabo
+    portion_g: 300
+    components:
+      fctcb2023:120073: 180
+      fctcb2023:40050: 100
+      fctcb2023:90052: 15
+      fctcb2023:40082: 50
+      fctcb2023:11016: 2
+    sources:
+    - 'confiance C ; priorité F ; ligne #381 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  beringela_guisada:
+    name:
+      fr: Beringela guisada
+      en: Beringela guisada
+    aliases: []
+    portion_g: 280
+    components:
+      fctcb2023:40010: 200
+      fctcb2023:90052: 15
+      fctcb2023:40060: 20
+      fctcb2023:11002: 3
+      fctcb2023:40082: 40
+      fctcb2023:120191: 20
+      fctcb2023:11016: 1
+    sources:
+    - 'confiance C ; priorité C ; ligne #382 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  folhas_de_batata_doce_refogadas:
+    name:
+      fr: Folhas de batata-doce refogadas
+      en: Folhas of batata-doce refogadas
+    aliases:
+    - folhas de batata-doce
+    portion_g: 250
+    components:
+      fctcb2023:30100: 180
+      fctcb2023:9006: 15
+      fctcb2023:11002: 4
+      fctcb2023:40060: 20
+      fctcb2023:12029: 30
+      fctcb2023:11016: 2
+    sources:
+    - 'confiance C ; priorité C ; ligne #383 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  espinafres_africanos_com_palma:
+    name:
+      fr: Espinafres africanos com palma
+      en: Espinafres africanos com palma
+    aliases:
+    - espinafres africanos
+    portion_g: 250
+    components:
+      fctcb2023:30061: 180
+      fctcb2023:90052: 20
+      fctcb2023:40060: 20
+      fctcb2023:120072: 10
+      fctcb2023:11016: 2
+      wafct2019:12_019: 18
+    sources:
+    - 'confiance C ; priorité C ; ligne #384 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'remarque : brèdes ≈ amarante'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  batata_doce_frita:
+    name:
+      fr: Batata-doce frita
+      en: Batata-doce frita
+    aliases: []
+    portion_g: 200
+    components:
+      fctcb2023:20080: 200
+      fctcb2023:9006: 22
+      fctcb2023:11016: 1
+    sources:
+    - 'confiance C ; priorité C ; ligne #385 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  inhame_cozido:
+    name:
+      fr: Inhame cozido
+      en: Inhame cozido
+    aliases: []
+    portion_g: 250
+    components:
+      fctcb2023:20060: 280
+      fctcb2023:11016: 2
+    sources:
+    - 'confiance C ; priorité C ; ligne #386 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  farofa_de_mandioca:
+    name:
+      fr: Farofa de mandioca
+      en: Farofa of mandioca
+    aliases:
+    - farofa
+    portion_g: 100
+    components:
+      fctcb2023:20034: 70
+      fctcb2023:90052: 15
+      fctcb2023:40060: 15
+      fctcb2023:11016: 1
+    sources:
+    - 'confiance C ; priorité C ; ligne #387 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  bolo_de_banana:
+    name:
+      fr: Bolo de banana
+      en: Bolo of banana
+    aliases: []
+    portion_g: 100
+    components:
+      fctcb2023:20710: 50
+      fctcb2023:1011: 30
+      fctcb2023:10008: 20
+      fctcb2023:70102: 15
+      fctcb2023:9001: 8
+    sources:
+    - 'confiance C ; priorité F ; ligne #388 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  bolo_de_mandioca_com_coco:
+    name:
+      fr: Bolo de mandioca com coco
+      en: Bolo of mandioca com coco
+    aliases:
+    - bolo de mandioca
+    portion_g: 120
+    components:
+      fctcb2023:20035: 80
+      wafct2019:06_006: 30
+      fctcb2023:10008: 20
+      fctcb2023:9001: 8
+    sources:
+    - 'confiance C ; priorité F ; ligne #389 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  docinho_de_coco_cocada:
+    name:
+      fr: Docinho de coco (Cocada)
+      en: Docinho of coco (Cocada)
+    aliases:
+    - cocada
+    - Cocada
+    - Docinho de coco
+    portion_g: 40
+    components:
+      fctcb2023:60100: 25
+      fctcb2023:10008: 20
+    sources:
+    - 'confiance C ; priorité F ; ligne #390 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  mousse_de_maracuja:
+    name:
+      fr: Mousse de maracujá
+      en: Mousse of maracujá
+    aliases:
+    - mousse de maracuja
+    portion_g: 120
+    components:
+      fctcb2023:60060: 40
+      fctcb2023:70195: 50
+      wafct2019:12_019: 30
+    sources:
+    - 'confiance C ; priorité F ; ligne #391 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'remarque : crème absente des tables'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  banana_caramelizada:
+    name:
+      fr: Banana caramelizada
+      en: Banana caramelizada
+    aliases: []
+    portion_g: 150
+    components:
+      fctcb2023:20710: 150
+      fctcb2023:10008: 15
+      fctcb2023:9001: 5
+    sources:
+    - 'confiance C ; priorité F ; ligne #392 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  papas_de_milho:
+    name:
+      fr: Papas de milho
+      en: Papas of milho
+    aliases: []
+    portion_g: 300
+    components:
+      fctcb2023:10130: 40
+      wafct2019:06_006: 60
+      fctcb2023:10008: 20
+      wafct2019:12_019: 180
+    sources:
+    - 'confiance C ; priorité Q ; ligne #393 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  filhos_de_banana:
+    name:
+      fr: Filhós de banana
+      en: Filhós of banana
+    aliases:
+    - filhos de banana
+    portion_g: 120
+    components:
+      fctcb2023:20710: 80
+      fctcb2023:1011: 40
+      fctcb2023:10008: 12
+      fctcb2023:9006: 15
+    sources:
+    - 'confiance C ; priorité C ; ligne #394 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  pasteis_de_peixe:
+    name:
+      fr: Pastéis de peixe
+      en: Pastéis of peixe
+    aliases:
+    - pasteis de peixe
+    portion_g: 120
+    components:
+      fctcb2023:1011: 40
+      fctcb2023:12001: 50
+      fctcb2023:40082: 20
+      fctcb2023:40060: 10
+      fctcb2023:11009: 2
+      fctcb2023:9006: 18
+    sources:
+    - 'confiance C ; priorité C ; ligne #395 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  salada_de_abacate_com_atum:
+    name:
+      fr: Salada de abacate com atum
+      en: Salada of abacate com atum
+    aliases:
+    - salada de abacate
+    portion_g: 220
+    components:
+      fctcb2023:60020: 150
+      fctcb2023:12021: 60
+      fctcb2023:40060: 15
+      fctcb2023:40082: 30
+      fctcb2023:60041: 5
+    sources:
+    - 'confiance C ; priorité F ; ligne #396 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  molho_de_malagueta:
+    name:
+      fr: Molho de malagueta
+      en: Molho of malagueta
+    aliases: []
+    portion_g: 15
+    components:
+      fctcb2023:11004: 10
+      fctcb2023:11002: 2
+      fctcb2023:60041: 3
+      fctcb2023:9006: 5
+    sources:
+    - 'confiance C ; priorité X ; ligne #397 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  vinho_de_palma:
+    name:
+      fr: Vinho de palma
+      en: Vinho of palma
+    aliases: []
+    portion_g: 250
+    components:
+      wafct2019:12_006: 250
+    sources:
+    - 'confiance C ; priorité B ; ligne #398 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'
+  cacharamba:
+    name:
+      fr: Cacharamba
+      en: Cacharamba
+    aliases: []
+    portion_g: 50
+    components:
+      fctcb2023:10007: 50
+    sources:
+    - 'confiance C ; priorité B ; ligne #399 de docs/meals_db/Plats-Afrique-centrale.xlsx'
+    - 'composition : grammes crus d''ingrédients + eau de cuisson jusqu''au poids servi (méthode FAO/INFOODS)'
+    - 'référence : estimation à partir de recettes types'

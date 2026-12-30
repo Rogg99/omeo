@@ -17,7 +17,8 @@ Fichier `seeds/catalog/dishes/<PAYS>.yaml` :
 
 Règles :
 - Tout le fichier est validé avant d'écrire quoi que ce soit (aliments introuvables, grammes, pays, langues).
-- Les plats créés sont en BROUILLON : une autre personne relit et publie (quatre yeux, D27).
+- Les plats créés sont en BROUILLON : une autre personne relit et publie (quatre yeux, D27). `--publish` les publie
+  directement (catalogue de référence importé en bloc, relu après coup dans l'admin).
 - Clé d'un plat : (pays, nom français). Un plat existant n'est jamais modifié, sauf `--update-drafts` qui remplace
   la composition d'un plat encore en brouillon (un plat publié se corrige dans l'admin).
 - Les nutriments viennent toujours des aliments (`refresh_dish`), jamais du fichier.
@@ -112,11 +113,12 @@ def resolve_foods(refs: set[str]) -> dict[str, Food]:
 
 
 class Command(BaseCommand):
-    help = "Importe les plats d'un ou plusieurs pays (en brouillon)."
+    help = "Importe les plats d'un ou plusieurs pays (en brouillon, sauf --publish)."
 
     def add_arguments(self, parser: CommandParser) -> None:
         parser.add_argument("path", type=Path, help="Fichier <PAYS>.yaml ou dossier de fichiers.")
         parser.add_argument("--update-drafts", action="store_true", help="Remplace la composition des brouillons.")
+        parser.add_argument("--publish", action="store_true", help="Publie les plats créés (sinon brouillons).")
         parser.add_argument("--dry-run", action="store_true")
 
     def handle(self, *args: Any, **options: Any) -> None:
@@ -138,7 +140,10 @@ class Command(BaseCommand):
         with transaction.atomic():
             for country, rows in parsed:
                 for row in rows:
-                    counts[self._import(country, row, foods, update_drafts=options["update_drafts"])] += 1
+                    outcome = self._import(
+                        country, row, foods, update_drafts=options["update_drafts"], publish=options["publish"]
+                    )
+                    counts[outcome] += 1
             if options["dry_run"]:
                 transaction.set_rollback(True)
         prefix = "[simulation] " if options["dry_run"] else ""
@@ -149,7 +154,9 @@ class Command(BaseCommand):
             )
         )
 
-    def _import(self, country: str, row: DishRow, foods: dict[str, Food], *, update_drafts: bool) -> str:
+    def _import(
+        self, country: str, row: DishRow, foods: dict[str, Food], *, update_drafts: bool, publish: bool
+    ) -> str:
         dish = Dish.objects.filter(country=country, name__fr=row.name["fr"]).first()
         if dish is not None and not (update_drafts and dish.status == ContentStatus.DRAFT):
             # Plat déjà relu : seules les langues qui manquent à son nom sont ajoutées.
@@ -157,7 +164,9 @@ class Command(BaseCommand):
             return "skipped"
         outcome = "updated" if dish is not None else "created"
         if dish is None:
-            dish = Dish(country=country, name=row.name, status=ContentStatus.DRAFT)
+            dish = Dish(
+                country=country, name=row.name, status=ContentStatus.PUBLISHED if publish else ContentStatus.DRAFT
+            )
         else:
             dish.name = with_missing_locales(dish.name, row.name) or dish.name
         dish.aliases = sorted(set(dish.aliases) | set(row.aliases))

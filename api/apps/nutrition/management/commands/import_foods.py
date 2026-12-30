@@ -1,8 +1,10 @@
 """
-`manage.py import_foods <fichier.csv> --source wafct2019 [--publish]`
+`manage.py import_foods <fichier.csv> --source wafct2019|fctcb2023 [--publish]`
 
-Importe une table de composition (valeurs pour 100 g de partie comestible).
+Importe une table de composition (valeurs pour 100 g de partie comestible). Fichiers prêts à importer :
+`seeds/catalog/foods/<source>.csv` (provenance et conversion : docs/meals_db/).
 - Correspondance des colonnes par profil de source (`PROFILES`).
+- Noms locaux de la source (profil `aliases`) posés comme autres noms à la création uniquement.
 - Sel = sodium × 2,5 (le sodium est donné en mg).
 - Chaque aliment garde sa source et son identifiant d'origine (`source`, `source_ref`).
 - Réimporter met à jour les valeurs nutritionnelles, JAMAIS les noms ni les autres noms édités dans l'admin.
@@ -12,6 +14,7 @@ Importe une table de composition (valeurs pour 100 g de partie comestible).
 from __future__ import annotations
 
 import csv
+import re
 from dataclasses import dataclass
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
@@ -36,24 +39,30 @@ class SourceProfile:
     nutrients: dict[str, str]  # champ Food → colonne
     sodium_mg: str
     categories: dict[str, str]  # code de groupe de la source → FoodCategory
+    aliases: str | None = None  # colonne des noms locaux, séparés par « / » ou « ; »
+
+
+_NUTRIENTS: Final = {
+    "kcal": "ENERC(kcal)",
+    "protein_g": "PROCNT(g)",
+    "carbs_g": "CHOAVLDF(g)",
+    "sugars_g": "SUGAR(g)",
+    "fat_g": "FAT(g)",
+    "saturated_fat_g": "FASAT(g)",
+    "fiber_g": "FIBTG(g)",
+}
+_ALIAS_SPLIT: Final = re.compile(r"[/;]")
+MAX_ALIAS_LEN: Final = 80
 
 
 PROFILES: Final[dict[str, SourceProfile]] = {
-    # FAO/INFOODS West African Food Composition Table 2019 (export CSV des feuilles « 03 NV_sum_39 »).
+    # FAO/INFOODS West African Food Composition Table 2019 (feuille « 05 NV_sum_57 », seeds/catalog/foods/).
     "wafct2019": SourceProfile(
         ref="Code",
         name_fr="Nom du produit en Français",
         name_en="Food name in English",
         category="Group",
-        nutrients={
-            "kcal": "ENERC(kcal)",
-            "protein_g": "PROCNT(g)",
-            "carbs_g": "CHOAVLDF(g)",
-            "sugars_g": "SUGAR(g)",
-            "fat_g": "FAT(g)",
-            "saturated_fat_g": "FASAT(g)",
-            "fiber_g": "FIBTG(g)",
-        },
+        nutrients=_NUTRIENTS,
         sodium_mg="NA(mg)",
         categories={
             "01": FoodCategory.CEREALS,
@@ -72,7 +81,43 @@ PROFILES: Final[dict[str, SourceProfile]] = {
             "14": FoodCategory.SPICES,
         },
     ),
+    # CIFOR 2023, Food Composition Table for the countries of the Congo Basin (feuille « UserDB_Abbrev »,
+    # seeds/catalog/foods/). Pas de sucres ni d'acides gras saturés dans la source : 0. Codes en double de la source
+    # suffixés -b, -c dans l'ordre d'apparition.
+    "fctcb2023": SourceProfile(
+        ref="Code",
+        name_fr="Nom du produit en Français",
+        name_en="Food name in English",
+        category="Group",
+        nutrients=_NUTRIENTS,
+        sodium_mg="NA(mg)",
+        categories={
+            "01": FoodCategory.CEREALS,
+            "02": FoodCategory.TUBERS,
+            "03": FoodCategory.VEGETABLES,  # légumes-feuilles vert foncé
+            "04": FoodCategory.VEGETABLES,
+            "05": FoodCategory.VEGETABLES,  # légumes riches en vitamine A
+            "06": FoodCategory.FRUITS,
+            "07": FoodCategory.MEAT,  # viandes, volailles, œufs, gibier, insectes
+            "08": FoodCategory.LEGUMES,  # légumineuses, noix, graines
+            "09": FoodCategory.OILS,
+            "10": FoodCategory.OTHER,  # sucreries et boissons
+            "11": FoodCategory.SPICES,
+            "12": FoodCategory.FISH,
+        },
+        aliases="Nom local",
+    ),
 }
+
+
+def aliases_from(raw: str | None, *, exclude: str) -> list[str]:
+    """Noms locaux d'une cellule (« likoké/makoke ; Tilapia »), sans doublon ni le nom principal."""
+    seen: dict[str, str] = {}
+    for part in _ALIAS_SPLIT.split(raw or ""):
+        alias = " ".join(part.split()).strip(" ,.")[:MAX_ALIAS_LEN]
+        if alias and alias.casefold() != exclude.casefold():
+            seen.setdefault(alias.casefold(), alias)
+    return list(seen.values())
 
 
 def parse_decimal(raw: str | None) -> Decimal:
@@ -126,6 +171,7 @@ class Command(BaseCommand):
                         source=source,
                         source_ref=ref,
                         name={"fr": name_fr, "en": (row.get(profile.name_en) or name_fr).strip()},
+                        aliases=aliases_from(row.get(profile.aliases) if profile.aliases else None, exclude=name_fr),
                         category=profile.categories.get((row.get(profile.category) or "")[:2], FoodCategory.OTHER),
                         status=ContentStatus.PUBLISHED if options["publish"] else ContentStatus.DRAFT,
                     )

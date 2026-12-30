@@ -1,3 +1,6 @@
-# Copier en /etc/nginx/snippets/omeo-admin-allow.conf (hors dépôt) : IP autorisées sur l'admin.
-allow 203.0.113.10;   # exemple : IP fixe ou sortie VPN
-deny  all;
+# Copier en /etc/nginx/snippets/omeo-admin-allow.conf (hors dépôt).
+# Par défaut, AUCUN filtre IP : l'admin est protégé par Cloudflare Access (jeton vérifié par l'admin, variables
+# CF_ACCESS_TEAM_DOMAIN et CF_ACCESS_AUD de /etc/omeo/admin.env), puis par sa connexion avec MFA.
+# Filtre IP en plus, seulement pour une IP vraiment fixe (VPN d'équipe) :
+# allow 203.0.113.10;
+# deny  all;

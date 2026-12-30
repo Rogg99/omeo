@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 
-import { adminOrigin, env } from "@/server/env-schema";
+import { ACCESS_HEADER, verifyAccessToken } from "@/server/cloudflare-access";
+import { adminOrigin, cloudflareAccess, env } from "@/server/env-schema";
 import {
   BACKGROUND_HEADER,
   COOKIES,
@@ -15,6 +16,7 @@ import {
 
 /**
  * Proxy Next (s'exécute avant chaque requête) :
+ * 0. Cloudflare Access : jeton Access signé exigé (sauf healthcheck local du conteneur) ;
  * 1. CSRF : toute mutation doit venir de l'admin lui-même (en-tête Origin obligatoire) ;
  * 2. Session : redirection vers /login sans session, déconnexion après l'inactivité ou la durée
  *    maximale, renouvellement transparent du jeton d'accès avant le rendu ;
@@ -89,9 +91,23 @@ function isActivity(request: NextRequest): boolean {
   return !h.has(BACKGROUND_HEADER) && !h.has("next-router-prefetch") && h.get("purpose") !== "prefetch";
 }
 
+/**
+ * Healthcheck Docker (`wget http://127.0.0.1:3000/` dans le conteneur). Derrière nginx, l'en-tête Host vaut
+ * toujours le domaine de l'admin : cet hôte ne peut venir que de l'intérieur du conteneur.
+ */
+const LOCAL_HOSTS = new Set(["127.0.0.1:3000", "localhost:3000"]);
+
+export async function passesCloudflareAccess(request: Pick<NextRequest, "headers">): Promise<boolean> {
+  if (!cloudflareAccess) return true;
+  if (LOCAL_HOSTS.has(request.headers.get("host") ?? "")) return true;
+  return verifyAccessToken(request.headers.get(ACCESS_HEADER), cloudflareAccess);
+}
+
 export default async function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
   const isApi = API.test(pathname);
+
+  if (!(await passesCloudflareAccess(request))) return problem(403, "access_required");
 
   if (!isSameOriginMutation(request)) return problem(403, "forbidden");
 

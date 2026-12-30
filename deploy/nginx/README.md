@@ -14,7 +14,7 @@ Pas de staging sur ce serveur. Ports publiés par `compose.prod.yml` :
 | Médias (MinIO) `api.my-omeo.app/medias/` et URL présignées `api.my-omeo.app/omeo-*/` | 10203 |
 
 - Accès direct par l'IP ou hôte inconnu : connexion coupée (`444`, poignée de main TLS refusée).
-- Admin : réservé aux IP de `snippets/omeo-admin-allow.conf`.
+- Admin : derrière Cloudflare Access (jeton vérifié par l'admin) ; filtre IP facultatif dans `snippets/omeo-admin-allow.conf`.
 - IP réelle des visiteurs lue dans `CF-Connecting-IP`, uniquement depuis les IP Cloudflare.
 - Limitation de débit : 20 req/s par IP sur l'API, 10 req/min sur la connexion et l'inscription.
 

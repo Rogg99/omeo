@@ -94,7 +94,7 @@ server {
     }
 }
 
-# Back-office : réservé aux IP de l'équipe
+# Back-office : derrière Cloudflare Access (jeton vérifié par l'admin), filtre IP facultatif
 server {
     listen 443 ssl;
     listen [::]:443 ssl;

@@ -147,60 +147,62 @@ def plan(kind: str, lang: str, size) -> Image.Image:
     t = T[lang]
     w, h = size
     story = h > 1500
-    ph = round(h * (0.38 if story else 0.27))
-    im = Image.new("RGB", size, C["cream"] if kind == "month" else C["ink"])
     bgc, head, ink = (C["cream"], C["brown"], C["ink"]) if kind == "month" else (C["ink"], C["cream"], C["cream"])
-    top = cover(HERE / "photos" / PHOTO, w, ph, (0.5, 0.55))
-    gradient(top, 0.45, bgc, 255)
-    gradient(top, 0.6, C["ink"], 210, top=True)
-    im.paste(top, (0, 0))
-    d = ImageDraw.Draw(im)
+    im = Image.new("RGB", size, bgc)
+    decor(im, C["orange"] if kind == "year" else C["sage"], 3 if kind == "year" else 4, 18, 0.1, 0.7)
     m = 80
-    logo(im, (m, 70), 52, C["cream"])
+    pw, phh, py0 = (400, 820, 170) if story else (330, 640, 150)
+    phone(im, (w - m - pw + 20, py0, w - m + 20, py0 + phh), PHOTO, (0.5, 0.55), "ndole", lang)
+    d = ImageDraw.Draw(im)
+    logo(im, (m, 70), 52, head)
     pill(d, (w - m - d.textlength(t["plus"].upper(), font=font(26, "ExtraBold")) - 48, 72), t["plus"].upper(),
          font(26, "ExtraBold"), C["orange"], C["ink"], (24, 12))
 
-    y = ph - (40 if story else 70)
-    label = t[kind].upper()
-    tag = t["best"] if kind == "year" else t["flex"]
-    x2, _ = pill(d, (m, y), label, font(30, "ExtraBold"), C["sage"] if kind == "month" else C["orange"],
-                 C["cream"] if kind == "month" else C["ink"], (26, 12))
-    d.text((x2 + 22, y + 27), tag, font=font(30, "Bold"), fill=C["orange"] if kind == "year" else C["sage"],
-           anchor="lm")
-    y += 100
-    y = text_block(d, (m, y), t[f"{kind}_hl"], font(78 if story else 70, "ExtraBold"), head, w - 2 * m, 1.04) + 26
+    col = w - 2 * m - pw - 10
+    y = py0 + 30
+    pill(d, (m, y), t[kind].upper(), font(30, "ExtraBold"), C["sage"] if kind == "month" else C["orange"],
+         C["cream"] if kind == "month" else C["ink"], (26, 12))
+    y += 74
+    d.text((m, y), t["best"] if kind == "year" else t["flex"], font=font(30, "Bold"),
+           fill=C["orange"] if kind == "year" else C["sage"], anchor="la")
+    y += 60
+    y = text_block(d, (m, y), t[f"{kind}_hl"], font(66 if story else 58, "ExtraBold"), head, col, 1.04) + 30
+    acc = C["sage"] if kind == "month" else C["orange"]
 
-    # Carte prix
+    def perks(y, x, fs, gap, s):
+        for perk in t["perks"]:
+            check(d, x, y - s / 2 + 2, s, acc, bgc)
+            d.text((x + s + 20, y + 2), perk, font=fs, fill=ink, anchor="lm")
+            y += gap
+        return y
+
+    if not story:
+        perks(y + 20, m, font(25, "Bold"), 50, 34)
+
+    # Carte prix, pleine largeur sous le téléphone
+    y = py0 + phh + (60 if story else 44)
     card_h = 210 if kind == "year" else 170
-    card = [m, y, w - m, y + card_h]
-    d.rounded_rectangle(card, radius=36, fill=C["orange"] if kind == "year" else C["brown"])
+    d.rounded_rectangle([m, y, w - m, y + card_h], radius=36, fill=C["orange"] if kind == "year" else C["brown"])
     price = money(PRICES[kind], lang)
     fp = font(120, "ExtraBold")
-    d.text((m + 44, y + 138), price, font=fp, fill=C["ink"] if kind == "year" else C["cream"], anchor="ls")
-    px = m + 44 + d.textlength(price, font=fp) + 18
-    d.text((px, y + 132), t[f"per_{kind}"], font=font(40, "Bold"), fill=C["ink"] if kind == "year" else C["cream"],
+    pc = C["ink"] if kind == "year" else C["cream"]
+    d.text((m + 44, y + 138), price, font=fp, fill=pc, anchor="ls")
+    d.text((m + 44 + d.textlength(price, font=fp) + 18, y + 132), t[f"per_{kind}"], font=font(40, "Bold"), fill=pc,
            anchor="ls")
     if kind == "year":
-        eq = t["year_eq"].format(p=money(PRICES["year"] / 12, lang))
-        d.text((m + 46, y + 186), eq, font=font(32, "Bold"), fill=C["ink"], anchor="ls")
+        d.text((m + 46, y + 186), t["year_eq"].format(p=money(PRICES["year"] / 12, lang)), font=font(32, "Bold"),
+               fill=C["ink"], anchor="ls")
         save = round((1 - PRICES["year"] / (PRICES["month"] * 12)) * 100)
         sf = font(30, "ExtraBold")
         st = t["save"].format(n=save)
         sw = d.textlength(st, font=sf) + 52
         d.rounded_rectangle([w - m - 34 - sw, y + 34, w - m - 34, y + 98], radius=32, fill=C["ink"])
         d.text((w - m - 34 - sw / 2, y + 66), st, font=sf, fill=C["orange"], anchor="mm")
-    y += card_h + (64 if story else 44)
-
-    fs = font(36 if story else 33, "Bold")
-    gap = 74 if story else 58
-    for perk in t["perks"]:
-        check(d, m, y - 4, 42, C["sage"] if kind == "month" else C["orange"], bgc)
-        d.text((m + 66, y + 17), perk, font=fs, fill=ink, anchor="lm")
-        y += gap
-    y += 20 if story else 6
-    fc = font(40, "ExtraBold")
-    pill(d, (m, y), t["cta_plan"], fc, C["orange"], C["ink"], (40, 22))
-    footer(im, d, lang, C["brown"] if kind == "month" else C["cream"], "")
+    y += card_h + (60 if story else 36)
+    if story:
+        y = perks(y + 20, m, font(34, "Bold"), 62, 42) + 10
+    pill(d, (m, y), t["cta_plan"], font(40, "ExtraBold"), C["orange"], C["ink"], (40, 22))
+    footer(im, d, lang, head, "")
     d.rectangle([0, h - 22, w, h], fill=C["orange"])
     return im
 
@@ -372,32 +374,45 @@ def gift(dur: str, lang: str, size) -> Image.Image:
     w, h = size
     story = h > 1500
     im = Image.new("RGB", size, C["brown"])
+    m = 80
+    pw, phh, py0 = (480, 1000, 170) if story else (340, 660, 150)
+    px0 = w - m - pw + 20
     halo = Image.new("RGBA", size, (0, 0, 0, 0))
     hd = ImageDraw.Draw(halo)
-    cy = round(h * (0.32 if story else 0.3))
-    for r, a in ((520, 22), (400, 30), (290, 40)):
-        hd.ellipse([w / 2 - r, cy - r, w / 2 + r, cy + r], fill=C["orange"] + (a,))
+    hx, hy = px0 + pw / 2, py0 + phh / 2
+    for r, a in ((560, 20), (430, 28), (320, 36)):
+        hd.ellipse([hx - r, hy - r, hx + r, hy + r], fill=C["orange"] + (a,))
     im.paste(halo, (0, 0), halo)
-    decor(im, C["orange"], 7 + len(dur), 40 if story else 30, 0.08, 0.6)
-    decor(im, C["cream"], 99 + len(dur), 24 if story else 16, 0.08, 0.6)
-    gift_box(im, w / 2, cy + 20, 400 if story else 340)
+    decor(im, C["orange"], 7 + len(dur), 40 if story else 30, 0.08, 0.7)
+    decor(im, C["cream"], 99 + len(dur), 24 if story else 16, 0.08, 0.7)
+    phone(im, (px0, py0, px0 + pw, py0 + phh), PHOTO, (0.5, 0.55), "ndole", lang)
+    gs = 250 if story else 200
+    gift_box(im, px0 - gs * 0.05, py0 + phh * 0.56, gs)
     d = ImageDraw.Draw(im)
-    m = 80
     logo(im, (m, 70), 52, C["cream"])
     tg = t["gift_tag"][dur].upper()
     tf = font(30, "ExtraBold")
     pill(d, (w - m - d.textlength(tg, font=tf) - 48, 72), tg, tf, C["orange"], C["ink"], (24, 12))
 
-    y = cy + (330 if story else 270)
-    d.text((w / 2, y), t["gift_kicker"].upper(), font=font(34, "ExtraBold"), fill=C["orange"], anchor="ma")
-    y += 70
-    y = text_block(d, (w / 2, y), t["gift_hl"][dur], font(92 if story else 80, "Black"), C["cream"], w - 2 * m,
-                   1.04, anchor="ma") + 24
-    y = text_block(d, (w / 2, y), t["gift_body"], font(38 if story else 34), C["cream"], w - 2 * m - 60, 1.35,
-                   anchor="ma") + (70 if story else 40)
-    fc = font(44, "ExtraBold")
-    cw = d.textlength(t["cta_gift"], font=fc) + 88
-    pill(d, (w / 2 - cw / 2, y), t["cta_gift"], fc, C["orange"], C["ink"], (44, 24))
+    col = px0 - m - 30
+    y = py0 + 40
+    text_block(d, (m, y), t["gift_kicker"].upper(), font(32, "ExtraBold"), C["orange"], col, 1.2)
+    y += 110
+    hf = font(84 if story else 70, "Black")
+    while max(d.textlength(wd, font=hf) for wd in t["gift_hl"][dur].split()) > col:
+        hf = font(hf.size - 4, "Black")
+    text_block(d, (m, y), t["gift_hl"][dur], hf, C["cream"], col, 1.04)
+
+    y = py0 + phh + (90 if story else 60)
+    y = text_block(d, (m, y), t["gift_body"], font(38 if story else 32), C["cream"], w - 2 * m, 1.35) + \
+        (40 if story else 26)
+    if story:
+        x = m
+        for c in t["chips"]:
+            x, y2 = pill(d, (x, y), c, font(32, "ExtraBold"), mix(C["brown"], C["cream"], 0.16), C["cream"], (30, 16))
+            x += 16
+        y = y2 + 40
+    pill(d, (m, y), t["cta_gift"], font(44, "ExtraBold"), C["orange"], C["ink"], (44, 24))
     footer(im, d, lang, C["cream"], "")
     d.rectangle([0, h - 22, w, h], fill=C["orange"])
     return im

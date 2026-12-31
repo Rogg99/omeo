@@ -109,9 +109,10 @@ class TestDayStep:
         calendar.advance()
         message = mail.outbox[-1]
         html = str(message.alternatives[0][0])  # type: ignore[attr-defined]
-        assert "FETE20" in html and "poster.jpg" in html
+        assert "FETE20" in html
+        assert "poster.jpg" in html
         assert message.extra_headers["List-Unsubscribe"].startswith("<")
-        token = re.search(r"unsubscribe\?token=([^\s>\"&]+)", message.body)
+        token = re.search(r"unsubscribe\?token=([^\s>\"&]+)", str(message.body))
         assert token is not None
         assert anon.post("/api/v1/marketing/unsubscribe", {"token": token.group(1)}).status_code == 204
         assert not services.marketing_consent(user)

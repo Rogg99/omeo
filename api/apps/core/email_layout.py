@@ -175,12 +175,11 @@ def _block_html(block: Block) -> str:  # noqa: PLR0911 - un rendu par bloc
             f'<strong style="font-size:17px;letter-spacing:0.08em">{escape(block.value)}</strong></div>'
         )
     return (
-        f'<p style="margin:0;font-family:{FONT};font-size:13px;line-height:1.55;color:{TEXT3}">'
-        f"{escape(block.text)}</p>"
+        f'<p style="margin:0;font-family:{FONT};font-size:13px;line-height:1.55;color:{TEXT3}">{escape(block.text)}</p>'
     )
 
 
-def _block_text(block: Block) -> str:  # noqa: PLR0911 - un rendu par bloc
+def _block_text(block: Block) -> str:
     if isinstance(block, Para | Box | Small):
         return block.text
     if isinstance(block, Button):
@@ -205,7 +204,7 @@ def _fallback_link(blocks: tuple[Block, ...]) -> str:
 
 
 def _site() -> str:
-    return settings.WEB_BASE_URL.rstrip("/")
+    return str(settings.WEB_BASE_URL).rstrip("/")
 
 
 def render(email: Email) -> tuple[str, str]:
@@ -225,9 +224,7 @@ def render(email: Email) -> tuple[str, str]:
             f"{escape(email.hero.big)}</div>"
             f'<div style="font-family:{FONT};font-size:15px;padding-top:6px">{escape(email.hero.sub)}</div></td></tr>'
         )
-    body = "".join(
-        f'<tr><td style="padding-top:20px">{_block_html(b)}</td></tr>' for b in (*email.blocks,)
-    )
+    body = "".join(f'<tr><td style="padding-top:20px">{_block_html(b)}</td></tr>' for b in email.blocks)
     fallback = _fallback_link(email.blocks)
     if fallback:
         body += f'<tr><td style="padding-top:20px">{fallback}</td></tr>'
@@ -250,14 +247,16 @@ def render(email: Email) -> tuple[str, str]:
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:{CREAM}">
 <tr><td align="center" style="padding:32px 16px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px">
-<tr><td style="padding:0 8px 18px;font-family:{DISPLAY};font-size:22px;font-weight:700;color:{INK};letter-spacing:-0.02em">\
+<tr><td style="padding:0 8px 18px;font-family:{DISPLAY};font-size:22px;font-weight:700;color:{INK};\
+letter-spacing:-0.02em">\
 &#9790; omeo</td></tr>
 <tr><td style="background:{CARD};border:1px solid {LINE};border-radius:20px;overflow:hidden">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">{top}
 <tr><td style="padding:32px 40px 40px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
 <tr><td><span style="display:inline-block;background:{eb};color:{ef};font-family:{FONT};font-size:12px;font-weight:600;\
-letter-spacing:0.06em;text-transform:uppercase;padding:6px 12px;border-radius:999px">{escape(email.eyebrow)}</span></td></tr>
+letter-spacing:0.06em;text-transform:uppercase;padding:6px 12px;border-radius:999px">\
+{escape(email.eyebrow)}</span></td></tr>
 <tr><td style="padding-top:18px;font-family:{DISPLAY};font-size:28px;line-height:1.2;font-weight:600;color:{INK};\
 letter-spacing:-0.02em">{escape(email.heading)}</td></tr>
 {body}

@@ -20,7 +20,8 @@ def test_text_and_html_share_content_and_escape() -> None:
         footer_link=("Se désinscrire", "https://my-omeo.app/u"),
     )
     text, html = render(email)
-    assert "<script>" not in html and "&lt;script&gt;" in html
+    assert "<script>" not in html
+    assert "&lt;script&gt;" in html
     assert "Titre &lt;b&gt;" in html
     assert 'href="https://my-omeo.app/a?x=1&amp;y=2"' in html
     assert 'src="https://cdn.example/p.jpg"' in html

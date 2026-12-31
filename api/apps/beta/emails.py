@@ -44,7 +44,7 @@ def _unsubscribe(tester: BetaTester) -> dict[str, object]:
     }
 
 
-def _build(tester: BetaTester, kind: str) -> Email:  # noqa: PLR0911 - un gabarit par type
+def _build(tester: BetaTester, kind: str) -> Email:
     lang = tester.locale.split("-")[0]
     if kind == "confirm":
         return Email(

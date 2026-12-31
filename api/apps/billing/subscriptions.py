@@ -34,8 +34,8 @@ from apps.billing.providers.chariow import ChariowProvider, chariow_product_id
 from apps.billing.providers.stripe import StripeProvider
 from apps.billing.services import invalidate_entitlement
 from apps.core import events, i18n, integrations, settings_store
-from apps.core.i18n import to_django_locale
 from apps.core.errors import Conflict, ValidationFailed
+from apps.core.i18n import to_django_locale
 
 logger = logging.getLogger(__name__)
 
@@ -167,7 +167,9 @@ def restore_purchases(*, user: Any, channel: str, receipts: list[str]) -> list[S
 def promo_open_to(promo: PromoCode, user: Any) -> bool:
     """Le code est valide maintenant et cet usager ne l'a pas encore utilisé (quel que soit le forfait)."""
     now = timezone.now()
-    if not promo.active or (promo.valid_from and promo.valid_from > now) or (promo.valid_until and promo.valid_until < now):
+    if not promo.active:
+        return False
+    if (promo.valid_from and promo.valid_from > now) or (promo.valid_until and promo.valid_until < now):
         return False
     if promo.max_redemptions is not None and promo.redeemed_count >= promo.max_redemptions:
         return False

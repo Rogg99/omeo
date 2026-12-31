@@ -501,7 +501,7 @@ Code,Nom du produit en Français,Nom local,Food name in English,Group,ENERC(kcal
 05_026,"Pomme, non épluchée, crue",,"Apple, with skin, raw",05,59,0.3,[0.4],12.2,2.3,4,0.12,
 05_027,"Pomme, épluchée, crue",,"Apple, without skin, raw",05,59,0.2,0.2,13.2,1.7,0,0.06,
 05_002,"Avocat, fruit, cru",,"Avocado, fruit, raw",05,156,1.6,14.8,2.1,4,4,1.57,
-05_048,"Banane, chair, sucrée, non mûre (verte), crue",,"Banana, sweet, flesh, unripe (green), raw",05,115,1,[0.5],24.9,3.6,0,0.12,
+05_048,"Banane, chair, sucrée, non mûre (verte), crue",banane douce; banane douce bouillie; banane verte bouillie,"Banana, sweet, flesh, unripe (green), raw",05,115,1,[0.5],24.9,3.6,0,0.12,
 05_003,"Banane, chair blanche, mûre, crue",,"Banana, white flesh, ripe, raw",05,121,1.3,0.2,27.7,1.9,2,0.07,
 05_028,"Banane, chair jaune, mûre, crue",,"Banana, yellow flesh, ripe, raw",05,89,1.3,[0.2],19.2,2.7,2,0.07,
 05_004,"Baobab, fruit/pain de singe, cru",,"Baobab, fruit/monkey bread, raw",05,305,2.1,[0.3],70.0,[7.0],23,,

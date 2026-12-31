@@ -25,7 +25,7 @@ from typing import Any
 
 from apps.foodscan.schemas import ConfusionHint, DishHint, clean_label
 
-PROMPT_VERSION = "foodscan-v2.4"
+PROMPT_VERSION = "foodscan-v2.5"
 
 LANGUAGE_NAMES = {
     "fr": "français",
@@ -89,9 +89,11 @@ RULES = """RÈGLES :
   entiers (carotte, chou, manioc, aubergine, petite tomate amère jaune, gombo),
   souvent des crevettes = thiéboudienne, MÊME si le grain a l'air d'une
   semoule ou d'un couscous : c'est du riz brisé, et ce poisson avec ces légumes
-  désigne le thiéboudienne, jamais un couscous de mil ; le poisson et les
+  désigne le thiéboudienne, jamais un couscous de mil ni un thiéré ; le poisson et les
   légumes vont dans ses composants visibles, pas en extras ; pain orangé-jaune
-  de pâte de haricots cuit dans des feuilles de bananier = koki ; ragoûts posés
+  de pâte de haricots cuit dans des feuilles de bananier = koki ; bâtonnets entiers lisses beige
+  rosé sans peau, sans grillage ni boyau, servis avec koki, plantain ou
+  tubercules = bananes douces bouillies (pas des saucisses) ; ragoûts posés
   sur une injera = wat (« misir wat » lentilles rouges, « doro wat » poulet,
   « shiro » purée de pois, « gomen » chou vert, « tibs » viande sautée).
 - Une sauce n'est « sauce gombo » que si elle est verte et filante avec des

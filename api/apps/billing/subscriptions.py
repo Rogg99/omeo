@@ -13,7 +13,8 @@ from typing import Any, Final
 from django.contrib.auth import get_user_model
 from django.db import IntegrityError, transaction
 from django.db.models import F, Sum
-from django.utils import timezone
+from django.utils import timezone, translation
+from django.utils.formats import date_format
 
 from apps.billing import pricing
 from apps.billing.models import (
@@ -32,7 +33,8 @@ from apps.billing.providers.base import InvalidSignatureError, PaymentProvider, 
 from apps.billing.providers.chariow import ChariowProvider, chariow_product_id
 from apps.billing.providers.stripe import StripeProvider
 from apps.billing.services import invalidate_entitlement
-from apps.core import events, integrations, settings_store
+from apps.core import events, i18n, integrations, settings_store
+from apps.core.i18n import to_django_locale
 from apps.core.errors import Conflict, ValidationFailed
 
 logger = logging.getLogger(__name__)
@@ -380,8 +382,24 @@ def _activate_paid_period(*, user: Any, payment: dict[str, Any], paid_at: dateti
         last_event_at=paid_at,
     )
     transaction.on_commit(lambda: invalidate_entitlement(user.pk))
+    transaction.on_commit(lambda: _confirm_by_email(user, subscription, payment))
     events.publish(events.EntitlementChanged(user_id=user.pk))
     return subscription
+
+
+def _confirm_by_email(user: Any, subscription: Subscription, payment: dict[str, Any]) -> None:
+    from apps.accounts import emails  # noqa: PLC0415 - évite un import circulaire au chargement
+
+    with translation.override(to_django_locale(user.locale)):
+        cents = int(payment.get("amount_cents") or subscription.plan.price_cents)
+        currency = payment.get("currency") or subscription.plan.currency
+        amount = f"{cents // 100} {currency}" if cents % 100 == 0 else f"{cents / 100:.2f} {currency}"
+        emails.send_subscription_confirmed(
+            user,
+            plan_name=i18n.resolve(subscription.plan.name, user.locale),
+            ends_at=date_format(timezone.localtime(subscription.current_period_end), "DATE_FORMAT"),
+            amount=amount,
+        )
 
 
 @transaction.atomic

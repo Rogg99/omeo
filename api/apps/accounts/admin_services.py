@@ -139,7 +139,7 @@ def invite_staff(*, actor: User, email: str, roles: list[str], request: Any) -> 
     member = User.objects.create_user(email=email, password=None, is_staff=True)
     StaffRole.objects.bulk_create(StaffRole(user=member, role=role) for role in dict.fromkeys(roles))
     raw = one_time_tokens.issue(user=member, purpose=OneTimeTokenPurpose.PASSWORD_RESET)
-    transaction.on_commit(lambda: emails.send(user=member, kind="password_reset", token=raw))
+    transaction.on_commit(lambda: emails.send(user=member, kind="staff_invite", token=raw))
     audit.record(
         actor=actor,
         action="team.invite",

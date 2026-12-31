@@ -731,8 +731,15 @@ def _on_referee_progress(event: events.EmailVerified | events.MealLogged) -> Non
     evaluate_referral(referee_id=event.user_id)
 
 
+def _on_email_verified(event: events.EmailVerified) -> None:
+    user = User.objects.filter(pk=event.user_id).first()
+    if user is not None and user.email:
+        transaction.on_commit(lambda: emails.send_welcome(user))
+
+
 def connect_events() -> None:
     events.subscribe(events.EmailVerified, _on_referee_progress)
+    events.subscribe(events.EmailVerified, _on_email_verified)
     events.subscribe(events.MealLogged, _on_referee_progress)
 
 

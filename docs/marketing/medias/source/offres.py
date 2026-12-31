@@ -41,8 +41,7 @@ T = {
         "save": "Économise {n} %",
         "best": "Le plus avantageux",
         "flex": "Sans engagement",
-        "perks": ["140 analyses photo par mois", "140 saisies vocales ou texte", "Recettes, exercices et programmes",
-                  "Challenges sans limite", "Ta progression, sur toute la durée"],
+        "perks": ["Scan photo et vocal", "Recettes et programmes", "Ta progression, en entier"],
         "cta_plan": "Passe à Plus",
         "found": "Plat reconnu", "macros": ("Protéines", "Glucides", "Lipides"),
         "chips": ("Scan photo", "Recettes", "Programmes"),
@@ -69,8 +68,7 @@ T = {
         "save": "Save {n}%",
         "best": "Best value",
         "flex": "Cancel anytime",
-        "perks": ["140 photo scans a month", "140 voice or text entries", "Recipes, workouts and programs",
-                  "Unlimited challenges", "Your progress, all the way"],
+        "perks": ["Photo and voice scans", "Recipes and programs", "Your progress, all of it"],
         "cta_plan": "Go Plus",
         "found": "Dish found", "macros": ("Protein", "Carbs", "Fat"),
         "chips": ("Photo scan", "Recipes", "Programs"),
@@ -177,7 +175,7 @@ def plan(kind: str, lang: str, size) -> Image.Image:
         return y
 
     if not story:
-        perks(y + 20, m, font(25, "Bold"), 50, 34)
+        perks(y + 30, m, font(34, "ExtraBold"), 70, 42)
 
     # Carte prix, pleine largeur sous le téléphone
     y = py0 + phh + (60 if story else 44)
@@ -200,7 +198,7 @@ def plan(kind: str, lang: str, size) -> Image.Image:
         d.text((w - m - 34 - sw / 2, y + 66), st, font=sf, fill=C["orange"], anchor="mm")
     y += card_h + (60 if story else 36)
     if story:
-        y = perks(y + 20, m, font(34, "Bold"), 62, 42) + 10
+        y = perks(y + 30, m, font(42, "ExtraBold"), 82, 50) + 10
     pill(d, (m, y), t["cta_plan"], font(40, "ExtraBold"), C["orange"], C["ink"], (40, 22))
     footer(im, d, lang, head, "")
     d.rectangle([0, h - 22, w, h], fill=C["orange"])

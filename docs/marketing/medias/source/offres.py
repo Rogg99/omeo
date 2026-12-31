@@ -19,6 +19,16 @@ DISCOUNTS = [5, 10, 15, 20, 25, 30, 40, 50, 60, 75, 100]
 GIFTS = ["7d", "1m", "1y"]
 SIZES = {"post": (1080, 1350), "story": (1080, 1920)}
 PHOTO = "ndole_3.jpg"  # CC0 : utilisable en publicité payante sans crédit
+# Photos des promos, une par palier (en boucle). Le crédit des photos CC BY / CC BY-SA est inscrit sur l'image.
+PROMO_PHOTOS = [
+    ("ndole_3.jpg", (0.5, 0.55), ""),
+    ("eru_2.jpg", (0.5, 0.5), "Photo : Étienne Talla, CC BY-SA 4.0"),
+    ("plantain_2.jpg", (0.5, 0.5), "Photo : Globalgab, CC BY-SA 4.0"),
+    ("ndole_4.jpg", (0.5, 0.5), "Photo : Giftcup, CC BY-SA 4.0"),
+    ("sauce_arachide_1.jpg", (0.5, 0.5), "Photo : Wesley Fryer, CC BY 2.0"),
+    ("eru_4.jpg", (0.5, 0.5), "Photo : Giftcup, CC BY-SA 4.0"),
+    ("baton_manioc_1.jpg", (0.5, 0.5), "Photo : Minette Lontsie, CC BY-SA 4.0"),
+]
 
 T = {
     "fr": {
@@ -120,9 +130,9 @@ def footer(im, d, lang, text_color, mention, mention_color=None):
     w, h = im.size
     m = 80
     if mention:
-        text_block(d, (w / 2, h - 118), mention, font(25), mention_color or text_color, w - 2 * m, 1.3, anchor="ma")
-    d.text((m, h - 170 if mention else h - 80), "my-omeo.app", font=font(30, "Bold"), fill=text_color, anchor="ls")
-    d.text((w - m, h - 170 if mention else h - 80), T[lang]["promise"], font=font(30, "Bold"), fill=text_color,
+        text_block(d, (w / 2, h - 78), mention, font(22), mention_color or text_color, w - 2 * m, 1.3, anchor="ma")
+    d.text((m, h - 110 if mention else h - 80), "my-omeo.app", font=font(30, "Bold"), fill=text_color, anchor="ls")
+    d.text((w - m, h - 110 if mention else h - 80), T[lang]["promise"], font=font(30, "Bold"), fill=text_color,
            anchor="rs")
 
 
@@ -211,23 +221,30 @@ def promo(p: int, lang: str, size, code: str, mention: str) -> Image.Image:
     story = h > 1500
     bg, fg, acc = tier(p)
     im = Image.new("RGB", size, bg)
+    img, focus, credit = PROMO_PHOTOS[DISCOUNTS.index(p) % len(PROMO_PHOTOS)]
+    ph = round(h * (0.5 if story else 0.44))
+    top = cover(HERE / "photos" / img, w, ph, focus)
+    gradient(top, 0.3, bg, 255)
+    gradient(top, 0.65, C["ink"], 190, top=True)
+    im.paste(top, (0, 0))
     decor(im, acc if bg != C["orange"] else C["cream"], p, 30 if story else 22, 0.12, 0.62)
     d = ImageDraw.Draw(im)
     m = 80
-    logo(im, (m, 70), 52, fg)
+    logo(im, (m, 70), 52, C["cream"])
+
     kf = font(28, "ExtraBold")
     kt = (t["promo"] + " · " + t["plus"]).upper()
     pill(d, (w - m - d.textlength(kt, font=kf) - 48, 72), kt, kf, acc, bg if acc != C["cream"] else C["ink"],
          (24, 12))
 
     free = p == 100
-    y = round(h * (0.2 if story else 0.15))
+    y = ph - (250 if story else 190)
     if free:
-        big, bf = t["free_big"].upper(), font(250 if lang == "fr" else 330, "Black")
+        big, bf = t["free_big"].upper(), font(250 if story else 210, "Black")
         while d.textlength(big, font=bf) > w - 2 * m:
             bf = font(bf.size - 10, "Black")
     else:
-        big, bf = f"-{p}%", font(400 if p < 100 else 300, "Black")
+        big, bf = f"-{p}%", font(400 if story else 300, "Black")
         while d.textlength(big, font=bf) > w - 2 * m:
             bf = font(bf.size - 10, "Black")
     top_b = d.textbbox((m, y), big, font=bf, anchor="la")
@@ -235,17 +252,17 @@ def promo(p: int, lang: str, size, code: str, mention: str) -> Image.Image:
     y += top_b[3] - top_b[1] + 34
     d.text((m, y), t["free_on"] if free else t["promo_on"], font=font(70, "ExtraBold"), fill=acc if bg != C["orange"]
            else C["cream"], anchor="la")
-    y += 70 + (150 if story else 56)
+    y += 70 + (90 if story else 34)
 
     # Carte des deux forfaits, prix barré et prix remisé
-    row_h = 170 if story else 150
+    row_h = 170 if story else 132
     card = [m, y, w - m, y + row_h * 2 + 10]
     d.rounded_rectangle(card, radius=40, fill=C["cream"])
     for i, kind in enumerate(("month", "year")):
         ry = y + 5 + i * row_h
         if i:
             d.line([m + 40, ry, w - m - 40, ry], fill=mix(C["cream"], C["brown"], 0.18), width=3)
-        ry += (row_h - 150) // 2
+        ry += (row_h - 150) // 2 if story else -6
         d.text((m + 44, ry + 62), t[kind], font=font(42, "ExtraBold"), fill=C["brown"], anchor="ls")
         if kind == "year":
             d.text((m + 44, ry + 104), t["best"], font=font(27, "Bold"), fill=C["sage"], anchor="ls")
@@ -259,7 +276,7 @@ def promo(p: int, lang: str, size, code: str, mention: str) -> Image.Image:
         strike(d, (nx, ry + 90), old, font(36, "Bold"), mix(C["ink"], C["cream"], 0.45), anchor="rs")
         if not free:
             d.text((w - m - 44, ry + 128), t[f"per_{kind}"], font=font(24, "Bold"), fill=C["brown"], anchor="rs")
-    y = card[3] + (130 if story else 50)
+    y = card[3] + (70 if story else 34)
 
     fc = font(44, "ExtraBold")
     cta_fill, cta_ink = (C["ink"], C["cream"]) if bg == C["orange"] else (C["orange"], C["ink"])
@@ -270,7 +287,7 @@ def promo(p: int, lang: str, size, code: str, mention: str) -> Image.Image:
         cw = d.textlength(ct, font=cf) + 70
         d.rounded_rectangle([w - m - cw, y, w - m, y2], radius=(y2 - y) // 2, outline=fg, width=4)
         d.text((w - m - cw / 2, (y + y2) / 2), ct, font=cf, fill=fg, anchor="mm")
-    footer(im, d, lang, fg, mention)
+    footer(im, d, lang, fg, mention + (f"  ·  {credit if lang == 'fr' else credit.replace('Photo :', 'Photo:')}" if credit else ""))
     return im
 
 

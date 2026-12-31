@@ -464,6 +464,16 @@
         "error_title": "Offers couldn't be loaded",
         "store": "{platform, select, ios {the App Store} other {Google Play}}"
       },
+      "checkout": {
+        "title": "Secure payment",
+        "pending": "Payment received. Omeo Plus may take a few minutes to activate.",
+        "phone_title": "Your Mobile Money number",
+        "phone_hint": "Payment goes through Chariow: Mobile Money or card. Enter the number that will pay.",
+        "phone_country": "Country",
+        "phone_number": "Number (without country code)",
+        "phone_invalid": "Invalid number: 6 to 15 digits.",
+        "phone_submit": "Continue to payment"
+      },
       "subscription": {
         "title": "My subscription",
         "status": "{status, select, trial {Trial} active {Active} grace {Grace period} canceled {Canceled} expired {Expired} refunded {Refunded} other {Unknown}}",

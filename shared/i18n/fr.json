@@ -468,6 +468,16 @@
         "error_title": "Les offres n'ont pas pu être chargées",
         "store": "{platform, select, ios {l'App Store} other {Google Play}}"
       },
+      "checkout": {
+        "title": "Paiement sécurisé",
+        "pending": "Paiement reçu. L’activation d’Omeo Plus peut prendre quelques minutes.",
+        "phone_title": "Ton numéro Mobile Money",
+        "phone_hint": "Le paiement passe par Chariow : Mobile Money ou carte. Indique le numéro qui va payer.",
+        "phone_country": "Pays",
+        "phone_number": "Numéro (sans l’indicatif)",
+        "phone_invalid": "Numéro invalide : 6 à 15 chiffres.",
+        "phone_submit": "Continuer vers le paiement"
+      },
       "subscription": {
         "title": "Mon abonnement",
         "status": "{status, select, trial {Essai} active {Actif} grace {Période de grâce} canceled {Résilié} expired {Expiré} refunded {Remboursé} other {Inconnu}}",

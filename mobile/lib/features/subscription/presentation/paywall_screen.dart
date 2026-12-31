@@ -9,8 +9,12 @@ import 'package:omeo/core/l10n/gen/app_localizations.dart';
 import 'package:omeo/features/meals/application/quotas_controller.dart';
 import 'package:omeo/features/subscription/application/subscription_controller.dart';
 import 'package:omeo/features/subscription/data/store_billing.dart';
+import 'package:omeo/features/subscription/data/subscription_repository.dart';
+import 'package:omeo/features/subscription/presentation/checkout_phone_sheet.dart';
+import 'package:omeo/features/subscription/presentation/web_checkout_screen.dart';
 import 'package:omeo_api/omeo_api.dart'
     show
+        PlanCatalogPlansInner,
         PlanCatalogPlansInnerIntervalEnum,
         PlanTier,
         QuotaFeatureEnum,
@@ -61,6 +65,10 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
           messenger.showSnackBar(
             SnackBar(content: Text(l.appPlusPaywallNothingRestored)),
           );
+        case PurchaseOutcome.pending:
+          messenger.showSnackBar(
+            SnackBar(content: Text(l.appPlusCheckoutPending)),
+          );
         case PurchaseOutcome.cancelled:
           break;
       }
@@ -73,6 +81,24 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
     } finally {
       if (mounted) setState(() => _busy = false);
     }
+  }
+
+  /// Paiement par lien Chariow : numéro du payeur si exigé, page de paiement
+  /// dans l'app, puis attente de l'activation par le webhook.
+  Future<PurchaseOutcome> _payOnWeb(PlanCatalogPlansInner plan) async {
+    final actions = ref.read(purchaseActionsProvider);
+    final catalog = await ref.read(planCatalogProvider.future);
+    CheckoutPhone? phone;
+    if (catalog.webCheckout.phoneRequired) {
+      if (!mounted) return PurchaseOutcome.cancelled;
+      phone = await askCheckoutPhone(context);
+      if (phone == null) return PurchaseOutcome.cancelled;
+    }
+    final url = await actions.startWebCheckout(plan, phone: phone);
+    if (!mounted) return PurchaseOutcome.cancelled;
+    final result = await openWebCheckout(context, url);
+    if (result != WebCheckoutResult.paid) return PurchaseOutcome.cancelled;
+    return actions.awaitWebActivation();
   }
 
   @override
@@ -198,7 +224,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
           minimum: const EdgeInsets.fromLTRB(20, 8, 20, 12),
           child: Column(
             children: [
-              if (canBuy && selected != null)
+              if (selected != null && (canBuy || paysOnWeb(selected.plan)))
                 OmeoButton(
                   label: l.appPlusPaywallContinue(
                     selected.storePrice ?? selected.plan.price.formatted ?? '',
@@ -209,9 +235,11 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
                       ? null
                       : () => unawaited(
                           _run(
-                            () => ref
-                                .read(purchaseActionsProvider)
-                                .buy(selected.plan),
+                            () => paysOnWeb(selected.plan)
+                                ? _payOnWeb(selected.plan)
+                                : ref
+                                      .read(purchaseActionsProvider)
+                                      .buy(selected.plan),
                           ),
                         ),
                 )

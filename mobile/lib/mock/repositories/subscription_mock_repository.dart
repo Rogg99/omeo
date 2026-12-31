@@ -64,6 +64,17 @@ final class SubscriptionMockRepository implements SubscriptionRepository {
   Future<String> billingPortalUrl({required String returnUrl}) =>
       _backend.call(() => 'https://my-omeo.app/compte/abonnement');
 
+  /// Le mock renvoie directement l'adresse de succès : la WebView se ferme
+  /// aussitôt, comme après un paiement accepté.
+  @override
+  Future<String> createWebCheckout({
+    required String planCode,
+    required String successUrl,
+    required String cancelUrl,
+    required String idempotencyKey,
+    CheckoutPhone? phone,
+  }) => _backend.call(() => successUrl);
+
   @override
   Future<ReferralOverview> getReferral() => _backend.call(referralFixture);
 }

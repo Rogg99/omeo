@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:omeo/core/api/api_providers.dart';
+import 'package:omeo/core/config/app_config.dart' as config;
 import 'package:omeo/core/offline/read_cache.dart';
 import 'package:omeo/features/subscription/data/store_billing.dart';
 import 'package:omeo/features/subscription/data/subscription_repository.dart';
@@ -61,7 +62,24 @@ final FutureProvider<List<PlanOffer>> planOffersProvider =
     });
 
 /// Issue d'un achat ou d'une restauration.
-enum PurchaseOutcome { plus, cancelled, nothingToRestore }
+enum PurchaseOutcome {
+  plus,
+  cancelled,
+  nothingToRestore,
+
+  /// Paiement web terminé, mais le webhook ne l'a pas encore confirmé.
+  pending,
+}
+
+/// Adresses de retour du paiement web : la WebView les intercepte et se
+/// ferme, elles ne sont jamais chargées.
+const checkoutSuccessUrl =
+    '${config.AppConfig.websiteUrl}/app/checkout/success';
+const checkoutCancelUrl = '${config.AppConfig.websiteUrl}/app/checkout/cancel';
+
+/// Le forfait se paie par lien Chariow dès que l'API en fournit un ; sinon
+/// par le store.
+bool paysOnWeb(PlanCatalogPlansInner plan) => plan.webCheckoutAvailable;
 
 /// Achat et restauration : le store encaisse, l'API vérifie, et l'achat
 /// n'est terminé auprès du store qu'après la réponse de l'API.
@@ -98,6 +116,44 @@ class PurchaseActions {
     return state.entitlements.tier == PlanTier.plus
         ? PurchaseOutcome.plus
         : PurchaseOutcome.nothingToRestore;
+  }
+
+  /// Lien de paiement Chariow du forfait, à ouvrir dans la WebView.
+  Future<String> startWebCheckout(
+    PlanCatalogPlansInner plan, {
+    CheckoutPhone? phone,
+  }) => _guard(
+    () => _repo.createWebCheckout(
+      planCode: plan.code,
+      successUrl: checkoutSuccessUrl,
+      cancelUrl: checkoutCancelUrl,
+      idempotencyKey: _uuid.v4(),
+      phone: phone,
+    ),
+  );
+
+  /// Après un paiement web, attend que le webhook du fournisseur ait activé
+  /// Omeo Plus : l'app ne fait que relire l'état calculé par l'API.
+  Future<PurchaseOutcome> awaitWebActivation({
+    Duration timeout = const Duration(seconds: 45),
+    Duration every = const Duration(seconds: 3),
+  }) async {
+    final deadline = DateTime.now().add(timeout);
+    while (true) {
+      try {
+        final state = await _repo.getSubscription();
+        if (state.entitlements.tier == PlanTier.plus) {
+          _ref.invalidate(subscriptionProvider);
+          return PurchaseOutcome.plus;
+        }
+      } on ApiFailure {
+        // Réseau instable : on réessaie jusqu'à l'échéance.
+      }
+      if (!DateTime.now().add(every).isBefore(deadline)) break;
+      await Future<void>.delayed(every);
+    }
+    _ref.invalidate(subscriptionProvider);
+    return PurchaseOutcome.pending;
   }
 
   Future<void> _verifyThenComplete(StorePurchase purchase) async {

@@ -76,6 +76,21 @@ final class _SpyRepo implements SubscriptionRepository {
       _inner.billingPortalUrl(returnUrl: returnUrl);
 
   @override
+  Future<String> createWebCheckout({
+    required String planCode,
+    required String successUrl,
+    required String cancelUrl,
+    required String idempotencyKey,
+    CheckoutPhone? phone,
+  }) => _inner.createWebCheckout(
+    planCode: planCode,
+    successUrl: successUrl,
+    cancelUrl: cancelUrl,
+    idempotencyKey: idempotencyKey,
+    phone: phone,
+  );
+
+  @override
   Future<ReferralOverview> getReferral() => _inner.getReferral();
 }
 
@@ -138,5 +153,30 @@ void main() {
       await c.read(purchaseActionsProvider).restore(),
       PurchaseOutcome.nothingToRestore,
     );
+  });
+
+  test('paiement web : lien créé avec les adresses de retour', () async {
+    final c = _container(_SpyBilling());
+    final plan = (await c.read(planOffersProvider.future)).first.plan;
+    final url = await c
+        .read(purchaseActionsProvider)
+        .startWebCheckout(
+          plan,
+          phone: (number: '0700000000', countryCode: 'CI'),
+        );
+    // Le mock renvoie l'adresse de succès, interceptée par la WebView.
+    expect(url, checkoutSuccessUrl);
+    expect(_log, isEmpty, reason: 'le store n’est jamais sollicité');
+  });
+
+  test('paiement web sans webhook reçu : en attente, pas Plus', () async {
+    final c = _container(_SpyBilling());
+    final outcome = await c
+        .read(purchaseActionsProvider)
+        .awaitWebActivation(
+          timeout: const Duration(milliseconds: 30),
+          every: const Duration(milliseconds: 10),
+        );
+    expect(outcome, PurchaseOutcome.pending);
   });
 }

@@ -25,6 +25,10 @@ final class AppStoreReceipt extends StoreReceipt {
   final String signedTransaction;
 }
 
+/// Numéro du payeur, exigé par Chariow (mobile money) : numéro national et
+/// pays ISO 3166-1 alpha-2.
+typedef CheckoutPhone = ({String number, String countryCode});
+
 /// Abonnement Omeo Plus et parrainage. L'état de l'abonnement est toujours
 /// celui calculé par l'API.
 abstract interface class SubscriptionRepository {
@@ -44,6 +48,16 @@ abstract interface class SubscriptionRepository {
 
   /// Portail de gestion d'un abonnement pris sur le site.
   Future<String> billingPortalUrl({required String returnUrl});
+
+  /// POST /me/billing/checkout : lien de paiement web (Chariow) du forfait.
+  /// L'abonnement est activé par le webhook du fournisseur, pas par l'app.
+  Future<String> createWebCheckout({
+    required String planCode,
+    required String successUrl,
+    required String cancelUrl,
+    required String idempotencyKey,
+    CheckoutPhone? phone,
+  });
 
   Future<ReferralOverview> getReferral();
 }
@@ -135,6 +149,32 @@ final class SubscriptionApiRepository implements SubscriptionRepository {
           ),
         ),
       )).url;
+
+  @override
+  Future<String> createWebCheckout({
+    required String planCode,
+    required String successUrl,
+    required String cancelUrl,
+    required String idempotencyKey,
+    CheckoutPhone? phone,
+  }) async => (await guardApi(
+    () => _billing.createWebCheckout(
+      idempotencyKey: idempotencyKey,
+      createWebCheckoutRequest: CreateWebCheckoutRequest(
+        planCode: CreateWebCheckoutRequestPlanCodeEnum.values.firstWhere(
+          (c) => c.value == planCode,
+        ),
+        successUrl: successUrl,
+        cancelUrl: cancelUrl,
+        phone: phone == null
+            ? null
+            : CreateWebCheckoutRequestPhone(
+                number: phone.number,
+                countryCode: phone.countryCode,
+              ),
+      ),
+    ),
+  )).checkoutUrl;
 
   @override
   Future<ReferralOverview> getReferral() => guardApi(_billing.getReferral);

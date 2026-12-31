@@ -27,6 +27,7 @@ PlanCatalog planCatalogFixture() => PlanCatalog.fromJson({
       'savings_percent': 13,
       'interval': 'year',
       'featured': true,
+      'web_checkout_available': false,
       'store_product_ids': {
         'google': annualProductGoogle,
         'apple': annualProductApple,
@@ -38,12 +39,15 @@ PlanCatalog planCatalogFixture() => PlanCatalog.fromJson({
       'price': _money(449, r'4,49 $'),
       'interval': 'month',
       'featured': false,
+      'web_checkout_available': false,
       'store_product_ids': {
         'google': monthlyProductGoogle,
         'apple': monthlyProductApple,
       },
     },
   ],
+  // Le mock paie par le store ; le paiement Chariow est testé à part.
+  'web_checkout': {'available': false, 'phone_required': true},
   'comparison': [
     for (final (feature, label, free, plus) in [
       (

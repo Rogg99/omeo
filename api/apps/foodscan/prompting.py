@@ -1,11 +1,14 @@
 """
 Construction du prompt de scan (module pur, sans Django).
 
-Trois choses orientent l'IA, inspirées de l'arbitrage de foodscanner :
-1. le pays de l'utilisateur, comme probabilité a priori et jamais comme
-   certitude (un plat étranger reste possible) ;
-2. les fiches des plats locaux (description visuelle, ce qui les distingue) ;
-3. les confusions déjà corrigées par des utilisateurs puis validées.
+Deux choses orientent l'IA, inspirées de l'arbitrage de foodscanner :
+1. les fiches des plats locaux (description visuelle, ce qui les distingue) ;
+2. les confusions déjà corrigées par des utilisateurs puis validées.
+
+Le pays lui-même n'entre pas dans la consigne : l'IA nomme ce qu'elle voit,
+l'arrimage déterministe à la base tient compte du pays ensuite. Annoncé à
+l'IA, le pays la poussait à renommer un plat visible d'après la cuisine locale
+(banc d'essai du 2026-12-31 : attiéké devenu « couscous de maïs » au Cameroun).
 
 Seuls des textes rédigés ou validés par l'équipe et des libellés nettoyés
 entrent dans le prompt. Les commentaires libres des utilisateurs n'y entrent
@@ -20,10 +23,9 @@ from __future__ import annotations
 from collections.abc import Sequence
 from typing import Any
 
-from apps.foodscan.regions import normalize_country, region_label, region_of
 from apps.foodscan.schemas import ConfusionHint, DishHint, clean_label
 
-PROMPT_VERSION = "foodscan-v2.2"
+PROMPT_VERSION = "foodscan-v2.3"
 
 LANGUAGE_NAMES = {
     "fr": "français",
@@ -67,19 +69,25 @@ RULES = """RÈGLES :
   deviner son origine : ne dis jamais de quel pays il vient, la base le sait.
   S'il correspond à une fiche connue, recopie exactement sa clé dans key ;
   sinon key = null. Un nom générique seulement si rien de plus précis ne
-  s'applique (« riz blanc », « salade de crudités »).
-- Indices utiles : semoule granuleuse blanc ivoire légèrement acide = attiéké ;
+  s'applique (« riz blanc », « salade de crudités »). Si tu hésites entre un nom
+  générique et un nom précis, le nom précis va dans label et le générique nulle
+  part : « tibs » plutôt que « wat », « poulet DG » plutôt que « sauté de poulet ».
+- Indices utiles : semoule granuleuse BLANC IVOIRE légèrement acide, grains
+  bien séparés = attiéké (jamais brune ni rouge : un grain brun-rouge sous un
+  poisson et des légumes entiers est un thiéboudienne) ;
   riz rouge-orangé uniforme cuit dans la tomate = jollof (riz gras s'il est plus
   brun et mêlé de légumes) ; riz jaune safrané en poêle plate = paella ;
   bouillon avec nouilles = ramen ou soupe de nouilles ; galette grise alvéolée
   = injera ; légumes-feuilles finement émincés très sombres = eru ou okok ;
-  sauce jaune-orangé granuleuse aux graines moulues = egusi (sauce pistache) ;
+  sauce jaune-orangé à grumeaux, comme des œufs brouillés, souvent mêlée de
+  légumes-feuilles = egusi (sauce pistache), jamais sauce gombo ;
   poulet sauté avec plantain mûr frit,
   carottes et poivrons = poulet DG ; semoule de blé fine jaune pâle sous
   pois chiches, raisins ou légumes = couscous de semoule (« couscous tfaya » si
   oignons caramélisés et raisins secs, « couscous aux sept légumes » sinon) ;
-  riz brisé brun-rouge en dôme avec un gros poisson farci et des légumes entiers
-  (carotte, chou, manioc, aubergine, gombo) = thiéboudienne ; pain orangé-jaune
+  riz brisé brun-rouge (il peut ressembler à une semoule) en dôme avec un gros
+  poisson farci et des légumes entiers (carotte, chou, manioc, aubergine,
+  gombo) = thiéboudienne ; pain orangé-jaune
   de pâte de haricots cuit dans des feuilles de bananier = koki ; ragoûts posés
   sur une injera = wat (« misir wat » lentilles rouges, « doro wat » poulet,
   « shiro » purée de pois, « gomen » chou vert, « tibs » viande sautée).
@@ -87,8 +95,8 @@ RULES = """RÈGLES :
   rondelles de gombo ; quelques gombos entiers posés autour ne la font pas.
   Sauce orange-brun crémeuse et opaque = mafé (arachide) ; sauce jaune-orangé
   granuleuse = egusi.
-- Un féculent servi à côté d'une sauce (foufou, water fufu, couscous de manioc,
-  bâton de manioc, riz blanc, attiéké) est un plat à part entière, nommé
+- Un féculent servi à côté d'une sauce (foufou, water fufu, bâton de manioc,
+  riz blanc, attiéké) est un plat à part entière, nommé
   précisément. Une assiette faite d'un seul aliment préparé (alloco, frites,
   plantain bouilli) est un PLAT, pas un extra.
 - Un plat est une préparation (riz gras, ndolé, thiéboudienne, salade). Un
@@ -105,7 +113,11 @@ RULES = """RÈGLES :
 - extras : les aliments servis À PART des plats (morceau de viande ou de
   poisson, saucisse, œuf, pain, fruit, boisson, beignet…) à côté d'un plat, un
   par aliment, nommé simplement et précisément (« cuisse de poulet rôtie »,
-  « saucisse grillée »). N'y répète pas un ingrédient déjà compris dans un plat.
+  « saucisse grillée »). N'y répète pas un ingrédient déjà compris dans un plat :
+  les légumes, le poisson ou la viande servis avec un plat composé dont ils font
+  partie (thiéboudienne, couscous, mafé, poulet DG) sont dans ce plat, pas en
+  extras. Les condiments (citron, piment, ail, oignon cru, sauce) ne sont jamais
+  des extras.
 - portion : la taille de CHAQUE plat ou aliment servi, comparée à une portion
   habituelle d'adulte. Sers-toi de l'assiette, des couverts ou de la main
   comme échelle. Valeurs permises : "petite", "normale", "grande",
@@ -127,16 +139,13 @@ def language_name(locale: str | None) -> str:
 
 
 def _geo_section(country: str | None) -> str:
-    code = normalize_country(country)
-    if not code:
-        return "CONTEXTE : le pays de l'utilisateur est inconnu. N'avantage aucune cuisine."
-    region = region_label(region_of(code))
-    where = f"{code} ({region})" if region else code
+    # Le pays n'entre pas dans la reconnaissance : il pousserait l'IA à renommer un plat visible d'après
+    # une cuisine locale (« attiéké » devenu « couscous de maïs » au Cameroun). L'arrimage à la base en
+    # tient compte ensuite, de façon déterministe (nutrition.dish_candidates).
+    del country
     return (
-        f"CONTEXTE : l'utilisateur se trouve dans le pays {where}. Les plats de ce pays et "
-        "de sa région sont plus probables : à aspect égal, préfère-les. Mais ne force "
-        "jamais un plat local sur une image qui montre clairement autre chose (sushi, "
-        "pizza, burger se mangent partout)."
+        "CONTEXTE : nomme chaque plat d'après ce que tu vois, jamais d'après l'endroit où se trouve "
+        "l'utilisateur : la base de plats tient compte de son pays ensuite. N'avantage aucune cuisine."
     )
 
 

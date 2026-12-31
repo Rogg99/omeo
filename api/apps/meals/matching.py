@@ -106,6 +106,8 @@ class _Matcher:
 
     def pick_dish(self, scanned: ScanDish, seen: set[Any]) -> Dish | None:
         candidates = nutrition.dish_candidates(label=scanned.label, country=self.country)
+        if not any(d.exact for d in candidates) and nutrition.food_by_name(label=scanned.label) is None:
+            candidates = self.named_alternative(scanned, candidates) or candidates
         if not candidates:
             return None
         best: Dish = candidates[0]
@@ -119,6 +121,31 @@ class _Matcher:
         # Tri stable : à recouvrement égal, l'ordre de `dish_candidates` (pays d'abord) tient.
         overlap = {d.pk: len(seen & {c.food_id for c in d.components.all()}) for d in near}
         return sorted(near, key=lambda d: -overlap[d.pk])[0]
+
+    def named_alternative(self, scanned: ScanDish, candidates: list[Any]) -> list[Any]:
+        """
+        Fiches portant exactement le nom d'une alternative, quand le libellé n'en nomme aucune.
+
+        « wat » ne nomme aucune fiche, son alternative « tibs » si : l'IA a mis le nom précis en second.
+        Un libellé sans aucune fiche (« sauté de poulet », « paella ») ne cède qu'à un plat du pays :
+        une paella n'est pas un riz gras parce que l'IA les a rapprochés.
+        """
+        for alternative in scanned.alternatives:
+            named = [
+                d
+                for d in nutrition.dish_candidates(label=alternative.label, country=self.country)
+                if d.exact and (candidates or d.country == self.country)
+            ]
+            if named:
+                return named
+        return []
+
+    def named_food_alternative(self, scanned: ScanDish) -> Food | None:
+        for alternative in scanned.alternatives:
+            food = nutrition.food_by_name(label=alternative.label)
+            if food is not None:
+                return food
+        return None
 
     def dish(self, scanned: ScanDish, result: Matched) -> Dish | None:
         factor = portion_factor(scanned.portion)
@@ -142,8 +169,10 @@ class _Matcher:
             if base is not None:
                 dish = None
         if dish is None:
-            # Pas de fiche : « boule de manioc » est un aliment, servi comme plat.
-            as_food = named or self.food(scanned.label)
+            # Pas de fiche : « boule de manioc » est un aliment, servi comme plat. Une alternative qui nomme
+            # exactement un aliment passe avant une ressemblance (« couscous de semoule », alternative
+            # « attiéké ») : un aliment n'a pas d'origine, aucun plat étranger ne s'impose ainsi.
+            as_food = named or self.named_food_alternative(scanned) or self.food(scanned.label)
             if as_food is not None:
                 base = base or Decimal(str(as_food.default_portion_g or MAIN_FOOD_PORTION_G))
                 result.items.append(_payload(as_food, base * factor, scanned.confidence, estimated=True))
@@ -159,10 +188,24 @@ class _Matcher:
             return None
         # Fiche retrouvée : elle fait foi. Les ingrédients vus ont servi à choisir la variante, rien n'est ajouté
         # (un « vu » imprécis, comme « peau » ou « épices », tomberait sur un aliment au hasard).
+        self.add_dish(dish, scanned, factor, result, trace=trace)
+        return dish
+
+    def add_dish(
+        self,
+        dish: Dish,
+        scanned: ScanDish | ScanExtra,
+        factor: Decimal,
+        result: Matched,
+        *,
+        trace: dict[str, Any] | None = None,
+    ) -> None:
+        """Composition de la fiche × facteur de portion, sans l'eau de cuisson."""
         for component in dish.components.select_related("food"):
             if _is_inert(component.food):
                 continue  # eau de cuisson : aucun nutriment, une ligne inutile pour l'utilisateur
             result.items.append(_payload(component.food, component.grams * factor, scanned.confidence))
+        trace = trace or {"label": scanned.label, "portion": scanned.portion, "factor": float(factor), "extra": True}
         result.dishes.append(
             {
                 **trace,
@@ -171,11 +214,17 @@ class _Matcher:
                 "foreign": bool(self.country and dish.country and dish.country != self.country),
             }
         )
-        return dish
 
-    def side_food(self, scanned: ScanExtra, result: Matched) -> None:
+    def side_food(self, scanned: ScanExtra, result: Matched, *, skip: set[str] = frozenset()) -> None:  # type: ignore[assignment]
         food = self.food(scanned.label)
+        if food is not None and str(food.pk) in skip:
+            return
         if food is None:
+            # « koki », « salade de crudités » servis à côté : pas un aliment, un plat de ce nom.
+            named = [d for d in nutrition.dish_candidates(label=scanned.label, country=self.country) if d.exact]
+            if named:
+                self.add_dish(named[0], scanned, portion_factor(scanned.portion), result)
+                return
             result.unmatched.append({"label": scanned.label, "portion": scanned.portion})
             return
         base = Decimal(str(food.default_portion_g or FALLBACK_PORTION_G))
@@ -190,6 +239,8 @@ def match_scan(output: ScanOutput, *, country: str | None, food_threshold: float
         dish = matcher.dish(scanned, result)
         if index == 0:
             result.primary = dish  # la fiche du plat qui domine l'assiette, s'il est retrouvé
+    # Un extra déjà dans la composition d'un plat retrouvé (les carottes du thiéboudienne) y est compté.
+    in_dishes = {item["food_id"] for item in result.items if not item.get("estimated")}
     for side in output.extras:
-        matcher.side_food(side, result)
+        matcher.side_food(side, result, skip=in_dishes)
     return result

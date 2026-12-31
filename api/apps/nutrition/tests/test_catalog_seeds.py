@@ -73,9 +73,10 @@ class TestImportFoodsFctcb:
         path.write_text(header + "4009,Vernonie,Ole,Bitter leaf,04,70,5\n", encoding="utf-8")
         call_command("import_foods", str(path), "--source", "fctcb2023", stdout=StringIO())
         food = Food.objects.get(source_ref="4009")
+        # Les noms de l'admin restent ; ceux de la source, ajoutés depuis, s'y ajoutent.
         assert (food.name["fr"], food.aliases, food.kcal, food.status) == (
             "Ndolè (feuilles)",
-            ["ndole"],
+            ["ndole", "Ole"],
             70,
             ContentStatus.DRAFT,
         )

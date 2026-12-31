@@ -37,6 +37,17 @@ def significant_words(text: str) -> set[str]:
     return {_stem(w) for w in _WORD.findall(normalize(text)) if w not in STOPWORDS}
 
 
+def _head(text: str) -> str | None:
+    words = [_stem(w) for w in _WORD.findall(normalize(text)) if w not in STOPWORDS]
+    return words[0] if words else None
+
+
+def headed_by(text: str, label: str) -> bool:
+    """Un des noms du texte commence par le mot de tête du libellé : « bambou » n'est pas « chenille de bambou »."""
+    head = _head(label)
+    return head is not None and any(_head(name) == head for name in text.split(" | "))
+
+
 def covers(text: str, label: str) -> bool:
     """Tous les mots significatifs du libellé figurent dans le texte (noms et autres noms d'une fiche)."""
     needed = significant_words(label)

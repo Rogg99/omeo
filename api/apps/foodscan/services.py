@@ -148,7 +148,8 @@ def _run(
     base = {"model": model, "prompt_version": prompting.PROMPT_VERSION, "context": context}
 
     try:
-        completion: Completion = (client or default_client()).complete(messages=messages, model=model)
+        # Température nulle : à photo identique, reconnaissance identique (l'arrimage est déjà déterministe).
+        completion: Completion = (client or default_client(temperature=0.0)).complete(messages=messages, model=model)
     except ProviderTimeoutError:
         return ScanResult(succeeded=False, failure_reason="timeout", output=None, low_confidence=False, **base)  # type: ignore[arg-type]
     except ProviderError as exc:

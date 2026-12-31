@@ -36,7 +36,10 @@ def clean_label(value: str | None) -> str:
     """Libellé sûr à réinjecter dans un prompt : une ligne, sans balisage, longueur bornée."""
     if not value:
         return ""
-    text = re.sub(r"[\x00-\x1f\x7f`{}<>\[\]]", " ", value)
+    # « maf\x00e9 », « b\x0153uf » : un « \u00e9 », un « \u0153 » mal échappés par l'IA (octet de poids fort
+    # devenu caractère de contrôle), réparés avant de retirer les caractères de contrôle.
+    text = re.sub(r"([\x00-\x1f])([0-9a-fA-F]{2})", lambda m: chr(ord(m.group(1)) * 256 + int(m.group(2), 16)), value)
+    text = re.sub(r"[\x00-\x1f\x7f`{}<>\[\]]", " ", text)
     text = re.sub(r"\s+", " ", text).strip()
     return text[:MAX_LABEL_LENGTH]
 
@@ -51,7 +54,14 @@ MAX_EXTRAS = 10
 MAX_COMPONENTS = 15
 
 
-class ScanAlternative(_Strict):
+class _Labelled(_Strict):
+    @field_validator("label", check_fields=False)
+    @classmethod
+    def _clean(cls, value: str) -> str:
+        return clean_label(value)
+
+
+class ScanAlternative(_Labelled):
     label: str = Field(min_length=1, max_length=MAX_LABEL_LENGTH)
     key: str | None = None
     confidence: float = Field(default=0.0, ge=0, le=1)
@@ -62,7 +72,7 @@ class ScanAlternative(_Strict):
         return normalize_key(value) or None
 
 
-class ScanDish(_Strict):
+class ScanDish(_Labelled):
     """Un plat reconnu : son nom, sa taille de portion et ce qu'on y voit, jamais de grammes."""
 
     label: str = Field(min_length=1, max_length=MAX_LABEL_LENGTH)
@@ -85,7 +95,7 @@ class ScanDish(_Strict):
         return [c for c in (clean_label(v) for v in value) if c]
 
 
-class ScanExtra(_Strict):
+class ScanExtra(_Labelled):
     """Un aliment à part du plat (pain, boisson, fruit), avec sa taille de portion."""
 
     label: str = Field(min_length=1, max_length=MAX_LABEL_LENGTH)

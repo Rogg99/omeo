@@ -128,6 +128,8 @@ EXTRA_ALIASES: dict[str, str] = {
     "20030": "boule de manioc; foufou de manioc",
     "02_041": "attiéké; attieke; attiéké nature",
     "70180": "porc; viande de porc",
+    "01_043": "semoule; semoule de blé; couscous de blé",
+    "05_051": "raisins; raisins secs",
     "12_019": "eau; bouillon; bouillon clair",
 }
 

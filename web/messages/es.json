@@ -365,6 +365,29 @@
       "done_title": "Eliminación programada",
       "done_body": "Tu cuenta y tus datos se eliminarán en un plazo de 30 días. Gracias por usar Omeo."
     },
+    "verify_email": {
+      "title": "Confirm your email address",
+      "body": "One click and your address is confirmed: your account is secured and your referral validated.",
+      "submit": "Confirm my address",
+      "sending": "Confirming…",
+      "invalid": "This link is invalid or has expired. Request a new one from the app: Home › Resend the email.",
+      "missing": "This link is incomplete. Open the link you received by email.",
+      "done_title": "Address confirmed",
+      "done_body": "Thank you! You can go back to the Omeo app."
+    },
+    "reset_password": {
+      "title": "Choose a new password",
+      "password": "New password",
+      "confirm": "Confirm the password",
+      "rules": "At least 10 characters, with a lowercase letter, an uppercase letter, a digit and a special character.",
+      "mismatch": "The two passwords do not match.",
+      "submit": "Change my password",
+      "sending": "Saving…",
+      "invalid": "This link is invalid or has expired (it is valid for 1 hour). Request a new one from the app: Log in › Forgot password.",
+      "missing": "This link is incomplete. Open the link you received by email.",
+      "done_title": "Password changed",
+      "done_body": "You can log in to the app with your new password. Your other sessions have been closed."
+    },
     "subscription": {
       "step_login": "Inicio de sesión",
       "step_plan": "Plan",

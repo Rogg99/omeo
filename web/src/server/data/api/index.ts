@@ -230,6 +230,14 @@ const source: DataSource = {
       const r = await call(() => api.POST("/auth/logout", { body: {}, headers: authHeaders(ctx), ...requestInit() }));
       return r.ok ? { ok: true, data: null } : r;
     },
+    verifyEmail: async (token, ctx) => {
+      const r = await call(() => api.POST("/auth/email/verify", { body: { token }, headers: headers(ctx), ...requestInit() }));
+      return r.ok ? { ok: true, data: null } : r;
+    },
+    resetPassword: async (token, password, ctx) => {
+      const r = await call(() => api.POST("/auth/password/reset", { body: { token, password }, headers: headers(ctx), ...requestInit() }));
+      return r.ok ? { ok: true, data: null } : r;
+    },
   },
 
   billing: {

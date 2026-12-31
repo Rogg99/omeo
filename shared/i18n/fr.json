@@ -1719,6 +1719,29 @@
       "done_title": "Suppression programmée",
       "done_body": "Ton compte et tes données seront supprimés sous 30 jours. Merci d'avoir utilisé Omeo."
     },
+    "verify_email": {
+      "title": "Confirme ton adresse email",
+      "body": "Un clic et ton adresse est confirmée : ton compte est sécurisé et ton parrainage validé.",
+      "submit": "Confirmer mon adresse",
+      "sending": "Confirmation…",
+      "invalid": "Ce lien est invalide ou a expiré. Demande un nouveau lien depuis l’app : Accueil › Renvoyer l’email.",
+      "missing": "Ce lien est incomplet. Ouvre le lien reçu par email.",
+      "done_title": "Adresse confirmée",
+      "done_body": "Merci ! Tu peux retourner dans l’app Omeo."
+    },
+    "reset_password": {
+      "title": "Choisis un nouveau mot de passe",
+      "password": "Nouveau mot de passe",
+      "confirm": "Confirme le mot de passe",
+      "rules": "Au moins 10 caractères, avec une minuscule, une majuscule, un chiffre et un caractère spécial.",
+      "mismatch": "Les deux mots de passe ne sont pas identiques.",
+      "submit": "Changer mon mot de passe",
+      "sending": "Enregistrement…",
+      "invalid": "Ce lien est invalide ou a expiré (il est valable 1 heure). Refais une demande depuis l’app : Connexion › Mot de passe oublié.",
+      "missing": "Ce lien est incomplet. Ouvre le lien reçu par email.",
+      "done_title": "Mot de passe changé",
+      "done_body": "Tu peux te connecter dans l’app avec ton nouveau mot de passe. Tes autres sessions ont été fermées."
+    },
     "subscription": {
       "step_login": "Connexion",
       "step_plan": "Offre",

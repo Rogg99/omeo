@@ -272,6 +272,9 @@ const source: DataSource = {
       if (claims) state.closeSession(claims.sid);
       return respond(null);
     },
+    // Démo : tout jeton est accepté, sauf « expired » (lien expiré).
+    verifyEmail: (token) => (token === "expired" ? fail(fieldError("token", "invalid", "Invalid or expired link")) : respond(null)),
+    resetPassword: (token) => (token === "expired" ? fail(fieldError("token", "invalid", "Invalid or expired link")) : respond(null)),
   },
 
   billing: {

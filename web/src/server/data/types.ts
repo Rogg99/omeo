@@ -113,6 +113,10 @@ export interface AuthRepository {
   social(provider: SocialProvider, idToken: string, nonce: string | undefined, ctx: RequestContext): Promise<Result<AuthResult>>;
   refresh(refreshToken: string, ctx: RequestContext): Promise<Result<Tokens>>;
   logout(ctx: AuthedContext): Promise<Result<null>>;
+  /** Lien reçu par email : confirme l'adresse (ou un changement d'adresse). */
+  verifyEmail(token: string, ctx: RequestContext): Promise<Result<null>>;
+  /** Lien reçu par email : choisit un nouveau mot de passe. */
+  resetPassword(token: string, password: string, ctx: RequestContext): Promise<Result<null>>;
 }
 
 /**

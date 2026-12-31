@@ -38,7 +38,7 @@ def _render(user: User, kind: str, token: str) -> tuple[str, str]:
             return _("Confirme la suppression de ton compte"), _(
                 "Ouvre ce lien pour confirmer la suppression de ton compte Omeo : %(link)s\n"
                 "Tes données seront supprimées définitivement 30 jours après la confirmation."
-            ) % {"link": _link("account-deletion/confirm", token)}
+            ) % {"link": _link("delete-account/confirm", token)}
     raise ValueError(f"Unknown email kind: {kind}")
 
 

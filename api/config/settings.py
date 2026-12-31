@@ -308,6 +308,8 @@ EMAIL_HOST_USER = env("EMAIL_HOST_USER", default="")
 EMAIL_HOST_PASSWORD = env("EMAIL_HOST_PASSWORD", default="")
 EMAIL_USE_TLS = env.bool("EMAIL_USE_TLS", default=True)
 EMAIL_USE_SSL = env.bool("EMAIL_USE_SSL", default=False)  # TLS direct (port 465), exclusif avec EMAIL_USE_TLS
+# False : certificat du serveur SMTP non vérifié (backend apps.core.mail.EmailBackend uniquement)
+EMAIL_SSL_VERIFY = env.bool("EMAIL_SSL_VERIFY", default=True)
 
 # ───────────────────────── Celery ─────────────────────────
 CELERY_BROKER_URL = env("REDIS_URL", default="redis://localhost:6379/0")

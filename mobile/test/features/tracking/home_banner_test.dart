@@ -43,6 +43,24 @@ void main() {
     expect(find.text(_body), findsNothing);
   });
 
+  testWidgets("renvoyer l'email : toast de confirmation (ACC-06)", (
+    tester,
+  ) async {
+    final backend = instantBackend();
+    backend.state[meStateKey] = meFixture(emailVerified: false);
+    await pumpWithMocks(
+      tester,
+      const Scaffold(
+        body: HomeScreen(navigation: _navigation, unreadNotifications: 0),
+      ),
+      backend: backend,
+      overrides: trackingMockOverrides(),
+    );
+    await tester.tap(find.text("Renvoyer l'email"));
+    await tester.pumpAndSettle();
+    expect(find.byType(SnackBar), findsOne);
+  });
+
   testWidgets('email confirmé : pas de bannière', (tester) async {
     await pumpWithMocks(
       tester,

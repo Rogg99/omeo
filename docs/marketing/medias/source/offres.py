@@ -6,10 +6,11 @@ Les prix viennent de PRICES (docs/produit/02-offres-quotas.md) : à aligner sur 
 """
 
 import argparse
+import json
 import random
 from pathlib import Path
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
 from brand import C, cover, font, gradient, logo, pill, text_block
 
@@ -19,16 +20,15 @@ DISCOUNTS = [5, 10, 15, 20, 25, 30, 40, 50, 60, 75, 100]
 GIFTS = ["7d", "1m", "1y"]
 SIZES = {"post": (1080, 1350), "story": (1080, 1920)}
 PHOTO = "ndole_3.jpg"  # CC0 : utilisable en publicité payante sans crédit
-# Photos des promos, une par palier (en boucle). Le crédit des photos CC BY / CC BY-SA est inscrit sur l'image.
-PROMO_PHOTOS = [
-    ("ndole_3.jpg", (0.5, 0.55), ""),
-    ("eru_2.jpg", (0.5, 0.5), "Photo : Étienne Talla, CC BY-SA 4.0"),
-    ("plantain_2.jpg", (0.5, 0.5), "Photo : Globalgab, CC BY-SA 4.0"),
-    ("ndole_4.jpg", (0.5, 0.5), "Photo : Giftcup, CC BY-SA 4.0"),
-    ("sauce_arachide_1.jpg", (0.5, 0.5), "Photo : Wesley Fryer, CC BY 2.0"),
-    ("eru_4.jpg", (0.5, 0.5), "Photo : Giftcup, CC BY-SA 4.0"),
-    ("baton_manioc_1.jpg", (0.5, 0.5), "Photo : Minette Lontsie, CC BY-SA 4.0"),
+# Écran du téléphone des promos : un plat scanné par Omeo, un par palier (en boucle).
+# Le crédit des photos CC BY-SA est inscrit en bas de l'image.
+SCANS = [
+    ("ndole_3.jpg", (0.5, 0.55), "ndole", ""),
+    ("eru_2.jpg", (0.5, 0.5), "eru", "Photo : Étienne Talla, CC BY-SA 4.0"),
+    ("ndole_4.jpg", (0.5, 0.5), "ndole", "Photo : Giftcup, CC BY-SA 4.0"),
+    ("eru_4.jpg", (0.5, 0.5), "eru", "Photo : Giftcup, CC BY-SA 4.0"),
 ]
+NUTRI = json.loads((HERE / "nutri.json").read_text(encoding="utf-8"))
 
 T = {
     "fr": {
@@ -44,6 +44,8 @@ T = {
         "perks": ["140 analyses photo par mois", "140 saisies vocales ou texte", "Recettes, exercices et programmes",
                   "Challenges sans limite", "Ta progression, sur toute la durée"],
         "cta_plan": "Passe à Plus",
+        "found": "Plat reconnu", "macros": ("Protéines", "Glucides", "Lipides"),
+        "chips": ("Scan photo", "Recettes", "Programmes"),
         "promo": "Promo", "promo_on": "sur Omeo Plus", "free_big": "Gratuit", "free_on": "Omeo Plus offert",
         "offered": "Offert",
         "code": "Code {c}",
@@ -70,6 +72,8 @@ T = {
         "perks": ["140 photo scans a month", "140 voice or text entries", "Recipes, workouts and programs",
                   "Unlimited challenges", "Your progress, all the way"],
         "cta_plan": "Go Plus",
+        "found": "Dish found", "macros": ("Protein", "Carbs", "Fat"),
+        "chips": ("Photo scan", "Recipes", "Programs"),
         "promo": "Sale", "promo_on": "on Omeo Plus", "free_big": "Free", "free_on": "Omeo Plus on us",
         "offered": "Free",
         "code": "Code {c}",
@@ -201,6 +205,59 @@ def plan(kind: str, lang: str, size) -> Image.Image:
     return im
 
 
+def phone(im, box, img, focus, dish, lang):
+    """Téléphone qui montre Omeo en plein scan : photo du plat, viseur, fiche du résultat."""
+    t = T[lang]
+    x0, y0, x1, y1 = box
+    pw, phh = x1 - x0, y1 - y0
+    r = round(pw * 0.15)
+    sh = Image.new("L", im.size, 0)
+    ImageDraw.Draw(sh).rounded_rectangle([x0 + 20, y0 + 40, x1 + 20, y1 + 40], radius=r, fill=120)
+    im.paste((0, 0, 0), (0, 0), sh.filter(ImageFilter.GaussianBlur(40)))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle(box, radius=r, fill=(30, 28, 25), outline=(70, 66, 60), width=4)
+    bz = round(pw * 0.04)
+    sx0, sy0, sx1, sy1 = x0 + bz, y0 + bz, x1 - bz, y1 - bz
+    sw, shh = sx1 - sx0, sy1 - sy0
+    scr = cover(HERE / "photos" / img, sw, shh, focus)
+    gradient(scr, 0.55, C["ink"], 200)
+    gradient(scr, 0.85, C["ink"], 150, top=True)
+    sd = ImageDraw.Draw(scr)
+    u = sw / 100
+    sd.rounded_rectangle([sw / 2 - 14 * u, 3 * u, sw / 2 + 14 * u, 9 * u], radius=3 * u, fill=(30, 28, 25))
+    logo(scr, (6 * u, 13 * u), round(6 * u), C["cream"])
+    # Viseur
+    v0, v1, vy = 14 * u, 86 * u, 26 * u
+    L, th = 14 * u, max(4, round(1.6 * u))
+    for cx, cy, dx, dy in ((v0, vy, 1, 1), (v1, vy, -1, 1), (v0, vy + 72 * u, 1, -1), (v1, vy + 72 * u, -1, -1)):
+        sd.line([(cx, cy), (cx + dx * L, cy)], fill=C["cream"], width=th)
+        sd.line([(cx, cy), (cx, cy + dy * L)], fill=C["cream"], width=th)
+    ff = font(round(4.6 * u), "ExtraBold")
+    fw = sd.textlength(t["found"], font=ff) + 9 * u
+    sd.rounded_rectangle([sw / 2 - fw / 2, vy + 66 * u, sw / 2 + fw / 2, vy + 77 * u], radius=6 * u, fill=C["sage"])
+    sd.text((sw / 2, vy + 71.5 * u), t["found"], font=ff, fill=C["cream"], anchor="mm")
+    # Fiche du résultat
+    n = NUTRI[dish]
+    cy0 = shh - 62 * u
+    sd.rounded_rectangle([5 * u, cy0, sw - 5 * u, shh - 5 * u], radius=7 * u, fill=C["cream"])
+    name = n[f"name_{lang}"]
+    sd.text((11 * u, cy0 + 13 * u), name[0].upper() + name[1:], font=font(round(8 * u), "Black"), fill=C["brown"],
+            anchor="ls")
+    sd.text((11 * u, cy0 + 29 * u), f"{n['kcal']} kcal", font=font(round(12 * u), "Black"), fill=C["orange"],
+            anchor="ls")
+    cols = (n["protein"], n["carbs"], n["fat"])
+    cw = (sw - 22 * u) / 3
+    for i, (lab, val) in enumerate(zip(t["macros"], cols)):
+        cx = 11 * u + i * cw
+        sd.rounded_rectangle([cx, cy0 + 35 * u, cx + cw - 3 * u, cy0 + 52 * u], radius=4 * u,
+                             fill=mix(C["cream"], C["sage"], 0.16))
+        sd.text((cx + 3 * u, cy0 + 44 * u), f"{val} g", font=font(round(6 * u), "Black"), fill=C["ink"], anchor="ls")
+        sd.text((cx + 3 * u, cy0 + 49.5 * u), lab, font=font(round(3.6 * u), "Bold"), fill=C["brown"], anchor="ls")
+    mask = Image.new("L", (sw, shh), 0)
+    ImageDraw.Draw(mask).rounded_rectangle([0, 0, sw, shh], radius=r - bz, fill=255)
+    im.paste(scr, (sx0, sy0), mask)
+
+
 # ───────────────────────── Promos ─────────────────────────
 
 
@@ -221,38 +278,37 @@ def promo(p: int, lang: str, size, code: str, mention: str) -> Image.Image:
     story = h > 1500
     bg, fg, acc = tier(p)
     im = Image.new("RGB", size, bg)
-    img, focus, credit = PROMO_PHOTOS[DISCOUNTS.index(p) % len(PROMO_PHOTOS)]
-    ph = round(h * (0.5 if story else 0.44))
-    top = cover(HERE / "photos" / img, w, ph, focus)
-    gradient(top, 0.3, bg, 255)
-    gradient(top, 0.65, C["ink"], 190, top=True)
-    im.paste(top, (0, 0))
-    decor(im, acc if bg != C["orange"] else C["cream"], p, 30 if story else 22, 0.12, 0.62)
-    d = ImageDraw.Draw(im)
+    decor(im, acc if bg != C["orange"] else C["cream"], p, 30 if story else 22, 0.12, 0.7)
+    img, focus, dish, credit = SCANS[DISCOUNTS.index(p) % len(SCANS)]
     m = 80
-    logo(im, (m, 70), 52, C["cream"])
-
+    pw, phh, py0 = (490, 1010, 170) if story else (360, 690, 160)
+    phone(im, (w - m - pw + 20, py0, w - m + 20, py0 + phh), img, focus, dish, lang)
+    d = ImageDraw.Draw(im)
+    logo(im, (m, 70), 52, fg)
     kf = font(28, "ExtraBold")
     kt = (t["promo"] + " · " + t["plus"]).upper()
     pill(d, (w - m - d.textlength(kt, font=kf) - 48, 72), kt, kf, acc, bg if acc != C["cream"] else C["ink"],
          (24, 12))
 
     free = p == 100
-    y = ph - (250 if story else 190)
-    if free:
-        big, bf = t["free_big"].upper(), font(250 if story else 210, "Black")
-        while d.textlength(big, font=bf) > w - 2 * m:
-            bf = font(bf.size - 10, "Black")
-    else:
-        big, bf = f"-{p}%", font(400 if story else 300, "Black")
-        while d.textlength(big, font=bf) > w - 2 * m:
-            bf = font(bf.size - 10, "Black")
-    top_b = d.textbbox((m, y), big, font=bf, anchor="la")
-    d.text((m - (top_b[0] - m), y - (top_b[1] - y)), big, font=bf, fill=fg, anchor="la")
-    y += top_b[3] - top_b[1] + 34
-    d.text((m, y), t["free_on"] if free else t["promo_on"], font=font(70, "ExtraBold"), fill=acc if bg != C["orange"]
-           else C["cream"], anchor="la")
-    y += 70 + (90 if story else 34)
+    col = w - 2 * m - pw - 10
+    big = t["free_big"].upper() if free else f"-{p}%"
+    bf = font(300, "Black")
+    while d.textlength(big, font=bf) > col:
+        bf = font(bf.size - 6, "Black")
+    y = py0 + (150 if story else 90)
+    tb = d.textbbox((m, y), big, font=bf, anchor="la")
+    d.text((m - (tb[0] - m), y - (tb[1] - y)), big, font=bf, fill=fg, anchor="la")
+    y += tb[3] - tb[1] + 30
+    sub = t["free_on"] if free else t["promo_on"]
+    y = text_block(d, (m, y), sub, font(56 if story else 50, "ExtraBold"),
+                   acc if bg != C["orange"] else C["cream"], col, 1.05) + (50 if story else 34)
+    fc = font(40, "ExtraBold")
+    cta_fill, cta_ink = (C["ink"], C["cream"]) if bg == C["orange"] else (C["orange"], C["ink"])
+    _, y2 = pill(d, (m, y), t["cta_promo"], fc, cta_fill, cta_ink, (40, 22))
+    if code:
+        d.text((m + 4, y2 + 30), t["code"].format(c=code), font=font(36, "ExtraBold"), fill=fg, anchor="la")
+    y = py0 + phh + (70 if story else 44)
 
     # Carte des deux forfaits, prix barré et prix remisé
     row_h = 170 if story else 132
@@ -276,17 +332,12 @@ def promo(p: int, lang: str, size, code: str, mention: str) -> Image.Image:
         strike(d, (nx, ry + 90), old, font(36, "Bold"), mix(C["ink"], C["cream"], 0.45), anchor="rs")
         if not free:
             d.text((w - m - 44, ry + 128), t[f"per_{kind}"], font=font(24, "Bold"), fill=C["brown"], anchor="rs")
-    y = card[3] + (70 if story else 34)
 
-    fc = font(44, "ExtraBold")
-    cta_fill, cta_ink = (C["ink"], C["cream"]) if bg == C["orange"] else (C["orange"], C["ink"])
-    x2, y2 = pill(d, (m, y), t["cta_promo"], fc, cta_fill, cta_ink, (44, 24))
-    if code:
-        ct = t["code"].format(c=code)
-        cf = font(40, "ExtraBold")
-        cw = d.textlength(ct, font=cf) + 70
-        d.rounded_rectangle([w - m - cw, y, w - m, y2], radius=(y2 - y) // 2, outline=fg, width=4)
-        d.text((w - m - cw / 2, (y + y2) / 2), ct, font=cf, fill=fg, anchor="mm")
+    if story:
+        x, cy = m, card[3] + 60
+        for c in t["chips"]:
+            x, _ = pill(d, (x, cy), c, font(32, "ExtraBold"), mix(bg, fg, 0.16), fg, (30, 16))
+            x += 16
     footer(im, d, lang, fg, mention + (f"  ·  {credit if lang == 'fr' else credit.replace('Photo :', 'Photo:')}" if credit else ""))
     return im
 

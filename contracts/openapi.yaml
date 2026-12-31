@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Omeo API
-  version: 1.17.0
+  version: 1.18.0
   summary: API unique d'Omeo (mobile, admin, site web).
   license:
     name: Propriétaire, tous droits réservés
@@ -5029,6 +5029,44 @@ paths:
                   url: { type: string, format: uri }
         "404": { $ref: "#/components/responses/NotFound" }
         "429": { $ref: "#/components/responses/RateLimited" }
+  /me/promo:
+    get:
+      tags: [marketing]
+      operationId: getCurrentPromo
+      summary: Promotion du temps fort en cours qui vise l'usager (bannière, prix barré), ou null
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [promo]
+                properties:
+                  promo:
+                    oneOf:
+                      - { $ref: "#/components/schemas/CurrentPromo" }
+                      - { type: "null" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+  /marketing/unsubscribe:
+    post:
+      tags: [marketing]
+      operationId: unsubscribeMarketing
+      summary: Retire le consentement aux offres (lien signé des emails promotionnels)
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [token]
+              properties:
+                token: { type: string, maxLength: 500 }
+      responses:
+        "204": { description: Désinscrit }
+        "400": { $ref: "#/components/responses/ValidationError" }
+        "429": { $ref: "#/components/responses/RateLimited" }
   /partners/unsubscribe:
     post:
       tags: [marketing]
@@ -8719,9 +8757,17 @@ components:
             accepted: { type: integer }
         frozen_countries: { type: array, items: { type: string } }
     MarketingMomentKind: { type: string, enum: [religious, health_day, national, sport, season, commercial] }
+    AppDeeplink:
+      type: string
+      description: Lien profond que l'app sait ouvrir (liste fermée) ; vide = aucun
+      enum: [omeo://home, omeo://journal, omeo://meals/camera, omeo://meals/catalog, omeo://progress, omeo://progress/weight, omeo://programs, omeo://challenges, omeo://recipes, omeo://training, omeo://sport, omeo://rewards, omeo://referral, omeo://plus, omeo://subscription, omeo://weekly-card, omeo://year-review, omeo://help, omeo://blog, omeo://profile, ""]
+    MarketingMomentAudience:
+      type: string
+      enum: [all, free]
+      description: "`free` : sans forfait Plus en cours"
     MarketingMoment:
       type: object
-      required: [id, code, kind, title, message, countries, starts_on, ends_on, is_lunar, religious, weight, deeplink, status, steps_done]
+      required: [id, code, kind, title, message, countries, starts_on, ends_on, is_lunar, religious, weight, deeplink, promo_code, poster_url, audience, status, steps_done]
       properties:
         id: { type: string, format: uuid }
         code: { type: string }
@@ -8735,6 +8781,9 @@ components:
         religious: { type: boolean }
         weight: { type: integer }
         deeplink: { type: string }
+        promo_code: { type: [string, "null"] }
+        poster_url: { type: [string, "null"], format: uri }
+        audience: { $ref: "#/components/schemas/MarketingMomentAudience" }
         status: { type: string, enum: [planned, preparing, running, done, suspended] }
         steps_done: { type: array, items: { type: string, enum: [prepare, partners, announce, eve, day, recap, measure] } }
     MarketingMomentInput:
@@ -8751,7 +8800,10 @@ components:
         is_lunar: { type: boolean }
         religious: { type: boolean }
         weight: { type: integer, minimum: 0, maximum: 100 }
-        deeplink: { type: string, maxLength: 200 }
+        deeplink: { $ref: "#/components/schemas/AppDeeplink" }
+        promo_code: { type: [string, "null"], maxLength: 40, description: "Code promo existant ; vide ou null = aucun" }
+        poster_upload_id: { type: [string, "null"], format: uuid, description: "Affiche téléversée (média) ; null la retire" }
+        audience: { $ref: "#/components/schemas/MarketingMomentAudience" }
     MarketingMomentPatch:
       type: object
       properties:
@@ -8761,8 +8813,30 @@ components:
         starts_on: { type: string, format: date }
         ends_on: { type: string, format: date }
         weight: { type: integer, minimum: 0, maximum: 100 }
-        deeplink: { type: string, maxLength: 200 }
+        deeplink: { $ref: "#/components/schemas/AppDeeplink" }
+        promo_code: { type: [string, "null"], maxLength: 40, description: "Code promo existant ; vide ou null = aucun" }
+        poster_upload_id: { type: [string, "null"], format: uuid, description: "Affiche téléversée (média) ; null la retire" }
+        audience: { $ref: "#/components/schemas/MarketingMomentAudience" }
         status: { type: string, enum: [planned, suspended] }
+    CurrentPromo:
+      type: object
+      required: [moment_id, code, title, message, discount, plan_codes, ends_on, poster_url, deeplink]
+      properties:
+        moment_id: { type: string, format: uuid }
+        code: { type: string, description: "Code à transmettre au paiement web (promo_code)" }
+        title: { type: string }
+        message: { type: string }
+        discount:
+          type: object
+          required: [kind, value, label]
+          properties:
+            kind: { type: string, enum: [percent, amount, free_days] }
+            value: { type: integer, description: "Pourcentage, montant en cents ou nombre de jours" }
+            label: { type: string }
+        plan_codes: { type: array, items: { type: string }, description: "Forfaits concernés ; vide = tous" }
+        ends_on: { type: string, format: date }
+        poster_url: { type: [string, "null"], format: uri }
+        deeplink: { type: string }
     MarketingFreeze:
       type: object
       required: [country, reason, created_at, lifted_at]

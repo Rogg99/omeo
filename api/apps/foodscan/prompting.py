@@ -23,7 +23,7 @@ from typing import Any
 from apps.foodscan.regions import normalize_country, region_label, region_of
 from apps.foodscan.schemas import ConfusionHint, DishHint, clean_label
 
-PROMPT_VERSION = "foodscan-v2.1"
+PROMPT_VERSION = "foodscan-v2.2"
 
 LANGUAGE_NAMES = {
     "fr": "français",
@@ -58,22 +58,52 @@ RULES = """RÈGLES :
   plus petit. Le premier est celui qui DOMINE l'assiette. Juge chaque plat sur
   SON propre aspect : couleur, texture, ce qui est mélangé dedans. Ce qui est
   posé à côté ne doit jamais départager deux hypothèses.
-- Nomme chaque plat par son NOM USUEL (celui sous lequel on le commande), pas
-  par une description. S'il correspond à une fiche connue, recopie exactement
-  sa clé dans key ; sinon key = null. Ne cherche PAS à deviner d'où vient le
-  plat : nomme seulement ce que tu vois.
+- Nomme chaque plat par son NOM PROPRE le plus précis, celui sous lequel on le
+  commande, dès que tu le reconnais : « eru », « attiéké », « alloco »,
+  « injera », « mafé », « thiéboudienne », « jollof », « sauce gombo »,
+  « paella », « ramen », « tacos ». JAMAIS une catégorie ou une description
+  (« sauce feuille », « couscous », « plantain frit », « crêpe », « riz sauté »,
+  « sauté de poulet ») quand un nom propre s'applique. Nommer un plat n'est pas
+  deviner son origine : ne dis jamais de quel pays il vient, la base le sait.
+  S'il correspond à une fiche connue, recopie exactement sa clé dans key ;
+  sinon key = null. Un nom générique seulement si rien de plus précis ne
+  s'applique (« riz blanc », « salade de crudités »).
+- Indices utiles : semoule granuleuse blanc ivoire légèrement acide = attiéké ;
+  riz rouge-orangé uniforme cuit dans la tomate = jollof (riz gras s'il est plus
+  brun et mêlé de légumes) ; riz jaune safrané en poêle plate = paella ;
+  bouillon avec nouilles = ramen ou soupe de nouilles ; galette grise alvéolée
+  = injera ; légumes-feuilles finement émincés très sombres = eru ou okok ;
+  sauce jaune-orangé granuleuse aux graines moulues = egusi (sauce pistache) ;
+  poulet sauté avec plantain mûr frit,
+  carottes et poivrons = poulet DG ; semoule de blé fine jaune pâle sous
+  pois chiches, raisins ou légumes = couscous de semoule (« couscous tfaya » si
+  oignons caramélisés et raisins secs, « couscous aux sept légumes » sinon) ;
+  riz brisé brun-rouge en dôme avec un gros poisson farci et des légumes entiers
+  (carotte, chou, manioc, aubergine, gombo) = thiéboudienne ; pain orangé-jaune
+  de pâte de haricots cuit dans des feuilles de bananier = koki ; ragoûts posés
+  sur une injera = wat (« misir wat » lentilles rouges, « doro wat » poulet,
+  « shiro » purée de pois, « gomen » chou vert, « tibs » viande sautée).
+- Une sauce n'est « sauce gombo » que si elle est verte et filante avec des
+  rondelles de gombo ; quelques gombos entiers posés autour ne la font pas.
+  Sauce orange-brun crémeuse et opaque = mafé (arachide) ; sauce jaune-orangé
+  granuleuse = egusi.
+- Un féculent servi à côté d'une sauce (foufou, water fufu, couscous de manioc,
+  bâton de manioc, riz blanc, attiéké) est un plat à part entière, nommé
+  précisément. Une assiette faite d'un seul aliment préparé (alloco, frites,
+  plantain bouilli) est un PLAT, pas un extra.
 - Un plat est une préparation (riz gras, ndolé, thiéboudienne, salade). Un
   morceau de viande, de poisson ou de saucisse posé SUR ou À CÔTÉ d'un
   féculent n'est PAS un plat : c'est un aliment à part (extras), avec sa
   propre portion. Une assiette de riz avec une cuisse de poulet = 1 plat
   (le riz) + 1 extra (la cuisse de poulet).
 - visible_components : les ALIMENTS identifiables mélangés DANS ce plat
-  (« poulet », « carotte », « crevettes », « arachide »), en mots simples. Jamais
+  (« poulet », « bœuf », « carotte », « crevettes », « arachide »), en mots simples ;
+  précise la viande (« bœuf », « poulet », « chèvre ») plutôt que « viande ». Jamais
   une partie ou un aspect (« peau », « chair », « partie frite », « grains »),
   ni un assaisonnement invisible (« épices », « sel », « huile »). Pas de
   quantités. Liste vide si rien n'est distinct.
 - extras : les aliments servis À PART des plats (morceau de viande ou de
-  poisson, saucisse, œuf, pain, fruit, boisson, plantain frit, beignet…), un
+  poisson, saucisse, œuf, pain, fruit, boisson, beignet…) à côté d'un plat, un
   par aliment, nommé simplement et précisément (« cuisse de poulet rôtie »,
   « saucisse grillée »). N'y répète pas un ingrédient déjà compris dans un plat.
 - portion : la taille de CHAQUE plat ou aliment servi, comparée à une portion
@@ -82,7 +112,8 @@ RULES = """RÈGLES :
   "tres_grande". Ne donne JAMAIS de grammes.
 - Ne donne AUCUNE valeur nutritionnelle : elles sont calculées ailleurs.
 - confidence : ta certitude réelle, entre 0 et 1. Si tu hésites entre deux
-  plats, baisse-la et mets l'autre dans alternatives (3 au plus).
+  plats, baisse-la et mets l'autre dans alternatives (3 au plus), nommées elles
+  aussi précisément.
 - Photo floue ou trop sombre pour juger : image_quality = "blurry".
 - Pas d'aliment sur la photo : contains_food = false, dishes et extras vides.
 - applied_rules : les confusions connues (format « a>b ») qui t'ont fait

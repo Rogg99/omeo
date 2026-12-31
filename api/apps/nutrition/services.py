@@ -28,8 +28,8 @@ from apps.nutrition.models import DailySummary, Dish, FavoriteDish, Food, Nutrit
 MATCH_THRESHOLD: Final = 0.45
 # Un plat du pays de l'utilisateur l'emporte s'il est presque aussi proche que le meilleur résultat.
 LOCAL_PREFERENCE_MARGIN: Final = 0.05
-# Similarité de mot au-delà de laquelle tous les mots du libellé sont retrouvés.
-STRONG_MATCH: Final = 0.9
+# Fiches examinées, des plus proches aux moins proches, pour en trouver une qui contient le libellé.
+CANDIDATE_POOL: Final = 40
 
 
 # ───────────────────────── Objectifs ─────────────────────────
@@ -251,41 +251,44 @@ def food_by_name(*, label: str) -> Food | None:
 
 def match_food(*, label: str, threshold: float = MATCH_THRESHOLD) -> Food | None:
     """
-    Aliment publié le plus proche d'un libellé (noms et autres noms, sans accents), au-dessus du seuil.
+    Aliment publié correspondant à un libellé (noms et autres noms, sans accents), ou None.
 
-    Sans nom identique ni correspondance franche, l'aliment nommé dans le libellé fait foi : « poulet rôti » est du
-    poulet courant, pas le cœur de poulet qu'un « poulet » isolé rapprocherait autant.
+    Un nom identique d'abord ; sinon le plus proche dont les noms contiennent TOUS les mots du
+    libellé ; sinon l'aliment nommé dans le libellé (« morceau de poulet » : le poulet courant,
+    pas le foie de poulet). Jamais un aliment qui ne fait que ressembler (« salsa » n'est pas du sel).
     """
     term = search.normalize(label)
     if not term:
         return None
-    best = _ranked(Food.objects.filter(status=ContentStatus.PUBLISHED), term).filter(similarity__gte=threshold).first()
-    if best is not None and (best.exact or best.similarity >= STRONG_MATCH):
-        return best
+    rows = _ranked(Food.objects.filter(status=ContentStatus.PUBLISHED), term).filter(similarity__gte=threshold)
+    for food in rows[:CANDIDATE_POOL]:
+        if food.exact or search.covers(food.search_text, term):
+            return food
     words = term.split()
     for size in range(len(words) - 1, 0, -1):
-        for start in range(len(words) - size + 1):  # « morceau de poulet » : « poulet », pas « morceau »
+        for start in range(len(words) - size + 1):
             named = food_by_name(label=" ".join(words[start : start + size]))
             if named is not None:
                 return named
-    return best
+    return None
 
 
 def dish_candidates(
     *, label: str, country: str | None, threshold: float = MATCH_THRESHOLD, limit: int = 5
 ) -> list[Any]:
     """
-    Plats publiés proches d'un libellé, le meilleur en tête (attributs `similarity`, `exact`).
+    Plats publiés correspondant à un libellé, le meilleur en tête (attributs `similarity`, `exact`).
 
-    Un plat du pays de l'utilisateur passe devant s'il est presque aussi proche que le meilleur
-    (marge fixe) et pas moins exact : un plat étranger ne l'emporte que s'il est nettement plus
-    proche, jamais parce que l'IA aurait deviné son origine.
+    Un plat n'est candidat que si son nom est le libellé ou contient tous ses mots : « ramen » ne
+    devient pas « Ramanonaka ». Un plat du pays de l'utilisateur passe devant s'il est presque aussi
+    proche que le meilleur et pas moins exact : un plat étranger ne l'emporte que s'il est nettement
+    plus proche, jamais parce que l'IA aurait deviné son origine.
     """
     term = search.normalize(label)
     if not term:
         return []
     queryset = _ranked(Dish.objects.filter(status=ContentStatus.PUBLISHED), term).filter(similarity__gte=threshold)
-    rows: list[Any] = list(queryset[:limit])
+    rows: list[Any] = [d for d in queryset[:CANDIDATE_POOL] if d.exact or search.covers(d.search_text, term)][:limit]
     if country and rows:
         top = rows[0]
         floor = top.similarity - LOCAL_PREFERENCE_MARGIN

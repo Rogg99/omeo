@@ -120,6 +120,15 @@ EXTRA_ALIASES: dict[str, str] = {
     "13_015": "sel",
     "04_015": "ail",
     "04_046": "piment",
+    "70102": "œuf; oeuf; œufs; oeufs",
+    "70103": "œuf dur; oeuf dur; œuf bouilli; oeuf bouilli; œufs durs",
+    "70109": "œuf frit; oeuf frit; œuf au plat; oeuf au plat",
+    "60043": "citron; citron vert; quartier de citron; quartier de citron vert",
+    "11009": "coriandre; herbes fraîches",
+    "20030": "boule de manioc; foufou de manioc",
+    "02_041": "attiéké; attieke; attiéké nature",
+    "70180": "porc; viande de porc",
+    "12_019": "eau; bouillon; bouillon clair",
 }
 
 

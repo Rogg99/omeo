@@ -4,7 +4,8 @@
 Importe une table de composition (valeurs pour 100 g de partie comestible). Fichiers prêts à importer :
 `seeds/catalog/foods/<source>.csv` (provenance et conversion : docs/meals_db/).
 - Correspondance des colonnes par profil de source (`PROFILES`).
-- Noms locaux de la source (profil `aliases`) posés comme autres noms à la création uniquement.
+- Noms locaux de la source (profil `aliases`) posés comme autres noms ; à la mise à jour, les nouveaux
+  s'ajoutent sans retirer ceux saisis dans l'admin.
 - Sel = sodium × 2,5 (le sodium est donné en mg).
 - Chaque aliment garde sa source et son identifiant d'origine (`source`, `source_ref`).
 - Réimporter met à jour les valeurs nutritionnelles, JAMAIS les noms ni les autres noms édités dans l'admin.
@@ -179,6 +180,11 @@ class Command(BaseCommand):
                     created += 1
                 else:
                     updated += 1
+                    # Noms ajoutés depuis à la source : ajoutés, jamais retirés (ceux de l'admin restent).
+                    known = {alias.casefold() for alias in food.aliases}
+                    raw = row.get(profile.aliases) if profile.aliases else None
+                    source_aliases = aliases_from(raw, exclude=name_fr)
+                    food.aliases = [*food.aliases, *(a for a in source_aliases if a.casefold() not in known)]
                 for field, value in nutrients.items():
                     setattr(food, field, value)
                 save_food(food=food)

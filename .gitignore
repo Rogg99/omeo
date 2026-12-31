@@ -43,3 +43,4 @@ shared/.build/
 foodscanner/
 # Tables de composition d'origine (lourdes, retéléchargeables) : FAO WAFCT 2019, CIFOR FCT bassin du Congo 2023
 docs/meals_db/raws/
+api/.bench/

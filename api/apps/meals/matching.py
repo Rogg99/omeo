@@ -30,6 +30,7 @@ from apps.foodscan.schemas import ScanDish, ScanExtra, ScanOutput
 from apps.nutrition import services as nutrition
 from apps.nutrition.calculations import NUTRIENT_KEYS
 from apps.nutrition.models import Dish, Food
+from apps.nutrition.search import normalize
 
 PORTION_FACTORS: Final = {"petite": 0.6, "normale": 1.0, "grande": 1.5, "tres_grande": 2.0}
 # Deux fiches à moins de cet écart de similarité sont des variantes : la composition départage.
@@ -38,6 +39,10 @@ VARIANT_MARGIN: Final = 0.1
 ADDED_COMPONENT_G: Final = 30
 # Aliment sans portion par défaut renseignée.
 FALLBACK_PORTION_G: Final = 100
+# Aliment servi comme plat (« attiéké », « boule de manioc ») sans portion par défaut renseignée.
+MAIN_FOOD_PORTION_G: Final = 250
+# Part du poids au-delà de laquelle ce qu'une fiche ajoute à un aliment en fait un autre plat.
+SIGNIFICANT_SHARE: Final = Decimal("0.2")
 
 
 @dataclass(slots=True)
@@ -55,6 +60,23 @@ def portion_factor(portion: str) -> Decimal:
 
 def _grams(value: Decimal) -> Decimal:
     return value.quantize(Decimal("0.1"))
+
+
+def _named_after(dish: Dish, label: str) -> bool:
+    """Le libellé est le nom propre du plat (dans une langue), pas un de ses autres noms."""
+    term = normalize(label)
+    return any(normalize(name) == term for name in (dish.name or {}).values())
+
+
+def _added_to(dish: Dish, food: Food) -> Decimal | None:
+    """Grammes de l'aliment dans la fiche si elle lui ajoute d'autres aliments significatifs, sinon None."""
+    own, other = Decimal(0), Decimal(0)
+    for component in dish.components.select_related("food"):
+        if component.food_id == food.pk:
+            own += component.grams
+        elif not _is_inert(component.food):
+            other += component.grams
+    return own if own and other > (own + other) * SIGNIFICANT_SHARE else None
 
 
 def _is_inert(food: Food) -> bool:
@@ -110,10 +132,28 @@ class _Matcher:
         seen_ids = {f.pk for f in seen_foods}
         dish = self.pick_dish(scanned, seen_ids)
         trace: dict[str, Any] = {"label": scanned.label, "portion": scanned.portion, "factor": float(factor)}
+        named = nutrition.food_by_name(label=scanned.label)
+        base: Decimal | None = None
+        if named is not None and dish is not None and not _named_after(dish, scanned.label):
+            # « attiéké » : l'aliment de ce nom, pas le plat « Attiéké poisson » qui l'a en autre nom et y
+            # ajoute du poisson. Sa quantité dans la fiche donne la portion. « riz » garde la fiche « Vary »
+            # (riz et eau de cuisson) : elle n'ajoute rien, et dit combien de riz cru fait une assiette.
+            base = _added_to(dish, named)
+            if base is not None:
+                dish = None
         if dish is None:
+            # Pas de fiche : « boule de manioc » est un aliment, servi comme plat.
+            as_food = named or self.food(scanned.label)
+            if as_food is not None:
+                base = base or Decimal(str(as_food.default_portion_g or MAIN_FOOD_PORTION_G))
+                result.items.append(_payload(as_food, base * factor, scanned.confidence, estimated=True))
+                result.dishes.append({**trace, "dish_id": None, "food_id": str(as_food.pk)})
+                return None
             # Plat inconnu : ses ingrédients vus, au forfait, valent mieux qu'un repas à 0.
             result.unmatched.append({"label": scanned.label, "portion": scanned.portion})
             for food in seen_foods:
+                if _is_inert(food):
+                    continue  # « bouillon » : de l'eau, rien à compter
                 result.items.append(_payload(food, ADDED_COMPONENT_G * factor, scanned.confidence, estimated=True))
             result.dishes.append({**trace, "dish_id": None})
             return None

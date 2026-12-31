@@ -82,12 +82,14 @@ final class _SpyRepo implements SubscriptionRepository {
     required String cancelUrl,
     required String idempotencyKey,
     CheckoutPhone? phone,
+    String? promoCode,
   }) => _inner.createWebCheckout(
     planCode: planCode,
     successUrl: successUrl,
     cancelUrl: cancelUrl,
     idempotencyKey: idempotencyKey,
     phone: phone,
+    promoCode: promoCode,
   );
 
   @override

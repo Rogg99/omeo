@@ -119,9 +119,11 @@ class PurchaseActions {
   }
 
   /// Lien de paiement Chariow du forfait, à ouvrir dans la WebView.
+  /// Le code de la promotion en cours est joint quand il vise ce forfait.
   Future<String> startWebCheckout(
     PlanCatalogPlansInner plan, {
     CheckoutPhone? phone,
+    String? promoCode,
   }) => _guard(
     () => _repo.createWebCheckout(
       planCode: plan.code,
@@ -129,6 +131,7 @@ class PurchaseActions {
       cancelUrl: checkoutCancelUrl,
       idempotencyKey: _uuid.v4(),
       phone: phone,
+      promoCode: promoCode,
     ),
   );
 

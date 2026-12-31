@@ -57,6 +57,7 @@ abstract interface class SubscriptionRepository {
     required String cancelUrl,
     required String idempotencyKey,
     CheckoutPhone? phone,
+    String? promoCode,
   });
 
   Future<ReferralOverview> getReferral();
@@ -157,6 +158,7 @@ final class SubscriptionApiRepository implements SubscriptionRepository {
     required String cancelUrl,
     required String idempotencyKey,
     CheckoutPhone? phone,
+    String? promoCode,
   }) async => (await guardApi(
     () => _billing.createWebCheckout(
       idempotencyKey: idempotencyKey,
@@ -166,6 +168,7 @@ final class SubscriptionApiRepository implements SubscriptionRepository {
         ),
         successUrl: successUrl,
         cancelUrl: cancelUrl,
+        promoCode: promoCode,
         phone: phone == null
             ? null
             : CreateWebCheckoutRequestPhone(

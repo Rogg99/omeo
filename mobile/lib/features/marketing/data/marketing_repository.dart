@@ -1,6 +1,8 @@
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:omeo/core/api/api_providers.dart';
 import 'package:omeo/core/offline/read_cache.dart';
+import 'package:omeo/features/marketing/domain/current_promo.dart';
 import 'package:omeo_api/omeo_api.dart';
 import 'package:omeo_client/api_failure.dart';
 
@@ -19,6 +21,9 @@ abstract interface class MarketingRepository {
 
   /// Offre de rétention ou de reconquête en cours, s'il y en a une.
   Future<RetentionOffer?> currentOffer();
+
+  /// Promotion d'un temps fort qui vise l'usager, s'il y en a une.
+  Future<CurrentPromo?> currentPromo();
 
   /// Vrai quand l'API propose le sondage (au plus une fois par trimestre).
   Future<bool> surveyDue();
@@ -65,6 +70,28 @@ final class MarketingApiRepository implements MarketingRepository {
       (await guardApi(_marketing.getRetentionOffer)).offer;
 
   @override
+  Future<CurrentPromo?> currentPromo() async {
+    try {
+      final response = await _api.dio.get<Map<String, dynamic>>(
+        '/me/promo',
+        options: Options(
+          extra: {
+            'secure': [
+              {'type': 'http', 'scheme': 'bearer', 'name': 'bearer'},
+            ],
+          },
+        ),
+      );
+      final promo = response.data?['promo'];
+      return promo is Map<String, dynamic>
+          ? CurrentPromo.fromJson(promo)
+          : null;
+    } on DioException catch (e) {
+      throw failureFromDio(e);
+    }
+  }
+
+  @override
   Future<bool> surveyDue() async => (await guardApi(_marketing.getSurvey)).due;
 
   @override
@@ -107,6 +134,17 @@ final FutureProvider<YearReview> yearReviewProvider =
     FutureProvider.autoDispose(
       (ref) => ref.watch(marketingRepositoryProvider).yearReview(),
     );
+
+/// Promotion en cours pour l'usager ; une erreur vaut « aucune » (bannière
+/// facultative, jamais un écran d'erreur).
+final FutureProvider<CurrentPromo?> currentPromoProvider =
+    FutureProvider.autoDispose<CurrentPromo?>((ref) async {
+      try {
+        return await ref.watch(marketingRepositoryProvider).currentPromo();
+      } on ApiFailure {
+        return null;
+      }
+    });
 
 /// Offre en cours (ou aucune).
 final FutureProvider<RetentionOffer?> currentOfferProvider =

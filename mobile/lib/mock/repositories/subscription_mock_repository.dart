@@ -73,6 +73,7 @@ final class SubscriptionMockRepository implements SubscriptionRepository {
     required String cancelUrl,
     required String idempotencyKey,
     CheckoutPhone? phone,
+    String? promoCode,
   }) => _backend.call(() => successUrl);
 
   @override

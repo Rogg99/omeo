@@ -54,6 +54,9 @@ final routerProvider = Provider<GoRouter>((ref) {
     refreshListenable: Listenable.merge([
       for (final m in modules) ?m.refresh,
     ]),
+    // Lien profond inconnu (notification ancienne, lien externe) : accueil
+    // plutôt qu'une page d'erreur.
+    onException: (context, state, router) => router.go(TrackingPaths.home),
     redirect: (context, state) {
       for (final m in modules) {
         final target = m.redirect?.call(context, state);

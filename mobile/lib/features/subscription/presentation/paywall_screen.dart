@@ -6,6 +6,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:omeo/core/l10n/error_messages.dart';
 import 'package:omeo/core/l10n/gen/app_localizations.dart';
+import 'package:omeo/features/marketing/data/marketing_repository.dart';
+import 'package:omeo/features/marketing/domain/current_promo.dart';
 import 'package:omeo/features/meals/application/quotas_controller.dart';
 import 'package:omeo/features/subscription/application/subscription_controller.dart';
 import 'package:omeo/features/subscription/data/store_billing.dart';
@@ -94,7 +96,14 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
       phone = await askCheckoutPhone(context);
       if (phone == null) return PurchaseOutcome.cancelled;
     }
-    final url = await actions.startWebCheckout(plan, phone: phone);
+    final promo = ref.read(currentPromoProvider).value;
+    final url = await actions.startWebCheckout(
+      plan,
+      phone: phone,
+      promoCode: promo != null && promo.appliesTo(plan.code)
+          ? promo.code
+          : null,
+    );
     if (!mounted) return PurchaseOutcome.cancelled;
     final result = await openWebCheckout(context, url);
     if (result != WebCheckoutResult.paid) return PurchaseOutcome.cancelled;
@@ -155,6 +164,12 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
       defaultTargetPlatform == TargetPlatform.iOS ? 'ios' : 'android',
     );
     final perks = ref.watch(_perksProvider).value ?? const <String>[];
+    final promo = ref.watch(currentPromoProvider).value;
+    // La remise ne vaut que pour le paiement web (codes promo du site).
+    CurrentPromo? promoFor(PlanOffer o) =>
+        promo != null && paysOnWeb(o.plan) && promo.appliesTo(o.plan.code)
+        ? promo
+        : null;
 
     return Column(
       children: [
@@ -171,6 +186,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
                     for (final o in offers) ...[
                       _PlanOption(
                         offer: o,
+                        promo: promoFor(o),
                         selected: o.plan.code == selectedCode,
                         onTap: () => setState(() => _selected = o.plan.code),
                       ),
@@ -224,6 +240,15 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
           minimum: const EdgeInsets.fromLTRB(20, 8, 20, 12),
           child: Column(
             children: [
+              if (selected != null && promoFor(selected) != null)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: Text(
+                    l.appPromoApplied(promo!.code, promo.label),
+                    textAlign: TextAlign.center,
+                    style: text.bodySmall?.copyWith(color: t.primary),
+                  ),
+                ),
               if (selected != null && (canBuy || paysOnWeb(selected.plan)))
                 OmeoButton(
                   label: l.appPlusPaywallContinue(
@@ -407,9 +432,13 @@ class _PlanOption extends StatelessWidget {
     required this.offer,
     required this.selected,
     required this.onTap,
+    this.promo,
   });
 
   final PlanOffer offer;
+
+  /// Promotion en cours applicable à ce forfait : prix barré et remise.
+  final CurrentPromo? promo;
   final bool selected;
   final VoidCallback onTap;
 
@@ -472,9 +501,21 @@ class _PlanOption extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: 12),
-                Text(
-                  offer.storePrice ?? plan.price.formatted ?? '',
-                  style: text.titleLarge,
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Text(
+                      offer.storePrice ?? plan.price.formatted ?? '',
+                      style: promo == null
+                          ? text.titleLarge
+                          : text.bodyMedium?.copyWith(
+                              color: t.text3,
+                              decoration: TextDecoration.lineThrough,
+                            ),
+                    ),
+                    if (promo != null)
+                      OmeoTag(promo!.label, tone: OmeoTone.accent),
+                  ],
                 ),
                 const SizedBox(width: 12),
                 SelectionMark(selected: selected, square: false),

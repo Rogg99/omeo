@@ -1,4 +1,5 @@
 import 'package:omeo/features/marketing/data/marketing_repository.dart';
+import 'package:omeo/features/marketing/domain/current_promo.dart';
 import 'package:omeo/mock/mock_backend.dart';
 import 'package:omeo_api/omeo_api.dart';
 
@@ -93,6 +94,21 @@ final class MarketingMockRepository implements MarketingRepository {
       offer: RetentionOfferOffer(percent: 40, months: 2),
       status: RetentionOfferStatusEnum.offered,
       expiresAt: DateTime.now().add(const Duration(days: 2)),
+    ),
+  );
+
+  @override
+  Future<CurrentPromo?> currentPromo() => _backend.call(
+    () => CurrentPromo(
+      code: 'FETE20',
+      title: 'Nouvelle année, nouvelle série',
+      message: "20 % sur Omeo Plus pour bien démarrer l'année.",
+      discountKind: 'percent',
+      discountValue: 20,
+      label: '-20 %',
+      planCodes: const [],
+      endsOn: DateTime.now().add(const Duration(days: 3)),
+      deeplink: 'omeo://plus',
     ),
   );
 

@@ -114,7 +114,7 @@ class TestDayStep:
         assert message.extra_headers["List-Unsubscribe"].startswith("<")
         token = re.search(r"unsubscribe\?token=([^\s>\"&]+)", str(message.body))
         assert token is not None
-        assert anon.post("/api/v1/marketing/unsubscribe", {"token": token.group(1)}).status_code == 204
+        assert anon.post("/api/v1/marketing/unsubscribe", {"token": token.group(1)}, format="json").status_code == 204
         assert not services.marketing_consent(user)
 
     def test_no_email_without_consent(self, user: User, monkeypatch: pytest.MonkeyPatch) -> None:

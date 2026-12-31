@@ -6,6 +6,7 @@ import 'package:omeo/core/l10n/gen/app_localizations.dart';
 import 'package:omeo/features/auth/presentation/consent_screens.dart';
 import 'package:omeo/features/blog/application/blog_controller.dart';
 import 'package:omeo/features/blog/presentation/blog_widgets.dart';
+import 'package:omeo/features/marketing/presentation/promo_banner.dart';
 import 'package:omeo/features/tracking/application/home_controller.dart';
 import 'package:omeo/features/tracking/presentation/home_sections.dart';
 import 'package:omeo_api/omeo_api.dart';
@@ -158,6 +159,7 @@ class _HomeContent extends StatelessWidget {
           ),
         ),
         const _HomeBanners(),
+        const PromoBanner(),
         const SizedBox(height: OmeoTokens.space4),
         DayStrip(
           selectedIndex: selectedIndex < 0 ? 0 : selectedIndex,

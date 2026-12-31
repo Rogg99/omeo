@@ -45,6 +45,12 @@ def logged(
 
     def _make(*, corrected: str = "") -> tuple[User, Meal, AnnotationItem]:
         owner = make_scanner()
+        # Le plat prédit a sa fiche, comme en production : l'analyse retient le ndolé, pas son alternative.
+        if not Dish.objects.filter(name__fr="Ndolé").exists():
+            leaves = nutrition.save_food(food=Food(name={"fr": "Vernonie"}, kcal=50, status=ContentStatus.PUBLISHED))
+            ndole = Dish.objects.create(name={"fr": "Ndolé"}, country="CM", standard_portion_g=300, status="published")
+            DishComponent.objects.create(dish=ndole, food=leaves, grams=300)
+            nutrition.refresh_dish(dish=ndole)
         analysis = make_analysis(owner)
         if corrected:
             Analysis.objects.filter(pk=analysis.pk).update(corrected_dish_label=corrected)

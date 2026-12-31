@@ -165,7 +165,9 @@ class _Matcher:
             # « attiéké » : l'aliment de ce nom, pas le plat « Attiéké poisson » qui l'a en autre nom et y
             # ajoute du poisson. Sa quantité dans la fiche donne la portion. « riz » garde la fiche « Vary »
             # (riz et eau de cuisson) : elle n'ajoute rien, et dit combien de riz cru fait une assiette.
-            base = _added_to(dish, named)
+            # Si l'IA a vu ce que la fiche ajoute (le poisson), c'est bien le plat.
+            added = {c.food_id for c in dish.components.all()} - {named.pk}
+            base = None if added & seen_ids else _added_to(dish, named)
             if base is not None:
                 dish = None
         if dish is None:

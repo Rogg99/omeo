@@ -144,13 +144,18 @@ class TestAnalyses:
     def test_extras_use_the_food_default_portion(
         self, api: APIClient, catalog: dict[str, Any], scan: dict[str, Any]
     ) -> None:
-        Food.objects.filter(pk=catalog["fish"].pk).update(default_portion_g=120)
+        banana = nutrition.save_food(food=Food(name={"fr": "Banane"}, kcal=90, status=ContentStatus.PUBLISHED))
+        Food.objects.filter(pk=banana.pk).update(default_portion_g=120)
         body = self._run_with(
             api,
             scan,
             {
                 "dishes": [{"label": "Attiéké poisson", "portion": "petite", "confidence": 0.9}],
-                "extras": [{"label": "poisson grillé", "portion": "tres_grande", "confidence": 0.8}],
+                "extras": [
+                    {"label": "banane", "portion": "tres_grande", "confidence": 0.8},
+                    # Déjà dans la fiche du plat : pas compté deux fois.
+                    {"label": "poisson grillé", "portion": "normale", "confidence": 0.8},
+                ],
             },
         )
         assert [i["grams"] for i in body["items"]] == [150.0, 90.0, 240.0]

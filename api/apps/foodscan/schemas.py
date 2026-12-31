@@ -38,7 +38,7 @@ def clean_label(value: str | None) -> str:
         return ""
     # « maf\x00e9 », « b\x0153uf » : un « \u00e9 », un « \u0153 » mal échappés par l'IA (octet de poids fort
     # devenu caractère de contrôle), réparés avant de retirer les caractères de contrôle.
-    text = re.sub(r"([\x00-\x1f])([0-9a-fA-F]{2})", lambda m: chr(ord(m.group(1)) * 256 + int(m.group(2), 16)), value)
+    text = re.sub(r"([\x00-\x08])([0-9a-fA-F]{2})", lambda m: chr(ord(m.group(1)) * 256 + int(m.group(2), 16)), value)
     text = re.sub(r"[\x00-\x1f\x7f`{}<>\[\]]", " ", text)
     text = re.sub(r"\s+", " ", text).strip()
     return text[:MAX_LABEL_LENGTH]

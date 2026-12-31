@@ -671,6 +671,7 @@
       "devices": "Signed-in devices",
       "device_current": "Current",
       "device_this": "{name} · this device",
+      "device_unnamed": "{platform, select, ios {iOS device} web {Web browser} other {Android device}}",
       "device_seen": "Last seen {date}",
       "device_seen_in": "{city} · last seen {date}",
       "device_revoke": "Sign out",

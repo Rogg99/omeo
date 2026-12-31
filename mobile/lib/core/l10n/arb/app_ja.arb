@@ -598,6 +598,7 @@
   "appProfileDevices": "Signed-in devices",
   "appProfileDeviceCurrent": "Current",
   "appProfileDeviceThis": "{name} · this device",
+  "appProfileDeviceUnnamed": "{platform, select, ios {iOS device} web {Web browser} other {Android device}}",
   "appProfileDeviceSeen": "Last seen {date}",
   "appProfileDeviceSeenIn": "{city} · last seen {date}",
   "appProfileDeviceRevoke": "Sign out",

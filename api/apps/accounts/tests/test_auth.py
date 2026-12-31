@@ -8,6 +8,7 @@ from typing import Any
 
 import pytest
 from django.core import mail
+from django.utils import timezone
 from freezegun import freeze_time
 from rest_framework.test import APIClient
 
@@ -126,6 +127,30 @@ class TestLogin:
         assert response.status_code == 403
         assert response.json()["code"] == "account_suspended"
         assert "support_url" in response.json()["meta"]
+
+    def test_same_device_replaces_its_session(self, anon: APIClient, user: User) -> None:
+        device = {"name": "Samsung SM-A515F", "platform": "android", "fingerprint": "f" * 64}
+        for _ in range(3):
+            body = {"email": user.email, "password": PASSWORD, "device": device}
+            assert anon.post("/api/v1/auth/login", body, format="json").status_code == 200
+        other = {**device, "name": "Google Pixel 8", "fingerprint": "e" * 64}
+        body = {"email": user.email, "password": PASSWORD, "device": other}
+        assert anon.post("/api/v1/auth/login", body, format="json").status_code == 200
+        active = Session.objects.filter(user=user, revoked_at__isnull=True)
+        assert sorted(active.values_list("device_name", flat=True)) == ["Google Pixel 8", "Samsung SM-A515F"]
+        assert Session.objects.filter(user=user, revoked_reason="replaced").count() == 2
+
+    def test_expired_session_not_listed(self, user: User) -> None:
+        client = login_client(user)
+        Session.objects.create(
+            user=user,
+            refresh_jti="old",
+            device_name="Ancien téléphone",
+            last_used_at=timezone.now() - timedelta(days=90),
+            expires_at=timezone.now() - timedelta(days=1),
+        )
+        names = [s["device_name"] for s in client.get("/api/v1/me/sessions").json()]
+        assert "Ancien téléphone" not in names
 
     def test_rate_limited(self, anon: APIClient, user: User) -> None:
         for _ in range(5):

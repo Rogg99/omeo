@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:omeo/core/api/api_providers.dart';
+import 'package:omeo/features/auth/data/device_identity.dart';
 import 'package:omeo_api/omeo_api.dart';
 import 'package:omeo_client/api_failure.dart';
 
@@ -34,27 +35,60 @@ abstract interface class AuthRepository {
 
 /// Implémentation sur l'API réelle.
 final class AuthApiRepository implements AuthRepository {
-  const AuthApiRepository(this._auth, this._account, this._content);
+  const AuthApiRepository(
+    this._auth,
+    this._account,
+    this._content, {
+    required Future<DeviceInfo?> Function() device,
+  }) : _device = device;
 
   final AuthApi _auth;
+  final Future<DeviceInfo?> Function() _device;
   final AccountApi _account;
   final ContentApi _content;
 
   @override
-  Future<AuthResult> login({required String email, required String password}) =>
-      guardApi(
-        () => _auth.login(
-          loginRequest: LoginRequest(email: email, password: password),
+  Future<AuthResult> login({
+    required String email,
+    required String password,
+  }) async {
+    final device = await _device();
+    return guardApi(
+      () => _auth.login(
+        loginRequest: LoginRequest(
+          email: email,
+          password: password,
+          device: device,
         ),
-      );
+      ),
+    );
+  }
 
   @override
-  Future<AuthResult> register(RegisterRequest request) =>
-      guardApi(() => _auth.register(registerRequest: request));
+  Future<AuthResult> register(RegisterRequest request) async {
+    final device = await _device();
+    return guardApi(
+      () => _auth.register(
+        registerRequest: RegisterRequest.fromJson({
+          ...request.toJson(),
+          'device': ?device?.toJson(),
+        }),
+      ),
+    );
+  }
 
   @override
-  Future<AuthResult> socialAuth(SocialAuthRequest request) =>
-      guardApi(() => _auth.socialAuth(socialAuthRequest: request));
+  Future<AuthResult> socialAuth(SocialAuthRequest request) async {
+    final device = await _device();
+    return guardApi(
+      () => _auth.socialAuth(
+        socialAuthRequest: SocialAuthRequest.fromJson({
+          ...request.toJson(),
+          'device': ?device?.toJson(),
+        }),
+      ),
+    );
+  }
 
   @override
   Future<void> logout({required bool allDevices}) => guardApi(
@@ -120,5 +154,9 @@ final authRepositoryProvider = Provider<AuthRepository>((ref) {
     api.getAuthApi(),
     api.getAccountApi(),
     api.getContentApi(),
+    // Sans infos d'appareil (plugin en échec), la connexion passe quand même.
+    device: () => ref
+        .read(loginDeviceProvider.future)
+        .then<DeviceInfo?>((d) => d, onError: (Object _) => null),
   );
 });

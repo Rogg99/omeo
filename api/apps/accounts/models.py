@@ -169,6 +169,8 @@ class Session(BaseModel):
     refresh_jti = models.CharField(max_length=64, unique=True)
     mfa_verified_at = models.DateTimeField(null=True, blank=True)
     device_name = models.CharField(max_length=80, blank=True)
+    # Empreinte hachée de l'installation : une nouvelle connexion du même appareil remplace son ancienne session
+    device_fingerprint = models.CharField(max_length=128, blank=True, db_index=True)
     platform = models.CharField(max_length=8, choices=Platform.choices, default=Platform.ANDROID)
     app_version = models.CharField(max_length=20, blank=True)
     ip = models.GenericIPAddressField(null=True, blank=True)

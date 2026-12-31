@@ -2127,6 +2127,14 @@
       }
     }
   },
+  "appProfileDeviceUnnamed": "{platform, select, ios {Appareil iOS} web {Navigateur web} other {Appareil Android}}",
+  "@appProfileDeviceUnnamed": {
+    "placeholders": {
+      "platform": {
+        "type": "String"
+      }
+    }
+  },
   "appProfileDeviceSeen": "Vu le {date}",
   "@appProfileDeviceSeen": {
     "placeholders": {

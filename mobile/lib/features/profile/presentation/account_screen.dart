@@ -247,22 +247,25 @@ class _Sessions extends ConsumerWidget {
       );
     }
 
+    // Anciennes sessions, ouvertes avant l'envoi du modèle de l'appareil.
+    String name(Session s) => s.deviceName.trim().isEmpty
+        ? l.appProfileDeviceUnnamed(s.platform)
+        : s.deviceName;
+
     return OmeoList(
       children: [
         for (final s in sessions)
           OmeoListTile(
             icon: OmeoIcons.phone,
             iconTone: OmeoTone.neutral,
-            title: s.current
-                ? l.appProfileDeviceThis(s.deviceName)
-                : s.deviceName,
+            title: s.current ? l.appProfileDeviceThis(name(s)) : name(s),
             subtitle: s.city == null
                 ? l.appProfileDeviceSeen(
-                    context.mediumDate(s.lastUsedAt.toLocal()),
+                    context.dateTime(s.lastUsedAt.toLocal()),
                   )
                 : l.appProfileDeviceSeenIn(
                     s.city!,
-                    context.mediumDate(s.lastUsedAt.toLocal()),
+                    context.dateTime(s.lastUsedAt.toLocal()),
                   ),
             showChevron: false,
             trailing: s.current
@@ -271,7 +274,7 @@ class _Sessions extends ConsumerWidget {
                     style: TextButton.styleFrom(foregroundColor: t.danger),
                     onPressed: revoking ? null : () => unawaited(revoke(s)),
                     child: Semantics(
-                      label: l.appProfileDeviceRevokeLabel(s.deviceName),
+                      label: l.appProfileDeviceRevokeLabel(name(s)),
                       excludeSemantics: true,
                       child: Text(l.appProfileDeviceRevoke),
                     ),

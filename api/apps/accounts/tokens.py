@@ -78,10 +78,16 @@ def open_session(
     device = device or {}
     now = timezone.now()
     platform = "admin" if user.is_staff else (device.get("platform") or "android")
+    fingerprint = str(device.get("fingerprint") or "")[:128]
+    if fingerprint:
+        Session.objects.filter(user=user, device_fingerprint=fingerprint, revoked_at__isnull=True).update(
+            revoked_at=now, revoked_reason="replaced"
+        )
     session = Session.objects.create(
         user=user,
         refresh_jti=uuid7().hex,
         device_name=(device.get("name") or "")[:80],
+        device_fingerprint=fingerprint,
         platform=platform,
         app_version=(device.get("app_version") or "")[:20],
         ip=ip,

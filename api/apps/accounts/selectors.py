@@ -7,6 +7,7 @@ from typing import Any
 from django.core.cache import cache
 from django.db.models import Q, QuerySet
 from django.db.models.fields.json import KT
+from django.utils import timezone
 
 from apps.accounts.models import (
     NON_WITHDRAWABLE_CONSENTS,
@@ -157,7 +158,10 @@ def search_cities(*, q: str | None, country: str | None, limit: int = 20) -> Que
 
 
 def active_sessions(user: User) -> QuerySet[Session]:
-    return Session.objects.filter(user=user, revoked_at__isnull=True).order_by("-last_used_at")
+    # Une session expirée ne peut plus se renouveler : elle n'est plus un appareil connecté
+    return Session.objects.filter(user=user, revoked_at__isnull=True, expires_at__gt=timezone.now()).order_by(
+        "-last_used_at"
+    )
 
 
 def export_account(user: User) -> list[dict[str, Any]]:

@@ -189,6 +189,40 @@ class TestAnalyses:
         )
         assert body["dish"]["id"] == str(catalog["dish"].pk)
 
+    def test_a_bare_label_takes_the_plainest_dish(
+        self, api: APIClient, catalog: dict[str, Any], scan: dict[str, Any]
+    ) -> None:
+        rice = nutrition.save_food(food=Food(name={"fr": "Riz blanc cru"}, kcal=360, status=ContentStatus.PUBLISHED))
+        # Créé d'abord : à mots égaux, l'ordre de création ne doit plus trancher.
+        fancy = Dish.objects.create(
+            name={"fr": "Riz cantonnais avec poisson et vermicelles"}, country="BF", status="published"
+        )
+        plain = Dish.objects.create(name={"fr": "Riz blanc"}, country="MG", status="published")
+        for dish in (fancy, plain):
+            DishComponent.objects.create(dish=dish, food=rice, grams=100)
+            nutrition.refresh_dish(dish=dish)
+        body = self._run_with(api, scan, {"dishes": [{"label": "riz", "confidence": 0.9}]})
+        assert body["dish"]["id"] == str(plain.pk)
+
+    def test_an_extra_is_the_food_its_label_names(
+        self, api: APIClient, catalog: dict[str, Any], scan: dict[str, Any]
+    ) -> None:
+        # Créé d'abord, et aussi proche de « poulet rôti » que le poulet courant à la similarité de mot.
+        nutrition.save_food(food=Food(name={"fr": "Poulet, cœur, cru"}, kcal=150, status=ContentStatus.PUBLISHED))
+        nutrition.save_food(food=Food(name={"fr": "Poulet"}, kcal=200, status=ContentStatus.PUBLISHED))
+        body = self._run_with(
+            api,
+            scan,
+            {
+                "dishes": [{"label": "Attiéké poisson", "confidence": 0.9}],
+                "extras": [
+                    {"label": "poulet rôti", "confidence": 0.9},
+                    {"label": "morceau de poulet", "confidence": 0.9},
+                ],
+            },
+        )
+        assert [i["label"] for i in body["items"][2:]] == ["Poulet", "Poulet"]
+
     def test_foreign_dish_is_found_and_flagged(
         self, api: APIClient, user: User, catalog: dict[str, Any], scan: dict[str, Any]
     ) -> None:

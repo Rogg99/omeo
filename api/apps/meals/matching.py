@@ -87,7 +87,11 @@ class _Matcher:
         if not candidates:
             return None
         best: Dish = candidates[0]
-        near: list[Dish] = [d for d in candidates if d.similarity >= best.similarity - VARIANT_MARGIN]  # type: ignore[attr-defined]
+        near: list[Dish] = [
+            d
+            for d in candidates
+            if d.exact == best.exact and d.similarity >= best.similarity - VARIANT_MARGIN  # type: ignore[attr-defined]
+        ]
         if len(near) == 1 or not seen:
             return best
         # Tri stable : à recouvrement égal, l'ordre de `dish_candidates` (pays d'abord) tient.

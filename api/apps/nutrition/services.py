@@ -28,6 +28,8 @@ from apps.nutrition.models import DailySummary, Dish, FavoriteDish, Food, Nutrit
 MATCH_THRESHOLD: Final = 0.45
 # Un plat du pays de l'utilisateur l'emporte s'il est presque aussi proche que le meilleur résultat.
 LOCAL_PREFERENCE_MARGIN: Final = 0.05
+# Similarité de mot au-delà de laquelle tous les mots du libellé sont retrouvés.
+STRONG_MATCH: Final = 0.9
 
 
 # ───────────────────────── Objectifs ─────────────────────────
@@ -219,54 +221,75 @@ def refresh_dish(*, dish: Dish) -> Dish:
     return dish
 
 
-def match_food(*, label: str, threshold: float = MATCH_THRESHOLD) -> Food | None:
-    """Aliment publié le plus proche d'un libellé (noms et autres noms, sans accents), au-dessus du seuil."""
-    term = search.normalize(label)
-    if not term:
-        return None
-    # Un nom ou autre nom identique au libellé passe devant (« poulet » : l'aliment courant, pas le cœur de poulet),
-    # puis la similarité de mot, puis celle du nom entier pour départager les variantes.
-    exact = (
+def _exact(term: str) -> Q:
+    """Un nom ou un autre nom identique au terme, dans un texte de recherche « nom | alias | … »."""
+    return (
         Q(search_text=term)
         | Q(search_text__startswith=f"{term} | ")
         | Q(search_text__endswith=f" | {term}")
         | Q(search_text__contains=f" | {term} | ")
     )
-    return (
-        Food.objects.filter(status=ContentStatus.PUBLISHED)
-        .annotate(
-            similarity=TrigramWordSimilarity(term, "search_text"),
-            whole=TrigramSimilarity("search_text", term),
-            exact=Case(When(exact, then=Value(1)), default=Value(0), output_field=IntegerField()),
-        )
-        .filter(similarity__gte=threshold)
-        .order_by("-exact", "-similarity", "-whole", "id")
-        .first()
-    )
+
+
+def _ranked(queryset: Any, term: str) -> Any:
+    # Nom identique d'abord, puis la similarité de mot, puis celle du texte entier : à mots égaux,
+    # le nom le plus court l'emporte (« riz » : le riz blanc, pas le riz cantonnais au poisson).
+    return queryset.annotate(
+        similarity=TrigramWordSimilarity(term, "search_text"),
+        whole=TrigramSimilarity("search_text", term),
+        exact=Case(When(_exact(term), then=Value(1)), default=Value(0), output_field=IntegerField()),
+    ).order_by("-exact", "-similarity", "-whole", "id")
+
+
+def food_by_name(*, label: str) -> Food | None:
+    """Aliment publié dont un nom est exactement le libellé (sans accents ni casse)."""
+    term = search.normalize(label)
+    if not term:
+        return None
+    return Food.objects.filter(_exact(term), status=ContentStatus.PUBLISHED).order_by("id").first()
+
+
+def match_food(*, label: str, threshold: float = MATCH_THRESHOLD) -> Food | None:
+    """
+    Aliment publié le plus proche d'un libellé (noms et autres noms, sans accents), au-dessus du seuil.
+
+    Sans nom identique ni correspondance franche, l'aliment nommé dans le libellé fait foi : « poulet rôti » est du
+    poulet courant, pas le cœur de poulet qu'un « poulet » isolé rapprocherait autant.
+    """
+    term = search.normalize(label)
+    if not term:
+        return None
+    best = _ranked(Food.objects.filter(status=ContentStatus.PUBLISHED), term).filter(similarity__gte=threshold).first()
+    if best is not None and (best.exact or best.similarity >= STRONG_MATCH):
+        return best
+    words = term.split()
+    for size in range(len(words) - 1, 0, -1):
+        for start in range(len(words) - size + 1):  # « morceau de poulet » : « poulet », pas « morceau »
+            named = food_by_name(label=" ".join(words[start : start + size]))
+            if named is not None:
+                return named
+    return best
 
 
 def dish_candidates(
     *, label: str, country: str | None, threshold: float = MATCH_THRESHOLD, limit: int = 5
 ) -> list[Any]:
     """
-    Plats publiés proches d'un libellé, le meilleur en tête (attribut `similarity`).
+    Plats publiés proches d'un libellé, le meilleur en tête (attributs `similarity`, `exact`).
 
     Un plat du pays de l'utilisateur passe devant s'il est presque aussi proche que le meilleur
-    (marge fixe) : un plat étranger ne l'emporte que s'il est nettement plus proche, jamais parce
-    que l'IA aurait deviné son origine.
+    (marge fixe) et pas moins exact : un plat étranger ne l'emporte que s'il est nettement plus
+    proche, jamais parce que l'IA aurait deviné son origine.
     """
     term = search.normalize(label)
     if not term:
         return []
-    rows: list[Any] = list(
-        Dish.objects.filter(status=ContentStatus.PUBLISHED)
-        .annotate(similarity=TrigramWordSimilarity(term, "search_text"))
-        .filter(similarity__gte=threshold)
-        .order_by("-similarity", "id")[:limit]
-    )
+    queryset = _ranked(Dish.objects.filter(status=ContentStatus.PUBLISHED), term).filter(similarity__gte=threshold)
+    rows: list[Any] = list(queryset[:limit])
     if country and rows:
-        floor = rows[0].similarity - LOCAL_PREFERENCE_MARGIN
-        local = [d for d in rows if d.country == country and d.similarity >= floor]
+        top = rows[0]
+        floor = top.similarity - LOCAL_PREFERENCE_MARGIN
+        local = [d for d in rows if d.country == country and d.exact >= top.exact and d.similarity >= floor]
         rows = local + [d for d in rows if d not in local]
     return rows
 

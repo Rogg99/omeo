@@ -11,6 +11,8 @@ from apps.accounts.models import User
 from apps.core.i18n import to_django_locale
 
 SEND_ACCOUNT_EMAIL_TASK = "apps.accounts.tasks.send_account_email"
+# Mise en file pendant une requête HTTP : une seule nouvelle tentative, rapide, pour ne jamais la bloquer.
+_PUBLISH_RETRY = {"max_retries": 1, "interval_start": 0, "interval_step": 0.5, "interval_max": 0.5}
 
 
 def _link(path: str, token: str) -> str:
@@ -42,4 +44,8 @@ def _render(user: User, kind: str, token: str) -> tuple[str, str]:
 
 def send(*, user: User, kind: str, token: str, to: str | None = None) -> None:
     subject, body = _render(user, kind, token)
-    current_app.send_task(SEND_ACCOUNT_EMAIL_TASK, kwargs={"to": to or user.email, "subject": subject, "body": body})
+    current_app.send_task(
+        SEND_ACCOUNT_EMAIL_TASK,
+        kwargs={"to": to or user.email, "subject": subject, "body": body},
+        retry_policy=_PUBLISH_RETRY,
+    )

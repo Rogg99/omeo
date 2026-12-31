@@ -311,6 +311,8 @@ EMAIL_USE_SSL = env.bool("EMAIL_USE_SSL", default=False)  # TLS direct (port 465
 
 # ───────────────────────── Celery ─────────────────────────
 CELERY_BROKER_URL = env("REDIS_URL", default="redis://localhost:6379/0")
+# Broker injoignable : la mise en file échoue vite au lieu de bloquer la requête HTTP.
+CELERY_BROKER_TRANSPORT_OPTIONS = {"socket_connect_timeout": 3, "socket_timeout": 5}
 CELERY_TIMEZONE = "UTC"
 CELERY_TASK_ACKS_LATE = True
 CELERY_TASK_REJECT_ON_WORKER_LOST = True

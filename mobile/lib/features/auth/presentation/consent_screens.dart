@@ -298,7 +298,19 @@ class VerifyEmailBanner extends ConsumerWidget {
                             ),
                     );
                   },
-            child: Text(l.appAuthVerifyEmailResend),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(l.appAuthVerifyEmailResend),
+                if (resend.isLoading) ...[
+                  const SizedBox(width: 8),
+                  const SizedBox.square(
+                    dimension: 14,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  ),
+                ],
+              ],
+            ),
           ),
         ],
       ),

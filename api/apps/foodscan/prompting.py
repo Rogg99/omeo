@@ -25,7 +25,7 @@ from typing import Any
 
 from apps.foodscan.schemas import ConfusionHint, DishHint, clean_label
 
-PROMPT_VERSION = "foodscan-v2.3"
+PROMPT_VERSION = "foodscan-v2.4"
 
 LANGUAGE_NAMES = {
     "fr": "français",
@@ -85,9 +85,12 @@ RULES = """RÈGLES :
   carottes et poivrons = poulet DG ; semoule de blé fine jaune pâle sous
   pois chiches, raisins ou légumes = couscous de semoule (« couscous tfaya » si
   oignons caramélisés et raisins secs, « couscous aux sept légumes » sinon) ;
-  riz brisé brun-rouge (il peut ressembler à une semoule) en dôme avec un gros
-  poisson farci et des légumes entiers (carotte, chou, manioc, aubergine,
-  gombo) = thiéboudienne ; pain orangé-jaune
+  dôme de grains brun-rouge avec un gros poisson entier farci et des légumes
+  entiers (carotte, chou, manioc, aubergine, petite tomate amère jaune, gombo),
+  souvent des crevettes = thiéboudienne, MÊME si le grain a l'air d'une
+  semoule ou d'un couscous : c'est du riz brisé, et ce poisson avec ces légumes
+  désigne le thiéboudienne, jamais un couscous de mil ; le poisson et les
+  légumes vont dans ses composants visibles, pas en extras ; pain orangé-jaune
   de pâte de haricots cuit dans des feuilles de bananier = koki ; ragoûts posés
   sur une injera = wat (« misir wat » lentilles rouges, « doro wat » poulet,
   « shiro » purée de pois, « gomen » chou vert, « tibs » viande sautée).

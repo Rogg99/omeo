@@ -15,9 +15,12 @@ from django.core.mail.backends.smtp import EmailBackend as SmtpEmailBackend
 
 
 class EmailBackend(SmtpEmailBackend):
+    # Remplace le cached_property de Django (absent des stubs), avec le même certificat client.
     @cached_property
     def ssl_context(self) -> ssl.SSLContext:
-        context = super().ssl_context
+        context = ssl.create_default_context()
+        if self.ssl_certfile:
+            context.load_cert_chain(self.ssl_certfile, self.ssl_keyfile)
         if not settings.EMAIL_SSL_VERIFY:
             context.check_hostname = False
             context.verify_mode = ssl.CERT_NONE

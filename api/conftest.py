@@ -54,9 +54,13 @@ def pytest_configure(config: pytest.Config) -> None:
     """Isole chaque lancement : plusieurs sessions peuvent tester en même temps sur la même machine.
 
     - cache en mémoire du processus : `cache.clear()` ne vide plus le Redis partagé (dev, autres lancements) ;
-    - pas d'appel au site pour invalider son cache (le conteneur web n'est pas démarré pendant les tests).
+    - pas d'appel au site pour invalider son cache (le conteneur web n'est pas démarré pendant les tests) ;
+    - aucun message au vrai bot Telegram (le `.env` local porte son jeton) : un test qui l'exerce pose le sien.
     """
     django_settings.CACHES = {"default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"}}
+    django_settings.TELEGRAM_BOT_TOKEN = ""
+    django_settings.TELEGRAM_CHAT_IDS = []
+    django_settings.TELEGRAM_FINANCE_CHAT_IDS = []
     django_settings.REVALIDATE_SECRET = ""
     django_settings.WEB_INTERNAL_URL = ""
 

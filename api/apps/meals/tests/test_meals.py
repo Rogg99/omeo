@@ -195,9 +195,12 @@ class TestAnalyses:
         rice = nutrition.save_food(food=Food(name={"fr": "Riz blanc cru"}, kcal=360, status=ContentStatus.PUBLISHED))
         # Créé d'abord : à mots égaux, l'ordre de création ne doit plus trancher.
         fancy = Dish.objects.create(
-            name={"fr": "Riz cantonnais avec poisson et vermicelles"}, country="BF", status="published"
+            name={"fr": "Riz cantonnais avec poisson et vermicelles"},
+            country="BF",
+            standard_portion_g=300,
+            status="published",
         )
-        plain = Dish.objects.create(name={"fr": "Riz blanc"}, country="MG", status="published")
+        plain = Dish.objects.create(name={"fr": "Riz blanc"}, country="MG", standard_portion_g=300, status="published")
         for dish in (fancy, plain):
             DishComponent.objects.create(dish=dish, food=rice, grams=100)
             nutrition.refresh_dish(dish=dish)

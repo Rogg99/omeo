@@ -4641,5 +4641,34 @@
     }
   },
   "appYearReviewTopDishes": "Tes plats préférés",
-  "@appYearReviewTopDishes": {}
+  "@appYearReviewTopDishes": {},
+  "appPromoCta": "J'en profite",
+  "@appPromoCta": {},
+  "appPromoUntil": "Jusqu'au {date}",
+  "@appPromoUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "appPromoCode": "Code {code}",
+  "@appPromoCode": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "appPromoApplied": "Code {code} appliqué : {label}",
+  "@appPromoApplied": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      },
+      "label": {
+        "type": "String"
+      }
+    }
+  }
 }

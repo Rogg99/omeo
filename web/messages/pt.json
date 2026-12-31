@@ -621,6 +621,16 @@
       "unsubscribe_done_title": "Inscrição cancelada",
       "unsubscribe_done_body": "Você não receberá mais as versões beta.",
       "token_invalid": "Este link é inválido ou expirou. Inscreva-se novamente na página do programa beta."
+    },
+    "unsubscribe": {
+      "title": "Stop receiving offers",
+      "body": "You will no longer receive offers or promotions from Omeo, by email or in the app. Account emails (security, payments) continue.",
+      "submit": "Unsubscribe",
+      "sending": "Unsubscribing…",
+      "invalid": "This link is invalid. You can turn offers off in the app: Profile › Settings › Privacy.",
+      "missing": "This link is incomplete. Open the link you received by email.",
+      "done_title": "Done",
+      "done_body": "You will no longer receive offers. You can turn them back on anytime in the app."
     }
   }
 }

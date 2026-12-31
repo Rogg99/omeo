@@ -621,6 +621,16 @@
       "unsubscribe_done_title": "Désinscription faite",
       "unsubscribe_done_body": "Tu ne recevras plus les versions bêta.",
       "token_invalid": "Ce lien est invalide ou a expiré. Inscris-toi à nouveau depuis la page du programme bêta."
+    },
+    "unsubscribe": {
+      "title": "Ne plus recevoir les offres",
+      "body": "Tu ne recevras plus d'offres ni de promotions d'Omeo, par email comme dans l'app. Les emails de ton compte (sécurité, paiements) continuent.",
+      "submit": "Me désinscrire",
+      "sending": "Désinscription…",
+      "invalid": "Ce lien est invalide. Tu peux couper les offres depuis l'app : Profil › Réglages › Confidentialité.",
+      "missing": "Ce lien est incomplet. Ouvre le lien reçu par email.",
+      "done_title": "C'est fait",
+      "done_body": "Tu ne recevras plus d'offres. Tu peux les réactiver à tout moment depuis l'app."
     }
   }
 }

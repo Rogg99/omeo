@@ -9,7 +9,7 @@ import { load, requirePermission } from "@/server/auth";
 import source from "@/server/data/source";
 
 import { MarketingTabs } from "./MarketingTabs";
-import { DecisionButtons, FreezeForm, LiftFreezeButton, MomentToggle } from "./MarketingActions";
+import { DecisionButtons, FreezeForm, LiftFreezeButton, MomentPromoEditor, MomentToggle } from "./MarketingActions";
 
 export async function generateMetadata(): Promise<Metadata> {
   return { title: (await getTranslations("admin.nav"))("marketing") };
@@ -95,7 +95,7 @@ export default async function MarketingPage() {
           </div>
           {upcoming.length === 0 ? <p className="faint">{t("no_moment")}</p> : null}
           {upcoming.map((m) => (
-            <div key={m.id} className="list-i">
+            <div key={m.id} className="list-i" style={{ flexWrap: "wrap" }}>
               <span style={{ width: 110 }} className="num small">
                 {m.starts_on}
               </span>
@@ -107,6 +107,7 @@ export default async function MarketingPage() {
               {manage && (m.status === "planned" || m.status === "suspended") ? (
                 <MomentToggle id={m.id} suspended={m.status === "suspended"} />
               ) : null}
+              {manage && m.status !== "done" ? <MomentPromoEditor moment={m} /> : null}
             </div>
           ))}
         </section>

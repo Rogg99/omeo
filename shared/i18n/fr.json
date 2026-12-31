@@ -1412,6 +1412,12 @@
       "best_streak": "Meilleure série : {count, plural, one {# jour} other {# jours}}",
       "badges": "{count, plural, one {# badge gagné} other {# badges gagnés}}",
       "top_dishes": "Tes plats préférés"
+    },
+    "promo": {
+      "cta": "J'en profite",
+      "until": "Jusqu'au {date}",
+      "code": "Code {code}",
+      "applied": "Code {code} appliqué : {label}"
     }
   },
   "web": {
@@ -1976,6 +1982,16 @@
       "unsubscribe_done_title": "Désinscription faite",
       "unsubscribe_done_body": "Tu ne recevras plus les versions bêta.",
       "token_invalid": "Ce lien est invalide ou a expiré. Inscris-toi à nouveau depuis la page du programme bêta."
+    },
+    "unsubscribe": {
+      "title": "Ne plus recevoir les offres",
+      "body": "Tu ne recevras plus d'offres ni de promotions d'Omeo, par email comme dans l'app. Les emails de ton compte (sécurité, paiements) continuent.",
+      "submit": "Me désinscrire",
+      "sending": "Désinscription…",
+      "invalid": "Ce lien est invalide. Tu peux couper les offres depuis l'app : Profil › Réglages › Confidentialité.",
+      "missing": "Ce lien est incomplet. Ouvre le lien reçu par email.",
+      "done_title": "C'est fait",
+      "done_body": "Tu ne recevras plus d'offres. Tu peux les réactiver à tout moment depuis l'app."
     }
   },
   "admin": {
@@ -3399,7 +3415,19 @@
       "survey_answers": "Réponses (90 jours)",
       "survey_average": "Note moyenne",
       "reports": "Rapports mensuels",
-      "no_report": "Aucun rapport pour le moment."
+      "no_report": "Aucun rapport pour le moment.",
+      "promo_edit": "Promotion",
+      "promo_code": "Code promo",
+      "promo_code_help": "Un code existant (Facturation › Codes promo). Vide : pas de promotion.",
+      "audience": "Public",
+      "audience_all": "Tout le monde",
+      "audience_free": "Sans forfait Plus",
+      "deeplink": "Écran ouvert par la notification",
+      "deeplink_none": "Aucun",
+      "poster": "Affiche",
+      "poster_current": "Affiche en place",
+      "save": "Enregistrer",
+      "promo_tag": "Promo {code}"
     }
   },
   "annot": {

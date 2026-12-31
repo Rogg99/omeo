@@ -1298,5 +1298,9 @@
   "appYearReviewHeadline": "{name}, your {year} with Omeo",
   "appYearReviewBestStreak": "Best streak: {count, plural, one {{count} day} other {{count} days}}",
   "appYearReviewBadges": "{count, plural, one {{count} badge earned} other {{count} badges earned}}",
-  "appYearReviewTopDishes": "Your favourite dishes"
+  "appYearReviewTopDishes": "Your favourite dishes",
+  "appPromoCta": "Get the offer",
+  "appPromoUntil": "Until {date}",
+  "appPromoCode": "Code {code}",
+  "appPromoApplied": "Code {code} applied: {label}"
 }

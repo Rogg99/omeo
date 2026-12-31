@@ -62,6 +62,9 @@ const state: {
       religious: true,
       weight: 90,
       deeplink: "",
+      promo_code: null,
+      poster_url: null,
+      audience: "all",
       status: "planned",
       steps_done: [],
     },
@@ -78,6 +81,9 @@ const state: {
       religious: false,
       weight: 70,
       deeplink: "",
+      promo_code: null,
+      poster_url: null,
+      audience: "all",
       status: "planned",
       steps_done: [],
     },
@@ -155,7 +161,9 @@ export const marketingMock: MarketingRepository = {
     run(ctx, { permission: "marketing.manage" }, ({ staff }) => {
       const moment = state.moments.find((m) => m.id === momentId);
       if (!moment) return problem(404, "not_found");
-      Object.assign(moment, patch);
+      const { poster_upload_id: poster, ...rest } = patch;
+      Object.assign(moment, rest);
+      if (poster !== undefined) moment.poster_url = poster ? "/mock/poster.jpg" : null;
       if (patch.starts_on) moment.is_lunar = false;
       audit(staff, "marketing.moment.update", { type: "moment", id: momentId }, null, { ...patch });
       return moment;

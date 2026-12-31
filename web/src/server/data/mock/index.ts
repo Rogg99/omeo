@@ -275,6 +275,7 @@ const source: DataSource = {
     // Démo : tout jeton est accepté, sauf « expired » (lien expiré).
     verifyEmail: (token) => (token === "expired" ? fail(fieldError("token", "invalid", "Invalid or expired link")) : respond(null)),
     resetPassword: (token) => (token === "expired" ? fail(fieldError("token", "invalid", "Invalid or expired link")) : respond(null)),
+    unsubscribeMarketing: (token) => (token === "expired" ? fail(fieldError("token", "invalid", "Invalid link")) : respond(null)),
   },
 
   billing: {

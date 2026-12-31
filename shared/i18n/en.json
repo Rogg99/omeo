@@ -1408,6 +1408,12 @@
       "best_streak": "Best streak: {count, plural, one {# day} other {# days}}",
       "badges": "{count, plural, one {# badge earned} other {# badges earned}}",
       "top_dishes": "Your favourite dishes"
+    },
+    "promo": {
+      "cta": "Get the offer",
+      "until": "Until {date}",
+      "code": "Code {code}",
+      "applied": "Code {code} applied: {label}"
     }
   },
   "web": {
@@ -1972,6 +1978,16 @@
       "unsubscribe_done_title": "Unsubscribed",
       "unsubscribe_done_body": "You will no longer receive beta versions.",
       "token_invalid": "This link is invalid or has expired. Sign up again from the beta program page."
+    },
+    "unsubscribe": {
+      "title": "Stop receiving offers",
+      "body": "You will no longer receive offers or promotions from Omeo, by email or in the app. Account emails (security, payments) continue.",
+      "submit": "Unsubscribe",
+      "sending": "Unsubscribing…",
+      "invalid": "This link is invalid. You can turn offers off in the app: Profile › Settings › Privacy.",
+      "missing": "This link is incomplete. Open the link you received by email.",
+      "done_title": "Done",
+      "done_body": "You will no longer receive offers. You can turn them back on anytime in the app."
     }
   },
   "admin": {
@@ -2442,7 +2458,19 @@
       "survey_answers": "Answers (90 days)",
       "survey_average": "Average score",
       "reports": "Monthly reports",
-      "no_report": "No report yet."
+      "no_report": "No report yet.",
+      "promo_edit": "Promotion",
+      "promo_code": "Promo code",
+      "promo_code_help": "An existing code (Billing › Promo codes). Empty: no promotion.",
+      "audience": "Audience",
+      "audience_all": "Everyone",
+      "audience_free": "Without Plus",
+      "deeplink": "Screen opened by the notification",
+      "deeplink_none": "None",
+      "poster": "Poster",
+      "poster_current": "Poster in place",
+      "save": "Save",
+      "promo_tag": "Promo {code}"
     }
   },
   "annot": {

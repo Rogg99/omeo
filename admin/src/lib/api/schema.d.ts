@@ -3833,6 +3833,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/me/promo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Promotion du temps fort en cours qui vise l'usager (bannière, prix barré), ou null */
+        get: operations["getCurrentPromo"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/marketing/unsubscribe": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Retire le consentement aux offres (lien signé des emails promotionnels) */
+        post: operations["unsubscribeMarketing"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/partners/unsubscribe": {
         parameters: {
             query?: never;
@@ -7170,6 +7204,16 @@ export interface components {
         };
         /** @enum {string} */
         MarketingMomentKind: "religious" | "health_day" | "national" | "sport" | "season" | "commercial";
+        /**
+         * @description Lien profond que l'app sait ouvrir (liste fermée) ; vide = aucun
+         * @enum {string}
+         */
+        AppDeeplink: "omeo://home" | "omeo://journal" | "omeo://meals/camera" | "omeo://meals/catalog" | "omeo://progress" | "omeo://progress/weight" | "omeo://programs" | "omeo://challenges" | "omeo://recipes" | "omeo://training" | "omeo://sport" | "omeo://rewards" | "omeo://referral" | "omeo://plus" | "omeo://subscription" | "omeo://weekly-card" | "omeo://year-review" | "omeo://help" | "omeo://blog" | "omeo://profile" | "";
+        /**
+         * @description `free` : sans forfait Plus en cours
+         * @enum {string}
+         */
+        MarketingMomentAudience: "all" | "free";
         MarketingMoment: {
             /** Format: uuid */
             id: string;
@@ -7187,6 +7231,10 @@ export interface components {
             religious: boolean;
             weight: number;
             deeplink: string;
+            promo_code: string | null;
+            /** Format: uri */
+            poster_url: string | null;
+            audience: components["schemas"]["MarketingMomentAudience"];
             /** @enum {string} */
             status: "planned" | "preparing" | "running" | "done" | "suspended";
             steps_done: ("prepare" | "partners" | "announce" | "eve" | "day" | "recap" | "measure")[];
@@ -7204,7 +7252,15 @@ export interface components {
             is_lunar?: boolean;
             religious?: boolean;
             weight?: number;
-            deeplink?: string;
+            deeplink?: components["schemas"]["AppDeeplink"];
+            /** @description Code promo existant ; vide ou null = aucun */
+            promo_code?: string | null;
+            /**
+             * Format: uuid
+             * @description Affiche téléversée (média) ; null la retire
+             */
+            poster_upload_id?: string | null;
+            audience?: components["schemas"]["MarketingMomentAudience"];
         };
         MarketingMomentPatch: {
             title?: components["schemas"]["I18nText"];
@@ -7215,9 +7271,39 @@ export interface components {
             /** Format: date */
             ends_on?: string;
             weight?: number;
-            deeplink?: string;
+            deeplink?: components["schemas"]["AppDeeplink"];
+            /** @description Code promo existant ; vide ou null = aucun */
+            promo_code?: string | null;
+            /**
+             * Format: uuid
+             * @description Affiche téléversée (média) ; null la retire
+             */
+            poster_upload_id?: string | null;
+            audience?: components["schemas"]["MarketingMomentAudience"];
             /** @enum {string} */
             status?: "planned" | "suspended";
+        };
+        CurrentPromo: {
+            /** Format: uuid */
+            moment_id: string;
+            /** @description Code à transmettre au paiement web (promo_code) */
+            code: string;
+            title: string;
+            message: string;
+            discount: {
+                /** @enum {string} */
+                kind: "percent" | "amount" | "free_days";
+                /** @description Pourcentage, montant en cents ou nombre de jours */
+                value: number;
+                label: string;
+            };
+            /** @description Forfaits concernés ; vide = tous */
+            plan_codes: string[];
+            /** Format: date */
+            ends_on: string;
+            /** Format: uri */
+            poster_url: string | null;
+            deeplink: string;
         };
         MarketingFreeze: {
             country: string;
@@ -14476,6 +14562,55 @@ export interface operations {
                 };
             };
             404: components["responses"]["NotFound"];
+            429: components["responses"]["RateLimited"];
+        };
+    };
+    getCurrentPromo: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        promo: components["schemas"]["CurrentPromo"] | null;
+                    };
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+        };
+    };
+    unsubscribeMarketing: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    token: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Désinscrit */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: components["responses"]["ValidationError"];
             429: components["responses"]["RateLimited"];
         };
     };

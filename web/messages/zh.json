@@ -621,6 +621,16 @@
       "unsubscribe_done_title": "已退订",
       "unsubscribe_done_body": "你将不再收到测试版。",
       "token_invalid": "该链接无效或已过期。请在测试计划页面重新报名。"
+    },
+    "unsubscribe": {
+      "title": "Stop receiving offers",
+      "body": "You will no longer receive offers or promotions from Omeo, by email or in the app. Account emails (security, payments) continue.",
+      "submit": "Unsubscribe",
+      "sending": "Unsubscribing…",
+      "invalid": "This link is invalid. You can turn offers off in the app: Profile › Settings › Privacy.",
+      "missing": "This link is incomplete. Open the link you received by email.",
+      "done_title": "Done",
+      "done_body": "You will no longer receive offers. You can turn them back on anytime in the app."
     }
   }
 }

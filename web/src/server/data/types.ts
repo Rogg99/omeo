@@ -117,6 +117,8 @@ export interface AuthRepository {
   verifyEmail(token: string, ctx: RequestContext): Promise<Result<null>>;
   /** Lien reçu par email : choisit un nouveau mot de passe. */
   resetPassword(token: string, password: string, ctx: RequestContext): Promise<Result<null>>;
+  /** Lien des emails promotionnels : retire le consentement aux offres. */
+  unsubscribeMarketing(token: string, ctx: RequestContext): Promise<Result<null>>;
 }
 
 /**

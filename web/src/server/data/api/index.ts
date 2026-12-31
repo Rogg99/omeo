@@ -238,6 +238,10 @@ const source: DataSource = {
       const r = await call(() => api.POST("/auth/password/reset", { body: { token, password }, headers: headers(ctx), ...requestInit() }));
       return r.ok ? { ok: true, data: null } : r;
     },
+    unsubscribeMarketing: async (token, ctx) => {
+      const r = await call(() => api.POST("/marketing/unsubscribe", { body: { token }, headers: headers(ctx), ...requestInit() }));
+      return r.ok ? { ok: true, data: null } : r;
+    },
   },
 
   billing: {

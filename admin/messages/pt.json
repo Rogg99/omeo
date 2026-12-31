@@ -1480,7 +1480,19 @@
       "survey_answers": "Answers (90 days)",
       "survey_average": "Average score",
       "reports": "Monthly reports",
-      "no_report": "No report yet."
+      "no_report": "No report yet.",
+      "promo_edit": "Promotion",
+      "promo_code": "Promo code",
+      "promo_code_help": "An existing code (Billing › Promo codes). Empty: no promotion.",
+      "audience": "Audience",
+      "audience_all": "Everyone",
+      "audience_free": "Without Plus",
+      "deeplink": "Screen opened by the notification",
+      "deeplink_none": "None",
+      "poster": "Poster",
+      "poster_current": "Poster in place",
+      "save": "Save",
+      "promo_tag": "Promo {code}"
     }
   }
 }

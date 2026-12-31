@@ -10,6 +10,31 @@ import source from "@/server/data/source";
 type S = components["schemas"];
 type SeedResult = { created: number };
 
+/** Liste fermée du contrat (AppDeeplink) : l'app ne sait ouvrir que ces écrans. */
+const APP_DEEPLINKS = [
+  "omeo://home",
+  "omeo://journal",
+  "omeo://meals/camera",
+  "omeo://meals/catalog",
+  "omeo://progress",
+  "omeo://progress/weight",
+  "omeo://programs",
+  "omeo://challenges",
+  "omeo://recipes",
+  "omeo://training",
+  "omeo://sport",
+  "omeo://rewards",
+  "omeo://referral",
+  "omeo://plus",
+  "omeo://subscription",
+  "omeo://weekly-card",
+  "omeo://year-review",
+  "omeo://help",
+  "omeo://blog",
+  "omeo://profile",
+  "",
+] as const satisfies readonly S["AppDeeplink"][];
+
 /** Décision critique validée ou refusée par l'opérateur (journalisée par l'API). */
 export async function resolveDecision(raw: unknown): Promise<ActionResult<S["MarketingDecision"]>> {
   return staffAction(raw, z.object({ id: z.uuid(), decision: z.enum(["approve", "refuse"]) }), (input, ctx) =>
@@ -48,6 +73,10 @@ export async function updateMoment(raw: unknown): Promise<ActionResult<S["Market
       status: z.enum(["planned", "suspended"]).optional(),
       starts_on: z.iso.date().optional(),
       ends_on: z.iso.date().optional(),
+      promo_code: z.string().trim().max(40).nullable().optional(),
+      poster_upload_id: z.uuid().nullable().optional(),
+      audience: z.enum(["all", "free"]).optional(),
+      deeplink: z.enum(APP_DEEPLINKS).optional(),
     }),
     ({ id, ...patch }, ctx) => source.marketing.updateMoment(id, patch, ctx),
   );

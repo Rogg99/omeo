@@ -15,10 +15,13 @@ from django.db import transaction
 from django.utils import timezone
 
 from apps.accounts.models import User
+from apps.billing import subscriptions
+from apps.billing.services import entitlement_for
+from apps.core import storage
 from apps.core.errors import NotFound, ValidationFailed
 from apps.core.i18n import resolve
-from apps.marketing import partners, rules, services, studio
-from apps.marketing.models import Announcement, CountryFreeze, Moment, MomentKind, MomentStatus
+from apps.marketing import partners, promo_email, rules, services, studio
+from apps.marketing.models import Announcement, CountryFreeze, Moment, MomentAudience, MomentKind, MomentStatus
 
 logger = logging.getLogger(__name__)
 
@@ -346,21 +349,30 @@ def _active_refs_for(user: Any, today: date) -> list[rules.MomentRef]:
     ]
 
 
-def run_step(moment: Moment, step: str, *, today: date) -> int:
-    """Exécute une étape du déroulé. Renvoie le nombre de messages envoyés (0 pour les étapes internes)."""
+# Une étape retenue par les heures calmes d'une partie du public reste à faire : la tâche horaire la reprend
+# quand ces usagers entrent dans leur fenêtre locale. Au-delà de ce délai, l'étape est close quoi qu'il arrive.
+STEP_GRACE_DAYS: Final = 1
+
+
+def _in_audience(moment: Moment, user: Any) -> bool:
+    return moment.audience != MomentAudience.FREE or entitlement_for(user).tier != "plus"
+
+
+def run_step(moment: Moment, step: str, *, today: date) -> tuple[int, int]:
+    """Exécute une étape du déroulé. Renvoie (messages envoyés, usagers en attente de leur fenêtre locale)."""
     title = resolve(moment.title, "fr")
     if step == "prepare":
         studio.prepare_moment(moment)
-        return 0
+        return 0, 0
     if step == "partners":
-        return partners.send_moment_kit(moment)
+        return partners.send_moment_kit(moment), 0
     if step == "measure":
         services.decide(action="campaign_underperforming", target_type="moment", target_id=moment.pk, detail={})
-        return 0
-    code = {"announce": "moment_announce", "eve": "moment_eve", "recap": "moment_recap"}.get(step)
-    sent = 0
+        return 0, 0
+    code = {"announce": "moment_announce", "eve": "moment_eve", "recap": "moment_recap", "day": "moment_day"}[step]
+    sent = waiting = 0
     for user in _audience(moment).iterator():
-        if services.country_frozen(services._country(user)):
+        if services.country_frozen(services._country(user)) or not _in_audience(moment, user):
             continue
         kept = {
             m.code
@@ -369,25 +381,41 @@ def run_step(moment: Moment, step: str, *, today: date) -> int:
         if moment.code not in kept:
             continue
         key = f"moment:{moment.code}:{moment.starts_on.isoformat()}:{step}"
+        if services.blocked_reason(user, code) == "quiet_hours":
+            if not services.already_sent(user, key):
+                waiting += 1
+            continue
         if step == "day":
             sent += services.send(
                 user=user,
-                code="moment_day",
+                code=code,
                 dedupe_key=key,
                 title=moment.title,
                 body=moment.message,
                 deeplink=moment.deeplink,
                 kind=f"moment:{moment.code}",
             )
-        elif code:
+            if moment.promo_id is not None:
+                sent += promo_email.send(moment=moment, user=user, dedupe_key=f"{key}:email")
+        else:
             sent += services.send(
                 user=user, code=code, dedupe_key=key, params={"title": title}, kind=f"moment:{moment.code}"
             )
-    return sent
+    return sent, waiting
+
+
+def _step_late(moment: Moment, step: str, today: date) -> bool:
+    anchor = moment.ends_on if step in {"recap", "measure"} else moment.starts_on
+    offset = dict(rules.MOMENT_STEPS)[step]
+    return today > anchor + timedelta(days=offset + STEP_GRACE_DAYS)
 
 
 def advance(today: date | None = None) -> dict[str, int]:
-    """Tâche quotidienne : met à jour l'état de chaque temps fort et exécute les étapes échues, une seule fois."""
+    """Tâche horaire : met à jour l'état de chaque temps fort et exécute les étapes échues.
+
+    Une étape n'est close qu'une fois tout son public servi : chacun reçoit le message dans sa fenêtre locale
+    (hors heures calmes), l'envoi reste idempotent par usager.
+    """
     today = today or timezone.localdate()
     counts: dict[str, int] = {}
     window = Moment.objects.exclude(status__in=[MomentStatus.DONE, MomentStatus.SUSPENDED]).filter(
@@ -403,13 +431,55 @@ def advance(today: date | None = None) -> dict[str, int]:
             moment.save(update_fields=["status", "updated_at"])
         for step in due:
             try:
-                counts[f"{moment.code}:{step}"] = run_step(moment, step, today=today)
+                sent, waiting = run_step(moment, step, today=today)
             except Exception:
                 logger.exception("moment step failed", extra={"moment": moment.code, "step": step})
                 break
+            counts[f"{moment.code}:{step}"] = sent
+            if waiting and not _step_late(moment, step, today):
+                continue
             moment.steps_done = [*moment.steps_done, step]
             moment.save(update_fields=["steps_done", "updated_at"])
     return counts
+
+
+# ───────────────────────── Promotion en cours pour un usager ─────────────────────────
+
+
+def current_promo(user: Any, *, today: date | None = None) -> dict[str, Any] | None:
+    """La promotion d'un temps fort en cours qui vise cet usager, ou None. Ce que l'app affiche en bannière."""
+    today = today or timezone.localdate()
+    country = services._country(user)
+    if services.country_frozen(country):
+        return None
+    moments = (
+        Moment.objects.filter(
+            status=MomentStatus.RUNNING, promo__isnull=False, starts_on__lte=today, ends_on__gte=today
+        )
+        .select_related("promo")
+        .order_by("-weight", "starts_on")
+    )
+    for moment in moments:
+        promo = moment.promo
+        if promo is None or (moment.countries and country not in moment.countries):
+            continue
+        if not _in_audience(moment, user) or (moment.religious and _religious_opt_out(user)):
+            continue
+        if not subscriptions.promo_open_to(promo, user):
+            continue
+        locale = getattr(user, "locale", "fr") or "fr"
+        return {
+            "moment_id": str(moment.pk),
+            "code": promo.code,
+            "title": resolve(moment.title, locale),
+            "message": resolve(moment.message, locale),
+            "discount": subscriptions.promo_discount(promo, locale),
+            "plan_codes": sorted(p.code for p in promo.plans.all()),
+            "ends_on": moment.ends_on.isoformat(),
+            "poster_url": storage.public_url(moment.poster_key) if moment.poster_key else None,
+            "deeplink": moment.deeplink or "omeo://plus",
+        }
+    return None
 
 
 # ───────────────────────── Annonces de version ─────────────────────────

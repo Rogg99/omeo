@@ -18,11 +18,14 @@ from rest_framework.request import Request
 from rest_framework.response import Response
 
 from apps.accounts.models import User
-from apps.billing.models import ENTITLING_STATUSES, Subscription
+from apps.billing.models import ENTITLING_STATUSES, PromoCode, Subscription
 from apps.core import audit
-from apps.core.errors import NotFound
+from apps.content.admin_catalog import attach_media
+from apps.core.deeplinks import APP_DEEPLINKS
+from apps.core.errors import NotFound, ValidationFailed
 from apps.core.i18n import validate_i18n_text
 from apps.core.pagination import page_body, page_paginate
+from apps.core.storage import public_url
 from apps.core.views import AdminAPIView, authenticated_user, validated
 from apps.marketing import ads, calendar, decisions, diffusion, partners, services, studio
 from apps.marketing.models import (
@@ -35,6 +38,7 @@ from apps.marketing.models import (
     Engagement,
     ListeningReport,
     Moment,
+    MomentAudience,
     MomentKind,
     Partner,
     PartnerKind,
@@ -160,7 +164,10 @@ class MomentSerializer(serializers.Serializer[Any]):
     is_lunar = serializers.BooleanField(required=False, default=False)
     religious = serializers.BooleanField(required=False, default=False)
     weight = serializers.IntegerField(min_value=0, max_value=100, required=False, default=50)
-    deeplink = serializers.CharField(max_length=200, required=False, allow_blank=True, default="")
+    deeplink = serializers.ChoiceField(choices=[*APP_DEEPLINKS, ""], required=False, default="")
+    promo_code = serializers.CharField(max_length=40, required=False, allow_blank=True, allow_null=True)
+    poster_upload_id = serializers.UUIDField(required=False, allow_null=True)
+    audience = serializers.ChoiceField(choices=MomentAudience.choices, required=False, default=MomentAudience.ALL)
 
 
 class MomentPatchSerializer(serializers.Serializer[Any]):
@@ -170,8 +177,24 @@ class MomentPatchSerializer(serializers.Serializer[Any]):
     starts_on = serializers.DateField(required=False)
     ends_on = serializers.DateField(required=False)
     weight = serializers.IntegerField(min_value=0, max_value=100, required=False)
-    deeplink = serializers.CharField(max_length=200, required=False, allow_blank=True)
+    deeplink = serializers.ChoiceField(choices=[*APP_DEEPLINKS, ""], required=False)
+    promo_code = serializers.CharField(max_length=40, required=False, allow_blank=True, allow_null=True)
+    poster_upload_id = serializers.UUIDField(required=False, allow_null=True)
+    audience = serializers.ChoiceField(choices=MomentAudience.choices, required=False)
     status = serializers.ChoiceField(choices=["planned", "suspended"], required=False)
+
+
+def _apply_moment_links(moment: Moment, data: dict[str, Any]) -> None:
+    """Code promo (par son code) et affiche (téléversement admin) : retirés des données, rattachés au temps fort."""
+    if "promo_code" in data:
+        code = (data.pop("promo_code") or "").strip()
+        promo = PromoCode.objects.filter(code__iexact=code).first() if code else None
+        if code and promo is None:
+            raise ValidationFailed(errors={"promo_code": [{"code": "not_found", "message": code}]})
+        moment.promo = promo
+    if "poster_upload_id" in data:
+        attach_media(moment, data, (("poster_upload_id", "poster_key"),))
+        data.pop("poster_upload_id")
 
 
 def moment_out(moment: Moment) -> dict[str, Any]:
@@ -188,6 +211,9 @@ def moment_out(moment: Moment) -> dict[str, Any]:
         "religious": moment.religious,
         "weight": moment.weight,
         "deeplink": moment.deeplink,
+        "promo_code": moment.promo.code if moment.promo else None,
+        "poster_url": public_url(moment.poster_key) if moment.poster_key else None,
+        "audience": moment.audience,
         "status": moment.status,
         "steps_done": moment.steps_done,
     }
@@ -207,7 +233,11 @@ class MomentsView(AdminAPIView):
     @extend_schema(operation_id="adminCreateMoment", request=MomentSerializer)
     def post(self, request: Request) -> Response:
         data = validated(MomentSerializer, request.data)
-        moment = Moment.objects.create(**data)
+        moment = Moment(code=data["code"], starts_on=data["starts_on"])
+        _apply_moment_links(moment, data)
+        for key, value in data.items():
+            setattr(moment, key, value)
+        moment.save()
         _log(request, "moment.create", "moment", moment.pk, {"code": moment.code})
         return Response(moment_out(moment), status=status.HTTP_201_CREATED)
 
@@ -221,6 +251,7 @@ class MomentDetailView(AdminAPIView):
         moment = Moment.objects.filter(pk=id).first()
         if moment is None:
             raise NotFound()
+        _apply_moment_links(moment, data)
         for key, value in data.items():
             setattr(moment, key, value)
         if "starts_on" in data:

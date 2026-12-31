@@ -18,7 +18,7 @@ def build_export(export_id: str) -> None:
             category="support",
             title=gettext_noop("Ton export est prêt"),
             body=gettext_noop("Tes données sont disponibles pendant 24 heures depuis ton profil."),
-            deeplink="omeo://profile/data",
+            deeplink="omeo://profile/settings/privacy",
             dedupe_key=f"export:{export.pk}",
         )
 

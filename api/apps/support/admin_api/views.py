@@ -164,7 +164,7 @@ class TicketMessagesView(AdminAPIView):
                     title=gettext_noop("Réponse du support"),
                     body=gettext_noop("Tu as une nouvelle réponse à ta demande %(number)s."),
                     params={"number": ticket.number},
-                    deeplink=f"omeo://support/{ticket.pk}",
+                    deeplink=f"omeo://help/tickets/{ticket.pk}",
                 )
         return Response(ticket_detail_out(_ticket(id)), status=status.HTTP_201_CREATED)
 

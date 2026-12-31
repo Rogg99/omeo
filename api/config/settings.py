@@ -367,7 +367,7 @@ CELERY_BEAT_SCHEDULE = {
         "task": "apps.marketing.tasks.store_cancellations",
         "schedule": crontab(minute=40),
     },
-    "marketing-moments": {"task": "apps.marketing.tasks.moments_advance", "schedule": crontab(hour=6, minute=15)},
+    "marketing-moments": {"task": "apps.marketing.tasks.moments_advance", "schedule": crontab(minute=15)},
     "marketing-calendar-seed": {
         "task": "apps.marketing.tasks.calendar_seed",
         "schedule": crontab(day_of_month=1, month_of_year=12, hour=4, minute=0),

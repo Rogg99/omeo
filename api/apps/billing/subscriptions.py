@@ -164,6 +164,26 @@ def restore_purchases(*, user: Any, channel: str, receipts: list[str]) -> list[S
 # ───────────────────────── Codes promo et paiement web ─────────────────────────
 
 
+def promo_open_to(promo: PromoCode, user: Any) -> bool:
+    """Le code est valide maintenant et cet usager ne l'a pas encore utilisé (quel que soit le forfait)."""
+    now = timezone.now()
+    if not promo.active or (promo.valid_from and promo.valid_from > now) or (promo.valid_until and promo.valid_until < now):
+        return False
+    if promo.max_redemptions is not None and promo.redeemed_count >= promo.max_redemptions:
+        return False
+    return not promo.redemptions.filter(user=user).exists()
+
+
+def promo_discount(promo: PromoCode, locale: str) -> dict[str, Any]:
+    if promo.kind == "percent":
+        label = f"-{promo.value} %"
+    elif promo.kind == "free_days":
+        label = f"+{promo.value} j"
+    else:
+        label = pricing.format_usd(-promo.value, locale)
+    return {"kind": promo.kind, "value": promo.value, "label": label}
+
+
 def _usable_promo(code: str, plan: Plan, user: Any) -> PromoCode | None:
     now = timezone.now()
     promo = PromoCode.objects.filter(code__iexact=code.strip(), active=True).prefetch_related("plans").first()
@@ -194,9 +214,7 @@ def check_promo(*, user: Any, code: str, plan_code: str, locale: str) -> dict[st
     if promo is None:
         return {"valid": False}
     discounted = pricing.apply_discount(plan.price_cents, pricing.Discount(kind=promo.kind, value=promo.value))
-    label = f"-{promo.value} %" if promo.kind == "percent" else pricing.format_usd(-promo.value, locale)
-    if promo.kind == "free_days":
-        label = f"+{promo.value} j"
+    label = promo_discount(promo, locale)["label"]
     return {
         "valid": True,
         "label": label,

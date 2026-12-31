@@ -15,5 +15,7 @@ urlpatterns = [
     path("me/retention-offers/<uuid:id>", views.OfferAnswerView.as_view()),
     path("me/survey", views.SurveyView.as_view()),
     path("links/<slug:slug>", views.LinkView.as_view()),
+    path("me/promo", views.CurrentPromoView.as_view()),
+    path("marketing/unsubscribe", views.MarketingUnsubscribeView.as_view()),
     path("partners/unsubscribe", views.PartnerUnsubscribeView.as_view()),
 ]

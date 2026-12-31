@@ -74,7 +74,7 @@ GUIDANCE: Final = frozenset(
 # Messages de service stricts : ni plafond ni consentement (paiement, abonnement, réponse à une action de l'usager).
 SERVICE: Final = frozenset({"payment_update", "renewal_reminder", "retention_offer"})
 DEEPLINKS: Final[dict[str, str]] = {
-    "first_scan_nudge": "omeo://scan",
+    "first_scan_nudge": "omeo://meals/camera",
     "trial_recap": "omeo://subscription",
     "progress_locked": "omeo://progress",
     "weekly_anchor": "omeo://progress",
@@ -89,7 +89,7 @@ DEEPLINKS: Final[dict[str, str]] = {
     "seniority": "omeo://rewards",
     "weekly_card": "omeo://weekly-card",
     "value_reminder": "omeo://programs",
-    "scan_help": "omeo://support",
+    "scan_help": "omeo://help",
     "payment_update": "omeo://subscription",
     "renewal_reminder": "omeo://year-review",
     "retention_offer": "omeo://subscription/offer",
@@ -157,6 +157,10 @@ def blocked_reason(user: Any, code: str, *, channel: str = "push") -> str | None
     if not rules.may_touch(sent_in_window=_sent_in_window(user, channel, days), limit=limit):
         return "cap_reached"
     return None
+
+
+def already_sent(user: Any, dedupe_key: str) -> bool:
+    return Touch.objects.filter(user=user, dedupe_key=dedupe_key).exists()
 
 
 def send(

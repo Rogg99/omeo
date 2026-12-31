@@ -153,7 +153,7 @@ def send_welcome(user: User) -> None:
                         _("Consulte ton bilan chaque soir pour ajuster le lendemain."),
                     )
                 ),
-                Button(_("Ouvrir Omeo"), _app_link("app")),
+                Button(_("Ouvrir Omeo"), _app_link()),
             ),
             lang=(user.locale or "fr").split("-")[0],
         )
@@ -172,7 +172,7 @@ def send_subscription_confirmed(user: User, *, plan_name: str, ends_at: str, amo
             blocks=(
                 Para(_("Ton paiement est confirmé : toutes les fonctions Plus sont débloquées sur tes appareils.")),
                 Rows(((_("Forfait"), plan_name), (_("Montant"), amount), (_("Accès jusqu'au"), ends_at))),
-                Button(_("Ouvrir Omeo"), _app_link("app")),
+                Button(_("Ouvrir Omeo"), _app_link()),
                 Small(_("Un souci avec ton paiement ? Réponds simplement à cet email.")),
             ),
             lang=(user.locale or "fr").split("-")[0],

@@ -250,13 +250,13 @@ def due_reminders(
     for meal_type, (title, body) in MEAL_REMINDERS.items():
         at = preference.meal_reminder_times.get(meal_type)
         if at and meal_type not in logged_meal_types and rules.reminder_due(local_now=now, at=at):
-            due.append(("meal_reminder", title, body, "omeo://meals/new", f"meal:{today}:{meal_type}"))
+            due.append(("meal_reminder", title, body, "omeo://meals/camera", f"meal:{today}:{meal_type}"))
     thirsty = water_target > 0 and water_ml < water_target * HYDRATION_THRESHOLD
     if thirsty and rules.reminder_due(local_now=now, at=HYDRATION_REMINDER_AT):
         due.append(("hydration", *HYDRATION_TEXT, "omeo://water", f"water:{today}"))
     weigh_day = now.isoweekday() == preference.weigh_in_weekday
     if weigh_day and rules.reminder_due(local_now=now, at=WEIGH_IN_REMINDER_AT):
-        due.append(("weigh_in", *WEIGH_IN_TEXT, "omeo://weight", f"weigh:{today}"))
+        due.append(("weigh_in", *WEIGH_IN_TEXT, "omeo://progress/weight", f"weigh:{today}"))
     return due
 
 

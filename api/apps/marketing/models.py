@@ -159,6 +159,11 @@ class MomentStatus(models.TextChoices):
     SUSPENDED = "suspended"  # crise dans le pays
 
 
+class MomentAudience(models.TextChoices):
+    ALL = "all"
+    FREE = "free"  # sans forfait Plus en cours (les abonnés n'ont rien à acheter)
+
+
 class Moment(BaseModel):
     """Temps fort du calendrier (§ 8), pour une liste de pays (vide = tous)."""
 
@@ -174,6 +179,8 @@ class Moment(BaseModel):
     weight = models.PositiveSmallIntegerField(default=50)  # arbitre deux temps forts simultanés
     deeplink = models.CharField(max_length=200, blank=True)
     promo = models.ForeignKey("billing.PromoCode", null=True, blank=True, on_delete=models.SET_NULL, related_name="+")
+    poster_key = models.CharField(max_length=255, blank=True)  # affiche (bucket public), dans l'app et l'email
+    audience = models.CharField(max_length=4, choices=MomentAudience.choices, default=MomentAudience.ALL)
     status = models.CharField(max_length=10, choices=MomentStatus.choices, default=MomentStatus.PLANNED)
     steps_done = models.JSONField(default=list)  # étapes du déroulé déjà exécutées (j-30, j-14…)
 

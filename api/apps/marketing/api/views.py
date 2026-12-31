@@ -11,8 +11,8 @@ from rest_framework.request import Request
 from rest_framework.response import Response
 
 from apps.core.throttles import PublicFormThrottle, PublicReadThrottle
-from apps.core.views import AppAPIView, PublicAPIView, authenticated_user, validated
-from apps.marketing import listening, partners, services
+from apps.core.views import AppAPIView, PublicAPIView, authenticated_user, request_meta, validated
+from apps.marketing import calendar, listening, partners, promo_email, services
 from apps.marketing.models import CancelReason, OfferStatus, RetentionCase
 
 
@@ -129,4 +129,20 @@ class PartnerUnsubscribeView(PublicAPIView):
     @extend_schema(operation_id="unsubscribePartner", request=TokenSerializer)
     def post(self, request: Request) -> Response:
         partners.unsubscribe(validated(TokenSerializer, request.data)["token"])
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+class CurrentPromoView(AppAPIView):
+    @extend_schema(operation_id="getCurrentPromo")
+    def get(self, request: Request) -> Response:
+        """Promotion d'un temps fort en cours qui vise l'usager (bannière, prix barré du paywall), ou null."""
+        return Response({"promo": calendar.current_promo(authenticated_user(request))})
+
+
+class MarketingUnsubscribeView(PublicAPIView):
+    throttle_classes = (PublicFormThrottle,)
+
+    @extend_schema(operation_id="unsubscribeMarketing", request=TokenSerializer)
+    def post(self, request: Request) -> Response:
+        promo_email.unsubscribe(validated(TokenSerializer, request.data)["token"], meta=request_meta(request))
         return Response(status=status.HTTP_204_NO_CONTENT)

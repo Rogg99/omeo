@@ -263,7 +263,7 @@ def match_food(*, label: str, threshold: float = MATCH_THRESHOLD) -> Food | None
     rows = _ranked(Food.objects.filter(status=ContentStatus.PUBLISHED), term).filter(similarity__gte=threshold)
     for food in rows[:CANDIDATE_POOL]:
         if food.exact or (search.covers(food.search_text, term) and search.headed_by(food.search_text, term)):
-            return food
+            return food  # type: ignore[no-any-return]
     words = term.split()
     for size in range(len(words) - 1, 0, -1):
         for start in range(len(words) - size + 1):
